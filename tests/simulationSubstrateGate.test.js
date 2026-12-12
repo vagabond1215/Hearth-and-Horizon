@@ -9,7 +9,7 @@ import {
 import { VERSION } from '../js/text/version.js';
 
 
-test('0.5 simulation substrate gate remains green after later product tracks begin', () => {
+test('historical simulation substrate gate remains green after product maturity rebaseline', () => {
     const result = evaluateSimulationSubstrateGate();
 
     assert.equal(result.ready, true);
@@ -68,12 +68,19 @@ test('exit gate rejects a planned deterministic-simulation dependency without mu
     assert.ok(simulation.issues.some((issue) => issue.includes('timedTasks')));
 });
 
-test('exit gate rejects product versions predating the completed 0.5.900 track', () => {
+test('exit gate rejects an older identity schema regardless of product maturity', () => {
     const result = evaluateSimulationSubstrateGate({
-        version: { ...VERSION, product: '0.5.800.9' },
+        version: { ...VERSION, gameState: 4 },
     });
 
     assert.equal(result.ready, false);
     const identity = result.groups.find((group) => group.id === 'originalWorldIdentity');
-    assert.ok(identity.issues.some((issue) => issue.includes('0.5.900')));
+    assert.ok(identity.issues.some((issue) => issue.includes('game-state-identity-generation')));
+});
+
+test('historical and rebaselined product labels do not change substrate readiness', () => {
+    const baseline = evaluateSimulationSubstrateGate();
+    const historical = evaluateSimulationSubstrateGate({ version: { ...VERSION, product: '0.9.500.2' } });
+    assert.equal(baseline.ready, true);
+    assert.deepEqual(historical.groups, baseline.groups);
 });

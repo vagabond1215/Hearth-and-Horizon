@@ -54,11 +54,7 @@ export function evaluateSimulationSubstrateGate(options = {}) {
         group('originalWorldIdentity', [
             minimumVersionCheck('game-state-identity-generation', version.gameState, 5, 'Game State'),
             systemCheck(systemVersions, 'worldIdentity'),
-            booleanCheck(
-                'product-identity',
-                productVersionAtLeast(version.product, [0, 5, 900, 0]),
-                `Product ${version.product} must be at or beyond the completed 0.5.900 exit-gate track.`,
-            ),
+            // Product maturity is independent of the retained identity/schema contracts.
         ]),
         group('projectsAndProvenance', [
             systemCheck(systemVersions, 'projects'),
@@ -175,16 +171,6 @@ function minimumVersionCheck(id, actual, minimum, label) {
 
 function booleanCheck(id, ready, issue) {
     return Object.freeze({ id, ready: Boolean(ready), issue: ready ? '' : issue });
-}
-
-function productVersionAtLeast(value, minimum) {
-    const parts = String(value ?? '').split('.').map((part) => Number(part));
-    if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0)) return false;
-    for (let index = 0; index < minimum.length; index += 1) {
-        if (parts[index] > minimum[index]) return true;
-        if (parts[index] < minimum[index]) return false;
-    }
-    return true;
 }
 
 function deterministicServiceDeparture(service) {

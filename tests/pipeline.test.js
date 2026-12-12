@@ -174,8 +174,8 @@ test('version manifest separates product package persistence data and scale-cont
     );
 
     assert.equal(Object.hasOwn(SYSTEM_VERSIONS, 'saveMigrations'), false);
-    assert.match(describeVersion(), /Product: 0\.9\.500\.2/);
-    assert.match(describeVersion(), /Package: 0\.9\.500/);
+    assert.match(describeVersion(), /Product: 0\.1\.0-prealpha/);
+    assert.match(describeVersion(), /Package: 0\.1\.0-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
     assert.match(describeVersion(), /Data: 82/);
