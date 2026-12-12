@@ -31,3 +31,6 @@ Pre-implementation checkpoint 5585b6e73aabbb61eee486e9d8406dec82567051: Check 49
 
 ### Infrastructure retry
 Run 49029639114 was BLOCKED before browser startup: ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.56.1. The browser job now pins Ubuntu 24.04; no application failure was observed on the initial attempt. Retest on exact corrective head required.
+
+## Final R1 evidence — COMPLETE
+Validated implementation SHA `8c831b9bae03b3651d21702a9c33f51dcab873fd`. Check 49029706498 PASS (937/937, audit, census, benchmark, sample); Pages 49029705386 PASS. Browser run 49029706551 PASS all nine steps on Node v24.22.3 / Chromium 141.0.7390.37 / Linux, diagnostics empty, desktop 1440x900 and narrow 390x844 both zero horizontal overflow. Starting place Brasshaven Market Ring; character and place restored on reopen. [Artifact](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49029706551/artifacts/16640865241) has eight screenshots and report.json, uploaded successfully (not independently visually reviewed). First Playable not accepted; R2 is separate.

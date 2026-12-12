@@ -6,15 +6,19 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { VERSION } from '../js/text/version.js';
 
-const out = resolve('artifacts/browser-baseline');
+import { assessJourney, JOURNEY_STEPS } from './browserJourney.mjs';
+
+const journey = process.argv.includes('--journey');
+const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
+const out = resolve(journey ? 'artifacts/browser-journey' : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
-    scope: 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    scope: journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
     commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', 'save and reopen', 'narrow viewport'];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? JOURNEY_STEPS : ['save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -89,7 +93,7 @@ try {
     });
     await checkpoint('local profile', async () => {
         await page.getByRole('button', { name: 'Create Local Account', exact: true }).click();
-        await page.getByLabel('Account name', { exact: true }).fill('R1 Disposable');
+        await page.getByLabel('Account name', { exact: true }).fill(journey ? 'R2 Disposable' : 'R1 Disposable');
         await page.getByLabel('Passphrase', { exact: true }).fill('test-only-not-a-real-password');
         await page.getByRole('button', { name: 'Create Account', exact: true }).click();
         await visible(page.getByText('No characters yet.', { exact: true }));
@@ -102,11 +106,11 @@ try {
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
         await visible(screen('creator'));
         await page.locator('[data-creator-choice="nation"][data-value="brasshaven"]').click();
-        await page.getByLabel('Name', { exact: true }).fill('R1 Wayfarer');
+        await page.getByLabel('Name', { exact: true }).fill(characterName);
         await shot('03-creator');
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
         await visible(screen('creatorIntro'));
-        await visible(page.getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        await visible(page.getByRole('heading', { name: characterName, exact: true }));
         await shot('04-introduction');
         await page.getByRole('button', { name: 'Begin', exact: true }).click();
     });
@@ -114,7 +118,7 @@ try {
     await checkpoint('game shell', async () => {
         await visible(screen('game'));
         await visible(page.locator('.scene-view'));
-        await visible(page.locator('.status-panel').getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
         place = await page.locator('.place-heading strong').innerText();
         assert.match(place, /Brasshaven/i);
         report.startingPlace = place;
@@ -130,6 +134,17 @@ try {
             await visible(page.locator('.primary-view'));
         }
     });
+    if (journey) {
+        await assessJourney({ page, report, checkpoint, shot, reopen: async () => {
+            await page.close();
+            page = await context.newPage();
+            page.setDefaultTimeout(12000);
+            attachDiagnostics(page);
+            await page.goto(origin, { waitUntil: 'load' });
+            await visible(screen('game'));
+            return page;
+        } });
+    } else {
     await checkpoint('save and reopen', async () => {
         await page.getByRole('button', { name: 'Open menu', exact: true }).click();
         await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).first().click();
@@ -142,7 +157,7 @@ try {
         attachDiagnostics(page);
         await page.goto(origin, { waitUntil: 'load' });
         await visible(screen('game'));
-        await visible(page.locator('.status-panel').getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
         assert.equal(await page.locator('.place-heading strong').innerText(), place);
         await shot('06-reopened');
     });
@@ -156,6 +171,7 @@ try {
         await page.getByRole('button', { name: 'Scene', exact: true }).click();
         await shot('08-scene-narrow');
     });
+    }
 } catch (error) {
     if (active) { active.status = 'FAIL'; active.reason = String(error.message).slice(0, 1000); }
     else diagnostic('harness error', error.message);

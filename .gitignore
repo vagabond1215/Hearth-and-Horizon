@@ -7,3 +7,4 @@ build/
 .vscode/
 .idea/
 artifacts/browser-baseline/
+artifacts/browser-journey/

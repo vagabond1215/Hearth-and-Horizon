@@ -56,6 +56,6 @@ Data 82 historical census: 55 places, 48 named NPCs, 37 shops/services, 123 crea
 | [System Catalog](docs/SYSTEM_CATALOG.md) | Engineering capabilities |
 | [Quality Gates](docs/QUALITY_GATES.md) | Technical validation |
 
-Current unit **R1 — reproducible browser/runtime baseline**, active. See [detailed plan and browser harness](docs/R1_BROWSER_RUNTIME_BASELINE.md). Crownfields Q2 and other expansion work deferred. Historical project history remains accessible in [the pre-rebaseline repository](https://github.com/vagabond1215/ffxi-text-rpg/tree/ef12c76903aab4837d36f44d50aa2270712b88e4) and permanent engineering records.
+R1 browser/runtime baseline complete (9/9); current unit **R2 — fresh-character gameplay assessment**, active. See [R1 evidence](docs/R1_BROWSER_RUNTIME_BASELINE.md) and [R2 plan](docs/R2_FRESH_CHARACTER_JOURNEY.md). Crownfields Q2 and other expansion work deferred. Historical project history remains accessible in [the pre-rebaseline repository](https://github.com/vagabond1215/ffxi-text-rpg/tree/ef12c76903aab4837d36f44d50aa2270712b88e4) and permanent engineering records.
 
-The latest pre-rebaseline main Check and Pages succeeded on September 15, 2026; Q1 recorded 936/936 tests. Rebaseline Check 49027345193 passed 937/937 tests. Exact R1 browser and technical validation must be obtained on the current head.
+The latest pre-rebaseline main Check and Pages succeeded on September 15, 2026; Q1 recorded 936/936 tests. Rebaseline Check 49027345193 passed 937/937 tests. R1 Check 49029706498 and browser 49029706551 passed on the R1 freeze. R2 exact-head evidence pending.
