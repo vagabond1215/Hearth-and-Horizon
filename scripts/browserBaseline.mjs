@@ -1,0 +1,172 @@
+import assert from 'node:assert/strict';
+import { spawn, execFileSync } from 'node:child_process';
+import { createServer } from 'node:net';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { VERSION } from '../js/text/version.js';
+
+const out = resolve('artifacts/browser-baseline');
+await mkdir(out, { recursive: true });
+const report = {
+    scope: 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+    version: VERSION, node: process.version, platform: process.platform,
+    browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
+};
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', 'save and reopen', 'narrow viewport'];
+for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
+let server, browser, context, page, active, origin;
+const checkpoint = async (name, fn) => {
+    active = report.steps.find(s => s.name === name);
+    await fn();
+    active.status = 'PASS';
+    active = null;
+};
+const shot = name => page.screenshot({ path: resolve(out, name + '.png'), fullPage: true, timeout: 10000 });
+const visible = async locator => { await locator.waitFor({ state: 'visible', timeout: 12000 }); };
+const screen = name => page.locator('#app[data-screen="' + name + '"]');
+const metrics = async name => {
+    report.viewports.push(await page.evaluate(label => ({
+        label, width: innerWidth, height: innerHeight,
+        documentWidth: document.documentElement.scrollWidth,
+        horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+    }), name));
+};
+function diagnostic(kind, message) {
+    report.diagnostics.push({ kind, message: String(message).slice(0, 600) });
+}
+try {
+    await checkpoint('runtime', async () => {
+        assert.ok(Number(process.versions.node.split('.')[0]) >= 24, 'Node 24+ required');
+        const { chromium } = await import('playwright');
+        browser = await chromium.launch({ headless: true });
+        report.browser = 'Chromium ' + browser.version();
+    });
+    await checkpoint('serve', async () => {
+        const reservation = createServer();
+        await new Promise((resolve, reject) => {
+            reservation.once('error', reject);
+            reservation.listen(0, '127.0.0.1', resolve);
+        });
+        const port = reservation.address().port;
+        await new Promise(resolve => reservation.close(resolve));
+        origin = 'http://127.0.0.1:' + port;
+        server = spawn(process.execPath, ['scripts/serve.js'], { env: { ...process.env, HOST: '127.0.0.1', PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
+        server.stderr.on('data', chunk => diagnostic('server stderr', chunk));
+        server.on('error', err => diagnostic('server error', err.message));
+        let ready = false;
+        for (let i = 0; i < 100 && server.exitCode === null; i++) {
+            try {
+                const response = await fetch(origin, { signal: AbortSignal.timeout(500) });
+                if (response.ok && (await response.text()).includes('Hearth &amp; Horizon')) { ready = true; break; }
+            } catch {}
+            await delay(100);
+        }
+        assert.ok(ready, 'Production development server did not serve index.html');
+    });
+    context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    page = await context.newPage();
+    page.setDefaultTimeout(12000);
+    page.on('pageerror', error => diagnostic('page error', error.message));
+    page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) diagnostic('console ' + msg.type(), msg.text()); });
+    page.on('requestfailed', req => diagnostic('request failed', req.url() + ' ' + req.failure()?.errorText));
+    page.on('response', response => {
+        if (response.url().startsWith(origin) && response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
+            diagnostic('HTTP error', response.status() + ' ' + response.url());
+        }
+    });
+    await checkpoint('fresh landing', async () => {
+        await page.goto(origin, { waitUntil: 'load' });
+        await visible(screen('menu'));
+        await visible(page.getByRole('heading', { name: 'Hearth & Horizon', exact: true }));
+        assert.equal(await page.evaluate(() => Object.hasOwn(localStorage, 'hearthHorizonAccounts')), false);
+        await visible(page.getByRole('button', { name: 'Create Local Account', exact: true }));
+        await shot('01-landing-desktop');
+    });
+    await checkpoint('local profile', async () => {
+        await page.getByRole('button', { name: 'Create Local Account', exact: true }).click();
+        await page.getByLabel('Account name', { exact: true }).fill('R1 Disposable');
+        await page.getByLabel('Passphrase', { exact: true }).fill('test-only-not-a-real-password');
+        await page.getByRole('button', { name: 'Create Account', exact: true }).click();
+        await visible(page.getByText('No characters yet.', { exact: true }));
+        await visible(page.getByRole('button', { name: 'Create Character', exact: true }));
+        report.storageKeys = await page.evaluate(() => Object.keys(localStorage).sort());
+        assert.ok(report.storageKeys.includes('hearthHorizonAccounts'));
+        await shot('02-local-profile');
+    });
+    await checkpoint('character creation', async () => {
+        await page.getByRole('button', { name: 'Create Character', exact: true }).click();
+        await visible(screen('creator'));
+        await page.locator('[data-creator-choice="nation"][data-value="brasshaven"]').click();
+        await page.getByLabel('Name', { exact: true }).fill('R1 Wayfarer');
+        await shot('03-creator');
+        await page.getByRole('button', { name: 'Create Character', exact: true }).click();
+        await visible(screen('creatorIntro'));
+        await visible(page.getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        await shot('04-introduction');
+        await page.getByRole('button', { name: 'Begin', exact: true }).click();
+    });
+    let place;
+    await checkpoint('game shell', async () => {
+        await visible(screen('game'));
+        await visible(page.locator('.scene-view'));
+        await visible(page.locator('.status-panel').getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        place = await page.locator('.place-heading strong').innerText();
+        assert.match(place, /Brasshaven/i);
+        report.startingPlace = place;
+        await metrics('desktop');
+        await shot('05-scene-desktop');
+    });
+    await checkpoint('primary navigation', async () => {
+        const nav = page.getByRole('navigation', { name: 'Game views' });
+        for (const label of ['Character', 'Spellbook', 'Journal', 'Codex', 'Craft', 'World', 'Scene']) {
+            const btn = nav.getByRole('button', { name: label, exact: true });
+            await btn.click();
+            assert.ok((await btn.getAttribute('class')).split(/\s+/).includes('selected'), label + ' not selected');
+            await visible(page.locator('.primary-view'));
+        }
+    });
+    await checkpoint('save and reopen', async () => {
+        await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).first().click();
+        report.storageKeys = await page.evaluate(() => Object.keys(localStorage).sort());
+        assert.ok(report.storageKeys.includes('hearthHorizonAccounts'));
+        assert.ok(report.storageKeys.includes('hearthHorizonAccountSession'));
+        await page.close();
+        page = await context.newPage();
+        page.on('pageerror', error => diagnostic('page error', error.message));
+        page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) diagnostic('console ' + msg.type(), msg.text()); });
+        await page.goto(origin, { waitUntil: 'load' });
+        await visible(screen('game'));
+        await visible(page.locator('.status-panel').getByRole('heading', { name: 'R1 Wayfarer', exact: true }));
+        assert.equal(await page.locator('.place-heading strong').innerText(), place);
+        await shot('06-reopened');
+    });
+    await checkpoint('narrow viewport', async () => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await visible(page.getByRole('navigation', { name: 'Game views' }));
+        await page.getByRole('button', { name: 'Journal', exact: true }).click();
+        await visible(page.locator('.primary-view'));
+        await metrics('narrow');
+        await shot('07-journal-narrow');
+        await page.getByRole('button', { name: 'Scene', exact: true }).click();
+        await shot('08-scene-narrow');
+    });
+} catch (error) {
+    if (active) { active.status = 'FAIL'; active.reason = String(error.message).slice(0, 1000); }
+    else diagnostic('harness error', error.message);
+    process.exitCode = 1;
+} finally {
+    if (report.diagnostics.some(d => ['page error', 'HTTP error', 'server error', 'harness error', 'request failed'].includes(d.kind))) process.exitCode = 1;
+    report.outcome = process.exitCode ? 'FAIL' : 'PASS';
+    await context?.close();
+    await browser?.close();
+    if (server && server.exitCode === null) {
+        server.kill();
+        await Promise.race([new Promise(resolve => server.once('exit', resolve)), delay(1500)]);
+        if (server.exitCode === null && server.signalCode === null) server.kill('SIGKILL');
+    }
+    await writeFile(resolve(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
+    console.log(JSON.stringify(report, null, 2));
+}

@@ -93,7 +93,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: R1-reproducible-browser-runtime-baseline-selected-not-started
+  current_normal_work: R1-reproducible-browser-runtime-baseline-active
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
   latest_product_checkpoint_check: 33687994124
@@ -346,17 +346,17 @@ progression:
   historical_engineering_fields_below_are_not_current_work_authorization: true
   current_phase: '0.1'
   current_track: R1-reproducible-browser-runtime-baseline
-  current_track_status: selected-not-started-first-playable-not-accepted
+  current_track_status: active-browser-baseline-first-playable-not-accepted
   completed_track: 0.9.400-economy-production-depth
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
   latest_bounded_unit: R0-product-maturity-rebaseline
-  latest_bounded_unit_status: governance-only-new-head-validation-required
+  latest_bounded_unit_status: complete-check-49027345193-937-of-937
   latest_data_bounded_unit: quest-social-0.9.500-q1-ironspine-watchpost-trust-warden-companion
   latest_data_bounded_unit_status: complete-data-82-product-0.9.500.2
   next_roadmap_gate: R1-reproducible-browser-runtime-baseline
-  next_roadmap_gate_status: selected-not-started
+  next_roadmap_gate_status: active
   next_quest_social_candidate: q2-crownfields-grange-allocation-choice-social-consequence
   next_quest_social_candidate_status: deferred-not-selected
   quest_social_q0_status: complete-social-relationship-eligibility-foundation
@@ -404,6 +404,8 @@ validation:
   benchmark: npm run benchmark
   benchmark_sample: npm run benchmark:sample
   aggregate: npm run check
+  browser_baseline: npm run browser:baseline
+  browser_baseline_plan: docs/R1_BROWSER_RUNTIME_BASELINE.md
   hosted_check: Check
   node_baseline: 24
   great_mere_flow_guard: tests/playerGreatMereFreshwaterFlow.test.js

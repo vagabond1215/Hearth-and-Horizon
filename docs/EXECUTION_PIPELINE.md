@@ -12,12 +12,12 @@ Benchmark:     3
 ```
 
 ## Current assignment
-R0 — product rebaseline and maturity roadmap (governance only). R1 — reproducible browser/runtime baseline is next selected / not started. Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
+R0 — product rebaseline and maturity roadmap (governance only). R1 — reproducible browser/runtime baseline is active; [detailed plan and evidence](R1_BROWSER_RUNTIME_BASELINE.md). Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
 
 | Order | Unit | Status |
 |---|---|---|
-| R0 | Rebaseline, version reconciliation and forward plan | Governance change; validation must be observed |
-| R1 | Launch / full validation / browser baseline | Selected, not started |
+| R0 | Rebaseline, version reconciliation and forward plan | Complete; Check 49027345193 PASS (937/937) |
+| R1 | Launch / full validation / browser baseline | Active; exact-head browser evidence pending |
 | R2 | Fresh-character journey and blocker ledger | Queued after R1 |
 | R3 | UI reachability and targeted cleanup audit | Queued after R2 |
 | R4 | Prioritized blocker repair | Queued; select individual bounded repair from evidence |

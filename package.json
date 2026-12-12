@@ -6,6 +6,7 @@
   "description": "Original text-first persistent fantasy life RPG with deterministic simulation, exploration, livelihoods, relationships, and dangerous travel.",
   "scripts": {
     "serve": "node scripts/serve.js",
+    "browser:baseline": "node scripts/browserBaseline.mjs",
     "start": "npm run serve",
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",
