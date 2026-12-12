@@ -1,6 +1,6 @@
 {
   "name": "hearth-and-horizon",
-  "version": "0.9.500",
+  "version": "0.1.0-prealpha",
   "private": true,
   "type": "module",
   "description": "Original text-first persistent fantasy life RPG with deterministic simulation, exploration, livelihoods, relationships, and dangerous travel.",

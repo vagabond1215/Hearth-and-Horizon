@@ -1,5 +1,7 @@
 # Architecture
 
+> **Maturity rebaseline (2026-12-12):** 0.1 Integrated Gameplay Prototype, First Playable not accepted. Historical phase/packet labels below record engineering evidence only. The [current roadmap](ROADMAP.md), [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) supersede all older next-work and maturity statements. No historical content target is a product promotion gate.
+
 Hearth & Horizon is an original text-first persistent fantasy life RPG built around one deterministic world state and one continuous character. This document describes current runtime authority, not speculative final architecture.
 
 ## Active browser path
@@ -19,17 +21,15 @@ The semantic DOM/CSS shell is the active player interface. Canvas code remains b
 ## Current runtime baseline
 
 ```text
-Product:       0.9.500.2
-Package:       0.9.500
+Product:       0.1.0-prealpha
+Package:       0.1.0-prealpha
 Account Save:  5
 Game State:    21
 Data:          82
 Benchmark:     3
-Codename:      Ironspine Warden Trust Circuit
-Phase:         0.9 / 0.9.500 ACTIVE; Q0-Q1 complete; Q2 Crownfields allocation-choice pass selected next
 ```
 
-Data 82 is the current authored/mechanics-data checkpoint. Product 0.9.500.2 closes Q1 Ironspine Watchpost Trust & Warden Companion Slice; Game State 21 remains unchanged. Q1 composes existing production provenance, relationship requirements, schedules, locality, and party continuity into one multi-NPC trust circuit. Q2 Crownfields Grange Allocation Choice & Social Consequence is selected / not started.
+Data 82 is the current authored/mechanics-data checkpoint. Historical Product 0.9.500.2 closed Q1 Ironspine Watchpost Trust & Warden Companion Slice; Game State 21 remains unchanged. Q1 composes production provenance, relationship requirements, schedules, locality, and party continuity. Q2 is deferred; R1 is selected. Architectural evidence is not player acceptance.
 
 ## 0.9.400 production/item authority
 

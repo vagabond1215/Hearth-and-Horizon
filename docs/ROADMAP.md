@@ -1,320 +1,132 @@
-# Hearth & Horizon Roadmap
+# Hearth & Horizon — Product maturity roadmap
 
-Milestones are criteria-driven rather than calendar-driven.
-
-## Current baseline
+**Adopted 2026-12-12. Current stage: 0.1 Integrated Gameplay Prototype (pre-alpha).** First Playable is not yet accepted. This is the sole forward product milestone authority; the execution pipeline selects bounded work, and the handoff reports actual evidence. Historical engineering packets remain intact and reusable.
 
 ```text
-Product:       0.9.500.2
-Package:       0.9.500
+Product:       0.1.0-prealpha
+Package:       0.1.0-prealpha
 Account Save:  5
 Game State:    21
 Data:          82
 Benchmark:     3
-Codename:      Ironspine Warden Trust Circuit
 ```
 
-## Completed foundation and major tranches
-
-```text
-Phase 0.4–0.8 foundation                COMPLETE
-Content Pack Scale Contract v2          COMPLETE / MERGED
-Redstone Forge-Road                      COMPLETE / MERGED
-Elderwood Hunt-Timber                    COMPLETE / MERGED
-Universal Magic & Starfen Marshcraft    COMPLETE / MERGED
-Ecology family/resource breadth         COMPLETE / MERGED
-Coppergrass Steppe                       COMPLETE / MERGED
-Slatewater Foothills & Waylodge         COMPLETE / MERGED
-Ecology & Geography Integrity           COMPLETE / MERGED
-Crownfields Agricultural Lowlands        COMPLETE / MERGED
-Regional Ingredient & Luxury Processing COMPLETE / MERGED
-Great Mere Freshwater Economy & Food Safety COMPLETE / MERGED
-Population-backed Hunting Bridge             COMPLETE / MERGED
-Ironspine Highlands                           COMPLETE / MERGED
-Headwater Vale & Waymeet Approach             COMPLETE / MAIN
-Starfen Delta & Brackish Coast                 COMPLETE / MAIN
-Gloamwood & Oldbough Refuge                    COMPLETE / MAIN
-Emberwash Badlands & Cinderwell Station         COMPLETE / MAIN
-Lower Deepvein & Lantern Sump Station             COMPLETE / MAIN
-Waymeet Marches & Cairnward Relay                  COMPLETE / MAIN
-Legacy Elderwood Ecology Repair                     COMPLETE / MAIN
-Dry Upland & Saltpan Ecology Repair                  COMPLETE / MAIN
-Headwater / Highland Transition Repair               COMPLETE / MAIN
-```
-
-## Historical Data 62 ecology bounded unit
-
-### Cross-Biome Family Breadth
+Historical engineering checkpoint: `0.9.500.2` (Data 82), preserved at [ef12c769](https://github.com/vagabond1215/ffxi-text-rpg/tree/ef12c76903aab4837d36f44d50aa2270712b88e4). Earlier phase labels refer to engineering packets, not achieved product maturity.
 
-**Historical status: IMPLEMENTED ON `main`; promoted as Data 62 / Product 0.9.100.23.**
+## Product promise and milestone law
 
-This final location-diversity repair adds two genuinely missing scoped families:
-- **Ground Squirrel** — Coppergrass Loess, Waymeet Cairn, and Crownfields Hedgebank variants;
-- **Finch** — Coppergrass Seed, Crownfields Hedgerow, Elderwood Hazel, and Slatewater Thistle variants.
+One persistent person builds a life in an original connected fantasy world. Effort leads to mastery, efficiency, capability and greater ambition; adventuring, livelihood, social life, home and discovery reinforce one another. Fictional time, not needless real-world waiting, determines consequences. Preserve canonical state ownership, original content, provenance, and deterministic simulation.
 
-Authored delta:
-- 2 families;
-- 7 species;
-- 7 populations;
-- 0 gathering sources/resources/processes/outputs;
-- 1 Pack-v2 cross-region ownership graph.
+A milestone is earned through a player-facing outcome, not file count, test count, census target, elapsed time or completion of an isolated subsystem. A completed technical packet is not a completed gameplay phase. No percentage-complete estimates from version numbers. Existing implemented capabilities are assets, not proof of maturity. No phase promotion without a written evidence review and explicit user approval; no automatic implementation of later packets.
 
-All seven species are passive/wary, have no encounter template, and are not turned hostile to manufacture loot. Existing predator-family link metadata was deliberately left unchanged because it has no current player-facing mechanical requirement.
+## Evidence ladder and acceptance record
 
-Implementation freeze `c5e12b5d8f0b6ddf7a76f5df01316567b43d4528` passed Check #1634 / run `33331659415` with **822/822 tests**, Repository Audit, Census, Benchmark 3, and Benchmark Sample. Promoted runtime/data SHA: `bc472b60374a048686b0ee6c877ba26c515aec35`.
+- E0: design only. E1: unit/contract proof. E2: integrated engine flow (including seeded fixtures). E3: real browser, ordinary controls, fresh profile, no injected state. E4: independent human play with observed comprehension, meaningful choices, engagement and recovery. E5: repeated release-like operation, compatibility, accessibility and soak evidence.
+- Report evidence per criterion: PASS / FAIL / NOT RUN / BLOCKED, exact commit/build, environment, origin, scenario, steps, observed outcome, screenshots/logs if relevant, reproducible defects and retest results. Never promote from E1/E2 alone. E3 tests supplement rather than replace E4. A test helper may isolate mechanics but may not satisfy a player journey gate.
+- Severity: P0 crash, loss/corruption, security exposure, irreversible softlock; P1 core journey blocked or unexplained essential action; P2 significant friction/balance; P3 polish. P0/P1 affecting the candidate experience block exit; lower issues require explicit disposition. Record both scripted and uncoached results. No developer hints, console commands, known-POI injection, direct travel/engine calls, seeded equipment or modified storage in acceptance.
+- First-play sessions use a throwaway browser profile and local-only credentials (prototype authentication is not secure); never reuse real passwords. Preserve real saves. Record actual active play duration, fictional days, steps, backtracks, dead ends, decisions, and durable gains. Proposed session lengths below are minimum study scopes, not estimates of development time. Reassess if evidence warrants; do not weaken gates to match current behavior.
 
-The five-part location flora/fauna diversity repair sequence is now complete. Game State remains 14.
+## Phase map
 
-## Current content census
+| Product phase | Player-facing outcome | Exit evidence |
+|---|---|---|
+| 0.0 Genesis | Vision and technical feasibility | Historical engineering evidence; no retroactive claim of original acceptance |
+| **0.1 Integrated Prototype** | Establish honest baseline and repair one ordinary journey | Baseline and blocker ledger; first-play path verified for 0.2 entry |
+| 0.2 First Playable | Complete accessible fresh-character adventure and livelihood loop | E3 + E4, one origin, 60–120 minute study, save/reload and follow-on goal |
+| 0.3 Vertical Slice | Representative polished regional experience | E3 + E4, replay with two meaningful paths, 2–4 hour study |
+| 0.4 Connected Gameplay | Multiple viable paths and regional continuity | E3 + E4, two or more connected routes, multi-day persistence |
+| 0.5 Early Alpha | Sustained character development with meaningful goals | E3 + E4, multiple sessions/players, initial balance |
+| 0.6 Expanded Alpha | Broader world/livelihoods and longer-horizon ambitions | E3 + E4, cross-region economy and extended sessions |
+| 0.7 Feature Complete Alpha | All release-critical promises present end to end | E3 + E4, scope closure, cross-system acceptance |
+| 0.8 Beta | Usable, balanced, supported saves and content-complete scope | E3–E5, compatibility, accessibility, security, playtest evidence |
+| 0.9 Release Candidate | Frozen release scope, reliable deployment and recovery | E5, release rehearsal, zero blockers, rollback evidence |
+| 1.0 Release | Supported coherent game | Release approval, operational support and known-issues record |
 
-| Category | Current | Mechanics floor | Status |
-| --- | ---: | ---: | --- |
-| Places/localities | 55 | 10 | reached |
-| Named NPCs | 48 | 50 | 2 short |
-| Shop/service sites | 37 | 20 | reached |
-| Creature definitions | 123 | 40 | reached; playable-alpha lower bound 120 also reached |
-| Resource sources | 143 | 40 | reached |
-| Canonical items | 410 | 200 | reached |
-| Recipes/processes | 254 | 75 | reached |
-| Abilities/techniques | 41 | 100 | 59 short |
-| Quests/contracts | 23 | 30 | 7 short |
-| Companions | 3 | 4 | 1 short |
-| Transport services | 7 | 5 | reached |
+## 0.1 — Integrated Prototype (CURRENT)
 
-```text
-routes                        25
-spell schools                  4
-capabilities                  44
-NPC schedules                 27
-regional/shared packs         43
-pack-owned records          1372
-runtime seed NPCs             47
-runtime seed enemies          17
-raw-resource utilization   145/154
-luxury-raw utilization       14/14
-```
+**Goal:** establish what is really playable and remove only blockers that prevent a representative first journey. Current implementation is a large reusable engineering foundation; the player experience is unverified.
 
-Mechanics-scale gate remains **NOT READY**.
+| Unit | Work | Deliverable / exit |
+|---|---|---|
+| R0 | Rebaseline product, preserve prior engineering IDs and schema contracts, reconcile governance | Adopted version and roadmap; repository Check at exact commit or explicitly pending |
+| R1 | Clean environment, start via npm run serve (Node 24+), open actual DOM build; run npm run check, capture browser console and device baseline; inspect local profiles without real credentials | Reproducible launch/build record; exact runtime/CI evidence; no gameplay edits |
+| R2 | Fresh Brasshaven character (provisional first origin due to existing copper/Redstone path); uncoached introduction, discover guide/shops/routes, starter kit, inspect journal, travel, gather, process, deliver, combat/recovery, save/reopen | Journey transcript and blocker ledger; record alternate paths and unavailable steps; no bypass to claim success |
+| R3 | Audit actual reachable UI intents and state transitions vs domain features; classify unused legacy, Canvas shared helpers, data references, oversized portraits and stale docs; triage local account design | Dependency map, player-visible feature matrix, repair queue; no wholesale deletion |
+| R4 | Implement bounded blocker repairs in priority order: launch/profile safety, orientation, locality discovery, action feedback, travel/work/combat recovery, continuity and saves | Each repair proves ordinary UI path and focused engine tests; only scope justified by R2/R3 |
+| R5 | Build real-browser smoke and journey regression with fresh storage; manual keyboard and narrow viewport smoke; uncoached player retest | E3 + E4 evidence; no P0/P1; gate review with user before product promotion |
 
-## Latest implementation pass
+### First Playable entry/exit contract (0.1 -> 0.2)
 
-### 0.9.500 Q1 — Ironspine Watchpost Trust & Warden Companion Slice
+All criteria must pass through the active browser UI: create character; understand opening and available goals; find first contact and services using observation/exploration; choose and complete useful livelihood; prepare, travel and face danger; make a legible combat decision and recover; acquire/process/use or deliver real materials with consequence; resolve a commitment; observe persistent skill/equipment/reputation gain and an actionable next ambition; save, close, reopen, verify identity/inventory/world-time/commitment continuity; complete a proposed 60–120 minute uncoached session with meaningful choices. Test normal mistakes (wrong tool, closed shop, failed action, interruption, insufficient funds, defeat) and ensure recoverable feedback. One origin may be accepted provisionally; other origins remain marked unvalidated. No requirement to create new content if existing content suffices.
 
-**Status: COMPLETE / Product 0.9.500.2 / Package 0.9.500 / Data 82 / Game State 21.**
+## 0.2 — First Playable
 
-Permanent record:
-- `docs/QUEST_SOCIAL_0_9_500_Q1_IRONSPINE_WARDEN_TRUST.md`.
+- F1: make the accepted opening journey repeatable and resilient to novice mistakes, with explicit next-step cues but no mandatory walkthrough.
+- F2: evaluate resource costs, travel time, encounter danger, recovery, income and rewards; provide at least one meaningful tradeoff and a second session goal. Tune with actual session observations.
+- F3: prove one alternate starting choice or route, preserve durable progress and avoid content dead ends; address local profile handling (remove password pretense or implement an appropriate security design).
+- F4: capture fresh browser regression and uncoached session evidence; define exact regional vertical-slice scope for 0.3.
+- Exit: stable repeatable 60–120 minute journey, no P0/P1, documented feedback and one viable alternative, agreed 0.3 scope. No broad new geography or advanced combat unless required by the slice.
 
-Implementation freeze `702d06bd123e1f6f85eebf7f0fdb02dd7b394359` passed Check #2338 / run `33687994124` with **936/936 tests**, Repository Audit, Census, Benchmark 3, and Benchmark Sample.
+## 0.3 — Representative Vertical Slice
 
-Q1 adds three commitments across Vara Kell, Dain Rove, and Mara Fell using existing High-Pass Survey Compass, Frost Lichen Tallow Salve, and High-Pass Bearhide Bedroll production chains. Cross-NPC relationship requirements make the sequence a real community trust circuit, and Dain becomes one earned companion for the existing persistent NPC.
+- V1: select a compact hub/wilderness/service circuit (Brasshaven/Redstone first candidate, not mandatory); define narrative motivation, route, economy, risk, progression and exit goal.
+- V2: integrate existing field tools, combat training, quests, shops, production, recovery and optional companion via ordinary navigation; eliminate inaccessible or redundant UI.
+- V3: make two genuinely different solutions viable (trade/craft/preparation vs adventure/training, for example), with consequences, scheduling and resource choices. Crownfields Q2 may be pulled in only if it serves the chosen experience.
+- V4: polish information hierarchy, pacing, feedback, readable maps, keyboard and responsive layouts; playtest 2–4 hours with replay/alternate choices and compare retention of goals.
+- Exit: representative feel and quality, two viable paths, no required debugging or artificial state, meaningful consequences and persistent progress after multiple fictional days. Record what remains outside slice.
 
-Q1 also makes companion recruitment schedule-aware and prevents scheduled POI interactions from treating a mobile recruited NPC as present when the backing NPC is physically elsewhere.
+## 0.4 — Connected Gameplay
 
-Census moves:
-- quests/contracts 20 -> 23;
-- companions 2 -> 3;
-- named NPCs remain 48;
-- Pack-v2 owned records 1365 -> 1372.
+- C1: connect accepted slice to a second existing region via earned knowledge and real transport/travel; ensure both return and forward trips are supported.
+- C2: exercise differing regional resources, local relationships and trade; player choices affect subsequent opportunities, not merely quantities.
+- C3: prove sustained day-boundary cycle, interrupted work, home/storage/workshop investment, companion continuity and recovery through natural progression where relevant.
+- C4: test cross-region travel, supply gaps, alternate goals, save/reload mid-activity and failure recovery. Fix bottlenecks before expanding.
+- Exit: multiple viable livelihoods/adventures, meaningful regional links, coherent multi-day progression and repeatable cross-system browser journeys. No forced introduction of optional life systems.
 
-**Next selected unit: 0.9.500 Q2 — Crownfields Grange Allocation Choice & Social Consequence, not started.**
+## 0.5 — Early Alpha
 
-Q2 should reuse Maelin Rook, Hessa Vale, Perrin Bale and existing Crownfields agriculture/processing/wagon logistics. Its purpose is to test meaningful allocation consequence, not another linear trust chain. Freeze the actual conflicting allocation before deciding whether a bounded mutually-exclusive/choice outcome contract is needed.
+- A1: freeze essential alpha scope and identify unvalidated origins; accept all advertised starts or clearly mark unavailable starts.
+- A2: support multi-session character growth, meaningful upgrades, earned efficiency, trade and relationships; avoid mandatory grind. Use player logs to tune time/reward curves.
+- A3: invite independent testers with consent, collect friction and defect reports, test save recovery and performance over longer sessions; establish baseline hardware/browser matrix.
+- A4: address blockers and verify regression; measure whether players independently identify and pursue goals over several sessions.
+- Exit: multiple testers or explicit agreed evidence exception, sustained multi-session play, no P0/P1, tested balance ranges and alpha scope evidence. Experimental saves clearly labeled; no promise of production compatibility.
 
-### Historical planning pass — Player Information & Locality Discovery / Local Knowledge & Familiarity Foundation
+## 0.6 — Expanded Alpha
 
-**Status: FOUNDATION COMPLETE ON `main`.**
+- B1: expand only where play reveals a gap: viable regional routes, accessible abilities/training, companions and quests with distinct purpose. Reuse 43 existing packs and provenance rules.
+- B2: introduce additional social choice, ecology, craft, combat positioning or home depth only from tested needs; prioritize emergent combinations over counts.
+- B3: prove regional economy resilience, long-range travel logistics, extended character progression, recovery and long-session lifecycle/resource retention.
+- B4: tune content distribution, resource sinks and opportunity variety; document underserved paths and avoid filler.
+- Exit: longer-horizon ambitions genuinely attainable, multiple connected regions with differentiated choices, measured performance and sustained play with no blockers.
 
-Permanent authority:
-- `docs/PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md`.
+## 0.7 — Feature Complete Alpha
 
-Runtime/persistence closure:
-- Product `0.9.100.24`;
-- Game State `15`;
-- Data `62` unchanged;
-- implementation freeze `da168ddff6cc9e3611c9b8c06165b117081ea5c0`;
-- Check #1770 / run `33355620265`: Repository Audit, **823/823 tests**, Census, Benchmark 3, and Benchmark Sample green.
+- FC1: decide explicit 1.0 scope, including intended platform, game modes, origins, progression horizon and mandatory/optional mechanics; assign deferred features beyond 1.0.
+- FC2: close only release-critical gaps; accept every advertised system and origin in ordinary UI, including adverse states and cross-system interactions.
+- FC3: complete accessibility/input baseline, save policy design, account threat model, content originality review, asset/dependency cleanup and performance budgets.
+- FC4: scope freeze, full journey matrix and known-issues review. No feature-complete claim based only on catalog entries.
+- Exit: complete agreed feature scope, no P0/P1, reliable end-to-end evidence; planned release support obligations recorded.
 
-The foundation replaces binary `discoveredPois` with durable layered locality knowledge, learned connectors, NPC identity linkage, familiarity-gated direct navigation, deterministic fictional-time Look Around/Explore, temporary save-persistent guidance, real guide referrals, staged approach/enter/interact/leave transitions, and knowledge-gated service/transport presentation.
+## 0.8 — Beta
 
-Data stays 62 because this unit introduces no canonical authored world/content records. Game State advances 14 -> 15 because `localKnowledge`, temporary guidance, interaction history, and current local POI context are durable gameplay facts.
+- BT1: deliver supported persistence strategy with export/import or migration as explicitly selected, backups and corruption recovery; test upgrades from supported snapshots.
+- BT2: local profiles or genuine authentication per approved deployment model; verify security/privacy, no reversible password storage, and user-data boundaries.
+- BT3: balance and content completion within frozen scope using diverse testers and feedback; test accessibility (keyboard, focus, labels, contrast, reduced motion as applicable), responsive browsers and error states.
+- BT4: stress and soak on real runtime, measure load/latency/memory, review asset delivery and verify deterministic and exactly-once behavior.
+- Exit: content and UX stable within scope, supported save compatibility proven, security and accessibility acceptance recorded, no release-blocking defects.
 
-The broader design document still contains follow-on possibilities—ambient/risk events, wandering merchants, richer guard directions, personality dialogue variation, and deeper NPC-mediated shop browsing. Those are **not** part of this foundation closure and are not auto-started.
+## 0.9 — Release Candidate
 
-Historical decision at that checkpoint: the next formal roadmap track was `0.9.200 Adventure Vertical Slices`; that track is now complete.
+- RC1: freeze feature/content scope; protect main and require review/Check under release posture.
+- RC2: validate signed-off build and supported browser/device matrix, fresh install and upgrade, backups/recovery, regression and long-session soak.
+- RC3: rehearse deployment, rollback, versioning and support/known-issues documentation; verify release assets and licensing.
+- RC4: independently review final evidence and approve release candidate; only release blockers and narrowly justified fixes after freeze.
+- Exit: exact release SHA validated, no P0/P1, accepted residual P2/P3, rollback/recovery rehearsed and user release authorization.
 
-### Macro-World Topology Lock
+## 1.0 — Release and maintenance
 
-**Status: COMPLETE ON `main`; documentation/planning only.**
+Publish only approved build with clear scope, support policy, compatibility, known issues, release notes, rollback path and feedback intake. Fix regressions via patch releases; new scoped features via minor/major as appropriate. Monitor real evidence rather than expanding indefinitely.
 
-No Product, Data, Game State, or Benchmark change accompanies this pass. The latest runtime/data checkpoint is Data 62.
+## Deferred engineering queue and priority rules
 
-## Formal Phase 0.9 sequence
-
-Packets A–E: **COMPLETE.**
-
-### Packet E — Gate A integration/census audit
-
-**COMPLETE ON `main`; NO RUNTIME/DATA VERSION CHANGE.**
-
-Permanent evidence:
-- `docs/GATE_A_INTEGRATION_CENSUS_AUDIT.md`;
-- implementation freeze `81b2928611a297d765eaa64f7cedeadb5fd697ee`;
-- Check #1638 / run `33332932015`: Repository Audit, **822/822 tests**, Census, Benchmark 3, and Benchmark Sample all green.
-
-Packet E confirms that the Data 62 graph clears every Gate A planning band and the qualitative ownership/integration requirements. It deliberately does **not** treat the later mechanics-scale shortfalls as Gate A failures.
-
-`0.9.100 Content Scale Gate A` is therefore **COMPLETE**. The next formal roadmap track is **`0.9.200 Adventure Vertical Slices`**, queued and not auto-started.
-
-## 0.9.200 Adventure Vertical Slice A — Slatewater Road Scout
-
-**Status: COMPLETE ON `main`.**
-
-Permanent evidence:
-- `docs/ADVENTURE_VERTICAL_SLICE_A_SLATEWATER_ROAD_SCOUT.md`;
-- implementation freeze `63cbd31edb149c9cf10af0a83bcf6f667abe17b8`;
-- Check #1815 / run `33361131795`: Repository Audit, **826/826 tests**, Census, Benchmark 3, and Benchmark Sample green.
-
-Version decision:
-- Product 0.9.100.24 -> 0.9.200.1;
-- Package 0.9.100 -> 0.9.200;
-- Data 62 -> 63;
-- Game State remains 15;
-- Account Save remains 5;
-- Benchmark remains 3.
-
-Slice A is character-centered and reuses existing Slatewater geography. Sable Renn's two-contract trust arc composes field gathering/provenance, work proficiency, persistent relationships, chained commitment visibility, locality interaction, party recruitment, route travel, NPC projection, and save-compatible existing Game State families.
-
-Census movement:
-- NPCs 47 -> 48;
-- quests/contracts 18 -> 20;
-- companions 1 -> 2;
-- pack-owned records 1,320 -> 1,325.
-
-The mechanics-scale gate remains NOT READY. Abilities/techniques are now the largest relative gap.
-
-**0.9.200 Adventure Vertical Slices is COMPLETE.** Slice A and Combat Packets B1-B5 are closed; current work is in `0.9.300 Advanced Combat / Training`.
-
-## Macro-world topology
-
-**TOPOLOGY LOCK COMPLETE / NO VERSION CHANGE.**
-
-Permanent authority:
-- `docs/WORLD_MACRO_TOPOLOGY.md`.
-
-The lock establishes:
-
-- irregular continuous world geography rather than a global square/hex board;
-- route graph as inter-place traversability/distance/time authority;
-- local grids/topologies as place-scale exploration abstractions;
-- Central Continent + Southern Landmass + Eastern Archipelago;
-- Deep World + Pelagic layers;
-- Ironspine and western mountain-crescent barriers;
-- Great Mere east-draining freshwater outflow to a future brackish delta/Eastern Sea;
-- reserved Lethari, Korren, Miri, Veyra, Waymeet, and pelagic civilization envelopes.
-
-The old macro-planning hold is lifted as a geography blocker. Edge implementation still requires an explicit bounded work order.
-
-Post-lock world-edge status:
-
-- **Headwater Vale — COMPLETE / Data 52.**
-- **Starfen Delta / Brackish Coast — COMPLETE / Data 53.**
-- **Gloamwood & Oldbough Refuge — COMPLETE / Data 54.**
-- **Emberwash Badlands & Cinderwell Station — COMPLETE / Data 55.**
-- **Lower Deepvein & Lantern Sump Station — COMPLETE / Data 56.**
-- **Waymeet Marches & Cairnward Relay — COMPLETE / Data 57.**
-
-Remaining ranking:
-1. Waymeet Inner Marches / outer crossroads approach;
-2. Coppergrass extensions;
-3. Drowned Vaults.
-
-The temporary detailed edge notes remain in `docs/TEMP_WORLD_EDGE_EXTENSION_PLAN.md`.
-
-### Central Continent completion budget
-
-Planning intent established at Data 55 and updated after the Data 57 surface pass:
-
-- current surface-region maturity is approximately **60–70%** at the present authored granularity;
-- budget approximately **9–13 additional substantial surface-region passes** for a broadly complete Central Continent;
-- roughly **5–7** of those are enough to finish the minimum coherent continental skeleton; the remainder should add warranted route, ecology, economy, settlement, and civilization-approach density;
-- **Lower Deepvein and Drowned Vaults are not counted in the surface percentage** because they are vertical/subterranean expansions;
-- avoid subdividing wilderness for its own sake; after the Central Continent reaches a coherent skeleton, prefer outward expansion toward Veyra, Miri, Korren, and Pelagic realms.
-
-The detailed corridor budget and completion doctrine live in `docs/WORLD_MACRO_TOPOLOGY.md`.
-
-## Advanced combat implementation
-
-Permanent design authority:
-- `docs/COMBAT_ABILITY_WEAPON_KATA_AND_ATTENTION_MODEL.md`.
-
-Permanent B1 implementation record:
-- `docs/COMBAT_2_0_B1_UNIFIED_RESOLUTION.md`.
-
-**Packet B1 — Unified Combat Resolution is COMPLETE at Product 0.9.200.2 / Data 64 / Game State 15.**
-
-Behavioral implementation freeze:
-- `20b7351a61f56203975e101ef04fd7311e110d9b`;
-- Check #1860 / run `33457301272`;
-- **832/832 tests** plus Repository Audit, Census, Benchmark 3, and sample green.
-
-B1 proves:
-- shared representative physical/magical/hybrid resolution;
-- actual physical/magic accuracy and defense/resistance;
-- elemental resistance for Ember Dart;
-- defense penetration/critical eligibility for Ridge Breaker;
-- resistible Fracture Sigil;
-- explicit canonical recovery separate from activation/cooldown;
-- action-commitment blocking during timed canonical activation.
-
-The ability census remains 41/100 because B1 changes mechanics/contracts rather than manufacturing breadth.
-
-**Packet B2 — Enemy Attention Foundation is COMPLETE at Product 0.9.200.3 / Data 64 / Game State 16.**
-It adds durable Enmity -> Focus -> nonlinear selection weighting -> sticky Aggro -> Fixation/Priority on the existing battle authority. Behavioral freeze `92e6d1623470fbc923ef9beebe148829418b7080` passed Check #1881 with 837/837 tests and the full gate.
-
-**Packet B3 — Combat Loadout Transition Foundation is COMPLETE at Product 0.9.200.4 / Data 65 / Game State 17.** Behavioral freeze `3ef9a1c48f22911fe90a08a60c03a72c09d7fd67` passed Check #1908 with 844/844 tests and the full gate; Pages #2038 passed.
-
-**Packet B4 — Weapon Cadence, Ranged Action, and Minimal Kata is COMPLETE at Product 0.9.200.5 / Data 66 / Game State 18.** Behavioral freeze `0c3ef0a2720850d362cea06dffdbfd452f5a0c19` passed Check #1925 with 852/852 tests and the full gate; Pages #2055 passed.
-
-**Packet B5 — Playable Brasshaven / Redstone Combat-Training Proof is COMPLETE at Product 0.9.200.6 / Data 67 / Game State 18.** Behavioral freeze `764faae437f3bc58d4d55a7e46dc4921a4a85c05` passed Check #1939 with 855/855 tests and the full gate; Pages #2069 passed.
-
-**`0.9.200 Adventure Vertical Slices`, `0.9.300 Advanced Combat / Training`, and `0.9.400 Economy / Production Depth` are COMPLETE.** `0.9.500 Quest / Social Depth` is active: Q0 and Q1 are complete and **Q2 Crownfields Grange Allocation Choice & Social Consequence** is selected / not started; see `docs/QUEST_SOCIAL_0_9_500_Q1_IRONSPINE_WARDEN_TRUST.md` and `docs/PHASE_0_9_IMPLEMENTATION_PLAN.md`.
-
-Interrupted/resumable queues remain preserved:
-- 0.9.500 Q0 and Q1 are complete; Q2 Crownfields Grange Allocation Choice & Social Consequence is selected / not started;
-- Waymeet Inner Marches remains first ranked world-edge candidate;
-- locality enrichment remains deferred/resumable;
-- ecology repair sequence remains complete and is not auto-reopened.
-
-
-## High-value system/content gaps
-
-- companion breadth improved to 2/4 through Slice A;
-- production/recipe breadth already exceeds the mechanics floor; future recipes should deepen utility rather than chase count;
-- NPC and quest network density improved to 48/50 and 20/30 through Slice A;
-- ability/technique breadth is now the largest relative mechanics gap at 41/100;
-- deeper Crownfields agricultural processing/husbandry when justified;
-- The five-part location flora/fauna diversity repair sequence is complete through Data 62; no sixth ecology packet is auto-authorized.
-
-## Durable constraints
-
-- one domain authority per state family;
-- one fictional world clock;
-- maps/places/routes must cross-reference cleanly;
-- no contradictory direct edges shadowing canonical routes;
-- player-enterable places require an escape path unless deliberate;
-- Pack v2 owns placement/dependencies, not duplicate definitions;
-- universal magic remains shared/character-owned;
-- managed animal products should wait for a real husbandry source model;
-- new zone food-capable raws require explicit consumption safety plus plausible processing paths, with world-facing language grounded in practical fantasy-era knowledge;
-- Game State changes only for new durable serialized state.
-
-## Validation contract
-
-```bash
-npm run audit:repo
-npm test
-npm run census
-npm run benchmark
-npm run benchmark:sample
-```
+Crownfields Q2 (allocation and consequence), Waymeet inner marches, Coppergrass extensions, Drowned Vaults, richer locality dialogue/events, additional companions/abilities, combat LOS/flee/reactions/resonance, quality/durability/repair, husbandry, worker automation, romance and other depth remain preserved in [the historical pipeline](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/EXECUTION_PIPELINE.md). They are **not** current assignments. Bring a candidate forward only when an accepted phase explicitly needs it and evidence justifies the cost. Content census is diagnostic; historical mechanics/alpha targets are not promotion thresholds. No engine rewrite, schema bump, mass content pass or asset removal just for rebaseline.

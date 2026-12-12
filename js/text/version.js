@@ -1,5 +1,5 @@
-export const PRODUCT_VERSION = '0.9.500.2';
-export const PACKAGE_VERSION = '0.9.500';
+export const PRODUCT_VERSION = '0.1.0-prealpha';
+export const PACKAGE_VERSION = '0.1.0-prealpha';
 
 export const VERSION = Object.freeze({
     product: PRODUCT_VERSION,
@@ -14,7 +14,7 @@ export const VERSION = Object.freeze({
 });
 
 export const SYSTEM_VERSIONS = Object.freeze({
-    versionManifest: '0.9.500.2',
+    versionManifest: '0.1.0-prealpha',
     actionResults: '0.2.0',
     semanticEvents: '0.1.0',
     foundationReadiness: '0.2.0',

@@ -5,7 +5,7 @@ repository:
 project:
   title: Hearth & Horizon
   type: persistent-game-application
-  phase: pre-alpha-phase-0.9-content-scale
+  phase: pre-alpha-0.1-integrated-prototype
   assurance_tier: B-plus
 authority:
   instructions: AGENTS.md
@@ -93,7 +93,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: quest-social-0.9.500-q2-crownfields-grange-allocation-choice-social-consequence-selected-not-started
+  current_normal_work: R1-reproducible-browser-runtime-baseline-selected-not-started
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
   latest_product_checkpoint_check: 33687994124
@@ -339,21 +339,26 @@ git:
   latest_quest_social_q1_implementation_check_result: success-936-of-936-tests-repository-audit-census-benchmark-and-sample-implementation-freeze
   latest_quest_social_q1_pull_request: 414
 progression:
-  current_phase: 0.9
-  current_track: 0.9.500-quest-social-depth
-  current_track_status: active-q0-q1-complete-q2-crownfields-grange-allocation-choice-selected-not-started
+  maturity_model: player-evidence-gated
+  first_playable_accepted: false
+  historical_product_checkpoint: 0.9.500.2
+  historical_main_sha: ef12c76903aab4837d36f44d50aa2270712b88e4
+  historical_engineering_fields_below_are_not_current_work_authorization: true
+  current_phase: '0.1'
+  current_track: R1-reproducible-browser-runtime-baseline
+  current_track_status: selected-not-started-first-playable-not-accepted
   completed_track: 0.9.400-economy-production-depth
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
-  latest_bounded_unit: quest-social-0.9.500-q1-ironspine-watchpost-trust-warden-companion
-  latest_bounded_unit_status: complete-product-0.9.500.2-package-0.9.500-game-state-21-data-82-implementation-freeze-702d06bd123e1f6f85eebf7f0fdb02dd7b394359-check-2338-936-of-936
+  latest_bounded_unit: R0-product-maturity-rebaseline
+  latest_bounded_unit_status: governance-only-new-head-validation-required
   latest_data_bounded_unit: quest-social-0.9.500-q1-ironspine-watchpost-trust-warden-companion
   latest_data_bounded_unit_status: complete-data-82-product-0.9.500.2
-  next_roadmap_gate: quest-social-0.9.500-q2-crownfields-grange-allocation-choice-social-consequence
+  next_roadmap_gate: R1-reproducible-browser-runtime-baseline
   next_roadmap_gate_status: selected-not-started
   next_quest_social_candidate: q2-crownfields-grange-allocation-choice-social-consequence
-  next_quest_social_candidate_status: selected-not-started
+  next_quest_social_candidate_status: deferred-not-selected
   quest_social_q0_status: complete-social-relationship-eligibility-foundation
   quest_social_q1_status: complete-ironspine-watchpost-trust-warden-companion
   quest_social_q2_expected_scope: crownfields-three-person-allocation-choice-freeze-before-any-choice-state-extension
@@ -448,8 +453,8 @@ validation:
   ironspine_warden_trust_flow_guard: tests/playerIronspineWardenTrustFlow.test.js
   production_requirement_authority_guard: tests/productionRequirementAuthority.test.js
 quality:
-  current_product_version: 0.9.500.2
-  current_package_version: 0.9.500
+  current_product_version: 0.1.0-prealpha
+  current_package_version: 0.1.0-prealpha
   current_account_save: 5
   current_game_state: 21
   current_data_version: 82

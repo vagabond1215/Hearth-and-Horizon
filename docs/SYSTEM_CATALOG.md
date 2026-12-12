@@ -1,5 +1,7 @@
 # System Catalog
 
+> **Maturity rebaseline (2026-12-12):** 0.1 Integrated Gameplay Prototype, First Playable not accepted. Historical phase/packet labels below record engineering evidence only. The [current roadmap](ROADMAP.md), [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) supersede all older next-work and maturity statements. No historical content target is a product promotion gate.
+
 This catalog describes the current **Hearth & Horizon** runtime and planned feature state. Historical detail remains in git, roadmap, and phase-exit documents.
 
 ## Status legend
@@ -18,13 +20,12 @@ No system is marked `balanced` merely because tests are green.
 ## Current baseline
 
 ```text
-Product:       0.9.500.2
-Package:       0.9.500
+Product:       0.1.0-prealpha
+Package:       0.1.0-prealpha
 Account Save:  5
 Game State:    21
 Data:          82
 Benchmark:     3
-Codename:      Ironspine Warden Trust Circuit
 ```
 
 ## 0.9.400 production/item authority
@@ -316,7 +317,7 @@ Promoted aggregate versions include `productionCatalog 0.15.0`, `productionItems
 | Great Mere & Merewatch pack | playable | Merewatch service hamlet, shore/water routes, ferry, fishery staff, 22 transformations / 23 outputs, preservation, lakecraft, and pearl work. |
 | Item consumption safety metadata | integrated | Canonical food-tagged resources/production items explicitly state direct-vs-processing-required safety plus pathogen/toxic/irritant hazards; labels surface in player information. |
 | Ecology/geography integrity validation | integrated | Canonical raw duplicate detection, reciprocal map/place references, ordered route/service topology, regional ecology parity, provenance validation, and no-trap geography are regression-guarded. |
-| High-volume canonical regional content | seeded | Real authored breadth is growing but remains below most mechanics floors. |
+| High-volume canonical regional content | seeded | Real authored breadth is growing; remaining historical mechanics-floor gaps are diagnostic only. |
 
 ### Pack v2 collections
 
@@ -364,7 +365,7 @@ spellSchools / capabilities / abilities / companions
 | Campaign recovery | playable | Field/defeat/safe-settlement recovery. |
 | Persistent companions | playable | NPC-backed recruitment/travel/combat continuity. |
 | Companion pack ownership | integrated | Current companion catalog resolves through Pack v2 without copy authority. |
-| Companion breadth | seeded | Census now counts two recruitable companions after the Slatewater Road Scout slice. |
+| Companion breadth | seeded | Census counts three recruitable companions at Data 82. |
 
 ## Economy, ecology, production, and life systems
 
@@ -377,7 +378,7 @@ spellSchools / capabilities / abilities / companions
 | Resource opportunities/recovery | playable | Defeat/world opportunities become materials through real recovery work. |
 | Ecology/species/populations | playable | Deterministic habitat/population hooks now include managed agricultural livestock/pest/pollinator niches. |
 | Gathering sources | playable | 143 current sources with place/tool/capacity/provenance; later regional tranches include fishing, hunting-backed recovery, logging, forage, mineral, wetland, alpine, coastal, old-growth, and arid-frontier sources. |
-| Production | playable | 234 current processing/crafting/cooking/salvage definitions; regional substitutes and connected preservation/fieldcraft/material chains prevent basic production dead ends without duplicating specialty resources everywhere. |
+| Production | playable | 254 current processing/crafting/cooking/salvage definitions; regional substitutes and connected preservation/fieldcraft/material chains prevent basic production dead ends without duplicating specialty resources everywhere. |
 | Ingredient/component chaining | playable | Food/textile/luxury intermediates now extend into standardized alloys, sheet/wire, hardware, tool blanks, planks/beams/handles, cordage grades, canvas/net webbing, industrial binders/abrasives, and glass batch. |
 | Luxury production depth | playable | All 14 current luxury raws feed production demand. |
 | Freshwater processing safety | playable | Raw fish/shellfish remain preparation-required; Bitterflag is explicitly toxic raw and has a detoxification chain; prepared outputs become direct-safe food with provenance. |
@@ -402,7 +403,7 @@ spellSchools / capabilities / abilities / companions
 | NPC schedule validation | integrated | Stable schedule lookup + structural validation. |
 | Player-facing NPC identity disclosure | planned | Canonical names remain internal until introduction/reference/credible visual identification links identity for the character. |
 | Contextual greeting/dialogue presentation | planned | Semantic actions with NPC/player-personality-aware prose variants; presentation RNG must not silently mutate gameplay state. |
-| Commitments | playable | 20 current persistent contracts. Data 63 adds two chained Slatewater field contracts with canonical prerequisite enforcement, provenance requirements, and ordinary accept/resolve/follow-up/reward state. |
+| Commitments | playable | 23 current persistent contracts. Data 63 adds two chained Slatewater field contracts with canonical prerequisite enforcement, provenance requirements, and ordinary accept/resolve/follow-up/reward state. |
 | Commitment capability reward seam | integrated | Optional qualified character capability instruction exists; Starfen regional contracts deliberately do not gate universal spells. |
 | Redstone Forge-Road commitments | playable | Three provenance-qualified Brasshaven orders consume real forged output. |
 | Elderwood Hunt-Timber commitments | playable | Three provenance-qualified Thornwall orders consume real Elderwood production output. |
@@ -439,35 +440,4 @@ The creature catalog clears the playable-alpha planning lower bound of 120. Mech
 
 ## Current decision boundary
 
-Phase 0.9 remains open at Product 0.9.500.2 / Data 82 / Game State 21. `0.9.200 Adventure Vertical Slices`, `0.9.300 Advanced Combat / Training`, and `0.9.400 Economy / Production Depth` are complete. `0.9.500 Quest / Social Depth` is active.
-
-Q1 permanent record:
-- `docs/QUEST_SOCIAL_0_9_500_Q1_IRONSPINE_WARDEN_TRUST.md`.
-
-Implementation freeze `702d06bd123e1f6f85eebf7f0fdb02dd7b394359` passed Check #2338 / run `33687994124` with **936/936 tests** and the full gate.
-
-**Q2 Crownfields Grange Allocation Choice & Social Consequence is selected / not started.**
-
-Q2 should reuse Maelin Rook, Hessa Vale, Perrin Bale and existing Crownfields agriculture/processing/wagon logistics. Its purpose is to freeze and prove one meaningful constrained allocation, then decide whether existing commitment + relationship authorities are sufficient or a bounded choice/exclusion outcome contract is genuinely required.
-
-The mechanics-scale gate remains NOT READY at 41/100 abilities, 3/4 companions, 23/30 quests/contracts, and 48/50 named NPCs. Q2 must not manufacture a fourth companion or census-only NPC merely to clear floors.
-
-**Combat 2.0 Packet B1 — Unified Combat Resolution is COMPLETE.**
-
-Permanent record:
-- `docs/COMBAT_2_0_B1_UNIFIED_RESOLUTION.md`.
-
-Behavioral freeze `20b7351a61f56203975e101ef04fd7311e110d9b` passed Check #1860 / run `33457301272` with **832/832 tests**, Census, Benchmark 3, and sample green.
-
-The mechanics-scale gate remains NOT READY at 41/100 abilities, 2/4 companions, 20/30 quests/contracts, and 48/50 named NPCs. B1 deliberately adds no filler ability records.
-
-**B2 — Enemy Attention Foundation is COMPLETE.** The active battle now owns durable hostile-specific attention state; `combatAttentionEngine` is stateless calculation/selection authority. Game State advances 15 -> 16; Data remains 64.
-
-**B3 — Combat Loadout Transition Foundation is COMPLETE.** `combatLoadoutEngine` is the seventh current direct timed-task owner and `activeBattle.loadoutTransition` is required current-schema authority. Game State advances 16 -> 17; Data advances 64 -> 65 for authored equipment handling.
-
-**B4 — Weapon Cadence, Ranged Action, and Minimal Kata is COMPLETE.** `weaponCadenceEngine` owns delay conversion, `weaponKataEngine` owns persisted configuration/cursor semantics, and ranged ammunition mutates only through equipment authority.
-
-**B5 — Playable Brasshaven / Redstone Combat-Training Proof is COMPLETE.** Varric's training service delegates to capability authority; the South Redstone proof composes B1–B4; Game State 18 now correctly accepts partially consumed equipped ammo stacks. `0.9.200` is complete.
-
-**0.9.300 Advanced Combat / Training is COMPLETE after Packets 1–8 plus maturity reassessment.** No Packet 9 is selected. Mutable movement/engagement geometry, LOS/pursuit/flee, passive defense/reactions, broader propagation families, stale combatant-placeholder cleanup, and remaining named spell semantics remain deferred depth. `0.9.400 Economy / Production Depth` is complete after A0-A6. `0.9.500 Quest / Social Depth` is active: Q0 and Q1 are complete and Q2 Crownfields Grange Allocation Choice & Social Consequence is selected next. World-edge, richer locality-event/UI work, optional ecology, and remaining material-culture packets remain separate explicit-selection queues.
-
+First Playable is not accepted. R1 browser/runtime baseline is selected, not started. Former Q2 and additional content expansion are deferred. The system status labels describe engine/integration evidence, not independent human play or product maturity. See [ROADMAP.md](ROADMAP.md).

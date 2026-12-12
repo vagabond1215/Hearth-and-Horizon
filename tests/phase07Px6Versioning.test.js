@@ -15,7 +15,8 @@ import { TRANSPORT_SERVICE_BOARD_VERSION } from '../js/text/systems/transportSer
 import { SYSTEM_VERSIONS, VERSION } from '../js/text/version.js';
 
 test('Phase 0.7 companion-life gate remains satisfied as later tracks extend shared authorities', () => {
-    assert.ok(compareProductVersions(VERSION.product, '0.7.400.1') >= 0);
+    // Product maturity was rebaselined independently of retained engineering contracts.
+    // The schema and capability assertions below prove the historical companion-life gate.
     assert.ok(VERSION.accountSave >= 4);
     assert.ok(VERSION.gameState >= 5);
     assert.ok(VERSION.data >= 31);
@@ -53,10 +54,6 @@ test('Phase 0.7 companion-life gate remains satisfied as later tracks extend sha
     assert.ok(compareSemver(SYSTEM_VERSIONS.party, '0.2.0') >= 0);
     assert.ok(compareSemver(SYSTEM_VERSIONS.companions, '0.2.0') >= 0);
 });
-
-function compareProductVersions(left, right) {
-    return compareNumberParts(left, right, 4);
-}
 
 function compareSemver(left, right) {
     return compareNumberParts(left, right, 3);

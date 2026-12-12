@@ -1,5 +1,7 @@
 # World Identity and Content Policy
 
+> **Maturity rebaseline (2026-12-12):** 0.1 Integrated Gameplay Prototype, First Playable not accepted. Historical phase/packet labels below record engineering evidence only. The [current roadmap](ROADMAP.md), [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) supersede all older next-work and maturity statements. No historical content target is a product promotion gate.
+
 This document is authoritative for setting identity, content provenance, naming, and the order in which new gameplay data is authored.
 
 ## Product identity

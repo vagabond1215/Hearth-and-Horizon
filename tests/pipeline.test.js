@@ -15,8 +15,8 @@ import {
 
 
 test('version manifest separates product package persistence data and scale-content versions', () => {
-    assert.equal(PRODUCT_VERSION, '0.9.500.2');
-    assert.equal(PACKAGE_VERSION, '0.9.500');
+    assert.equal(PRODUCT_VERSION, '0.1.0-prealpha');
+    assert.equal(PACKAGE_VERSION, '0.1.0-prealpha');
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
@@ -101,7 +101,7 @@ test('version manifest separates product package persistence data and scale-cont
             characterAffinity: SYSTEM_VERSIONS.characterAffinity,
         },
         {
-            versionManifest: '0.9.500.2',
+            versionManifest: '0.1.0-prealpha',
             actionResults: '0.2.0',
             performanceHarness: '0.3.0',
             lifecycleHarness: '0.13.0',

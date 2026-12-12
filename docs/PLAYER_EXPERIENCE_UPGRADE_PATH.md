@@ -1,6 +1,8 @@
 # Player Experience Upgrade Path
 
-This document records the player-facing progression proof for **Hearth & Horizon**. Historical checkpoint detail remains in git and `docs/ROADMAP.md`; exact current work and deferred sequencing live in `docs/THREAD_HANDOFF.md` and `docs/EXECUTION_PIPELINE.md`.
+> **Maturity rebaseline (2026-12-12):** 0.1 Integrated Gameplay Prototype, First Playable not accepted. Historical phase/packet labels below record engineering evidence only. The [current roadmap](ROADMAP.md), [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) supersede all older next-work and maturity statements. No historical content target is a product promotion gate.
+
+This document records historical engine/integration progression evidence for **Hearth & Horizon**. Historical checkpoint detail remains in git and `docs/ROADMAP.md`; exact current work and deferred sequencing live in `docs/THREAD_HANDOFF.md` and `docs/EXECUTION_PIPELINE.md`.
 
 ## Player promise
 

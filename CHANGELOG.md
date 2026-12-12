@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-prealpha — Integrated Gameplay Prototype (2026-12-12)
+
+- Adopted maturity-based product versioning; previous 0.9.500.2 is an immutable historical engineering checkpoint, not a release-readiness claim.
+- Account Save 5, Game State 21, Data 82, Benchmark 3 and gameplay behavior are unchanged. Existing system revisions remain; the manifest label follows product version.
+- Replaced forward phase plan with player-evidence gates; R1 baseline selected, Crownfields Q2 and other breadth deferred. First Playable not accepted.
+- Historical entries below use the former numbering scheme. New validation must be observed on the exact rebaseline commit.
+
 ## 0.9.300.8 — Martial Structured Resolution Breadth
 
 - Migrated exactly three existing executable martial techniques—Guarded Cut, Barkboar Brace, and Thicket Feint—from raw fixed damage to the shared physical combat-resolution contract without adding abilities or capabilities.

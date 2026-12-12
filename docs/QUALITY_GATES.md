@@ -1,13 +1,19 @@
 # Quality Gates
 
+> **Maturity rebaseline (2026-12-12):** 0.1 Integrated Gameplay Prototype, First Playable not accepted. Historical phase/packet labels below record engineering evidence only. The [current roadmap](ROADMAP.md), [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) supersede all older next-work and maturity statements. No historical content target is a product promotion gate.
+
 These repository-level gates supplement the current handoff, execution pipeline, and focused design authorities.
+
+## Product acceptance
+
+Technical Check is necessary but not sufficient for phase advancement. Apply the evidence ladder, fresh-profile browser restrictions, blocker definitions and independent play criteria in [ROADMAP.md](ROADMAP.md). Historical packet gates below remain regression evidence, not current assignments.
 
 ## Before implementation
 
 - Refresh `main`, PR state, `docs/THREAD_HANDOFF.md`, and `docs/EXECUTION_PIPELINE.md`.
 - Identify the authoritative state/data owner and production caller for the requested behavior.
 - Read `docs/PERFORMANCE_BUDGET.md` and `docs/RESOURCE_LIFECYCLE.md` for performance/lifecycle-sensitive work.
-- For Phase 0.9 content work, prove the relevant catalog/Pack v2 ownership and validation path exists **before** high-volume authoring or import.
+- For content work, prove the relevant catalog/Pack v2 ownership and validation path exists **before** high-volume authoring or import.
 - A roadmap packet is not authorization for later packets.
 
 ## Validation entry points
@@ -37,13 +43,12 @@ Census execution is a CI contract; census **target completion is not**. A mechan
 ## Current baseline
 
 ```text
-Product:       0.9.300.8
-Package:       0.9.300
+Product:       0.1.0-prealpha
+Package:       0.1.0-prealpha
 Account Save:  5
 Game State:    21
-Data:          75
+Data:          82
 Benchmark:     3
-Codename:      Martial Structured Resolution Breadth
 ```
 
 The Data 45 ecology/geography audit passed hosted Check #1266 / run `33188833540` with **728/728 tests**, Content Census, Benchmark 3, and Benchmark Sample. Check #1267 / run `33189086957` also passed after the final reciprocal Crownward forest-gate repair; PR #390 later merged and its post-merge main gate remained green.

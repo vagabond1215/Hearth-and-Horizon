@@ -7,6 +7,10 @@
 
 This file defines repository-level operating rules for ChatGPT/Codex-style implementation agents. It is intentionally short enough to be read before work begins and authoritative for **how long an autonomous repository session may continue**.
 
+## Product maturity rebaseline (2026-12-12)
+
+The product is 0.1 Integrated Prototype / pre-alpha; former 0.9 engineering labels are historical evidence, not maturity. `docs/ROADMAP.md` owns forward phase acceptance; `docs/EXECUTION_PIPELINE.md` and `docs/THREAD_HANDOFF.md` own current work. First Playable is not accepted. Require actual fresh-profile browser and independent human evidence for phase promotion; direct engine calls, state injection and green CI alone do not qualify. User approval is required for promotion. Historic content targets are diagnostic only. Do not resume Q2 or other old queues without new selection.
+
 ## Required read order
 
 Before implementing anything substantial:
@@ -16,7 +20,7 @@ Before implementing anything substantial:
 3. `docs/EXECUTION_PIPELINE.md` — durable active/next/deferred progression queue and thread-restart protocol.
 4. `docs/DEVELOPMENT_DIRECTION.md` — authoritative design north star.
 5. `docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md` — original-world/content policy and scale targets.
-6. `docs/ROADMAP.md` — phase and feature-track progression.
+6. `docs/ROADMAP.md` — player-facing maturity phases and acceptance gates.
 7. `docs/VERSIONING_AND_RELEASE_ROADMAP.md` — version protocol.
 8. Relevant architecture/runtime files for the active bounded work only.
 
@@ -34,7 +38,7 @@ For implementation work, use these durable quality authorities when relevant to 
 
 Repository evidence beats conversation memory. Do not claim tests, benchmarks, browser checks, heap/leak checks, census results, or other executable validation ran unless they actually ran in a capable environment. Use the least-powerful safe tool that can complete and validate the bounded request; documentation or connector evidence is not a substitute for a repository-capable execution surface when correctness depends on runtime commands.
 
-For content-heavy work, `npm run census` is the progression indicator for repository planning-scale categories. A content target being incomplete is a roadmap fact, not a CI failure.
+For content-heavy work, `npm run census` is the progression indicator for repository planning-scale categories. Content targets are diagnostic planning inputs, not a CI failure or maturity gate.
 
 ## Default Git workflow: work on `main`
 
@@ -56,7 +60,7 @@ Hearth & Horizon is not production-ready and old local saves are **not** a desig
 - Breaking Game State, Account Save, or authored-data changes are acceptable when they materially simplify or standardize the current design. Bump the relevant schema/version contract and update tests/docs deliberately.
 - Add a migration only when the user explicitly requires compatibility or when the migration is independently useful and does not complicate the canonical model.
 - Existing migrations and compatibility adapters may remain until a bounded cleanup, but do not extend them reflexively.
-- Existing plans defer a supported-save compatibility promise until Phase 0.9 release transition unless a future work order explicitly changes that policy.
+- Existing plans defer a supported-save compatibility promise until an explicitly selected supported-save transition (planned for Beta) unless a future work order explicitly changes that policy.
 - This policy does **not** relax deterministic behavior, validation, provenance, exactly-once ownership, content originality, or test discipline.
 
 ## Scope preservation
@@ -155,4 +159,4 @@ These are condensed reminders; the authoritative detail remains in the docs abov
 - Disciplines/jobs are not magical identity transformations. The character remains one person; learned capabilities persist. Actual capability use is constrained by learned skill, proficiency, equipment/tool requirements, resources, preparation, status, and context.
 - High-volume content generation follows stable original-world IDs, content-pack architecture, provenance/source-sink rules, and validation. Do not mass-produce content on top of transitional legacy nomenclature.
 - Prefer bounded, coherent current-model refactors over compatibility scaffolding or unbounded rewrites; pre-alpha save breakage is acceptable when it materially improves the canonical design.
-- Follow the repository version protocol and milestone gates; do not advance product versions merely because incidental work was performed.
+- Follow the repository version protocol and player-evidence milestone gates; do not advance product maturity merely because engineering work was completed.
