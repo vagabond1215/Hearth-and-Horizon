@@ -36,6 +36,16 @@ const metrics = async name => {
 function diagnostic(kind, message) {
     report.diagnostics.push({ kind, message: String(message).slice(0, 600) });
 }
+function attachDiagnostics(page) {
+    page.on('pageerror', error => diagnostic('page error', error.message));
+    page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) diagnostic('console ' + msg.type(), msg.text()); });
+    page.on('requestfailed', req => diagnostic('request failed', req.url() + ' ' + req.failure()?.errorText));
+    page.on('response', response => {
+        if (response.url().startsWith(origin) && response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
+            diagnostic('HTTP error', response.status() + ' ' + response.url());
+        }
+    });
+}
 try {
     await checkpoint('runtime', async () => {
         assert.ok(Number(process.versions.node.split('.')[0]) >= 24, 'Node 24+ required');
@@ -68,14 +78,7 @@ try {
     context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     page = await context.newPage();
     page.setDefaultTimeout(12000);
-    page.on('pageerror', error => diagnostic('page error', error.message));
-    page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) diagnostic('console ' + msg.type(), msg.text()); });
-    page.on('requestfailed', req => diagnostic('request failed', req.url() + ' ' + req.failure()?.errorText));
-    page.on('response', response => {
-        if (response.url().startsWith(origin) && response.status() >= 400 && !response.url().endsWith('/favicon.ico')) {
-            diagnostic('HTTP error', response.status() + ' ' + response.url());
-        }
-    });
+    attachDiagnostics(page);
     await checkpoint('fresh landing', async () => {
         await page.goto(origin, { waitUntil: 'load' });
         await visible(screen('menu'));
@@ -135,8 +138,8 @@ try {
         assert.ok(report.storageKeys.includes('hearthHorizonAccountSession'));
         await page.close();
         page = await context.newPage();
-        page.on('pageerror', error => diagnostic('page error', error.message));
-        page.on('console', msg => { if (['error', 'warning'].includes(msg.type())) diagnostic('console ' + msg.type(), msg.text()); });
+        page.setDefaultTimeout(12000);
+        attachDiagnostics(page);
         await page.goto(origin, { waitUntil: 'load' });
         await visible(screen('game'));
         await visible(page.locator('.status-panel').getByRole('heading', { name: 'R1 Wayfarer', exact: true }));

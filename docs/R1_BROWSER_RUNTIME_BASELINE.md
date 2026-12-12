@@ -28,3 +28,6 @@ On non-Linux platforms omit --with-deps if platform prerequisites are already in
 
 ## Evidence ledger
 Pre-implementation checkpoint 5585b6e73aabbb61eee486e9d8406dec82567051: Check 49027345193 PASS (937/937 tests, audit/census/benchmark/sample), Pages 49027343716 PASS. Mechanics-scale gate remains NOT READY; informational only. Exact R1 implementation Check/browser workflow evidence must be obtained after commit. A green smoke is not a full gameplay loop, human playtest, or First Playable gate. If required smoke fails, reproduce and repair only launch/profile/shell continuity blockers in this bounded unit, or record blocker and stop; narrow layout observations enter R3/R4. 
+
+### Infrastructure retry
+Run 49029639114 was BLOCKED before browser startup: ubuntu-latest resolved to Ubuntu 26.04, unsupported by pinned Playwright 1.56.1. The browser job now pins Ubuntu 24.04; no application failure was observed on the initial attempt. Retest on exact corrective head required.
