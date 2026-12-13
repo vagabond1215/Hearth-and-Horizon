@@ -20,6 +20,10 @@ import { decoratePlayerDangerRecoveryModel } from './playerDangerRecoveryEngine.
 import { hasInteractedWithPoi } from './localKnowledgeEngine.js';
 import { createKnownPoiAccessAction, createTransitionStep } from './playerOpportunityEngine.js';
 import { checkProductionRequirements } from './productionEngine.js';
+import { listPopulationEncounterOptions } from './populationEncounterEngine.js';
+import { listResourceOpportunities, RESOURCE_OPPORTUNITY_STATUSES, RESOURCE_RECOVERY_STATUSES } from './resourceOpportunityEngine.js';
+import { checkCharacterResourceRecovery } from './resourceRecoveryWorkAdapter.js';
+import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { findTravelRoute } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 
@@ -305,7 +309,25 @@ function createForesterManufacturingOpportunity(state, definition, offerPlace, i
                 check.ok ? action(`gather-${source.id}`, `${capitalize(source.action)} · ${source.name}`, 'gathering.start',
                     { sourceId: source.id, quantity: needed }) : null, check.ok ? [] : check.blockers);
         }
-        return result('Hunt Elderwood Barkboar and recover hides with the existing field recovery action. Hare hides do not satisfy this recipe. Rest and re-equip for combat as needed.', 'available');
+        const carcass = listResourceOpportunities(state, { placeId: field.id, status: RESOURCE_OPPORTUNITY_STATUSES.AVAILABLE })
+            .filter((record) => record.outputs.some((output) => output.itemId === 'item-elderwood-barkboar-hide' && output.recoveryAction === 'skin'))
+            .find((record) => record.actions.some((entry) => entry.id === 'skin' && entry.status !== RESOURCE_RECOVERY_STATUSES.COMPLETED));
+        if (carcass) {
+            const skin = carcass.actions.find((entry) => entry.id === 'skin');
+            if (skin.status === RESOURCE_RECOVERY_STATUSES.ACTIVE) return result('Finish skinning the Barkboar.', 'active',
+                action('finish-barkboar-skin', 'Finish · Skin Barkboar', 'activity.advanceToCompletion'));
+            const check = checkCharacterResourceRecovery(state, carcass.id, skin.id);
+            return result('Recover the Barkboar hide with a suitable cutting tool.', check.ok ? 'ready' : 'blocked',
+                check.ok ? action('skin-barkboar', 'Skin · Elderwood Barkboar', 'resource.recovery.start', { opportunityId: carcass.id, actionId: skin.id }) : null,
+                check.ok ? [] : [check.display?.text ?? check.reason ?? 'Skinning requirements are not met.']);
+        }
+        const busy = getBlockingHandsOnTask(state);
+        if (busy) return result('Finish your current activity before hunting.', 'blocked', null, [busy.label]);
+        if ((Number(state.player?.resources?.hp) || 0) <= 0) return result('Recover from defeat before hunting again.', 'blocked');
+        const quarry = listPopulationEncounterOptions(state).find((entry) => entry.populationId === 'population-west-elderwood-barkboars');
+        if (!quarry) return result('Barkboar sign is scarce right now. Allow the local population to recover or return later.', 'available');
+        return result('Hunt Elderwood Barkboar for the remaining hides. Equip combat gear first; skin the carcass with a cutting tool after victory. Hare hides do not satisfy this recipe.', 'ready',
+            action('hunt-barkboar', 'Hunt · Elderwood Barkboar', 'population.encounter', { populationId: quarry.populationId }));
     }
     const recipe = processes[0] ?? gloves;
     const check = checkProductionRequirements(state, recipe);

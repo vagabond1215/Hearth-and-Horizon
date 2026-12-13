@@ -4,6 +4,7 @@ import {
 } from '../data/ecologyRegistry.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { startEncounter } from './combatActionEngine.js';
+import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { getPopulationAvailability } from './ecologyEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 
@@ -48,6 +49,11 @@ export function startPopulationEncounter(state, query, options = {}) {
     if (state.activeBattle?.phase === 'active') {
         return failure('population-encounter.battle-active', {}, 'You cannot track another animal while already in battle.');
     }
+
+    if (state.travel?.active) return failure('population-encounter.travel-active', {}, 'Finish the current journey before hunting.');
+    if ((Number(state.player?.resources?.hp) || 0) <= 0) return failure('population-encounter.incapacitated', {}, 'Recover from defeat before hunting.');
+    const busy = getBlockingHandsOnTask(state);
+    if (busy) return failure('population-encounter.work-active', {}, `${busy.label} is already in progress.`);
 
     const population = resolvePopulationQuery(state, query);
     if (!population) {

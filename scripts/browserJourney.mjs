@@ -5,6 +5,7 @@ export const THORNWALL_STEPS = [
     'post-save field encounter', 'post-victory equipment and harvesting', 'field health recovery',
     'gather resin and return', 'supplier commitment', 'post-combat save and reopen',
     'merchant purchase and sale', 'trade save and reopen',
+    'glove field materials', 'glove Barkboar hunting', 'glove tannery production', 'glove delivery and reopen',
 ];
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
@@ -228,6 +229,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (thornwall) {
             const supplier = () => cards().filter({ hasText: /Find Nessa Woodmere|Nessa Woodmere is a known local supplier/ });
             const gloves = () => cards().filter({ hasText: 'Grip for the Resin Crews' });
+            async function assertAcceptedGloves() {
+                const card = gloves();
+                if (await card.count() !== 1 || await card.getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() || !(await card.innerText()).match(/commitment · (active|ready|available|blocked)/i)) throw new Error('Gloves commission not retained as accepted and unfinished');
+                const details = card.locator('details');
+                if (await details.count() === 1 && await details.getAttribute('open') === null) await details.locator('summary').click();
+                if (!(await card.innerText()).includes('Commitment accepted')) throw new Error('Gloves acceptance requirement missing');
+            }
             await stage('post-save field encounter', async () => {
                 await equip('Leather Vest');
                 await equip('Bronze Sword');
@@ -276,7 +284,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await click(button);
                 }
                 await action(gloves(), /^Accept · Grip for the Resin Crews$/);
-                if (!(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Gloves commitment not accepted');
+                await assertAcceptedGloves();
             });
             await stage('post-combat save and reopen', async () => {
                 await view('Craft');
@@ -294,7 +302,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const character = await page.locator('.primary-view').innerText();
                 if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
                 await view('Journal');
-                if (!(await contract().innerText()).match(/credited|remembered/i) || !(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Commitment continuity did not persist after combat');
+                if (!(await contract().innerText()).match(/credited|remembered/i)) throw new Error('Sweetroot commitment continuity did not persist after combat');
+                await assertAcceptedGloves();
             });
             let tradeWallet = null;
             const tradeSection = () => page.locator('.primary-view section[aria-labelledby="craft-trade-heading"]');
@@ -331,7 +340,91 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await view('Craft');
                 if (await wallet() !== tradeWallet) throw new Error('Settlement wallet inconsistent after trade reload');
                 await view('Journal');
-                if (!(await contract().innerText()).match(/credited|remembered/i) || !(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Commitment continuity did not persist after trading');
+                if (!(await contract().innerText()).match(/credited|remembered/i)) throw new Error('Sweetroot commitment continuity did not persist after trading');
+                await assertAcceptedGloves();
+            });
+
+            await stage('glove field materials', async () => {
+                await view('Journal');
+                const leave = context().getByRole('button', { name: 'Leave', exact: true });
+                if (await leave.count() === 1) await click(leave);
+                await travelTo(destination, gloves);
+                for (const source of ['Amber Resin Grove', 'Duskcap Ring']) {
+                    await action(gloves(), new RegExp('^Forage · ' + source + ' = report.journey.actions.length;
+    }
+}
+, 'i'));
+                    await click(context().getByRole('button', { name: /^Finish ·/ }));
+                }
+                await view('Character');
+                if (!/Amber Resin/i.test(await page.locator('.primary-view').innerText()) || !/Duskcap/i.test(await page.locator('.primary-view').innerText())) throw new Error('Glove field ingredients not visible');
+            });
+            await stage('glove Barkboar hunting', async () => {
+                await view('Journal');
+                for (let attempt = 0; attempt < 8; attempt++) {
+                    if (await gloves().getByRole('button', { name: /^(Travel|Return|Go to).*Thornwall/i }).count() === 1) return;
+                    await equip('Bronze Sword');
+                    await view('Journal');
+                    // Ordinary field recovery is deliberate and costs simulation time.
+                    for (let rest = 0; rest < 5; rest++) {
+                        const health = await hp();
+                        if (health.current >= health.max) break;
+                        const recover = byCategory('recovery').getByRole('button', { name: /^Catch your breath$/i });
+                        if (await recover.count() !== 1) break;
+                        await click(recover);
+                        await click(context().getByRole('button', { name: /^Finish ·/ }));
+                    }
+                    await action(gloves(), /^Hunt · Elderwood Barkboar$/i);
+                    const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
+                    if (await attack().count() !== 1) throw new Error('Barkboar hunt did not expose Attack');
+                    for (let i = 0; i < 80 && await attack().count() === 1; i++) {
+                        await click(attack());
+                        const wait = context().getByRole('button', { name: 'Wait · 3s', exact: true });
+                        if (await wait.count() === 1) await click(wait);
+                    }
+                    if (await attack().count() || (await hp()).current <= 0) throw new Error('Barkboar hunt not won in ordinary combat');
+                    await equip('Field Knife');
+                    await view('Journal');
+                    await action(gloves(), /^Skin · Elderwood Barkboar$/i);
+                    await click(context().getByRole('button', { name: /^Finish ·/ }));
+                }
+                if (await gloves().getByRole('button', { name: /^(Travel|Return|Go to).*Thornwall/i }).count() !== 1) throw new Error('Two Barkboar hides not acquired within eight honest hunt attempts');
+            });
+            await stage('glove tannery production', async () => {
+                await travelTo(home, gloves);
+                await view('Journal');
+                for (let i = 0; i < 12; i++) {
+                    if (await gloves().getByRole('button', { name: /^Deliver · Grip for the Resin Crews$/ }).count() === 1) break;
+                    const finish = context().getByRole('button', { name: /^Finish ·/ });
+                    const enter = context().getByRole('button', { name: /^Enter · Edrin Bale$/i });
+                    if (await finish.count() === 1) await click(finish);
+                    else if (await enter.count() === 1) await click(enter);
+                    else {
+                        const next = gloves().getByRole('button');
+                        if (await next.count() !== 1) throw new Error('No unique glove workshop action');
+                        await click(next);
+                    }
+                    if (i === 11) throw new Error('Glove production action budget exhausted');
+                }
+                await view('Character');
+                if (!/Forester Grip Gloves/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted gloves not visible');
+            });
+            await stage('glove delivery and reopen', async () => {
+                await view('Journal');
+                const leave = context().getByRole('button', { name: 'Leave', exact: true });
+                if (await leave.count() === 1) await click(leave);
+                await view('Craft');
+                const before = await wallet();
+                await view('Journal');
+                await action(gloves(), /^Deliver · Grip for the Resin Crews$/);
+                if (!(await gloves().innerText()).match(/credited|remembered/i)) throw new Error('Gloves delivery not credited');
+                await view('Craft');
+                if (await wallet() !== before + 68) throw new Error('Glove commission reward incorrect');
+                await saveAndReopen();
+                await view('Journal');
+                if (!(await gloves().innerText()).match(/credited|remembered/i)) throw new Error('Glove credit missing after reopen');
+                await view('Craft');
+                if (await wallet() !== before + 68) throw new Error('Glove reward missing after reopen');
             });
         }
     } finally {

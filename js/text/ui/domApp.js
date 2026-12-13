@@ -39,6 +39,7 @@ import {
     visitLocalityPoi,
 } from '../systems/localityEngine.js';
 import { claimOriginStarterKit } from '../systems/playerExperienceEngine.js';
+import { startPopulationEncounter } from '../systems/populationEncounterEngine.js';
 import { claimProductionOutputs, startProductionWork } from '../systems/productionEngine.js';
 import { startCharacterResourceRecovery } from '../systems/resourceRecoveryWorkAdapter.js';
 import { buyFromCurrentShopAction, sellToCurrentShopAction } from '../systems/shopEngine.js';
@@ -76,6 +77,7 @@ const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'shop.sell',
     'activity.advanceToCompletion',
     'combat.encounter',
+    'population.encounter',
     'combat.attack',
     'combat.ranged',
     'combat.wait',
@@ -236,6 +238,9 @@ export function createDomApp({ host }) {
                     ? startEncounter(state, payload.enemyId, { source: 'player-opportunity' })
                     : { ok: false, message: 'That field threat is not present in the current place.' };
             }
+            recordGameplayFeedback(result);
+        } else if (intent === 'population.encounter') {
+            result = startPopulationEncounter(state, payload.populationId);
             recordGameplayFeedback(result);
         } else if (intent === 'combat.attack') {
             const message = performPlayerAttack(state, payload.targetId);
