@@ -4,24 +4,26 @@
 
 ## Checkpoint
 
-Updated 2026-12-13; exact validated runtime `2ad0add7ff413eb7977ce85bbcc87ee742d9377a`. Documentation-only closeout follows; refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; T2c implementation, exact CI pending. Prior validated runtime `2ad0add7ff413eb7977ce85bbcc87ee742d9377a`.  refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          85
+Data:          86
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED. T2b garment classification Data 85; no save, benchmark or product change.
+First Playable NOT ACCEPTED. T2c composite/woodwork classification Data 86; no save, benchmark or product change.
 
 ## Current assignment
 
-**COMPLETE: T2b lot-aware production and basic leather garment classification (E2, QA-assisted browser).** T2a unassisted market path remains verified; personal Barkboar hunt defeat retained. T2c next selectable bounded Elderwood composite/woodwork tranche; T3/T4/C1 deferred.
+**ACTIVE: T2c composite woodwork and mantle. COMPLETE: T2b lot-aware production and basic leather garment classification (E2, QA-assisted browser).** T2a unassisted market path remains verified; personal Barkboar hunt defeat retained. T2c selected; T3/T4/C1 deferred.
 
 ## Validation
+
+Starting 6e9e85d Check 49178493959 PASS, R1 49178493950 PASS, R2 49178493949 FAIL (retained hunt). T2c exact CI pending; see [T2c ledger](T2C_ELDERWOOD_COMPOSITE.md).
 
 Starting b53bb52 Check 49176192998 PASS, R1 49176193040 PASS, R2 49176193020 FAIL (retained hunt). T2b runtime f21cf41 and focused/QA tests 2ad0add. Exact [Check 49178139087](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139087) PASS 965/965; audit/census/benchmark/sample PASS. [R1 49178139135](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139135) PASS; [R2 49178139109](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139109) overall FAIL solely retained personal hunt. Brasshaven PASS artifact 16702269849; natural hunt FAIL 16703520396; DEV1 QA PASS artifact 16702604863 including 21/21 gameplay + 7 setup and `t2bGarments` PASS (raw grants only; 3 separate tanning jobs, 2 binding jobs, vest and trousers, save/reopen). T2a normal trade PASS artifact 16702429237; actual 20 gil surplus sale, 40 hide purchase, 0 post-purchase, 68 delivered reward, zero interventions. Three focused T2b tests PASS incl atomic shortages/duplicate removal, partial lots, actual per-lot ancestry after active work save/reopen, inaccessible storage and facility/tool rejection. Existing A5 equip/stat/persistence regression passes. No full unassisted garment procurement E3 or E4. Hosted validation only. See [T2b ledger](T2B_LEATHER_GARMENTS.md).
 
@@ -62,7 +64,7 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Next bounded action
 
-On explicit continuation refresh exact main/CI, select T2c bounded Elderwood composite and woodwork chain: inspect resin-board, resin-pitch, trail repair bundle, Hunter's Timber Bracer and Waywarden Weather Mantle definitions and their source/sink/commission dependencies, portable tools and existing Crownward/Oldbough/Headwater facility authorities. Classify only coherent supported operations with appropriate distinct capabilities and documented grade assumptions; decide mantle placement from actual mixed material inputs, not generic stitching or invented tool prerequisites. Preserve current recipe quantities, proficiency gains, work time, economic/provenance routes and lot-aware consumption. Validate actual workshop approach and chain via focused E2 and relevant normal or explicitly QA browser evidence, keep T2a/T2b regressions. If blocked document exact issue; no mass conversion or T3/T4/C1.
+Refresh exact main/CI; validate five classified operations and actual multi-workshop chain, test facility mismatch, existing commission delivery, provenance and save; preserve previous E3 and QA regression. No T3/T4/C1 or broader conversion.
 
 ## Continuity and durable design
 

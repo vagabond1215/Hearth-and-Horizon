@@ -66,5 +66,5 @@ test('T2a installed tanning capability does not imply stitching; regional grades
     assert.equal(facilityMatchesOperation(riverworks, getProductionTradeOperation(recipes[1])), true);
     assert.equal(facilityMatchesOperation(riverworks, getProductionTradeOperation(recipes[2])), false);
     assert.equal(facilityMatchesOperation(getPoiFacility(tannery), getProductionTradeOperation(recipes[2])), true);
-    assert.equal(getProductionTradeOperation('craft-elderwood-waywarden-mantle').classification, 'unclassified');
+    assert.equal(getProductionTradeOperation('craft-elderwood-waywarden-mantle').focusId, 'weatherproof-gear');
 });

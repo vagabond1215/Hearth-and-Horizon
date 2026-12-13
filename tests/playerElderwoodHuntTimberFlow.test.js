@@ -18,8 +18,8 @@ import { createCommandRouter } from '../js/text/commandRouter.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
-import { exploreLocality, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
-import { referencePoi, getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
+import { exploreLocality, enterLocalityPoi, leaveLocalityPoi, moveWithinLocality } from '../js/text/systems/localityEngine.js';
+import { referencePoi, getPoiKnowledge, recordConnectorExposure } from '../js/text/systems/localKnowledgeEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { activateAbility } from '../js/text/systems/abilityEngine.js';
 import { grantCapability } from '../js/text/systems/capabilityEngine.js';
@@ -49,12 +49,22 @@ function addItem(state, item, quantity = 1) {
     assert.equal(added.ok, true, added.reason);
 }
 
+function crossDistrict(state, destination) {
+    if (state.activePoiId) assert.equal(leaveLocalityPoi(state).ok, true);
+    if (state.currentPlaceId === destination) return;
+    // E2 fixture: known district connection, actual crossing uses locality time.
+    recordConnectorExposure(state, state.currentPlaceId + '->' + destination, { points: 5, learnedDestinationName: true });
+    const crossed = moveWithinLocality(state, destination);
+    assert.equal(crossed.ok, true, crossed.display?.text);
+}
 function completeWork(state, processId, stationTag) {
-    if (['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves'].includes(processId) && state.activePoiId !== 'poi-sandoria-s-faulpie') {
-        if (state.activePoiId) assert.equal(leaveLocalityPoi(state).ok, true);
-        referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true }); // fixture: known lead, not access
-        assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
-        assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
+    const poiId = stationTag === 'woodshop' ? 'poi-sandoria-n-cheupirudaux' : 'poi-sandoria-s-faulpie';
+    const destination = stationTag === 'woodshop' ? 'thornwall-crownward' : 'thornwall-southgate';
+    if (state.activePoiId !== poiId) {
+        crossDistrict(state, destination);
+        referencePoi(state, poiId, { learnedName: true });
+        assert.equal(exploreLocality(state, { targetPoiId: poiId }).ok, true);
+        assert.equal(enterLocalityPoi(state, poiId).ok, true);
     }
     const started = startProductionWork(state, processId, { stationTags: [stationTag] });
     assert.equal(started.ok, true, started.display?.text ?? started.code);
@@ -138,6 +148,7 @@ test('Barkboar recovery and forest gathering become provenance-bearing field gea
     assert.ok(bundles.provenance[0].data.inputSources.some((entry) => entry.itemId === 'item-elderwood-hide-binding'));
     assert.ok(getProductionItem('item-elderwood-forester-gloves').sinks.some((sink) => sink.type === 'equipment'));
 
+    crossDistrict(state, 'thornwall-southgate');
     const oren = getNpcScheduleStatus(state, 'npc-thornwall-oren-vale');
     assert.equal(oren.scheduled, true);
     assert.equal(oren.available, true);
