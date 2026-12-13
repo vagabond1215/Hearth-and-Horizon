@@ -126,7 +126,8 @@ test('new regional source participates in timed gathering and preserves source p
 
 test('regional hunting body recovery restores production sinks and can feed canonical crafting', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
-    state.currentPlaceId = 'west-elderwood';
+    assert.equal(startTravel(state, 'west-elderwood').ok, true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     const barkboar = createSeedEnemies().find((enemy) => enemy.id === 'enemy-elderwood-barkboar');
     assert.ok(barkboar);
     add(state, getEquipmentCatalogEntry('field-knife'));

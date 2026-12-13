@@ -456,7 +456,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     }
                     await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
                     const beforeSales = await wallet();
-                    for (let i = 0; i < 4; i++) await click(tradeSection().getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }));
+                    for (let i = 0; i < 4; i++) {
+                        // Distinct harvest timestamps preserve distinct provenance stacks; sell one displayed lot at a time.
+                        const lots = tradeSection().getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true });
+                        if (await lots.count() < 2) throw new Error('No surplus resin lot to sell while retaining one for production');
+                        await click(lots.first());
+                    }
                     const beforePurchase = await wallet();
                     if (beforePurchase !== beforeSales + 20 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');
                     for (let i = 0; i < 2; i++) await click(tradeSection().getByRole('button', { name: 'Buy · Barkboar Hide', exact: true }));
