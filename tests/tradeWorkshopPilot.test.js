@@ -53,7 +53,7 @@ test('T1 classifications reference existing recipe, facility and project authori
     assert.equal(getProductionTradeOperation('process-material-silver-ingot').branchId, 'smelting');
     assert.equal(getProductionTradeOperation('process-ironspine-polished-cloud-quartz').branchId, 'gemcutting');
     assert.equal(getProductionTradeOperation('craft-material-oak-plank').branchId, 'timberworking');
-    assert.equal(getProductionTradeOperation('craft-elderwood-forester-gloves').classification, 'unclassified');
+    assert.equal(getProductionTradeOperation('craft-elderwood-forester-gloves').tradeId, 'leatherworking');
     assert.equal(getProjectTradeOperation('home.infrastructure.joiners-workbench').tradeId, 'building');
     assert.equal(getProjectTradeOperation('home.infrastructure.joiners-workbench').owner, 'project');
     assert.equal(getProjectTradeOperation('home.infrastructure.field-satchel').classification, 'unclassified');

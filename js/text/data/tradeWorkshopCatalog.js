@@ -3,7 +3,7 @@
 import { getPointOfInterest } from './pointsOfInterest.js';
 import { getFurniture } from './homeFurnishings.js';
 
-export const TRADE_WORKSHOP_CATALOG_VERSION = 1;
+export const TRADE_WORKSHOP_CATALOG_VERSION = 2;
 const freeze = value => {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
         Object.values(value).forEach(freeze);
@@ -16,6 +16,7 @@ export const TRADE_DEFINITIONS = freeze({
     smithing: { name: 'Smithing', family: 'manufacturing', practitioner: 'Smith', branches: { smelting: 'Smelting' }, focuses: { 'silver-refining': 'Silver refining' } },
     jewelcraft: { name: 'Jewelcraft', family: 'manufacturing', practitioner: 'Jeweler', branches: { gemcutting: 'Gemcutting' }, focuses: { 'gem-setting': 'Gem setting' } },
     carpentry: { name: 'Carpentry', family: 'manufacturing', practitioner: 'Carpenter', branches: { timberworking: 'Timberworking' }, focuses: { joinery: 'Joinery' } },
+    leatherworking: { name: 'Leatherworking', family: 'manufacturing', practitioner: 'Leatherworker', branches: { tanning: 'Tanning' }, focuses: { 'hide-binding': 'Hide binding', 'field-gear': 'Field gear' } },
     building: { name: 'Building', family: 'development', practitioner: 'Builder', branches: { surveying: 'Surveying', 'site-preparation': 'Site preparation' }, focuses: { residential: 'Residential' } },
 });
 
@@ -27,6 +28,9 @@ export const FACILITY_CAPABILITIES = freeze({
     'precision-setting': { name: 'Precision setting', tradeIds: ['jewelcraft'] },
     'stone-polishing': { name: 'Stone polishing', tradeIds: ['jewelcraft'] },
     'timber-shaping': { name: 'Timber shaping', tradeIds: ['carpentry'] },
+    'hide-curing': { name: 'Hide curing', tradeIds: ['leatherworking'] },
+    'tanning-vats': { name: 'Tanning vats', tradeIds: ['leatherworking'] },
+    'leather-stitching': { name: 'Leather stitching', tradeIds: ['leatherworking'] },
 });
 
 function operation(tradeId, branchId, focusId, proficiencyId, minGrade, capabilityIds) {
@@ -39,6 +43,9 @@ export const PILOT_PRODUCTION_OPERATIONS = freeze({
     'process-ironspine-polished-cloud-quartz': operation('jewelcraft', 'gemcutting', null, 'crafting', 2, ['stone-polishing']),
     'craft-material-oak-plank': operation('carpentry', 'timberworking', null, 'crafting', 2, ['timber-shaping']),
     'craft-material-maple-fine-board': operation('carpentry', 'timberworking', null, 'crafting', 3, ['timber-shaping']),
+    'craft-elderwood-hide-binding': operation('leatherworking', 'tanning', 'hide-binding', 'crafting', 2, ['hide-curing']),
+    'process-elderwood-tanned-hide': operation('leatherworking', 'tanning', null, 'crafting', 2, ['tanning-vats']),
+    'craft-elderwood-forester-gloves': operation('leatherworking', null, 'field-gear', 'crafting', 2, ['leather-stitching']),
 });
 const UNCLASSIFIED = Object.freeze({ classification: 'unclassified' });
 export function getProductionTradeOperation(processId) {
@@ -64,7 +71,8 @@ export const POI_FACILITIES = freeze({
     'poi-metalworks-cid': facility('facility-foundry-hall-metallurgy', 'Foundry Hall Metallurgy Works', 3, ['metal-heating-shaping', 'crucible-melting', 'controlled-refining']),
     'poi-sandoria-n-cheupirudaux': facility('facility-crownward-woodshop', 'Crownward Woodshop', 3, ['timber-shaping']),
     'poi-oldbough-workyard': facility('facility-oldbough-workyard', 'Oldbough Workyard', 2, ['timber-shaping']),
-    'poi-headwater-riverworks-yard': facility('facility-headwater-riverworks', 'Headwater Riverworks Yard', 2, ['timber-shaping']),
+    'poi-headwater-riverworks-yard': facility('facility-headwater-riverworks', 'Headwater Riverworks Yard', 2, ['timber-shaping', 'hide-curing', 'tanning-vats']),
+    'poi-sandoria-s-faulpie': facility('facility-southgate-tannery', 'Southgate Tannery', 2, ['hide-curing', 'tanning-vats', 'leather-stitching']),
     'poi-lantern-sump-lampworks': facility('facility-lantern-sump-lap-bench', 'Lantern Sump Polishing Bench', 2, ['stone-polishing']),
     'poi-ironspine-common-hearth': facility('facility-ironspine-survey-bench', 'Ironspine Common Repair Bench', 2, ['stone-polishing']),
 });

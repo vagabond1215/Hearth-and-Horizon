@@ -50,6 +50,11 @@ function addItem(state, item, quantity = 1) {
 }
 
 function completeWork(state, processId, stationTag) {
+    if (['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves'].includes(processId) && state.activePoiId !== 'poi-sandoria-s-faulpie') {
+        if (state.activePoiId) assert.equal(leaveLocalityPoi(state).ok, true);
+        assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+        assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
+    }
     const started = startProductionWork(state, processId, { stationTags: [stationTag] });
     assert.equal(started.ok, true, started.display?.text ?? started.code);
     advanceWorldTime(state, started.data.task.durationSeconds);

@@ -1,5 +1,7 @@
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getPointOfInterest } from '../data/pointsOfInterest.js';
+import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
+import { findCurrentShopPoi } from './shopEngine.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getProductionItem } from '../data/productionItems.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
@@ -28,7 +30,7 @@ import { findTravelRoute } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 import { getWorldTimeParts, SECONDS_PER_DAY, SECONDS_PER_HOUR } from './worldTimeEngine.js';
 
-export const PLAYER_CONTINUITY_VERSION = 7;
+export const PLAYER_CONTINUITY_VERSION = 8;
 
 export function decoratePlayerOpportunityModel(state, baseModel) {
     if (!baseModel) return baseModel;
@@ -72,7 +74,7 @@ export function createCommitmentOpportunities(state) {
             if (record) return true;
             return hasInteractedWithPoi(state, definition.offerPoiId) && checkCommitmentEligibility(state, definition).ok;
         })
-        .map((definition) => createCommitmentOpportunity(state, definition))
+        .flatMap((definition) => [createCommitmentOpportunity(state, definition), definition.id === 'commitment-thornwall-forester-gloves' ? createForesterHideTradeLead(state, definition) : null])
         .filter(Boolean));
 }
 
@@ -248,21 +250,54 @@ function createActiveCommitmentOpportunity(state, definition, { giverName, offer
 }
 
 
-/** A commission-scoped projection of existing recipes, not a recipe or task owner. */
-function createForesterManufacturingOpportunity(state, definition, offerPlace, itemRequirements) {
-    const tannery = getPointOfInterest('poi-sandoria-s-faulpie');
+/** One material plan shared by the field and market routes. */
+function foresterMaterialPlan(state, definition) {
     const binding = getProductionDefinition('craft-elderwood-hide-binding');
     const tanning = getProductionDefinition('process-elderwood-tanned-hide');
     const gloves = getProductionDefinition(definition.requiredItems[0].provenanceSourceId);
-    const quantity = (itemId) => qualifyingQuantity(state, { itemId });
-    // Practice on binding first; the canonical tanning and stitching proficiency
-    // requirements remain in the production engine.
-    const processes = [binding, tanning].filter((recipe) =>
-        recipe.outputs.some((output) => quantity(output.itemId) < output.quantity));
+    const quantity = itemId => qualifyingQuantity(state, { itemId });
+    const processes = [binding, tanning].filter(recipe => recipe.outputs.some(output => quantity(output.itemId) < output.quantity));
     const rawNeeds = new Map();
-    for (const recipe of processes) {
-        for (const input of recipe.inputs) rawNeeds.set(input.itemId, (rawNeeds.get(input.itemId) ?? 0) + input.quantity);
+    for (const recipe of processes) for (const input of recipe.inputs) rawNeeds.set(input.itemId, (rawNeeds.get(input.itemId) ?? 0) + input.quantity);
+    return { binding, tanning, gloves, quantity, processes, rawNeeds };
+}
+
+// Optional alternative to hunting. Actual purchase is owned by shopEngine.
+export function createForesterHideTradeLead(state, definition = listCommitmentDefinitions().find(entry => entry.id === 'commitment-thornwall-forester-gloves')) {
+    if (!definition || getCommitmentRecord(state, definition.id)?.status !== 'active') return null;
+    if (definition.requiredItems.every(item => qualifyingQuantity(state, item) >= item.quantity)) return null;
+    const { quantity, rawNeeds } = foresterMaterialPlan(state, definition);
+    const itemId = 'item-elderwood-barkboar-hide';
+    const needed = Math.max(0, (rawNeeds.get(itemId) ?? 0) - quantity(itemId));
+    if (!needed) return null;
+    const seller = getPointOfInterest(definition.offerPoiId);
+    const offer = getShopCatalogForPoi(seller.id)?.items.find(item => item.id === itemId);
+    if (!offer) return null;
+    const gil = state.player.wallet.gil;
+    const total = needed * offer.priceGil;
+    const base = { id: 'forester-hide-trade', category: 'service', title: 'Purchase Barkboar hides',
+        reason: 'An artisan can buy raw materials from another livelihood instead of personally hunting.',
+        progress: needed + ' remaining at ' + offer.priceGil + ' gil each (' + total + ' gil total); ' + gil + ' gil on hand. Sell surplus field goods if needed; retain the resin and Duskcap for production.',
+        requirements: [requirement('Have ' + total + ' gil for the remaining hides', gil >= total)],
+        regionLabel: getPlace(seller.placeId)?.region ?? null };
+    const result = (summary, status, next = null, blockers = []) => opportunity({ ...base, summary, status, action: next, blockers });
+    const summary = 'Nessa Woodmere offers Barkboar hides from the local trade list. Purchase is optional; hunting and skinning remain possible.';
+    if (state.activeBattle?.phase === 'active' || getBlockingHandsOnTask(state) || state.travel?.active) return result(summary, 'available');
+    if (state.currentPlaceId !== seller.placeId) {
+        const step = state.activePoiId ? { action: action('leave-for-hide-trade', 'Leave current venue', 'locality.poi.leave') } : createReturnStep(state, definition);
+        return result(summary, step.action ? 'ready' : 'available', step.action);
     }
+    if (findCurrentShopPoi(state, seller.id)?.id === seller.id && (!state.activePoiId || state.activePoiId === seller.id)) {
+        return result(summary, gil >= offer.priceGil ? 'ready' : 'blocked', gil >= offer.priceGil ? action('purchase-forester-hide', 'Buy · Barkboar Hide', 'shop.buy', { itemQuery: itemId, shopQuery: seller.id }) : null,
+            gil >= offer.priceGil ? [] : ['Need ' + (offer.priceGil - gil) + ' more gil for the next hide.']);
+    }
+    return result(summary, 'ready', createKnownPoiAccessAction(state, seller, 'hide-trade', 'Explore for Nessa Woodmere'));
+}
+
+/** A commission-scoped projection of existing recipes, not a recipe or task owner. */
+function createForesterManufacturingOpportunity(state, definition, offerPlace, itemRequirements) {
+    const tannery = getPointOfInterest('poi-sandoria-s-faulpie');
+    const { binding, tanning, gloves, quantity, processes, rawNeeds } = foresterMaterialPlan(state, definition);
     const requirements = [
         requirement('Commitment accepted', true),
         ...[...rawNeeds].map(([itemId, needed]) => requirement(
@@ -297,7 +332,7 @@ function createForesterManufacturingOpportunity(state, definition, offerPlace, i
             const transition = state.activePoiId
                 ? { action: action('leave-for-glove-materials', 'Leave current venue', 'locality.poi.leave') }
                 : createTransitionStep(state, field.id);
-            return result(`Find the remaining materials in ${field.name}: hunt and skin Barkboar for hides, gather Amber Resin and Duskcap as needed. Bring a cutting tool.`,
+            return result(`Find the remaining materials in ${field.name}: hunt and skin Barkboar or buy hides from Nessa; gather Amber Resin and Duskcap as needed. Bring a cutting tool.`,
                 transition.action ? 'ready' : 'available', transition.action);
         }
         for (const source of sources) {
@@ -344,14 +379,14 @@ function createForesterManufacturingOpportunity(state, definition, offerPlace, i
         if ((Number(state.player?.resources?.hp) || 0) <= 0) return result('Recover from defeat before hunting again.', 'blocked');
         const quarry = listPopulationEncounterOptions(state).find((entry) => entry.populationId === 'population-west-elderwood-barkboars');
         if (!quarry) return result('Barkboar sign is scarce right now. Allow the local population to recover or return later.', 'available');
-        return result('Hunt Elderwood Barkboar for the remaining hides. Equip combat gear first; skin the carcass with a cutting tool after victory. Hare hides do not satisfy this recipe.', 'ready',
+        return result('Hunt Elderwood Barkboar for the remaining hides, or purchase them from Nessa using the separate trade lead. Equip combat gear first; skin the carcass with a cutting tool after victory. Hare hides do not satisfy this recipe.', 'ready',
             action('hunt-barkboar', 'Hunt · Elderwood Barkboar', 'population.encounter', { populationId: quarry.populationId }));
     }
     const recipe = processes[0] ?? gloves;
     const check = checkProductionRequirements(state, recipe);
     if (check.ok) return result(`Ready to ${recipe.name.toLowerCase()}.`, 'ready',
         action(`start-${recipe.id}`, `Start · ${recipe.name}`, 'production.start', { processId: recipe.id }));
-    if (check.blockers.some((blocker) => blocker.startsWith('Requires workstation:'))) {
+    if (check.blockers.some((blocker) => blocker.startsWith('Requires workstation:') || blocker.startsWith('Requires facility:'))) {
         if (state.currentPlaceId !== tannery.placeId) {
             const step = createReturnStep(state, definition);
             return result('Return to Thornwall Southgate and find Edrin Bale’s tannery.', step.action ? 'ready' : 'available', step.action, check.blockers);

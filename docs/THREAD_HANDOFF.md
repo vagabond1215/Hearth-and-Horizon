@@ -4,24 +4,26 @@
 
 ## Checkpoint
 
-Updated 2026-12-13; exact validated runtime `5e50b6323f059eb76e3e12bf6b91cb1855ca4d0e`. Documentation-only closeout follows; refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; T2a implementation pending exact CI. Prior validated runtime `5e50b6323f059eb76e3e12bf6b91cb1855ca4d0e`.  refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          83
+Data:          84
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED. T1 authored classification Data 83; no save, benchmark or product change.
+First Playable NOT ACCEPTED. T2a authored classification and trade offer Data 84; no save, benchmark or product change.
 
 ## Current assignment
 
-**COMPLETE: T1 trade/workshop bounded pilot (E2 mechanics, E3 studio presentation and ordinary regression); DEV1 and assisted R4.4b manufacturing mechanics.** S6 and Duskcap E2/E3 complete. User accepts Barkboar defeat as legitimate, not a combat defect. Natural hide acquisition remains unverified. T2 next selectable bounded tranche; T3/T4/C1 unstarted.
+**ACTIVE: T2a leatherworking and economic procurement. COMPLETE: T1 trade/workshop bounded pilot (E2 mechanics, E3 studio presentation and ordinary regression); DEV1 and assisted R4.4b manufacturing mechanics.** S6 and Duskcap E2/E3 complete. User accepts Barkboar defeat as legitimate, not a combat defect. Natural hide acquisition remains unverified. T2a selected; T3/T4/C1 unstarted.
 
 ## Validation
+
+Starting main e1ca5ed: Check 49162742544 PASS, R1 49162742672 PASS, R2 49162742580 FAIL. T2a exact new CI pending. See [T2a ledger](T2A_ELDERWOOD_LEATHERWORK.md).
 
 Starting main df8e9cd Check 49160045064 PASS, R1 49160045128 PASS, R2 49160045087 FAIL (natural Thornwall retained). T1 first runtime bf5afc4 Check 49162127439 959/960 (stale Data 82 assertion only); corrected on df6f5fa Check 49162306247 PASS 960/960. Final runtime 5e50b63: [Check 49162477813](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477813) PASS 960/960, audit/census/benchmark/sample PASS; 410 canonical items and 254 recipes unchanged, mechanics-scale NOT READY diagnostic. Three focused T1 tests prove all five recipes complete, grade/specialty/entry/tool rejection, no mutation on fresh or seeded refusal, actual project-installed home workbench and save/reopen via expanded home test. [R1 49162477786](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477786) PASS; [R2 49162477809](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477809) overall FAIL from retained natural Barkboar defeat only; Brasshaven PASS incl `t1StudioPresentation: PASS` artifact 16697050220, assisted Thornwall PASS artifact 16696626845, natural Thornwall FAIL artifact 16696358714; all three diagnostics empty. No full natural browser production of classified recipes, no local execution or E4.
 
@@ -55,7 +57,7 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Next bounded action
 
-On new continuation, refresh exact main/CI, then select T2a bounded Elderwood leatherworking and tannery tranche. Inspect existing leather/binding/tanning/glove recipes, Edrin Bale facility, canonical resource/provenance and Nessa's merchant/commission authorities; Nessa currently buys regional materials but her authored stock has no hide offer. Classify coherent small chain under Leatherworking/Tanning and appropriate grade/capability, preserve beginner practice and actual workshop access. Determine an economically sensible legitimate hide supply via existing trade (not a free grant, hunt nerf, guaranteed profit, or assumption of dynamic NPC economy); check price, stock/provenance, affordability and commission suitability against real evidence. If feasible verify an unassisted procurement-to-production-to-delivery browser route; keep DEV1 regression and natural hunt as distinct evidence. Do not reclassify all 254 recipes or start mastery ranks, T3/T4/C1, broader content or maturity promotion. If blocked, record exact next issue.
+Refresh exact main and CI, validate T2a focused mechanics and ordinary trade browser path. Fix only directly observed blockers; keep natural hunt, QA and market evidence separate. No T3/T4/C1 or broad conversion.
 
 ## Continuity and durable design
 
