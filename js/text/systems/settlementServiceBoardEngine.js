@@ -3,7 +3,7 @@ import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getPr
 import { collectAccessibleFacilities } from './facilityEngine.js';
 import { getProductionItem } from '../data/productionItems.js';
 import { getPoisForPlace } from '../data/pointsOfInterest.js';
-import { getKnownPoisForPlace, getPlayerFacingPoiName } from './localKnowledgeEngine.js';
+import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition } from './localKnowledgeEngine.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
 import { createCampaignRecoveryModel } from './campaignRecoveryEngine.js';
 import { calculateSellValue, canSellItem } from './itemBehaviorEngine.js';
@@ -180,6 +180,13 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             { processId: definition.id, containerId: 'inventory' },
             'work',
         );
+    } else if (target && operation.classification === 'pilot') {
+        status = 'needsWorkshop';
+        const anchor = getCurrentLocalAnchor(state);
+        const atEntrance = anchor?.type === 'poi' && anchor.id === target.id && anchor.placeId === state.currentPlaceId && requiresPoiEntryTransition(target);
+        const intent = state.activePoiId ? 'locality.poi.leave' : atEntrance ? 'locality.poi.enter' : 'locality.poi.visit';
+        const label = state.activePoiId ? 'Leave current venue' : atEntrance ? 'Enter · ' + target.name : 'Go to · ' + target.name;
+        action = createAction('settlement:production:facility:' + definition.id + ':' + target.id, label, intent, intent === 'locality.poi.leave' ? {} : { poiId: target.id }, 'work');
     } else if (target) {
         status = 'needsWorkshop';
         action = createAction(

@@ -30,9 +30,16 @@ export function ensureWorkProficiencies(player) {
     return state;
 }
 
-export function getWorkProficiency(player, proficiencyId) {
+export function getWorkProficiency(player, proficiencyId, { readOnly = false } = {}) {
     const id = normalizeId(proficiencyId);
     if (!WORK_PROFICIENCY_IDS.includes(id)) return 0;
+    if (readOnly) {
+        const record = player?.progression?.workProficiencies;
+        if (record === undefined) return 0;
+        const issues = validateWorkProficiencies(record);
+        if (issues.length) throw new Error(issues.join(' '));
+        return record.values[id] ?? 0;
+    }
     return ensureWorkProficiencies(player).values[id] ?? 0;
 }
 

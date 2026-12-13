@@ -141,10 +141,10 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
     const facility = checkFacilityRequirement(state, tradeOperation);
     if (tradeOperation.classification === 'pilot') blockers.push(...facility.blockers);
     else if (!station.ok) blockers.push(`Requires workstation: ${station.missing.join(', ')}.`);
-    const toolResolution = resolveRequiredToolBindings(state.player, definition.requiredToolTags, options.toolTags);
+    const toolResolution = resolveRequiredToolBindings(state.player, definition.requiredToolTags, tradeOperation.classification === 'pilot' ? [] : options.toolTags);
     if (toolResolution.missing.length) blockers.push(`Requires tool capability: ${toolResolution.missing.join(', ')}.`);
 
-    const proficiency = getWorkProficiency(state.player, definition.proficiencyId);
+    const proficiency = getWorkProficiency(state.player, definition.proficiencyId, { readOnly: true });
     if (proficiency < definition.minProficiency) blockers.push(`Requires ${definition.proficiencyId} proficiency ${definition.minProficiency}.`);
 
     const inventoryState = state.player?.inventoryState;

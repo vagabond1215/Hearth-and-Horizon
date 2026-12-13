@@ -64,11 +64,17 @@ test('T1 grade is independent of specialty; actual entry required and generic st
     const silver = 'process-material-silver-ingot';
     const setting = 'craft-material-silver-setting-kit';
     const studio = 'poi-bastok-markets-reinberta';
+    rejectedUnchanged(state, silver, /No accessible classified facility/); // fresh character: no lazy proficiency write on refusal
     seed(state, silver);
     seed(state, setting);
+    const quartz = 'process-ironspine-polished-cloud-quartz';
+    seed(state, quartz);
     rejectedUnchanged(state, silver, /No accessible classified facility/, { stationTags: ['forge', 'workshop'] });
     sight(state, studio);
     rejectedUnchanged(state, setting, /No accessible classified facility/);
+    const entryAction = createSettlementServiceBoard(state).production.find(row => row.id === setting).action;
+    assert.equal(entryAction.intent, 'locality.poi.enter');
+    assert.equal(entryAction.payload.poiId, studio);
     assert.equal(enterLocalityPoi(state, studio).ok, true);
     assert.equal(collectAccessibleFacilities(state)[0].grade, 4);
     rejectedUnchanged(state, silver, /lacks the required trade capability/, { stationTags: ['forge'] });
@@ -78,6 +84,7 @@ test('T1 grade is independent of specialty; actual entry required and generic st
     assert.match(entry.tradeLabel, /Jewelcraft/);
     assert.match(entry.facilityRequirement, /Grade 3.*Precision setting/);
     complete(state, setting);
+    complete(state, quartz);
     assert.equal(leaveLocalityPoi(state).ok, true);
     move(state, 'brasshaven-foundry-hall');
     const foundry = 'poi-metalworks-cid';
@@ -96,6 +103,10 @@ test('T1 home installation supports grade-two timber work, rejects grade-three w
     rejectedUnchanged(state, plank, /No accessible classified facility/);
     state.player.inventoryState.home.placedFurniture.push('joiners-workbench'); // installed-furniture fixture; project integration covered separately
     assert.equal(checkProductionRequirements(state, plank).ok, true);
+    const knife = state.player.inventory.findIndex(item => item.id === 'field-knife');
+    const [tool] = state.player.inventory.splice(knife, 1);
+    rejectedUnchanged(state, plank, /Requires tool capability: cutting/, { toolTags: ['cutting'] });
+    state.player.inventory.push(tool);
     rejectedUnchanged(state, board, /grade is insufficient/);
     complete(state, plank);
     move(state, 'thornwall-crownward');
