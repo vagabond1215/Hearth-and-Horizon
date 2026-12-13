@@ -55,13 +55,14 @@ test('settlement context actions progressively disclose learned destinations and
     assert.equal(model.contextualActions.some((action) => action.label === 'Validate'), false);
 });
 
-test('travel context exposes a semantic stop action without routing an incomplete travel command', () => {
+test('travel context exposes semantic finish and stop actions without routing an incomplete travel command', () => {
     const state = createNewGameState({ name: 'Lark' });
     state.travel = { active: true };
     const actions = createContextualActions(state, []);
 
-    assert.deepEqual(actions.map((action) => action.label), ['Stop Travel']);
-    assert.equal(actions[0].intent, 'navigation.stop');
+    assert.deepEqual(actions.map((action) => action.label), ['Finish Journey', 'Stop Travel']);
+    assert.equal(actions[0].intent, 'activity.advanceToCompletion');
+    assert.equal(actions[1].intent, 'navigation.stop');
     assert.equal(actions.some((action) => action.payload?.command === 'travel'), false);
 });
 

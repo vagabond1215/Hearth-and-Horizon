@@ -93,7 +93,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: R2-fresh-character-journey-active
+  current_normal_work: R4-1-activity-progression-repair-active
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
   latest_product_checkpoint_check: 33687994124
@@ -345,7 +345,7 @@ progression:
   historical_main_sha: ef12c76903aab4837d36f44d50aa2270712b88e4
   historical_engineering_fields_below_are_not_current_work_authorization: true
   current_phase: '0.1'
-  current_track: R2-fresh-character-journey
+  current_track: R4-1-activity-progression-repair
   current_track_status: active-fresh-character-journey-first-playable-not-accepted
   completed_track: 0.9.400-economy-production-depth
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
@@ -355,7 +355,7 @@ progression:
   latest_bounded_unit_status: complete-check-49029706498-937-of-937-browser-49029706551-9-of-9
   latest_data_bounded_unit: quest-social-0.9.500-q1-ironspine-watchpost-trust-warden-companion
   latest_data_bounded_unit_status: complete-data-82-product-0.9.500.2
-  next_roadmap_gate: R2-fresh-character-journey
+  next_roadmap_gate: R2-retest-after-R4-1
   next_roadmap_gate_status: active
   next_quest_social_candidate: q2-crownfields-grange-allocation-choice-social-consequence
   next_quest_social_candidate_status: deferred-not-selected
@@ -408,6 +408,8 @@ validation:
   browser_baseline_plan: docs/R1_BROWSER_RUNTIME_BASELINE.md
   browser_journey: npm run browser:journey
   browser_journey_plan: docs/R2_FRESH_CHARACTER_JOURNEY.md
+  activity_progression_repair: docs/R4_1_ACTIVITY_PROGRESSION_REPAIR.md
+  browser_thornwall: npm run browser:thornwall
   hosted_check: Check
   node_baseline: 24
   great_mere_flow_guard: tests/playerGreatMereFreshwaterFlow.test.js
@@ -457,8 +459,8 @@ validation:
   ironspine_warden_trust_flow_guard: tests/playerIronspineWardenTrustFlow.test.js
   production_requirement_authority_guard: tests/productionRequirementAuthority.test.js
 quality:
-  current_product_version: 0.1.0-prealpha
-  current_package_version: 0.1.0-prealpha
+  current_product_version: 0.1.1-prealpha
+  current_package_version: 0.1.1-prealpha
   current_account_save: 5
   current_game_state: 21
   current_data_version: 82

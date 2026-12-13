@@ -1,8 +1,8 @@
 # Versioning and release protocol
 
 ```text
-Product:       0.1.0-prealpha
-Package:       0.1.0-prealpha
+Product:       0.1.1-prealpha
+Package:       0.1.1-prealpha
 Account Save:  5
 Game State:    21
 Data:          82

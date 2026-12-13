@@ -26,3 +26,6 @@ Invite a player unfamiliar with the implementation, using a disposable browser p
 ## Evidence / blockers
 
 R2 scripted probe implemented; exact run not yet observed. Human session NOT RUN. Prior known safety limitation: reversible local prototype passphrase storage, use throwaway credentials only; no production authentication claim. Record blocker severity and reproducible UI sequence here after run. R3 audits reachable controls and structure, R4 prioritizes evidence-based repairs. Do not begin R3/R4 automatically.
+
+## Observed results and selected repair
+Initial run 49034624741 failed field preparation after a false orientation pass: the test scoped preparation too broadly. Check 49034624729 and R1 smoke 49034624671 passed. Partial guided Thornwall browser play confirmed travel and gathering completion blockers. See [R4.1 repair and evidence ledger](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R2 not complete; independent human play still not run. Corrected probe and Thornwall regression (`npm run browser:thornwall`) pending.

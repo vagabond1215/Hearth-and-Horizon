@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1-prealpha — Activity progression repair
+
+- Guided Thornwall play exposed missing travel and gathering completion controls, misleading active commitment feedback, and unresolved elapsed work after `/wait`.
+- Expose a consistent Finish action before the primary view, preserve canonical travel/work advancement and reconcile due work from manual wait; render active commitment and suppress conflicting Journal actions during work. Exact duration in activity panel.
+- Correct false-positive scripted orientation and isolate regional cards; add Thornwall fresh-profile probe and focused regression coverage. No schema or authored-content changes; First Playable not accepted.
+- First implementation Check 49045402056: 939/940, all three new tests passed; updated the previous Stop-only assertion. Final validation pending.
+
 ## 0.1.0-prealpha — Integrated Gameplay Prototype (2026-12-12)
 
 - Adopted maturity-based product versioning; previous 0.9.500.2 is an immutable historical engineering checkpoint, not a release-readiness claim.
