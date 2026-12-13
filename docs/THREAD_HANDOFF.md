@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13; T2c implementation, exact CI pending. Prior validated runtime `2ad0add7ff413eb7977ce85bbcc87ee742d9377a`.  refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; exact validated implementation `cf0e809d5ed6acfa5c14d751d63a52429e35187a`, selector-only test successor `01c4533f31eea4a0dfca052fd1fe645f7a988b0c`. Documentation checkpoint follows; refresh actual main and CI. No open PR observed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,11 +19,11 @@ First Playable NOT ACCEPTED. T2c composite/woodwork classification Data 86; no s
 
 ## Current assignment
 
-**ACTIVE: T2c composite woodwork and mantle. COMPLETE: T2b lot-aware production and basic leather garment classification (E2, QA-assisted browser).** T2a unassisted market path remains verified; personal Barkboar hunt defeat retained. T2c selected; T3/T4/C1 deferred.
+**T2c ACTIVE: engineering verified, final composite browser reachability pending.** All five recipe classifications and integrated production/save validation passed. T2a and T2b retained. No maturity promotion, T3/T4/C1 deferred.
 
 ## Validation
 
-Starting 6e9e85d Check 49178493959 PASS, R1 49178493950 PASS, R2 49178493949 FAIL (retained hunt). T2c runtime e680d00 Check 49180216571 964/965: home workstation regression exposed existing earned sealing capability. Preserved it explicitly, not generic heating/fitting; added focused composite and save tests. cf0e809 Check 49180403071 PASS 967/967, R1 49180403057 PASS, R2 49180403068 Brasshaven and normal trade PASS, natural hunt FAIL retained, QA garment PASS then T2c stopped because district test expected Look Around while UI offered Continue Exploring. Selector corrected in cb9089d, Check 49180751197 PASS, R1 49180751229 PASS, R2 49180751214 normal journeys PASS except retained hunt and composite stage: after discovering Strider Yard both Look Around and Explore were visible, so broad selector ambiguous. Exact prioritized discovery selector corrected; successor CI pending; see [T2c ledger](T2C_ELDERWOOD_COMPOSITE.md).
+Starting 6e9e85d Check 49178493959 PASS, R1 49178493950 PASS, R2 49178493949 FAIL (retained hunt). e680d00 Check 49180216571 964/965 exposed existing home board sealing requirement; preserved explicitly on cf0e809. Check 49180403071 PASS 967/967, census/audit/benchmark/sample PASS (410 items, 254 recipes, mechanics-scale NOT READY), R1 49180403057 PASS. R2 49180403068 and cb9089d R2 49180751214: Brasshaven and unassisted market PASS, personal hunt FAIL retained, QA garment PASS and composite stopped at district discovery due test selectors (Continue Exploring; then simultaneous Look Around and Explore). Corrected exact prioritized selector on 01c4533. Exact final runtime/test head 01c4533: Check 49181032173 PASS, R1 49181032182 PASS; R2 49181032139 in_progress, Brasshaven success, natural hunt failure, QA failure, ordinary market in_progress. Do not infer a composite pass. Inspect exact run and its successor before further implementation. See [T2c ledger](T2C_ELDERWOOD_COMPOSITE.md).
 
 Starting b53bb52 Check 49176192998 PASS, R1 49176193040 PASS, R2 49176193020 FAIL (retained hunt). T2b runtime f21cf41 and focused/QA tests 2ad0add. Exact [Check 49178139087](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139087) PASS 965/965; audit/census/benchmark/sample PASS. [R1 49178139135](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139135) PASS; [R2 49178139109](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139109) overall FAIL solely retained personal hunt. Brasshaven PASS artifact 16702269849; natural hunt FAIL 16703520396; DEV1 QA PASS artifact 16702604863 including 21/21 gameplay + 7 setup and `t2bGarments` PASS (raw grants only; 3 separate tanning jobs, 2 binding jobs, vest and trousers, save/reopen). T2a normal trade PASS artifact 16702429237; actual 20 gil surplus sale, 40 hide purchase, 0 post-purchase, 68 delivered reward, zero interventions. Three focused T2b tests PASS incl atomic shortages/duplicate removal, partial lots, actual per-lot ancestry after active work save/reopen, inaccessible storage and facility/tool rejection. Existing A5 equip/stat/persistence regression passes. No full unassisted garment procurement E3 or E4. Hosted validation only. See [T2b ledger](T2B_LEATHER_GARMENTS.md).
 
@@ -46,6 +46,8 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Completed this pass
 
+- T2c Data 86: five existing composite recipes classified, explicit resin heating, wood sealing, repair stock assembly, composite fitting and weatherproof assembly; preserved home sealing; no recipe cost, duration, proficiency or tool changes. Focused E2 raw-to-mantle and bracer, mixed-lot pitch, actual district crossings, nested provenance and active-work save/reopen PASS; existing civic bundle delivery and home project test PASS. Extended QA journey uses only raw grants and normal controls. Two observed discovery-selector issues corrected; no runtime navigation bypass.
+
 - T2b [ledger](T2B_LEATHER_GARMENTS.md): Data 85. Existing inventory indexed removal is now shared by carried delivery and canonical production; exact ID/template match, stable ordered lots, aggregate duplicate input requirements, prevalidate before mutation, no cross-container pulls or provenance merging. Board uses shared quantity authority and canonical output metadata. Leather Vest/Trousers grade 2 Leatherworking/Garments/stitching, actual Southgate entry and portable tool; existing recipe and equipment stats unchanged. Composite Waywarden mantle intentionally deferred. Three E2 tests plus actual QA garment browser and full normal regressions pass.
 
 - T2a [ledger](T2A_ELDERWOOD_LEATHERWORK.md): Data 84, three explicit Leatherworking recipes, Southgate Tannery grade 2 curing/vats/stitching and Headwater grade 2 curing/vats only; Nessa authored static 20 gil hide offer, optional trade lead derives missing inputs from shared material plan, commerce provenance, existing shop/task/proficiency owners. No reward/enemy/time/save changes. Separate fresh-profile market browser journey earned and spent actual gil, completed actual work and saved/reopened; both new E2 tests pass. Legacy fixtures now use real route/entry; no override for classified recipes.
@@ -60,11 +62,11 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Open blockers
 
-- Natural personal Barkboar hunt still fails; legitimate defeat, not a combat defect on loss alone. Glove economic route proven E3, garment manufacturing E2/QA only. Full unassisted garment procurement and independent E4 not established. Static merchant stock, provisional prices/grades, remaining unclassified recipes, no scale readiness or maturity promotion. Composite mantle and related wood/repair operations deliberately deferred to coherent next tranche.
+- Natural personal Barkboar defeat remains intentional evidence. Glove market E3 proven; garment QA/E2 proven. T2c full browser chain not yet verified; previous failures in district navigation selector, latest exact R2 status above. Static merchant stock and provisional grades; E4 and scale readiness not established.
 
 ## Next bounded action
 
-Refresh exact main/CI; validate five classified operations and actual multi-workshop chain, test facility mismatch, existing commission delivery, provenance and save; preserve previous E3 and QA regression. No T3/T4/C1 or broader conversion.
+Refresh exact main/CI, inspect R2 49181032139 and documentation-successor evidence. If composite browser is green, close T2c and select bounded T2d introductory copper and recycling tranche (not started). Otherwise inspect exact stopping observation and diagnose district discovery/entry, without weakening knowledge or facility requirements. Preserve all T2a/T2b regressions. No further classification until T2c browser checkpoint reconciled.
 
 ## Continuity and durable design
 

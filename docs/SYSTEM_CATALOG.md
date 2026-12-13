@@ -28,6 +28,10 @@ Data:          86
 Benchmark:     3
 ```
 
+## T2c composite woodwork and weatherproof gear
+
+Data 86: [T2c](T2C_ELDERWOOD_COMPOSITE.md) adds five occupational classifications and fixed capabilities while retaining recipe contracts and home sealing. Integrated tests and Check pass; ACTIVE: engineering verified, final composite browser reachability pending.
+
 ## T2b lot-aware production and garments — integrated
 
 Data 85: [T2b](T2B_LEATHER_GARMENTS.md) shares atomic indexed inventory removal with carried delivery, allocates canonical inputs across separate lots, preserves actual source ancestry and matches board quantities. Leather Vest/Trousers classified grade 2 stitching. Runtime 2ad0add Check 965/965; QA garment production and save/reopen PASS; T2a normal market PASS; no E4/maturity change.

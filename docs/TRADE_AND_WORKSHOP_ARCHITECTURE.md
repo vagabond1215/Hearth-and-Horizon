@@ -72,3 +72,7 @@ Five explicit existing recipe classifications and eight POI facility installatio
 ## T2b checkpoint (Data 85)
 
 [Lot-aware production and garments](T2B_LEATHER_GARMENTS.md) complete on 2ad0add: Check 965/965, R1 PASS, QA garments and normal market PASS. Shared indexed lot removal, exact canonical input matching, actual quantities/ancestry preserved. Basic leather garments classified grade 2 stitching, no recipe or save shape changes. Next T2c composite Elderwood woodwork and mantle evaluation; T3/T4 deferred.
+
+## T2c checkpoint (Data 86)
+
+[Composite woodworking and weatherproof gear](T2C_ELDERWOOD_COMPOSITE.md): five existing operations, home sealing preserved, 967/967 Check, actual E2 work/save and civic delivery verified; ACTIVE: engineering verified, final composite browser reachability pending. No grade or tool override, no maturity promotion.
