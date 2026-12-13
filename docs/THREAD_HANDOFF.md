@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13, R4.4b schedule implementation following S6 validated runtime `aedcf4b1056d5515d6a3127fa7b8d285228ced21`. Inspected parent `34a9275fb5e0bbeb1cf60d0b28330d1a21567203`; new implementation CI pending. Refresh actual main on restart.
+Updated 2026-12-13, validated runtime `a4814e78c08f3f9a4ec59d87922fea268e9ac4f7`. This is a documentation-only closeout; refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
@@ -15,38 +15,40 @@ Data:          82
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED. No schema, authored data or product change. No open PR observed in S6 pass.
+First Playable NOT ACCEPTED. No schema, authored-data, benchmark or product change.
 
 ## Current assignment
 
-**COMPLETE (representative E2/E3): S6 adaptive Scene stabilization. ACTIVE: R4.4b glove reachability**, Duskcap schedule action implemented, downstream E3 pending. T1 gated; C1 and authority-dependent S7 not started.
+**COMPLETE (representative E2/E3): S6 adaptive Scene stabilization. COMPLETE (E2/E3): R4.4b Duskcap schedule reachability. BLOCKED: R4.4b full glove chain at Barkboar combat readiness.** T1 gated; C1 unstarted; S7 authority-dependent.
 
 ## Validation
 
-| Exact runtime evidence | Observed |
+| Exact runtime | Evidence |
 |---|---|
-| [Check 49154107876](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107876) | PASS 954/954, audit, census, benchmark/sample; mechanics-scale NOT READY diagnostic |
-| [R1 49154107966](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107966) | PASS |
-| [R2 49154107929](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107929) | Brasshaven PASS; Thornwall all six Scene modes PASS at 1440×900 and 390×844, Duskcap manufacturing FAIL |
+| aedcf4b Check [49154107876](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107876) | PASS 954/954; audit/census/benchmarks |
+| aedcf4b R1 [49154107966](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107966) | PASS |
+| aedcf4b R2 [49154107929](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107929) | Brasshaven PASS; Thornwall all Scene modes PASS, Duskcap blocked |
+| a4814e7 Check [49154576132](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576132) | PASS 955/955 incl focused Duskcap test; audit, census, benchmark/sample PASS; mechanics-scale NOT READY diagnostic |
+| a4814e7 R1 [49154576153](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576153) | PASS |
+| a4814e7 R2 [49154576170](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576170) | Brasshaven PASS; Thornwall 17/20 journey stages PASS, Barkboar hunt FAIL; tannery and delivery NOT RUN |
 
-Both journeys passed trial-click, actual focus, uniqueness, zero horizontal overflow and focal Scene assertions; reopened commission Chronicle checked. Manually compared Brasshaven artifacts 16691793491 and 16693271269: narrow overlay gone, work no longer displays inactive map/pad. Earlier Thornwall evidence confirms actual timed rest and merchant continuity. No local Git/Node execution (GitHub DNS unavailable), independent E4 or current Pages verification.
+Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow overlay gone, work no inactive map/pad. Both journeys on a4814e7 retained all six Scene modes PASS; desktop 1440×900 and narrow 390×844, zero horizontal overflow, trial-click and actual focus PASS. Thornwall artifact 16693011980 report: seven 1h waits and 13m11s from 10:46:49 to 18:00:00; Duskcap gathering completed at 18:00:44; visible ingredients verified; no diagnostics. All prior merchant, save/reopen and real timed recovery stages passed. No local execution (GitHub DNS unavailable), independent E4 or current Pages verification.
 
 ## Completed this pass
 
-- Runtime aedcf4b corrected actual guild entrance fixture vs outdoor vendor, entrance narration, activity focal map/pad and narrow command overlay; extended browser assertions.
-- Retained concurrent governance handoff changes and fixed their audit contract literal regression. S6 evidence is durable in pipeline and adaptive Scene plan.
-
-- R4.4b: exposed actual Duskcap window and bounded existing wait control only for schedule-only blocker; added focused test and ordinary-browser wait steps. No authority/schema/data changes. New runtime Check/R1/R2 pending.
+- S6 runtime aedcf4b: corrected genuine guild entrance versus outdoor vendor narration/test; removed inactive work/travel map/pad; put narrow omnibox in flow; strengthened actual browser focus/reachability. Validated and manually inspected captures. Documentation closeout 34a9275.
+- R4.4b runtime a4814e7: accepted commission exposes authored 18:00–24:00 Duskcap window; offers existing bounded command wait only when schedule is sole blocker and character is alive. Explicit waiting is not recovery. Added E2 test (resin fixture only, real travel/wait/Duskcap harvest) and ordinary rendered browser action checks. No changes to ecology, production, combat or time ownership.
+- Actual glove field materials stage passed. New blocker discovered in real combat; not papered over or mistaken for a test-selector issue.
 
 ## Open blockers
 
-1. Verify new Duskcap schedule control and ordinary gathering on exact head; previous blocker at Day 1 10:46, authored window 18:00–24:00. No schedule bypass or material grants.
-2. Actual Barkboar hide recovery, tannery recipe/practice and glove delivery/reopen remain unverified.
-3. Independent E4 and R5/0.2 acceptance pending.
+1. R4.4b Barkboar fight: level-1 Vanguard with Bronze Sword/Leather Vest and repeated real field rest defeated at Day 1 18:40:52, HP 0/48 vs Elderwood Barkboar 94/102. Final events show player cuts 4 damage, enemy hits 12–14. Browser reports “Barkboar hunt not won in ordinary combat.” Exact artifact 16693011980; no direct state injection or material grant. Do not claim the hide chain passed.
+2. No verified sufficient ordinary combat preparation route yet. Existing repeatable manageable field encounters award experience; Mara Venn is an authored level-4 companion recruitable at Timbercross Landing (not automatically present in West Elderwood). Both are candidates, not verified solutions. Existing command/action cadence may merit targeted diagnosis without starting a second clock or rewriting C1.
+3. Actual two Barkboar hides, tannery practice/production and glove delivery/reopen remain unverified E3. T1 gated. Independent E4 and R5/0.2 acceptance pending.
 
 ## Next bounded action
 
-Refresh main and exact-head Check/R1/R2; inspect Duskcap wait/gather and downstream Thornwall journey. Preserve source schedule, provenance, optional pursuits, no direct state injection. Inspect playerContinuityEngine.js, gatheringWorkEngine.js, authored regionalEcologyExpansion.js, existing command wait path and browserJourney.mjs. Diagnose directly related later blockers only; no T1/C1 or broad rediscovery.
+Refresh actual main and exact-head CI. Investigate the observed Barkboar fight and prove an ordinary, adequately prepared hunt route using existing combat/progression/party and travel controls, not enemy stat nerfs or free items. Start with exact artifact, browserJourney.mjs glove Barkboar stage, populationEncounterEngine.js, combat readiness/turn authorities, playerOpportunityEngine.js training, companions.js and actual route to Mara if appropriate. Prefer legal preparation and meaningful readiness information rather than a mandatory quest route; preserve current one-clock architecture. Rerun through actual hide recovery, tannery binding/tanning/stitching and 68 gil delivery/reopen. If blocked, report the next exact blocker and evidence; do not start T1/C1 or speculative S7. No broad rediscovery.
 
 ## Continuity and durable design
 
