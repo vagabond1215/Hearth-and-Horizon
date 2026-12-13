@@ -32,3 +32,5 @@ Read AGENTS, this pipeline, current handoff, roadmap and relevant design/archite
 
 ## User-directed Journal and combat revision
 J1 responsive notices and optional guide tips implemented (exact validation pending). [Journal and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) defines J2 and C1–C4. Starting R1/R2 failed browserJourney syntax, corrected. R4.4b still requires actual glove E3; T1 gated on reachability. Select bounded C1 continuous combat pilot after stabilization rather than starting all combat packets; preserve existing clock/readiness/cadence.
+
+J1 initial Check 945/946; stale Journal eyebrow test corrected to preserve finish-first structural assertion. Verify final-head Check and actual R1/R2; no claim of glove or combat completion.

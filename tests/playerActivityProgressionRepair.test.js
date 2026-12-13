@@ -41,7 +41,9 @@ test('travel exposes finish before other choices and uses canonical arrival', ()
     assert.equal(view.contextualActions[0].intent, 'activity.advanceToCompletion');
     assert.equal(view.contextualActions[0].label, 'Finish Journey');
     const html = renderGameScreen(view, { activeView: 'journal' });
-    assert.ok(html.indexOf('Finish Journey') < html.indexOf('What matters now'));
+    const finishIndex = html.indexOf('Finish Journey');
+    const journalIndex = html.indexOf('class="panel primary-view journal-view"');
+    assert.ok(finishIndex >= 0 && journalIndex >= 0 && finishIndex < journalIndex);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(state.currentPlaceId, 'west-elderwood');
 });

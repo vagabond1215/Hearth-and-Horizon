@@ -36,5 +36,7 @@ Starting head a0c974b1d1536a5b80956a896bcccee2d4c31be0: Check 49138882125 PASS 9
 
 Next: inspect exact-head Check/R1/R2; repair any directly related J1 or browser-probe regression. Continue R4.4b glove ordinary journey; use [Journal and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) for J2 and C1 bounded follow-up. Preserve existing timeline/weapon cadence/interrupt owners; no separate combat clock.
 
+J1 initial implementation 83bdb99be15c336b8f959c4bb07926842d0b1aa9: Check 49142633137 audit passed, 945/946 tests passed including new Journal toggle regression. Single failure was a stale ordering assertion using retired Journal eyebrow text 'What matters now'; changed test to require the actual Finish Journey and Journal section, with Finish appearing first. R1 49142632980 and R2 49142632998 were in progress at follow-up. Final-head full validation pending. No change to combat runtime or domain state.
+
 ## Deferred
 Q2 Crownfields allocation (not started), world-edge, combat, production, locality, social depth and census expansion are preserved but not active. See [historical handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/THREAD_HANDOFF.md) and [historical pipeline](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/EXECUTION_PIPELINE.md) for exact detail. No new schema migration or engine rewrite. Maintain deterministic time, single owners, provenance, original world and scope discipline.
