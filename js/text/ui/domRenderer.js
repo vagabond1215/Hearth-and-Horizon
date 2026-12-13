@@ -399,7 +399,7 @@ function renderSpellbookView(model) {
 
 function renderJournalView(model, uiState = {}) {
     const guideTips = uiState.journalGuideTips !== false;
-    const pinnedIds = uiState.pinnedPursuitIds ?? [];
+    const pinnedIds = (model.scene.presentation?.pursuits ?? []).map(entry => entry.id);
     const chronicle = model.scene.presentation?.chronicle ?? [];
     const sectionId = normalizeJournalSection(uiState.journalSection);
     const sourceGroups = model.opportunities?.groups ?? [];

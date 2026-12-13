@@ -22,6 +22,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     const steps = thornwall ? THORNWALL_STEPS : JOURNEY_STEPS;
     report.journey = { kind: 'scripted E3 reachability probe', actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
+    report.journey.sceneModes = [];
+    const capturedSceneModes = new Set();
     const nav = label => page.getByRole('navigation', { name: 'Game views' }).getByRole('button', { name: label, exact: true });
     const context = () => page.getByRole('region', { name: 'Context actions' });
     const cards = () => page.locator('.opportunity-group').filter({ has: page.getByRole('heading', { name: new RegExp('^' + region + '( · current)?$') }) }).locator('.opportunity-card');
@@ -54,6 +56,39 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     async function view(label) {
         if (!(await nav(label).getAttribute('class')).split(/\s+/).includes('selected')) await click(nav(label));
     }
+    // Only change primary views; never inject state, bypass time, or force a context.
+    async function assertScene(expected) {
+        const previous = (await page.getByRole('navigation', { name: 'Game views' }).locator('button.selected').innerText()).trim();
+        await view('Scene');
+        const scene = page.locator('.scene-view');
+        const actual = await scene.getAttribute('data-scene-mode');
+        if (actual !== expected) throw new Error('Scene expected ' + expected + '; got ' + actual);
+        if (await page.locator('.context-bar').count() !== 1 || await scene.locator('.context-bar').count() !== 1) throw new Error('Scene does not have one contextual action bar');
+        const focal = { settlement: '.scene-description', venue: '.scene-venue-name', wilderness: '.scene-field-map .minimap', travel: '.scene-route', activity: '.scene-focal .activity-panel', combat: '.scene-combatant' }[expected];
+        if (!(await scene.locator(focal).count())) throw new Error('Scene lacks expected focal element: ' + expected);
+        if (expected === 'wilderness') {
+            if (await page.locator('.minimap').count() !== 1 || await page.getByLabel('Movement controls', { exact: true }).count() !== 1) throw new Error('Wilderness map or movement duplicated');
+        }
+        if (['activity', 'travel'].includes(expected) && await page.locator('.activity-panel').count() !== 1) throw new Error('Activity progress duplicated');
+        if (!capturedSceneModes.has(expected)) {
+            const measure = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth) }));
+            const desktop = await measure();
+            if (desktop.horizontalOverflow) throw new Error('Desktop Scene overflow: ' + expected);
+            await shot('scene-' + expected);
+            const viewport = page.viewportSize();
+            try {
+                await page.setViewportSize({ width: 390, height: 844 });
+                const narrow = await measure();
+                if (narrow.horizontalOverflow) throw new Error('Narrow Scene overflow: ' + expected);
+                await shot('scene-' + expected + '-narrow');
+                report.journey.sceneModes.push({ mode: expected, desktop, narrow, status: 'PASS' });
+            } finally {
+                if (viewport) await page.setViewportSize(viewport);
+            }
+            capturedSceneModes.add(expected);
+        }
+        await view(previous);
+    }
     async function action(card, pattern) {
         const button = card.getByRole('button', { name: pattern });
         if (await button.count() !== 1) throw new Error('Expected unique visible card action ' + pattern + '; card: ' + (await card.count() === 1 ? (await card.innerText()).slice(0, 900) : 'card absent/ambiguous'));
@@ -74,8 +109,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     async function travelTo(destination, lead = null) {
         await view('Journal');
         for (let i = 0; i < 8; i++) {
-            if ((await place()) === destination && !/Traveling|Waiting to depart/.test(await activity())) return;
+            if ((await place()) === destination && !/Traveling|Waiting to depart/.test(await activity())) {
+                if (destination !== home) await assertScene('wilderness');
+                return;
+            }
             if (/Traveling|Waiting to depart/.test(await activity())) {
+                await assertScene('travel');
                 const finish = context().getByRole('button', { name: 'Finish Journey', exact: true });
                 if (await finish.count() === 1) { await click(finish); continue; }
                 // A short observation window only, not an assumption that real time should run the simulation.
@@ -115,6 +154,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     }
     try {
         await stage('orientation', async () => {
+            await assertScene('settlement');
             await view('Journal');
             const greeted = new Set();
             for (let i = 0; i < 16; i++) {
@@ -165,6 +205,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('gather sweetroot', async () => {
                 await view('Journal');
                 await action(contract(), /^Forage · Sweetroot Patch$/);
+                await assertScene('activity');
                 if (!(await contract().innerText()).match(/commitment · active/i)) throw new Error('Active Sweetroot gathering not reflected in commitment');
                 await click(context().getByRole('button', { name: /^Finish ·.*Sweetroot Patch/i }));
                 const details = contract().locator('details.opportunity-details');
@@ -178,6 +219,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         await stage('field encounter and recovery', async () => {
             await view('Journal');
             await action(byCategory('training'), /Seek a manageable field encounter/i);
+            await assertScene('combat');
             const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
             if (await attack().count() !== 1) throw new Error('Encounter did not expose Attack');
             for (let i = 0; i < 80 && await attack().count() === 1; i++) {
@@ -196,6 +238,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         await stage('gather copper', async () => {
             await view('Journal');
             await action(byCategory('livelihood'), /^Mine .*copper ore/i);
+            await assertScene('activity');
             await click(context().getByRole('button', { name: /^Finish ·/ }));
             await view('Character');
             if (!(await page.locator('.primary-view').innerText()).match(/Redstone Copper Ore/i)) throw new Error('Copper ore not visible in carried items after work');
@@ -206,6 +249,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             for (let i = 0; i < 8; i++) {
                 const work = byCategory('livelihood');
                 if ((await work.innerText()).match(/livelihood · complete/i)) break;
+                if (await context().getByRole('button', { name: 'Leave', exact: true }).count() === 1) await assertScene('venue');
                 const next = work.locator('[data-opportunity-action]');
                 if (await context().getByRole('button', { name: /^Finish ·/ }).count() === 1) await click(context().getByRole('button', { name: /^Finish ·/ }));
                 else if (await next.count() === 1) await click(next);
@@ -225,6 +269,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await saveAndReopen();
             await view('Journal');
             if (!(await contract().innerText()).match(/credited|remembered/i)) throw new Error('Credited commitment not retained after reopening');
+            await click(page.locator('[data-journal-section="chronicle"]'));
+            if (!(await page.locator('.chronicle-list').innerText()).includes(contractName)) throw new Error('Completed commission missing from reopened Chronicle');
+            await click(page.locator('[data-journal-section="all"]'));
         });
         if (thornwall) {
             const supplier = () => cards().filter({ hasText: /Find Nessa Woodmere|Nessa Woodmere is a known local supplier/ });
@@ -241,6 +288,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await equip('Bronze Sword');
                 await travelTo(destination, () => byCategory('training'));
                 await action(byCategory('training'), /^Seek a manageable field encounter$/i);
+                await assertScene('combat');
                 const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
                 if (await attack().count() !== 1) throw new Error('Encounter did not expose Attack');
                 for (let i = 0; i < 80 && await attack().count() === 1; i++) {
@@ -264,6 +312,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('field health recovery', async () => {
                 const before = await hp();
                 await action(cards().filter({ hasText: 'Catch your breath' }), /^Catch your breath$/i);
+                await assertScene('activity');
                 await click(context().getByRole('button', { name: /^Finish ·/ }));
                 const after = await hp();
                 if (!(after.current > before.current && after.current <= after.max)) throw new Error('Field recovery did not restore HP');
@@ -313,6 +362,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 return Number(match[1]);
             }
             await stage('merchant purchase and sale', async () => {
+                await assertScene('venue');
                 await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
                 if (!(await nav('Craft').getAttribute('class')).split(/\s+/).includes('selected')) throw new Error('Shop did not open Craft/Trade');
                 if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');

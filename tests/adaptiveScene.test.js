@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGameState } from '../js/text/gameState.js';
-import { useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
+import { useKnownPoi, reachPoi } from './helpers/localKnowledgeTestSupport.js';
+import { enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { claimOriginStarterKit } from '../js/text/systems/playerExperienceEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { acceptCommitment } from '../js/text/systems/commitmentEngine.js';
@@ -93,4 +94,28 @@ test('Pursuits are optional bounded known-record filters, with no hidden objecti
     assert.equal(createUiState({ pinnedPursuitIds: ['a','b','a','c','d'] }).pinnedPursuitIds.length, 3);
     const journal = createUiState({ activeView: 'journal', journalSection: 'chronicle' });
     assert.doesNotMatch(render(state, journal), /data-opportunity-action=/);
+});
+
+test('A reached entrance and an entered venue are distinct Scene observations', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const poi = reachPoi(state, 'poi-sandoria-s-corua');
+    assert.equal(mode(state), 'settlement');
+    assert.equal(model(state).scene.presentation.entrance.id, poi.id);
+    assert.match(render(state), /entrance to Nessa Woodmere/);
+    assert.equal(enterLocalityPoi(state, poi.id).ok, true);
+    assert.equal(mode(state), 'venue');
+    assert.equal(model(state).scene.presentation.venue.id, poi.id);
+    assert.match(render(state), /scene-venue-name">Nessa Woodmere/);
+    assert.equal(leaveLocalityPoi(state).ok, true);
+    assert.equal(mode(state), 'settlement');
+});
+
+test('Disappeared pursuit references cannot prevent pinning a known pursuit', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const ui = createUiState({ activeView: 'journal', pinnedPursuitIds: ['expired-a','expired-b','expired-c'] });
+    const view = model(state, ui);
+    assert.deepEqual(view.scene.presentation.pursuits, []);
+    assert.doesNotMatch(renderGameScreen(view, ui), /disabled title="Unpin a pursuit first"/);
+    const known = view.opportunities.entries.find(entry => entry.status !== 'complete' && !['recovery','day-review'].includes(entry.category));
+    assert.deepEqual(togglePursuitId(ui.pinnedPursuitIds, view.opportunities.entries, known.id), [known.id]);
 });
