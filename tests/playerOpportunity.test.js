@@ -186,7 +186,7 @@ test('Craft view keeps unknown settlement services hidden until the locality is 
     assert.match(html, /Trade/i);
     assert.match(html, /Recovery/i);
     assert.doesNotMatch(html, /data-service-action=/);
-    assert.match(html, /No merchant is available in this locality/i);
+    assert.match(html, /No merchant is known here yet/i);
 
     learnLocality(state);
     html = renderGameScreen(createGameViewModel(state, uiState), uiState);

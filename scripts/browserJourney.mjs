@@ -269,6 +269,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('supplier commitment', async () => {
                 for (let i = 0; i < 8; i++) {
+                    await view('Journal');
                     if (await gloves().getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() === 1) break;
                     const button = supplier().getByRole('button');
                     if (await button.count() !== 1) throw new Error('No unique supplier discovery action');
