@@ -37,8 +37,9 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             ${renderExplorationColumn(model)}
 
             <section class="scene-column" aria-live="polite">
+                ${model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene')}
-                ${renderContextActions(model.contextualActions)}
+                ${model.activity?.canAdvance ? '' : renderContextActions(model.contextualActions)}
                 ${renderActivityFeed(model.scene.recent)}
             </section>
 
@@ -333,9 +334,9 @@ function renderJournalView(model) {
     const groups = model.opportunities?.groups ?? [];
     const fallbackEntries = model.opportunities?.entries ?? [];
     const content = groups.length
-        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId)).join('')
+        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance)).join('')
         : fallbackEntries.length
-            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId)).join('')}</div>`
+            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance)).join('')}</div>`
             : '<p class="empty-note">No current opportunities are known.</p>';
     return `
         <section class="panel primary-view">
@@ -348,7 +349,7 @@ function renderJournalView(model) {
     `;
 }
 
-function renderOpportunityGroup(group, recommendedOpportunityId) {
+function renderOpportunityGroup(group, recommendedOpportunityId, busy = false) {
     const counts = [
         group.activeCount ? `${group.activeCount} active` : null,
         group.readyCount ? `${group.readyCount} ready` : null,
@@ -365,23 +366,24 @@ function renderOpportunityGroup(group, recommendedOpportunityId) {
                 <small>${escapeHtml(counts)}</small>
             </div>
             <div class="nearby-list opportunity-list">
-                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId)).join('')}
+                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId, busy)).join('')}
             </div>
         </section>
     `;
 }
 
-function renderOpportunityCard(entry, recommendedOpportunityId) {
+function renderOpportunityCard(entry, recommendedOpportunityId, busy = false) {
     const requirementList = entry.requirements?.length
         ? `<ul class="opportunity-requirements">${entry.requirements.map((item) => `<li>${item.met ? '✓' : '○'} ${escapeHtml(item.label)}</li>`).join('')}</ul>`
         : '';
     const blockers = entry.blockers?.length
         ? `<p class="opportunity-blockers"><strong>Blocked:</strong> ${escapeHtml(entry.blockers.join(' '))}</p>`
         : '';
+    const canAct = !busy || entry.action?.intent === 'activity.advanceToCompletion';
     const action = entry.action
-        ? `<button type="button" class="primary-button" data-opportunity-action="${escapeAttr(entry.id)}">${escapeHtml(entry.action.label)}</button>`
+        ? `<button type="button" class="primary-button" data-opportunity-action="${escapeAttr(entry.id)}"${canAct ? '' : ' disabled title="Finish the current activity first"'}>${escapeHtml(entry.action.label)}</button>`
         : '';
-    const isRecommended = recommendedOpportunityId === entry.id;
+    const isRecommended = canAct && recommendedOpportunityId === entry.id;
     const recommended = isRecommended ? '<span class="opportunity-recommended">Suggested next</span>' : '';
     const regionPrefix = entry.regionLabel && String(entry.title).startsWith(`${entry.regionLabel} ·`)
         ? `${entry.regionLabel} ·`
@@ -643,7 +645,7 @@ function renderActivityStatus(activity) {
             <strong>${escapeHtml(activity.label)}</strong>
             ${activity.detail ? `<span>${escapeHtml(activity.detail)}</span>` : ''}
             <div class="meter activity-meter"><span style="--value:${Math.round(activity.progress * 100)}%"></span></div>
-            <small>${escapeHtml(formatDuration(activity.remainingSeconds))} remaining</small>
+            <small>${activity.remainingSeconds === 0 && activity.canAdvance ? 'Ready to resolve' : `${escapeHtml(formatActivityDuration(activity.remainingSeconds))} remaining`}</small>
         </section>
     `;
 }
@@ -794,6 +796,14 @@ function formatDanger(value) {
 
 function formatType(value) {
     return String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' ');
+}
+
+function formatActivityDuration(seconds) {
+    const total = Math.max(0, Math.ceil(Number(seconds) || 0));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const rest = total % 60;
+    return [hours ? `${hours}h` : '', minutes ? `${minutes}m` : '', rest || !hours && !minutes ? `${rest}s` : ''].filter(Boolean).join(' ');
 }
 
 function formatDuration(seconds) {

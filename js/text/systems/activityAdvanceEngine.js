@@ -8,32 +8,50 @@ import { reconcileProductionWork } from './productionEngine.js';
 import { reconcileProjects } from './projectEngine.js';
 import { reconcileCharacterResourceRecoveries } from './resourceRecoveryWorkAdapter.js';
 import { advanceSimulationUntilInterrupt } from './simulationInterruptEngine.js';
-import { getTimedTaskProgress, listTimedTasks } from './timedTaskEngine.js';
+import { findTimedTask, getTimedTaskProgress } from './timedTaskEngine.js';
 import { advanceTravel } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
 
-export const ACTIVITY_ADVANCE_VERSION = 6;
+export const ACTIVITY_ADVANCE_VERSION = 7;
 
 export function advanceActiveActivityToCompletion(state) {
     if (state?.activeBattle?.phase === 'active') {
         return failure('activity.combat-active', 'Finish or leave the current battle before advancing another activity.');
     }
 
-    if (state?.travel?.active) return advanceActiveTravel(state);
-
-    const work = listWorkRecords(state, { status: WORK_STATUSES.ACTIVE })
-        .sort((a, b) => a.startedAtWorldSeconds - b.startedAtWorldSeconds || a.id.localeCompare(b.id))[0];
-    if (work) return advanceActiveWork(state, work);
-
-    const handsOnTask = getBlockingHandsOnTask(state);
-    if (handsOnTask) return advanceStandaloneHandsOnTask(state, handsOnTask);
+    const target = getActiveActivityTarget(state);
+    if (target?.kind === 'travel') return advanceActiveTravel(state);
+    if (target?.kind === 'work') return advanceActiveWork(state, target.work);
+    if (target?.kind === 'hands-on') return advanceStandaloneHandsOnTask(state, target.task);
     return failure('activity.none-active', 'There is no active travel or hands-on work to finish.');
 }
 
+// Shared selection authority: a completed timed task can have unresolved domain work.
+export function getActiveActivityTarget(state) {
+    if (state?.activeBattle?.phase === 'active') return null;
+    if (state?.travel?.active) return { kind: 'travel', label: 'Journey' };
+    const work = listWorkRecords(state, { status: WORK_STATUSES.ACTIVE })
+        .sort((a, b) => a.startedAtWorldSeconds - b.startedAtWorldSeconds || a.id.localeCompare(b.id))[0];
+    if (work) return { kind: 'work', work, task: findTimedTask(state, work.taskId), label: work.label };
+    const task = getBlockingHandsOnTask(state);
+    if (task && (task.kind === 'resource.recovery' || task.kind.startsWith('recovery.') || task.kind === 'project.labor')) {
+        return { kind: 'hands-on', task, label: task.label };
+    }
+    return null;
+}
+
+// Manual clock advancement resolves due activity without spending extra fictional time.
+export function reconcileDuePlayerActivity(state) {
+    const target = getActiveActivityTarget(state);
+    if (!target?.task || target.kind === 'travel') return null;
+    if (target.task.status !== 'completed' && target.task.completesAtWorldSeconds > ensureWorldTimeState(state).totalSeconds) return null;
+    return advanceActiveActivityToCompletion(state);
+}
+
 function advanceActiveWork(state, work) {
-    const task = listTimedTasks(state, { status: 'active' }).find((entry) => entry.id === work.taskId);
-    if (!task) return failure('activity.task-missing', `${work.label} has no active timed task.`);
+    const task = findTimedTask(state, work.taskId);
+    if (!task || !['active', 'completed'].includes(task.status)) return failure('activity.task-missing', `${work.label} has no active timed task.`);
     const advance = advanceTaskToBoundary(state, task);
     if (!advance.ok) return advance;
 

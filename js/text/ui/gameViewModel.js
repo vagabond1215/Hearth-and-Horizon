@@ -3,6 +3,7 @@ import { getCompanionDefinition } from '../data/companions.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
 import { getPlace } from '../data/places.js';
 import { listAbilityAvailability } from '../systems/abilityEngine.js';
+import { getActiveActivityTarget } from '../systems/activityAdvanceEngine.js';
 import { decorateCultivationOpportunityModel } from '../systems/cultivationEngine.js';
 import { getLatestDaySummary } from '../systems/dayCycleEngine.js';
 import { decorateHomeInfrastructureOpportunityModel } from '../systems/homeInfrastructureEngine.js';
@@ -133,10 +134,15 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         ].slice(0, 6);
     }
 
-    if (state.travel?.active) {
+    const activeTarget = getActiveActivityTarget(state);
+    if (activeTarget?.kind === 'travel') {
         return [
+            directAction('context:finish-activity', 'Finish Journey', 'activity.advanceToCompletion', {}, 'travel'),
             Object.freeze({ id: 'context:stop-travel', label: 'Stop Travel', intent: 'navigation.stop', payload: Object.freeze({}), kind: 'travel' }),
         ];
+    }
+    if (activeTarget) {
+        return [directAction('context:finish-activity', `Finish · ${activeTarget.label}`, 'activity.advanceToCompletion', {}, 'activity')];
     }
 
     const recruitActions = listRecruitableCompanions(state)
@@ -404,6 +410,7 @@ function createCharacterModel(player, combat, activity) {
 
 function createActivityModel(state) {
     const now = ensureWorldTimeState(state).totalSeconds;
+    const target = getActiveActivityTarget(state);
     if (state.travel?.active) {
         const total = Math.max(1, Number(state.travel.totalSeconds) || 1);
         const remaining = state.travel.arriveAtWorldSeconds === undefined
@@ -411,6 +418,7 @@ function createActivityModel(state) {
             : Math.max(0, state.travel.arriveAtWorldSeconds - now);
         return Object.freeze({
             kind: 'travel',
+            canAdvance: Boolean(target),
             label: state.travel.status === 'waiting' ? 'Waiting to depart' : 'Traveling',
             detail: getPlace(state.travel.to)?.name ?? state.travel.to ?? '',
             remainingSeconds: remaining,
@@ -418,12 +426,13 @@ function createActivityModel(state) {
         });
     }
 
-    const task = listTimedTasks(state, { status: 'active' })
+    const task = target?.task ?? listTimedTasks(state, { status: 'active' })
         .sort((a, b) => a.completesAtWorldSeconds - b.completesAtWorldSeconds)[0];
     if (!task) return null;
     const progress = getTimedTaskProgress(state, task.id);
     return Object.freeze({
         kind: task.kind,
+        canAdvance: Boolean(target),
         label: task.label,
         detail: '',
         remainingSeconds: progress?.remainingSeconds ?? 0,

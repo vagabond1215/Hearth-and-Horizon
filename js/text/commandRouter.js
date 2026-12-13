@@ -17,6 +17,7 @@ import { describeMap, describeMaps } from './data/maps.js';
 import { describeNations, findNation } from './data/nations.js';
 import { RACES } from './data/races.js';
 import { describeActionResult } from './systems/actionResult.js';
+import { reconcileDuePlayerActivity } from './systems/activityAdvanceEngine.js';
 import { describeAggroResult, evaluateAggroForGrid } from './systems/aggroEngine.js';
 import { activateAbility, describeAbilities, reconcileAbilityActivation } from './systems/abilityEngine.js';
 import { describeAtlas, describeCurrentGrid } from './systems/atlasEngine.js';
@@ -398,8 +399,10 @@ function describeWait(state, tickEngine, secondsArg = '1') {
     const travelWasActive = Boolean(state.travel?.active);
     const travelResult = travelWasActive ? advanceTravel(state, seconds) : null;
     if (!travelWasActive) advanceWorldTime(state, seconds, { source: 'command.wait' });
+    const activityResult = reconcileDuePlayerActivity(state);
     const abilityResult = reconcileAbilityActivation(state);
     const lines = [`Advanced ${seconds}s.`];
+    if (activityResult) lines.push(describeActionResult(activityResult));
     if (travelResult?.message) lines.push(travelResult.message);
     if (abilityResult) lines.push(describeActionResult(abilityResult));
     if (travelResult?.completed) lines.push('', describeLocation(state));

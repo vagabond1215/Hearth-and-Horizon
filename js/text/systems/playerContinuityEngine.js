@@ -18,8 +18,9 @@ import { decorateCampaignReadabilityModel } from './playerCampaignReadabilityEng
 import { decoratePlayerDangerRecoveryModel } from './playerDangerRecoveryEngine.js';
 import { hasInteractedWithPoi } from './localKnowledgeEngine.js';
 import { findTravelRoute } from './travelEngine.js';
+import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 
-export const PLAYER_CONTINUITY_VERSION = 6;
+export const PLAYER_CONTINUITY_VERSION = 7;
 
 export function decoratePlayerOpportunityModel(state, baseModel) {
     if (!baseModel) return baseModel;
@@ -173,12 +174,24 @@ function createActiveCommitmentOpportunity(state, definition, { giverName, offer
     let nextAction = check.ok
         ? action(`resolve-${definition.id}`, `Deliver · ${definition.name}`, 'commitment.resolve', { commitmentId: definition.id })
         : null;
-    let blockers = check.ok ? [] : check.blockers;
+    let blockers = check.ok ? [] : check.blockers.map((blocker) => {
+        const missing = definition.requiredItems.find((req) => blocker.startsWith(`Requires ${req.quantity} ${req.itemId} with source `));
+        if (!missing) return blocker;
+        const item = getCommitmentItem(missing.itemId);
+        return `Requires ${missing.quantity} ${item?.name ?? 'requested material'}${missing.provenanceSourceId ? ' from the requested source' : ''}.`;
+    });
     let summary = allItemsReady
         ? `You have what ${giverName} asked for. Bring it back to ${offerPlaceName}.`
         : definition.objective;
 
-    if (!check.ok && gatherCheck?.ok) {
+    const matchingWork = fieldSource && listWorkRecords(state, { status: WORK_STATUSES.ACTIVE })
+        .find((work) => work.kind === 'gathering' && work.data?.sourceId === fieldSource.id);
+    if (matchingWork) {
+        status = 'active';
+        blockers = [];
+        summary = `You are gathering ${fieldSource.name} for ${giverName}. Finish the current work to collect the materials.`;
+        nextAction = action(`finish-${matchingWork.id}`, `Finish · ${matchingWork.label}`, 'activity.advanceToCompletion');
+    } else if (!check.ok && gatherCheck?.ok) {
         status = 'ready';
         nextAction = action(`gather-${definition.id}`, `${capitalize(fieldSource.action)} · ${fieldSource.name}`, 'gathering.start', {
             sourceId: fieldSource.id,
