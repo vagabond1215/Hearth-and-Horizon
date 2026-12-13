@@ -3,8 +3,8 @@
 > Repository scope: `vagabond1215/ffxi-text-rpg` only. Follow [AGENTS.md](../AGENTS.md).
 
 ```text
-Product:       0.1.2-prealpha
-Package:       0.1.2-prealpha
+Product:       0.1.3-prealpha
+Package:       0.1.3-prealpha
 Account Save:  5
 Game State:    21
 Data:          82
@@ -12,7 +12,7 @@ Benchmark:     3
 ```
 
 ## Current assignment
-R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [baseline evidence](R1_BROWSER_RUNTIME_BASELINE.md). R2 assessment BLOCKED; [plan and evidence](R2_FRESH_CHARACTER_JOURNEY.md). R4.1 focused activity repair verified on Thornwall; [repair](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R4.2 save integrity VERIFIED (E2/E3 Thornwall); [evidence and ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
+R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [baseline evidence](R1_BROWSER_RUNTIME_BASELINE.md). R2 assessment BLOCKED; [plan and evidence](R2_FRESH_CHARACTER_JOURNEY.md). R4.1 focused activity repair verified on Thornwall; [repair](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R4.2 save integrity VERIFIED (E2/E3 Thornwall); [evidence and ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). R4.3 merchant connectivity ACTIVE by user continuation; [repair ledger](R4_3_MERCHANT_CONNECTIVITY.md). Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
 
 | Order | Unit | Status |
 |---|---|---|
@@ -20,7 +20,7 @@ R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [
 | R1 | Launch / full validation / browser baseline | Complete; Check 49029706498, browser 49029706551 PASS |
 | R2 | Fresh-character journey and blocker ledger | Blocked; travel/gathering and save repaired, merchant/production remain |
 | R3 | UI reachability and targeted cleanup audit | Queued after R2 |
-| R4 | Prioritized blocker repair | R4.2 verified; next R4.3 merchant connectivity and wallet (not started) |
+| R4 | Prioritized blocker repair | R4.2 verified; R4.3 merchant connectivity active, validation pending |
 | R5 | Browser regression, independent play and 0.2 acceptance review | Queued; user approval required |
 
 ## Preserved engineering backlog
@@ -28,4 +28,4 @@ Historical engineering checkpoint: `0.9.500.2` (Data 82), preserved at [ef12c769
 Q0 and Q1 completed as engineering integrations; Crownfields Q2 is deferred, not selected. The earlier social, combat, material culture, ecology, geography, locality, release hardening and content breadth queues remain in [the historical pipeline](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/EXECUTION_PIPELINE.md) and individual implementation records. No previously closed packet is reopened by default. No automatic broad content expansion or arbitrary census targets. First unblock actual play; then select only relevant work.
 
 ## Restart
-Read AGENTS, this pipeline, current handoff, roadmap and relevant design/architecture. Verify exact main and Check. R4.2 save integrity verified for Thornwall. Next bounded R4.3 merchant connectivity and wallet presentation requires user continuation; no broader R3 automatically. If no repository-capable browser/runtime or human tester is available, report the corresponding evidence BLOCKED/NOT RUN; do not infer execution from engine tests.
+Read AGENTS, this pipeline, current handoff, roadmap and relevant design/architecture. Verify exact main and Check. R4.2 save integrity verified for Thornwall. R4.3 merchant connectivity is selected; verify exact head, no broader R3 or manufacturing work automatically. If no repository-capable browser/runtime or human tester is available, report the corresponding evidence BLOCKED/NOT RUN; do not infer execution from engine tests.

@@ -15,8 +15,8 @@ import {
 
 
 test('version manifest separates product package persistence data and scale-content versions', () => {
-    assert.equal(PRODUCT_VERSION, '0.1.2-prealpha');
-    assert.equal(PACKAGE_VERSION, '0.1.2-prealpha');
+    assert.equal(PRODUCT_VERSION, '0.1.3-prealpha');
+    assert.equal(PACKAGE_VERSION, '0.1.3-prealpha');
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
@@ -101,7 +101,7 @@ test('version manifest separates product package persistence data and scale-cont
             characterAffinity: SYSTEM_VERSIONS.characterAffinity,
         },
         {
-            versionManifest: '0.1.2-prealpha',
+            versionManifest: '0.1.3-prealpha',
             actionResults: '0.2.0',
             performanceHarness: '0.3.0',
             lifecycleHarness: '0.13.0',
@@ -174,8 +174,8 @@ test('version manifest separates product package persistence data and scale-cont
     );
 
     assert.equal(Object.hasOwn(SYSTEM_VERSIONS, 'saveMigrations'), false);
-    assert.match(describeVersion(), /Product: 0\.1\.2-prealpha/);
-    assert.match(describeVersion(), /Package: 0\.1\.2-prealpha/);
+    assert.match(describeVersion(), /Product: 0\.1\.3-prealpha/);
+    assert.match(describeVersion(), /Package: 0\.1\.3-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
     assert.match(describeVersion(), /Data: 82/);

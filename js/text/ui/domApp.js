@@ -1,4 +1,5 @@
 import { getPlace } from '../data/places.js';
+import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
 import { createCommandRouter } from '../commandRouter.js';
 import { createInitialState, replaceState } from '../gameState.js';
 import {
@@ -162,6 +163,10 @@ export function createDomApp({ host }) {
             recordGameplayFeedback(result);
         } else if (intent === 'locality.poi') {
             result = performLocalityPoiAction(state, payload.poiId, payload.action);
+            if (payload.action === 'shop') {
+                recordGameplayFeedback(result);
+                if (result.ok && getShopCatalogForPoi(payload.poiId)) setActiveView(uiState, 'craft');
+            }
         } else if (intent === 'training.learn') {
             result = trainCapabilityAtPoi(state, payload.capabilityId, payload.poiId);
             recordGameplayFeedback(result);

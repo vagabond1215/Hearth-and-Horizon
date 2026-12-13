@@ -508,7 +508,7 @@ function renderTradeServices(trade) {
     if (!trade.currentShop) {
         const shops = trade.localShops?.length
             ? `<div class="view-links">${trade.localShops.map((shop) => serviceActionButton(shop.action)).join('')}</div>`
-            : '<p class="empty-note">No merchant is available in this locality.</p>';
+            : '<p class="empty-note">No merchant is known here yet. Explore to discover local suppliers.</p>';
         return `
             <section class="opportunity-group" aria-labelledby="craft-trade-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-trade-heading">Trade</h2><small>Choose a merchant</small></div>

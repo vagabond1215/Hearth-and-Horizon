@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3-prealpha — Merchant connectivity
+
+- Connect Nessa Woodmere to a stock catalog of existing field supplies and tools; preserve existing shop transaction and item provenance authority.
+- Shop interaction provides feedback and opens Trade in Craft; Character shows the canonical wallet.
+- Extend the Thornwall browser journey through purchase, gathered-material sale and save/reopen.
+
 ## 0.1.2-prealpha — Post-combat save integrity
 
 - Detach ended combatant snapshots before awarding experience; preserve strict deterministic cache validation after equipment and livelihood changes.

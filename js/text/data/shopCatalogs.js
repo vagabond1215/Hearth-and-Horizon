@@ -1,8 +1,16 @@
 import { getCanonicalItem } from './canonicalItemRegistry.js';
 
-export const SHOP_CATALOG_VERSION = 6;
+export const SHOP_CATALOG_VERSION = 7;
 
 export const SHOP_CATALOGS = Object.freeze({
+    'poi-sandoria-s-corua': shop('poi-sandoria-s-corua', 'Elderwood Field Supplies', 'Nessa Woodmere supplies resin crews and travelers, and buys useful recovered and gathered materials.', [
+        item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
+        item('loaf-of-bread', 'Loaf of Bread', 12, ['food', 'starter']),
+        item('simple-bandage', 'Simple Bandage', 20, ['consumable', 'healing']),
+        item('travel-ration', 'Travel Ration', 20, ['food', 'travel']),
+        item('field-knife', 'Field Knife', 72, ['equipment', 'tool', 'weapon', 'dagger', 'cutting', 'field']),
+        item('woodsman-hatchet', 'Woodsman Hatchet', 92, ['equipment', 'tool', 'weapon', 'axe', 'woodcutting', 'field']),
+    ]),
     'poi-sandoria-s-ashene': shop('poi-sandoria-s-ashene', 'Southgate Arms', 'Practical arms for road wardens, travelers, and apprentices.', [
         item('bronze-sword', 'Bronze Sword', 76, ['weapon', 'sword', 'starter']),
         item('bronze-axe', 'Bronze Axe', 88, ['weapon', 'axe', 'starter']),

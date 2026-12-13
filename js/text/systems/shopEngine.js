@@ -142,7 +142,7 @@ export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
 
 export function findCurrentShopPoi(state, shopQuery = '') {
     const pois = getContextualPois(state).filter((poi) => poi.actions.includes('shop'));
-    if (!shopQuery) return pois[0] ?? null;
+    if (!shopQuery) return pois.find((poi) => poi.id === state.activePoiId) ?? pois[0] ?? null;
     const normalized = normalize(shopQuery);
     return pois.find((poi) => normalize(poi.name).includes(normalized) || normalize(poi.id).includes(normalized)) ?? null;
 }

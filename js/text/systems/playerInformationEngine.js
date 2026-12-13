@@ -85,7 +85,7 @@ function createPreparationModel(state) {
 
     const itemCount = containers.reduce((sum, container) => sum + container.items.reduce((inner, item) => inner + item.quantity, 0), 0);
     return Object.freeze({
-        gil: Math.max(0, Number(state.player.gil) || 0),
+        gil: Math.max(0, Number(state.player.wallet?.gil) || 0),
         itemCount,
         equipment: Object.freeze(equipment),
         containers: Object.freeze(containers),

@@ -4,6 +4,7 @@ export const THORNWALL_STEPS = [
     'gather sweetroot', 'return journey', 'deliver commitment', 'save progress and reopen',
     'post-save field encounter', 'post-victory equipment and harvesting', 'field health recovery',
     'gather resin and return', 'supplier commitment', 'post-combat save and reopen',
+    'merchant purchase and sale', 'trade save and reopen',
 ];
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
@@ -184,10 +185,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await wait.count() === 1) await click(wait);
             }
             if (await attack().count()) throw new Error('Encounter still active after combat action budget');
-            for (let i = 0; i < 3; i++) {
-                const recover = byCategory('recovery').getByRole('button', { name: /^(Recover from defeat|Rest in safety|Catch your breath|Finish · (Recover from defeat|Rest in safety|Catch your breath))/i });
-                if (await recover.count() !== 1) break;
+            const recover = byCategory('recovery').getByRole('button', { name: /^(Recover from defeat|Rest in safety|Catch your breath)$/i });
+            if (await recover.count() === 1) {
                 await click(recover);
+                await click(context().getByRole('button', { name: /^Finish ·/ }));
             }
             if (await place() !== 'South Redstone Reach') throw new Error('Combat recovery returned character to another locality; field return not attempted in this scenario');
         });
@@ -293,6 +294,43 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
                 await view('Journal');
                 if (!(await contract().innerText()).match(/credited|remembered/i) || !(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Commitment continuity did not persist after combat');
+            });
+            let tradeWallet = null;
+            const tradeSection = () => page.locator('.primary-view section[aria-labelledby="craft-trade-heading"]');
+            async function wallet() {
+                const match = (await page.locator('.primary-view').innerText()).match(/(\d+) gil on hand/i);
+                if (!match) throw new Error('Visible settlement wallet unavailable');
+                return Number(match[1]);
+            }
+            await stage('merchant purchase and sale', async () => {
+                await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
+                if (!(await nav('Craft').getAttribute('class')).split(/\s+/).includes('selected')) throw new Error('Shop did not open Craft/Trade');
+                if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');
+                const before = await wallet();
+                if (before !== 23) throw new Error('Expected 23 gil before shopping');
+                const water = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Buy · Flask of Water', exact: true }) });
+                if (!(await water.innerText()).includes('8 gil')) throw new Error('Water price unavailable');
+                await click(water.getByRole('button', { name: 'Buy · Flask of Water', exact: true }));
+                if (await wallet() !== before - 8) throw new Error('Purchase did not debit wallet');
+                const resin = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }) });
+                const price = (await resin.innerText()).match(/(\d+) gil each/i);
+                if (!price || Number(price[1]) <= 0) throw new Error('Visible resin sale price unavailable');
+                await click(resin.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }));
+                tradeWallet = before - 8 + Number(price[1]);
+                if (await wallet() !== tradeWallet) throw new Error('Sale did not credit displayed price');
+                await view('Character');
+                const character = await page.locator('.primary-view').innerText();
+                if (!character.includes('Gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Character wallet or inventory inconsistent after trade');
+            });
+            await stage('trade save and reopen', async () => {
+                await saveAndReopen();
+                await view('Character');
+                const character = await page.locator('.primary-view').innerText();
+                if (!character.includes('Gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Trade state did not persist');
+                await view('Craft');
+                if (await wallet() !== tradeWallet) throw new Error('Settlement wallet inconsistent after trade reload');
+                await view('Journal');
+                if (!(await contract().innerText()).match(/credited|remembered/i) || !(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Commitment continuity did not persist after trading');
             });
         }
     } finally {
