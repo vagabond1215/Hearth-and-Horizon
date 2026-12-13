@@ -28,6 +28,10 @@ Data:          83
 Benchmark:     3
 ```
 
+## T1 occupational and facility pilot — integrated
+
+Data 83 adds [trade/workshop catalog and facility check](T1_TRADE_WORKSHOP_PILOT.md) across five existing recipes, eight POIs, one installed home furnishing and two existing Builder projects. Grade and actual capability independent; known physical access required, no generic station/tool overrides for classified recipes. Unclassified recipes retain existing station rules. Existing work proficiency and project/task owners remain authoritative; independent mastery and ranks not implemented. Runtime 5e50b63 Check 960/960; R1 and Brasshaven presentation PASS, assisted Thornwall PASS; natural hunt unresolved. No maturity promotion.
+
 ## 0.9.400 production/item authority
 
 ### A0 — Production & Item Authority Hardening — COMPLETE
