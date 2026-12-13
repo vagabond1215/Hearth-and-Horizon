@@ -21,6 +21,8 @@ const PRIMARY_NAV = Object.freeze([
     ['world', 'World'],
 ]);
 
+import { DEVELOPER_MODE } from '../developerMode.js';
+
 export function renderDomApp({ state, uiState, session }) {
     const screen = uiState.screen ?? 'menu';
     let content = '';
@@ -29,7 +31,7 @@ export function renderDomApp({ state, uiState, session }) {
     else if (screen === 'creatorIntro') content = renderCreatorIntro(state, uiState, session);
     else content = renderMenuScreen(session, uiState);
 
-    return `<div class="hh-app">${content}${renderModal(session, uiState)}</div>`;
+    return `<div class="hh-app">${DEVELOPER_MODE ? '<div class="qa-mode-banner" role="status">DEV / QA MODE · isolated test saves · /dev help</div>' : ''}${content}${renderModal(session, uiState)}</div>`;
 }
 
 export function renderGameScreen(model, uiState = {}, session = {}) {

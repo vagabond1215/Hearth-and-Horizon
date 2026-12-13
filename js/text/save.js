@@ -5,8 +5,10 @@ import { refreshPlayerDerivedState, stripPlayerDerivedStateForPersistence } from
 import { isValidGameState, validateGameState } from './systems/validation.js';
 import { VERSION } from './version.js';
 
-const ACCOUNTS_KEY = 'hearthHorizonAccounts';
-const ACCOUNT_SESSION_KEY = 'hearthHorizonAccountSession';
+import { DEVELOPER_MODE } from './developerMode.js';
+
+const ACCOUNTS_KEY = DEVELOPER_MODE ? 'hearthHorizonQaAccounts' : 'hearthHorizonAccounts';
+const ACCOUNT_SESSION_KEY = DEVELOPER_MODE ? 'hearthHorizonQaAccountSession' : 'hearthHorizonAccountSession';
 const ACCOUNT_VERSION = VERSION.accountSave;
 const ENCODING = 'base64-json-v1';
 const RESERVED_ACCOUNT_NAMES = new Set(['local-adventurer', 'account', 'placeholder']);

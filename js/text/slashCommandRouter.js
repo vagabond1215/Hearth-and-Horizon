@@ -1,4 +1,6 @@
 import { createCommandRouter } from './commandRouter.js';
+import { createDeveloperCommandRouter } from './systems/developerCommandEngine.js';
+import { DEVELOPER_MODE } from './developerMode.js';
 import { replaceState } from './gameState.js';
 import {
     clearSave,
@@ -50,6 +52,7 @@ export function createSlashCommandRouter(state, services = {}) {
     const save = services.saveGame ?? saveGame;
     const reload = services.reload ?? (() => globalThis.window?.location?.reload?.());
     const clear = services.clearSave ?? clearSave;
+    const developer = createDeveloperCommandRouter(state, { storage: DEVELOPER_MODE ? globalThis.localStorage : null });
     let creatorActive = false;
 
     return function routeSlashCommand(rawCommand) {
@@ -74,6 +77,7 @@ export function createSlashCommandRouter(state, services = {}) {
         const commandName = SLASH_ALIASES[rawCommandName.toLowerCase()] ?? rawCommandName.toLowerCase();
 
         switch (commandName) {
+            case '/dev': return developer(input);
             case '/commands':
                 return SLASH_HELP;
             case '/menu':

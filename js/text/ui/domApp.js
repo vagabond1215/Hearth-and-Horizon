@@ -113,6 +113,7 @@ export function createDomApp({ host }) {
     function routeCommand(command) {
         const value = String(command ?? '').trim();
         if (!value) return '';
+        if (/^\/dev(?:\s|$)/i.test(value) && uiState.screen !== 'game') return 'Developer commands require an active character.';
         const combatWait = /^\/?wait(?:\s+(\d+))?$/i.exec(value);
         if (combatWait && state.activeBattle?.phase === 'active') {
             return advanceCombatSimulation(state, combatWait[1] ?? 1).message;

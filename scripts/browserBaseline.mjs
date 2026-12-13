@@ -10,11 +10,13 @@ import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS } from './browserJourney.
 
 const journey = process.argv.includes('--journey');
 const thornwall = process.argv.includes('--thornwall');
+const qa = process.argv.includes('--qa');
+if (qa && (!journey || !thornwall)) throw new Error('--qa requires --journey --thornwall');
 const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
-const out = resolve(journey ? (thornwall ? 'artifacts/browser-thornwall' : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
+const out = resolve(journey ? (thornwall ? (qa ? 'artifacts/browser-thornwall-qa' : 'artifacts/browser-thornwall') : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
-    scope: journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    scope: qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
     commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
@@ -67,7 +69,7 @@ try {
         const port = reservation.address().port;
         await new Promise(resolve => reservation.close(resolve));
         origin = 'http://127.0.0.1:' + port;
-        server = spawn(process.execPath, ['scripts/serve.js'], { env: { ...process.env, HOST: '127.0.0.1', PORT: String(port) }, stdio: ['ignore', 'pipe', 'pipe'] });
+        server = spawn(process.execPath, ['scripts/serve.js'], { env: { ...process.env, HOST: '127.0.0.1', PORT: String(port), HEARTH_HORIZON_QA: qa ? '1' : '0' }, stdio: ['ignore', 'pipe', 'pipe'] });
         server.stderr.on('data', chunk => diagnostic('server stderr', chunk));
         server.on('error', err => diagnostic('server error', err.message));
         let ready = false;
@@ -100,7 +102,9 @@ try {
         await visible(page.getByText('No characters yet.', { exact: true }));
         await visible(page.getByRole('button', { name: 'Create Character', exact: true }));
         report.storageKeys = await page.evaluate(() => Object.keys(localStorage).sort());
-        assert.ok(report.storageKeys.includes('hearthHorizonAccounts'));
+        assert.ok(report.storageKeys.includes(qa ? 'hearthHorizonQaAccounts' : 'hearthHorizonAccounts'));
+        assert.equal(report.storageKeys.includes(qa ? 'hearthHorizonAccounts' : 'hearthHorizonQaAccounts'), false);
+        assert.equal(await page.locator('.qa-mode-banner').count(), qa ? 1 : 0);
         await shot('02-local-profile');
     });
     await checkpoint('character creation', async () => {
@@ -205,7 +209,7 @@ try {
         });
     }
     if (journey) {
-        await assessJourney({ page, report, checkpoint, shot, thornwall, reopen: async () => {
+        await assessJourney({ page, report, checkpoint, shot, thornwall, qa, reopen: async () => {
             await page.close();
             page = await context.newPage();
             page.setDefaultTimeout(12000);

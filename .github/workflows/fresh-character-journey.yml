@@ -32,6 +32,17 @@ jobs:
       - name: Thornwall observed-blocker regression
         if: ${{ !cancelled() }}
         run: npm run browser:thornwall
+      - name: DEV1 assisted manufacturing regression (not E3)
+        if: ${{ !cancelled() }}
+        run: npm run browser:thornwall:qa
+      - name: Upload QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dev1-thornwall-qa
+          path: artifacts/browser-thornwall-qa/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload Thornwall evidence
         if: always()
         uses: actions/upload-artifact@v4

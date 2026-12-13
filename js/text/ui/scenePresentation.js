@@ -86,6 +86,7 @@ export function createSceneChronicle(state) {
     for (const event of state.events?.records ?? []) if (event.id) byId.set(event.id, event);
     const rows = [];
     for (const event of byId.values()) {
+        if (event.source === 'developerCommandEngine') continue;
         if (!Number.isFinite(event.worldTimeSeconds) || event.worldTimeSeconds < 0) continue;
         const text = narrate(event);
         if (!text) continue;

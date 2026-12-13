@@ -13,14 +13,14 @@ export const JOURNEY_STEPS = [
     'forge production', 'deliver commitment', 'save progress and reopen',
 ];
 
-export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false }) {
+export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false }) {
     const region = thornwall ? 'Elderwood' : 'Redstone Reach';
     const destination = thornwall ? 'West Elderwood' : 'South Redstone Reach';
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const steps = thornwall ? THORNWALL_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: 'scripted E3 reachability probe', actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    report.journey = { kind: qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -433,6 +433,17 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('glove Barkboar hunting', async () => {
                 await view('Journal');
+                if (qa) {
+                    const command = '/dev giveitem item-elderwood-barkboar-hide 2';
+                    const input = page.locator('#omnibox-input');
+                    await input.fill(command);
+                    await input.press('Enter');
+                    const output = await page.locator('.activity-feed-lines').innerText();
+                    if (!/QA OK: Granted 2/.test(output)) throw new Error('QA hide grant not confirmed: ' + output);
+                    report.journey.developerInterventions.push({ phase, command, output, evidence: 'ASSISTED' });
+                    if (await gloves().getByRole('button', { name: /^(Travel|Return|Go to).*Thornwall/i }).count() !== 1) throw new Error('Granted hides did not unlock normal tannery route');
+                    return;
+                }
                 for (let attempt = 0; attempt < 8; attempt++) {
                     if (await gloves().getByRole('button', { name: /^(Travel|Return|Go to).*Thornwall/i }).count() === 1) return;
                     await equip('Bronze Sword');

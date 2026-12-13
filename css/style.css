@@ -1433,3 +1433,6 @@ p {
     .scene-map-layout .movement-pad { justify-self: center; }
     .chronicle-row { grid-template-columns: 1fr; gap: 0.15rem; }
 }
+
+/* Explicit QA server only; never rendered in normal play. */
+.qa-mode-banner { padding: 4px 12px; background: #673e13; color: #fff4dd; font-size: 12px; text-align: center; }
