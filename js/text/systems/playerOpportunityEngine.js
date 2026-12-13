@@ -341,7 +341,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
 
 // Use the same knowledge/entry rules as the locality authority. A referral never
 // grants immediate travel or facility access.
-function createKnownPoiAccessAction(state, poi, id) {
+export function createKnownPoiAccessAction(state, poi, id, fallbackLabel = 'Explore for a forge') {
     const anchor = state.localKnowledge?.currentAnchor;
     const here = anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId;
     if (state.activePoiId) {
@@ -359,7 +359,7 @@ function createKnownPoiAccessAction(state, poi, id) {
         return action(`find-${id}`, `Look for ${poi.name}`, 'locality.explore', { targetPoiId: poi.id });
     }
     // A character without the guide referral must acquire a lead normally.
-    return action(`explore-${id}`, 'Explore for a forge', 'locality.explore');
+    return action(`explore-${id}`, fallbackLabel, 'locality.explore');
 }
 
 function createTrainingOpportunity({ state, origin, destination, inDestination }) {
@@ -516,7 +516,7 @@ function createRegionalOutboundStep(state, origin, destination, purpose) {
     };
 }
 
-function createTransitionStep(state, targetPlaceId, options = {}) {
+export function createTransitionStep(state, targetPlaceId, options = {}) {
     if (state.currentPlaceId === targetPlaceId) {
         return { status: OPPORTUNITY_STATUSES.COMPLETE, action: null };
     }

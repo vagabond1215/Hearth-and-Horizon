@@ -2,6 +2,7 @@ import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getPointOfInterest } from '../data/pointsOfInterest.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getProductionItem } from '../data/productionItems.js';
+import { getProductionDefinition } from '../data/productionCatalog.js';
 import { getCanonicalResourceItem } from '../data/resourceItemRegistry.js';
 import { listCommitmentDefinitions } from '../data/commitments.js';
 import {
@@ -17,6 +18,8 @@ import { isSettlementLocality, listLocalityDestinations } from './localityEngine
 import { decorateCampaignReadabilityModel } from './playerCampaignReadabilityEngine.js';
 import { decoratePlayerDangerRecoveryModel } from './playerDangerRecoveryEngine.js';
 import { hasInteractedWithPoi } from './localKnowledgeEngine.js';
+import { createKnownPoiAccessAction, createTransitionStep } from './playerOpportunityEngine.js';
+import { checkProductionRequirements } from './productionEngine.js';
 import { findTravelRoute } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 
@@ -158,6 +161,9 @@ function createActiveCommitmentOpportunity(state, definition, { giverName, offer
         return requirement(`Carry ${itemRequirement.quantity} ${item?.name ?? itemRequirement.itemId}`, carried >= itemRequirement.quantity);
     });
     const allItemsReady = itemRequirements.every((entry) => entry.met);
+    if (definition.id === 'commitment-thornwall-forester-gloves' && !allItemsReady) {
+        return createForesterManufacturingOpportunity(state, definition, offerPlace, itemRequirements);
+    }
     const inOfferPlace = state.currentPlaceId === definition.offerPlaceId;
     const fieldSource = definition.fieldSourceId ? getCanonicalGatheringSource(definition.fieldSourceId) : null;
     const sourceRequirement = fieldSource
@@ -234,6 +240,86 @@ function createActiveCommitmentOpportunity(state, definition, { giverName, offer
         action: nextAction,
         regionLabel: atFieldSource ? getPlace(fieldSource.placeId)?.region ?? offerPlace?.region ?? null : offerPlace?.region ?? null,
     });
+}
+
+
+/** A commission-scoped projection of existing recipes, not a recipe or task owner. */
+function createForesterManufacturingOpportunity(state, definition, offerPlace, itemRequirements) {
+    const tannery = getPointOfInterest('poi-sandoria-s-faulpie');
+    const binding = getProductionDefinition('craft-elderwood-hide-binding');
+    const tanning = getProductionDefinition('process-elderwood-tanned-hide');
+    const gloves = getProductionDefinition(definition.requiredItems[0].provenanceSourceId);
+    const quantity = (itemId) => qualifyingQuantity(state, { itemId });
+    // Practice on binding first; the canonical tanning and stitching proficiency
+    // requirements remain in the production engine.
+    const processes = [binding, tanning].filter((recipe) =>
+        recipe.outputs.some((output) => quantity(output.itemId) < output.quantity));
+    const rawNeeds = new Map();
+    for (const recipe of processes) {
+        for (const input of recipe.inputs) rawNeeds.set(input.itemId, (rawNeeds.get(input.itemId) ?? 0) + input.quantity);
+    }
+    const requirements = [
+        requirement('Commitment accepted', true),
+        ...[...rawNeeds].map(([itemId, needed]) => requirement(
+            `Carry ${needed} ${getCommitmentItem(itemId)?.name ?? itemId}`, quantity(itemId) >= needed)),
+        ...[binding, tanning].flatMap((recipe) => recipe.outputs.map((output) => requirement(
+            `Prepare ${getCommitmentItem(output.itemId)?.name ?? output.itemId}`, quantity(output.itemId) >= output.quantity))),
+        ...itemRequirements,
+    ];
+    const progress = `At Edrin Bale's tannery: ${binding.name} → ${tanning.name} → ${gloves.name}. Binding practice prepares you for tanning; tanning prepares you for stitching.`;
+    const base = {
+        id: `commitment-${definition.id}`, category: 'commitment', title: definition.name,
+        reason: 'The commission follows existing material, proficiency and workshop requirements.',
+        progress, requirements, regionLabel: offerPlace?.region ?? null,
+    };
+    const result = (summary, status, action = null, blockers = []) => opportunity({ ...base, summary, status, action, blockers });
+    const sources = [
+        getCanonicalGatheringSource('source-west-elderwood-amber-resin-grove'),
+        getCanonicalGatheringSource('source-west-elderwood-duskcap-ring'),
+    ];
+    const activeWork = listWorkRecords(state, { status: WORK_STATUSES.ACTIVE }).find((work) =>
+        [binding.id, tanning.id, gloves.id].includes(work.data?.processId) ||
+        sources.some((source) => source.id === work.data?.sourceId));
+    if (activeWork) return result(`Finish ${activeWork.label} before continuing the commission.`, 'active',
+        action(`finish-${activeWork.id}`, `Finish · ${activeWork.label}`, 'activity.advanceToCompletion'));
+    if (state.activeBattle?.phase === 'active') return result('Finish the encounter before returning to the commission.', 'blocked');
+    if (state.travel?.active) return result('Finish the current journey before continuing.', 'active',
+        action('finish-glove-travel', 'Finish current journey', 'activity.advanceToCompletion'));
+    const missing = [...rawNeeds].filter(([itemId, needed]) => quantity(itemId) < needed);
+    if (missing.length) {
+        const field = getPlace('west-elderwood');
+        if (state.currentPlaceId !== field.id) {
+            const transition = state.activePoiId
+                ? { action: action('leave-for-glove-materials', 'Leave current venue', 'locality.poi.leave') }
+                : createTransitionStep(state, field.id);
+            return result(`Find the remaining materials in ${field.name}: hunt and skin Barkboar for hides, gather Amber Resin and Duskcap as needed. Bring a cutting tool.`,
+                transition.action ? 'ready' : 'available', transition.action);
+        }
+        for (const source of sources) {
+            const input = missing.find(([itemId]) => itemId === source.outputItemId);
+            if (!input) continue;
+            const needed = input[1] - quantity(input[0]);
+            const check = checkGatheringWorkRequirements(state, source.id, { quantity: needed });
+            return result(`Gather ${needed} more ${getCommitmentItem(input[0])?.name ?? input[0]} at ${source.name}.`,
+                check.ok ? 'ready' : 'blocked',
+                check.ok ? action(`gather-${source.id}`, `${capitalize(source.action)} · ${source.name}`, 'gathering.start',
+                    { sourceId: source.id, quantity: needed }) : null, check.ok ? [] : check.blockers);
+        }
+        return result('Hunt Elderwood Barkboar and recover hides with the existing field recovery action. Hare hides do not satisfy this recipe. Rest and re-equip for combat as needed.', 'available');
+    }
+    const recipe = processes[0] ?? gloves;
+    const check = checkProductionRequirements(state, recipe);
+    if (check.ok) return result(`Ready to ${recipe.name.toLowerCase()}.`, 'ready',
+        action(`start-${recipe.id}`, `Start · ${recipe.name}`, 'production.start', { processId: recipe.id }));
+    if (check.blockers.some((blocker) => blocker.startsWith('Requires workstation:'))) {
+        if (state.currentPlaceId !== tannery.placeId) {
+            const step = createReturnStep(state, definition);
+            return result('Return to Thornwall Southgate and find Edrin Bale’s tannery.', step.action ? 'ready' : 'available', step.action, check.blockers);
+        }
+        const step = createKnownPoiAccessAction(state, tannery, 'glove-tannery', 'Explore for the tannery');
+        return result('Find and enter Edrin Bale’s tannery before starting work.', 'ready', step, check.blockers);
+    }
+    return result(`Prepare to ${recipe.name.toLowerCase()}.`, 'blocked', null, check.blockers);
 }
 
 function createReturnStep(state, definition) {

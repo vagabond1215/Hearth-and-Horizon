@@ -14,6 +14,10 @@ import {
 } from '../js/text/data/regionalContentPacks.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
 import { createNewGameState } from '../js/text/gameState.js';
+import { createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
+import { exploreLocality, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { activateAbility } from '../js/text/systems/abilityEngine.js';
 import { grantCapability } from '../js/text/systems/capabilityEngine.js';
 import {
@@ -172,4 +176,41 @@ test('Barkboar Brace is character-owned and executable through the existing abil
     assert.equal(result.data.activation.costs.tp, 300);
     assert.equal(result.data.effects[0].type, 'damage');
     assert.equal(result.data.effects[1].type, 'status');
+});
+
+test('Forester commission projects missing materials and uses actual tannery entry and beginner practice', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const id = 'commitment-thornwall-forester-gloves';
+    const tannery = 'poi-sandoria-s-faulpie';
+    assert.equal(acceptCommitment(state, id).ok, true);
+    assert.equal(getPoiKnowledge(state, tannery).knowledgeState, 'referenced');
+    let lead = createCommitmentOpportunity(state, id);
+    assert.match(lead.progress, /Cure Barkboar Hide Binding.*Tan Barkboar Hide with Duskcap.*Stitch Forester Grip Gloves/);
+    assert.ok(lead.requirements.some((entry) => entry.label.startsWith('Carry 2 ') && !entry.met));
+    // Material fixture only: no proficiency grant, station override, or venue teleport.
+    for (const [itemId, count] of [['item-elderwood-barkboar-hide', 2], ['item-elderwood-amber-resin', 1], ['item-elderwood-duskcap', 1]]) {
+        addItem(state, getCanonicalResourceItem(itemId), count);
+    }
+    lead = createCommitmentOpportunity(state, id);
+    if (lead.action.intent === 'locality.poi.leave') {
+        assert.equal(leaveLocalityPoi(state).ok, true);
+        lead = createCommitmentOpportunity(state, id);
+    }
+    assert.equal(lead.action.intent, 'locality.explore');
+    assert.equal(lead.action.payload.targetPoiId, tannery);
+    assert.equal(exploreLocality(state, lead.action.payload).ok, true);
+    assert.equal(enterLocalityPoi(state, tannery).ok, true);
+    for (const processId of ['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves']) {
+        lead = createCommitmentOpportunity(state, id);
+        assert.equal(lead.action?.intent, 'production.start', JSON.stringify(lead));
+        assert.equal(lead.action.payload.processId, processId);
+        assert.equal(startProductionWork(state, processId).ok, true);
+        assert.equal(createCommitmentOpportunity(state, id).action?.intent, 'activity.advanceToCompletion');
+        assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    }
+    assert.equal(createCommitmentOpportunity(state, id).action?.intent, 'commitment.resolve');
+    const gil = state.player.wallet.gil;
+    assert.equal(resolveCommitment(state, id).ok, true);
+    assert.equal(state.player.wallet.gil, gil + 68);
+    assert.equal(createCommitmentOpportunity(state, id).title, 'Grip for the Resin Crews · credited');
 });

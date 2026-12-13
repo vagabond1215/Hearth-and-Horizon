@@ -1,6 +1,7 @@
 import { getCapability } from '../data/capabilities.js';
 import { getCommitmentDefinition } from '../data/commitments.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
+import { referencePoi } from './localKnowledgeEngine.js';
 import {
     applyCarriedItemRemovalPlan,
     getCarriedItemQuantity,
@@ -86,6 +87,10 @@ export function acceptCommitment(state, commitmentId) {
         followUpSeenAtWorldSeconds: null,
     };
     commitments.records[definition.id] = record;
+    // Nessa's accepted commission supplies a named tannery lead, not access.
+    if (definition.id === 'commitment-thornwall-forester-gloves') {
+        referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
+    }
     const event = emitSemanticEvent(state, 'commitment.accepted', {
         commitmentId: definition.id,
         giverNpcId: definition.giverNpcId,
