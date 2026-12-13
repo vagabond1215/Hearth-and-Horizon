@@ -6,11 +6,12 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { VERSION } from '../js/text/version.js';
 
-import { assessJourney, JOURNEY_STEPS } from './browserJourney.mjs';
+import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS } from './browserJourney.mjs';
 
 const journey = process.argv.includes('--journey');
+const thornwall = process.argv.includes('--thornwall');
 const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
-const out = resolve(journey ? 'artifacts/browser-journey' : 'artifacts/browser-baseline');
+const out = resolve(journey ? (thornwall ? 'artifacts/browser-thornwall' : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
     scope: journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
@@ -18,7 +19,7 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? JOURNEY_STEPS : ['save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? THORNWALL_STEPS : JOURNEY_STEPS) : ['save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -105,7 +106,7 @@ try {
     await checkpoint('character creation', async () => {
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
         await visible(screen('creator'));
-        await page.locator('[data-creator-choice="nation"][data-value="brasshaven"]').click();
+        await page.locator('[data-creator-choice="nation"][data-value="' + (thornwall ? 'thornwall' : 'brasshaven') + '"]').click();
         await page.getByLabel('Name', { exact: true }).fill(characterName);
         await shot('03-creator');
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
@@ -120,7 +121,7 @@ try {
         await visible(page.locator('.scene-view'));
         await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
         place = await page.locator('.place-heading strong').innerText();
-        assert.match(place, /Brasshaven/i);
+        assert.match(place, thornwall ? /Thornwall/i : /Brasshaven/i);
         report.startingPlace = place;
         await metrics('desktop');
         await shot('05-scene-desktop');
@@ -135,7 +136,7 @@ try {
         }
     });
     if (journey) {
-        await assessJourney({ page, report, checkpoint, shot, reopen: async () => {
+        await assessJourney({ page, report, checkpoint, shot, thornwall, reopen: async () => {
             await page.close();
             page = await context.newPage();
             page.setDefaultTimeout(12000);

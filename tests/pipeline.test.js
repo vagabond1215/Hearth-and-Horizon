@@ -15,8 +15,8 @@ import {
 
 
 test('version manifest separates product package persistence data and scale-content versions', () => {
-    assert.equal(PRODUCT_VERSION, '0.1.0-prealpha');
-    assert.equal(PACKAGE_VERSION, '0.1.0-prealpha');
+    assert.equal(PRODUCT_VERSION, '0.1.1-prealpha');
+    assert.equal(PACKAGE_VERSION, '0.1.1-prealpha');
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
@@ -101,7 +101,7 @@ test('version manifest separates product package persistence data and scale-cont
             characterAffinity: SYSTEM_VERSIONS.characterAffinity,
         },
         {
-            versionManifest: '0.1.0-prealpha',
+            versionManifest: '0.1.1-prealpha',
             actionResults: '0.2.0',
             performanceHarness: '0.3.0',
             lifecycleHarness: '0.13.0',
@@ -165,7 +165,7 @@ test('version manifest separates product package persistence data and scale-cont
             localKnowledge: '0.1.0',
             discoveryPersistence: '0.2.0',
             poiDiscovery: '0.4.0',
-            gameViewModels: '0.19.0',
+            gameViewModels: '0.19.1',
             trainingServices: '0.1.0',
             playerEntity: '0.11.0',
             progression: '0.8.0',
@@ -174,8 +174,8 @@ test('version manifest separates product package persistence data and scale-cont
     );
 
     assert.equal(Object.hasOwn(SYSTEM_VERSIONS, 'saveMigrations'), false);
-    assert.match(describeVersion(), /Product: 0\.1\.0-prealpha/);
-    assert.match(describeVersion(), /Package: 0\.1\.0-prealpha/);
+    assert.match(describeVersion(), /Product: 0\.1\.1-prealpha/);
+    assert.match(describeVersion(), /Package: 0\.1\.1-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
     assert.match(describeVersion(), /Data: 82/);
@@ -206,7 +206,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /relationships: 0\.2\.0/);
     assert.match(describeSystemVersions(), /socialRequirements: 0\.1\.0/);
     assert.match(describeSystemVersions(), /socialRequirementEngine: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /playerContinuity: 0\.7\.0/);
+    assert.match(describeSystemVersions(), /playerContinuity: 0\.7\.1/);
     assert.match(describeSystemVersions(), /npcWorldProjection: 0\.1\.1/);
     assert.match(describeSystemVersions(), /enemyEncounterProjection: 0\.1\.0/);
     assert.match(describeSystemVersions(), /presentationLog: 0\.1\.0/);

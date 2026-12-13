@@ -1,6 +1,6 @@
 {
   "name": "hearth-and-horizon",
-  "version": "0.1.0-prealpha",
+  "version": "0.1.1-prealpha",
   "private": true,
   "type": "module",
   "description": "Original text-first persistent fantasy life RPG with deterministic simulation, exploration, livelihoods, relationships, and dangerous travel.",
@@ -8,6 +8,7 @@
     "serve": "node scripts/serve.js",
     "browser:baseline": "node scripts/browserBaseline.mjs",
     "browser:journey": "node scripts/browserBaseline.mjs --journey",
+    "browser:thornwall": "node scripts/browserBaseline.mjs --journey --thornwall",
     "start": "npm run serve",
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",

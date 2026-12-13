@@ -8,3 +8,4 @@ build/
 .idea/
 artifacts/browser-baseline/
 artifacts/browser-journey/
+artifacts/browser-thornwall/

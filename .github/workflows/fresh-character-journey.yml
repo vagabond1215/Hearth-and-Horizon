@@ -29,6 +29,17 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Scripted player journey
         run: npm run browser:journey
+      - name: Thornwall observed-blocker regression
+        if: ${{ !cancelled() }}
+        run: npm run browser:thornwall
+      - name: Upload Thornwall evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-thornwall-journey
+          path: artifacts/browser-thornwall/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload journey evidence
         if: always()
         uses: actions/upload-artifact@v4

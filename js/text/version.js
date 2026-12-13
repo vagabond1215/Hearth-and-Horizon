@@ -1,5 +1,5 @@
-export const PRODUCT_VERSION = '0.1.0-prealpha';
-export const PACKAGE_VERSION = '0.1.0-prealpha';
+export const PRODUCT_VERSION = '0.1.1-prealpha';
+export const PACKAGE_VERSION = '0.1.1-prealpha';
 
 export const VERSION = Object.freeze({
     product: PRODUCT_VERSION,
@@ -14,7 +14,7 @@ export const VERSION = Object.freeze({
 });
 
 export const SYSTEM_VERSIONS = Object.freeze({
-    versionManifest: '0.1.0-prealpha',
+    versionManifest: '0.1.1-prealpha',
     actionResults: '0.2.0',
     semanticEvents: '0.1.0',
     foundationReadiness: '0.2.0',
@@ -41,7 +41,7 @@ export const SYSTEM_VERSIONS = Object.freeze({
     resourceRecovery: '0.1.0',
     resourceRecoveryWork: '0.3.0',
     characterActivity: '0.3.0',
-    activityAdvance: '0.6.0',
+    activityAdvance: '0.7.0',
     campaignRecovery: '0.3.0',
     workTasks: '0.2.0',
     workProficiencies: '0.2.0',
@@ -137,14 +137,14 @@ export const SYSTEM_VERSIONS = Object.freeze({
     dayCycle: '0.2.0',
     dayCyclePersistence: '0.1.0',
     commandShell: '0.5.4',
-    domUi: '0.10.4',
+    domUi: '0.10.5',
     domRoot: '0.1.0',
     domOnboarding: '0.1.0',
-    gameViewModels: '0.19.0',
+    gameViewModels: '0.19.1',
     playerInformation: '0.3.0',
     playerExperience: '0.3.0',
     playerOpportunities: '0.2.0',
-    playerContinuity: '0.7.0',
+    playerContinuity: '0.7.1',
     playerCampaignReadability: '0.2.0',
     playerDangerRecovery: '0.2.0',
     localityNavigation: '0.5.0',
