@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { VERSION } from '../js/text/version.js';
 
-import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, T2B_QA_STEP } from './browserJourney.mjs';
+import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, T2B_QA_STEP, T2C_QA_STEP } from './browserJourney.mjs';
 
 const journey = process.argv.includes('--journey');
 const thornwall = process.argv.includes('--thornwall');
@@ -23,7 +23,7 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP] : [])] : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {

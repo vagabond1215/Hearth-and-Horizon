@@ -89,7 +89,7 @@ export const POI_FACILITIES = freeze({
     'poi-ironspine-common-hearth': facility('facility-ironspine-survey-bench', 'Ironspine Common Repair Bench', 2, ['stone-polishing']),
 });
 export const FURNITURE_FACILITIES = freeze({
-    'joiners-workbench': facility('facility-home-joiners-bench', "Joiner's Workbench", 2, ['timber-shaping']),
+    'joiners-workbench': facility('facility-home-joiners-bench', "Joiner's Workbench", 2, ['timber-shaping', 'wood-sealing']),
 });
 
 export function getPoiFacility(poiId) {

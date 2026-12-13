@@ -96,7 +96,7 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
 
     const beforeWorkbench = checkProductionRequirements(state, 'craft-elderwood-resin-board');
     assert.equal(beforeWorkbench.ok, false);
-    assert.ok(beforeWorkbench.blockers.some((blocker) => /workstation: woodshop/i.test(blocker)));
+    assert.ok(beforeWorkbench.blockers.some((blocker) => /Requires facility: grade 2.*Wood sealing/i.test(blocker)));
 
     addItem(state, 'item-elderwood-resin-board', 2);
     addItem(state, 'item-copper-trail-clasp', 1);
@@ -146,6 +146,9 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
     const readyAtHome = checkProductionRequirements(state, 'craft-elderwood-resin-board');
     assert.equal(readyAtHome.ok, true, readyAtHome.blockers.join(' '));
     assert.ok(readyAtHome.availableStationTags.includes('woodshop'));
+    assert.equal(readyAtHome.facility.facility.furnitureId, 'joiners-workbench');
+    assert.equal(checkProductionRequirements(state, 'process-elderwood-resin-pitch').facility.ok, false, 'a sealing bench does not supply a resin kettle');
+    assert.equal(checkProductionRequirements(state, 'craft-elderwood-hunters-bracer').facility.ok, false, 'a sealing bench does not supply composite fitting');
 
     const board = createSettlementServiceBoard(state);
     assert.ok(board.homeWorkshop);
