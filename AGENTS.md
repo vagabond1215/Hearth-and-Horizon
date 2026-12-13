@@ -130,25 +130,35 @@ Rules:
 
 The wall-clock budget is primary; the cycle limit is a fallback guardrail, not permission to exceed 2:45 when elapsed time is known.
 
-## Required end-of-session handoff
+## Mandatory per-pass run instruction and thread handoff
 
-Before returning from a substantive repo session, update `docs/THREAD_HANDOFF.md` when the repository state or immediate next work changed. The final status should make it possible for another thread to continue without reconstructing the session from chat history.
+**Every bounded repository work pass follows this sequence: refresh → inspect → implement or diagnose → validate → checkpoint → update handoff → report.** This also applies when a pass is blocked, interrupted, documentation-only, or ends with failing or pending validation. Do not leave handoff maintenance to the end of a long thread.
 
-Record at minimum:
+### Start of each pass
 
-- current `main` SHA and any relevant validation/review PR;
-- validated implementation/runtime SHA;
-- target product/subversion and schema/data decisions;
-- active pass and whether it is active, blocked, or complete;
-- what was completed in this session;
-- tests/benchmarks/census/CI status actually observed;
-- known failures or blockers;
-- exact files/authorities the next thread should inspect;
-- the next bounded work unit that was **not** started;
-- deferred work discovered but deliberately not started;
-- explicit do-not-redo notes when a prior audit/discovery sequence is closed.
+1. Read this file and [docs/THREAD_HANDOFF.md](docs/THREAD_HANDOFF.md), then the remaining authorities in the required read order.
+2. Verify actual branch head, recent changes, relevant open PRs and exact-commit validation. Reconcile stale or pending evidence; distinguish the currently selected task from deferred roadmap work.
+3. Select only the authorized bounded unit. If resuming a thread, start from the named next action rather than repeating closed discovery or relying on conversation memory.
 
-Keep the handoff concise. Historical detail belongs in `docs/ROADMAP.md`, `docs/VERSIONING_AND_RELEASE_ROADMAP.md`, `docs/EXECUTION_PIPELINE.md`, and git history rather than being recopied into every thread handoff.
+### End of each pass (required closeout)
+
+Update [docs/THREAD_HANDOFF.md](docs/THREAD_HANDOFF.md) in the repository before reporting or starting another bounded pass. Include the handoff in the implementation checkpoint where practical, or commit a concise documentation-only follow-up after collecting evidence. Keep the working tree and remote reference coherent; never claim a remote update succeeded before verifying it. If access or validation is unavailable, record the blocker wherever the repository can be updated and disclose anything that could not be persisted.
+
+Use the existing handoff headings as the standard template:
+
+- **Checkpoint:** last inspected main SHA, last validated runtime SHA, exact evidence target, product/package and Account Save/Game State/Data/Benchmark contracts, date and relevant PRs.
+- **Current assignment:** active packet, explicit status (ACTIVE / BLOCKED / COMPLETE), scope and user-approved decisions.
+- **Validation:** actual focused/full tests, Check, browser journeys, applicable benchmarks/census, independent evidence, pending/not-run items, links or exact run IDs and their tested SHA. Distinguish E2/E3/E4 and prior evidence from current-head evidence. Never infer a pass from a queued run.
+- **Completed this pass:** concrete changes and files or implementation commits, including any decisions not explicitly specified by the user.
+- **Open blockers:** exact observed failure, impact, reproduction/evidence, and next diagnostic step. Separate confirmed facts from hypotheses.
+- **Next bounded action:** one specific executable next task, files/authorities to inspect, completion criteria and what to do if blocked. Record subsequent dependencies and explicitly deferred work without authorizing them.
+- **Continuity:** durable design rules, do-not-redo decisions, and links to earlier evidence or immutable history. Include a reusable short restart prompt.
+
+Refresh or replace stale entries rather than continually appending duplicate progress reports. Keep only the current working snapshot and essential continuity in the handoff; preserve older evidence in Git history, domain ledgers and the execution pipeline. Update the pipeline when priorities, dependencies or packet status change. Do not copy the entire roadmap into the handoff.
+
+A handoff committed alongside runtime changes cannot contain its own resulting commit SHA. Record the inspected parent or evidence-bearing runtime SHA and identify any documentation-only successor; the next run must resolve actual main again. Do not generate an endless sequence of metadata-only commits just to embed a new self-referential SHA or poll pending CI. If a read-only pass finds no change to status or evidence, confirm the handoff remains accurate rather than making a meaningless edit.
+
+This is a closeout requirement, not permission to exceed the autonomous-session budget or begin unrelated work. A new thread can continue from repository files alone; no prior conversation transcript is required.
 
 ## Project intent that must survive handoffs
 
