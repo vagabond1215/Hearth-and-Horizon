@@ -618,7 +618,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                                 if(/^(Go to|Enter|Leave|Look for|Explore)/.test(label)){await click(next);continue;}
                             }
                         }
-                        const look=context().getByRole('button',{name:'Look Around',exact:true});
+                        const look=context().getByRole('button',{name:/^(Look Around|Explore|Continue Exploring)$/});
                         if(await look.count()===1){await click(look);continue;}
                         throw new Error('Cannot locate workshop for '+name);
                     }
@@ -631,7 +631,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         if(await place()===destination)return;
                         const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Walk to|Enter) · '+destination+'$')});
                         if(await go.count()===1){await click(go);continue;}
-                        const look=context().getByRole('button',{name:i<18?'Look Around':'Explore',exact:true});
+                        const look=context().getByRole('button',{name:/^(Look Around|Explore|Continue Exploring)$/});
                         if(await look.count()===1){await click(look);continue;}
                         throw new Error('No ordinary district discovery action for '+destination);
                     }
