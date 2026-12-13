@@ -30,7 +30,7 @@ export function createScenePresentation(state, { navigationMode, nearby, activit
     const timeOfDay = time.hour < 5 ? 'Night' : time.hour < 8 ? 'Early morning'
         : time.hour < 12 ? 'Morning' : time.hour < 17 ? 'Afternoon' : time.hour < 21 ? 'Evening' : 'Night';
     const venue = nearby.find(entry => entry.present) ?? null;
-    const entrance = nearby.find(entry => entry.atEntrance) ?? null;
+    const entrance = nearby.find(entry => entry.atEntrance && entry.requiresEntry) ?? null;
     const battle = state.activeBattle?.phase === 'active' ? state.activeBattle : null;
     const mode = battle ? 'combat' : state.travel?.active ? 'travel'
         : activity ? 'activity' : venue ? 'venue' : navigationMode === 'exploration' ? 'wilderness' : 'settlement';

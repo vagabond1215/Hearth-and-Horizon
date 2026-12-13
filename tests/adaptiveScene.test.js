@@ -48,6 +48,7 @@ test('Scene follows actual locality, journey, wilderness, work and combat withou
     assert.equal(startGatheringWork(state, 'source-west-elderwood-sweetroot-patch', { quantity: 2 }).ok, true);
     assert.equal(mode(state), 'activity');
     assert.equal(count(render(state), /class="panel activity-panel"/g), 1);
+    assert.doesNotMatch(render(state), /<svg class="minimap"|aria-label="Movement controls"/);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(mode(state), 'wilderness');
     const chronicle = createSceneChronicle(state);
@@ -98,16 +99,26 @@ test('Pursuits are optional bounded known-record filters, with no hidden objecti
 
 test('A reached entrance and an entered venue are distinct Scene observations', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
-    const poi = reachPoi(state, 'poi-sandoria-s-corua');
+    // A guild has a real entry transition; an outdoor vendor does not.
+    const poi = reachPoi(state, 'poi-sandoria-s-faulpie');
+    assert.equal(state.activePoiId, null);
     assert.equal(mode(state), 'settlement');
     assert.equal(model(state).scene.presentation.entrance.id, poi.id);
-    assert.match(render(state), /entrance to Nessa Woodmere/);
+    assert.match(render(state), /entrance to Edrin Bale/);
     assert.equal(enterLocalityPoi(state, poi.id).ok, true);
     assert.equal(mode(state), 'venue');
     assert.equal(model(state).scene.presentation.venue.id, poi.id);
-    assert.match(render(state), /scene-venue-name">Nessa Woodmere/);
+    assert.match(render(state), /scene-venue-name">Edrin Bale/);
     assert.equal(leaveLocalityPoi(state).ok, true);
     assert.equal(mode(state), 'settlement');
+    assert.equal(model(state).scene.presentation.entrance.id, poi.id);
+    const vendor = reachPoi(state, 'poi-sandoria-s-corua');
+    assert.equal(mode(state), 'venue');
+    assert.equal(model(state).scene.presentation.venue.id, vendor.id);
+    assert.equal(leaveLocalityPoi(state).ok, true);
+    assert.equal(mode(state), 'settlement');
+    assert.equal(model(state).scene.presentation.entrance, null);
+    assert.doesNotMatch(render(state), /entrance to Nessa Woodmere/);
 });
 
 test('Disappeared pursuit references cannot prevent pinning a known pursuit', () => {

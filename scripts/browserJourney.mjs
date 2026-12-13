@@ -69,19 +69,34 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (expected === 'wilderness') {
             if (await page.locator('.minimap').count() !== 1 || await page.getByLabel('Movement controls', { exact: true }).count() !== 1) throw new Error('Wilderness map or movement duplicated');
         }
-        if (['activity', 'travel'].includes(expected) && await page.locator('.activity-panel').count() !== 1) throw new Error('Activity progress duplicated');
+        if (['activity', 'travel'].includes(expected)) {
+            if (await page.locator('.activity-panel').count() !== 1) throw new Error('Activity progress duplicated');
+            if (await page.locator('.minimap').count() || await page.getByLabel('Movement controls', { exact: true }).count()) throw new Error('Inactive movement controls distract from current activity');
+        }
         if (!capturedSceneModes.has(expected)) {
             const measure = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth) }));
+            const checkReachability = async () => {
+                const buttons = scene.locator('.context-bar button');
+                for (let i = 0; i < await buttons.count(); i++) {
+                    await buttons.nth(i).click({ trial: true, timeout: 5000 });
+                    await buttons.nth(i).focus();
+                    if (!(await buttons.nth(i).evaluate(el => document.activeElement === el))) throw new Error('Scene context control cannot receive focus: ' + expected);
+                }
+                await page.evaluate(() => window.scrollTo(0, 0));
+            };
             const desktop = await measure();
             if (desktop.horizontalOverflow) throw new Error('Desktop Scene overflow: ' + expected);
+            await checkReachability();
             await shot('scene-' + expected);
             const viewport = page.viewportSize();
             try {
                 await page.setViewportSize({ width: 390, height: 844 });
                 const narrow = await measure();
                 if (narrow.horizontalOverflow) throw new Error('Narrow Scene overflow: ' + expected);
+                if (await page.locator('.omnibox').evaluate(el => getComputedStyle(el).position === 'fixed')) throw new Error('Narrow command box overlays document content');
+                await checkReachability();
                 await shot('scene-' + expected + '-narrow');
-                report.journey.sceneModes.push({ mode: expected, desktop, narrow, status: 'PASS' });
+                report.journey.sceneModes.push({ mode: expected, desktop, narrow, contextActionReachability: 'PASS', contextActionFocus: 'PASS', status: 'PASS' });
             } finally {
                 if (viewport) await page.setViewportSize(viewport);
             }

@@ -1396,7 +1396,7 @@ p {
 .activity-panel.activity-idle { display: flex; justify-content: space-between; align-items: center; padding-block: 0.45rem; }
 
 /* Adaptive Scene: one focal panel, one context bar, one map/activity projection. */
-.game-layout.scene-map-central { grid-template-columns: minmax(0, 1fr) minmax(195px, 245px); max-width: 1280px; }
+.game-layout.scene-map-central, .game-layout.scene-focus-layout { grid-template-columns: minmax(0, 1fr) minmax(195px, 245px); max-width: 1280px; }
 .scene-view .scene-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; color: var(--muted); font-size: 0.75rem; }
 .scene-guide { font-size: 0.75rem; color: var(--muted); }
 .scene-guide summary { cursor: pointer; }
@@ -1424,7 +1424,11 @@ p {
 .pursuit-pin { font-size: 0.7rem; padding: 0.3rem 0.45rem; }
 .activity-feed-lines { max-height: 11rem; overflow-y: auto; }
 @media (max-width: 760px) {
-    .game-layout.scene-map-central { display: flex; }
+    .game-layout.scene-map-central, .game-layout.scene-focus-layout { display: flex; }
+    /* Keep the command box in the document flow on narrow screens so it
+       cannot cover gameplay controls, maps or condition readouts. */
+    .game-layout { padding-bottom: 0.55rem; }
+    .omnibox { position: relative; left: auto; bottom: auto; transform: none; margin: 0.55rem auto 0.75rem; }
     .scene-map-layout { grid-template-columns: minmax(0, 1fr); }
     .scene-map-layout .movement-pad { justify-self: center; }
     .chronicle-row { grid-template-columns: 1fr; gap: 0.15rem; }

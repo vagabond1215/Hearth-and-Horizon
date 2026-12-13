@@ -39,8 +39,8 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
     const centralActivity = sceneActive && ['travel', 'activity'].includes(sceneMode);
     return `
         ${renderHeader(model, uiState, session)}
-        <main class="game-layout${centralMap ? ' scene-map-central' : ''}">
-            ${centralMap ? '' : renderExplorationColumn(model, uiState.activeView)}
+        <main class="game-layout${centralMap ? ' scene-map-central' : centralActivity ? ' scene-focus-layout' : ''}">
+            ${centralMap || centralActivity ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
                 ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
@@ -265,7 +265,7 @@ function renderSceneView(model, uiState = {}) {
     }
     const known = scene.nearby.filter(entry => entry.id !== venue?.id);
     const nearby = known.length
-        ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
+        ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance && entry.requiresEntry ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
         : '';
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Scene" data-scene-mode="${escapeAttr(mode)}">
