@@ -1,5 +1,10 @@
 // Scripted player journey only: all progression uses rendered buttons, never domain APIs.
-export const THORNWALL_STEPS = ['orientation', 'field preparation', 'accept commitment', 'outbound journey', 'gather sweetroot', 'return journey', 'deliver commitment', 'save progress and reopen'];
+export const THORNWALL_STEPS = [
+    'orientation', 'field preparation', 'accept commitment', 'outbound journey',
+    'gather sweetroot', 'return journey', 'deliver commitment', 'save progress and reopen',
+    'post-save field encounter', 'post-victory equipment and harvesting', 'field health recovery',
+    'gather resin and return', 'supplier commitment', 'post-combat save and reopen',
+];
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'field encounter and recovery', 'gather copper', 'return journey',
@@ -64,7 +69,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
         });
     }
-    async function travelTo(destination) {
+    async function travelTo(destination, lead = null) {
         await view('Journal');
         for (let i = 0; i < 8; i++) {
             if ((await place()) === destination && !/Traveling|Waiting to depart/.test(await activity())) return;
@@ -79,7 +84,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 throw new Error('Active travel has no unique visible completion/advance action. Activity before/after 1.5s: ' + before + ' / ' + after);
             }
             const work = byCategory('livelihood');
-            const next = (thornwall && destination === home ? contract() : work).getByRole('button', { name: /^(Travel|Return|Go to|Explore for|Walk to)/i });
+            const next = (lead ? lead() : thornwall && destination === home ? contract() : work).getByRole('button', { name: /^(Travel|Return|Go to|Explore for|Walk to)/i });
             if (await next.count() === 1) { await click(next); continue; }
             const look = context().getByRole('button', { name: 'Look Around', exact: true });
             if (await look.count() === 1) { await click(look); continue; }
@@ -87,17 +92,43 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         }
         throw new Error('Travel observation budget exhausted before ' + destination);
     }
+    async function saveAndReopen() {
+        await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).first().click();
+        if (/Save failed/i.test(await page.locator('.activity-feed-lines').innerText())) throw new Error('Save refused by the live application');
+        if (report.diagnostics.some(d => /Refusing to save|Unable to save local game/i.test(d.message))) throw new Error('Save emitted a validation or storage warning');
+        page = await reopen();
+        await page.locator('.status-panel').getByRole('heading', { name: 'R2 Wayfarer', exact: true }).waitFor();
+    }
+    async function equip(name) {
+        await view('Character');
+        await click(page.locator('.primary-view').getByRole('button', { name: 'Equip ' + name, exact: true }));
+        const equipped = page.locator('.primary-view .opportunity-group').filter({ has: page.getByRole('heading', { name: 'Equipped', exact: true }) });
+        if (!(await equipped.innerText()).includes(name)) throw new Error('Equipment not present in equipped list: ' + name);
+    }
+    async function hp() {
+        const match = (await page.locator('.status-panel').innerText()).match(/HP\s+(\d+)\/(\d+)/);
+        if (!match) throw new Error('Visible HP unavailable');
+        return { current: Number(match[1]), max: Number(match[2]) };
+    }
     try {
         await stage('orientation', async () => {
             await view('Journal');
             for (let i = 0; i < 16; i++) {
                 if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
+                // An unidentified indoor contact may first appear as an anonymous entrance.
+                const entrance = context().getByRole('button', { name: /^Enter ·/i });
+                const continuation = context().getByRole('button', { name: 'Continue Exploring', exact: true });
+                if (await entrance.count() === 1 && await continuation.count() === 1) { await click(entrance); continue; }
                 const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Greet|Go to|Enter)/i });
                 if (await contact.count() === 1) { await click(contact); continue; }
                 const greet = context().getByRole('button', { name: new RegExp('^Greet · .*' + guide, 'i') });
                 if (await greet.count() === 1) { await click(greet); continue; }
                 const enter = context().getByRole('button', { name: new RegExp('^Enter · .*' + guide, 'i') });
                 if (await enter.count() === 1) { await click(enter); continue; }
+                const unknownGreet = context().getByRole('button', { name: /^Greet ·/i });
+                if (await unknownGreet.count() === 1 && i < 8) { await click(unknownGreet); continue; }
+                if (await continuation.count() === 1) { await click(continuation); continue; }
                 const look = context().getByRole('button', { name: i < 8 ? 'Look Around' : 'Explore', exact: true });
                 if (await look.count() === 1) { await click(look); continue; }
                 const leave = context().getByRole('button', { name: 'Leave', exact: true });
@@ -181,13 +212,81 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             if (!(await contract().innerText()).match(/credited|remembered/i)) throw new Error('Delivery did not show credited or remembered consequence');
         });
         await stage('save progress and reopen', async () => {
-            await page.getByRole('button', { name: 'Open menu', exact: true }).click();
-            await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).first().click();
-            page = await reopen();
-            await page.locator('.status-panel').getByRole('heading', { name: 'R2 Wayfarer', exact: true }).waitFor();
+            await saveAndReopen();
             await view('Journal');
             if (!(await contract().innerText()).match(/credited|remembered/i)) throw new Error('Credited commitment not retained after reopening');
         });
+        if (thornwall) {
+            const supplier = () => cards().filter({ hasText: /Find Nessa Woodmere|Nessa Woodmere is a known local supplier/ });
+            const gloves = () => cards().filter({ hasText: 'Grip for the Resin Crews' });
+            await stage('post-save field encounter', async () => {
+                await equip('Leather Vest');
+                await equip('Bronze Sword');
+                await travelTo(destination, () => byCategory('training'));
+                await action(byCategory('training'), /^Seek a manageable field encounter$/i);
+                const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
+                if (await attack().count() !== 1) throw new Error('Encounter did not expose Attack');
+                for (let i = 0; i < 80 && await attack().count() === 1; i++) {
+                    await click(attack());
+                    const wait = context().getByRole('button', { name: 'Wait · 3s', exact: true });
+                    if (await wait.count() === 1) await click(wait);
+                }
+                if (await attack().count()) throw new Error('Encounter still active after combat action budget');
+                if (!/Battle ended: victory/i.test(await page.locator('.activity-feed-lines').innerText())) throw new Error('Thornwall encounter did not end in visible victory');
+                const injured = await hp();
+                if (injured.current >= injured.max) throw new Error('Victory did not leave a testable injury');
+            });
+            await stage('post-victory equipment and harvesting', async () => {
+                await equip('Field Knife');
+                await view('Journal');
+                const body = cards().filter({ hasText: 'Recover useful material from Brush Hare' });
+                await action(body, /^Skin · Brush Hare$/i);
+                await click(context().getByRole('button', { name: /^Finish ·/ }));
+                if (!/Recovery work completed/i.test(await page.locator('.activity-feed-lines').innerText())) throw new Error('Skinning completion not visible');
+            });
+            await stage('field health recovery', async () => {
+                const before = await hp();
+                await action(cards().filter({ hasText: 'Catch your breath' }), /^Catch your breath$/i);
+                await click(context().getByRole('button', { name: /^Finish ·/ }));
+                const after = await hp();
+                if (!(after.current > before.current && after.current <= after.max)) throw new Error('Field recovery did not restore HP');
+            });
+            await stage('gather resin and return', async () => {
+                await action(byCategory('livelihood'), /^Forage at Amber Resin Grove$/i);
+                await click(context().getByRole('button', { name: /^Finish ·/ }));
+                await view('Character');
+                if (!/Amber Resin/i.test(await page.locator('.primary-view').innerText())) throw new Error('Resin not visible in inventory');
+                await travelTo(home, supplier);
+            });
+            await stage('supplier commitment', async () => {
+                for (let i = 0; i < 8; i++) {
+                    if (await gloves().getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() === 1) break;
+                    const button = supplier().getByRole('button');
+                    if (await button.count() !== 1) throw new Error('No unique supplier discovery action');
+                    await click(button);
+                }
+                await action(gloves(), /^Accept · Grip for the Resin Crews$/);
+                if (!(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Gloves commitment not accepted');
+            });
+            await stage('post-combat save and reopen', async () => {
+                await view('Craft');
+                const wallet = await page.locator('.primary-view').innerText();
+                if (!/23 gil on hand/i.test(wallet)) throw new Error('Expected credited delivery plus combat reward: 23 gil');
+                const previousLocation = await place();
+                const previousTime = await page.locator('.time-status').innerText();
+                const previousHp = await hp();
+                await saveAndReopen();
+                if (await place() !== previousLocation || await page.locator('.time-status').innerText() !== previousTime) throw new Error('Location or time did not persist after combat');
+                if (JSON.stringify(await hp()) !== JSON.stringify(previousHp)) throw new Error('HP did not persist after combat and recovery');
+                await view('Craft');
+                if (!/23 gil on hand/i.test(await page.locator('.primary-view').innerText())) throw new Error('Wallet did not persist after combat');
+                await view('Character');
+                const character = await page.locator('.primary-view').innerText();
+                if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
+                await view('Journal');
+                if (!(await contract().innerText()).match(/credited|remembered/i) || !(await gloves().innerText()).match(/commitment · active/i)) throw new Error('Commitment continuity did not persist after combat');
+            });
+        }
     } finally {
         report.journey.actionCount = report.journey.actions.length;
     }

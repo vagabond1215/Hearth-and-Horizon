@@ -20,7 +20,7 @@ R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [
 | R1 | Launch / full validation / browser baseline | Complete; Check 49029706498, browser 49029706551 PASS |
 | R2 | Fresh-character journey and blocker ledger | Blocked; travel/gathering retested, merchant and save failures remain |
 | R3 | UI reachability and targeted cleanup audit | Queued after R2 |
-| R4 | Prioritized blocker repair | R4.2 active; save checkpoint diagnosis first |
+| R4 | Prioritized blocker repair | R4.2 active; save E2 regression passed, extended E3 pending |
 | R5 | Browser regression, independent play and 0.2 acceptance review | Queued; user approval required |
 
 ## Preserved engineering backlog
