@@ -16,7 +16,7 @@ import {
 } from '../js/text/systems/dayCycleEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
-import { moveWithinLocality, performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
+import { moveWithinLocality, performLocalityPoiAction, exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { claimOriginStarterKit } from '../js/text/systems/playerExperienceEngine.js';
 import { startProductionWork } from '../js/text/systems/productionEngine.js';
 import { setEndOfDayPause } from '../js/text/systems/simulationControlEngine.js';
@@ -76,8 +76,14 @@ function finishPx4ThroughFollowUp(state) {
 
     view = model(state);
     work = category(view, 'livelihood');
-    assert.equal(work.action?.intent, 'locality.poi.visit');
-    assert.equal(useKnownPoi(state, work.action.payload.poiId, work.action.payload.action).ok, true);
+    assert.equal(work.action?.intent, 'locality.explore');
+    const forgeId = work.action.payload.targetPoiId;
+    assert.equal(forgeId, 'poi-bastok-markets-reinberta');
+    assert.equal(exploreLocality(state, work.action.payload).ok, true);
+    assert.equal(state.activePoiId, null);
+    // The ordinary context Enter action must synchronize position even
+    // when exploration sighted the entrance from a different grid cell.
+    assert.equal(enterLocalityPoi(state, forgeId).ok, true);
 
     view = model(state);
     work = category(view, 'livelihood');

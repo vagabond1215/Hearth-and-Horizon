@@ -282,6 +282,15 @@ export function enterLocalityPoi(state, poiId) {
         });
     }
 
+    // A sighted entrance authorizes entry, but entering must also put the
+    // character at the venue's canonical coordinate for contextual services.
+    if (!getPoisAtGrid(state.currentPlaceId, state.position).some((candidate) => candidate.id === poi.id)) {
+        const positioned = setPositionAndDiscover(state, state.currentPlaceId, poi.coordinate, {
+            important: [`Reached local point ${poi.id}`],
+            preserveLocalContext: true,
+        });
+        if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
+    }
     state.activePoiId = poi.id;
     const knowledge = recordPoiExposure(state, poi, { points: 1 });
     const event = emitSemanticEvent(state, 'locality.poi-entered', {

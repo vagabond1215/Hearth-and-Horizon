@@ -16,7 +16,7 @@ import {
 } from '../js/text/systems/dayCycleEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
-import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
+import { performLocalityPoiAction, exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { claimOriginStarterKit } from '../js/text/systems/playerExperienceEngine.js';
 import { startProductionWork } from '../js/text/systems/productionEngine.js';
 import { getNpcRelationship } from '../js/text/systems/relationshipEngine.js';
@@ -94,8 +94,14 @@ test('PX4 turns the proven Brasshaven copper loop into persistent commitment and
 
     view = model(state);
     work = livelihood(view);
-    assert.equal(work.action.intent, 'locality.poi.visit');
-    assert.equal(useKnownPoi(state, work.action.payload.poiId, work.action.payload.action).ok, true);
+    assert.equal(work.action.intent, 'locality.explore');
+    const forgeId = work.action.payload.targetPoiId;
+    assert.equal(forgeId, 'poi-bastok-markets-reinberta');
+    assert.equal(exploreLocality(state, work.action.payload).ok, true);
+    assert.equal(state.activePoiId, null);
+    // The ordinary context Enter action must synchronize position even
+    // when exploration sighted the entrance from a different grid cell.
+    assert.equal(enterLocalityPoi(state, forgeId).ok, true);
 
     view = model(state);
     work = livelihood(view);

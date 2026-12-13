@@ -1,7 +1,7 @@
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getEquipmentCatalogEntry } from '../data/equipmentCatalog.js';
 import { getNation } from '../data/nations.js';
-import { getPointOfInterest } from '../data/pointsOfInterest.js';
+import { getContextualPois, getPointOfInterest } from '../data/pointsOfInterest.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
 import { checkGatheringWorkRequirements } from './gatheringWorkEngine.js';
@@ -344,13 +344,12 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
 function createKnownPoiAccessAction(state, poi, id) {
     const anchor = state.localKnowledge?.currentAnchor;
     const here = anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId;
-    if (state.activePoiId && state.activePoiId !== poi.id) {
+    if (state.activePoiId) {
         return action(`leave-for-${id}`, 'Leave current venue', 'locality.poi.leave');
     }
     if (here && requiresPoiEntryTransition(poi) && state.activePoiId !== poi.id) {
         // A sighting from exploration is not necessarily physical arrival at the entrance.
-        const atPosition = state.position?.coord === poi.coordinate?.coord
-            && state.position?.levelId === poi.coordinate?.levelId;
+        const atPosition = getContextualPois(state).some((candidate) => candidate.id === poi.id);
         if (atPosition) return action(`enter-${id}`, `Enter · ${poi.name}`, 'locality.poi.enter', { poiId: poi.id });
     }
     if (here || canDirectlyNavigateToPoi(state, poi.id)) {

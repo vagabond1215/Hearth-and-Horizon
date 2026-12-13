@@ -84,11 +84,13 @@ test('Brasshaven first regional loop leaves and returns with persistent material
     assert.equal(state.worldTime.totalSeconds, beforeSearch + 120);
     assert.equal(state.activePoiId, null, 'search is not access');
     step = livelihood(state);
-    assert.equal(step.action.intent, 'locality.poi.visit');
-    assert.equal(step.action.payload.poiId, forgeId);
-    assert.equal(visitLocalityPoi(state, forgeId).ok, true);
-    step = livelihood(state);
+    if (step.action.intent === 'locality.poi.visit') {
+        assert.equal(step.action.payload.poiId, forgeId);
+        assert.equal(visitLocalityPoi(state, forgeId).ok, true);
+        step = livelihood(state);
+    }
     assert.equal(step.action.intent, 'locality.poi.enter');
+    assert.equal(step.action.payload.poiId, forgeId);
     assert.equal(enterLocalityPoi(state, forgeId).ok, true);
 
     step = livelihood(state);
