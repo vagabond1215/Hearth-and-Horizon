@@ -181,7 +181,7 @@ test('Craft view keeps unknown settlement services hidden until the locality is 
     const uiState = createUiState({ screen: 'game', activeView: 'craft' });
     let html = renderGameScreen(createGameViewModel(state, uiState), uiState);
 
-    assert.match(html, /Work, Trade &amp; Recover/i);
+    assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Workshop work/i);
     assert.match(html, /Trade/i);
     assert.match(html, /Recovery/i);
@@ -245,4 +245,34 @@ test('Journal section navigation replaces the redundant page heading and filters
     assert.doesNotMatch(work, /class="opportunity-help"/);
     assert.doesNotMatch(work, /class="journal-card-heading"><strong>Collect Field Knife/);
     assert.deepEqual(actions(renderGameScreen(model, ui)), actions(all));
+});
+
+
+test('compact primary views retain known actions and meaningful sections without repeated page headings', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    meetGuide(state, 'poi-sandoria-s-alaune');
+    const render = (activeView, viewSections = {}) => {
+        const ui = createUiState({ activeView, viewSections });
+        return renderGameScreen(createGameViewModel(state, ui), ui);
+    };
+    for (const view of ['scene', 'character', 'spellbook', 'codex', 'craft', 'world']) {
+        const html = render(view);
+        assert.match(html, new RegExp('aria-label="' + view[0].toUpperCase() + view.slice(1) + '"'));
+        assert.doesNotMatch(html, /<h1>/);
+        assert.doesNotMatch(html, /Open Journal/);
+    }
+    const character = render('character', { character: 'inventory' });
+    assert.match(character, /<h2>Carried<\/h2>/);
+    assert.doesNotMatch(character, /<h2>Equipped<\/h2>/);
+    assert.doesNotMatch(character, /<h2>Skills<\/h2>/);
+    assert.match(character, /data-view-section="inventory" aria-pressed="true"/);
+    const craft = render('craft', { craft: 'trade' });
+    assert.match(craft, /craft-trade-heading/);
+    assert.doesNotMatch(craft, /craft-work-heading/);
+    const codex = render('codex', { codex: 'contacts' });
+    assert.match(codex, /Known contacts &amp; places/);
+    assert.doesNotMatch(codex, /<h2>Visited places<\/h2>/);
+    const all = render('character');
+    assert.match(all, /<h2>Equipped<\/h2>/);
+    assert.match(all, /<h2>Skills<\/h2>/);
 });

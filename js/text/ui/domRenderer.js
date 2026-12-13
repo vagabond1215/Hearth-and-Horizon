@@ -8,7 +8,7 @@ import {
 } from '../systems/characterCreationModel.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
-import { JOURNAL_SECTIONS, matchesJournalSection, normalizeJournalSection } from './uiState.js';
+import { JOURNAL_SECTIONS, matchesJournalSection, normalizeJournalSection, VIEW_SECTIONS, normalizeViewSection } from './uiState.js';
 
 const PRIMARY_NAV = Object.freeze([
     ['scene', 'Scene'],
@@ -35,7 +35,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
     return `
         ${renderHeader(model, uiState, session)}
         <main class="game-layout">
-            ${renderExplorationColumn(model)}
+            ${renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
                 ${model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
@@ -45,7 +45,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             </section>
 
             <aside class="status-column" aria-label="Character status">
-                ${renderCharacterStatus(model.character)}
+                ${renderCharacterStatus(model.character, uiState)}
                 ${renderActivityStatus(model.activity)}
             </aside>
         </main>
@@ -53,16 +53,16 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
     `;
 }
 
-function renderExplorationColumn(model) {
+function renderExplorationColumn(model, activeView) {
     if (model.navigation?.mode !== 'exploration') return '';
     return `
         <aside class="map-column" aria-label="Local navigation">
             <section class="panel map-panel">
                 <div class="panel-heading">
-                    <span>Local Map</span>
-                    <small>${escapeHtml(model.map?.exploredCount ?? 0)} places traced</small>
+                    <span>${activeView === 'world' ? 'Movement' : 'Local Map'}</span>
+                    ${activeView === 'world' ? '' : `<small>${escapeHtml(model.map?.exploredCount ?? 0)} places traced</small>`}
                 </div>
-                ${renderMinimap(model.map)}
+                ${activeView === 'world' ? '' : renderMinimap(model.map)}
                 ${renderMovementPad(model.movement)}
             </section>
         </aside>
@@ -210,12 +210,21 @@ function renderHeader(model, uiState, session) {
     `;
 }
 
+function renderSectionToolbar(view, selected, meta = '') {
+    return `<div class="compact-view-toolbar">
+        <nav class="view-sections" aria-label="${escapeAttr(formatType(view))} sections">
+            ${VIEW_SECTIONS[view].map(([id, label]) => `<button type="button" class="quiet-button view-section${id === selected ? ' selected' : ''}" data-view-section="${escapeAttr(id)}" aria-pressed="${id === selected}">${escapeHtml(label)}</button>`).join('')}
+        </nav>
+        ${meta}
+    </div>`;
+}
+
 function renderPrimaryView(model, viewId, uiState = {}) {
-    if (viewId === 'character') return renderCharacterView(model);
+    if (viewId === 'character') return renderCharacterView(model, uiState);
     if (viewId === 'spellbook') return renderSpellbookView(model);
     if (viewId === 'journal') return renderJournalView(model, uiState);
-    if (viewId === 'codex') return renderCodexView(model);
-    if (viewId === 'craft') return renderCraftView(model);
+    if (viewId === 'codex') return renderCodexView(model, uiState);
+    if (viewId === 'craft') return renderCraftView(model, uiState);
     if (viewId === 'world') return renderWorldView(model);
     return renderSceneView(model);
 }
@@ -225,9 +234,8 @@ function renderSceneView(model) {
         ? model.scene.nearby.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')
         : '<p class="empty-note">Nothing notable is immediately beside you.</p>';
     return `
-        <section class="panel primary-view scene-view">
-            <p class="eyebrow">${escapeHtml(model.scene.region)} · ${escapeHtml(formatDanger(model.scene.dangerLevel))}</p>
-            <h1>${escapeHtml(model.scene.title)}</h1>
+        <section class="panel primary-view scene-view compact-view" aria-label="Scene">
+            <p class="compact-meta">${escapeHtml(formatDanger(model.scene.dangerLevel))}</p>
             <p class="scene-description">${escapeHtml(model.scene.description)}</p>
             <h2>Nearby</h2>
             <div class="nearby-list">${nearby}</div>
@@ -235,7 +243,9 @@ function renderSceneView(model) {
     `;
 }
 
-function renderCharacterView(model) {
+function renderCharacterView(model, uiState = {}) {
+    const section = normalizeViewSection('character', uiState.viewSections?.character);
+    const show = id => section === 'all' || section === id;
     const preparation = model.information?.preparation;
     const equipped = preparation?.equipment?.length
         ? preparation.equipment.map((entry) => `
@@ -270,16 +280,14 @@ function renderCharacterView(model) {
         ? model.party.entries.map(renderCompanionCard).join('')
         : '<p class="empty-note">No one has joined you on the road yet.</p>';
     return `
-        <section class="panel primary-view character-view">
-            <p class="eyebrow">Gear &amp; training · ${escapeHtml(preparation?.gil ?? 0)} gil</p>
-            <h1>${escapeHtml(model.character.name)}</h1>
-            <p class="muted">${escapeHtml(model.character.ancestry)} · ${escapeHtml(model.character.discipline)} Lv.${escapeHtml(model.character.level)}</p>
-            <div class="attribute-grid large-attributes">${model.character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Equipped</h2><small>${escapeHtml(preparation?.equipment?.length ?? 0)} items</small></div><div class="nearby-list">${equipped}</div></section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Carried</h2><small>${escapeHtml(preparation?.itemCount ?? 0)} items</small></div>${carried}</section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Skills</h2><small>practice under ${escapeHtml(model.character.discipline)}</small></div><div class="nearby-list">${skills}</div></section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Capabilities</h2><small>what you know how to do</small></div><div class="nearby-list">${capabilities}</div></section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Traveling company</h2><small>${escapeHtml(model.party?.activeCount ?? 0)} with you</small></div><div class="nearby-list">${companions}</div></section>
+        <section class="panel primary-view character-view compact-view" aria-label="Character">
+            ${renderSectionToolbar('character', section, `<small class="compact-meta">Gear &amp; training · ${escapeHtml(preparation?.gil ?? 0)} gil</small>`)}
+            ${show('gear') ? `<div class="attribute-grid large-attributes">${model.character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
+            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Equipped</h2><small>${escapeHtml(preparation?.equipment?.length ?? 0)} items</small></div><div class="nearby-list">${equipped}</div></section>` : ''}
+            ${show('inventory') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Carried</h2><small>${escapeHtml(preparation?.itemCount ?? 0)} items</small></div>${carried}</section>` : ''}
+            ${show('skills') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Skills</h2><small>${escapeHtml(model.character.discipline)}</small></div><div class="nearby-list">${skills}</div></section>
+            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Capabilities</h2></div><div class="nearby-list">${capabilities}</div></section>` : ''}
+            ${show('company') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Traveling company</h2><small>${escapeHtml(model.party?.activeCount ?? 0)} with you</small></div><div class="nearby-list">${companions}</div></section>` : ''}
         </section>
     `;
 }
@@ -320,12 +328,10 @@ function renderSpellbookView(model) {
                 ${entry.available ? informationActionButton({ id: `information:ability:${entry.id}`, label: `Use ${entry.name}` }) : ''}
             </article>
         `).join('')
-        : '<p class="empty-note">No spells or techniques have been learned yet. Capabilities gained through training remain part of the character even when your active discipline changes.</p>';
+        : '<p class="empty-note">No spells or techniques learned yet.</p>';
     return `
-        <section class="panel primary-view spellbook-view">
-            <p class="eyebrow">Prepared knowledge · ${escapeHtml(entries.length)} known</p>
-            <h1>Spellbook &amp; Techniques</h1>
-            <p class="muted">These are the spells and techniques you have actually learned. Readiness reflects your current resources, equipment, cooldowns, and situation.</p>
+        <section class="panel primary-view spellbook-view compact-view" aria-label="Spellbook">
+            <div class="compact-view-toolbar"><small class="compact-meta">${escapeHtml(entries.length)} known · ${escapeHtml(entries.filter(entry => entry.available).length)} ready</small></div>
             <div class="nearby-list opportunity-list">${content}</div>
         </section>
     `;
@@ -436,7 +442,9 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, gu
     `;
 }
 
-function renderCodexView(model) {
+function renderCodexView(model, uiState = {}) {
+    const section = normalizeViewSection('codex', uiState.viewSections?.codex);
+    const show = id => section === 'all' || section === id;
     const information = model.information;
     const search = information?.search;
     const searchContent = search?.active
@@ -458,27 +466,24 @@ function renderCodexView(model) {
         ? information.knowledge.discoveredPois.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.placeName)}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')
         : '<p class="empty-note">No named places or contacts have been recorded through interaction yet.</p>';
     return `
-        <section class="panel primary-view codex-view">
-            <p class="eyebrow">Known world</p>
-            <h1>Codex</h1>
-            <p class="muted">Maps, places, and people you have actually encountered are kept here. Unknown roads stay unknown until you learn them.</p>
+        <section class="panel primary-view codex-view compact-view" aria-label="Codex">
+            ${renderSectionToolbar('codex', section)}
             ${searchContent}
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Maps</h2><small>acquired</small></div><div class="nearby-list">${maps}</div></section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Visited places</h2><small>remembered</small></div><div class="nearby-list">${places}</div></section>
-            <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Known contacts &amp; places</h2><small>discovered</small></div><div class="nearby-list">${contacts}</div></section>
+            ${show('maps') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Maps</h2><small>${escapeHtml(information?.knowledge?.maps?.length ?? 0)}</small></div><div class="nearby-list">${maps}</div></section>` : ''}
+            ${show('places') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Visited places</h2><small>${escapeHtml(information?.knowledge?.places?.length ?? 0)}</small></div><div class="nearby-list">${places}</div></section>` : ''}
+            ${show('contacts') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Known contacts &amp; places</h2><small>${escapeHtml(information?.knowledge?.discoveredPois?.length ?? 0)}</small></div><div class="nearby-list">${contacts}</div></section>` : ''}
         </section>
     `;
 }
 
-function renderCraftView(model) {
+function renderCraftView(model, uiState = {}) {
+    const section = normalizeViewSection('craft', uiState.viewSections?.craft);
+    const show = id => section === 'all' || section === id;
     const board = model.settlementServices;
     if (!board?.available) {
         return `
-            <section class="panel primary-view">
-                <p class="eyebrow">Work &amp; trade</p>
-                <h1>Craft &amp; Process</h1>
-                <p class="muted">Workshops and merchants are easiest to use in settled places. Bring materials back when you want to make, sell, buy, or recover before the next outing.</p>
-                <div class="view-links"><button type="button" data-view="character">Character &amp; Gear</button></div>
+            <section class="panel primary-view craft-view compact-view" aria-label="Craft">
+                <p class="empty-note">No settlement workshops or merchants available here.</p>
             </section>
         `;
     }
@@ -487,20 +492,14 @@ function renderCraftView(model) {
         ? `<div class="nearby-list opportunity-list">${board.production.map(renderProductionServiceCard).join('')}</div>`
         : '<p class="empty-note">No workshop process is available anywhere in this locality.</p>';
     return `
-        <section class="panel primary-view craft-view">
-            <p class="eyebrow">Settlement services · ${escapeHtml(board.walletGil)} gil on hand</p>
-            <h1>Work, Trade &amp; Recover</h1>
-            <p class="muted">Returning to town gives you choices: turn materials into more useful goods, sell what you carried home, buy preparation, or spend time recovering before you leave again.</p>
-
-            <section class="opportunity-group" aria-labelledby="craft-work-heading">
+        <section class="panel primary-view craft-view compact-view" aria-label="Craft">
+            ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(board.walletGil)} gil on hand</small>`)}
+            ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} known here</small></div>
                 ${production}
-            </section>
-
-            ${renderTradeServices(board.trade)}
-            ${renderRecoveryService(board.recovery)}
-
-            <div class="view-links"><button type="button" data-view="character">Character &amp; Gear</button></div>
+            </section>` : ''}
+            ${show('trade') ? renderTradeServices(board.trade) : ''}
+            ${show('recovery') ? renderRecoveryService(board.recovery) : ''}
         </section>
     `;
 }
@@ -518,7 +517,7 @@ function renderProductionServiceCard(entry) {
             <p><strong>Use:</strong> ${escapeHtml(inputs || 'No carried materials required')}</p>
             <p><strong>Make:</strong> ${escapeHtml(outputs)}</p>
             <p><strong>Time:</strong> ${escapeHtml(formatDuration(entry.durationSeconds))} · ${escapeHtml(formatType(entry.proficiencyId))} ${escapeHtml(entry.proficiency)} → +${escapeHtml(entry.proficiencyGain)} practice</p>
-            <p class="muted">Typical shop value: materials ${escapeHtml(entry.inputSellGil)} gil → output ${escapeHtml(entry.outputSellGil)} gil (${escapeHtml(delta)} gil), before counting the value of your time or what the item can do for you.</p>
+            <p class="muted">Typical value: ${escapeHtml(entry.inputSellGil)} → ${escapeHtml(entry.outputSellGil)} gil (${escapeHtml(delta)} gil; labor excluded)</p>
             ${blockers}
             ${serviceActionButton(entry.action)}
         </article>
@@ -534,7 +533,6 @@ function renderTradeServices(trade) {
         return `
             <section class="opportunity-group" aria-labelledby="craft-trade-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-trade-heading">Trade</h2><small>Choose a merchant</small></div>
-                <p class="muted">Visit a local merchant to see actual stock, prices, and what your carried goods will fetch here.</p>
                 ${shops}
             </section>
         `;
@@ -573,7 +571,7 @@ function renderRecoveryService(recovery) {
             <div class="panel-heading opportunity-group-heading"><h2 id="craft-recovery-heading">Recovery</h2><small>${escapeHtml(status)}</small></div>
             <article class="nearby-card">
                 <p>HP ${escapeHtml(recovery.hp)}/${escapeHtml(recovery.maxHp)} · MP ${escapeHtml(recovery.mp)}/${escapeHtml(recovery.maxMp)}</p>
-                <p class="muted">Safe rest takes ${escapeHtml(formatDuration(recovery.durationSeconds))}. That time could otherwise be spent working, trading, or traveling.</p>
+                <p class="muted">Safe rest: ${escapeHtml(formatDuration(recovery.durationSeconds))}</p>
                 ${blocker}${serviceActionButton(recovery.action)}
             </article>
         </section>
@@ -607,10 +605,8 @@ function renderWorldView(model) {
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
         : '<p class="empty-note">No acquired maps are recorded yet.</p>';
     return `
-        <section class="panel primary-view world-view">
-            <p class="eyebrow">Acquired knowledge</p>
-            <h1>${escapeHtml(model.header.placeName)}</h1>
-            ${model.map ? renderMinimap(model.map) : '<p class="empty-note">In settled streets, names and landmarks matter more than counting steps. Your field map returns when the road leaves the ward.</p>'}
+        <section class="panel primary-view world-view compact-view" aria-label="World">
+            ${model.map ? renderMinimap(model.map) : ''}
             ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>reachable now</small></div><div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>usable here</small></div><div class="nearby-list">${points}</div></section>` : ''}
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Your maps</h2><small>acquired</small></div><div class="nearby-list">${maps}</div></section>
         </section>
@@ -640,10 +636,11 @@ function renderMovementPad(actions) {
     `;
 }
 
-function renderCharacterStatus(character) {
+function renderCharacterStatus(character, uiState = {}) {
+    const section = normalizeViewSection('character', uiState.viewSections?.character);
+    const statsInMain = uiState.activeView === 'character' && ['all', 'gear'].includes(section);
     return `
         <section class="panel status-panel">
-            <p class="eyebrow">Character</p>
             <h2>${escapeHtml(character.name)}</h2>
             <p class="muted">${escapeHtml(character.ancestry)} · ${escapeHtml(character.discipline)} Lv.${escapeHtml(character.level)}</p>
             <div class="resource-stack">
@@ -654,13 +651,13 @@ function renderCharacterStatus(character) {
                     </div>
                 `).join('')}
             </div>
-            <div class="attribute-grid">${character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
+            ${statsInMain ? '' : `<div class="attribute-grid">${character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>`}
         </section>
     `;
 }
 
 function renderActivityStatus(activity) {
-    if (!activity) return '<section class="panel activity-panel"><p class="eyebrow">Current Activity</p><strong>None</strong></section>';
+    if (!activity) return '<section class="panel activity-panel activity-idle"><span>Current Activity</span><strong>None</strong></section>';
     return `
         <section class="panel activity-panel">
             <p class="eyebrow">Current Activity</p>
@@ -676,7 +673,7 @@ function renderActivityFeed(lines) {
     if (!lines?.length) return '';
     return `
         <section class="activity-feed" aria-label="Recent events">
-            <div class="activity-feed-heading"><span>Recent</span><button type="button" data-view="journal">Open Journal</button></div>
+            <div class="activity-feed-heading"><span>Recent</span></div>
             <div class="activity-feed-lines">${lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
         </section>
     `;

@@ -29,6 +29,16 @@ export function matchesJournalSection(entry, sectionId) {
     }
 }
 
+export const VIEW_SECTIONS = Object.freeze({
+    character: Object.freeze([['all', 'All'], ['gear', 'Gear & Stats'], ['inventory', 'Inventory'], ['skills', 'Skills & Training'], ['company', 'Company']].map(Object.freeze)),
+    craft: Object.freeze([['all', 'All'], ['workshop', 'Workshop'], ['trade', 'Trade'], ['recovery', 'Recovery']].map(Object.freeze)),
+    codex: Object.freeze([['all', 'All'], ['maps', 'Maps'], ['places', 'Places'], ['contacts', 'Contacts']].map(Object.freeze)),
+});
+
+export function normalizeViewSection(view, section) {
+    return VIEW_SECTIONS[view]?.some(([id]) => id === section) ? section : 'all';
+}
+
 export function createUiState(options = {}) {
     return {
         ...createCanvasUiState(options),
@@ -36,6 +46,7 @@ export function createUiState(options = {}) {
         informationQuery: String(options.informationQuery ?? '').trim(),
         journalGuideTips: options.journalGuideTips !== false,
         journalSection: normalizeJournalSection(options.journalSection),
+        viewSections: Object.fromEntries(Object.keys(VIEW_SECTIONS).map(view => [view, normalizeViewSection(view, options.viewSections?.[view])])),
     };
 }
 

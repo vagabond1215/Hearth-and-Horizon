@@ -19,7 +19,7 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? THORNWALL_STEPS : JOURNEY_STEPS) : ['save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? THORNWALL_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -156,6 +156,25 @@ try {
             assert.equal(await journal.locator('.opportunity-card').count(), before);
             await journal.getByRole('button', { name: 'Guide tips: Off', exact: true }).click();
             await shot('05-journal-sections');
+        });
+    }
+    if (!journey) {
+        await checkpoint('compact views', async () => {
+            const nav = page.getByRole('navigation', { name: 'Game views' });
+            for (const [view, section] of [['Character', 'inventory'], ['Craft', 'trade'], ['Codex', 'contacts']]) {
+                await nav.getByRole('button', { name: view, exact: true }).click();
+                const primary = page.locator('.primary-view');
+                assert.equal(await primary.locator('h1').count(), 0);
+                const button = primary.locator('[data-view-section="' + section + '"]');
+                await button.click();
+                assert.equal(await button.getAttribute('aria-pressed'), 'true');
+                await primary.locator('[data-view-section="all"]').click();
+                await shot('05-compact-' + view.toLowerCase());
+            }
+            for (const view of ['Scene', 'Spellbook', 'World']) {
+                await nav.getByRole('button', { name: view, exact: true }).click();
+                assert.equal(await page.locator('.primary-view h1').count(), 0);
+            }
         });
     }
     if (journey) {

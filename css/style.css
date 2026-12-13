@@ -1372,3 +1372,25 @@ p {
 @media (max-width: 480px) {
     .journal-view .opportunity-card > .primary-button { align-self: stretch; }
 }
+
+/* Compact primary views: use the selected primary navigation as the page title. */
+.primary-view.compact-view, .primary-view.journal-view { min-height: 0; }
+.compact-view-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 0.35rem; padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border-soft);
+}
+.view-sections { display: flex; flex: 1 1 auto; flex-wrap: wrap; gap: 0.25rem; min-width: 0; }
+.view-section { font-size: 0.74rem; padding: 0.32rem 0.5rem; white-space: nowrap; }
+.view-section.selected { border-color: var(--accent); color: var(--accent); background: var(--theme-highlight-bg); }
+.compact-meta { font-size: 0.75rem; color: var(--muted); }
+.compact-view .opportunity-group { margin-top: 0.55rem; }
+.compact-view .opportunity-group-heading { margin-bottom: 0.15rem; }
+.compact-view .nearby-list { margin-top: 0.3rem; }
+.compact-view .nearby-card { min-width: 0; overflow-wrap: anywhere; }
+.spellbook-view .opportunity-list, .craft-view .nearby-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.character-view .large-attributes { margin-top: 0.45rem; max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
+.scene-view .scene-description { margin-top: 0.35rem; }
+.activity-panel.activity-idle { display: flex; justify-content: space-between; align-items: center; padding-block: 0.45rem; }

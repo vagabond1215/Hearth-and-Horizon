@@ -51,7 +51,7 @@ import { renderDomApp } from './domRenderer.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
 import { dispatchUiIntent } from './uiIntentDispatcher.js';
-import { createUiState, normalizeJournalSection, setActiveView } from './uiState.js';
+import { createUiState, normalizeJournalSection, normalizeViewSection, VIEW_SECTIONS, setActiveView } from './uiState.js';
 
 const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'locality.look',
@@ -137,6 +137,12 @@ export function createDomApp({ host }) {
         if (intent === 'ui.view.open') {
             const view = setActiveView(uiState, payload.view);
             result = { ok: true, view };
+        } else if (intent === 'ui.section.open') {
+            const view = uiState.activeView;
+            if (Object.hasOwn(VIEW_SECTIONS, view)) {
+                uiState.viewSections[view] = normalizeViewSection(view, payload.sectionId);
+            }
+            result = { ok: true };
         } else if (intent === 'ui.journal.section') {
             uiState.journalSection = normalizeJournalSection(payload.sectionId);
             result = { ok: true, sectionId: uiState.journalSection };
@@ -173,7 +179,10 @@ export function createDomApp({ host }) {
             result = performLocalityPoiAction(state, payload.poiId, payload.action);
             if (payload.action === 'shop') {
                 recordGameplayFeedback(result);
-                if (result.ok && getShopCatalogForPoi(payload.poiId)) setActiveView(uiState, 'craft');
+                if (result.ok && getShopCatalogForPoi(payload.poiId)) {
+                    setActiveView(uiState, 'craft');
+                    uiState.viewSections.craft = 'trade';
+                }
             }
         } else if (intent === 'training.learn') {
             result = trainCapabilityAtPoi(state, payload.capabilityId, payload.poiId);
@@ -313,6 +322,12 @@ export function createDomApp({ host }) {
         if (button.dataset.view) {
             setActiveView(uiState, button.dataset.view);
             render();
+            return;
+        }
+
+        if (button.dataset.viewSection) {
+            dispatch('ui.section.open', { sectionId: button.dataset.viewSection });
+            host.querySelector('.view-section.selected')?.focus();
             return;
         }
 
