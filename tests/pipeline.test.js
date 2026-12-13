@@ -21,7 +21,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
     assert.equal(VERSION.gameState, 21);
-    assert.equal(VERSION.data, 82);
+    assert.equal(VERSION.data, 83);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);
@@ -128,7 +128,7 @@ test('version manifest separates product package persistence data and scale-cont
             regionalContentPacks: '0.28.0',
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
-            productionCatalog: '0.23.0',
+            productionCatalog: '0.24.0',
             productionItems: '0.18.0',
             capabilities: '0.5.0',
             abilityCatalog: '0.11.0',
@@ -178,7 +178,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
-    assert.match(describeVersion(), /Data: 82/);
+    assert.match(describeVersion(), /Data: 83/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
@@ -187,7 +187,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /regionalContentPacks: 0\.28\.0/);
     assert.match(describeSystemVersions(), /contentPackValidation: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentScaleGate: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /productionCatalog: 0\.23\.0/);
+    assert.match(describeSystemVersions(), /productionCatalog: 0\.24\.0/);
     assert.match(describeSystemVersions(), /occupationalFieldToolProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /starterBronzeMartialProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /starterCasterOffhandProductionCatalog: 0\.1\.0/);

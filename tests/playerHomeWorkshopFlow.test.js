@@ -196,4 +196,23 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
     assert.equal(quantity(state, 'item-elderwood-resin-board'), 1);
     assert.equal(getWorkProficiency(state.player, 'crafting'), 2);
     assert.deepEqual(validateHomeInfrastructureState(state), []);
+
+    // The completed and reopened real Builder project now supplies a classified installation, not a generic station override.
+    addItem(state, 'item-elderwood-crown-oak-timber', 1);
+    addItem(state, 'field-knife', 1);
+    const plank = checkProductionRequirements(state, 'craft-material-oak-plank');
+    assert.equal(plank.ok, true, plank.blockers.join(' '));
+    assert.equal(plank.facility.facility.furnitureId, 'joiners-workbench');
+    assert.equal(plank.facility.facility.grade, 2);
+    const lowGrade = createSettlementServiceBoard(state).production.find(entry => entry.id === 'craft-material-maple-fine-board');
+    assert.ok(lowGrade, 'known lower-grade facility exposes its restriction rather than hiding the operation');
+    assert.match(lowGrade.blockers.join(' '), /grade is insufficient/);
+    assert.equal(startProductionWork(state, 'craft-material-oak-plank').ok, true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    assert.equal(quantity(state, 'item-material-oak-plank'), 2);
+    assert.deepEqual(validateGameState(state), []);
+    assert.equal(saveGame(state), true);
+    state = loadCharacter('Workshop Auditor');
+    assert.equal(quantity(state, 'item-material-oak-plank'), 2);
+    assert.equal(getWorkProficiency(state.player, 'crafting'), 4);
 });

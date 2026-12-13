@@ -274,7 +274,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await view('Character');
             if (!(await page.locator('.primary-view').innerText()).match(/Redstone Copper Ingot/i)) throw new Error('Copper ingot not visible after smelting');
             await view('Craft');
-            const productionTab = page.locator('[data-view-section="production"]');
+            const productionTab = page.locator('[data-view-section="workshop"]');
             if (await productionTab.count() === 1) await click(productionTab);
             const setting = page.locator('.craft-view .opportunity-card').filter({ hasText: 'Shape Silver Settings' });
             // Inspect actual known studio requirements without seeding materials or bypassing ordinary work.

@@ -93,7 +93,12 @@ export function createSettlementServiceBoard(state) {
     const production = listProductionDefinitions()
         .filter((definition) => {
             const operation = getProductionTradeOperation(definition.id);
-            if (operation.classification === 'pilot') return accessibleFacilities.some(entry => facilityMatchesOperation(entry, operation)) || workshopPois.some(({ poi }) => facilityMatchesOperation(getPoiFacility(poi.id), operation));
+            if (operation.classification === 'pilot') {
+                // Show the requirements when a known local facility supports the trade, even if its grade is too low.
+                // Only a fully capable facility may be proposed as a destination.
+                const relevant = entry => entry?.tradeIds.includes(operation.tradeId);
+                return accessibleFacilities.some(relevant) || workshopPois.some(({ poi }) => relevant(getPoiFacility(poi.id)));
+            }
             return definition.requiredStationTags.every((tag) => localStationTags.has(tag));
         })
         .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions));

@@ -22,8 +22,8 @@ export function collectAccessibleFacilities(state) {
 }
 
 export function checkFacilityRequirement(state, operation) {
+    if (operation?.classification !== 'pilot') return { ok: true, available: [], facility: null, blockers: [] };
     const available = collectAccessibleFacilities(state);
-    if (operation?.classification !== 'pilot') return { ok: true, available, facility: null, blockers: [] };
     const facility = available.find(entry => facilityMatchesOperation(entry, operation));
     if (facility) return { ok: true, available, facility, blockers: [] };
     const capabilities = operation.capabilityIds.map(id => FACILITY_CAPABILITIES[id].name).join(', ');
