@@ -35,6 +35,17 @@ jobs:
       - name: DEV1 assisted manufacturing regression (not E3)
         if: ${{ !cancelled() }}
         run: npm run browser:thornwall:qa
+      - name: T2a unassisted trade manufacturing
+        if: ${{ !cancelled() }}
+        run: npm run browser:thornwall:trade
+      - name: Upload trade evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t2a-thornwall-trade
+          path: artifacts/browser-thornwall-trade/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload QA evidence
         if: always()
         uses: actions/upload-artifact@v4

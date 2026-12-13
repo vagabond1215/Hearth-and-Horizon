@@ -10,6 +10,7 @@
     "browser:journey": "node scripts/browserBaseline.mjs --journey",
     "browser:thornwall": "node scripts/browserBaseline.mjs --journey --thornwall",
     "browser:thornwall:qa": "node scripts/browserBaseline.mjs --journey --thornwall --qa",
+    "browser:thornwall:trade": "node scripts/browserBaseline.mjs --journey --thornwall --trade",
     "start": "npm run serve",
     "test": "node --test",
     "benchmark": "node scripts/benchmark.js",

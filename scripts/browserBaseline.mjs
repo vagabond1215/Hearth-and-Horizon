@@ -11,12 +11,14 @@ import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS } from './browserJourney.
 const journey = process.argv.includes('--journey');
 const thornwall = process.argv.includes('--thornwall');
 const qa = process.argv.includes('--qa');
+const trade = process.argv.includes('--trade');
+if (trade && (!journey || !thornwall || qa)) throw new Error('--trade requires normal --journey --thornwall');
 if (qa && (!journey || !thornwall)) throw new Error('--qa requires --journey --thornwall');
 const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
-const out = resolve(journey ? (thornwall ? (qa ? 'artifacts/browser-thornwall-qa' : 'artifacts/browser-thornwall') : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
+const out = resolve(journey ? (thornwall ? (qa ? 'artifacts/browser-thornwall-qa' : trade ? 'artifacts/browser-thornwall-trade' : 'artifacts/browser-thornwall') : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
-    scope: qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    scope: trade ? 'T2a unassisted trade and manufacturing; scripted E3, not human playtest' : qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
     commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
@@ -209,7 +211,7 @@ try {
         });
     }
     if (journey) {
-        await assessJourney({ page, report, checkpoint, shot, thornwall, qa, reopen: async () => {
+        await assessJourney({ page, report, checkpoint, shot, thornwall, qa, trade, reopen: async () => {
             await page.close();
             page = await context.newPage();
             page.setDefaultTimeout(12000);

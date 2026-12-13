@@ -13,14 +13,14 @@ export const JOURNEY_STEPS = [
     'forge production', 'deliver commitment', 'save progress and reopen',
 ];
 
-export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false }) {
+export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false }) {
     const region = thornwall ? 'Elderwood' : 'Redstone Reach';
     const destination = thornwall ? 'West Elderwood' : 'South Redstone Reach';
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const steps = thornwall ? THORNWALL_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    report.journey = { kind: trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -440,6 +440,35 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('glove Barkboar hunting', async () => {
                 await view('Journal');
+                if (trade) {
+                    const tradeLead = () => cards().filter({ hasText: 'Purchase Barkboar hides' });
+                    // Earn purchasing power through normal gathering, without selling the reserved resin.
+                    for (let i = 0; i < 4; i++) {
+                        await action(byCategory('livelihood'), /^Forage at Amber Resin Grove$/i);
+                        await click(context().getByRole('button', { name: /^Finish ·/ }));
+                    }
+                    await travelTo(home, tradeLead);
+                    for (let i = 0; i < 8; i++) {
+                        if (await context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }).count() === 1) break;
+                        const next = tradeLead().locator('[data-opportunity-action]');
+                        if (await next.count() !== 1) throw new Error('Hide trade lacks a visible route to Nessa');
+                        await click(next);
+                    }
+                    await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
+                    const beforeSales = await wallet();
+                    for (let i = 0; i < 4; i++) await click(tradeSection().getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }));
+                    const beforePurchase = await wallet();
+                    if (beforePurchase !== beforeSales + 20 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');
+                    for (let i = 0; i < 2; i++) await click(tradeSection().getByRole('button', { name: 'Buy · Barkboar Hide', exact: true }));
+                    if (await wallet() !== beforePurchase - 40) throw new Error('Hide purchases did not debit 40 gil');
+                    report.journey.hideTrade = { earned: 20, paid: 40, beforeSales, beforePurchase, afterPurchase: await wallet(), developerInterventions: 0 };
+                    await view('Character');
+                    if (!/Barkboar Hide/i.test(await page.locator('.primary-view').innerText()) || !/Amber Resin/i.test(await page.locator('.primary-view').innerText())) throw new Error('Purchased hides or reserved resin missing');
+                    await saveAndReopen();
+                    await view('Craft');
+                    if (await wallet() !== beforePurchase - 40) throw new Error('Hide purchase wallet not retained');
+                    return;
+                }
                 if (qa) {
                     const command = '/dev giveitem item-elderwood-barkboar-hide 2';
                     const input = page.locator('#omnibox-input');
