@@ -114,27 +114,35 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     try {
         await stage('orientation', async () => {
             await view('Journal');
+            const greeted = new Set();
             for (let i = 0; i < 16; i++) {
                 if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
-                // An unidentified indoor contact may first appear as an anonymous entrance.
-                const entrance = context().getByRole('button', { name: /^Enter ·/i });
-                const continuation = context().getByRole('button', { name: 'Continue Exploring', exact: true });
-                if (await entrance.count() === 1 && await continuation.count() === 1) { await click(entrance); continue; }
-                const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Greet|Go to|Enter)/i });
-                if (await contact.count() === 1) { await click(contact); continue; }
                 const greet = context().getByRole('button', { name: new RegExp('^Greet · .*' + guide, 'i') });
                 if (await greet.count() === 1) { await click(greet); continue; }
+                const unknownGreet = context().getByRole('button', { name: /^Greet ·/i });
+                const leave = context().getByRole('button', { name: 'Leave', exact: true });
+                if (await leave.count() === 1) {
+                    if (await unknownGreet.count() === 1) {
+                        const label = await unknownGreet.innerText();
+                        if (!greeted.has(label) && /^Greet · (a |an |the )/i.test(label)) {
+                            greeted.add(label);
+                            await click(unknownGreet); continue;
+                        }
+                    }
+                    await click(leave); continue;
+                }
                 const enter = context().getByRole('button', { name: new RegExp('^Enter · .*' + guide, 'i') });
                 if (await enter.count() === 1) { await click(enter); continue; }
-                const unknownGreet = context().getByRole('button', { name: /^Greet ·/i });
-                if (await unknownGreet.count() === 1 && i < 8) { await click(unknownGreet); continue; }
+                const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Greet|Go to|Enter)/i });
+                if (await contact.count() === 1) { await click(contact); continue; }
+                // Continue past unrelated entrances; do not repeatedly enter a known wrong venue.
+                const continuation = context().getByRole('button', { name: 'Continue Exploring', exact: true });
                 if (await continuation.count() === 1) { await click(continuation); continue; }
                 const look = context().getByRole('button', { name: i < 8 ? 'Look Around' : 'Explore', exact: true });
                 if (await look.count() === 1) { await click(look); continue; }
-                const leave = context().getByRole('button', { name: 'Leave', exact: true });
-                if (await leave.count() === 1) { await click(leave); continue; }
                 throw new Error('No visible orientation or discovery action');
             }
+            if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
             throw new Error('Guide not met within 16 ordinary discovery actions');
         });
         await stage('field preparation', async () => {

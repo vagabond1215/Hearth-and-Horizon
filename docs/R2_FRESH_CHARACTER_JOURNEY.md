@@ -29,3 +29,6 @@ R2 scripted probe implemented; exact run not yet observed. Human session NOT RUN
 
 ## Observed results and selected repair
 Initial run 49034624741 failed field preparation after a false orientation pass: the test scoped preparation too broadly. Check 49034624729 and R1 smoke 49034624671 passed. Partial guided Thornwall browser play confirmed travel and gathering completion blockers. See [R4.1 repair and evidence ledger](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R2 not complete; independent human play still not run. Corrected probe and Thornwall regression (`npm run browser:thornwall`) pending.
+
+## R4.2 retest
+[Save integrity and connectivity ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). On 9440cb5bdaafd958178adac5fb9a51a24b8812b1, R2 49070517145 extended Thornwall all 14 stages PASS, including actual post-combat save/reopen. Brasshaven orientation still FAIL because probe revisits unrelated guild office. Harness corrected; next results pending. Merchant connectivity and manufacturing remain blocked; independent human acceptance NOT RUN.
