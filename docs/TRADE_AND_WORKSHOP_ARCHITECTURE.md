@@ -68,3 +68,7 @@ Five explicit existing recipe classifications and eight POI facility installatio
 ## T2a checkpoint (Data 84)
 
 [Leatherworking and economic access](T2A_ELDERWOOD_LEATHERWORK.md) complete on 6190d59; 962/962 Check, R1 PASS, unassisted market and QA manufacturing PASS. Three classified operations, actual tannery access, optional 20 gil hide offer; no dynamic stock simulation. Natural personal hunt remains separate. T2b next bounded garment and multi-lot input tranche; independent mastery T3 and Builder expansion T4 deferred.
+
+## T2b checkpoint (Data 85)
+
+[Lot-aware production and garments](T2B_LEATHER_GARMENTS.md) complete on 2ad0add: Check 965/965, R1 PASS, QA garments and normal market PASS. Shared indexed lot removal, exact canonical input matching, actual quantities/ancestry preserved. Basic leather garments classified grade 2 stitching, no recipe or save shape changes. Next T2c composite Elderwood woodwork and mantle evaluation; T3/T4 deferred.

@@ -93,7 +93,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: T2b-leather-garments-active
+  current_normal_work: T2c-elderwood-composite-woodwork-next-not-started
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
   latest_product_checkpoint_check: 33687994124

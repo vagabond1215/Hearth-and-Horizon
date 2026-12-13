@@ -4,4 +4,8 @@ Data 85; no schema or product change. Production previously checked/consumed fir
 
 Leather Vest and Leather Trousers classified Leatherworking / Garments, grade 2 leather stitching. Southgate supports both; Headwater lacks stitching. Existing knife, skill, duration, quantities and equipment IDs unchanged. Waywarden Weather Mantle deferred because its composite wood/repair inputs and lack of portable cutting requirement require separate coherent review. No mass reclassification.
 
-Validation pending. No E4 or phase promotion.
+## Exact validation
+
+Runtime `2ad0add7ff413eb7977ce85bbcc87ee742d9377a`: [Check 49178139087](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139087) PASS 965/965, repository audit/census/benchmark/sample PASS; [R1 49178139135](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139135) PASS. [R2 49178139109](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49178139109) overall FAIL solely retained personal hunt. Brasshaven PASS artifact 16702269849, natural hunt FAIL 16703520396, QA PASS 16702604863, T2a unassisted trade PASS 16702429237. QA stage `t2bGarments` PASS: only raw grants (5 hides, 3 Duskcap, 2 resin beyond prior glove QA grant), real tannery access, three separate tanning jobs, two binding jobs, vest and trousers, rendered combined quantity, save/reopen. E2 tests prove exact separate source work IDs, partial lot remainder, duplicate withdrawal rejection, no mutation on shortages, active-work save/reopen, real tool/facility enforcement. Ordinary trade regression zero developer interventions, same 40 gil hide purchase and 68 reward. No unassisted garment procurement E3, local execution, independent E4 or maturity promotion.
+
+T2b complete as bounded engineering packet. Next T2c composite Elderwood woodwork/repair chain and mantle evaluation.

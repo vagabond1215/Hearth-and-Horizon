@@ -28,6 +28,10 @@ Data:          85
 Benchmark:     3
 ```
 
+## T2b lot-aware production and garments — integrated
+
+Data 85: [T2b](T2B_LEATHER_GARMENTS.md) shares atomic indexed inventory removal with carried delivery, allocates canonical inputs across separate lots, preserves actual source ancestry and matches board quantities. Leather Vest/Trousers classified grade 2 stitching. Runtime 2ad0add Check 965/965; QA garment production and save/reopen PASS; T2a normal market PASS; no E4/maturity change.
+
 ## T2a leatherworking and market connectivity — integrated
 
 Data 84: [T2a](T2A_ELDERWOOD_LEATHERWORK.md) classifies binding/tanning/gloves, explicit Southgate and Headwater capabilities, optional canonical paid hide offer with commerce provenance. Exact runtime 6190d59 Check 962/962; actual fresh-profile market manufacturing and save/reopen PASS, natural personal hunt FAIL retained. Static repeatable stock, no E4 or maturity change.
