@@ -132,6 +132,10 @@ export function exploreLocality(state, options = {}) {
     if (blocker) return blocker;
 
     const current = getPlace(state.currentPlaceId);
+    const target = options.targetPoiId ? getPointOfInterest(options.targetPoiId) : null;
+    if (options.targetPoiId && (!target || target.placeId !== current.id || !getPoiKnowledge(state, target.id))) {
+        return fail('locality.search-target-unknown', 'You need a local lead before searching for a particular contact or workshop.');
+    }
     const seconds = Math.max(1, Math.floor(Number(options.durationSeconds) || DEFAULT_LOCALITY_EXPLORE_SECONDS));
     const beforeWorldSeconds = ensureWorldTimeState(state).totalSeconds;
     const advance = advanceSimulationUntilInterrupt(state, seconds, {
@@ -147,7 +151,12 @@ export function exploreLocality(state, options = {}) {
     recordPlaceExposure(state, current.id, { points: 1, learnedName: true });
     const sequence = nextExplorationSequence(state);
     const candidates = createExplorationCandidates(state, current);
-    const chosen = chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
+    // A named, acquired lead can be followed deliberately. The search still consumes
+    // normal locality time, is interruptible, and only exposes the entrance/contact.
+    // General exploration retains its existing weighted discovery behavior.
+    const chosen = target
+        ? { kind: 'poi', poi: target }
+        : chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
 
     state.activePoiId = null;
     if (!chosen || chosen.kind === 'ambient') {

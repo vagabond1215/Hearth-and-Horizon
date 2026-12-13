@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4-prealpha — Workshop reachability and trade design
+
+- Brasshaven guide refers the player to the forge without granting access. Deliberate searches for acquired local leads spend normal exploration time; actual approach/entry remains required.
+- Journal chooses a legal forge discovery/visit/entry action; add real-path engine regression and correct merchant wallet heading assertion.
+- Record approved trade, specialization, facility equipment/grade and Builder development design; deeper mechanics remain staged.
+
 ## 0.1.3-prealpha — Merchant connectivity
 
 - Connect Nessa Woodmere to a stock catalog of existing field supplies and tools; preserve existing shop transaction and item provenance authority.

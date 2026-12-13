@@ -321,13 +321,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await wallet() !== tradeWallet) throw new Error('Sale did not credit displayed price');
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
-                if (!character.includes('Gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Character wallet or inventory inconsistent after trade');
+                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Character wallet or inventory inconsistent after trade');
             });
             await stage('trade save and reopen', async () => {
                 await saveAndReopen();
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
-                if (!character.includes('Gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Trade state did not persist');
+                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' gil') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Trade state did not persist');
                 await view('Craft');
                 if (await wallet() !== tradeWallet) throw new Error('Settlement wallet inconsistent after trade reload');
                 await view('Journal');

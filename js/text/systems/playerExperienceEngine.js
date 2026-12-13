@@ -180,6 +180,10 @@ export function applyOriginGuideReferral(state, poiOrId) {
     const service = getPointOfInterest(content.servicePoiId);
     if (!service) return null;
 
+    // A referral establishes knowledge of the workshop, not the ability to reach or use it.
+    const workstation = getPointOfInterest(content.regionalLoop?.workstationPoiId);
+    if (workstation) referencePoi(state, workstation, { learnedName: true });
+
     const before = getPoiKnowledge(state, service.id);
     const knowledge = referencePoi(state, service, { learnedName: true });
     const hasGuidance = (state.localKnowledge?.guidance ?? []).some((entry) => entry.targetType === 'poi' && entry.targetId === service.id);
@@ -209,6 +213,7 @@ export function describeOriginGuideDialogue(state, poiOrId) {
         `“Learn ${place?.name ?? 'this district'} first. ${capitalize(content.localLead)} can help you prepare before you gamble time or blood outside the safe wards.”`,
         starterItem ? `They point out the newcomer desk where you can collect a ${starterItem.name} for your first field work.` : null,
         content.serviceName ? `“For practical supplies, ask for ${content.serviceName}. I can point you in the right direction, but you will still have to learn the streets.”` : null,
+        content.regionalLoop?.workstationPoiId ? `“When you bring your ore home, look for ${getPointOfInterest(content.regionalLoop.workstationPoiId)?.name ?? 'the local forge'}. You will need a real forge to process it.”` : null,
         '',
         '“Effort becomes mastery. Mastery makes familiar work easier, and that gives you room for larger ambitions.”',
         '',

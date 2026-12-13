@@ -1,5 +1,5 @@
-export const PRODUCT_VERSION = '0.1.3-prealpha';
-export const PACKAGE_VERSION = '0.1.3-prealpha';
+export const PRODUCT_VERSION = '0.1.4-prealpha';
+export const PACKAGE_VERSION = '0.1.4-prealpha';
 
 export const VERSION = Object.freeze({
     product: PRODUCT_VERSION,
@@ -14,7 +14,7 @@ export const VERSION = Object.freeze({
 });
 
 export const SYSTEM_VERSIONS = Object.freeze({
-    versionManifest: '0.1.3-prealpha',
+    versionManifest: '0.1.4-prealpha',
     actionResults: '0.2.0',
     semanticEvents: '0.1.0',
     foundationReadiness: '0.2.0',
@@ -137,17 +137,17 @@ export const SYSTEM_VERSIONS = Object.freeze({
     dayCycle: '0.2.0',
     dayCyclePersistence: '0.1.0',
     commandShell: '0.5.4',
-    domUi: '0.10.6',
+    domUi: '0.10.7',
     domRoot: '0.1.0',
     domOnboarding: '0.1.0',
     gameViewModels: '0.19.1',
     playerInformation: '0.3.1',
-    playerExperience: '0.3.0',
-    playerOpportunities: '0.2.0',
+    playerExperience: '0.3.1',
+    playerOpportunities: '0.2.1',
     playerContinuity: '0.7.1',
     playerCampaignReadability: '0.2.0',
     playerDangerRecovery: '0.2.0',
-    localityNavigation: '0.5.0',
+    localityNavigation: '0.5.1',
     canvasUi: '0.8.0',
     uiIntents: '0.13.0',
     slashCommands: '0.5.0',

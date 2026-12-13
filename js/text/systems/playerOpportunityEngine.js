@@ -8,6 +8,7 @@ import { checkGatheringWorkRequirements } from './gatheringWorkEngine.js';
 import { findItemInContainer } from './inventoryEngine.js';
 import { isSettlementLocality, listLocalityDestinations } from './localityEngine.js';
 import {
+    canDirectlyNavigateToPoi,
     getPoiKnowledge,
     hasInteractedWithPoi,
     requiresPoiEntryTransition,
@@ -320,7 +321,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
                 requirement('Reach a forge', false),
             ],
             blockers: productionCheck.blockers,
-            action: action('visit-loop-forge', `Go to · ${workstation.name}`, 'locality.poi.visit', { poiId: workstation.id }),
+            action: createKnownPoiAccessAction(state, workstation, 'loop-forge'),
         });
     }
 
@@ -336,6 +337,30 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
         blockers: productionCheck.blockers,
         action: null,
     });
+}
+
+// Use the same knowledge/entry rules as the locality authority. A referral never
+// grants immediate travel or facility access.
+function createKnownPoiAccessAction(state, poi, id) {
+    const anchor = state.localKnowledge?.currentAnchor;
+    const here = anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId;
+    if (state.activePoiId && state.activePoiId !== poi.id) {
+        return action(`leave-for-${id}`, 'Leave current venue', 'locality.poi.leave');
+    }
+    if (here && requiresPoiEntryTransition(poi) && state.activePoiId !== poi.id) {
+        // A sighting from exploration is not necessarily physical arrival at the entrance.
+        const atPosition = state.position?.coord === poi.coordinate?.coord
+            && state.position?.levelId === poi.coordinate?.levelId;
+        if (atPosition) return action(`enter-${id}`, `Enter · ${poi.name}`, 'locality.poi.enter', { poiId: poi.id });
+    }
+    if (here || canDirectlyNavigateToPoi(state, poi.id)) {
+        return action(`visit-${id}`, `Go to · ${poi.name}`, 'locality.poi.visit', { poiId: poi.id });
+    }
+    if (getPoiKnowledge(state, poi.id)) {
+        return action(`find-${id}`, `Look for ${poi.name}`, 'locality.explore', { targetPoiId: poi.id });
+    }
+    // A character without the guide referral must acquire a lead normally.
+    return action(`explore-${id}`, 'Explore for a forge', 'locality.explore');
 }
 
 function createTrainingOpportunity({ state, origin, destination, inDestination }) {

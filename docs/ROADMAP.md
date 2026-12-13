@@ -3,8 +3,8 @@
 **Adopted 2026-12-12. Current stage: 0.1 Integrated Gameplay Prototype (pre-alpha).** First Playable is not yet accepted. This is the sole forward product milestone authority; the execution pipeline selects bounded work, and the handoff reports actual evidence. Historical engineering packets remain intact and reusable.
 
 ```text
-Product:       0.1.3-prealpha
-Package:       0.1.3-prealpha
+Product:       0.1.4-prealpha
+Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
 Data:          82

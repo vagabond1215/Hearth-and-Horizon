@@ -6,7 +6,8 @@ import { createNewGameState } from '../js/text/gameState.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
-import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
+import { exploreLocality, visitLocalityPoi, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
 import { claimOriginStarterKit } from '../js/text/systems/playerExperienceEngine.js';
 import { createPlayerOpportunityModel } from '../js/text/systems/playerOpportunityEngine.js';
 import { startProductionWork } from '../js/text/systems/productionEngine.js';
@@ -71,9 +72,24 @@ test('Brasshaven first regional loop leaves and returns with persistent material
 
     step = livelihood(state);
     assert.equal(step.status, 'ready');
+    const forgeId = 'poi-bastok-markets-reinberta';
+    assert.equal(getPoiKnowledge(state, forgeId).knowledgeState, 'referenced');
+    assert.equal(visitLocalityPoi(state, forgeId).ok, false, 'a referral cannot bypass navigation');
+    assert.equal(step.action.intent, 'locality.explore');
+    assert.equal(step.action.payload.targetPoiId, forgeId);
+    const beforeSearch = state.worldTime.totalSeconds;
+    assert.equal(exploreLocality(state, { targetPoiId: 'poi-bastok-markets-ciqala' }).ok, false, 'no arbitrary undiscovered target');
+    assert.equal(state.worldTime.totalSeconds, beforeSearch);
+    assert.equal(exploreLocality(state, step.action.payload).ok, true);
+    assert.equal(state.worldTime.totalSeconds, beforeSearch + 120);
+    assert.equal(state.activePoiId, null, 'search is not access');
+    step = livelihood(state);
     assert.equal(step.action.intent, 'locality.poi.visit');
-    assert.equal(step.action.payload.poiId, 'poi-bastok-markets-reinberta');
-    assert.equal(useKnownPoi(state, step.action.payload.poiId, step.action.payload.action).ok, true);
+    assert.equal(step.action.payload.poiId, forgeId);
+    assert.equal(visitLocalityPoi(state, forgeId).ok, true);
+    step = livelihood(state);
+    assert.equal(step.action.intent, 'locality.poi.enter');
+    assert.equal(enterLocalityPoi(state, forgeId).ok, true);
 
     step = livelihood(state);
     assert.equal(step.status, 'ready');

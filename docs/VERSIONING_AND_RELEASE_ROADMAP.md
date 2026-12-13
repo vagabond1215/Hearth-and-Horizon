@@ -1,8 +1,8 @@
 # Versioning and release protocol
 
 ```text
-Product:       0.1.3-prealpha
-Package:       0.1.3-prealpha
+Product:       0.1.4-prealpha
+Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
 Data:          82
@@ -12,7 +12,7 @@ Benchmark:     3
 **Current product maturity: 0.1 Integrated Prototype / pre-alpha.** Historical engineering checkpoint: `0.9.500.2` (Data 82), preserved at [ef12c769](https://github.com/vagabond1215/ffxi-text-rpg/tree/ef12c76903aab4837d36f44d50aa2270712b88e4). Earlier phase labels refer to engineering packets, not achieved product maturity.
 
 ## Version model
-Use three-part SemVer-compatible product/package labels with optional maturity suffix, e.g. 0.1.0-prealpha, 0.1.3-prealpha, 0.2.0-prealpha, 0.5.0-alpha, 0.8.0-beta, 0.9.0-rc.1, 1.0.0. The minor number identifies an accepted product-maturity milestone within major 0; patch increments identify coherent changes within that phase, not engineering packets. Product and package mirror each other. No promotion based on isolated systems or numerical targets; see [ROADMAP.md](ROADMAP.md). Rebaseline is an explicit one-time discontinuity, not a claim of SemVer monotonicity across the historical scheme. Git history is not rewritten; old versions are immutable historical labels. Use commit SHA for chronological identity across the reset, never compare legacy product numbers to current maturity numbers.
+Use three-part SemVer-compatible product/package labels with optional maturity suffix, e.g. 0.1.0-prealpha, 0.1.4-prealpha, 0.2.0-prealpha, 0.5.0-alpha, 0.8.0-beta, 0.9.0-rc.1, 1.0.0. The minor number identifies an accepted product-maturity milestone within major 0; patch increments identify coherent changes within that phase, not engineering packets. Product and package mirror each other. No promotion based on isolated systems or numerical targets; see [ROADMAP.md](ROADMAP.md). Rebaseline is an explicit one-time discontinuity, not a claim of SemVer monotonicity across the historical scheme. Git history is not rewritten; old versions are immutable historical labels. Use commit SHA for chronological identity across the reset, never compare legacy product numbers to current maturity numbers.
 
 The runtime manifest in js/text/version.js is canonical for product/package and independent contracts. Account Save 5, Game State 21, Data 82 and Benchmark 3 remain unchanged; the prior gameplay codename is Ironspine Warden Trust Circuit. Only a real relevant contract change advances its version. Keep individual system revisions, except the product-linked manifest label. Schema compatibility is strict current-schema only until an explicit supported-save decision. Do not require migrations because of the product label reset.
 

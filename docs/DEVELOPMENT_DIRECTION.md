@@ -6,6 +6,10 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 `docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md` is authoritative for original-setting nomenclature, legacy-data boundaries, content provenance, scale targets, and content-pack rules.
 
+## Occupational and facility design
+
+[Trade, workshop and construction architecture](TRADE_AND_WORKSHOP_ARCHITECTURE.md) records the user-approved trade/branch/focus model, independent facility capability and grade, and Builder development/project role. It is the forward design authority for this subsystem; its staged implementation is governed by the execution pipeline and maturity gates. Existing runtime mechanics are not represented as already implementing that design.
+
 ## Product identity
 
 The player develops one continuous person and one persistent life across a connected fantasy world.

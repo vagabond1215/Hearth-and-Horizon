@@ -147,7 +147,7 @@ export function createDomApp({ host }) {
             result = lookAroundLocality(state);
             recordGameplayFeedback(result);
         } else if (intent === 'locality.explore') {
-            result = exploreLocality(state);
+            result = exploreLocality(state, { targetPoiId: payload.targetPoiId });
             recordGameplayFeedback(result);
         } else if (intent === 'locality.move') {
             result = moveWithinLocality(state, payload.destinationId);
