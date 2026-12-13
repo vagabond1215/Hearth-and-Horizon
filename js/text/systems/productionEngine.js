@@ -3,8 +3,8 @@ import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { resolveRequiredToolBindings } from './equipmentToolEngine.js';
 import {
     addItemToContainer,
-    findItemInContainer,
-    removeItemQuantityFromContainer,
+    planContainerInputs,
+    applyInventoryRemovalPlan,
 } from './inventoryEngine.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
@@ -26,7 +26,7 @@ import {
     WORK_STATUSES,
 } from './workTaskEngine.js';
 
-export const PRODUCTION_ENGINE_VERSION = 3;
+export const PRODUCTION_ENGINE_VERSION = 4;
 
 export function listAvailableProduction(state, options = {}) {
     return listProductionDefinitions().map((definition) => {
@@ -80,14 +80,14 @@ export function startProductionWork(state, processId, options = {}) {
     if (!taskResult.ok) return taskResult;
 
     const workId = taskResult.data.work.id;
-    const removed = removeInputsAtomically(inventoryState, containerId, definition.inputs);
+    const removed = applyInventoryRemovalPlan(inventoryState, check.inputPlan.removals, options.inventoryContext ?? {});
     if (!removed.ok) {
         cancelWorkTask(state, workId);
         return failure('production.inputs-unavailable', { processId: definition.id, reason: removed.reason }, removed.reason);
     }
 
     const record = findWorkRecord(state, workId);
-    record.data.inputItems = removed.items.map((item) => snapshotConsumedItem(item));
+    record.data.inputItems = removed.removed.map((item) => snapshotConsumedItem(item));
     const event = emitSemanticEvent(state, 'production.started', {
         workId,
         processId: definition.id,
@@ -149,8 +149,13 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
 
     const inventoryState = state.player?.inventoryState;
     const containerId = String(options.containerId ?? 'inventory');
-    if (!inventoryState) blockers.push('No inventory state is available.');
-    else blockers.push(...findMissingInputs(inventoryState, containerId, definition.inputs));
+    const inputPlan = inventoryState ? planContainerInputs(inventoryState, containerId, definition.inputs, options.inventoryContext ?? {}) : null;
+    if (!inputPlan) blockers.push('No inventory state is available.');
+    else if (inputPlan.reason) blockers.push(inputPlan.reason);
+    else for (const missing of inputPlan.missing) {
+        const name = getProductionInputItem(missing.itemId)?.name ?? missing.itemId;
+        blockers.push(`Requires ${missing.required} ${name}; ${missing.available} available.`);
+    }
 
     return {
         ok: blockers.length === 0,
@@ -162,6 +167,7 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
         availableStationTags: station.available,
         tradeOperation,
         facility,
+        inputPlan,
     };
 }
 
@@ -259,34 +265,6 @@ function buildRuntimeOutput(state, record, definition, output) {
             },
         }],
     };
-}
-
-function findMissingInputs(inventoryState, containerId, inputs) {
-    const blockers = [];
-    for (const input of inputs) {
-        const found = findItemInContainer(inventoryState, containerId, input.itemId);
-        const available = found.ok ? Math.max(1, Number(found.item.quantity) || 1) : 0;
-        if (available < input.quantity) {
-            const name = getProductionInputItem(input.itemId)?.name ?? input.itemId;
-            blockers.push(`Requires ${input.quantity} ${name}; ${available} available.`);
-        }
-    }
-    return blockers;
-}
-
-function removeInputsAtomically(inventoryState, containerId, inputs) {
-    const missing = findMissingInputs(inventoryState, containerId, inputs);
-    if (missing.length) return { ok: false, reason: missing[0], items: [] };
-    const removed = [];
-    for (const input of inputs) {
-        const result = removeItemQuantityFromContainer(inventoryState, containerId, input.itemId, input.quantity);
-        if (!result.ok) {
-            for (const item of removed) addItemToContainer(inventoryState, containerId, item);
-            return { ok: false, reason: result.reason, items: [] };
-        }
-        removed.push(result.item);
-    }
-    return { ok: true, items: removed };
 }
 
 function preflightOutputStorage(inventoryState, containerId, outputs, context) {

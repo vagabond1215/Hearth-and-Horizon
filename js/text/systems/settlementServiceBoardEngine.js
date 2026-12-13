@@ -1,7 +1,7 @@
-import { getProductionInputItem, listProductionDefinitions } from '../data/productionCatalog.js';
+import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
 import { collectAccessibleFacilities } from './facilityEngine.js';
-import { getProductionItem } from '../data/productionItems.js';
+import { getContainerItemQuantity } from './inventoryEngine.js';
 import { getPoisForPlace } from '../data/pointsOfInterest.js';
 import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition } from './localKnowledgeEngine.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
@@ -17,7 +17,7 @@ import {
 } from './workstationEngine.js';
 import { workDurationForProficiency } from './workProficiencyEngine.js';
 
-export const SETTLEMENT_SERVICE_BOARD_VERSION = 3;
+export const SETTLEMENT_SERVICE_BOARD_VERSION = 4;
 
 export function createSettlementServiceBoard(state) {
     const placeId = state?.currentPlaceId ?? null;
@@ -142,7 +142,7 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
         });
     });
     const outputs = definition.outputs.map((output) => {
-        const item = getProductionItem(output.itemId);
+        const item = getProductionOutputItem(output.itemId);
         return Object.freeze({
             itemId: output.itemId,
             name: item?.name ?? output.itemId,
@@ -310,9 +310,7 @@ function createRecoveryEntry(state) {
 }
 
 function carriedQuantity(state, itemId) {
-    return (state.player.inventoryState?.containers?.inventory?.items ?? [])
-        .filter((item) => item.id === itemId || item.templateId === itemId)
-        .reduce((sum, item) => sum + Math.max(1, Number(item.quantity) || 1), 0);
+    return getContainerItemQuantity(state.player.inventoryState, 'inventory', itemId);
 }
 
 function createAction(id, label, intent, payload, kind) {

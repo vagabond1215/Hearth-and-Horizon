@@ -29,6 +29,8 @@ import {
     startProductionWork,
 } from '../js/text/systems/productionEngine.js';
 import { calculateCombatProfile } from '../js/text/systems/statEngine.js';
+import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
+import { exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 
@@ -124,7 +126,7 @@ test('A5 recipes reuse the established Elderwood tanned-hide and hide-binding su
 });
 
 test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'thornwall' });
     prepareCrafting(state);
 
     for (const itemId of [
@@ -136,11 +138,14 @@ test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => 
     completeProduction(state, 'craft-field-knife', { stationTags: ['forge'] });
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
 
+    referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
+    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);
 
-    const vest = completeProduction(state, 'craft-leather-vest', { stationTags: ['tannery'] });
-    const trousers = completeProduction(state, 'craft-leather-trousers', { stationTags: ['tannery'] });
+    const vest = completeProduction(state, 'craft-leather-vest', {});
+    const trousers = completeProduction(state, 'craft-leather-trousers', {});
 
     for (const work of [vest, trousers]) {
         assert.equal(work.started.data.work.data.toolBindings.length, 1);
@@ -153,16 +158,19 @@ test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => 
 });
 
 test('crafted Leather Vest and Leather Trousers drive canonical light-armor stats', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'thornwall' });
     prepareCrafting(state);
 
     addCanonicalItem(state, 'field-knife');
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
+    referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
+    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);
 
-    completeProduction(state, 'craft-leather-vest', { stationTags: ['tannery'] });
-    completeProduction(state, 'craft-leather-trousers', { stationTags: ['tannery'] });
+    completeProduction(state, 'craft-leather-vest', {});
+    completeProduction(state, 'craft-leather-trousers', {});
 
     assert.match(equipItem(state, 'Leather Vest'), /Leather Vest/);
     assert.match(equipItem(state, 'Leather Trousers'), /Leather Trousers/);
@@ -181,17 +189,20 @@ test('A5 crafted leather loadout preserves canonical identities and provenance t
     installStorage();
     assert.equal(createAccountWithPassword('A5 Leatherworker', 'pwd', { persistentLogin: true }).ok, true);
 
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'thornwall' });
     state.player.identity.name = 'Leatherworker';
     prepareCrafting(state);
 
     addCanonicalItem(state, 'field-knife');
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
+    referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
+    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);
 
-    completeProduction(state, 'craft-leather-vest', { stationTags: ['tannery'] });
-    completeProduction(state, 'craft-leather-trousers', { stationTags: ['tannery'] });
+    completeProduction(state, 'craft-leather-vest', {});
+    completeProduction(state, 'craft-leather-trousers', {});
 
     assert.match(equipItem(state, 'Leather Vest'), /Leather Vest/);
     assert.match(equipItem(state, 'Leather Trousers'), /Leather Trousers/);

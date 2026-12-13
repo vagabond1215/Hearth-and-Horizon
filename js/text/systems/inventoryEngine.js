@@ -278,3 +278,96 @@ function describeAccessContext(access) {
 function normalize(value) {
     return String(value ?? '').trim().toLowerCase().replace(/[’']/g, '').replace(/\s+/g, '-');
 }
+
+// Shared indexed removal authority. Validate every lot before changing any quantity.
+export function applyInventoryRemovalPlan(inventoryState, removals = [], context = {}) {
+    if (!inventoryState || !Array.isArray(removals)) return { ok: false, reason: 'Invalid inventory removal plan.', removed: [] };
+    const totals = new Map();
+
+    for (const removal of removals) {
+        const containerId = String(removal?.containerId ?? '');
+        const index = Number(removal?.index);
+        const quantity = Number(removal?.quantity);
+        if (!isContainerAccessible(inventoryState, containerId, context)) return { ok: false, reason: `Container ${containerId} is locked or inaccessible.`, removed: [] };
+        const container = inventoryState.containers?.[containerId];
+        if (!container?.unlocked || !Array.isArray(container.items)) return { ok: false, reason: `Container ${containerId} is unavailable.`, removed: [] };
+        if (!Number.isInteger(index) || index < 0 || index >= container.items.length) return { ok: false, reason: `Removal index ${String(removal?.index)} is invalid for ${containerId}.`, removed: [] };
+        if (!Number.isInteger(quantity) || quantity <= 0) return { ok: false, reason: 'Removal quantity must be a positive integer.', removed: [] };
+        const key = `${containerId}:${index}`;
+        totals.set(key, {
+            containerId,
+            index,
+            quantity: (totals.get(key)?.quantity ?? 0) + quantity,
+        });
+    }
+
+    const planned = [...totals.values()];
+    for (const removal of planned) {
+        const item = inventoryState.containers[removal.containerId].items[removal.index];
+        if (removal.quantity > itemQuantity(item)) {
+            return { ok: false, reason: `Removal plan exceeds available quantity in ${removal.containerId}.`, removed: [] };
+        }
+    }
+
+    const removed = planned.map((removal) => {
+        const item = inventoryState.containers[removal.containerId].items[removal.index];
+        return { ...item, quantity: removal.quantity, containerId: removal.containerId };
+    });
+
+    const byContainer = new Map();
+    for (const removal of planned) {
+        if (!byContainer.has(removal.containerId)) byContainer.set(removal.containerId, []);
+        byContainer.get(removal.containerId).push(removal);
+    }
+
+    for (const [containerId, containerRemovals] of byContainer) {
+        const container = inventoryState.containers[containerId];
+        for (const removal of containerRemovals.sort((left, right) => right.index - left.index)) {
+            const item = container.items[removal.index];
+            const available = itemQuantity(item);
+            if (removal.quantity >= available || item.stackable === false) container.items.splice(removal.index, 1);
+            else item.quantity = available - removal.quantity;
+        }
+    }
+
+    return { ok: true, removed };
+}
+
+function itemQuantity(item) {
+    return Math.max(1, Number.parseInt(item?.quantity, 10) || 1);
+}
+
+function matchesCanonicalInput(item, itemId) {
+    return item.id === itemId || item.templateId === itemId;
+}
+
+export function getContainerItemQuantity(inventoryState, containerId, itemId) {
+    return (inventoryState?.containers?.[containerId]?.items ?? [])
+        .filter(item => matchesCanonicalInput(item, itemId))
+        .reduce((total, item) => total + itemQuantity(item), 0);
+}
+
+// Stable container order; allocate across distinct lots and repeated requirements.
+// No fuzzy name matching and no cross-container withdrawals.
+export function planContainerInputs(inventoryState, containerId, inputs, context = {}) {
+    if (!isContainerAccessible(inventoryState, containerId, context)) {
+        return { ok: false, reason: 'Input container is locked or inaccessible.', missing: [], removals: [] };
+    }
+    const items = inventoryState.containers[containerId].items;
+    const remaining = items.map(itemQuantity);
+    const requested = new Map();
+    for (const input of inputs) requested.set(input.itemId, (requested.get(input.itemId) ?? 0) + input.quantity);
+    const missing = [], removals = [];
+    for (const [itemId, quantity] of requested) {
+        let needed = quantity;
+        for (let index = 0; index < items.length && needed > 0; index++) {
+            if (!matchesCanonicalInput(items[index], itemId) || remaining[index] <= 0) continue;
+            const take = Math.min(needed, remaining[index]);
+            removals.push({ containerId, index, quantity: take });
+            remaining[index] -= take;
+            needed -= take;
+        }
+        if (needed) missing.push({ itemId, required: quantity, available: quantity - needed });
+    }
+    return { ok: missing.length === 0, missing, removals: missing.length ? [] : removals };
+}

@@ -3,7 +3,7 @@
 import { getPointOfInterest } from './pointsOfInterest.js';
 import { getFurniture } from './homeFurnishings.js';
 
-export const TRADE_WORKSHOP_CATALOG_VERSION = 2;
+export const TRADE_WORKSHOP_CATALOG_VERSION = 3;
 const freeze = value => {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
         Object.values(value).forEach(freeze);
@@ -16,7 +16,7 @@ export const TRADE_DEFINITIONS = freeze({
     smithing: { name: 'Smithing', family: 'manufacturing', practitioner: 'Smith', branches: { smelting: 'Smelting' }, focuses: { 'silver-refining': 'Silver refining' } },
     jewelcraft: { name: 'Jewelcraft', family: 'manufacturing', practitioner: 'Jeweler', branches: { gemcutting: 'Gemcutting' }, focuses: { 'gem-setting': 'Gem setting' } },
     carpentry: { name: 'Carpentry', family: 'manufacturing', practitioner: 'Carpenter', branches: { timberworking: 'Timberworking' }, focuses: { joinery: 'Joinery' } },
-    leatherworking: { name: 'Leatherworking', family: 'manufacturing', practitioner: 'Leatherworker', branches: { tanning: 'Tanning' }, focuses: { 'hide-binding': 'Hide binding', 'field-gear': 'Field gear' } },
+    leatherworking: { name: 'Leatherworking', family: 'manufacturing', practitioner: 'Leatherworker', branches: { tanning: 'Tanning' }, focuses: { 'hide-binding': 'Hide binding', 'field-gear': 'Field gear', garments: 'Garments' } },
     building: { name: 'Building', family: 'development', practitioner: 'Builder', branches: { surveying: 'Surveying', 'site-preparation': 'Site preparation' }, focuses: { residential: 'Residential' } },
 });
 
@@ -46,6 +46,8 @@ export const PILOT_PRODUCTION_OPERATIONS = freeze({
     'craft-elderwood-hide-binding': operation('leatherworking', 'tanning', 'hide-binding', 'crafting', 2, ['hide-curing']),
     'process-elderwood-tanned-hide': operation('leatherworking', 'tanning', null, 'crafting', 2, ['tanning-vats']),
     'craft-elderwood-forester-gloves': operation('leatherworking', null, 'field-gear', 'crafting', 2, ['leather-stitching']),
+    'craft-leather-vest': operation('leatherworking', null, 'garments', 'crafting', 2, ['leather-stitching']),
+    'craft-leather-trousers': operation('leatherworking', null, 'garments', 'crafting', 2, ['leather-stitching']),
 });
 const UNCLASSIFIED = Object.freeze({ classification: 'unclassified' });
 export function getProductionTradeOperation(processId) {

@@ -4,24 +4,26 @@
 
 ## Checkpoint
 
-Updated 2026-12-13; exact validated runtime `6190d5940433c3283fb9aeb8af6a36da682ac026`. Documentation-only closeout follows; refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; T2b implementation, CI pending. Prior validated runtime `6190d5940433c3283fb9aeb8af6a36da682ac026`.  refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          84
+Data:          85
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED. T2a authored classification and trade offer Data 84; no save, benchmark or product change.
+First Playable NOT ACCEPTED. T2b garment classification Data 85; no save, benchmark or product change.
 
 ## Current assignment
 
-**COMPLETE: T2a Elderwood leatherworking and economic procurement (E2 mechanics, E3 unassisted market journey).** T1, DEV1, S6 and Duskcap prior packets complete. Natural personal Barkboar hunt still fails; legitimate economic access proven for gloves. T2b next selectable bounded tranche, T3/T4/C1 unstarted.
+**ACTIVE: T2b lot-aware manufacturing and garment classification. COMPLETE: T2a Elderwood leatherworking and economic procurement (E2 mechanics, E3 unassisted market journey).** T1, DEV1, S6 and Duskcap prior packets complete. Natural personal Barkboar hunt still fails; legitimate economic access proven for gloves. T2b selected, T3/T4/C1 unstarted.
 
 ## Validation
+
+Starting b53bb52 Check 49176192998 PASS, R1 49176193040 PASS, R2 49176193020 FAIL (retained hunt). T2b implementation and exact CI pending; see [T2b ledger](T2B_LEATHER_GARMENTS.md).
 
 Starting main e1ca5ed: Check 49162742544 PASS, R1 49162742672 PASS, R2 49162742580 FAIL (natural hunt). T2a runtime 1c9d66a and browser/tests f1b905f; Check 49175586589 959/962 (legacy fixture access/referrals), successor 1a6406f Check 49175709028 961/962 (old ecology fixture lacked real outbound travel); fixed on 6190d59. Exact final runtime [Check 49175815869](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815869) PASS 962/962; audit/census/benchmark/sample PASS (410 items, 254 recipes; mechanics-scale NOT READY diagnostic). [R1 49175815847](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815847) PASS; [R2 49175815823](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815823) overall FAIL solely retained personal hunt; Brasshaven PASS artifact 16701962552, hunt FAIL 16701674945, QA PASS 16702406169, new unassisted market PASS 20/20 gameplay + 7 setup artifact 16701892897. All four reports diagnostics empty. Market report ordinary storage, no developer interventions; 20 gil before surplus sales, +20 for four resin, 40 paid for two hides, 0 after purchase persisted, +68 commission reward persisted on reopen Day 1 18:48:18. Shared legacy stage name 'glove Barkboar hunting' denotes purchase in explicitly labeled market scope, not personal hunt. E3 scripted trade, not E4. No local execution.
 
@@ -58,7 +60,7 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Next bounded action
 
-On new continuation refresh exact main/CI, then select T2b bounded leather garment conversion: inspect existing Leather Vest/Trousers and adjacent Elderwood mantle definitions, their tool/proficiency requirements and inputs, canonical inventory lot/quantity and production provenance owners. Before extending the facility classification, prove multi-unit requirements across distinct provenance lots (current production check finds first matching stack), atomic consumption/rejection and retained ancestry; fix only directly evidenced issues using existing inventory authority, not a new ledger. Classify only a coherent garment tranche with explicit suitable facility capability and validate existing Field Knife binding, ordinary tannery access, E2 production/save and relevant E3 or QA-assisted browser evidence with honest scope. Preserve T2a market regression, no guarantee of profit, no hunt nerf, no T3/T4/C1 or mass conversion. If blocked, record exact next issue.
+Refresh main and exact CI. Verify T2b lot-aware atomic consumption and garment classification tests, actual save/reopen and QA browser; fix observed blockers only. Mantle deferred (mixed wood/repair chain and distinct tool rules); T3/T4/C1 deferred.
 
 ## Continuity and durable design
 
