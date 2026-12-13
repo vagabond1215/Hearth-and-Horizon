@@ -1,4 +1,5 @@
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
+import { getCanonicalResourceItem } from '../data/resourceItemRegistry.js';
 import { getEquipmentCatalogEntry } from '../data/equipmentCatalog.js';
 import { getNation } from '../data/nations.js';
 import { getContextualPois, getPointOfInterest } from '../data/pointsOfInterest.js';
@@ -49,7 +50,7 @@ export function createPlayerOpportunityModel(state) {
             id: `orientation-${origin.nationId}`,
             category: 'orientation',
             title: `Meet ${origin.guideName}`,
-            summary: `Your first useful contact can explain how people establish themselves in ${origin.nationName}.`,
+            summary: `Seek out ${origin.guideName} for introductions, local directions and advice on finding work in ${origin.nationName}.`,
             reason: 'A local contact turns an unfamiliar settlement into understandable choices without committing you to one path.',
             progress: `Learn how ${origin.nationName} connects to ${origin.regionalHorizon} and where a newcomer can begin making a useful name.`,
             status: OPPORTUNITY_STATUSES.READY,
@@ -154,7 +155,9 @@ function createLivelihoodOpportunity({ state, origin, destination, source, start
         id: `livelihood-${origin.nationId}`,
         category: 'livelihood',
         title: `${capitalize(source.action)} at ${source.name}`,
-        summary: `Working ${source.name} can produce useful regional material while improving your ${humanize(source.proficiencyId)} practice.`,
+        summary: activeWork
+            ? `Finish the work underway at ${source.name}.`
+            : `${capitalize(source.action)} at ${source.name} in ${destination.name} for ${getCanonicalResourceItem(source.outputItemId)?.name ?? 'usable materials'}. Keep the harvest for your own work or take it back to market.`,
         reason: 'Livelihood is one route to capability: repeated work improves mastery and supplies material for trade or production.',
         progress: `More ${humanize(source.proficiencyId)} practice, useful material, and familiarity with ${origin.regionalHorizon}.`,
         status,
@@ -253,7 +256,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
             id: `livelihood-${origin.nationId}`,
             category: 'livelihood',
             title: `Mine ${needed} copper ore at ${source.name}`,
-            summary: `Spend the time to mine the remaining ore at ${source.name}; your tool, practice, and the condition of the seam determine whether you can begin.`,
+            summary: `Extract the remaining copper ore from ${source.name}. Bring enough back to the forge for an ingot.`,
             reason: 'Bringing enough ore home creates a reason for the return trip and a concrete processing step.',
             progress: `${humanize(source.proficiencyId)} practice now; metalworking practice after the ore reaches a forge.`,
             status: check.ok ? OPPORTUNITY_STATUSES.READY : OPPORTUNITY_STATUSES.BLOCKED,
@@ -294,7 +297,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
             id: `livelihood-${origin.nationId}`,
             category: 'livelihood',
             title: production?.name ?? 'Smelt Redstone copper',
-            summary: 'You have the ore and access to a forge. Start smelting; the ingot will be ready when the work is finished.',
+            summary: 'Smelt the ore you brought back into a Redstone Copper Ingot at the forge.',
             reason: 'Processing converts gathered material into a new capability-bearing economic input while preserving provenance.',
             progress: loop.largerAmbition,
             status: OPPORTUNITY_STATUSES.READY,
@@ -382,7 +385,7 @@ function createTrainingOpportunity({ state, origin, destination, inDestination }
         id: `training-${origin.nationId}`,
         category: 'training',
         title: 'Practice against a manageable field threat',
-        summary: `${destination.name} has lower-risk field threats where you can practice combat without committing to a harder expedition.`,
+        summary: `Take your arms to ${destination.name} and seek out a less dangerous adversary. Return to safety to tend any wounds before venturing farther afield.`,
         reason: 'Combat effort can improve weapon or magic proficiency and discipline experience, but preparation and recovery still constrain action.',
         progress: 'Combat practice, discipline experience, and familiarity with field danger.',
         status,
@@ -407,7 +410,7 @@ function createExplorationOpportunity({ state, origin, destination, destinationV
         id: `exploration-${origin.nationId}`,
         category: 'exploration',
         title: `Reach ${destination.name}`,
-        summary: `Travel beyond the safe wards into ${origin.regionalHorizon} and learn the ground by going there.`,
+        summary: `Follow the road to ${destination.name}. Make note of the paths and landmarks you find before returning to the settlement.`,
         reason: 'Travel and exploration expand acquired knowledge and expose resources, encounters, and routes rather than revealing the authored world in advance.',
         progress: `A known route between ${origin.nationName} and ${destination.name}, plus whatever places and landmarks you discover along the way.`,
         status,
@@ -426,7 +429,7 @@ function createServiceOpportunity({ state, origin, service, serviceKnowledge, se
             id: `service-${origin.nationId}`,
             category: 'service',
             title: `${service.name} is a known local supplier`,
-            summary: `You have already spoken with ${service.name} and know what kind of practical help this contact can provide.`,
+            summary: `You have made the acquaintance of ${service.name}. Return when you need supplies or have goods to trade.`,
             reason: 'Useful local contacts become preparation options through actual discovery and interaction rather than omniscient settlement listings.',
             progress: 'Return when you need supplies, trade, or another practical reason to use the contact.',
             status: OPPORTUNITY_STATUSES.COMPLETE,
@@ -452,7 +455,7 @@ function createServiceOpportunity({ state, origin, service, serviceKnowledge, se
             summary = `You have reached ${service.name}'s service location. Enter before trying to use the service.`;
             nextAction = action('enter-local-service', `Enter · ${service.name}`, 'locality.poi.enter', { poiId: service.id });
         } else if (serviceKnowledge.knowledgeState === 'referenced') {
-            summary = `You were referred to ${service.name}, but you still need to find the contact in ${getPlace(origin.startingPlaceId)?.name ?? origin.nationName}.`;
+            summary = `Ask for ${service.name} in ${getPlace(origin.startingPlaceId)?.name ?? origin.nationName}. Follow the referral to find the supplier and learn what is available for your travels.`;
             nextAction = action('find-local-service', `Look for ${service.name}`, 'locality.explore', { targetPoiId: service.id });
         } else {
             summary = `You can recognize ${service.name}'s local service, but reaching it is still a separate choice.`;

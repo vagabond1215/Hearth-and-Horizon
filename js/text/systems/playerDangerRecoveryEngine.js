@@ -53,8 +53,8 @@ export function createRecoveryOpportunity(state) {
     const summary = isDefeat
         ? `Defeat has left you unable to continue. Recovering will take ${minutes} minutes and bring your party back to ${getPlace(model.destinationPlaceId)?.name ?? 'known safety'}, but you will not return at full strength.`
         : isSettlement
-            ? `${place?.name ?? 'This safe locality'} gives you enough safety to rest fully. The hour still passes while you recover.`
-            : `You are hurt in the field. Catching your breath will restore part of what you have lost and take ${minutes} minutes.`;
+            ? `Settle somewhere safe in ${place?.name ?? 'the settlement'} and spend ${minutes} minutes resting and tending your wounds.`
+            : `Find a quiet spot to bind your wounds and catch your breath. Allow ${minutes} minutes before pressing on.`;
 
     return opportunity({
         id: `recovery-${model.taskId ?? state.activeBattle?.id ?? state.currentPlaceId}`,

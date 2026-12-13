@@ -1267,3 +1267,81 @@ p {
         width: calc(100vw - 0.7rem);
     }
 }
+
+
+/* Journal notices are wide, responsive tickets; other card grids keep their layout. */
+.journal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.journal-guide-toggle {
+    white-space: nowrap;
+    font-size: 0.75rem;
+    padding: 0.35rem 0.55rem;
+}
+.journal-view .opportunity-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 0.55rem;
+}
+.journal-view .opportunity-card {
+    min-width: 0;
+    padding: 0.75rem;
+    gap: 0.35rem;
+    position: relative;
+}
+.journal-view .journal-card-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0.25rem 0.65rem;
+}
+.journal-card-heading strong {
+    grid-column: 1;
+    grid-row: 2;
+    overflow-wrap: anywhere;
+}
+.journal-card-heading small {
+    grid-column: 1;
+    grid-row: 1;
+}
+.journal-card-heading .opportunity-help {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: start;
+}
+.opportunity-help summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.1rem 0.35rem;
+    font-size: 1rem;
+    color: var(--accent);
+}
+.opportunity-help summary::-webkit-details-marker { display: none; }
+.opportunity-help[open] p {
+    position: absolute;
+    z-index: 3;
+    top: 2.4rem;
+    right: 0.65rem;
+    max-width: min(20rem, calc(100% - 1.3rem));
+    padding: 0.65rem;
+    border: 1px solid var(--border-soft);
+    border-radius: 6px;
+    background: var(--panel-deep);
+    color: var(--muted);
+    box-shadow: 0 4px 16px #0008;
+}
+.journal-view .journal-notice {
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+.journal-view .opportunity-card > .primary-button {
+    margin-top: auto;
+    align-self: flex-end;
+    max-width: 100%;
+}
+@media (max-width: 480px) {
+    .journal-view .opportunity-card > .primary-button { align-self: stretch; }
+}

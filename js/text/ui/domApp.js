@@ -137,6 +137,9 @@ export function createDomApp({ host }) {
         if (intent === 'ui.view.open') {
             const view = setActiveView(uiState, payload.view);
             result = { ok: true, view };
+        } else if (intent === 'ui.journal.toggleGuide') {
+            uiState.journalGuideTips = !uiState.journalGuideTips;
+            result = { ok: true };
         } else if (intent === 'ui.search') {
             const query = String(payload.query ?? '').trim();
             uiState.informationQuery = query;

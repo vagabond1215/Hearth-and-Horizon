@@ -29,3 +29,6 @@ Q0 and Q1 completed as engineering integrations; Crownfields Q2 is deferred, not
 
 ## Restart
 Read AGENTS, this pipeline, current handoff, roadmap and relevant design/architecture. Verify exact main and Check. R4.2 save integrity verified for Thornwall. R4.4a and merchant E3 verified on 5c6b520. Pilot Check 945/945, R1 PASS; corrected stale R2 acceptance assertion and added ordinary glove stages. Verify exact new head and resolve directly related journey blockers before T1. No automatic broad expansion or later T packets. If no repository-capable browser/runtime or human tester is available, report the corresponding evidence BLOCKED/NOT RUN; do not infer execution from engine tests.
+
+## User-directed Journal and combat revision
+J1 responsive notices and optional guide tips implemented (exact validation pending). [Journal and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) defines J2 and C1–C4. Starting R1/R2 failed browserJourney syntax, corrected. R4.4b still requires actual glove E3; T1 gated on reachability. Select bounded C1 continuous combat pilot after stabilization rather than starting all combat packets; preserve existing clock/readiness/cadence.

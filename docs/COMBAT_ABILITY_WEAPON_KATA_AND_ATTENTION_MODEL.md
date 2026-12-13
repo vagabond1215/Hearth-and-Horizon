@@ -150,6 +150,10 @@ Still deferred:
 - cone/line/chain/player-ground geometry; broader propagation families beyond the bounded Radiant Arc proof; generic/moving/friendly zone breadth; mutable combat movement/engagement geometry; and full aura/stance/channel/reaction breadth;
 - generalized LOS/pursuit/disengagement and ranged line-of-fire models.
 
+## Current user-directed engagement and continuous attack revision
+
+See [Journal notices and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) for the 2026-12-13 user-directed continuation: one world clock, recurring automatic basic attacks, symmetric opening initiative, manual action queue and learned conditional tactical instructions. This augments the existing readiness, cadence, kata and attention authorities. It does not claim that the new runtime behavior is implemented.
+
 ## Core combat law
 
 Combat should reward:

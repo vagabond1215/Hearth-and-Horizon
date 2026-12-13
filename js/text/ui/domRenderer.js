@@ -38,7 +38,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
 
             <section class="scene-column" aria-live="polite">
                 ${model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
-                ${renderPrimaryView(model, uiState.activeView ?? 'scene')}
+                ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
                 ${model.activity?.canAdvance ? '' : renderContextActions(model.contextualActions)}
                 ${renderActivityFeed(model.scene.recent)}
             </section>
@@ -209,10 +209,10 @@ function renderHeader(model, uiState, session) {
     `;
 }
 
-function renderPrimaryView(model, viewId) {
+function renderPrimaryView(model, viewId, uiState = {}) {
     if (viewId === 'character') return renderCharacterView(model);
     if (viewId === 'spellbook') return renderSpellbookView(model);
-    if (viewId === 'journal') return renderJournalView(model);
+    if (viewId === 'journal') return renderJournalView(model, uiState);
     if (viewId === 'codex') return renderCodexView(model);
     if (viewId === 'craft') return renderCraftView(model);
     if (viewId === 'world') return renderWorldView(model);
@@ -330,26 +330,29 @@ function renderSpellbookView(model) {
     `;
 }
 
-function renderJournalView(model) {
+function renderJournalView(model, uiState = {}) {
+    const guideTips = uiState.journalGuideTips !== false;
     const groups = model.opportunities?.groups ?? [];
     const fallbackEntries = model.opportunities?.entries ?? [];
     const content = groups.length
-        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance)).join('')
+        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')
         : fallbackEntries.length
-            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance)).join('')}</div>`
+            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')}</div>`
             : '<p class="empty-note">No current opportunities are known.</p>';
     return `
-        <section class="panel primary-view">
-            <p class="eyebrow">What matters now</p>
-            <h1>Journal</h1>
-            <p class="muted">${escapeHtml(model.opportunities?.prompt ?? 'Choose from the leads you know now. You can change course whenever another goal matters more.')}</p>
+        <section class="panel primary-view journal-view">
+            <p class="eyebrow">Notices, promises &amp; personal aims</p>
+            <div class="journal-heading">
+                <h1>Journal</h1>
+                <button type="button" class="quiet-button journal-guide-toggle" data-intent="ui.journal.toggleGuide" aria-pressed="${guideTips}">Guide tips: ${guideTips ? 'On' : 'Off'}</button>
+            </div>
             ${model.activity ? `<div class="journal-activity"><strong>${escapeHtml(model.activity.label)}</strong>${model.activity.detail ? `<span>${escapeHtml(model.activity.detail)}</span>` : ''}</div>` : '<p class="empty-note">No timed activity is currently underway.</p>'}
             <div class="opportunity-groups">${content}</div>
         </section>
     `;
 }
 
-function renderOpportunityGroup(group, recommendedOpportunityId, busy = false) {
+function renderOpportunityGroup(group, recommendedOpportunityId, busy = false, guideTips = true) {
     const counts = [
         group.activeCount ? `${group.activeCount} active` : null,
         group.readyCount ? `${group.readyCount} ready` : null,
@@ -366,13 +369,13 @@ function renderOpportunityGroup(group, recommendedOpportunityId, busy = false) {
                 <small>${escapeHtml(counts)}</small>
             </div>
             <div class="nearby-list opportunity-list">
-                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId, busy)).join('')}
+                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId, busy, guideTips)).join('')}
             </div>
         </section>
     `;
 }
 
-function renderOpportunityCard(entry, recommendedOpportunityId, busy = false) {
+function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, guideTips = true) {
     const requirementList = entry.requirements?.length
         ? `<ul class="opportunity-requirements">${entry.requirements.map((item) => `<li>${item.met ? '✓' : '○'} ${escapeHtml(item.label)}</li>`).join('')}</ul>`
         : '';
@@ -390,6 +393,9 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false) {
         : null;
     const displayTitle = regionPrefix ? String(entry.title).slice(regionPrefix.length).trimStart() : entry.title;
     const motivation = entry.motivation ?? playerFacingMotivation(entry.category);
+    const guide = guideTips && motivation
+        ? `<details class="opportunity-help"><summary aria-label="Guide tip for ${escapeAttr(displayTitle)}" title="Guide tip">ⓘ</summary><p>${escapeHtml(motivation)}</p></details>`
+        : '';
     const detailParts = [
         entry.progress ? `<p><strong>Progress:</strong> ${escapeHtml(entry.progress)}</p>` : '',
         requirementList,
@@ -405,10 +411,9 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false) {
     ].filter(Boolean).join(' ');
     return `
         <article class="${classes}">
-            <div><strong>${escapeHtml(displayTitle)}</strong><small>${escapeHtml(formatType(entry.category))} · ${escapeHtml(entry.status)}</small></div>
+            <div class="journal-card-heading"><strong>${escapeHtml(displayTitle)}</strong><small>${escapeHtml(formatType(entry.category))} · ${escapeHtml(entry.status)}</small>${guide}</div>
             ${recommended}
-            <p>${escapeHtml(entry.summary)}</p>
-            ${motivation ? `<p class="opportunity-motivation">${escapeHtml(motivation)}</p>` : ''}
+            <p class="journal-notice">${escapeHtml(entry.summary)}</p>
             ${blockers}${details}${action}
         </article>
     `;

@@ -194,3 +194,25 @@ test('Craft view keeps unknown settlement services hidden until the locality is 
     assert.doesNotMatch(html, /data-command="production"/i);
     assert.doesNotMatch(html, /canonical timed work|not implemented yet/i);
 });
+
+test('Journal guide toggle hides optional help but retains notices, requirements and actions', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    meetGuide(state, 'poi-sandoria-s-alaune');
+    const ui = createUiState({ activeView: 'journal' });
+    const model = createGameViewModel(state, ui);
+    const enabled = renderGameScreen(model, ui);
+    const disabled = renderGameScreen(model, { ...ui, journalGuideTips: false });
+    assert.match(enabled, /journal-view/);
+    assert.match(enabled, /Guide tips: On/);
+    assert.match(enabled, /class="opportunity-help"/);
+    assert.match(disabled, /Guide tips: Off/);
+    assert.doesNotMatch(disabled, /class="opportunity-help"/);
+    assert.doesNotMatch(disabled, /Useful work builds practice and gives you material/);
+    for (const html of [enabled, disabled]) {
+        assert.match(html, /class="journal-card-heading"/);
+        assert.match(html, /class="opportunity-details"/);
+        assert.match(html, /data-opportunity-action=/);
+        assert.match(html, /Amber Resin Grove/);
+    }
+    assert.deepEqual([...enabled.matchAll(/data-opportunity-action="([^"]+)"/g)].map(m => m[1]), [...disabled.matchAll(/data-opportunity-action="([^"]+)"/g)].map(m => m[1]));
+});

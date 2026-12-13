@@ -7,6 +7,7 @@ export function createUiState(options = {}) {
         ...createCanvasUiState(options),
         activeView: PRIMARY_UI_VIEWS.includes(options.activeView) ? options.activeView : 'scene',
         informationQuery: String(options.informationQuery ?? '').trim(),
+        journalGuideTips: options.journalGuideTips !== false,
     };
 }
 

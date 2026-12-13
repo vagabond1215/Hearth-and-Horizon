@@ -167,7 +167,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await action(contract(), /^Forage · Sweetroot Patch$/);
                 if (!(await contract().innerText()).match(/commitment · active/i)) throw new Error('Active Sweetroot gathering not reflected in commitment');
                 await click(context().getByRole('button', { name: /^Finish ·.*Sweetroot Patch/i }));
-                const details = contract().locator('details');
+                const details = contract().locator('details.opportunity-details');
                 if (await details.count() === 1 && await details.getAttribute('open') === null) await details.locator('summary').click();
                 if (!(await contract().innerText()).includes('✓ Carry 2 Elderwood Sweetroot')) throw new Error('Sweetroot delivery requirement not met');
                 await view('Character');
@@ -232,7 +232,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             async function assertAcceptedGloves() {
                 const card = gloves();
                 if (await card.count() !== 1 || await card.getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() || !(await card.innerText()).match(/commitment · (active|ready|available|blocked)/i)) throw new Error('Gloves commission not retained as accepted and unfinished');
-                const details = card.locator('details');
+                const details = card.locator('details.opportunity-details');
                 if (await details.count() === 1 && await details.getAttribute('open') === null) await details.locator('summary').click();
                 if (!(await card.innerText()).includes('Commitment accepted')) throw new Error('Gloves acceptance requirement missing');
             }
@@ -350,10 +350,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await leave.count() === 1) await click(leave);
                 await travelTo(destination, gloves);
                 for (const source of ['Amber Resin Grove', 'Duskcap Ring']) {
-                    await action(gloves(), new RegExp('^Forage · ' + source + ' = report.journey.actions.length;
-    }
-}
-, 'i'));
+                    await action(gloves(), new RegExp('^Forage · ' + source + '$', 'i'));
                     await click(context().getByRole('button', { name: /^Finish ·/ }));
                 }
                 await view('Character');
