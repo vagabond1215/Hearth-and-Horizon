@@ -15,8 +15,8 @@ import {
 
 
 test('version manifest separates product package persistence data and scale-content versions', () => {
-    assert.equal(PRODUCT_VERSION, '0.1.1-prealpha');
-    assert.equal(PACKAGE_VERSION, '0.1.1-prealpha');
+    assert.equal(PRODUCT_VERSION, '0.1.2-prealpha');
+    assert.equal(PACKAGE_VERSION, '0.1.2-prealpha');
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
@@ -101,7 +101,7 @@ test('version manifest separates product package persistence data and scale-cont
             characterAffinity: SYSTEM_VERSIONS.characterAffinity,
         },
         {
-            versionManifest: '0.1.1-prealpha',
+            versionManifest: '0.1.2-prealpha',
             actionResults: '0.2.0',
             performanceHarness: '0.3.0',
             lifecycleHarness: '0.13.0',
@@ -152,7 +152,7 @@ test('version manifest separates product package persistence data and scale-cont
             combatIdentityPersistence: '0.3.0',
             statusEngine: '0.4.0',
             battleEngine: '0.14.0',
-            combatTurns: '0.7.0',
+            combatTurns: '0.7.1',
             combatSimulation: '0.3.0',
             combatActions: '0.12.0',
             combatResolution: '0.2.0',
@@ -168,14 +168,14 @@ test('version manifest separates product package persistence data and scale-cont
             gameViewModels: '0.19.1',
             trainingServices: '0.1.0',
             playerEntity: '0.11.0',
-            progression: '0.8.0',
+            progression: '0.8.1',
             characterAffinity: '0.1.0',
         },
     );
 
     assert.equal(Object.hasOwn(SYSTEM_VERSIONS, 'saveMigrations'), false);
-    assert.match(describeVersion(), /Product: 0\.1\.1-prealpha/);
-    assert.match(describeVersion(), /Package: 0\.1\.1-prealpha/);
+    assert.match(describeVersion(), /Product: 0\.1\.2-prealpha/);
+    assert.match(describeVersion(), /Package: 0\.1\.2-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
     assert.match(describeVersion(), /Data: 82/);
@@ -220,7 +220,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /playerPersistenceHarness: 0\.1\.0/);
     assert.match(describeSystemVersions(), /playerIdentityPersistence: 0\.2\.0/);
     assert.match(describeSystemVersions(), /battleEngine: 0\.14\.0/);
-    assert.match(describeSystemVersions(), /combatTurns: 0\.7\.0/);
+    assert.match(describeSystemVersions(), /combatTurns: 0\.7\.1/);
     assert.match(describeSystemVersions(), /combatSimulation: 0\.3\.0/);
     assert.match(describeSystemVersions(), /abilityEngine: 0\.7\.0/);
     assert.match(describeSystemVersions(), /combatActions: 0\.12\.0/);
@@ -234,7 +234,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /weaponKata: 0\.3\.0/);
     assert.match(describeSystemVersions(), /trainingServices: 0\.1\.0/);
     assert.match(describeSystemVersions(), /playerEntity: 0\.11\.0/);
-    assert.match(describeSystemVersions(), /progression: 0\.8\.0/);
+    assert.match(describeSystemVersions(), /progression: 0\.8\.1/);
     assert.match(describeSystemVersions(), /characterAffinity: 0\.1\.0/);
     assert.match(describeSystemVersions(), /localityNavigation: 0\.5\.0/);
     assert.match(describeSystemVersions(), /pois: 0\.4\.6/);

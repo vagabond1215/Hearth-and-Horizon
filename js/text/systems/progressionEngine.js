@@ -29,7 +29,7 @@ export function awardExperience(player, amount, options = {}) {
 
     applyJobRecordToActiveJob(player, activeJobId, jobRecord);
     synchronizeCharacterProgressionState(player);
-    refreshProgressionDerivedState(player);
+    refreshProgressionDerivedState(player, { preserveVitals: levelUps.length === 0 });
     const after = snapshotProgression(player, jobRecord);
 
     return {
@@ -177,8 +177,12 @@ export function refreshProgressionDerivedState(player, options = {}) {
     player.progression.expToNext = getExpToNextLevel(activeRecord.level, levelCap);
     player.combat = calculateCombatProfile(player);
     player.resources ??= {};
-    player.resources.hp = player.combat.resources.maxHp;
-    player.resources.mp = player.combat.resources.maxMp;
+    player.resources.hp = options.preserveVitals
+        ? Math.max(0, Math.min(player.resources.hp ?? player.combat.resources.maxHp, player.combat.resources.maxHp))
+        : player.combat.resources.maxHp;
+    player.resources.mp = options.preserveVitals
+        ? Math.max(0, Math.min(player.resources.mp ?? player.combat.resources.maxMp, player.combat.resources.maxMp))
+        : player.combat.resources.maxMp;
     player.resources.tp = options.preserveTp ? Math.min(player.resources.tp ?? 0, player.combat.resources.maxTp) : 0;
     return player;
 }

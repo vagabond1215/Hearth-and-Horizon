@@ -356,7 +356,7 @@ export function reconcileCombatStatuses(state) {
     const now = ensureWorldTimeState(state).totalSeconds;
     const battle = state?.activeBattle;
     const expired = [];
-    if (battle?.combatants) {
+    if (battle?.combatants && (battle.phase === 'active' || !battle.endLogged)) {
         for (const combatant of battle.combatants) {
             for (const statusId of reconcileStatusesAtWorldTime(combatant, now)) expired.push({ combatantId: combatant.id, statusId });
             combatant.combat = calculateCombatProfile(combatant);
@@ -371,11 +371,16 @@ export function reconcileCombatStatuses(state) {
 export function finalizeCombatState(state) {
     const battle = state?.activeBattle;
     if (!battle) return null;
-    ensureCombatContract(battle, { nowWorldSeconds: ensureWorldTimeState(state).totalSeconds, combatants: battle.combatants });
-    reconcileCombatStatuses(state);
-    reconcileCombatFields(battle);
-    syncPlayerFromCombat(state);
-    syncCompanionsFromBattle(state, battle);
+    // An ended battle is historical evidence, not the owner of current player state.
+    // Detach its shallow entity references before rewards or later field work mutate them.
+    if (battle.phase === 'active' || !battle.endLogged) {
+        ensureCombatContract(battle, { nowWorldSeconds: ensureWorldTimeState(state).totalSeconds, combatants: battle.combatants });
+        reconcileCombatStatuses(state);
+        reconcileCombatFields(battle);
+        syncPlayerFromCombat(state);
+        syncCompanionsFromBattle(state, battle);
+        if (battle.phase !== 'active') battle.combatants = structuredClone(battle.combatants);
+    }
 
     if (battle.phase === 'victory' && !battle.rewards?.resolved) {
         const rewardResult = resolveBattleRewards(state, battle);
@@ -391,7 +396,7 @@ export function finalizeCombatState(state) {
 export function syncPlayerFromCombat(state) {
     const battle = state?.activeBattle;
     const playerCombatant = battle?.combatants?.find((combatant) => combatant.type === 'player');
-    if (!playerCombatant || !state?.player) return null;
+    if (!playerCombatant || !state?.player || (battle.phase !== 'active' && battle.endLogged)) return null;
 
     state.player.resources = { ...playerCombatant.resources };
     state.player.statuses = (playerCombatant.statuses ?? []).map((status) => ({

@@ -9,6 +9,7 @@ import { startTravel } from '../js/text/systems/travelEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { startEncounter, performPlayerAttack } from '../js/text/systems/combatActionEngine.js';
+import { finalizeCombatState } from '../js/text/systems/combatTurnEngine.js';
 import { advanceCombatSimulation } from '../js/text/systems/combatSimulationEngine.js';
 import { startCharacterResourceRecovery } from '../js/text/systems/resourceRecoveryWorkAdapter.js';
 import { useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
@@ -74,10 +75,18 @@ for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
             }
         }
         assert.equal(state.activeBattle.phase, 'victory');
+        const victoryPlayer = state.activeBattle.combatants.find(entry => entry.type === 'player');
+        assert.equal(state.player.resources.hp, victoryPlayer.resources.hp, 'ordinary victory does not refill health');
+        const historicalCombatants = structuredClone(state.activeBattle.combatants);
         checkpoint(state, 'victory');
         assert.equal(state.player.wallet.gil, 23);
         assert.match(equipItem(state, 'field-knife'), /Equipped/);
         checkpoint(state, 'post-victory equipment');
+        assert.deepEqual(state.activeBattle.combatants, historicalCombatants, 'equipment must not mutate historical battle');
+        const currentResources = structuredClone(state.player.resources);
+        finalizeCombatState(state);
+        assert.deepEqual(state.player.resources, currentResources, 'repeat finalization must not overwrite current resources');
+        assert.equal(state.player.wallet.gil, 23, 'no repeat reward');
         const opportunity = state.resourceOpportunities.records.find(entry => entry.sourceName === 'Brush Hare');
         assert.ok(opportunity);
         const recovery = startCharacterResourceRecovery(state, opportunity.id, 'skin', { rng: () => roll });
@@ -92,6 +101,7 @@ for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
         useKnownPoi(state, 'poi-sandoria-s-corua', 'talk');
         checkpoint(state, 'Nessa contact');
         assert.equal(acceptCommitment(state, 'commitment-thornwall-forester-gloves').ok, true);
+        assert.deepEqual(state.activeBattle.combatants, historicalCombatants, 'field work and social progress must not mutate historical battle');
         const reopened = checkpoint(state, 'accepted glove commitment');
         assert.equal(reopened.player.wallet.gil, 23);
         assert.equal(reopened.commitments.records['commitment-thornwall-forester-gloves'].status, 'active');

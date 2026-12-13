@@ -1,5 +1,5 @@
-export const PRODUCT_VERSION = '0.1.1-prealpha';
-export const PACKAGE_VERSION = '0.1.1-prealpha';
+export const PRODUCT_VERSION = '0.1.2-prealpha';
+export const PACKAGE_VERSION = '0.1.2-prealpha';
 
 export const VERSION = Object.freeze({
     product: PRODUCT_VERSION,
@@ -14,7 +14,7 @@ export const VERSION = Object.freeze({
 });
 
 export const SYSTEM_VERSIONS = Object.freeze({
-    versionManifest: '0.1.1-prealpha',
+    versionManifest: '0.1.2-prealpha',
     actionResults: '0.2.0',
     semanticEvents: '0.1.0',
     foundationReadiness: '0.2.0',
@@ -185,7 +185,7 @@ export const SYSTEM_VERSIONS = Object.freeze({
     statEngine: '0.5.0',
     statusEngine: '0.4.0',
     battleEngine: '0.14.0',
-    combatTurns: '0.7.0',
+    combatTurns: '0.7.1',
     combatSimulation: '0.3.0',
     combatResolution: '0.2.0',
     combatGeometry: '0.3.0',
@@ -197,7 +197,7 @@ export const SYSTEM_VERSIONS = Object.freeze({
     weaponKata: '0.3.0',
     combatActions: '0.12.0',
     battleRewards: '0.6.0',
-    progression: '0.8.0',
+    progression: '0.8.1',
     characterAffinity: '0.1.0',
     expTables: '0.5.2',
     disciplineSwitching: '0.6.0',

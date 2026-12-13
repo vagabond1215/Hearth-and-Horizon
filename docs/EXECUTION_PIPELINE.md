@@ -3,8 +3,8 @@
 > Repository scope: `vagabond1215/ffxi-text-rpg` only. Follow [AGENTS.md](../AGENTS.md).
 
 ```text
-Product:       0.1.1-prealpha
-Package:       0.1.1-prealpha
+Product:       0.1.2-prealpha
+Package:       0.1.2-prealpha
 Account Save:  5
 Game State:    21
 Data:          82

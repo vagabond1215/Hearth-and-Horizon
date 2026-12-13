@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2-prealpha — Post-combat save integrity
+
+- Detach ended combatant snapshots before awarding experience; preserve strict deterministic cache validation after equipment and livelihood changes.
+- Keep current HP/MP on non-leveling experience awards; preserve existing actual level-up policy.
+- Add staged Thornwall save/reload regression covering yield and no-yield resource recovery, and record guided R2 blockers.
+
 ## 0.1.1-prealpha — Activity progression repair
 
 - Guided Thornwall play exposed missing travel and gathering completion controls, misleading active commitment feedback, and unresolved elapsed work after `/wait`.

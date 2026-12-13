@@ -137,3 +137,13 @@ test('describeJobProgression lists active and unlocked disciplines', () => {
     assert.match(output, /Pugilist/);
     assert.match(output, /Pugilist .*\*active\*/);
 });
+
+test('ordinary experience does not restore health without a level-up', () => {
+    const player = createPlayer();
+    player.resources.hp = 7;
+    player.resources.mp = 0;
+    const result = awardExperience(player, 35);
+    assert.deepEqual(result.levelUps, []);
+    assert.equal(player.resources.hp, 7);
+    assert.equal(player.resources.mp, 0);
+});
