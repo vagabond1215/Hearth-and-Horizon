@@ -28,6 +28,10 @@ Data:          84
 Benchmark:     3
 ```
 
+## T2a leatherworking and market connectivity — integrated
+
+Data 84: [T2a](T2A_ELDERWOOD_LEATHERWORK.md) classifies binding/tanning/gloves, explicit Southgate and Headwater capabilities, optional canonical paid hide offer with commerce provenance. Exact runtime 6190d59 Check 962/962; actual fresh-profile market manufacturing and save/reopen PASS, natural personal hunt FAIL retained. Static repeatable stock, no E4 or maturity change.
+
 ## T1 occupational and facility pilot — integrated
 
 Data 83 adds [trade/workshop catalog and facility check](T1_TRADE_WORKSHOP_PILOT.md) across five existing recipes, eight POIs, one installed home furnishing and two existing Builder projects. Grade and actual capability independent; known physical access required, no generic station/tool overrides for classified recipes. Unclassified recipes retain existing station rules. Existing work proficiency and project/task owners remain authoritative; independent mastery and ranks not implemented. Runtime 5e50b63 Check 960/960; R1 and Brasshaven presentation PASS, assisted Thornwall PASS; natural hunt unresolved. No maturity promotion.

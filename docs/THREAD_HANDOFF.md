@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13; T2a implementation pending exact CI. Prior validated runtime `5e50b6323f059eb76e3e12bf6b91cb1855ca4d0e`.  refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; exact validated runtime `6190d5940433c3283fb9aeb8af6a36da682ac026`. Documentation-only closeout follows; refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,11 +19,11 @@ First Playable NOT ACCEPTED. T2a authored classification and trade offer Data 84
 
 ## Current assignment
 
-**ACTIVE: T2a leatherworking and economic procurement. COMPLETE: T1 trade/workshop bounded pilot (E2 mechanics, E3 studio presentation and ordinary regression); DEV1 and assisted R4.4b manufacturing mechanics.** S6 and Duskcap E2/E3 complete. User accepts Barkboar defeat as legitimate, not a combat defect. Natural hide acquisition remains unverified. T2a selected; T3/T4/C1 unstarted.
+**COMPLETE: T2a Elderwood leatherworking and economic procurement (E2 mechanics, E3 unassisted market journey).** T1, DEV1, S6 and Duskcap prior packets complete. Natural personal Barkboar hunt still fails; legitimate economic access proven for gloves. T2b next selectable bounded tranche, T3/T4/C1 unstarted.
 
 ## Validation
 
-Starting main e1ca5ed: Check 49162742544 PASS, R1 49162742672 PASS, R2 49162742580 FAIL. T2a runtime 1c9d66a; separate normal trade browser scenario and focused commerce/production tests added; Check 49175586589 959/962: three test fixtures assumed pre-T2a generic access or unreferenced contact search; corrected to require known leads and actual facility access. Successor 1a6406f Check 49175709028 961/962, both new T2a tests passed; remaining old ecology fixture lacked real outbound travel knowledge. Corrected outbound journey and browser selection of surplus provenance-separated resin lots. Exact successor CI pending. See [T2a ledger](T2A_ELDERWOOD_LEATHERWORK.md).
+Starting main e1ca5ed: Check 49162742544 PASS, R1 49162742672 PASS, R2 49162742580 FAIL (natural hunt). T2a runtime 1c9d66a and browser/tests f1b905f; Check 49175586589 959/962 (legacy fixture access/referrals), successor 1a6406f Check 49175709028 961/962 (old ecology fixture lacked real outbound travel); fixed on 6190d59. Exact final runtime [Check 49175815869](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815869) PASS 962/962; audit/census/benchmark/sample PASS (410 items, 254 recipes; mechanics-scale NOT READY diagnostic). [R1 49175815847](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815847) PASS; [R2 49175815823](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49175815823) overall FAIL solely retained personal hunt; Brasshaven PASS artifact 16701962552, hunt FAIL 16701674945, QA PASS 16702406169, new unassisted market PASS 20/20 gameplay + 7 setup artifact 16701892897. All four reports diagnostics empty. Market report ordinary storage, no developer interventions; 20 gil before surplus sales, +20 for four resin, 40 paid for two hides, 0 after purchase persisted, +68 commission reward persisted on reopen Day 1 18:48:18. Shared legacy stage name 'glove Barkboar hunting' denotes purchase in explicitly labeled market scope, not personal hunt. E3 scripted trade, not E4. No local execution.
 
 Starting main df8e9cd Check 49160045064 PASS, R1 49160045128 PASS, R2 49160045087 FAIL (natural Thornwall retained). T1 first runtime bf5afc4 Check 49162127439 959/960 (stale Data 82 assertion only); corrected on df6f5fa Check 49162306247 PASS 960/960. Final runtime 5e50b63: [Check 49162477813](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477813) PASS 960/960, audit/census/benchmark/sample PASS; 410 canonical items and 254 recipes unchanged, mechanics-scale NOT READY diagnostic. Three focused T1 tests prove all five recipes complete, grade/specialty/entry/tool rejection, no mutation on fresh or seeded refusal, actual project-installed home workbench and save/reopen via expanded home test. [R1 49162477786](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477786) PASS; [R2 49162477809](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49162477809) overall FAIL from retained natural Barkboar defeat only; Brasshaven PASS incl `t1StudioPresentation: PASS` artifact 16697050220, assisted Thornwall PASS artifact 16696626845, natural Thornwall FAIL artifact 16696358714; all three diagnostics empty. No full natural browser production of classified recipes, no local execution or E4.
 
@@ -42,6 +42,8 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Completed this pass
 
+- T2a [ledger](T2A_ELDERWOOD_LEATHERWORK.md): Data 84, three explicit Leatherworking recipes, Southgate Tannery grade 2 curing/vats/stitching and Headwater grade 2 curing/vats only; Nessa authored static 20 gil hide offer, optional trade lead derives missing inputs from shared material plan, commerce provenance, existing shop/task/proficiency owners. No reward/enemy/time/save changes. Separate fresh-profile market browser journey earned and spent actual gil, completed actual work and saved/reopened; both new E2 tests pass. Legacy fixtures now use real route/entry; no override for classified recipes.
+
 - T1 [pilot ledger](T1_TRADE_WORKSHOP_PILOT.md): five existing recipe classifications, grade/capability catalog, eight POIs plus installed home bench, canonical production guard ignoring explicit station tags for pilot, known facility-aware board, Builder classification of two existing home projects, Data 83. No new mastery/timer or save contract. Existing introductory recipes unchanged. Follow-ups df6f5fa and 5e50b63 correct manifest, expose known lower-grade restrictions, use read-only eligibility for fresh proficiency, reject explicit pilot tool tags, route actual entry/leave from recipe card, exercise all five recipes and real completed/reopened home installation.
 
 - DEV1: explicit loopback server opt-in, isolated QA account/session storage, visible banner, bounded diagnostic log, canonical atomic item grant, idle heal, active encounter victory via existing finalization, help/log. New focused tests and separate assisted Thornwall probe using two hides through rendered command, then ordinary downstream controls. Static default disabled. Runtime 08fde44, import correction fd72cfb. See [DEV1 toolkit](DEV1_QA_TOOLKIT.md).
@@ -52,12 +54,11 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Open blockers
 
-- Natural Barkboar hunt remains failed (artifact 16693011980; 0/48 HP vs 94/102). Not a defect on loss alone, no balance adjustment or forced natural progression. Natural economic hide access not established.
-- DEV1-assisted mechanics verified, not natural reachability; actual unassisted population hunt still fails. `/dev win` E2 checks ordinary reward/carcass finalization and duplicate prevention, not a separate population-backed browser victory. QA diagnostics are bounded local storage, not a secure anti-cheat system. No independent E4 or maturity acceptance.
+- Natural personal Barkboar hunt fails; legitimate defeat, not a balance defect by itself. Glove procurement no longer blocked: market route verified E3. Separate personal-hunt contracts retain their provenance requirements. No dynamic merchant stock or NPC harvest simulation; prices/grades provisional. No independent E4, First Playable acceptance, or scale readiness. Other recipes still use unclassified station rules; mixed-lot multi-unit production remains a known inspection target before expanding classifications. No new broad work.
 
 ## Next bounded action
 
-Refresh exact main and CI, validate T2a focused mechanics and ordinary trade browser path. Fix only directly observed blockers; keep natural hunt, QA and market evidence separate. No T3/T4/C1 or broad conversion.
+On new continuation refresh exact main/CI, then select T2b bounded leather garment conversion: inspect existing Leather Vest/Trousers and adjacent Elderwood mantle definitions, their tool/proficiency requirements and inputs, canonical inventory lot/quantity and production provenance owners. Before extending the facility classification, prove multi-unit requirements across distinct provenance lots (current production check finds first matching stack), atomic consumption/rejection and retained ancestry; fix only directly evidenced issues using existing inventory authority, not a new ledger. Classify only a coherent garment tranche with explicit suitable facility capability and validate existing Field Knife binding, ordinary tannery access, E2 production/save and relevant E3 or QA-assisted browser evidence with honest scope. Preserve T2a market regression, no guarantee of profit, no hunt nerf, no T3/T4/C1 or mass conversion. If blocked, record exact next issue.
 
 ## Continuity and durable design
 
