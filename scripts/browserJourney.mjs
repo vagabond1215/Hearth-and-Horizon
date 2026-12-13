@@ -206,7 +206,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             for (let i = 0; i < 8; i++) {
                 const work = byCategory('livelihood');
                 if ((await work.innerText()).match(/livelihood · complete/i)) break;
-                const next = work.getByRole('button');
+                const next = work.locator('[data-opportunity-action]');
                 if (await context().getByRole('button', { name: /^Finish ·/ }).count() === 1) await click(context().getByRole('button', { name: /^Finish ·/ }));
                 else if (await next.count() === 1) await click(next);
                 else throw new Error('Forge opportunity lacks one actionable next step');
@@ -279,7 +279,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 for (let i = 0; i < 8; i++) {
                     await view('Journal');
                     if (await gloves().getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() === 1) break;
-                    const button = supplier().getByRole('button');
+                    const button = supplier().locator('[data-opportunity-action]');
                     if (await button.count() !== 1) throw new Error('No unique supplier discovery action');
                     await click(button);
                 }
@@ -397,7 +397,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await finish.count() === 1) await click(finish);
                     else if (await enter.count() === 1) await click(enter);
                     else {
-                        const next = gloves().getByRole('button');
+                        const next = gloves().locator('[data-opportunity-action]');
                         if (await next.count() !== 1) throw new Error('No unique glove workshop action');
                         await click(next);
                     }

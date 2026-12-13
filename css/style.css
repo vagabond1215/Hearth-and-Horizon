@@ -1394,3 +1394,38 @@ p {
 .character-view .large-attributes { margin-top: 0.45rem; max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr)); }
 .scene-view .scene-description { margin-top: 0.35rem; }
 .activity-panel.activity-idle { display: flex; justify-content: space-between; align-items: center; padding-block: 0.45rem; }
+
+/* Adaptive Scene: one focal panel, one context bar, one map/activity projection. */
+.game-layout.scene-map-central { grid-template-columns: minmax(0, 1fr) minmax(195px, 245px); max-width: 1280px; }
+.scene-view .scene-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; color: var(--muted); font-size: 0.75rem; }
+.scene-guide { font-size: 0.75rem; color: var(--muted); }
+.scene-guide summary { cursor: pointer; }
+.scene-guide p { margin-top: 0.35rem; max-width: 38rem; }
+.scene-focal { margin-top: 0.4rem; min-width: 0; }
+.scene-view .context-bar { margin-top: 0.75rem; padding: 0.35rem 0; }
+.scene-view .activity-panel { position: static; margin-top: 0.4rem; }
+.scene-field-map { margin-bottom: 0.55rem; }
+.scene-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
+.scene-map-layout .minimap { width: 100%; max-height: 280px; }
+.scene-map-layout .movement-pad { margin: 0; }
+.scene-route { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.4rem; font-size: 0.85rem; }
+.scene-observations, .scene-chronicle { border-top: 1px solid var(--border-soft); margin-top: 0.7rem; padding-top: 0.55rem; }
+.scene-observation-list, .scene-combat-list, .chronicle-list { display: grid; gap: 0.35rem; }
+.scene-observation-row, .scene-combatant { border-bottom: 1px solid var(--border-soft); padding: 0.45rem 0; }
+.scene-observation-row > div, .scene-combatant > div:first-child, .pursuit-row > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; }
+.scene-observation-row p, .scene-combatant small, .scene-observation-row small, .chronicle-row small, .pursuit-row small { color: var(--muted); font-size: 0.75rem; overflow-wrap: anywhere; }
+.scene-combatant .combatant-condition { font-size: 0.82rem; margin: 0.2rem 0; }
+.chronicle-row { display: grid; grid-template-columns: minmax(5.5rem, auto) minmax(0, 1fr); gap: 0.5rem; padding: 0.35rem 0; }
+.chronicle-row p { font-size: 0.82rem; overflow-wrap: anywhere; }
+.pursuit-panel { padding: 0.65rem; min-width: 0; }
+.pursuit-panel h2 { font-size: 0.85rem; }
+.pursuit-row { padding-block: 0.45rem; border-top: 1px solid var(--border-soft); font-size: 0.8rem; overflow-wrap: anywhere; }
+.journal-card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.35rem; flex-wrap: wrap; margin-top: auto; }
+.pursuit-pin { font-size: 0.7rem; padding: 0.3rem 0.45rem; }
+.activity-feed-lines { max-height: 11rem; overflow-y: auto; }
+@media (max-width: 760px) {
+    .game-layout.scene-map-central { display: flex; }
+    .scene-map-layout { grid-template-columns: minmax(0, 1fr); }
+    .scene-map-layout .movement-pad { justify-self: center; }
+    .chronicle-row { grid-template-columns: 1fr; gap: 0.15rem; }
+}

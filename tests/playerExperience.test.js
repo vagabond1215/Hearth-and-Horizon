@@ -60,7 +60,8 @@ test('each origin remembers the referred first contact but requires locality dis
         assert.equal(after.phase, 'foothold');
         assert.equal(after.primaryAction, null);
         assert.equal(after.paths.length, 4);
-        assert.match(afterView.scene.description, /prepare, practice, work, or explore/i);
+        assert.match(afterView.scene.presentation.guide, /prepare, practice, work, or explore/i);
+        assert.doesNotMatch(afterView.scene.description, /prepare, practice, work, or explore/i);
     }
 });
 

@@ -1,0 +1,48 @@
+# Adaptive Scene — approved contextual main page
+
+Status: selected by user 2026-12-13. First bounded implementation S1–S5 foundations plus S6 regression probes. Product 0.1.4-prealpha. This authority concerns presentation, not world simulation or maturity.
+
+## Player-facing design
+
+Scene is the character's immediate point of view, not a dashboard of disconnected engines. Keep the existing primary navigation, world-clock header, character condition, contextual action area and mechanical feedback. Do not repeat page titles. Present one focal element with secondary observations only where meaningful. Map prominence varies with situation. Journal is the place for notices, history and optional current pursuits; no enforced quest route.
+
+| Priority | Context | Focal element | Secondary content |
+|---|---|---|---|
+| 1 | Active combat | Actual combatants, condition, known readiness, existing combat actions | Immediate mechanical feedback; no ordinary distractions |
+| 2 | Journey | Origin, destination, waiting/in-transit, canonical progress and remaining time | Actual finish/stop controls |
+| 3 | Active work/rest | Task label, progress, completion time, existing finish/interrupt controls | Relevant effects on completion |
+| 4 | Venue | Actual entered contact or service and known description | Contextual interaction, leave; knowledge-safe local leads |
+| 5 | Wilderness | Existing discovered map and movement, local description | Nearby observations and field actions |
+| 6 | Settlement | Authored location description and actual known people/places | Look, explore, approach, travel, local services |
+
+Combat wins over travel/work; travel wins over timed activity; then venue/wilderness/settlement. Context is derived each render, never persisted as gameplay state. Other primary views retain their functionality and ability to finish work before browsing. Scene retains a single context-action bar and avoids duplicating the map or progress panel. Character condition remains visible. Narrow layouts stack rather than forcing horizontal scrolling.
+
+## Authority and boundaries
+
+* gameViewModel already assembles canonical navigation, learned locality, ability, activity, character, information, and opportunity projections. scenePresentation is a read-only display projection from those owners. No new engine, tick, task, cache, subscription, timer, or saved family.
+* Time of day is from getWorldTimeParts. A label is a UI convention, not a new time-of-day rule; actual gathering/schedules remain authoritative elsewhere. Never imply weather, climate, light visibility, crowds or NPC actions unsupported by actual data. No weather simulation currently available; weather omitted, not synthesized. Later project authoritative local weather/visibility and authored variants only after those authorities exist.
+* Known contacts are not automatically within sight or present. Use existing locality names, notes, availability, active venue and entrance projections. Never disclose hidden canonical POIs or exits. Field map uses the existing discovered minimap projection. No raw atlas access.
+* Combat uses actual battle combatants and existing readiness records, not another attack clock. Enemy condition is qualitative; exact hostile HP/readiness stays hidden pending observation design. Current manual Attack/Wait remains unchanged until C1; no fictitious queued actions.
+* Activity progress uses existing task/travel projection. Healing remains a consequence of an actual rest/treatment/etc., not a scene action that sets HP directly. No new camp, sleep, healer or potion implementation.
+* Separate narrative from mechanical feedback. Chronicle derives approved templates from retained semantic events and day summary notable events, with stable event IDs, world-time labels, bounded history and deduplication. Omit unsupported event types or unknown names rather than expose raw IDs or invent consequences. No new persistence: current projection shows up to 24 entries from retained events and last five completed-day summaries; not a permanent exhaustive biography.
+* Pursuits are voluntary references to up to three currently known opportunity IDs; no separate quest records, mandatory recommendation, rewards or progress. Pin/unpin through Journal, read-only projection on Scene; completed known records can show completion and be unpinned. Stale IDs hidden and removed on next selection. Initially UI-session only, cleared on character replacement; durable character-scoped preferences require an explicit later contract decision.
+
+## Execution packets and gates
+
+S1: derive contextual priority in scenePresentation, wire real gameViewModel and DOM renderer, preserve shell navigation and one contextual action bar. Focused tests for settlement/venue/wilderness, real travel, gathering, combat and rest; verify transitions and no duplicate controls.
+
+S2: separate authored place description from tutorial scenePrompt; use optional guide disclosure controlled by existing Guide tips. Time-of-day label, known venue/entrance, known local POIs and actual descriptions. No fabricated weather or presence. Follow-up environmental content needs world facts and observation authority.
+
+S3: central existing minimap and movement for wilderness; current activity progress in focal panel for travel/work; actual battle combatants and readiness in combat; no duplicate progress/map. Retain real context actions, preserve active task finish before other-view content. Richer route diagrams, battle formations, interruption details, and precise contextual site atmosphere require actual owner data and targeted validation.
+
+S4: deterministic recent experiences and Journal Chronicle section for arrived journeys, completed gathering/production, resolved commissions and rest/retreat events. Verify dedupe, time labels, no RNG, no raw debug or unknown IDs; maintain mechanical event feed for immediate feedback. Follow-up expand supported event families (actual battle outcome, social events, project completion and item use) and long-horizon narrative summaries via existing day/history owners. Do not treat truncated event history as exhaustive.
+
+S5: optional current pursuits (pin/unpin, max 3, no default pins, known records only, no hidden progress, no domain writes, reset on replaceState). Ensure ordinary Journal action selectors distinguish pin controls. Future persistent preferences only after explicit account/character ownership and schema review.
+
+S6: full Check; R1 ordinary settlement and navigation, pin/unpin, Chronicle, desktop/narrow controls; R2 journeys exercise actual gameplay actions. Add targeted browser Scene travel, wilderness, work, venue and combat assertions as evidence permits; capture screenshot artifacts and check overflow/readability, keyboard/focus, repeated transitions and save/reopen. Engine fixtures E2, browser E3, independent human E4 not interchangeable. Never waive pre-existing journey blocker or claim unexecuted later stages.
+
+S7: after representative Scene validation, enrich weather, camps, sleep, treatment, actual NPC schedules and combat continuous-clock integration through the corresponding approved gameplay packets. Reuse existing resource lifecycle. No parallel systems or unsourced prose. S7 is deferred, not part of current runtime change. T1 remains gated by R4.4b.
+
+## Session evidence
+
+Starting runtime 63e2bc5d9cc8e070aaea2848aaf8b38ea0f4438f: Check 49148626785 PASS 949/949, audit/census/benchmarks; R1 49148626758 PASS; R2 49148626834 Brasshaven PASS and Thornwall FAIL at inactive Duskcap Ring. Current slice S1–S5 foundation committed together, S6 targeted tests and browser controls added; final-head CI pending. No local runtime, Pages exact-head or independent play evidence. No version or schema changes. Next: inspect exact head, resolve directly related regression, complete contextual browser validation and review S2/S4 breadth. R4.4b ordinary-player Duskcap and glove chain remains separately blocked. No C1 or T1 implementation.

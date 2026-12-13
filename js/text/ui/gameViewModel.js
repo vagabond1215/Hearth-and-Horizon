@@ -32,6 +32,7 @@ import { getTimedTaskProgress, listTimedTasks } from '../systems/timedTaskEngine
 import { createTransportServiceBoard } from '../systems/transportServiceBoardEngine.js';
 import { describeWorldTime, ensureWorldTimeState } from '../systems/worldTimeEngine.js';
 import { createMinimapModel } from './minimapModel.js';
+import { createScenePresentation } from './scenePresentation.js';
 
 const POI_ACTION_LABELS = Object.freeze({
     shop: 'Shop',
@@ -92,7 +93,8 @@ export function createGameViewModel(state, uiState = {}) {
             type: place?.type ?? '',
             dangerLevel: place?.dangerLevel ?? 0,
             coordinate: coordinateLabel,
-            description: describeScene(place, guidance),
+            description: place?.description ?? 'The surroundings are not yet described.',
+            presentation: createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds: uiState.pinnedPursuitIds }),
             nearby: Object.freeze(nearby),
             nearbyTotal: navigationMode === 'locality' ? listLocalityPoints(state, { limit: 100 }).length : nearby.length,
             recent: Object.freeze(createRecentSceneLines(uiState.outputLines ?? [])),
@@ -451,12 +453,6 @@ function createRecentSceneLines(lines) {
         .map((line) => String(line ?? '').trim())
         .filter((line) => line && !line.startsWith('> ') && !ignored.has(line))
         .slice(-10);
-}
-
-function describeScene(place, guidance) {
-    const description = place?.description ?? 'The surroundings are not yet described.';
-    if (!guidance?.scenePrompt) return description;
-    return `${description} ${guidance.scenePrompt}`;
 }
 
 function toNearbyRecord(poi) {

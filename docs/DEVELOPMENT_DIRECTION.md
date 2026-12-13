@@ -21,6 +21,7 @@ The game combines:
 - long-horizon progress without requiring avoidable real-world waiting;
 - a sandbox world where cities, smaller settlements, roads, wilderness, dungeons, caravans, ferries, resources, creatures, and economies belong to the same simulation;
 - tabletop-style presentation where prose and imagination render most of the world while restrained maps, icons, cards, meters, tokens, and diagrams make state legible;
+- [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md): the primary gameplay surface follows current circumstances (settlement, venue, wilderness, travel, work/rest, combat); narrative is grounded in actual knowledge and simulation events, with optional player-pinned pursuits.
 - deterministic, testable systems capable of supporting thousands of cross-linked content records without tying game logic to the UI.
 
 The game should not feel like several disconnected minigames joined by menus. Hunting, gathering, work, crafting, trade, quests, relationships, travel, combat, and home-building should continually feed one another.

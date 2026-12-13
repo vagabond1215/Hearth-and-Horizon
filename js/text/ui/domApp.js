@@ -52,6 +52,7 @@ import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
 import { dispatchUiIntent } from './uiIntentDispatcher.js';
 import { createUiState, normalizeJournalSection, normalizeViewSection, VIEW_SECTIONS, setActiveView } from './uiState.js';
+import { togglePursuitId } from './scenePresentation.js';
 
 const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'locality.look',
@@ -127,7 +128,10 @@ export function createDomApp({ host }) {
         logoutAccount,
         updateAccountSettings,
         loadCharacter,
-        replaceState,
+        replaceState: (...args) => {
+            uiState.pinnedPursuitIds = [];
+            return replaceState(...args);
+        },
         saveGame,
         commandAdapter,
     };
@@ -142,6 +146,10 @@ export function createDomApp({ host }) {
             if (Object.hasOwn(VIEW_SECTIONS, view)) {
                 uiState.viewSections[view] = normalizeViewSection(view, payload.sectionId);
             }
+            result = { ok: true };
+        } else if (intent === 'ui.pursuit.toggle') {
+            const entries = createGameViewModel(state, uiState).opportunities.entries;
+            uiState.pinnedPursuitIds = togglePursuitId(uiState.pinnedPursuitIds, entries, payload.id);
             result = { ok: true };
         } else if (intent === 'ui.journal.section') {
             uiState.journalSection = normalizeJournalSection(payload.sectionId);
@@ -328,6 +336,11 @@ export function createDomApp({ host }) {
         if (button.dataset.viewSection) {
             dispatch('ui.section.open', { sectionId: button.dataset.viewSection });
             host.querySelector('.view-section.selected')?.focus();
+            return;
+        }
+
+        if (button.dataset.pursuitPin) {
+            dispatch('ui.pursuit.toggle', { id: button.dataset.pursuitPin });
             return;
         }
 

@@ -19,7 +19,7 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? THORNWALL_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? THORNWALL_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -177,6 +177,33 @@ try {
             }
         });
     }
+    if (!journey) {
+        await checkpoint('adaptive scene', async () => {
+            const nav = page.getByRole('navigation', { name: 'Game views' });
+            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            const scene = page.locator('.scene-view');
+            assert.equal(await scene.getAttribute('data-scene-mode'), 'settlement');
+            assert.equal(await page.locator('.context-bar').count(), 1);
+            assert.equal(await scene.locator('.context-bar').count(), 1);
+            assert.equal(await page.locator('.minimap').count(), 0);
+            await nav.getByRole('button', { name: 'Journal', exact: true }).click();
+            const pin = page.locator('.journal-view [data-pursuit-pin]:not([disabled])').first();
+            await visible(pin);
+            const id = await pin.getAttribute('data-pursuit-pin');
+            await pin.click();
+            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            const pursuit = page.locator('.pursuit-panel');
+            await visible(pursuit);
+            await pursuit.locator('[data-pursuit-pin="' + id + '"]').click();
+            assert.equal(await pursuit.count(), 0);
+            await nav.getByRole('button', { name: 'Journal', exact: true }).click();
+            await page.locator('[data-journal-section="chronicle"]').click();
+            assert.equal(await page.locator('[data-journal-section="chronicle"]').getAttribute('aria-pressed'), 'true');
+            await page.locator('[data-journal-section="all"]').click();
+            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            await shot('05-adaptive-scene');
+        });
+    }
     if (journey) {
         await assessJourney({ page, report, checkpoint, shot, thornwall, reopen: async () => {
             await page.close();
@@ -217,6 +244,7 @@ try {
         await sections.locator('[data-journal-section="all"]').click();
         await shot('07-journal-narrow');
         await page.getByRole('button', { name: 'Scene', exact: true }).click();
+        assert.equal(await page.locator('.scene-view .context-bar').count(), 1);
         await shot('08-scene-narrow');
     });
     }

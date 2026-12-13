@@ -8,6 +8,7 @@ import {
 } from '../systems/characterCreationModel.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
+import { isPursuitEntry } from './scenePresentation.js';
 import { JOURNAL_SECTIONS, matchesJournalSection, normalizeJournalSection, VIEW_SECTIONS, normalizeViewSection } from './uiState.js';
 
 const PRIMARY_NAV = Object.freeze([
@@ -32,21 +33,26 @@ export function renderDomApp({ state, uiState, session }) {
 }
 
 export function renderGameScreen(model, uiState = {}, session = {}) {
+    const sceneActive = (uiState.activeView ?? 'scene') === 'scene';
+    const sceneMode = model.scene.presentation?.mode;
+    const centralMap = sceneActive && sceneMode === 'wilderness' && Boolean(model.map);
+    const centralActivity = sceneActive && ['travel', 'activity'].includes(sceneMode);
     return `
         ${renderHeader(model, uiState, session)}
-        <main class="game-layout">
-            ${renderExplorationColumn(model, uiState.activeView)}
+        <main class="game-layout${centralMap ? ' scene-map-central' : ''}">
+            ${centralMap ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
-                ${model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
+                ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
-                ${model.activity?.canAdvance ? '' : renderContextActions(model.contextualActions)}
+                ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
                 ${renderActivityFeed(model.scene.recent)}
             </section>
 
             <aside class="status-column" aria-label="Character status">
                 ${renderCharacterStatus(model.character, uiState)}
-                ${renderActivityStatus(model.activity)}
+                ${centralActivity ? '' : renderActivityStatus(model.activity)}
+                ${sceneActive && sceneMode !== 'combat' ? renderPursuits(model.scene.presentation?.pursuits ?? []) : ''}
             </aside>
         </main>
         ${renderOmnibox(model.information?.search?.query ?? '')}
@@ -226,21 +232,75 @@ function renderPrimaryView(model, viewId, uiState = {}) {
     if (viewId === 'codex') return renderCodexView(model, uiState);
     if (viewId === 'craft') return renderCraftView(model, uiState);
     if (viewId === 'world') return renderWorldView(model);
-    return renderSceneView(model);
+    return renderSceneView(model, uiState);
 }
 
-function renderSceneView(model) {
-    const nearby = model.scene.nearby.length
-        ? model.scene.nearby.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')
-        : '<p class="empty-note">Nothing notable is immediately beside you.</p>';
+function renderSceneView(model, uiState = {}) {
+    const scene = model.scene;
+    const presentation = scene.presentation ?? {};
+    const mode = presentation.mode ?? 'settlement';
+    const activity = mode === 'travel' || mode === 'activity';
+    const calm = !activity && mode !== 'combat';
+    const guide = calm && uiState.journalGuideTips !== false && presentation.guide
+        ? `<details class="scene-guide"><summary>Guide tip</summary><p>${escapeHtml(presentation.guide)}</p></details>` : '';
+    const venue = presentation.venue;
+    const surroundings = `<p class="scene-description">${escapeHtml(scene.description)}</p>`;
+    let focal = surroundings;
+    if (mode === 'combat') {
+        focal = renderSceneCombat(presentation.combat);
+    } else if (mode === 'travel') {
+        const journey = presentation.journey;
+        focal = `<div class="scene-journey"><h2>${journey?.waiting ? 'Waiting to depart' : 'On the road'}</h2>
+            <div class="scene-route"><span>${escapeHtml(journey?.from ?? scene.title)}</span><span aria-hidden="true">→</span><strong>${escapeHtml(journey?.to ?? model.activity?.detail ?? 'Destination')}</strong></div>
+            ${renderActivityStatus(model.activity)}</div>`;
+    } else if (mode === 'activity') {
+        focal = renderActivityStatus(model.activity);
+    } else if (mode === 'venue' && venue) {
+        focal = `<h2 class="scene-venue-name">${escapeHtml(venue.name)}</h2><p class="scene-description">${escapeHtml(venue.notes)}</p>`;
+    } else if (mode === 'wilderness' && model.map) {
+        focal = `<div class="scene-field-map"><div class="panel-heading"><span>Local Map</span><small>${escapeHtml(model.map.exploredCount ?? 0)} places traced</small></div>
+            <div class="scene-map-layout">${renderMinimap(model.map)}${renderMovementPad(model.movement)}</div></div>${surroundings}`;
+    } else if (presentation.entrance) {
+        focal += `<p class="scene-observation">You are at the entrance to ${escapeHtml(presentation.entrance.name)}.</p>`;
+    }
+    const known = scene.nearby.filter(entry => entry.id !== venue?.id);
+    const nearby = known.length
+        ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
+        : '';
     return `
-        <section class="panel primary-view scene-view compact-view" aria-label="Scene">
-            <p class="compact-meta">${escapeHtml(formatDanger(model.scene.dangerLevel))}</p>
-            <p class="scene-description">${escapeHtml(model.scene.description)}</p>
-            <h2>Nearby</h2>
-            <div class="nearby-list">${nearby}</div>
-        </section>
-    `;
+        <section class="panel primary-view scene-view compact-view" aria-label="Scene" data-scene-mode="${escapeAttr(mode)}">
+            <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
+            <div class="scene-focal">${focal}</div>
+            ${renderContextActions(model.contextualActions)}
+            ${calm ? nearby : ''}
+            ${mode !== 'combat' && presentation.chronicle?.length ? `<section class="scene-chronicle"><h2>Recent experiences</h2>${renderChronicle(presentation.chronicle.slice(0, 3))}</section>` : ''}
+        </section>`;
+}
+
+function renderSceneCombat(combat) {
+    return `<section class="scene-combat" aria-label="Engagement">
+        <h2>Engagement</h2>
+        <div class="scene-combat-list">${(combat?.combatants ?? []).map(actor => `
+            <article class="scene-combatant"><div><strong>${escapeHtml(actor.name)}</strong><small>${escapeHtml(actor.side === 'enemy' ? 'Opponent' : actor.side === 'player' ? 'You' : 'Companion')}</small></div>
+                <div class="combatant-condition">${actor.hp === null ? escapeHtml(actor.condition) : `HP ${escapeHtml(actor.hp)}/${escapeHtml(actor.maxHp)} · ${escapeHtml(actor.condition)}`}</div>
+                ${actor.readyInSeconds === null ? '' : `<small>${actor.readyInSeconds ? `Ready in ${escapeHtml(actor.readyInSeconds)}s` : 'Ready'} </small>`}
+            </article>`).join('')}</div>
+        </section>`;
+}
+
+function renderChronicle(rows) {
+    if (!rows.length) return '<p class="empty-note">Your recent experiences will be recorded here.</p>';
+    return `<div class="chronicle-list">${rows.map(row => `<article class="chronicle-row"><small>${escapeHtml(row.timeLabel)}</small><p>${escapeHtml(row.text)}</p></article>`).join('')}</div>`;
+}
+
+function renderPursuits(entries) {
+    if (!entries.length) return '';
+    return `<section class="panel pursuit-panel" aria-label="Current pursuits">
+        <div class="panel-heading"><h2>Current pursuits</h2><small>${entries.length}/3</small></div>
+        ${entries.map(entry => `<article class="pursuit-row"><div><strong>${escapeHtml(entry.title)}</strong><button type="button" class="quiet-button pursuit-pin" data-pursuit-pin="${escapeAttr(entry.id)}" aria-label="Unpin ${escapeAttr(entry.title)}" aria-pressed="true">Unpin</button></div>
+            ${entry.status === 'complete' ? '<small>Complete</small>' : `<small>${escapeHtml(entry.progress || entry.summary)}</small>`}
+        </article>`).join('')}
+        </section>`;
 }
 
 function renderCharacterView(model, uiState = {}) {
@@ -339,6 +399,8 @@ function renderSpellbookView(model) {
 
 function renderJournalView(model, uiState = {}) {
     const guideTips = uiState.journalGuideTips !== false;
+    const pinnedIds = uiState.pinnedPursuitIds ?? [];
+    const chronicle = model.scene.presentation?.chronicle ?? [];
     const sectionId = normalizeJournalSection(uiState.journalSection);
     const sourceGroups = model.opportunities?.groups ?? [];
     const sourceEntries = model.opportunities?.entries ?? sourceGroups.flatMap((group) => group.entries ?? []);
@@ -352,10 +414,10 @@ function renderJournalView(model, uiState = {}) {
         };
     }).filter((group) => group.entries.length);
     const fallbackEntries = sourceEntries.filter((entry) => matchesJournalSection(entry, sectionId));
-    const content = groups.length
-        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')
+    const content = sectionId === 'chronicle' ? renderChronicle(chronicle) : groups.length
+        ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance, guideTips, pinnedIds)).join('')
         : fallbackEntries.length
-            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')}</div>`
+            ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance, guideTips, pinnedIds)).join('')}</div>`
             : '<p class="empty-note">No entries in this section yet.</p>';
     return `
         <section class="panel primary-view journal-view" aria-label="Journal">
@@ -363,7 +425,7 @@ function renderJournalView(model, uiState = {}) {
                 <nav class="journal-sections" aria-label="Journal sections">
                     ${JOURNAL_SECTIONS.map((section) => {
                         const selected = section.id === sectionId;
-                        const count = sourceEntries.filter((entry) => matchesJournalSection(entry, section.id)).length;
+                        const count = section.id === 'chronicle' ? chronicle.length : sourceEntries.filter((entry) => matchesJournalSection(entry, section.id)).length;
                         return `<button type="button" class="quiet-button journal-section${selected ? ' selected' : ''}" data-journal-section="${escapeAttr(section.id)}" aria-pressed="${selected}">${escapeHtml(section.label)} <small>${count}</small></button>`;
                     }).join('')}
                 </nav>
@@ -375,7 +437,7 @@ function renderJournalView(model, uiState = {}) {
     `;
 }
 
-function renderOpportunityGroup(group, recommendedOpportunityId, busy = false, guideTips = true) {
+function renderOpportunityGroup(group, recommendedOpportunityId, busy = false, guideTips = true, pinnedIds = []) {
     const counts = [
         group.activeCount ? `${group.activeCount} active` : null,
         group.readyCount ? `${group.readyCount} ready` : null,
@@ -392,13 +454,13 @@ function renderOpportunityGroup(group, recommendedOpportunityId, busy = false, g
                 <small>${escapeHtml(counts)}</small>
             </div>
             <div class="nearby-list opportunity-list">
-                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId, busy, guideTips)).join('')}
+                ${(group.entries ?? []).map((entry) => renderOpportunityCard(entry, recommendedOpportunityId, busy, guideTips, pinnedIds)).join('')}
             </div>
         </section>
     `;
 }
 
-function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, guideTips = true) {
+function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, guideTips = true, pinnedIds = []) {
     const requirementList = entry.requirements?.length
         ? `<ul class="opportunity-requirements">${entry.requirements.map((item) => `<li>${item.met ? '✓' : '○'} ${escapeHtml(item.label)}</li>`).join('')}</ul>`
         : '';
@@ -419,6 +481,9 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, gu
     const guide = guideTips && motivation
         ? `<details class="opportunity-help"><summary aria-label="Guide tip for ${escapeAttr(displayTitle)}" title="Guide tip">ⓘ</summary><p>${escapeHtml(motivation)}</p></details>`
         : '';
+    const pinned = pinnedIds.includes(entry.id);
+    const pin = isPursuitEntry(entry) && (pinned || entry.status !== 'complete')
+        ? `<button type="button" class="quiet-button pursuit-pin" data-pursuit-pin="${escapeAttr(entry.id)}" aria-pressed="${pinned}" aria-label="${pinned ? 'Unpin' : 'Pin'} ${escapeAttr(displayTitle)}"${!pinned && pinnedIds.length >= 3 ? ' disabled title="Unpin a pursuit first"' : ''}>${pinned ? 'Unpin' : 'Pin pursuit'}</button>` : '';
     const detailParts = [
         entry.progress ? `<p><strong>Progress:</strong> ${escapeHtml(entry.progress)}</p>` : '',
         requirementList,
@@ -437,7 +502,7 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, gu
             <div class="journal-card-heading"><strong>${escapeHtml(displayTitle)}</strong><small>${escapeHtml(formatType(entry.category))} · ${escapeHtml(entry.status)}</small>${guide}</div>
             ${recommended}
             <p class="journal-notice">${escapeHtml(entry.summary)}</p>
-            ${blockers}${details}${action}
+            ${blockers}${details}<div class="journal-card-actions">${pin}${action}</div>
         </article>
     `;
 }
