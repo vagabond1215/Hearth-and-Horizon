@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13, S6 stabilization pass.
+Updated 2026-12-13, S6 validated runtime `aedcf4b1056d5515d6a3127fa7b8d285228ced21`. This is a documentation-only closeout; refresh actual main on restart.
 
 ```text
 Product:       0.1.4-prealpha
@@ -15,43 +15,36 @@ Data:          82
 Benchmark:     3
 ```
 
-- Starting runtime main: `6df4157aafdd3ea1d344332c2f094b35f9e65668`; during inspection governance-only main advanced to `141ee122b3eb437c194e38393e1c8fe758af4eb3`. No open PRs observed. Governance added mandatory rolling handoff; retained it. This implementation checkpoint uses that parent, and cannot cite its own resulting SHA. Resolve actual main on restart.
-- Last fully green Check runtime: `a3d471050a68b37267e85c76e0d62477ca4a95ac`. No product, package, state, data or benchmark contract change. First Playable NOT ACCEPTED.
+First Playable NOT ACCEPTED. No schema, authored data or product change. No open PR observed in S6 pass.
 
 ## Current assignment
 
-**ACTIVE: S6 adaptive Scene stabilization.** S1–S5 implemented. Direct regression and visual corrections implemented this pass, exact-head validation pending. R4.4b glove journey BLOCKED at Duskcap schedule, then T1 gated. C1 and S7 unstarted.
+**COMPLETE (representative E2/E3): S6 adaptive Scene stabilization. ACTIVE: R4.4b glove reachability**, blocked at inactive Duskcap Ring. T1 gated; C1 and authority-dependent S7 not started.
 
 ## Validation
 
-| Evidence | Observed |
+| Exact runtime evidence | Observed |
 |---|---|
-| a3d4710 Check 49151620816 | PASS 952/952, audit/census/benchmarks; mechanics-scale NOT READY diagnostic |
-| 6df4157 Check [49151922529](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49151922529) | FAIL 953/954; audit PASS, census/benchmarks skipped |
-| 6df4157 R1 [49151922509](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49151922509) | PASS |
-| 6df4157 R2 [49151922526](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49151922526) | Brasshaven PASS, Thornwall Duskcap FAIL; both all six Scene modes PASS at 1440×900 and 390×844, zero horizontal overflow; reopened commission Chronicle verified |
-| 141ee12 Check [49153942608](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49153942608) | FAIL audit: missing literal Product and Game State lines in governance handoff; tests/census/benchmarks skipped. Restored contract lines here. |
-| 141ee12 R1 49153942691, R2 49153942562 | In progress when inspected |
-| This implementation | Exact-head Check/R1/R2 pending; local Git/Node browser execution unavailable (GitHub DNS); no latest Pages or independent E4 |
+| [Check 49154107876](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107876) | PASS 954/954, audit, census, benchmark/sample; mechanics-scale NOT READY diagnostic |
+| [R1 49154107966](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107966) | PASS |
+| [R2 49154107929](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154107929) | Brasshaven PASS; Thornwall all six Scene modes PASS at 1440×900 and 390×844, Duskcap manufacturing FAIL |
 
-Manually inspected twelve Brasshaven Scene screenshots in R2 artifact 16691793491, not simply overflow metrics. Narrow fixed omnibox overlapped gameplay content/actions in full-page captures; work still displayed a secondary inactive movement/map panel. Desktop scene focal hierarchy and text generally coherent, no duplicate wilderness map. New visual evidence required after correction. Thornwall artifact 16691764036 available; its report confirms actual rest/HP increase, combat and other Scene transitions, merchant continuity. E3 not human acceptance.
+Both journeys passed trial-click, actual focus, uniqueness, zero horizontal overflow and focal Scene assertions; reopened commission Chronicle checked. Manually compared Brasshaven artifacts 16691793491 and 16693271269: narrow overlay gone, work no longer displays inactive map/pad. Earlier Thornwall evidence confirms actual timed rest and merchant continuity. No local Git/Node execution (GitHub DNS unavailable), independent E4 or current Pages verification.
 
 ## Completed this pass
 
-- Fixed wrong entrance test fixture: Edrin Bale is GUILD, Nessa Woodmere is outdoor VENDOR (no separate entry). Tested actual entry/leave and outdoor approach/leave; presentation no longer calls an outdoor anchor an entrance. No locality-engine change.
-- Removed inactive side exploration map/pad during Scene work/travel only; other views unchanged. Narrow command box now in document flow to avoid covering actions.
-- Extended R2 Scene assertions for no idle movement during activity, trial-click reachability and actual focus of contextual controls at both viewport sizes, no fixed narrow command overlay. Not yet executed on this implementation.
-- Restored exact handoff audit contract literals; kept the new rolling template. Updated adaptive Scene authority and pipeline evidence.
+- Runtime aedcf4b corrected actual guild entrance fixture vs outdoor vendor, entrance narration, activity focal map/pad and narrow command overlay; extended browser assertions.
+- Retained concurrent governance handoff changes and fixed their audit contract literal regression. S6 evidence is durable in pipeline and adaptive Scene plan.
 
 ## Open blockers
 
-1. Verify exact-head full Check/R1/R2 for this implementation, including guild fixture and real browser focus/reachability; inspect new screenshots before declaring S6 complete. No local test claim.
-2. R4.4b: Duskcap Ring inactive at Day 1 10:46:57 after resin collection; preserve actual source schedule and provenance. Diagnose canonical gathering schedule and legitimate time/activity controls, then prove Barkboar hide recovery, tannery recipe/practice, delivery/reopen. No material grants or direct state injection.
-3. Independent uncoached E4 and R5/0.2 acceptance remain outstanding.
+1. R4.4b Duskcap Ring inactive after resin collection around Day 1 10:46. Authored source window 18:00–24:00; no schedule bypass or material grants.
+2. Actual Barkboar hide recovery, tannery recipe/practice and glove delivery/reopen remain unverified.
+3. Independent E4 and R5/0.2 acceptance pending.
 
 ## Next bounded action
 
-Refresh actual main and exact-head Check/R1/R2. If new failure is directly related, repair it, rerun, inspect screenshot evidence and close S6 only when coherent. Then R4.4b is the selected next packet: actual Duskcap schedule/time reachability, then full glove E3. If blocked, record exact reason and stop; no T1/C1 or broad rediscovery. Relevant files: scenePresentation.js, domRenderer.js, css/style.css, tests/adaptiveScene.test.js, scripts/browserJourney.mjs; for manufacturing see R4_4_MANUFACTURING_REACHABILITY.md, playerContinuityEngine.js, resourceOpportunityEngine.js and gatheringWorkEngine.js.
+Refresh main and CI. Implement ordinary schedule-aware manufacturing reachability using the existing fictional clock and legal time/action controls, then rerun actual Thornwall journey. Preserve source schedule, provenance, optional pursuits, no direct state injection. Inspect playerContinuityEngine.js, gatheringWorkEngine.js, authored regionalEcologyExpansion.js, existing command wait path and browserJourney.mjs. Diagnose directly related later blockers only; no T1/C1 or broad rediscovery.
 
 ## Continuity and durable design
 
