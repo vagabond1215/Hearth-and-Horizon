@@ -7,6 +7,7 @@ export const THORNWALL_STEPS = [
     'merchant purchase and sale', 'trade save and reopen',
     'glove field materials', 'glove Barkboar hunting', 'glove tannery production', 'glove delivery and reopen',
 ];
+export const T2B_QA_STEP = 'garment production from distinct lots';
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'field encounter and recovery', 'gather copper', 'return journey',
@@ -549,6 +550,43 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!(await gloves().innerText()).match(/credited|remembered/i)) throw new Error('Glove credit missing after reopen');
                 await view('Craft');
                 if (await wallet() !== before + 68) throw new Error('Glove reward missing after reopen');
+            });
+            if (qa) await stage(T2B_QA_STEP, async () => {
+                // Assisted raw materials only; separate actual tanning jobs create distinct provenance lots.
+                for (const [id,quantity] of [['item-elderwood-barkboar-hide',5],['item-elderwood-duskcap',3],['item-elderwood-amber-resin',2]]) {
+                    const command = '/dev giveitem ' + id + ' ' + quantity;
+                    const input = page.locator('#omnibox-input');
+                    await input.fill(command); await input.press('Enter');
+                    const output = await page.locator('.activity-feed-lines').innerText();
+                    if (!output.includes('QA OK: Granted ' + quantity)) throw new Error('Garment QA raw grant failed: ' + id);
+                    report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
+                }
+                await view('Craft');
+                const workshop = page.locator('[data-view-section="workshop"]');
+                if (await workshop.count() === 1) await click(workshop);
+                const card = name => page.locator('.craft-view .opportunity-card').filter({has: page.locator('strong').filter({hasText: new RegExp('^'+name+'$')})});
+                for (let i=0;i<8;i++) {
+                    const entry=card('Stitch Leather Vest');
+                    if (await entry.count()!==1) throw new Error('Classified vest absent from known workshop');
+                    const next=entry.locator('[data-service-action]');
+                    if (await next.count()!==1) break;
+                    const label=await next.innerText();
+                    if (!/^(Go to|Enter|Leave)/.test(label)) break;
+                    await click(next);
+                }
+                for (const name of ['Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Cure Barkboar Hide Binding','Cure Barkboar Hide Binding','Stitch Leather Vest','Stitch Leather Trousers']) {
+                    const entry=card(name);
+                    if (!/Leatherworking.*Grade 2/i.test(await entry.innerText())) throw new Error('Missing garment facility classification '+name);
+                    if (name==='Stitch Leather Vest' && !/2 Dusk-Tanned Barkboar Hide \(3 carried\)/i.test(await entry.innerText())) throw new Error('Combined three separately produced hide lots not displayed');
+                    await action(entry,new RegExp('^Start · '+name+'$'));
+                    await click(context().getByRole('button',{name:/^Finish ·/}));
+                }
+                await view('Character');
+                if (!/Leather Vest/i.test(await page.locator('.primary-view').innerText()) || !/Leather Trousers/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted garment outputs not visible');
+                await saveAndReopen();
+                await view('Character');
+                if (!/Leather Trousers/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted trousers absent after reload');
+                report.journey.t2bGarments = {outcome:'PASS',scope:'QA raw material grants; ordinary production and save/reopen',separateTanningJobs:3};
             });
         }
     } finally {
