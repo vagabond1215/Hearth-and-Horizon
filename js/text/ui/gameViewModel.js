@@ -258,7 +258,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         }
         actions.push(...((transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction)));
         actions.push(directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'));
-        return dedupeActions(actions).slice(0, 6);
+        const rest = localityOpportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
+        return dedupeActions([...actions.slice(0, 6), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
     }
 
     const points = nearby ?? getContextualPois(state).map(toNearbyRecord);
@@ -286,7 +287,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
     }
 
     actions.push(directAction('context:look', 'World & Nearby', 'ui.view.open', { view: 'world' }, 'world'));
-    return dedupeActions(actions).slice(0, 6);
+    const rest = opportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
+    return dedupeActions([...actions.slice(0, 6), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
 }
 
 export function createMovementActions(state) {

@@ -90,7 +90,7 @@ export function createSettlementServiceBoard(state) {
         .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions));
 
     const trade = createTradeModel(state, currentShopPoi, currentShopCatalog, localShops, actions);
-    const recovery = createRecoveryEntry(state, actions);
+    const recovery = createRecoveryEntry(state);
 
     return Object.freeze({
         version: SETTLEMENT_SERVICE_BOARD_VERSION,
@@ -265,16 +265,10 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
     });
 }
 
-function createRecoveryEntry(state, actions) {
+// Read-only condition summary; resting is an activity, not a workshop or shop service.
+function createRecoveryEntry(state) {
     const model = createCampaignRecoveryModel(state);
     if (!model) return null;
-    let action = null;
-    if (model.active) {
-        action = createAction('settlement:recovery:advance', 'Finish resting', 'activity.advanceToCompletion', {}, 'recovery');
-    } else if (model.available) {
-        action = createAction('settlement:recovery:start', 'Rest in safety', 'recovery.start', {}, 'recovery');
-    }
-    if (action) actions.push(action);
     return Object.freeze({
         mode: model.mode,
         active: model.active,
@@ -286,7 +280,6 @@ function createRecoveryEntry(state, actions) {
         mp: model.mp,
         maxMp: model.maxMp,
         blocker: model.blockedReason,
-        action,
     });
 }
 

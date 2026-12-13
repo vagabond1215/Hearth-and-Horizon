@@ -274,7 +274,7 @@ export function createDomApp({ host }) {
             result = startCharacterResourceRecovery(state, payload.opportunityId, payload.actionId);
             recordGameplayFeedback(result);
         } else if (intent === 'recovery.start') {
-            result = startCampaignRecovery(state);
+            result = startCampaignRecovery(state, payload.kind ?? null);
             recordGameplayFeedback(result);
         } else {
             result = dispatchUiIntent({ intent, payload, state, uiState, session, services });

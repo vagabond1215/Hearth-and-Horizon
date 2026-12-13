@@ -5,7 +5,8 @@ import { learnLocality, useKnownPoi } from './helpers/localKnowledgeTestSupport.
 import { createNewGameState } from '../js/text/gameState.js';
 import { createAccountWithPassword, loadCharacter, saveGame } from '../js/text/save.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
-import { startCampaignRecovery } from '../js/text/systems/campaignRecoveryEngine.js';
+import { createCampaignRecoveryModel, startCampaignRecovery } from '../js/text/systems/campaignRecoveryEngine.js';
+import { createRecoveryOpportunity } from '../js/text/systems/playerDangerRecoveryEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
@@ -132,10 +133,14 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     board = createSettlementServiceBoard(state);
     assert.equal(board.recovery.available, true);
     assert.equal(board.recovery.durationSeconds, 3600);
-    assert.equal(board.recovery.action.intent, 'recovery.start');
+    assert.equal(board.recovery.action, undefined);
+    assert.ok(!board.actions.some(action => action.intent === 'recovery.start'));
+    const rest = createRecoveryOpportunity(state);
+    assert.equal(rest.action.intent, 'recovery.start');
+    assert.equal(rest.action.payload.kind, 'recovery.settlement');
     const recoveryStartedAt = state.worldTime.totalSeconds;
-    assert.equal(startCampaignRecovery(state).ok, true);
-    assert.equal(createSettlementServiceBoard(state).recovery.action.intent, 'activity.advanceToCompletion');
+    assert.equal(startCampaignRecovery(state, rest.action.payload.kind).ok, true);
+    assert.equal(createRecoveryOpportunity(state).action.intent, 'activity.advanceToCompletion');
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(state.worldTime.totalSeconds - recoveryStartedAt, 3600);
     assert.equal(state.player.resources.hp, createSettlementServiceBoard(state).recovery.maxHp);
@@ -144,9 +149,9 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
         createGameViewModel(state, createUiState({ screen: 'game', activeView: 'craft' })),
         createUiState({ screen: 'game', activeView: 'craft' }),
     );
-    assert.match(html, /Work, Trade &amp; Recover/);
+    assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Smelt Redstone Copper/);
-    assert.match(html, /materials 10 gil → output 14 gil \(\+4 gil\)/);
+    assert.match(html, /Typical value: 10 → 14 gil \(\+4 gil; labor excluded\)/);
     assert.match(html, /data-service-action=/);
     assert.doesNotMatch(html, /data-command="production"/);
     assert.doesNotMatch(html, /canonical authority|semantic event|exactly once/i);

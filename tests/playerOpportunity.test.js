@@ -184,7 +184,7 @@ test('Craft view keeps unknown settlement services hidden until the locality is 
     assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Workshop work/i);
     assert.match(html, /Trade/i);
-    assert.match(html, /Recovery/i);
+    assert.doesNotMatch(html, /data-view-section="recovery"|craft-recovery-heading/);
     assert.doesNotMatch(html, /data-service-action=/);
     assert.match(html, /No merchant is known here yet/i);
 

@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createNewGameState } from '../js/text/gameState.js';
+import { createCampaignRecoveryModel, startCampaignRecovery, reconcileCampaignRecoveries } from '../js/text/systems/campaignRecoveryEngine.js';
+import { createRecoveryOpportunity } from '../js/text/systems/playerDangerRecoveryEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
+import { createSettlementServiceBoard } from '../js/text/systems/settlementServiceBoardEngine.js';
+import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
+import { createUiState } from '../js/text/ui/uiState.js';
+import { renderGameScreen } from '../js/text/ui/domRenderer.js';
+
+test('ordinary rest is a selected timed activity, not a craft recovery service', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    state.player.resources.hp = 1;
+    const before = state.worldTime.totalSeconds;
+    const rest = createRecoveryOpportunity(state);
+    assert.equal(rest.action.label, 'Rest in safety');
+    assert.equal(rest.action.payload.kind, 'recovery.settlement');
+    assert.equal(startCampaignRecovery(state, 'recovery.field').ok, false);
+    assert.equal(state.player.resources.hp, 1);
+    assert.equal(state.worldTime.totalSeconds, before);
+    const model = createGameViewModel(state);
+    assert.ok(model.opportunities.entries.some(entry => entry.action?.intent === 'recovery.start'));
+    assert.ok(!createSettlementServiceBoard(state).actions.some(action => action.intent === 'recovery.start'));
+    const craft = createUiState({ activeView: 'craft' });
+    assert.doesNotMatch(renderGameScreen(model, craft), /data-view-section="recovery"|craft-recovery-heading/);
+    assert.equal(startCampaignRecovery(state, rest.action.payload.kind).ok, true);
+    assert.equal(state.player.resources.hp, 1);
+    assert.equal(state.worldTime.totalSeconds, before);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    assert.equal(state.worldTime.totalSeconds - before, 3600);
+    assert.equal(state.player.resources.hp, createCampaignRecoveryModel(state).maxHp);
+    assert.deepEqual(reconcileCampaignRecoveries(state), []);
+});

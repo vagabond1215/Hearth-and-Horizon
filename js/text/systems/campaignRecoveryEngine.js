@@ -53,6 +53,7 @@ export function createCampaignRecoveryModel(state) {
     return Object.freeze({
         version: CAMPAIGN_RECOVERY_VERSION,
         mode,
+        label: recoveryLabel(mode),
         active: Boolean(activeTask),
         taskId: activeTask?.id ?? null,
         defeated,
@@ -71,9 +72,10 @@ export function createCampaignRecoveryModel(state) {
     });
 }
 
-export function startCampaignRecovery(state) {
+export function startCampaignRecovery(state, requestedKind = null) {
     const model = createCampaignRecoveryModel(state);
     if (!model) return failure('recovery.no-player', 'No player character is available to recover.');
+    if (requestedKind !== null && requestedKind !== model.mode) return failure('recovery.wrong-context', 'That rest or retreat is not available in the present circumstances.');
     if (model.active) return failure('recovery.already-active', 'Recovery is already in progress.', { taskId: model.taskId });
     if (!model.available) return failure('recovery.unavailable', model.blockedReason ?? 'Recovery is not currently available.');
 
@@ -301,7 +303,7 @@ function recoveryStartedText(kind, durationSeconds) {
     const minutes = Math.floor(durationSeconds / 60);
     if (kind === CAMPAIGN_RECOVERY_KINDS.DEFEAT) return `You are forced back toward safety. Recovering will take ${minutes} minutes before you can set out again.`;
     if (kind === CAMPAIGN_RECOVERY_KINDS.SETTLEMENT) return `You settle in for ${minutes} minutes of safe rest. Nearby companions who stay here recover with you.`;
-    return `You stop for ${minutes} minutes to bind wounds, drink, and catch your breath before pressing on.`;
+    return `You stop for ${minutes} minutes to rest and catch your breath before pressing on.`;
 }
 
 function failure(code, text, data = {}) {

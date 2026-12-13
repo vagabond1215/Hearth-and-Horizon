@@ -43,18 +43,18 @@ export function createRecoveryOpportunity(state) {
     const isDefeat = model.defeated || model.mode === 'recovery.defeat';
     const isSettlement = model.mode === 'recovery.settlement';
     const status = model.active ? 'active' : model.available ? 'ready' : 'blocked';
-    const label = isDefeat ? 'Recover from defeat' : isSettlement ? 'Rest in safety' : 'Catch your breath';
+    const label = model.label;
     const action = model.active
         ? opportunityAction(`finish-${model.taskId}`, `Finish · ${label}`, 'activity.advanceToCompletion')
         : model.available
-            ? opportunityAction('start-campaign-recovery', label, 'recovery.start')
+            ? opportunityAction('start-campaign-recovery', label, 'recovery.start', { kind: model.mode })
             : null;
     const minutes = Math.floor(model.durationSeconds / 60);
     const summary = isDefeat
         ? `Defeat has left you unable to continue. Recovering will take ${minutes} minutes and bring your party back to ${getPlace(model.destinationPlaceId)?.name ?? 'known safety'}, but you will not return at full strength.`
         : isSettlement
-            ? `Settle somewhere safe in ${place?.name ?? 'the settlement'} and spend ${minutes} minutes resting and tending your wounds.`
-            : `Find a quiet spot to bind your wounds and catch your breath. Allow ${minutes} minutes before pressing on.`;
+            ? `Rest somewhere safe in ${place?.name ?? 'the settlement'} for ${minutes} minutes. This restores your strength and that of nearby companions.`
+            : `Find a quiet spot to sit and catch your breath for ${minutes} minutes. A short rest restores part of your missing strength.`;
 
     return opportunity({
         id: `recovery-${model.taskId ?? state.activeBattle?.id ?? state.currentPlaceId}`,

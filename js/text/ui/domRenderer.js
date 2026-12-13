@@ -499,7 +499,6 @@ function renderCraftView(model, uiState = {}) {
                 ${production}
             </section>` : ''}
             ${show('trade') ? renderTradeServices(board.trade) : ''}
-            ${show('recovery') ? renderRecoveryService(board.recovery) : ''}
         </section>
     `;
 }
@@ -558,22 +557,6 @@ function renderTradeServices(trade) {
             <div class="panel-heading opportunity-group-heading"><h2 id="craft-trade-heading">${escapeHtml(trade.currentShop.name)}</h2><small>${escapeHtml(trade.currentShop.catalogName)}</small></div>
             <h3>Buy</h3><div class="nearby-list">${buy}</div>
             <h3>Sell</h3><div class="nearby-list">${sell}</div>
-        </section>
-    `;
-}
-
-function renderRecoveryService(recovery) {
-    if (!recovery) return '';
-    const status = recovery.active ? 'resting' : recovery.injured ? 'recovery available' : 'fully recovered';
-    const blocker = recovery.blocker && recovery.injured ? `<p class="opportunity-blockers">${escapeHtml(recovery.blocker)}</p>` : '';
-    return `
-        <section class="opportunity-group" aria-labelledby="craft-recovery-heading">
-            <div class="panel-heading opportunity-group-heading"><h2 id="craft-recovery-heading">Recovery</h2><small>${escapeHtml(status)}</small></div>
-            <article class="nearby-card">
-                <p>HP ${escapeHtml(recovery.hp)}/${escapeHtml(recovery.maxHp)} · MP ${escapeHtml(recovery.mp)}/${escapeHtml(recovery.maxMp)}</p>
-                <p class="muted">Safe rest: ${escapeHtml(formatDuration(recovery.durationSeconds))}</p>
-                ${blocker}${serviceActionButton(recovery.action)}
-            </article>
         </section>
     `;
 }

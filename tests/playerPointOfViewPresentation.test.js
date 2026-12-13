@@ -52,13 +52,15 @@ test('ordinary browser surfaces stay inside what the character sees, knows, carr
 
     const character = render(state, 'character');
     assert.match(character, /Gear &amp; training/);
-    assert.match(character, /what you know how to do/i);
+    assert.match(character, /<h2>Capabilities<\/h2>/i);
 
     const codex = render(state, 'codex');
-    assert.match(codex, /Unknown roads stay unknown until you learn them/i);
+    assert.match(codex, /Known contacts &amp; places/i);
+    assert.doesNotMatch(codex, /Tall Reedbed/i);
 
     const world = render(state, 'world');
-    assert.match(world, /names and landmarks matter more than counting steps/i);
+    assert.match(world, /Nearby districts/i);
+    assert.match(world, /Local places &amp; people/i);
 });
 
 test('Mara reads as a person with a voiced road choice rather than a raw party policy', () => {
