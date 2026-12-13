@@ -5,6 +5,7 @@ import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.j
 import { getShopCatalogForPoi } from '../js/text/data/shopCatalogs.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { buyFromCurrentShopAction } from '../js/text/systems/shopEngine.js';
+import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import { exploreLocality, visitLocalityPoi, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { acceptCommitment, resolveCommitment } from '../js/text/systems/commitmentEngine.js';
 import { createForesterHideTradeLead, createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
@@ -21,6 +22,7 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     assert.equal(acceptCommitment(state, id).ok, true);
     assert.equal(getShopCatalogForPoi(seller).items.find(x => x.id === hide).priceGil, 20);
     assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, false);
+    referencePoi(state, seller, { learnedName: true }); // known merchant fixture, still requires approach
     assert.equal(exploreLocality(state, { targetPoiId: seller }).ok, true);
     assert.equal(visitLocalityPoi(state, seller).ok, true);
     state.player.wallet.gil = 19; // affordability fixture, not natural reachability evidence

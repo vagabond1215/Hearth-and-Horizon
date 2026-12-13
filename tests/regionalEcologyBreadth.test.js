@@ -21,6 +21,10 @@ import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { startProductionWork, reconcileProductionWork } from '../js/text/systems/productionEngine.js';
 import { createDefeatedEnemyResourceOpportunity } from '../js/text/systems/resourceOpportunityEngine.js';
 import { reconcileCharacterResourceRecoveries, startCharacterResourceRecovery } from '../js/text/systems/resourceRecoveryWorkAdapter.js';
+import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
+import { exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { startTravel } from '../js/text/systems/travelEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 
@@ -121,7 +125,7 @@ test('new regional source participates in timed gathering and preserves source p
 });
 
 test('regional hunting body recovery restores production sinks and can feed canonical crafting', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'thornwall' });
     state.currentPlaceId = 'west-elderwood';
     const barkboar = createSeedEnemies().find((enemy) => enemy.id === 'enemy-elderwood-barkboar');
     assert.ok(barkboar);
@@ -139,7 +143,13 @@ test('regional hunting body recovery restores production sinks and can feed cano
     assert.ok(hide.sinks.some((sink) => sink.type === 'craftIngredient'));
 
     add(state, getCanonicalResourceItem('item-elderwood-amber-resin'));
-    const craft = startProductionWork(state, 'craft-elderwood-hide-binding', { stationTags: ['tannery'] });
+    assert.equal(startProductionWork(state, 'craft-elderwood-hide-binding', { stationTags: ['tannery'] }).ok, false);
+    assert.equal(startTravel(state, 'thornwall-southgate').ok, true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
+    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
+    const craft = startProductionWork(state, 'craft-elderwood-hide-binding');
     assert.equal(craft.ok, true);
     advanceWorldTime(state, craft.data.task.durationSeconds);
     const [crafted] = reconcileProductionWork(state);

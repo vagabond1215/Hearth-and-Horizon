@@ -19,7 +19,7 @@ import { startTravel } from '../js/text/systems/travelEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
 import { exploreLocality, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
-import { getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
+import { referencePoi, getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { activateAbility } from '../js/text/systems/abilityEngine.js';
 import { grantCapability } from '../js/text/systems/capabilityEngine.js';
@@ -52,6 +52,7 @@ function addItem(state, item, quantity = 1) {
 function completeWork(state, processId, stationTag) {
     if (['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves'].includes(processId) && state.activePoiId !== 'poi-sandoria-s-faulpie') {
         if (state.activePoiId) assert.equal(leaveLocalityPoi(state).ok, true);
+        referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true }); // fixture: known lead, not access
         assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
         assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     }
