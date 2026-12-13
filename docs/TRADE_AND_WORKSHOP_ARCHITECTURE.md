@@ -60,3 +60,7 @@ T2: reclassify existing recipes and regional/home facilities by coherent tranche
 T3: occupational mastery/branch/focus/recipe knowledge, training and rank curve; tie advancement to meaningful skill/efficiency/capability, not repetitive denominator. Add hand/field crafting where valuable. Test portable/fixed distinction, transfer, independent character advancement, save/reopen, and beginner paths.
 T4: Builder project and installation pilot (small shelter/bench to functional workshop), then access fees, commissioning, ownership upgrades, labor and regional specialization in bounded packets. Use existing project state, no duplicate building inventory. Further manufacturing quality/durability/automation after need is established.
 Each unit needs explicit scope, focused E1/E2, full Check/census/benchmark and appropriate E3; independent E4 and explicit user approval remain necessary for 0.2 First Playable. No promotion or blanket authorization for every subsequent packet. Do not reopen historical Q2 content expansion.
+
+## T1 implementation checkpoint (Data 83)
+
+Five explicit existing recipe classifications and eight POI facility installations plus the installed home Joiner's Workbench. See [T1 pilot ledger](T1_TRADE_WORKSHOP_PILOT.md). No new mastery state or rank threshold; existing numerical proficiency owns all checks and gains. Builder classifications point to existing home infrastructure projects, not manufacturing. Exact hosted validation pending. Non-pilot definitions remain explicitly unclassified and retain station behavior until T2.

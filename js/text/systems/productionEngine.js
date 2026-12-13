@@ -9,6 +9,8 @@ import {
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { hasWorkstationTags } from './workstationEngine.js';
+import { getProductionTradeOperation } from '../data/tradeWorkshopCatalog.js';
+import { checkFacilityRequirement } from './facilityEngine.js';
 import {
     gainWorkProficiency,
     getWorkProficiency,
@@ -24,7 +26,7 @@ import {
     WORK_STATUSES,
 } from './workTaskEngine.js';
 
-export const PRODUCTION_ENGINE_VERSION = 2;
+export const PRODUCTION_ENGINE_VERSION = 3;
 
 export function listAvailableProduction(state, options = {}) {
     return listProductionDefinitions().map((definition) => {
@@ -35,6 +37,7 @@ export function listAvailableProduction(state, options = {}) {
             kind: definition.kind,
             durationSeconds: workDurationForProficiency(definition.durationSeconds, getWorkProficiency(state.player, definition.proficiencyId)),
             proficiencyId: definition.proficiencyId,
+            tradeOperation: check.tradeOperation,
             available: check.ok,
             blockers: check.blockers,
         });
@@ -133,8 +136,11 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
     const blockingTask = getBlockingHandsOnTask(state);
     if (blockingTask) blockers.push(`${blockingTask.label} is already in progress.`);
 
-    const station = hasWorkstationTags(state, definition.requiredStationTags, options.stationTags);
-    if (!station.ok) blockers.push(`Requires workstation: ${station.missing.join(', ')}.`);
+    const tradeOperation = getProductionTradeOperation(definition.id);
+    const station = hasWorkstationTags(state, definition.requiredStationTags, tradeOperation.classification === 'pilot' ? [] : options.stationTags);
+    const facility = checkFacilityRequirement(state, tradeOperation);
+    if (tradeOperation.classification === 'pilot') blockers.push(...facility.blockers);
+    else if (!station.ok) blockers.push(`Requires workstation: ${station.missing.join(', ')}.`);
     const toolResolution = resolveRequiredToolBindings(state.player, definition.requiredToolTags, options.toolTags);
     if (toolResolution.missing.length) blockers.push(`Requires tool capability: ${toolResolution.missing.join(', ')}.`);
 
@@ -154,6 +160,8 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
         availableToolTags: [...toolResolution.availableTags],
         toolBindings: toolResolution.bindings.map((entry) => ({ ...entry, tags: [...entry.tags] })),
         availableStationTags: station.available,
+        tradeOperation,
+        facility,
     };
 }
 

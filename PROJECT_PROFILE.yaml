@@ -93,7 +93,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: R4-4-manufacturing-reachability-active
+  current_normal_work: T1-trade-workshop-pilot-active
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
   latest_product_checkpoint_check: 33687994124
@@ -463,7 +463,7 @@ quality:
   current_package_version: 0.1.4-prealpha
   current_account_save: 5
   current_game_state: 21
-  current_data_version: 82
+  current_data_version: 83
   current_benchmark_version: 3
   current_codename: Ironspine Warden Trust Circuit
   local_knowledge_foundation:

@@ -1,4 +1,6 @@
 import { getProductionInputItem, listProductionDefinitions } from '../data/productionCatalog.js';
+import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
+import { collectAccessibleFacilities } from './facilityEngine.js';
 import { getProductionItem } from '../data/productionItems.js';
 import { getPoisForPlace } from '../data/pointsOfInterest.js';
 import { getKnownPoisForPlace, getPlayerFacingPoiName } from './localKnowledgeEngine.js';
@@ -15,7 +17,7 @@ import {
 } from './workstationEngine.js';
 import { workDurationForProficiency } from './workProficiencyEngine.js';
 
-export const SETTLEMENT_SERVICE_BOARD_VERSION = 2;
+export const SETTLEMENT_SERVICE_BOARD_VERSION = 3;
 
 export function createSettlementServiceBoard(state) {
     const placeId = state?.currentPlaceId ?? null;
@@ -28,6 +30,7 @@ export function createSettlementServiceBoard(state) {
     const workshopPois = localPois
         .map((poi) => ({ poi, stationTags: getWorkstationTagsForPoi(poi) }))
         .filter((entry) => entry.stationTags.length > 0);
+    const accessibleFacilities = collectAccessibleFacilities(state);
     const currentStationTags = new Set(collectAvailableWorkstationTags(state));
     const homeStationTags = new Set(collectHomeWorkstationTags(state));
     const localStationTags = new Set([
@@ -50,7 +53,8 @@ export function createSettlementServiceBoard(state) {
             poiId: poi.id,
             name: poi.name,
             stationTags: Object.freeze([...stationTags]),
-            current: stationTags.some((tag) => currentStationTags.has(tag)),
+            current: getPoiFacility(poi.id) ? accessibleFacilities.some(entry => entry.poiId === poi.id) : stationTags.some((tag) => currentStationTags.has(tag)),
+            facility: getPoiFacility(poi.id),
             action,
         });
     });
@@ -60,6 +64,7 @@ export function createSettlementServiceBoard(state) {
             name: 'Your lodging workshop',
             stationTags: Object.freeze(Array.from(homeStationTags)),
             current: true,
+            facilities: Object.freeze(accessibleFacilities.filter(entry => entry.furnitureId)),
         })
         : null;
 
@@ -86,7 +91,11 @@ export function createSettlementServiceBoard(state) {
         });
 
     const production = listProductionDefinitions()
-        .filter((definition) => definition.requiredStationTags.every((tag) => localStationTags.has(tag)))
+        .filter((definition) => {
+            const operation = getProductionTradeOperation(definition.id);
+            if (operation.classification === 'pilot') return accessibleFacilities.some(entry => facilityMatchesOperation(entry, operation)) || workshopPois.some(({ poi }) => facilityMatchesOperation(getPoiFacility(poi.id), operation));
+            return definition.requiredStationTags.every((tag) => localStationTags.has(tag));
+        })
         .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions));
 
     const trade = createTradeModel(state, currentShopPoi, currentShopCatalog, localShops, actions);
@@ -113,9 +122,10 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
     const check = checkProductionRequirements(state, definition);
     const proficiency = Math.max(0, Number(check.proficiency) || 0);
     const missingStationTags = definition.requiredStationTags.filter((tag) => !currentStationTags.has(tag));
-    const target = missingStationTags.length
-        ? workshopPois.find(({ stationTags }) => missingStationTags.every((tag) => stationTags.includes(tag)))?.poi ?? null
-        : null;
+    const operation = check.tradeOperation;
+    const target = operation.classification === 'pilot'
+        ? (!check.facility.ok ? workshopPois.find(({ poi }) => facilityMatchesOperation(getPoiFacility(poi.id), operation))?.poi ?? null : null)
+        : missingStationTags.length ? workshopPois.find(({ stationTags }) => missingStationTags.every((tag) => stationTags.includes(tag)))?.poi ?? null : null;
     const inputs = definition.inputs.map((input) => {
         const item = getProductionInputItem(input.itemId);
         return Object.freeze({
@@ -190,6 +200,10 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
         proficiency,
         proficiencyGain: definition.proficiencyGain,
         requiredStationTags: Object.freeze([...definition.requiredStationTags]),
+        tradeOperation: operation,
+        tradeLabel: describeTradeOperation(operation),
+        facilityRequirement: operation.classification === 'pilot' ? 'Grade ' + operation.minGrade + ' · ' + operation.capabilityIds.map(id => FACILITY_CAPABILITIES[id].name).join(', ') : null,
+        facilityName: check.facility.facility?.name ?? null,
         inputs: Object.freeze(inputs),
         outputs: Object.freeze(outputs),
         inputSellGil,

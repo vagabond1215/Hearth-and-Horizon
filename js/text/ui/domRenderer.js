@@ -580,6 +580,7 @@ function renderProductionServiceCard(entry) {
     return `
         <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}">
             <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.kind))} · ${escapeHtml(entry.status)}</small></div>
+            ${entry.tradeLabel ? `<p class="muted">${escapeHtml(entry.tradeLabel)} · ${escapeHtml(entry.facilityRequirement)}${entry.facilityName ? ` · ${escapeHtml(entry.facilityName)}` : ''}</p>` : ''}
             <p><strong>Use:</strong> ${escapeHtml(inputs || 'No carried materials required')}</p>
             <p><strong>Make:</strong> ${escapeHtml(outputs)}</p>
             <p><strong>Time:</strong> ${escapeHtml(formatDuration(entry.durationSeconds))} · ${escapeHtml(formatType(entry.proficiencyId))} ${escapeHtml(entry.proficiency)} → +${escapeHtml(entry.proficiencyGain)} practice</p>

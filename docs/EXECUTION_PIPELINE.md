@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          82
+Data:          83
 Benchmark:     3
 ```
 
@@ -31,7 +31,7 @@ Q0 and Q1 completed as engineering integrations; Crownfields Q2 is deferred, not
 
 Follow the mandatory per-pass run instruction in [AGENTS.md](../AGENTS.md). [THREAD_HANDOFF.md](THREAD_HANDOFF.md) is the rolling current status and single immediate next action; refresh actual main, exact-head CI and relevant PRs before selecting work. Historical entries below are evidence at the stated time, not current status or permission to resume old work. Update the handoff at the end of every bounded pass, including blocked/pending/documentation-only work; update this pipeline when status or dependencies change. Do not repeat closed audits or infer missing evidence. Use the standard restart prompt in the handoff.
 
-Current priority: DEV1 [QA toolkit](DEV1_QA_TOOLKIT.md) and assisted R4.4b manufacturing mechanics COMPLETE on fd72cfb. Check 957/957, R1 PASS; R2 Brasshaven PASS, natural Thornwall FAIL, assisted Thornwall PASS 20/20 (artifact 16695970037). User considers Barkboar loss legitimate, not a combat defect. Treat the engineering dependency for T1 as satisfied by isolated downstream evidence, not natural E3 or maturity acceptance. T1 is next selectable bounded engineering packet, unstarted; natural economic hide acquisition remains open for reachability/T2. C1 unstarted. See rolling handoff.
+Current priority: DEV1 [QA toolkit](DEV1_QA_TOOLKIT.md) and assisted R4.4b manufacturing mechanics COMPLETE on fd72cfb. Check 957/957, R1 PASS; R2 Brasshaven PASS, natural Thornwall FAIL, assisted Thornwall PASS 20/20 (artifact 16695970037). User considers Barkboar loss legitimate, not a combat defect. Treat the engineering dependency for T1 as satisfied by isolated downstream evidence, not natural E3 or maturity acceptance. T1 selected and implemented as bounded pilot; [T1 pilot ledger](T1_TRADE_WORKSHOP_PILOT.md), exact CI pending; natural economic hide acquisition remains open for reachability/T2. C1 unstarted. See rolling handoff.
 
 ## User-directed Journal and combat revision
 J1 responsive notices and optional guide tips implemented (exact validation pending). [Journal and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) defines J2 and C1–C4. Starting R1/R2 failed browserJourney syntax, corrected. R4.4b still requires actual glove E3; T1 gated on reachability. Select bounded C1 continuous combat pilot after stabilization rather than starting all combat packets; preserve existing clock/readiness/cadence.

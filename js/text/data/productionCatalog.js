@@ -19,7 +19,9 @@ import { getRemainingBronzeStarterProcessDefinition, listRemainingBronzeStarterP
 import { getBasicLeatherGarmentProcessDefinition, listBasicLeatherGarmentProcessDefinitions } from './basicLeatherGarmentProductionCatalog.js';
 import { getStarfenDeltaProcessDefinition, listStarfenDeltaProcessDefinitions } from './starfenDeltaProductionCatalog.js';
 
-export const PRODUCTION_CATALOG_VERSION = 21;
+import { validateTradeWorkshopCatalog } from './tradeWorkshopCatalog.js';
+
+export const PRODUCTION_CATALOG_VERSION = 22;
 export const PRODUCTION_KINDS = Object.freeze(['processing', 'crafting', 'cooking', 'salvage']);
 
 const PRODUCTION_DEFINITIONS = Object.freeze({
@@ -77,6 +79,7 @@ export function validateProductionCatalog() {
         for (const output of definition.outputs ?? []) { if (!getProductionOutputItem(output.itemId)) issues.push(`${definition.id} output references unknown canonical item ${output.itemId}.`); if (!positiveInteger(output.quantity)) issues.push(`${definition.id} output ${output.itemId} has invalid quantity.`); }
     }
     issues.push(...validateProductionRequirementAuthority(listProductionDefinitions()));
+    issues.push(...validateTradeWorkshopCatalog(listProductionDefinitions()));
     return issues;
 }
 

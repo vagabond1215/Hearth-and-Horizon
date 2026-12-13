@@ -1,4 +1,5 @@
 import { getHomeInfrastructureDefinition, listHomeInfrastructureDefinitions } from '../data/homeInfrastructure.js';
+import { describeTradeOperation } from '../data/tradeWorkshopCatalog.js';
 import { getFurniture, calculateFurnitureStorageCapacity } from '../data/homeFurnishings.js';
 import { getPlace } from '../data/places.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
@@ -327,7 +328,7 @@ function createHomeOpportunity(state, definition, project, materials, { atHome, 
         title: definition.name,
         summary,
         motivation: definition.motivation,
-        progress,
+        progress: definition.tradeOperation?.classification === 'pilot' ? describeTradeOperation(definition.tradeOperation) + ' · ' + progress : progress,
         status,
         requirements: [
             requirement(`Return to ${homeName}`, atHome || active || completed),

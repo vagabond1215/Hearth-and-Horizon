@@ -273,6 +273,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
             await view('Character');
             if (!(await page.locator('.primary-view').innerText()).match(/Redstone Copper Ingot/i)) throw new Error('Copper ingot not visible after smelting');
+            await view('Craft');
+            const productionTab = page.locator('[data-view-section="production"]');
+            if (await productionTab.count() === 1) await click(productionTab);
+            const setting = page.locator('.craft-view .opportunity-card').filter({ hasText: 'Shape Silver Settings' });
+            // Inspect actual known studio requirements without seeding materials or bypassing ordinary work.
+            if (await setting.count() !== 1 || !/Jewelcraft.*Grade 3.*Precision setting/i.test(await setting.innerText())) throw new Error('T1 studio recipe requirements not visible');
+            report.journey.t1StudioPresentation = 'PASS';
         });
         }
         await stage('deliver commitment', async () => {

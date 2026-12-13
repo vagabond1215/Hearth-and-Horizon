@@ -2,7 +2,9 @@ import { getContainerDefinition } from './inventoryContainers.js';
 import { getFurniture } from './homeFurnishings.js';
 import { getProductionItem } from './productionItems.js';
 
-export const HOME_INFRASTRUCTURE_CATALOG_VERSION = 4;
+import { getProjectTradeOperation } from './tradeWorkshopCatalog.js';
+
+export const HOME_INFRASTRUCTURE_CATALOG_VERSION = 5;
 
 const HOME_INFRASTRUCTURE_DEFINITIONS = Object.freeze({
     'storage-chest': improvement({
@@ -89,6 +91,7 @@ function improvement(definition) {
         id: String(definition.id),
         name: String(definition.name),
         projectKind: String(definition.projectKind),
+        tradeOperation: getProjectTradeOperation(definition.projectKind),
         description: String(definition.description),
         motivation: String(definition.motivation),
         benefitSummary: String(definition.benefitSummary),
