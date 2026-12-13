@@ -12,7 +12,7 @@ Benchmark:     3
 ```
 
 ## Current assignment
-R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [baseline evidence](R1_BROWSER_RUNTIME_BASELINE.md). R2 scripted baseline PASS; independent acceptance pending; [plan and evidence](R2_FRESH_CHARACTER_JOURNEY.md). R4.1 focused activity repair verified on Thornwall; [repair](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R4.2 save integrity VERIFIED (E2/E3 Thornwall); [evidence and ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). R4.3 merchant transactions observed E2/E3, trade persistence verified on aabcc25b; [repair ledger](R4_3_MERCHANT_CONNECTIVITY.md). R4.4a forge reachability VERIFIED; R4.4b glove reachability ACTIVE; [ledger](R4_4_MANUFACTURING_REACHABILITY.md). [Trade/workshop/Builder design](TRADE_AND_WORKSHOP_ARCHITECTURE.md) approved; follow its staged sequence. Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
+R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [baseline evidence](R1_BROWSER_RUNTIME_BASELINE.md). R2 scripted baseline PASS; independent acceptance pending; [plan and evidence](R2_FRESH_CHARACTER_JOURNEY.md). R4.1 focused activity repair verified on Thornwall; [repair](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R4.2 save integrity VERIFIED (E2/E3 Thornwall); [evidence and ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). R4.3 merchant transactions observed E2/E3, trade persistence verified on aabcc25b; [repair ledger](R4_3_MERCHANT_CONNECTIVITY.md). R4.4a forge reachability VERIFIED; R4.4b glove mechanics VERIFIED (QA-assisted); natural hide reachability unresolved; [ledger](R4_4_MANUFACTURING_REACHABILITY.md). [Trade/workshop/Builder design](TRADE_AND_WORKSHOP_ARCHITECTURE.md) approved; follow its staged sequence. Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
 
 | Order | Unit | Status |
 |---|---|---|
@@ -20,7 +20,7 @@ R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [
 | R1 | Launch / full validation / browser baseline | Complete; Check 49029706498, browser 49029706551 PASS |
 | R2 | Fresh-character journey and blocker ledger | Scripted journeys pass; glove chain and independent play remain |
 | R3 | UI reachability and targeted cleanup audit | Queued after R2 |
-| R4 | Prioritized blocker repair | R4.2 verified; R4.3 persistence verified; R4.4a verified; R4.4b pilot active |
+| R4 | Prioritized blocker repair | R4.2 verified; R4.3 persistence verified; R4.4a verified; R4.4b assisted mechanics verified; natural path open |
 | R5 | Browser regression, independent play and 0.2 acceptance review | Queued; user approval required |
 
 ## Preserved engineering backlog
@@ -31,7 +31,7 @@ Q0 and Q1 completed as engineering integrations; Crownfields Q2 is deferred, not
 
 Follow the mandatory per-pass run instruction in [AGENTS.md](../AGENTS.md). [THREAD_HANDOFF.md](THREAD_HANDOFF.md) is the rolling current status and single immediate next action; refresh actual main, exact-head CI and relevant PRs before selecting work. Historical entries below are evidence at the stated time, not current status or permission to resume old work. Update the handoff at the end of every bounded pass, including blocked/pending/documentation-only work; update this pipeline when status or dependencies change. Do not repeat closed audits or infer missing evidence. Use the standard restart prompt in the handoff.
 
-Current priority: DEV1 [QA toolkit](DEV1_QA_TOOLKIT.md) and separately labeled assisted R4.4b manufacturing regression. User considers Barkboar loss legitimate, not a combat defect. Natural acquisition remains unverified; do not change combat to pass crafting. S6 and Duskcap E2/E3 complete. T1 gated pending assisted evidence and natural path disposition; C1 unstarted. See rolling handoff.
+Current priority: DEV1 [QA toolkit](DEV1_QA_TOOLKIT.md) and assisted R4.4b manufacturing mechanics COMPLETE on fd72cfb. Check 957/957, R1 PASS; R2 Brasshaven PASS, natural Thornwall FAIL, assisted Thornwall PASS 20/20 (artifact 16695970037). User considers Barkboar loss legitimate, not a combat defect. Treat the engineering dependency for T1 as satisfied by isolated downstream evidence, not natural E3 or maturity acceptance. T1 is next selectable bounded engineering packet, unstarted; natural economic hide acquisition remains open for reachability/T2. C1 unstarted. See rolling handoff.
 
 ## User-directed Journal and combat revision
 J1 responsive notices and optional guide tips implemented (exact validation pending). [Journal and continuous combat direction](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) defines J2 and C1–C4. Starting R1/R2 failed browserJourney syntax, corrected. R4.4b still requires actual glove E3; T1 gated on reachability. Select bounded C1 continuous combat pilot after stabilization rather than starting all combat packets; preserve existing clock/readiness/cadence.

@@ -32,3 +32,7 @@ Runtime `a4814e78c08f3f9a4ec59d87922fea268e9ac4f7`: [Check 49154576132](https://
 ## DEV1 user-directed split
 
 User accepts Barkboar defeat as legitimate, not a reason to rebalance combat. Separate natural reachability and assisted mechanics. [DEV1 toolkit](DEV1_QA_TOOLKIT.md) provides explicit isolated QA mode and browser hide grant; actual tanning, binding, stitching, delivery and reopen remain required. Exact assisted results pending. Natural acquisition/economic access remains unresolved, no E3/E4 claim, no phase promotion.
+
+## DEV1 exact assisted manufacturing result
+
+Runtime `fd72cfb40f05cd04eb1b5775ecd05097563453e2`: Check 49159707349 PASS 957/957, R1 49159707428 PASS, R2 49159707341 Brasshaven PASS; natural Thornwall FAIL, assisted Thornwall 20/20 PASS (QA artifact 16695970037, no diagnostics). Granted two canonical hides via visible omnibox; all subsequent travel, Edrin discovery/entry, binding 210s, tanning 295s, stitching 258s, delivery +68 gil and save/reopen used real ordinary controls. This closes the downstream manufacturing engineering proof, not natural reachability or E3/E4. Natural economic hide supply and commission suitability remain unresolved; defeat itself is not a defect. T1 engineering may be selected next; no automatic implementation or maturity promotion.

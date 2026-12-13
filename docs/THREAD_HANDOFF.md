@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13, inspected main 2e84c010; DEV1 implementation checkpoint (exact CI pending). Prior validated runtime `a4814e78c08f3f9a4ec59d87922fea268e9ac4f7`. Refresh actual main and exact-head CI on restart. No open PR observed in this session.
+Updated 2026-12-13; exact validated runtime `fd72cfb40f05cd04eb1b5775ecd05097563453e2`. This is documentation-only closeout; refresh actual main and exact-head CI on restart. No open PR observed in this session.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,11 +19,11 @@ First Playable NOT ACCEPTED. No schema, authored-data, benchmark or product chan
 
 ## Current assignment
 
-**ACTIVE: DEV1 QA toolkit and assisted R4.4b manufacturing validation.** S6 and Duskcap E2/E3 complete. User explicitly accepts Barkboar defeat as legitimate, not a combat defect. Natural hide acquisition remains unverified; T1 gated pending assisted evidence and gate disposition; C1 unstarted.
+**COMPLETE: DEV1 QA toolkit and R4.4b assisted manufacturing mechanics.** S6 and Duskcap E2/E3 complete. User accepts Barkboar defeat as legitimate, not a combat defect. Natural hide acquisition remains unverified. T1 may be selected next as an engineering foundation, not as player/maturity acceptance; T1 and C1 unstarted.
 
 ## Validation
 
-Starting head 2e84c010: Check 49154940754 PASS, R1 49154940731 PASS, R2 49154940784 FAIL. DEV1 new Check/R1/R2 (including separately labeled QA probe) pending; no local execution or E4.
+Starting head 2e84c010: Check 49154940754 PASS, R1 49154940731 PASS, R2 49154940784 FAIL. Exact DEV1 runtime fd72cfb: [Check 49159707349](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49159707349) PASS 957/957 (both DEV1 tests, audit/census/benchmark/sample PASS; mechanics-scale NOT READY diagnostic); [R1 49159707428](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49159707428) PASS; [R2 49159707341](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49159707341) overall FAIL due to unassisted Thornwall hunt, Brasshaven PASS, separate DEV1 assisted step PASS all 20/20 journey stages plus seven setup stages, no diagnostics. QA artifact 16695970037; unassisted artifact 16694769967. Hosted logs confirm the sole intervention `/dev giveitem item-elderwood-barkboar-hide 2`, then normal travel, tannery discovery/entry, binding 210s, tanning 295s, stitching 258s, actual delivery +68 gil and reopen retained credit and reward. QA report scope/intervention explicitly labeled; shared stage name 'glove Barkboar hunting' means grant in QA run, not a successful hunt. No local execution or E4.
 
 | Exact runtime | Evidence |
 |---|---|
@@ -38,7 +38,7 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Completed this pass
 
-- DEV1: explicit loopback server opt-in, isolated QA account/session storage, visible banner, bounded diagnostic log, canonical atomic item grant, idle heal, active encounter victory via existing finalization, help/log. New focused tests and separate assisted Thornwall probe using two hides through rendered command, then ordinary downstream controls. Static default disabled. See [DEV1 toolkit](DEV1_QA_TOOLKIT.md).
+- DEV1: explicit loopback server opt-in, isolated QA account/session storage, visible banner, bounded diagnostic log, canonical atomic item grant, idle heal, active encounter victory via existing finalization, help/log. New focused tests and separate assisted Thornwall probe using two hides through rendered command, then ordinary downstream controls. Static default disabled. Runtime 08fde44, import correction fd72cfb. See [DEV1 toolkit](DEV1_QA_TOOLKIT.md).
 
 - S6 runtime aedcf4b: corrected genuine guild entrance versus outdoor vendor narration/test; removed inactive work/travel map/pad; put narrow omnibox in flow; strengthened actual browser focus/reachability. Validated and manually inspected captures. Documentation closeout 34a9275.
 - R4.4b runtime a4814e7: accepted commission exposes authored 18:00–24:00 Duskcap window; offers existing bounded command wait only when schedule is sole blocker and character is alive. Explicit waiting is not recovery. Added E2 test (resin fixture only, real travel/wait/Duskcap harvest) and ordinary rendered browser action checks. No changes to ecology, production, combat or time ownership.
@@ -47,11 +47,11 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 ## Open blockers
 
 - Natural Barkboar hunt remains failed (artifact 16693011980; 0/48 HP vs 94/102). Not a defect on loss alone, no balance adjustment or forced natural progression. Natural economic hide access not established.
-- DEV1 assisted browser downstream result pending; no claim of tannery or delivery success until exact evidence. No independent E4 or maturity acceptance.
+- DEV1-assisted mechanics verified, not natural reachability; actual unassisted population hunt still fails. `/dev win` E2 checks ordinary reward/carcass finalization and duplicate prevention, not a separate population-backed browser victory. QA diagnostics are bounded local storage, not a secure anti-cheat system. No independent E4 or maturity acceptance.
 
 ## Next bounded action
 
-Refresh exact main and CI; inspect DEV1 focused tests and assisted artifact dev1-thornwall-qa, fix only directly observed issues in QA command boundary or ordinary downstream controls. Verify real tannery work, commission credit, 68 gil and reopen. Keep unassisted evidence separate. Do not launch T1/C1 or alter enemy stats in this packet.
+Refresh exact main and CI. On a new continuation select the bounded T1 pilot in [trade/workshop architecture](TRADE_AND_WORKSHOP_ARCHITECTURE.md): inspect canonical production/facility and proficiency owners, map a small explicit trade/branch/focus and capability/grade pilot, test mismatch/rejection/success and genuine facility access. Engineering dependency is satisfied by the assisted manufacturing result; natural economic hide access and commission suitability remain separate R4.4b reachability/T2 work, not claimed complete. Preserve canonical manufacturing and Builder design, avoid second proficiency or clock; no T2–T4/C1, broad expansion or maturity promotion automatically. If user instead selects natural acquisition, use legitimate market/trade paths, not enemy stat changes.
 
 ## Continuity and durable design
 
