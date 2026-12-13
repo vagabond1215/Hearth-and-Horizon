@@ -5,7 +5,7 @@ import { addItemToContainer } from './inventoryEngine.js';
 import { calculateCombatProfile } from './statEngine.js';
 import { COMBAT_SIDES, getCombatantSide, updateBattlePhase } from './battleEngine.js';
 import { finalizeCombatState } from './combatTurnEngine.js';
-import { getBlockingHandsOnTask } from './workTaskEngine.js';
+import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 
 const LOG_KEY = 'hearthHorizonQaDiagnostics';
 const LIMIT = 200;
