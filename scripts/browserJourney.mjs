@@ -415,6 +415,16 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await leave.count() === 1) await click(leave);
                 await travelTo(destination, gloves);
                 for (const source of ['Amber Resin Grove', 'Duskcap Ring']) {
+                    if (source === 'Duskcap Ring') {
+                        for (let i = 0; i < 24; i++) {
+                            const wait = gloves().getByRole('button', { name: /^Wait · / });
+                            if (await wait.count() !== 1) break;
+                            if (!(await gloves().innerText()).includes('18:00–24:00')) throw new Error('Duskcap schedule not visible');
+                            const before = await page.locator('.time-status').innerText();
+                            await click(wait);
+                            if (await page.locator('.time-status').innerText() === before) throw new Error('Ordinary wait did not advance the world clock');
+                        }
+                    }
                     await action(gloves(), new RegExp('^Forage · ' + source + '$', 'i'));
                     await click(context().getByRole('button', { name: /^Finish ·/ }));
                 }

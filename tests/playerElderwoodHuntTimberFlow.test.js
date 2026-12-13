@@ -14,6 +14,9 @@ import {
 } from '../js/text/data/regionalContentPacks.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
 import { createNewGameState } from '../js/text/gameState.js';
+import { createCommandRouter } from '../js/text/commandRouter.js';
+import { startTravel } from '../js/text/systems/travelEngine.js';
+import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
 import { exploreLocality, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { getPoiKnowledge } from '../js/text/systems/localKnowledgeEngine.js';
@@ -38,7 +41,7 @@ import {
 } from '../js/text/systems/productionEngine.js';
 import { setLearnedSkill } from '../js/text/systems/skillProgressionEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
-import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
+import { advanceWorldTime, getWorldTimeParts } from '../js/text/systems/worldTimeEngine.js';
 
 function addItem(state, item, quantity = 1) {
     assert.ok(item, 'expected canonical item');
@@ -213,4 +216,36 @@ test('Forester commission projects missing materials and uses actual tannery ent
     assert.equal(resolveCommitment(state, id).ok, true);
     assert.equal(state.player.wallet.gil, gil + 68);
     assert.equal(createCommitmentOpportunity(state, id).title, 'Grip for the Resin Crews · credited');
+});
+
+test('Forester Duskcap lead exposes the authored schedule and advances only through ordinary bounded waits', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const id = 'commitment-thornwall-forester-gloves';
+    const sourceId = 'source-west-elderwood-duskcap-ring';
+    assert.equal(acceptCommitment(state, id).ok, true);
+    // E2 fixture for resin only; Duskcap must be collected from the canonical source.
+    addItem(state, getCanonicalResourceItem('item-elderwood-amber-resin'));
+    assert.equal(startTravel(state, 'west-elderwood').ok, true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    assert.ok(getWorldTimeParts(state).hour < 18);
+    const route = createCommandRouter(state);
+    assert.equal(startGatheringWork(state, sourceId).ok, false);
+    const hp = state.player.resources.hp;
+    for (let i = 0; i < 24 && getWorldTimeParts(state).hour < 18; i++) {
+        const lead = createCommitmentOpportunity(state, id);
+        assert.match(lead.summary, /18:00–24:00/);
+        assert.equal(lead.action?.intent, 'command.route');
+        assert.match(lead.action.payload.command, /^wait \d+$/);
+        const before = state.worldTime.totalSeconds;
+        route(lead.action.payload.command);
+        assert.ok(state.worldTime.totalSeconds > before && state.worldTime.totalSeconds <= before + 3600);
+        assert.equal(state.player.resources.hp, hp);
+    }
+    assert.equal(getWorldTimeParts(state).hour, 18);
+    const lead = createCommitmentOpportunity(state, id);
+    assert.equal(lead.action?.intent, 'gathering.start');
+    assert.equal(lead.action.payload.sourceId, sourceId);
+    assert.equal(startGatheringWork(state, sourceId, { quantity: lead.action.payload.quantity }).ok, true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    assert.equal(createCommitmentOpportunity(state, id).action?.intent, 'population.encounter');
 });

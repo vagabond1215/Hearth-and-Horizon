@@ -26,6 +26,7 @@ import { checkCharacterResourceRecovery } from './resourceRecoveryWorkAdapter.js
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { findTravelRoute } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
+import { getWorldTimeParts, SECONDS_PER_DAY, SECONDS_PER_HOUR } from './worldTimeEngine.js';
 
 export const PLAYER_CONTINUITY_VERSION = 7;
 
@@ -304,7 +305,24 @@ function createForesterManufacturingOpportunity(state, definition, offerPlace, i
             if (!input) continue;
             const needed = input[1] - quantity(input[0]);
             const check = checkGatheringWorkRequirements(state, source.id, { quantity: needed });
-            return result(`Gather ${needed} more ${getCommitmentItem(input[0])?.name ?? input[0]} at ${source.name}.`,
+            const window = source.appearanceConditions?.length === 1 && source.appearanceConditions[0].type === 'timeWindow'
+                ? source.appearanceConditions[0] : null;
+            const hourLabel = (hour) => String(hour).padStart(2, '0') + ':00';
+            const schedule = window ? ` Available ${hourLabel(window.startHour)}–${hourLabel(window.endHour)}.` : '';
+            // Only offer a wait when the canonical gathering check identifies time
+            // as the sole blocker. This is an ordinary bounded wait, not recovery.
+            if (window && !check.availability?.active && check.blockers.length === 1
+                && check.blockers[0] === `${source.name} is not currently active.`
+                && Number(state.player?.resources?.hp) > 0) {
+                const remaining = (window.startHour * SECONDS_PER_HOUR - getWorldTimeParts(state).secondsOfDay + SECONDS_PER_DAY) % SECONDS_PER_DAY;
+                if (remaining > 0) {
+                    const seconds = Math.min(SECONDS_PER_HOUR, remaining);
+                    const duration = seconds === SECONDS_PER_HOUR ? '1h' : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+                    return result(`${source.name} is inactive.${schedule} You can wait or pursue other work until the gathering window opens.`,
+                        'available', action(`wait-for-${source.id}`, `Wait · ${duration}`, 'command.route', { command: `wait ${seconds}` }));
+                }
+            }
+            return result(`Gather ${needed} more ${getCommitmentItem(input[0])?.name ?? input[0]} at ${source.name}.${schedule}`,
                 check.ok ? 'ready' : 'blocked',
                 check.ok ? action(`gather-${source.id}`, `${capitalize(source.action)} · ${source.name}`, 'gathering.start',
                     { sourceId: source.id, quantity: needed }) : null, check.ok ? [] : check.blockers);

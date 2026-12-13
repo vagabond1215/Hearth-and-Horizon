@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13, S6 validated runtime `aedcf4b1056d5515d6a3127fa7b8d285228ced21`. This is a documentation-only closeout; refresh actual main on restart.
+Updated 2026-12-13, R4.4b schedule implementation following S6 validated runtime `aedcf4b1056d5515d6a3127fa7b8d285228ced21`. Inspected parent `34a9275fb5e0bbeb1cf60d0b28330d1a21567203`; new implementation CI pending. Refresh actual main on restart.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,7 +19,7 @@ First Playable NOT ACCEPTED. No schema, authored data or product change. No open
 
 ## Current assignment
 
-**COMPLETE (representative E2/E3): S6 adaptive Scene stabilization. ACTIVE: R4.4b glove reachability**, blocked at inactive Duskcap Ring. T1 gated; C1 and authority-dependent S7 not started.
+**COMPLETE (representative E2/E3): S6 adaptive Scene stabilization. ACTIVE: R4.4b glove reachability**, Duskcap schedule action implemented, downstream E3 pending. T1 gated; C1 and authority-dependent S7 not started.
 
 ## Validation
 
@@ -36,15 +36,17 @@ Both journeys passed trial-click, actual focus, uniqueness, zero horizontal over
 - Runtime aedcf4b corrected actual guild entrance fixture vs outdoor vendor, entrance narration, activity focal map/pad and narrow command overlay; extended browser assertions.
 - Retained concurrent governance handoff changes and fixed their audit contract literal regression. S6 evidence is durable in pipeline and adaptive Scene plan.
 
+- R4.4b: exposed actual Duskcap window and bounded existing wait control only for schedule-only blocker; added focused test and ordinary-browser wait steps. No authority/schema/data changes. New runtime Check/R1/R2 pending.
+
 ## Open blockers
 
-1. R4.4b Duskcap Ring inactive after resin collection around Day 1 10:46. Authored source window 18:00–24:00; no schedule bypass or material grants.
+1. Verify new Duskcap schedule control and ordinary gathering on exact head; previous blocker at Day 1 10:46, authored window 18:00–24:00. No schedule bypass or material grants.
 2. Actual Barkboar hide recovery, tannery recipe/practice and glove delivery/reopen remain unverified.
 3. Independent E4 and R5/0.2 acceptance pending.
 
 ## Next bounded action
 
-Refresh main and CI. Implement ordinary schedule-aware manufacturing reachability using the existing fictional clock and legal time/action controls, then rerun actual Thornwall journey. Preserve source schedule, provenance, optional pursuits, no direct state injection. Inspect playerContinuityEngine.js, gatheringWorkEngine.js, authored regionalEcologyExpansion.js, existing command wait path and browserJourney.mjs. Diagnose directly related later blockers only; no T1/C1 or broad rediscovery.
+Refresh main and exact-head Check/R1/R2; inspect Duskcap wait/gather and downstream Thornwall journey. Preserve source schedule, provenance, optional pursuits, no direct state injection. Inspect playerContinuityEngine.js, gatheringWorkEngine.js, authored regionalEcologyExpansion.js, existing command wait path and browserJourney.mjs. Diagnose directly related later blockers only; no T1/C1 or broad rediscovery.
 
 ## Continuity and durable design
 
