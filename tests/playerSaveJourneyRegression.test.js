@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createNewGameState } from '../js/text/gameState.js';
+import { createAccountWithPassword, saveGame, loadCharacter } from '../js/text/save.js';
+import { claimOriginStarterKit } from '../js/text/systems/playerExperienceEngine.js';
+import { equipItem } from '../js/text/systems/equipmentEngine.js';
+import { acceptCommitment, resolveCommitment } from '../js/text/systems/commitmentEngine.js';
+import { startTravel } from '../js/text/systems/travelEngine.js';
+import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
+import { startEncounter, performPlayerAttack } from '../js/text/systems/combatActionEngine.js';
+import { advanceCombatSimulation } from '../js/text/systems/combatSimulationEngine.js';
+import { startCharacterResourceRecovery } from '../js/text/systems/resourceRecoveryWorkAdapter.js';
+import { useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
+import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
+import { validateGameState } from '../js/text/systems/validation.js';
+
+class MemoryStorage {
+    constructor() { this.values = new Map(); }
+    getItem(key) { return this.values.get(key) ?? null; }
+    setItem(key, value) { this.values.set(key, String(value)); }
+    removeItem(key) { this.values.delete(key); }
+}
+
+function checkpoint(state, label) {
+    assert.deepEqual([...validateCurrentGameStateStructure(state), ...validateGameState(state)], [], label + ': live validation');
+    assert.equal(saveGame(state), true, label + ': save refused (see preceding console warning)');
+    const reopened = loadCharacter(state.player.identity.name);
+    assert.ok(reopened, label + ': reload failed');
+    assert.equal(reopened.worldTime.totalSeconds, state.worldTime.totalSeconds, label + ': clock');
+    assert.deepEqual(reopened.player.resources, state.player.resources, label + ': resources');
+    assert.equal(reopened.player.wallet.gil, state.player.wallet.gil, label + ': wallet');
+    return reopened;
+}
+function travel(state, destination) {
+    const started = startTravel(state, destination);
+    assert.equal(started.ok, true, started.display?.text);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+    assert.equal(state.currentPlaceId, destination);
+}
+function gather(state, source, quantity) {
+    const started = startGatheringWork(state, source, { quantity });
+    assert.equal(started.ok, true, started.display?.text);
+    assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+}
+
+for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
+    test('R2 Thornwall combat to supplier save checkpoints: ' + label, () => {
+        globalThis.localStorage = new MemoryStorage();
+        assert.equal(createAccountWithPassword('Save Regression', 'test-only', { persistentLogin: true }).ok, true);
+        let state = createNewGameState({ nationId: 'thornwall', name: 'Bram Regression', includeStartingDisciplineKit: true });
+        useKnownPoi(state, 'poi-sandoria-s-alaune', 'talk');
+        assert.equal(claimOriginStarterKit(state).ok, true);
+        assert.match(equipItem(state, 'field-knife'), /Equipped/);
+        assert.match(equipItem(state, 'leather-vest'), /Equipped/);
+        assert.equal(acceptCommitment(state, 'commitment-thornwall-sweetroot-return').ok, true);
+        travel(state, 'west-elderwood');
+        gather(state, 'source-west-elderwood-sweetroot-patch', 2);
+        travel(state, 'thornwall-southgate');
+        useKnownPoi(state, 'poi-sandoria-s-alaune', 'talk');
+        assert.equal(resolveCommitment(state, 'commitment-thornwall-sweetroot-return').ok, true);
+        state = checkpoint(state, 'credited Sweetroot');
+        assert.equal(state.player.wallet.gil, 20);
+        assert.match(equipItem(state, 'bronze-sword'), /Equipped/);
+        travel(state, 'west-elderwood');
+        assert.equal(startEncounter(state, 'enemy-brush-hare', { source: 'player-opportunity', rng: () => 0 }).ok, true);
+        checkpoint(state, 'encounter start');
+        for (let turn = 0; turn < 100 && state.activeBattle.phase === 'active'; turn++) {
+            performPlayerAttack(state);
+            checkpoint(state, 'combat attack ' + turn);
+            if (state.activeBattle.phase === 'active') {
+                advanceCombatSimulation(state, 3);
+                checkpoint(state, 'combat wait ' + turn);
+            }
+        }
+        assert.equal(state.activeBattle.phase, 'victory');
+        checkpoint(state, 'victory');
+        assert.equal(state.player.wallet.gil, 23);
+        assert.match(equipItem(state, 'field-knife'), /Equipped/);
+        checkpoint(state, 'post-victory equipment');
+        const opportunity = state.resourceOpportunities.records.find(entry => entry.sourceName === 'Brush Hare');
+        assert.ok(opportunity);
+        const recovery = startCharacterResourceRecovery(state, opportunity.id, 'skin', { rng: () => roll });
+        assert.equal(recovery.ok, true, recovery.display?.text);
+        checkpoint(state, 'active skinning');
+        assert.equal(advanceActiveActivityToCompletion(state).ok, true);
+        checkpoint(state, 'completed skinning');
+        gather(state, 'source-west-elderwood-amber-resin-grove', 1);
+        checkpoint(state, 'resin gathering');
+        travel(state, 'thornwall-southgate');
+        checkpoint(state, 'return from combat and work');
+        useKnownPoi(state, 'poi-sandoria-s-corua', 'talk');
+        checkpoint(state, 'Nessa contact');
+        assert.equal(acceptCommitment(state, 'commitment-thornwall-forester-gloves').ok, true);
+        const reopened = checkpoint(state, 'accepted glove commitment');
+        assert.equal(reopened.player.wallet.gil, 23);
+        assert.equal(reopened.commitments.records['commitment-thornwall-forester-gloves'].status, 'active');
+    });
+}
