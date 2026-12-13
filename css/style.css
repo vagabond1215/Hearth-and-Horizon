@@ -1275,8 +1275,35 @@ p {
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.35rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-soft);
 }
+.journal-sections {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+}
+.journal-section {
+    padding: 0.32rem 0.5rem;
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+.journal-section small {
+    color: var(--muted);
+    font-size: 0.65rem;
+    margin-left: 0.15rem;
+}
+.journal-section.selected {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--theme-highlight-bg);
+}
+.journal-view .opportunity-groups { margin-top: 0.45rem; }
+.journal-view .journal-activity { margin-top: 0.45rem; padding: 0.4rem 0.55rem; }
 .journal-guide-toggle {
     white-space: nowrap;
     font-size: 0.75rem;

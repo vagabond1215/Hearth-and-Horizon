@@ -51,7 +51,7 @@ import { renderDomApp } from './domRenderer.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
 import { dispatchUiIntent } from './uiIntentDispatcher.js';
-import { createUiState, setActiveView } from './uiState.js';
+import { createUiState, normalizeJournalSection, setActiveView } from './uiState.js';
 
 const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'locality.look',
@@ -137,6 +137,9 @@ export function createDomApp({ host }) {
         if (intent === 'ui.view.open') {
             const view = setActiveView(uiState, payload.view);
             result = { ok: true, view };
+        } else if (intent === 'ui.journal.section') {
+            uiState.journalSection = normalizeJournalSection(payload.sectionId);
+            result = { ok: true, sectionId: uiState.journalSection };
         } else if (intent === 'ui.journal.toggleGuide') {
             uiState.journalGuideTips = !uiState.journalGuideTips;
             result = { ok: true };
@@ -310,6 +313,12 @@ export function createDomApp({ host }) {
         if (button.dataset.view) {
             setActiveView(uiState, button.dataset.view);
             render();
+            return;
+        }
+
+        if (button.dataset.journalSection) {
+            dispatch('ui.journal.section', { sectionId: button.dataset.journalSection });
+            host.querySelector('.journal-section.selected')?.focus();
             return;
         }
 

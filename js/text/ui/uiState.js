@@ -2,12 +2,40 @@ import { createCanvasUiState } from './canvasInput.js';
 
 export const PRIMARY_UI_VIEWS = Object.freeze(['scene', 'character', 'spellbook', 'journal', 'codex', 'craft', 'world']);
 
+export const JOURNAL_SECTIONS = Object.freeze([
+    Object.freeze({ id: 'all', label: 'All' }),
+    Object.freeze({ id: 'commissions', label: 'Commissions' }),
+    Object.freeze({ id: 'work', label: 'Work & Training' }),
+    Object.freeze({ id: 'travel', label: 'Travel & Contacts' }),
+    Object.freeze({ id: 'projects', label: 'Projects' }),
+    Object.freeze({ id: 'personal', label: 'Personal' }),
+    Object.freeze({ id: 'history', label: 'History' }),
+]);
+
+export function normalizeJournalSection(sectionId) {
+    return JOURNAL_SECTIONS.some((section) => section.id === sectionId) ? sectionId : 'all';
+}
+
+export function matchesJournalSection(entry, sectionId) {
+    const project = ['home', 'field-logistics', 'cultivation'].includes(entry.groupKind) || entry.category === 'ambition';
+    switch (normalizeJournalSection(sectionId)) {
+        case 'commissions': return entry.category === 'commitment';
+        case 'work': return !project && ['livelihood', 'training'].includes(entry.category);
+        case 'travel': return !project && ['orientation', 'exploration', 'service'].includes(entry.category);
+        case 'projects': return project;
+        case 'personal': return !project && ['preparation', 'recovery'].includes(entry.category);
+        case 'history': return entry.category === 'day-review' || entry.status === 'complete';
+        default: return true;
+    }
+}
+
 export function createUiState(options = {}) {
     return {
         ...createCanvasUiState(options),
         activeView: PRIMARY_UI_VIEWS.includes(options.activeView) ? options.activeView : 'scene',
         informationQuery: String(options.informationQuery ?? '').trim(),
         journalGuideTips: options.journalGuideTips !== false,
+        journalSection: normalizeJournalSection(options.journalSection),
     };
 }
 

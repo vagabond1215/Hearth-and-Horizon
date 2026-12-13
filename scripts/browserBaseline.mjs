@@ -135,6 +135,29 @@ try {
             await visible(page.locator('.primary-view'));
         }
     });
+    if (!journey) {
+        await checkpoint('journal sections', async () => {
+            const nav = page.getByRole('navigation', { name: 'Game views' });
+            await nav.getByRole('button', { name: 'Journal', exact: true }).click();
+            const journal = page.locator('.journal-view');
+            const sections = page.getByRole('navigation', { name: 'Journal sections' });
+            await visible(sections);
+            assert.equal(await journal.getByRole('heading', { name: 'Journal', exact: true }).count(), 0);
+            const all = sections.locator('[data-journal-section="all"]');
+            const work = sections.locator('[data-journal-section="work"]');
+            const before = await journal.locator('.opportunity-card').count();
+            await work.click();
+            assert.equal(await work.getAttribute('aria-pressed'), 'true');
+            assert.ok(await journal.locator('.opportunity-card').count() <= before);
+            await journal.getByRole('button', { name: 'Guide tips: On', exact: true }).click();
+            assert.equal(await journal.locator('.opportunity-help').count(), 0);
+            assert.equal(await work.getAttribute('aria-pressed'), 'true');
+            await all.click();
+            assert.equal(await journal.locator('.opportunity-card').count(), before);
+            await journal.getByRole('button', { name: 'Guide tips: Off', exact: true }).click();
+            await shot('05-journal-sections');
+        });
+    }
     if (journey) {
         await assessJourney({ page, report, checkpoint, shot, thornwall, reopen: async () => {
             await page.close();
@@ -168,6 +191,11 @@ try {
         await page.getByRole('button', { name: 'Journal', exact: true }).click();
         await visible(page.locator('.primary-view'));
         await metrics('narrow');
+        const sections = page.getByRole('navigation', { name: 'Journal sections' });
+        await visible(sections);
+        await sections.locator('[data-journal-section="projects"]').click();
+        assert.equal(await sections.locator('[data-journal-section="projects"]').getAttribute('aria-pressed'), 'true');
+        await sections.locator('[data-journal-section="all"]').click();
         await shot('07-journal-narrow');
         await page.getByRole('button', { name: 'Scene', exact: true }).click();
         await shot('08-scene-narrow');

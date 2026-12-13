@@ -8,6 +8,7 @@ import {
 } from '../systems/characterCreationModel.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
+import { JOURNAL_SECTIONS, matchesJournalSection, normalizeJournalSection } from './uiState.js';
 
 const PRIMARY_NAV = Object.freeze([
     ['scene', 'Scene'],
@@ -332,21 +333,37 @@ function renderSpellbookView(model) {
 
 function renderJournalView(model, uiState = {}) {
     const guideTips = uiState.journalGuideTips !== false;
-    const groups = model.opportunities?.groups ?? [];
-    const fallbackEntries = model.opportunities?.entries ?? [];
+    const sectionId = normalizeJournalSection(uiState.journalSection);
+    const sourceGroups = model.opportunities?.groups ?? [];
+    const sourceEntries = model.opportunities?.entries ?? sourceGroups.flatMap((group) => group.entries ?? []);
+    const groups = sourceGroups.map((group) => {
+        const entries = (group.entries ?? []).filter((entry) => matchesJournalSection(entry, sectionId));
+        const count = (status) => entries.filter((entry) => entry.status === status).length;
+        return {
+            ...group, entries,
+            activeCount: count('active'), readyCount: count('ready'),
+            availableCount: count('available'), blockedCount: count('blocked'), completeCount: count('complete'),
+        };
+    }).filter((group) => group.entries.length);
+    const fallbackEntries = sourceEntries.filter((entry) => matchesJournalSection(entry, sectionId));
     const content = groups.length
         ? groups.map((group) => renderOpportunityGroup(group, model.opportunities.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')
         : fallbackEntries.length
             ? `<div class="nearby-list opportunity-list">${fallbackEntries.map((entry) => renderOpportunityCard(entry, model.opportunities?.recommendedOpportunityId, model.activity?.canAdvance, guideTips)).join('')}</div>`
-            : '<p class="empty-note">No current opportunities are known.</p>';
+            : '<p class="empty-note">No entries in this section yet.</p>';
     return `
-        <section class="panel primary-view journal-view">
-            <p class="eyebrow">Notices, promises &amp; personal aims</p>
+        <section class="panel primary-view journal-view" aria-label="Journal">
             <div class="journal-heading">
-                <h1>Journal</h1>
+                <nav class="journal-sections" aria-label="Journal sections">
+                    ${JOURNAL_SECTIONS.map((section) => {
+                        const selected = section.id === sectionId;
+                        const count = sourceEntries.filter((entry) => matchesJournalSection(entry, section.id)).length;
+                        return `<button type="button" class="quiet-button journal-section${selected ? ' selected' : ''}" data-journal-section="${escapeAttr(section.id)}" aria-pressed="${selected}">${escapeHtml(section.label)} <small>${count}</small></button>`;
+                    }).join('')}
+                </nav>
                 <button type="button" class="quiet-button journal-guide-toggle" data-intent="ui.journal.toggleGuide" aria-pressed="${guideTips}">Guide tips: ${guideTips ? 'On' : 'Off'}</button>
             </div>
-            ${model.activity ? `<div class="journal-activity"><strong>${escapeHtml(model.activity.label)}</strong>${model.activity.detail ? `<span>${escapeHtml(model.activity.detail)}</span>` : ''}</div>` : '<p class="empty-note">No timed activity is currently underway.</p>'}
+            ${model.activity ? `<div class="journal-activity"><strong>${escapeHtml(model.activity.label)}</strong>${model.activity.detail ? `<span>${escapeHtml(model.activity.detail)}</span>` : ''}</div>` : ''}
             <div class="opportunity-groups">${content}</div>
         </section>
     `;

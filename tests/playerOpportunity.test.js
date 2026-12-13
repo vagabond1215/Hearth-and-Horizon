@@ -13,7 +13,7 @@ import { createPlayerOpportunityModel } from '../js/text/systems/playerOpportuni
 import { advanceTravel, startTravel } from '../js/text/systems/travelEngine.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
-import { createUiState } from '../js/text/ui/uiState.js';
+import { createUiState, JOURNAL_SECTIONS, matchesJournalSection } from '../js/text/ui/uiState.js';
 
 const ORIGINS = Object.freeze([
     { nationId: 'thornwall', guidePoiId: 'poi-sandoria-s-alaune', departureId: 'thornwall-southgate', destinationId: 'west-elderwood', sourceId: 'source-west-elderwood-amber-resin-grove' },
@@ -215,4 +215,34 @@ test('Journal guide toggle hides optional help but retains notices, requirements
         assert.match(html, /Amber Resin Grove/);
     }
     assert.deepEqual([...enabled.matchAll(/data-opportunity-action="([^"]+)"/g)].map(m => m[1]), [...disabled.matchAll(/data-opportunity-action="([^"]+)"/g)].map(m => m[1]));
+});
+
+
+test('Journal section navigation replaces the redundant page heading and filters known notices only', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    meetGuide(state, 'poi-sandoria-s-alaune');
+    const ui = createUiState({ activeView: 'journal' });
+    const model = createGameViewModel(state, ui);
+    const entries = model.opportunities.entries;
+    const actions = (html) => [...html.matchAll(/data-opportunity-action="([^"]+)"/g)].map(m => m[1]).sort();
+    const all = renderGameScreen(model, ui);
+    assert.match(all, /aria-label="Journal sections"/);
+    assert.doesNotMatch(all, /<h1>Journal<\/h1>/);
+    assert.doesNotMatch(all, /No timed activity is currently underway/);
+    assert.equal(ui.journalSection, 'all');
+    assert.equal(createUiState({ journalSection: 'unknown' }).journalSection, 'all');
+    for (const section of JOURNAL_SECTIONS) {
+        const html = renderGameScreen(model, { ...ui, journalSection: section.id });
+        const expected = entries.filter(entry => matchesJournalSection(entry, section.id));
+        assert.match(html, new RegExp('data-journal-section="' + section.id + '" aria-pressed="true"'));
+        assert.deepEqual(actions(html), expected.filter(entry => entry.action).map(entry => entry.id).sort());
+    }
+    for (const entry of entries) {
+        assert.ok(JOURNAL_SECTIONS.slice(1).some(section => matchesJournalSection(entry, section.id)), entry.id);
+    }
+    const work = renderGameScreen(model, { ...ui, journalSection: 'work', journalGuideTips: false });
+    assert.match(work, /Amber Resin Grove/);
+    assert.doesNotMatch(work, /class="opportunity-help"/);
+    assert.doesNotMatch(work, /class="journal-card-heading"><strong>Collect Field Knife/);
+    assert.deepEqual(actions(renderGameScreen(model, ui)), actions(all));
 });
