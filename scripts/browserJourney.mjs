@@ -607,6 +607,15 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await action(entry,new RegExp('^Start · '+name+'$'));
                     await click(context().getByRole('button',{name:/^Finish ·/}));
                 }
+                async function discoveryAction(attempt){
+                    // Prefer systematic observation before repeat exploration; exact labels avoid ambiguity.
+                    const labels=attempt<18?['Look Around','Continue Exploring','Explore']:['Continue Exploring','Explore','Look Around'];
+                    for(const label of labels){
+                        const next=context().getByRole('button',{name:label,exact:true});
+                        if(await next.count()===1 && await next.isEnabled()) return next;
+                    }
+                    return context().getByRole('button',{name:'Look Around',exact:true});
+                }
                 async function approachRecipe(name){
                     for(let i=0;i<30;i++){
                         const entry=card(name);
@@ -618,7 +627,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                                 if(/^(Go to|Enter|Leave|Look for|Explore)/.test(label)){await click(next);continue;}
                             }
                         }
-                        const look=context().getByRole('button',{name:/^(Look Around|Explore|Continue Exploring)$/});
+                        const look=await discoveryAction(i);
                         if(await look.count()===1){await click(look);continue;}
                         throw new Error('Cannot locate workshop for '+name);
                     }
@@ -631,7 +640,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         if(await place()===destination)return;
                         const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Walk to|Enter) · '+destination+'$')});
                         if(await go.count()===1){await click(go);continue;}
-                        const look=context().getByRole('button',{name:/^(Look Around|Explore|Continue Exploring)$/});
+                        const look=await discoveryAction(i);
                         if(await look.count()===1){await click(look);continue;}
                         throw new Error('No ordinary district discovery action for '+destination);
                     }
