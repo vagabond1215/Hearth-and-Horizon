@@ -26,3 +26,5 @@ First implementation `fd4685a11e810c8de0fca08127c3250e5d2e0db0`: Check 490454020
 
 ## Retest
 Verify final-head Check, R1 and both R2 artifacts; classify first remaining failures without bypass. If live character is still active, use Save via menu before refresh; after successful Pages deploy reload and inspect before clicking Finish. No need to clear local storage. If elapsed activity was not saved, repeat normal journey. No change to account/save/data/benchmark contracts (5/21/82/3). Current product/package 0.1.1-prealpha; no promotion. Broader R3, unrelated repairs and independent play remain queued.
+
+Intermediate version/harness commit 79e6ec4982b5a2c2e12fddf85991bafda1d9d01e: audit 49045446023 failed stale version summaries; R1 49045445974 and R2 49045445948 failed on browserJourney.mjs parse before launch (replacement-string interpolation). Regenerated from original script with literal replacements and corrected remaining SYSTEM_CATALOG version summary. This is tooling failure, not game failure. Retest final exact head.
