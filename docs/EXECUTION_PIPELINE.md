@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          88
+Data:          90
 Benchmark:     3
 ```
 
@@ -68,3 +68,6 @@ S6 closed at representative E2/E3 on runtime `aedcf4b1056d5515d6a3127fa7b8d28522
 Runtime `a4814e78c08f3f9a4ec59d87922fea268e9ac4f7`: [Check 49154576132](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576132) PASS 955/955 incl focused schedule wait/gather test, audit/census/benchmark/sample; [R1 49154576153](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576153) PASS; [R2 49154576170](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49154576170) Brasshaven PASS, Thornwall 17/20 PASS. Artifact 16693011980 exact report: ordinary waits 10:46:49 → 18:00:00, Duskcap gathered 18:00:44; ingredients visible; no diagnostics. All six adaptive Scene modes at both viewport sizes remain PASS including focus/reachability. Barkboar hunt FAIL at Day 1 18:40:52: level-1 Vanguard, Bronze Sword and Leather Vest, repeated real rest; 0/48 HP vs boar 94/102 HP. Cuts 4 damage, incoming hits 12–14. Tannery and delivery NOT RUN. Investigate existing legal preparation/training/party route (Mara Venn authored level-4 at Timbercross Landing, not a verified solution) and ordinary combat readiness; do not nerf the boar, grant hides, add clocks, or start C1 prematurely. R4.4b remains blocked, T1 gated. No independent E4 or maturity change. Local execution unavailable; hosted evidence actual. Documentation-only closeout follows runtime.
 
 T3 pass B first Data89 Check 49226804401: audit passed, 970/972 tests; corrected two stale settlement and wire preview test expectations and linked HTML delta. Exact correction validation pending; R1 passed at runtime commit, R2 superseded/cancelled. No gameplay promotion.
+
+
+T3 pass C existing alloy/fuel quote tranche implemented at a2cb63588e674358c45265bf425c1d6fc78c08f8, starting exact a883c4e Check972/972 and natural copper wire16 PASS, retained Barkboar loss only. [Pass C audit](T3_RESOURCE_VALUE_AND_PAIRED_BAND_AUDIT.md#pass-c-existing-alloy-resource-and-fuel-pricing-data-90): 12 new active quote pairs, 17 total, value ledger68; calamine22–55 / brass26–60 and pewter8–26/solder6–22 E0. Runtime Check49314688493 PASS975/975 including three focused tests; R1/R2 exact runtime pending at inspection. No new stock, recipes, live skill or persisted fields. 13 downstream operation cost records expose crafted starter equipment template value0 and inconsistent actual shop offers; leave existing gear prices pending coherent input/finished chain review. Next exact CI, then iron/steel/flux/hardware and connected wood/fiber/adhesive/gear, precious metals afterward. No recipe expansion; no maturity promotion.

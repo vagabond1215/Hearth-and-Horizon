@@ -61,3 +61,51 @@ Raw supply examples: copper5 initial/1 per3h; tin4/1 per5h; iron4/1 per4h; lodes
 Starting exact f953ec85 Check 49224798864 job151434522271 PASS 971/971, audit/census/benchmark/sample; R1 49224798842 PASS; R2 49224798936 job151434616726 FAIL solely retained Thornwall Barkboar hunt, ordinary and assisted including wire PASS. Local git DNS retry failed. Focused tests and natural browser expectations revised for actual copper quotes; hosted successor CI not yet verified. No schema changes; Data89 and relevant catalog/system revisions. No phase promotion. Next bounded pass: verify exact successor CI and repair only related price fixtures; then activate coherent tin/lead/bronze and iron/precious-metal quote tranches after downstream costing; continue timber/fuel/handle quote implementation with actual stock and demand review. Recipe expansion deferred until user selects it.
 
 Initial runtime Check 49226804401: audit passed, 970/972 tests; two stale preview assertions expected ore proceeds10/ingot14/delta4 and wire batch44. Updated assertions to16/22/6 and32, respectively, including HTML preview. Runtime R1 passed, R2 cancelled by newer push. Exact correction CI pending.
+
+## Pass C: existing alloy resource and fuel pricing (Data 90)
+
+Starting exact `a883c4e7011cbf07eb7e182ecdfbbe9e62449fe1`: Check 49227219152 job151442398936 PASS 972/972, repository audit/census/benchmark/sample PASS; R1 49227219087 PASS; R2 49227219090 job151442535028 FAIL solely known Thornwall Barkboar loss, natural copper wire step PASS and recorded sale unitPrice16. Copper pass B validated, no further changes. Local git ls-remote still fails DNS; hosted execution only. Runtime alloy commit `a2cb63588e674358c45265bf425c1d6fc78c08f8`: Check [49314688493](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49314688493) job151741367873 PASS 975/975 including all three added tests, audit/census/benchmark/sample PASS; 254 recipes/processes, mechanics-scale NOT READY diagnostic. Exact successor CI must be checked separately.
+
+### Source and primary-processing bands
+
+Existing source data: Grey Tin Lode cap4 +1/18000s; Deepvein Lead Seam cap5 +1/18000s; Calamine Pocket cap4 +1/16200s. All currently Mining min2, mining tool. No stock changes. Tin is useful in bronze, pewter and solder; lead in pewter and solder; calamine in brass. Retain tin Mining8–23 / Smelting8–22, lead Mining8–23 / Smelting6–22, bronze alloy Smelting8–31; revise calamine Mining22–55 / brass cementation26–60 (no pure zinc process). Pewter8–26 and solder6–22 reflect comparatively simple low-temperature alloying. Smithing bronze sheet6–27 and brass sheet30–54 remain independently learned forming methods. Ordinary copper0–10 -> successor8 overlap remains. These are E0 band candidates; existing runtime recipes, source min, metalworking skills, timings, yields and tool/station tags unchanged. No new recipe or artificial progression coverage.
+
+### Activated prices (gil per unit)
+
+| Item | Previous reference | NPC purchase | NPC sale anchor |
+|---|---:|---:|---:|
+| item-redstone-tin-ore | 16 | 12 | 16 |
+| item-redstone-lead-ore | 13 | 10 | 13 |
+| item-redstone-calamine-ore | 15 | 12 | 15 |
+| item-material-tin-ingot | 32 | 32 | 40 |
+| item-material-lead-ingot | 28 | 27 | 34 |
+| item-material-bronze-ingot | 58 | 46 | 58 |
+| item-material-brass-ingot | 62 | 49 | 62 |
+| item-material-pewter-ingot | 48 | 48 | 64 |
+| item-material-solder-bar | 44 | 33 | 43 |
+| item-material-bronze-sheet | 72 | 54 | 68 |
+| item-material-brass-sheet | 76 | 58 | 73 |
+| item-material-charcoal | 22 | 17 | 22 |
+
+12 new active quotes, 17 total; 68 ledger entries (51 other candidates). NPC purchase is proceeds paid to player; NPC sale is retail anchor only, not an offer. No shop currently stocks any of these 12 commodities in inspected catalogs. No stock, merchant, quest reward, source, recipe, persisted field or unrelated gear pricing added/changed. Prior 50% fallback remains on unreviewed goods. Explicit per-item bid/ask, not a tier formula; approximate spreads calibrated to actual batch sizes, not a mandatory fixed margin. Pewter and solder have no direct recipe consumers in audited inventory and require demand/stock review, not invented new uses. No dynamic market or ordinary source access proven.
+
+| Existing conversion | Batch NPC purchase input -> output | Reference input -> output | Base seconds |
+|---|---:|---:|---:|
+| Tin 2 ore -> 1 ingot | 24 -> 32 | 32 -> 40 | 300 |
+| Lead 2 ore -> 1 ingot | 20 -> 27 | 26 -> 34 | 300 |
+| Bronze 2 copper +1 tin ->2 | 76 -> 92 | 96 ->116 | 360 |
+| Brass 2 copper +1 calamine +1 charcoal ->2 | 73 ->98 | 93 ->124 | 420 |
+| Pewter 2 tin +1 lead ->2 | 91 ->96 | 114 ->128 | 300 |
+| Solder 1 tin +1 lead ->2 | 59 ->66 | 74 ->86 | 240 |
+| Bronze sheet 1 ->1 | 46 ->54 | 58 ->68 | 330 |
+| Brass sheet 1 ->1 | 49 ->58 | 62 ->73 | 330 |
+
+All eight batches add gross value versus selling inputs, before labor and actual facility/travel costs. Buying every input at retail is not necessarily profitable at NPC purchase bids. Example pewter previously reference input2×32+28=92, output96; now correctly input114/output128, NPC input91/output96. Current quotes support a small value-added margin without pricing an unused good as a luxury. Brass has higher batch value added for cementation and fuel. Charcoal is one canonical item produced by five existing routes, all 2 timber ->2 charcoal (480–570s); unified purchase17/retail22 exceeds current feedstock bid/reference cost per unit (highest oak9/18). No feedstock variants added. Future timber quote revision should maintain value-added, check material conservation and labor; not arbitrary markup by wood type.
+
+### Downstream constraints and decisions
+
+[Downstream cost ledger](audits/T3_ALLOY_DOWNSTREAM_COST_REVIEW.csv) records 13 direct consumer operations (10 existing equipment outputs and 3 unreviewed fuel consumers). Reference inputs at current prices: bronze sword/axe/dagger120, cap/mittens132, harness246, pick134, subligar178, maple wand151, brass ring62. Their explicit NPC sale offers remain 76/88/64, 70/62,120,92,90,80,68–70 respectively. Source-derived equipment authority defines no valueGil for these ten outputs (normalizer defaults0; production copies canonical template; purchase-created items use shop price). Thus crafted gear lacks ordinary NPC sale value today, unlike shop-acquired gear. This is a pre-existing economic gap, not a new quote regression. Do not claim all downstream chains are profitable or stock is simulated. Retain starter offers until actual wood/fiber/hardware inputs and manufactured gear can be revalued together, including canonical sale eligibility and starter affordability. No scope expansion into equipment/combat pricing this pass. Steel reference input58+22+22=102 vs82 output; pine tar input16+22=38 vs34 output; quicklime input18+22=40 vs52 batch output. Those unreviewed output quotes remain legacy; include in coherent dependent tranche. Reprice dependent wood, hemp, hide glue, iron hardware and gear as a bounded next unit rather than simply inflating every finished item. No new recipes or supply path implied.
+
+### Closeout
+
+Source, production and metallurgy chain inventories retain 143/252/54 records; 14 candidate method records unchanged. New value ledger 68 records, 17 active. Checked unique IDs and column widths. Runtime Check PASS 975/975, three new focused catalog/recipe tests; these are not new natural tin/lead or alloy E3 journeys. Data90, product/package0.1.4-prealpha, Account Save5, Game State21, Benchmark3. First Playable NOT ACCEPTED. Next: exact successor CI reconciliation, then existing iron/steel/flux and iron hardware, followed by connected wood/fiber/adhesive and manufactured starter equipment pricing with a scoped canonical quote and actual sale test. Precious metals and remaining timber trades follow; preserve paired-band review. Recipe expansion remains deferred.

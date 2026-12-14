@@ -113,3 +113,7 @@ Waste and yield: define actual essential vs avoidable stock/consumable loss per 
 ## Paired resource bands and commodity value revision (pass B)
 
 [Current paired resource and value audit](T3_RESOURCE_VALUE_AND_PAIRED_BAND_AUDIT.md) supersedes earlier numerical candidates for affected materials. Align acquisition and primary processing approximately while preserving independent owners and technique complexity. Copper Mining and Smelting 0–10; successor at8 on each axis. Economic value depends on supply, rarity, access, demand, labor and quantity, not tier. Review both NPC purchase and retail anchors as each resource is revised; distinguish actual stock. Data89 activates only five copper quotes; other quoted values and T3 proficiency bands are E0. No recipe expansion or blanket runtime conversion.
+
+## Alloy commodity follow-up (Data 90)
+
+[Pass C alloy pricing and downstream cost review](T3_RESOURCE_VALUE_AND_PAIRED_BAND_AUDIT.md#pass-c-existing-alloy-resource-and-fuel-pricing-data-90) activates 12 existing raw/processed quote pairs (17 total) without new recipes or stock. Tin/lead paired bands retained; calamine22–55 / brass26–60, pewter8–26, solder6–22 are E0 candidates only. Direct batch proceeds checked from actual recipe quantities. Starter crafted equipment lacks canonical vendor value, and many actual starter retail offers undercut ingredient reference costs; revalue connected input families and equipment coherently rather than simply inflating gear. Existing progression gaps, skill owners and recipe expansion deferred. No maturity promotion.
