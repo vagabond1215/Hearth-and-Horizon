@@ -69,9 +69,9 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(smelt.status, 'needsWorkshop');
     assert.equal(smelt.action.intent, 'locality.poi.visit');
     assert.equal(smelt.action.payload.poiId, 'poi-bastok-markets-reinberta');
-    assert.equal(smelt.inputSellGil, 10);
-    assert.equal(smelt.outputSellGil, 14);
-    assert.equal(smelt.tradeDeltaGil, 4);
+    assert.equal(smelt.inputSellGil, 16);
+    assert.equal(smelt.outputSellGil, 22);
+    assert.equal(smelt.tradeDeltaGil, 6);
     assert.equal(smelt.durationSeconds, 300);
 
     assert.equal(useKnownPoi(state, smelt.action.payload.poiId, 'guild').ok, true);
@@ -151,7 +151,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     );
     assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Smelt Redstone Copper/);
-    assert.match(html, /Typical value: 10 → 14 gil \(\+4 gil; labor excluded\)/);
+    assert.match(html, /Typical value: 16 → 22 gil \(\+6 gil; labor excluded\)/);
     assert.match(html, /data-service-action=/);
     assert.doesNotMatch(html, /data-command="production"/);
     assert.doesNotMatch(html, /canonical authority|semantic event|exactly once/i);

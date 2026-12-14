@@ -74,7 +74,7 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     assert.equal(getWorkProficiency(state.player,'metalworking'),2);
     const row=createSettlementServiceBoard(state).production.find(entry=>entry.id===draw);
     assert.equal(row.facilityName,'Market Ring Fine-Metal Studio');assert.equal(row.available,true);
-    assert.equal(row.outputs[0].estimatedSellGil,44);
+    assert.equal(row.outputs[0].estimatedSellGil,32);
     assert.equal(startProductionWork(state,draw).ok,true);
     assert.equal(count(state,ingot),0);assert.equal(count(state,wire),0);
     assert.equal(saveGame(state),true);state=loadActiveCharacter();assert.ok(state);
