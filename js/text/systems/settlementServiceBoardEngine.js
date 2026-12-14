@@ -1,3 +1,4 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
 import { collectAccessibleFacilities } from './facilityEngine.js';
@@ -252,7 +253,7 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
             name: item.name,
             priceGil: item.priceGil,
             affordable,
-            blocker: affordable ? null : `Needs ${item.priceGil - walletGil} more gil.`,
+            blocker: affordable ? null : `Needs ${formatCurrencyAmount(item.priceGil - walletGil)} more.`,
             action,
         });
     });

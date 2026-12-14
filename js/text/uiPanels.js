@@ -1,3 +1,4 @@
+import { formatCurrencyBalance } from './data/currencyCatalog.js';
 export const COMMON_COMMAND_CHIPS = Object.freeze([
     ['/look', 'Look'], ['/stats', 'Stats'], ['/inventory', 'Inventory'], ['/equipment', 'Equipment'],
     ['/containers', 'Containers'], ['/here', 'Here'], ['/maps', 'Maps'], ['/atlas', 'Atlas'],
@@ -48,7 +49,7 @@ export function renderLocationPanel(state) {
 }
 
 export function renderWalletPanel(player) {
-    return `<section class="sidebar-section compact-panel"><h3>Wallet</h3><div class="sidebar-line"><span>Gil</span><strong>${escapeHtml(player.wallet?.gil ?? 0)}</strong></div><div class="sidebar-line"><span>Title</span><strong>${escapeHtml(player.identity.title ?? 'New Traveler')}</strong></div></section>`;
+    return `<section class="sidebar-section compact-panel"><h3>Wallet</h3><div class="sidebar-line"><span>Money</span><strong>${escapeHtml(formatCurrencyBalance(player.wallet?.gil ?? 0))}</strong></div><div class="sidebar-line"><span>Title</span><strong>${escapeHtml(player.identity.title ?? 'New Traveler')}</strong></div></section>`;
 }
 
 export function renderFeedback(feedback = null) {

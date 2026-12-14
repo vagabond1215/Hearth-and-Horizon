@@ -35,7 +35,7 @@ test('buyFromCurrentShop rejects insufficient gil', () => {
 
     const result = buyFromCurrentShop(state, 'Bronze Sword');
 
-    assert.match(result, /Not enough gil/);
+    assert.match(result, /Not enough money/);
     assert.equal(state.player.inventory.length, 0);
 });
 
@@ -129,8 +129,8 @@ test('sellToCurrentShop removes one stack item by default and adds gil after rem
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide');
 
-    assert.match(result, /Sold Wild Rabbit Hide for 4 gil/);
-    assert.match(result, /Gil now: 14/);
+    assert.match(result, /Sold Wild Rabbit Hide for 4 CI/);
+    assert.match(result, /Money now: 14 CI/);
     assert.equal(state.player.inventory.length, 1);
     assert.equal(state.player.inventory[0].quantity, 2);
     assert.equal(state.player.wallet.gil, 14);
@@ -149,7 +149,7 @@ test('sellToCurrentShop does not misparse +1 item names as quantity', () => {
 
     const result = sellToCurrentShop(state, 'Bronze Harness +1');
 
-    assert.match(result, /Sold Bronze Harness \+1 for 60 gil/);
+    assert.match(result, /Sold Bronze Harness \+1 for 60 CI/);
     assert.equal(state.player.wallet.gil, 70);
     assert.equal(state.player.inventory.length, 0);
 });
@@ -168,7 +168,7 @@ test('sellToCurrentShop supports explicit x quantity syntax', () => {
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide x2');
 
-    assert.match(result, /Sold Wild Rabbit Hide x2 for 8 gil/);
+    assert.match(result, /Sold Wild Rabbit Hide x2 for 8 CI/);
     assert.equal(state.player.wallet.gil, 18);
     assert.equal(state.player.inventory[0].quantity, 1);
 });
@@ -187,7 +187,7 @@ test('sellToCurrentShop supports explicit qty quantity syntax', () => {
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide qty 2');
 
-    assert.match(result, /Sold Wild Rabbit Hide x2 for 8 gil/);
+    assert.match(result, /Sold Wild Rabbit Hide x2 for 8 CI/);
     assert.equal(state.player.wallet.gil, 18);
     assert.equal(state.player.inventory[0].quantity, 1);
 });
@@ -206,7 +206,7 @@ test('sellToCurrentShop treats bare trailing numbers as part of the item name', 
 
     const result = sellToCurrentShop(state, 'Numbered Hide 5');
 
-    assert.match(result, /Sold Numbered Hide 5 for 10 gil/);
+    assert.match(result, /Sold Numbered Hide 5 for 10 CI/);
     assert.equal(state.player.wallet.gil, 20);
     assert.equal(state.player.inventory.length, 0);
 });
@@ -262,6 +262,6 @@ test('router exposes buy and sell commands', () => {
     assert.match(router('shop Sella Thorn'), /Bronze Sword/);
     assert.match(router('buy Bronze Sword'), /Bought Bronze Sword/);
     assert.match(router('inventory'), /Bronze Sword/);
-    assert.match(router('sell Bronze Sword'), /Sold Bronze Sword for 38 gil/);
+    assert.match(router('sell Bronze Sword'), /Sold Bronze Sword for 38 CI/);
     assert.match(router('inventory'), /empty/);
 });

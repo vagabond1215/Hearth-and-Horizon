@@ -1,3 +1,4 @@
+import { formatCurrencyBalance } from './data/currencyCatalog.js';
 import { getNation } from './data/nations.js';
 import { getOriginExperienceContent } from './data/playerExperienceContent.js';
 import { getStartingDisciplineKit } from './data/startingDisciplineKits.js';
@@ -141,7 +142,7 @@ export function describeCharacter(state) {
         `HP: ${player.resources.hp}/${combat.resources.maxHp}`,
         `MP: ${player.resources.mp}/${combat.resources.maxMp}`,
         `TP: ${player.resources.tp}/${combat.resources.maxTp}`,
-        `Gil: ${player.wallet.gil}`,
+        `Money: ${formatCurrencyBalance(player.wallet.gil)}`,
         `Location: ${state.location}`,
     ].join('\n');
 }

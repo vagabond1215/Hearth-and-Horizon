@@ -1,3 +1,4 @@
+import { formatCurrencyAmount, formatCurrencyBalance } from '../data/currencyCatalog.js';
 import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
 import { enrichEquipmentItem } from '../data/equipmentCatalog.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
@@ -25,13 +26,13 @@ export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') 
         return failure('shop.item-not-found', [
             `No matching item in ${catalog.name}: ${itemQuery || '<empty>'}`,
             'Available:',
-            ...catalog.items.map((entry) => `- ${entry.name}: ${entry.priceGil} gil`),
+            ...catalog.items.map((entry) => `- ${entry.name}: ${formatCurrencyAmount(entry.priceGil)}`),
         ].join('\n'), { shopPoiId: shopPoi.id, itemQuery });
     }
 
     const gil = state.player?.wallet?.gil ?? 0;
     if (gil < item.priceGil) {
-        return failure('shop.insufficient-funds', `Not enough gil. ${item.name} costs ${item.priceGil} gil; you have ${gil}.`, {
+        return failure('shop.insufficient-funds', `Not enough money. ${item.name} costs ${formatCurrencyAmount(item.priceGil)}; you have ${formatCurrencyAmount(gil)}.`, {
             shopPoiId: shopPoi.id,
             itemId: item.id,
             priceGil: item.priceGil,
@@ -69,8 +70,8 @@ export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') 
         },
         display: {
             text: [
-                `Bought ${item.name} for ${item.priceGil} gil from ${shopPoi.name}.`,
-                `Gil remaining: ${state.player.wallet.gil}`,
+                `Bought ${item.name} for ${formatCurrencyAmount(item.priceGil)} from ${shopPoi.name}.`,
+                `Money remaining: ${formatCurrencyBalance(state.player.wallet.gil)}`,
                 'Stored in Inventory.',
             ].join('\n'),
         },
@@ -133,8 +134,8 @@ export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
         },
         display: {
             text: [
-                `Sold ${removeResult.item.name}${removeResult.quantity > 1 ? ` x${removeResult.quantity}` : ''} for ${gilEarned} gil.`,
-                `Gil now: ${state.player.wallet.gil}`,
+                `Sold ${removeResult.item.name}${removeResult.quantity > 1 ? ` x${removeResult.quantity}` : ''} for ${formatCurrencyAmount(gilEarned)}.`,
+                `Money now: ${formatCurrencyBalance(state.player.wallet.gil)}`,
             ].join('\n'),
         },
     });

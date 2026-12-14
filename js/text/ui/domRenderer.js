@@ -1,3 +1,4 @@
+import { formatCurrencyAmount, formatCurrencyBalance, formatCurrencyBreakdown } from '../data/currencyCatalog.js';
 import {
     getCreatorSummary,
     getNationOptions,
@@ -343,7 +344,7 @@ function renderCharacterView(model, uiState = {}) {
         : '<p class="empty-note">No one has joined you on the road yet.</p>';
     return `
         <section class="panel primary-view character-view compact-view" aria-label="Character">
-            ${renderSectionToolbar('character', section, `<small class="compact-meta">Gear &amp; training · ${escapeHtml(preparation?.gil ?? 0)} gil</small>`)}
+            ${renderSectionToolbar('character', section, `<small class="compact-meta">Gear &amp; training · ${escapeHtml(formatCurrencyBalance(preparation?.gil ?? 0))}</small>`)}
             ${show('gear') ? `<div class="attribute-grid large-attributes">${model.character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Equipped</h2><small>${escapeHtml(preparation?.equipment?.length ?? 0)} items</small></div><div class="nearby-list">${equipped}</div></section>` : ''}
             ${show('inventory') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Carried</h2><small>${escapeHtml(preparation?.itemCount ?? 0)} items</small></div>${carried}</section>` : ''}
@@ -560,7 +561,7 @@ function renderCraftView(model, uiState = {}) {
         : '<p class="empty-note">No workshop process is available anywhere in this locality.</p>';
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
-            ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(board.walletGil)} gil on hand</small>`)}
+            ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletGil))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletGil))}</small>`)}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} known here</small></div>
                 ${production}
@@ -584,7 +585,7 @@ function renderProductionServiceCard(entry) {
             <p><strong>Use:</strong> ${escapeHtml(inputs || 'No carried materials required')}</p>
             <p><strong>Make:</strong> ${escapeHtml(outputs)}</p>
             <p><strong>Time:</strong> ${escapeHtml(formatDuration(entry.durationSeconds))} · ${escapeHtml(formatType(entry.proficiencyId))} ${escapeHtml(entry.proficiency)} → +${escapeHtml(entry.proficiencyGain)} practice</p>
-            <p class="muted">Typical value: ${escapeHtml(entry.inputSellGil)} → ${escapeHtml(entry.outputSellGil)} gil (${escapeHtml(delta)} gil; labor excluded)</p>
+            <p class="muted">Typical value: ${escapeHtml(entry.inputSellGil)} → ${escapeHtml(formatCurrencyAmount(entry.outputSellGil))} (${escapeHtml(delta)} CI; labor excluded)</p>
             ${blockers}
             ${serviceActionButton(entry.action)}
         </article>
@@ -607,7 +608,7 @@ function renderTradeServices(trade) {
 
     const buy = trade.buyOffers.slice(0, 8).map((offer) => `
         <article class="nearby-card">
-            <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(offer.priceGil)} gil</small></div>
+            <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(formatCurrencyAmount(offer.priceGil))}</small></div>
             ${offer.blocker ? `<p class="opportunity-blockers">${escapeHtml(offer.blocker)}</p>` : ''}
             ${serviceActionButton(offer.action)}
         </article>
@@ -615,7 +616,7 @@ function renderTradeServices(trade) {
     const sell = trade.sellOffers.slice(0, 8).map((offer) => `
         <article class="nearby-card">
             <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(offer.quantity)} carried</small></div>
-            <p>${escapeHtml(offer.unitPriceGil)} gil each · ${escapeHtml(offer.stackPriceGil)} gil for the carried stack</p>
+            <p>${escapeHtml(formatCurrencyAmount(offer.unitPriceGil))} each · ${escapeHtml(formatCurrencyAmount(offer.stackPriceGil))} for the carried stack</p>
             ${serviceActionButton(offer.action)}
         </article>
     `).join('') || '<p class="empty-note">You are carrying nothing this merchant will buy.</p>';
