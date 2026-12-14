@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    22
-Data:          93
+Data:          94
 Benchmark:     3
 ```
 
@@ -89,3 +89,7 @@ Exact Data92 `65c1b37e888470554c6dbbf9a567977cc6effcfe` Check49348534965 job1518
 Next: refresh exact main/CI, correct M1 regressions only; then M2 staple/wage/lodging calibration and resume existing T3 iron and downstream gear dependencies. No maturity promotion.
 
 M1 stabilization: exact d64b2df Check49361114146 job151908158385 repository audit PASS, 974/983 tests PASS, nine stale assertions failed (six old Game State21 assertions, two version assertions in one historical gate, one item schema5 assertion, one lower-case Coin text expectation). All new wallet/reference guard tests passed. Corrected these exact expectations, no monetary behavior change. Exact successor validation pending.
+
+## M2 first staple and purchasing-power calibration (Data94)
+
+Exact Data93 3f4a1641 Check49361454648 PASS983/983, R1 PASS, R2 known Barkboar loss plus DEV1 assisted visible victory stop; other steps PASS incl natural wire16. User directs currency focus and incidental unused legacy cleanup. [M2 monetary calibration](M2_STAPLE_CURRENCY_CALIBRATION.md) records 12 live price pairs, existing source cap/regen and four actual recipe batches, daily budget and 8h theoretical earning bounds. Runtime `bb1c7c44621c4e34ee0dbb41970afd035e70379a`, no schema or content expansion; exact validation pending. Next reconcile Data94, then bounded service fee/wage/cash-source authority review and household/lodging feasibility, no new paid mechanics or broad FFXI cleanup. No maturity promotion.

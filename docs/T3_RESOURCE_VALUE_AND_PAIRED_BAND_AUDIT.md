@@ -121,3 +121,7 @@ Source, production and metallurgy chain inventories retain 143/252/54 records; 1
 ## Canonical Coin implementation (Data93)
 
 M1 Game State22/Data93 replaces the inherited seven-field wallet with `wallet.coin` only; live item value/price/quote/wage/reward fields use Coin names; scheduled transport uses currencyId `coin`. Numeric values and purchasing power unchanged. Non-negative safe integer validation and pure credit/debit preflight prevent unsafe wallet arithmetic. Old current-schema saves are intentionally incompatible under the established pre-alpha contract; no migration or duplicate balance. Item schema6, commodity trade catalog3, shop catalog10, route catalog11. Historical legacy data remains archived and the active runtime reference guard excludes only the explicit legacy reference data file. No new recipes, stocks, coins as physical items, bank or treasury mechanics. Check pending after current version documentation correction. All earlier quote amounts and source/recipe inventories unchanged. Monetary terminology in historical checkpoints is historical, not current schema.
+
+## Staple monetary calibration (Data94)
+
+[M2 evidence](M2_STAPLE_CURRENCY_CALIBRATION.md) adds12 live staple quotes, now80 ledger records29 live/51 E0. Coin column labels replace inherited monetary terms. Existing metal/fuel quotes unchanged. No new stock or recipes; no skill band change. Currency priority continues through service/wage/cash-source review before iron/gear economics.

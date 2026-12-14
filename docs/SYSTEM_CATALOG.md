@@ -24,7 +24,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    22
-Data:          93
+Data:          94
 Benchmark:     3
 ```
 
@@ -465,3 +465,7 @@ Data 87: [T2d](T2D_INTRODUCTORY_COPPER_RECYCLING.md) classifies four existing op
 ## Current monetary ownership (Data93 / Game State22)
 
 One persisted `wallet.coin` non-negative safe integer; no separate denomination or inherited reward currency balances. Common item schema6 uses `valueCoin`; quotes `npcPurchaseCoin`/`npcSaleCoin`, shop prices `priceCoin`, rewards `coin`, fare currencyId `coin`, cultivation wage `wageCoin`. Coin/Finger display unchanged; `walletEngine` pure debit/credit preflight. Current validation pending; historical source files are not a second live currency authority. [Monetary authority](MONETARY_SYSTEM.md).
+
+## Staple purchasing power (Data94)
+
+[Monetary calibration](M2_STAPLE_CURRENCY_CALIBRATION.md) adds 12 existing commodity quotes. Current wallet schema22, safe integer authority, no new saved state or content. Wage/lodging and banking remain design targets, not paid systems.

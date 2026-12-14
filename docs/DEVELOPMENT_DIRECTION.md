@@ -597,3 +597,7 @@ If the answer to several is no, redesign or defer it.
 
 
 **Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).
+
+## Current monetary calibration (Data94)
+
+Canonical Coin wallet validated at Data93; [M2 staple evidence](M2_STAPLE_CURRENCY_CALIBRATION.md) sets existing bread10, water8, ration20 and grain/meal quote anchors. Wage, service fees, household and lodging feasibility remain calibration work. Historical currency-only reference entries pruned as encountered; no broad legacy purge. No physical currency or automatic class wage.
