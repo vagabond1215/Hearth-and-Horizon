@@ -45,3 +45,7 @@ One explicit Smithing/Copper grade 3 wire-drawing classification, fixed capabili
 ## Exact hosted implementation evidence (7f26677)
 
 Check 49216419788 (job 151407790428): audit PASS, 970/971 tests; both T2e focused tests PASS, both T2d tests PASS. Sole failure tests/pipeline.test.js:24 (88 !== 87 stale expectation); census/benchmark/sample skipped. R1 49216419763 PASS. R2 49216419750 job 151407790370: natural wire route PASS, 69 actions, Market Ring General Goods sale 22 gil, wallet 3→25, remaining wire 1 after reopen, no developer interventions, artifact 16718624976 (metadata and report log inspected; ZIP/screenshots not independently opened). All retained journeys except natural hunt PASS. E2 and scripted E3 for recorded route; not E4. Closeout remains ACTIVE until stale fixture fixed and exact validation reconciled. T3 design directive recorded separately; no runtime change in design pass.
+
+## Fixture correction and retained evidence
+
+Exact documentation-only head 0179d41 Check 49221127022 job 151422778585 again 970/971, same stale Data 87 assertion; R1 49221127032 PASS; R2 49221126993 job 151422778431 FAIL solely Thornwall observed-blocker step, all retained assisted and natural trade/copper/wire steps PASS, wire artifact 16721625319 (step/artifact metadata only). Corrected both Data 87 assertions (VERSION.data and describeVersion) in tests/pipeline.test.js. No runtime/Data change. Exact post-correction Check and census/benchmark/sample pending; T2e still ACTIVE for closeout.

@@ -87,6 +87,10 @@ Five explicit existing recipe classifications and eight POI facility installatio
 
 T2e implementation checkpoint (Data 88): explicit grade 3 wire-drawing classification and Selka studio capability; recipe and runtime authorities unchanged, focused and separate natural browser tests authored. Exact execution pending; see [T2e ledger](T2E_COPPER_WIRE_TRADE.md).
 
+## T3 source audit (2026-12-14)
+
+See [craft/resource inventory and formula audit](T3_CRAFT_RESOURCE_AUDIT.md): 252 source-defined production records, 143 gathering sources, candidate bands for 251 recipes and all sources, ordinary coverage gaps and explicit 100–200 advanced blockers. Not runtime classification. Next review actual source/sink and owner-specific bands, start with metallurgy.
+
 ## User-directed learning-band design (2026-12-14)
 
 See [T3 material and technique mastery bands](T3_MATERIAL_TECHNIQUE_MASTERY_BANDS.md). Current fixed integer recipe gain is transitional; future mastery requires hard material/method gates, bounded fractional learning with a gentle start and steep drop near the ceiling, nonuniform overlapping material bands and explicit reachable handoffs. Facility and learning axes remain independent. Gold can be easier than an alloy. No T3 runtime in this design pass.

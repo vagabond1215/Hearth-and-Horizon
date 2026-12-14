@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Inspected exact runtime/harness `7f266771bdebc587ae0afd69cda83354a4d1194e`: Check 49216419788 FAIL 970/971 solely stale Data 87 assertion, R1 49216419763 PASS, R2 49216419750 FAIL retained Thornwall natural hunt only; T2e natural wire PASS. No open PR. Design-only T3 learning-band directive recorded; no runtime change.
+Inspected exact prior documentation head `0179d417561fbc865d0b336bf137b6a3564157eb`: Check 49221127022 FAIL 970/971 stale Data 87, R1 49221127032 PASS, R2 49221126993 FAIL only Thornwall observed-blocker step; natural wire PASS. No open PR. This checkpoint adds source-derived T3 design inventory and corrects stale test assertions to actual Data 88. Exact successor hosted validation pending.
 
 ```text
 Product:       0.1.4-prealpha
@@ -36,6 +36,9 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Completed this pass
 
+- User-directed [T3 craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md): 252 distinct production definitions (20 T2 classified, 232 not), 143 gathering-source definitions; candidate owner and band for 251 recipes, one Cloudsilver ownership/band review; all gathering sources have candidate band. Per-ID CSVs with current authoritative source fields, proposed owner/method and candidate ordinary entry/cap. Numeric gap analysis; only Smithing/Smelting provisionally spans 0–100, other occupations missing upper ranges; all 100–200 exceptional progression requires actual content/technique verification. Source-level inspection and V8 numerical exploration only, not executable repository census or runtime test. Proposed fixed-point logarithmic learning, independent performance saturation and Grandmaster speed/waste/yield/quality guards. No runtime or Data change.
+- Exact prior Check failure reconfirmed 970/971; corrected both Data 87 expectations in tests/pipeline.test.js (VERSION.data and describeVersion). Local git DNS retry failed; no local tests. R1 PASS and retained R2 steps including natural wire PASS (artifact 16721625319 metadata, not ZIP), only Thornwall observed-blocker step FAIL. Exact successor validation pending. T2e remains ACTIVE until Check/census/benchmark reconciliation.
+
 - User-approved 0–200 occupational framework supersedes 125 and intermediate Journeyman milestone: nominal 50/100/175, flexible exam windows 40–60/90–110/165–185 without global skill locks, optional accomplishment-based Mythic distinction. [Grandmaster craftsmanship](T3_GRANDMASTER_CRAFTSMANSHIP.md) records user-directed ordinary resource/method cap <=100, exceptional/magical coverage 100–200, comprehensive Grandmaster competence and proposed distinct waste/time/yield/quality and advanced/relic technique benefits, no cross-trade magic grant. Full coverage applies universally. Benefit magnitudes, exact exams, relic rules and advanced content remain unselected; no runtime or version changes. Inspected prior exact doc head cf164fe Check 49219229450 FAIL, R1 49219229583 PASS, R2 49219229389 FAIL (conclusions only). T2e fixture repair remains next.
 
 - User-directed [T3 occupational qualifications](T3_OCCUPATIONAL_QUALIFICATIONS.md): common 0–125 scale, Master 100, Grandmaster 125, accepted apprenticeship, practical Journeyman exam 25–40 (target 33), second training transition 55–75 (target 66), trade-specific guild registration and customer minimum rank. Apply shared rules and complete reachable resource/method learning coverage to every trade. Proposed second assessment retains Journeyman title until 100; upper-edge learning gates, prior-learning route and Master/Grandmaster assessment details require selection. Static guild services, existing training and commitment eligibility/provenance inspected, not implemented. No runtime/version changes. Exact prior documentation head 25932ab Check 49218192487 FAIL, R1 49218192361 PASS, R2 49218192370 FAIL (conclusions only). No open PR; T2e stale fixture remains next.
@@ -66,7 +69,7 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Next bounded action
 
-Finish T2e validation only: inspect tests/pipeline.test.js:24 and correct the stale Data 87 assertion to actual 88; no runtime change. Verify exact-head Check/full tests/census/benchmark/sample, R1 and R2 (natural hunt failure retained if same cause), then close T2e with observed E2 and E3 evidence. No new tranche or T3 implementation. Future T3 must follow [material and technique mastery bands](T3_MATERIAL_TECHNIQUE_MASTERY_BANDS.md) and [occupational qualifications](T3_OCCUPATIONAL_QUALIFICATIONS.md) and [Grandmaster craftsmanship](T3_GRANDMASTER_CRAFTSMANSHIP.md) upon explicit selection.
+Verify exact successor Check/full tests/census/benchmark/sample and retained R1/R2 after stale Data 88 fixture correction. If demonstrated fixture issues remain, repair only those and reconcile T2e E2/E3 closeout; no maturity promotion. Then, upon continuation of user-directed craft audit, start the first line-by-line metallurgy source/sink, material-family and venue/technique review from [T3 craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md), using the per-ID inventories, 0–200 and ordinary <=100 requirements. No blanket T3 runtime conversion, no invented exceptional content. Audit wildlife/recovery, cultivation, projects and other families in bounded follow-ups.
 
 ## Continuity and durable design
 

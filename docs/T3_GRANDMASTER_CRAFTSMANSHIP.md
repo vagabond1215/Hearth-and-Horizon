@@ -50,3 +50,7 @@ Full progression coverage and practical exam/Grandmaster breadth evidence per oc
 ## Future bounded implementation and evidence
 
 After T2 closeout and explicit T3 selection, audit live production, acquisition, recovery, cultivation, projects, trade/commission, provenance, learning and facilities; author canonical skill/credential/method/resource classification and version contract. Select one pilot rather than all trades. Verify ordinary caps <=100, exact clamp at 100, zero gain on capped work at 100–200, independent exceptional/magical bands through 200, no transfer/recycling/batch bypass, legitimate late qualification without forced reset, representative breadth and actual Grandmaster capability gates, correct resource/time/quality/yield behavior, deterministic save/reopen and no duplication, ordinary market and rank-scoped commissions, independence of enchantment and physical craftsmanship. Test economic/material conservation with scrap and repeated production. No implementation or maturity promotion in this design pass.
+
+## Formula and coverage audit
+
+See [craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md) for source-derived inventories, candidate fixed-point learning, independent performance saturation, optional Grandmaster method duration, material conservation and quality experiments. Numbers are proposals, not runtime contracts. Actual exceptional material/method coverage through 200 remains a blocker.
