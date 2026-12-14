@@ -272,3 +272,7 @@ Before a new content pack is accepted, ask:
 7. Can the content be validated automatically and migrated through stable IDs?
 
 If the answer to several of these is no, the content is not ready to become canonical.
+
+## Monetary system authority (2026-12-14)
+
+[Monetary system](MONETARY_SYSTEM.md) selects Cold Iron (3g) as integer accounting unit, Brass5, Silver50, Rose Gold500, Gold Finger50000 and Mythril Crown12500000 CI. Commoners principally use Iron/Brass, established tradespeople Brass/Silver, upper class Silver/Rose Gold, Gold for major business/property/government, Mythril for bank/treasury reserves. No class locks; resource value independent of denomination, coin minting and physical/banking mechanics deferred. Data91 introduces denomination authority and scoped player-facing display, provisional 1:1 numeric interpretation of existing Gil amounts with no new balance/schema. Full legacy field and term removal, staple/wage calibration and resource chain continuation remain bounded follow-ups. No recipe expansion or maturity promotion.

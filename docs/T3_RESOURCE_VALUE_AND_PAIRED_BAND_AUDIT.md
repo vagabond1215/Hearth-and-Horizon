@@ -109,3 +109,7 @@ All eight batches add gross value versus selling inputs, before labor and actual
 ### Closeout
 
 Source, production and metallurgy chain inventories retain 143/252/54 records; 14 candidate method records unchanged. New value ledger 68 records, 17 active. Checked unique IDs and column widths. Runtime Check PASS 975/975, three new focused catalog/recipe tests; these are not new natural tin/lead or alloy E3 journeys. Data90, product/package0.1.4-prealpha, Account Save5, Game State21, Benchmark3. First Playable NOT ACCEPTED. Next: exact successor CI reconciliation, then existing iron/steel/flux and iron hardware, followed by connected wood/fiber/adhesive and manufactured starter equipment pricing with a scoped canonical quote and actual sale test. Precious metals and remaining timber trades follow; preserve paired-band review. Recipe expansion remains deferred.
+
+## Monetary foundation priority (Data 91)
+
+[Monetary system](MONETARY_SYSTEM.md) supersedes Gil as the intended unit; existing numeric quote amounts retain provisional 1:1 CI interpretation, no repricing or stock changes. Cold Iron3g=1, Brass5, Silver50, Rose Gold500, Gold Finger50000, Mythril Crown12500000. Complete bounded currency field/term cleanup and staple wage/lodging calibration before resuming iron/steel/flux/hardware, then linked gear inputs. Current live quote inventory remains68/17, other candidates51. Source/recipe/band inventory unchanged.

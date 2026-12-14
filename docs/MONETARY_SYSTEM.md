@@ -1,0 +1,44 @@
+# Monetary system and economic scale
+
+User-selected monetary hierarchy, 2026-12-14. This document is the forward design authority for ordinary money in Hearth & Horizon, subordinate to the product maturity gates in ROADMAP.md. The six denominations and the 3 g Cold Iron standard are selected; all other mass, alloy, wage, price, property and implementation proposals remain calibration candidates unless explicitly implemented. Do not introduce a second circulating currency balance merely for denominations.
+
+## Denominations and circulation
+
+| Denomination | Exact Cold Iron units (CI) | Conversion from preceding | Physical form | Principal circulation |
+|---|---:|---:|---|---|
+| Cold Iron | 1 | base | 3 g coin | everyday necessities, small purchases |
+| Brass | 5 | 5 Cold Iron | coin | commoners, working households, daily wages |
+| Silver | 50 | 10 Brass | coin | established tradespeople, middle class, rent and tools |
+| Rose Gold | 500 | 10 Silver | coin | upper class, prosperous merchants, savings and luxuries |
+| Gold Finger | 50000 | 100 Rose Gold | certified bullion tab/finger | large purchases, industry, banks and government |
+| Mythril Crown | 12500000 | 250 Gold Fingers | treasury/reserve issue; form provisional | institutional reserves, banks and treasuries |
+
+**1 Brass = 5 Cold Iron**, never the reverse. One Gold Finger represents 50,000 CI; one Mythril Crown represents 12,500,000 CI. Preserve these exact ratios, including 250:1 reserve conversion (review only if user directs). Social circulation follows economic circumstances, not occupation or rank locks. A laborer may accumulate Silver or Rose Gold; a Grandmaster may buy bread in Brass. Gold is not a routine adventurer reward, Mythril not ordinary tender carried by NPCs. Names Gold Finger and Mythril Crown are working labels; bullion shape and reserve security remain to be designed.
+
+## Monetary metal identity
+
+Cold Iron is the base coin, mass3g; do not silently equate it with ordinary forge iron or assign unapproved supernatural properties. Other masses and purity are not fixed. Brass, silver, rose gold and gold serve different monetary niches and retain craft uses; copper, bronze, electrum and platinum remain tradecraft metals rather than circulating denominations. Mythril and Lodestone remain distinct; Lodestone's approved receptive/conductive physical profile is unchanged. Do not introduce new resource IDs/recipes merely to satisfy coin names.
+
+For a purely illustrative bullion equivalence, if 3g Cold Iron =1 CI and provisional per-mass metal value ratios relative to Cold Iron were brass3.4, silver40, rose gold~301, pure gold400, equal-face intrinsic weights would be brass~4.4g, silver3.75g, rose gold~5g, gold finger375g (~19.4 cubic cm if gold density19.3g/cm3). These are design sensitivity examples, **not** canonical resource prices, physical specifications, real market quotes, or assertions that Cold Iron equals generic iron. Gold Finger is substantially more than a circulating coin at 100:1; its final mass, purity and legal backing need selection. Mythril rarity, density and refinement not yet established; no intrinsic weight estimate is approved. Minted value, authorized issue, metal content, security/assay and raw-material opportunity cost are separate. No unrestricted minting, coin melting or arbitrary money creation. A future coin conversion must conserve metal and prevent purchase/melt/remint arbitrage; regulated minting and recycling not implemented.
+
+## Accounting and purchasing power
+
+One underlying integer amount in CI. Prefer safe integer operations and explicit currency authority; no floating-point currency fractions, duplicate balance, automatic physical change inventory or new minted items. Presentation decomposes into descending denominations exactly, not proof of physical coin holdings. Future purse, bank deposits, business funds and treasuries are separate *account owners*, not independently convertible duplicate representations of the same balance. Physical change availability, coin weight, bank deposits/clearing, regional acceptance, minting and counterfeiting are deferred mechanics. Do not assume real-world time wage or automatic wage by rank.
+
+Provisional translation **1 existing Gil amount = 1 CI** preserves numeric amounts while calibrating; not a final price approval. The existing `wallet.gil`, `priceGil`, `valueGil`, NPC quote and reward fields are temporarily retained; no second wallet key. Existing six inherited reward fields remain in current schema until an explicit bounded audit/removal; do not add world content using them. Historical legacy sources preserved. Final canonical wallet/transaction/price fields should use CI names and safe integer constraints, after full read/write/validation/reward, UI and browser fixture audit. Pre-alpha no old-save compatibility promise: bump Game State only on actual schema change; no blind destructive migration. Data91 implements denomination catalog plus selected wallet/trade presentation, not complete removal of all legacy visible terms.
+
+### Staple and labor calibration (E0)
+
+Bread5–10 CI, vegetables1–3, simple meal10–15, travel ration15–25, common lodging20–30, private room50–100, fine meal50–150. A laborer's daily wage30–50 CI, farmhand35–60, apprentice25–50 (training, board and obligations may differ), experienced labor50–90, Journeyman75–150, Master150–300, Grandmaster specialist300–750. These are candidate net wage scales for a full fictional working day, not guaranteed income or self-employed gross receipts. Review actual work duration, yield, resource regeneration, travel, provisioning and access; avoid counting each quick production job as a day's wage. Rank creates credibility/opportunity, not a guaranteed multiplier. An ordinary worker at50 CI/day would require 1000 gross working days for a Gold Finger, 250000 for a Mythril Crown.
+
+### Tools, property and institutional transactions (E0)
+
+Basic field knife75–125 CI, mining pick100–175, bronze sword125–200, work clothing75–150, quality professional tool250–750, toolset500–1500, fine clothes500–2000, exceptional equipment2500–15000, extraordinary commission25000–150000. Goat/sheep1–3 Rose Gold, riding horse6–12, wagon10–25, modest cottage20–60, established home50–150 Rose Gold; equipped workshop1–3 Gold Fingers, warehouse2–8, foundry10–40, mine20–100, major public works100–500. These values are proposals, not new stock/rewards/housing contracts. Neither gold nor mythril belongs in routine combat loot or small sales.
+
+### Existing reference translation (not final retail or availability)
+
+Bread10–12 old units = 2 Brass, up to 2 Iron; ration20=4 Brass; copper ore10=2 Brass; copper ingot28=5 Brass+3 Iron; tin ingot40=8 Brass; bronze58=1 Silver+1 Brass+3 Iron; brass ingot62=1 Silver+2 Brass+2 Iron; field knife72=1 Silver+4 Brass+2 Iron; prospector pick104=2 Silver+4 Iron; copper commission36=7 Brass+1 Iron. Gold Finger and Mythril are not automatic denomination-specific rewards. Resource prices from rarity, stock/regeneration, access, use, labor and real output quantities, not tier or minted coin value. No automatic wholesale price multipliers. Previous Data90 prices retain numbers; known gear input/output inconsistencies remain. Audit bread recipe and ingredient quantities, actual availability and wage anchors before adjusting staple prices or cash reward scale. Bread current offers10–12, candidate target5–10; this is a discrepancy to review, not an automatic discount. No new recipes.
+
+## Implementation sequence
+
+M0 Data91: immutable six-denomination authority in `js/text/data/currencyCatalog.js`, exact greedy presentation, CI total and readable decomposition in character/craft wallets, sidebar, stats and merchant display/command messages, trade requirement blocker. Existing transaction, save, price and reward arithmetic unchanged; no physical money created. Tests cover ratios/3g, boundary conservation and display nonmutation. Local DNS unavailable, hosted checks only. M1: audit all live legacy terms/read-write references, complete original monetary naming across reward/commitment/item/project/service/command and UI surfaces, replace canonical wallet with single safe integer Cold Iron balance, explicitly remove unused inherited currency fields after tracing; bump Game State and Data where appropriate; update all save/validation fixtures and ordinary buy/sell/reward/save journeys. M2: staple/wage/lodging calibration against actual authored sources and food yields, then resume iron/steel/flux/hardware and connected wood/textile/adhesive/gear economics, then precious materials and remaining occupations. Keep stock/availability independent. Banking, industry capital, minting, physical denomination inventory, new resource/recipe expansion and dynamic markets deferred. First Playable NOT ACCEPTED.

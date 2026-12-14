@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          90
+Data:          91
 Benchmark:     3
 ```
 
@@ -71,3 +71,8 @@ T3 pass B first Data89 Check 49226804401: audit passed, 970/972 tests; corrected
 
 
 T3 pass C existing alloy/fuel quote tranche implemented at a2cb63588e674358c45265bf425c1d6fc78c08f8, starting exact a883c4e Check972/972 and natural copper wire16 PASS, retained Barkboar loss only. [Pass C audit](T3_RESOURCE_VALUE_AND_PAIRED_BAND_AUDIT.md#pass-c-existing-alloy-resource-and-fuel-pricing-data-90): 12 new active quote pairs, 17 total, value ledger68; calamine22–55 / brass26–60 and pewter8–26/solder6–22 E0. Runtime Check49314688493 PASS975/975 including three focused tests; R1/R2 exact runtime pending at inspection. No new stock, recipes, live skill or persisted fields. 13 downstream operation cost records expose crafted starter equipment template value0 and inconsistent actual shop offers; leave existing gear prices pending coherent input/finished chain review. Next exact CI, then iron/steel/flux/hardware and connected wood/fiber/adhesive/gear, precious metals afterward. No recipe expansion; no maturity promotion.
+
+
+## User-directed monetary foundation M0 (Data91)
+
+Exact Data90 `006347f755b74d212c700d73755271c3d00cc237` Check49315286949 job151743513439 PASS975/975 audit/census/benchmark/sample; R1 49315286886 PASS; R2 49315286865 job151743677828 known Barkboar loss only, natural wire16 PASS. User selects [monetary system](MONETARY_SYSTEM.md) above iron/alloy continuation. Runtime `2f1bf58d997bd543f9442f49fe49f4951d7ec3c6`: immutable denominations, display-only decomposition, character/craft/sidebar/stats and trade labels, no wallet/schema/repricing. Initial Check49346090289/R1 49346090096/R2 49346090171 in progress at inspection. Correct two additional browser text expectations in successor. Next exact-head CI then M1 legacy monetary field/term audit and clean canonical wallet; M2 staple/wage/lodging calibration, then paused existing iron/steel/flux/hardware and downstream input/gear valuation. Do not add banking, new coins as physical items, mint recipes, stock, occupations or content to fill gaps. No First Playable acceptance.
