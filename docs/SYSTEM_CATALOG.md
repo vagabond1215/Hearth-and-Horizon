@@ -23,8 +23,8 @@ No system is marked `balanced` merely because tests are green.
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    21
-Data:          87
+Game State:    22
+Data:          93
 Benchmark:     3
 ```
 
@@ -285,7 +285,7 @@ Promoted aggregate versions include `productionCatalog 0.15.0`, `productionItems
 | Persistent projects | playable | Materials + labor + exactly-once completion. |
 | Semantic events | integrated | Persisted typed observation history. |
 | ActionResult | integrated | Canonical structured result contract. |
-| Current-schema persistence | playable | Account Save 5 / Game State 21; strict pre-alpha current-schema-only. Active-battle attention, loadout/kata state, affinity-owned player progression, and outstanding combat fields persist when present. |
+| Current-schema persistence | playable | Account Save 5 / Game State 22; strict pre-alpha current-schema-only. Active-battle attention, loadout/kata state, affinity-owned player progression, and outstanding combat fields persist when present. |
 | Raw current-state gate | integrated | Required authority validates before normalization. |
 | NPC/enemy projections | integrated | Rebuilt from canonical authority; not serialized authority. |
 | Command presentation log | integrated | Session-only. |
@@ -377,7 +377,7 @@ spellSchools / capabilities / abilities / companions
 | Equipment/tool context | playable B3 foundation | Gear/tools constrain real capability. Active-combat equipment changes now use timed atomic loadout transitions with directional stow/draw/ready handling, cooldown preservation, root/battle coherence, and hostile-pressure armor locks. Named presets and partial stowed/not-ready state remain deferred. |
 | Combat 2.0 | playable / 0.9.300 complete | Unified resolution, hostile attention, loadout transitions, cadence/ranged/kata, affinity substitutions, elemental control/ring geometry, persistent fields, arc propagation, and all five current executable martial techniques share canonical authorities. The maturity reassessment closes 0.9.300 with no Packet 9; engagement/LOS/flee, passive reactions, stale-placeholder cleanup, and remaining semantic breadth are deferred depth. |
 | Combat field engine | playable / P6 foundation | Versioned battle-local fields persist center/source snapshots and fictional-time pulse deadlines. Current authored proof is Umbral Well only; general zones, moving/friendly fields, and player ground targets are deferred. |
-| Active-battle persistence | integrated / Game State 21 | Encounter authority survives save/load, including required active field state; RNG remains transient. |
+| Active-battle persistence | integrated / Game State 22 | Encounter authority survives save/load, including required active field state; RNG remains transient. |
 | Campaign recovery | playable | Field/defeat/safe-settlement recovery. |
 | Persistent companions | playable | NPC-backed recruitment/travel/combat continuity. |
 | Companion pack ownership | integrated | Current companion catalog resolves through Pack v2 without copy authority. |
@@ -461,3 +461,7 @@ First Playable is not accepted. R1 browser/runtime baseline is selected, not sta
 ## T2d introductory copper and recycling
 
 Data 87: [T2d](T2D_INTRODUCTORY_COPPER_RECYCLING.md) classifies four existing operations and explicit metal recovery at three existing facilities. Canonical facility access and existing lossy ratios retained. Exact validation pending.
+
+## Current monetary ownership (Data93 / Game State22)
+
+One persisted `wallet.coin` non-negative safe integer; no separate denomination or inherited reward currency balances. Common item schema6 uses `valueCoin`; quotes `npcPurchaseCoin`/`npcSaleCoin`, shop prices `priceCoin`, rewards `coin`, fare currencyId `coin`, cultivation wage `wageCoin`. Coin/Finger display unchanged; `walletEngine` pure debit/credit preflight. Current validation pending; historical source files are not a second live currency authority. [Monetary authority](MONETARY_SYSTEM.md).

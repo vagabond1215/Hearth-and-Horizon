@@ -116,3 +116,8 @@ Source, production and metallurgy chain inventories retain 143/252/54 records; 1
 
 
 **Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).
+
+
+## Canonical Coin implementation (Data93)
+
+M1 Game State22/Data93 replaces the inherited seven-field wallet with `wallet.coin` only; live item value/price/quote/wage/reward fields use Coin names; scheduled transport uses currencyId `coin`. Numeric values and purchasing power unchanged. Non-negative safe integer validation and pure credit/debit preflight prevent unsafe wallet arithmetic. Old current-schema saves are intentionally incompatible under the established pre-alpha contract; no migration or duplicate balance. Item schema6, commodity trade catalog3, shop catalog10, route catalog11. Historical legacy data remains archived and the active runtime reference guard excludes only the explicit legacy reference data file. No new recipes, stocks, coins as physical items, bank or treasury mechanics. Check pending after current version documentation correction. All earlier quote amounts and source/recipe inventories unchanged. Monetary terminology in historical checkpoints is historical, not current schema.

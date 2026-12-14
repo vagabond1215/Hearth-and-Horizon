@@ -6,8 +6,8 @@
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    21
-Data:          92
+Game State:    22
+Data:          93
 Benchmark:     3
 ```
 
@@ -82,3 +82,8 @@ Exact Data90 `006347f755b74d212c700d73755271c3d00cc237` Check49315286949 job1517
 
 **Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).
 Starting exact 75944316 Check49346544879 PASS978/978, R1 PASS, R2 known Barkboar loss only and natural wire sale16 PASS. Runtime `8af9ae304ea5a4acd97ba787839c66318ee0e99e`, new threshold tests and adjusted browser text assertions; exact successor CI pending. Next M1 complete monetary field/term audit, then M2 and paused T3 valuation. No new recipes or save shape changes.
+
+## M1 canonical monetary schema (Data93 / Game State22)
+
+Exact Data92 `65c1b37e888470554c6dbbf9a567977cc6effcfe` Check49348534965 job151863047941 PASS979/979, R1 PASS, R2 sole natural Barkboar loss; natural copper wire16 PASS. Connector search incomplete, local checkout DNS-blocked. Hosted read-only audit `874b43d5760b0da598d3491f2cd5dbbe46d7d602` Check49359211448 job151901314856 PASS980/980, 503 files scanned/101 with references. Secondary fields in canonical constants/persistence tests and archival sources only. Actual migration `fb2d772c9eb770e83ec4be15f7f1c56d5e4db71f` initially failed repository audit49360716121 job151906753937 solely six stale Game State22 docs; tests skipped. Corrected current contract docs in successor. M1 Game State22/Data93 replaces the inherited seven-field wallet with `wallet.coin` only; live item value/price/quote/wage/reward fields use Coin names; scheduled transport uses currencyId `coin`. Numeric values and purchasing power unchanged. Non-negative safe integer validation and pure credit/debit preflight prevent unsafe wallet arithmetic. Old current-schema saves are intentionally incompatible under the established pre-alpha contract; no migration or duplicate balance. Item schema6, commodity trade catalog3, shop catalog10, route catalog11. Historical legacy data remains archived and the active runtime reference guard excludes only the explicit legacy reference data file. No new recipes, stocks, coins as physical items, bank or treasury mechanics. Check pending after current version documentation correction.
+Next: refresh exact main/CI, correct M1 regressions only; then M2 staple/wage/lodging calibration and resume existing T3 iron and downstream gear dependencies. No maturity promotion.
