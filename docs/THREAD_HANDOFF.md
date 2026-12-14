@@ -4,14 +4,14 @@
 
 ## Checkpoint
 
-Inspected documentation-only main `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Check 49214825867 PASS, R1 49214825925 PASS, R2 49214825919 in progress. Last fully validated implementation/harness `13747cb`; runtime changes last made on `9c1c13e`. No open PR. T2e selected, no runtime or version change.
+Inspected parent `b275172e69df7226b71d6c3037bb69f8c76223bd`: Check 49215195088 PASS, R1 49215195084 PASS, R2 49215195061 FAIL solely retained Thornwall natural hunt; ordinary Brasshaven, T2a trade and T2b/c/d QA PASS. No open PR. T2e Data 88 implementation checkpoint follows; exact-head hosted validation pending.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          87
+Data:          88
 Benchmark:     3
 ```
 
@@ -19,11 +19,11 @@ First Playable NOT ACCEPTED.
 
 ## Current assignment
 
-**T2d COMPLETE (bounded engineering: E2 + QA-assisted browser); T2e ACTIVE, selected work order, implementation not started.** [Copper wire and ordinary trade](T2E_COPPER_WIRE_TRADE.md). T1 and T2a/b/c retained. No maturity promotion, no mastery, Builder or combat pilot.
+**T2d COMPLETE (bounded engineering: E2 + QA-assisted browser); T2e ACTIVE, implementation and browser harness authored, exact execution pending.** [Copper wire and ordinary trade](T2E_COPPER_WIRE_TRADE.md). T1 and T2a/b/c retained. No maturity promotion, no mastery, Builder or combat pilot.
 
 ## Validation
 
-Selection pass: exact documentation head `ab0ffe9` Check/R1 PASS, R2 in progress. Targeted static catalog/authority review only; no T2e executable validation. Local DNS blocker from prior pass not retested. No new code or data changes.
+T2e implementation pass: local git ls-remote retried, DNS still fails (Could not resolve host: github.com). No local executable tests/browser; V8 syntax-only screening of both browser scripts and new focused test passed. Exact hosted Check/R1/R2 pending. Parent exact R2 job 151403905966 verified all steps except retained natural hunt pass.
 
 Exact `13747cbc6a10030956edbfdc84ef62aa254e03ae`:
 - [Check 49207446292](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446292), job 151379046262: audit, all 969/969 tests, census, benchmark and sample PASS. Mechanics-scale NOT READY diagnostic retained. Both named T2d tests passed: independent facility capabilities and existing proficiency owners; two separately smelted/salvaged lots with nested ancestry and active-work reopen.
@@ -36,6 +36,8 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Completed this pass
 
+- Data 88: one existing wire operation classified Smithing/Copper, grade 3 and explicit fixed Wire drawing at Selka's grade 4 studio only. Catalog revision 6. No recipe, time, proficiency, item, tool, runtime authority, price or save change. Added focused E2 tests for actual entry, independent grade/capability, skill/material refusal, nested provenance, active-work reopen, actual merchant sale and persistence; updated T2d deferred recipe assertion. Separate ordinary `npm run browser:brasshaven:wire` route follows existing mining/smelting, draws wire, discovers/uses a real Market Ring merchant, sells one wire and reopens with remaining wire/currency; does not deliver the copper commission. Hosted evidence pending. No local execution.
+
 - Selected T2e as one existing Draw Copper Wire operation plus natural mining-to-wire-to-sale coverage. Existing smelt earns required metalworking 2; no specific downstream wire consumer found in inspected production catalogs. Proposed grade 3 and explicit fixed wire-drawing capability at Selka's grade 4 studio only; no general grade inference, no added portable tool or recipes. Existing Market Ring Toolworks/General Goods merchant catalogs and sell authority support a testable trade sink. See [work order](T2E_COPPER_WIRE_TRADE.md) for exact source/sink, facility matrix, decisions, acceptance and deferred work. Selection only, no implementation.
 
 - Verified actual main, exact hosted CI and logged reports, focused tests, seven-job sequence, persistence and retained regressions. Closed T2d and reconciled pipeline, trade architecture and T2d ledger. No runtime files changed.
@@ -44,6 +46,8 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Open blockers
 
+- Exact new-head execution pending. Merchant discovery selectors and actual output/wallet assertions are not yet verified; focused test and legacy fixture compatibility must be checked via hosted Check. Local DNS still blocks checkout. Do not change ordinary balance or bypass access for a test.
+
 - T2e natural acquisition, wire production and sale not yet executed; no concrete downstream wire-consuming recipe found in inspected catalogs. Actual merchant discovery/access and proposed capability need validation. Do not invent filler or mark E3 before it runs.
 
 - Natural Barkboar loss remains legitimate observed gameplay evidence, not a T2d defect. Ordinary glove market acquisition/delivery E3 passed; no independent E4, natural garment/composite/recycling procurement E3, dynamic merchant stock, full trade scale readiness or First Playable acceptance.
@@ -51,7 +55,7 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Next bounded action
 
-Implement only [T2e copper wire and ordinary trade work order](T2E_COPPER_WIRE_TRADE.md): classify Draw Copper Wire with explicit Selka studio drawing capability and proposed grade 3; preserve all current input/output, proficiency and timed-work authority. Add focused E2 including raw-to-wire provenance and rejection, update stale T2d unclassified assertion, and separate natural Brasshaven mining/smelting/drawing/sale/save-reopen browser probe without changing ordinary commission route. Verify exact-head hosted Check/R1/R2 and record any observed blocker; Data 88 only for actual classification change. If ordinary acquisition or sale fails, diagnose within this packet or record blocker. No next tranche, T3/T4/C1, broad content or phase promotion.
+Inspect actual exact-head Check/R1/R2 and the separate T2e natural wire report/artifact. Verify both focused tests, all existing regressions, actual natural mining/smelt/draw/sale, 22 gil delta and one remaining wire after reopen without developer intervention. Repair only demonstrated T2e/related fixture or harness failures; keep actual entry and commerce gates. If local DNS remains unavailable, record hosted evidence distinctly. No further tranche, T3/T4/C1 or phase promotion.
 
 ## Continuity and durable design
 

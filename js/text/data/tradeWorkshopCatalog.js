@@ -3,7 +3,7 @@
 import { getPointOfInterest } from './pointsOfInterest.js';
 import { getFurniture } from './homeFurnishings.js';
 
-export const TRADE_WORKSHOP_CATALOG_VERSION = 5;
+export const TRADE_WORKSHOP_CATALOG_VERSION = 6;
 const freeze = value => {
     if (value && typeof value === 'object' && !Object.isFrozen(value)) {
         Object.values(value).forEach(freeze);
@@ -25,6 +25,7 @@ export const FACILITY_CAPABILITIES = freeze({
     'metal-heating-shaping': { name: 'Metal heating and shaping', tradeIds: ['smithing'] },
     'crucible-melting': { name: 'Crucible melting', tradeIds: ['smithing'] },
     'metal-recovery': { name: 'Metal recovery', tradeIds: ['smithing'] },
+    'wire-drawing': { name: 'Wire drawing', tradeIds: ['smithing'] },
     'controlled-refining': { name: 'Controlled refining', tradeIds: ['smithing'] },
     'precision-setting': { name: 'Precision setting', tradeIds: ['jewelcraft'] },
     'stone-polishing': { name: 'Stone polishing', tradeIds: ['jewelcraft'] },
@@ -48,6 +49,7 @@ export const PILOT_PRODUCTION_OPERATIONS = freeze({
     'craft-copper-trail-clasp': operation('smithing', null, 'copper', 'metalworking', 2, ['metal-heating-shaping']),
     'salvage-copper-trail-clasp': operation('smithing', 'smelting', 'recycling', 'salvage', 2, ['metal-recovery']),
     'process-copper-scrap-remelt': operation('smithing', 'smelting', 'recycling', 'metalworking', 2, ['crucible-melting']),
+    'process-material-copper-wire': operation('smithing', null, 'copper', 'metalworking', 3, ['wire-drawing']),
     'process-material-silver-ingot': operation('smithing', 'smelting', 'silver-refining', 'metalworking', 3, ['controlled-refining']),
     'craft-material-silver-setting-kit': operation('jewelcraft', null, 'gem-setting', 'metalworking', 3, ['precision-setting']),
     'process-ironspine-polished-cloud-quartz': operation('jewelcraft', 'gemcutting', null, 'crafting', 2, ['stone-polishing']),
@@ -84,7 +86,7 @@ function facility(id, name, grade, capabilityIds) {
 // A facility is an explicitly selected existing installation, not a grant from a generic POI tag.
 export const POI_FACILITIES = freeze({
     'poi-sandoria-n-mevreauche': facility('facility-crownward-smithy', 'Crownward Smithy', 2, ['metal-heating-shaping', 'crucible-melting', 'metal-recovery']),
-    'poi-bastok-markets-reinberta': facility('facility-market-ring-fine-metal', 'Market Ring Fine-Metal Studio', 4, ['metal-heating-shaping', 'crucible-melting', 'metal-recovery', 'precision-setting', 'stone-polishing']),
+    'poi-bastok-markets-reinberta': facility('facility-market-ring-fine-metal', 'Market Ring Fine-Metal Studio', 4, ['metal-heating-shaping', 'crucible-melting', 'metal-recovery', 'wire-drawing', 'precision-setting', 'stone-polishing']),
     'poi-metalworks-cid': facility('facility-foundry-hall-metallurgy', 'Foundry Hall Metallurgy Works', 3, ['metal-heating-shaping', 'crucible-melting', 'metal-recovery', 'controlled-refining']),
     'poi-sandoria-n-cheupirudaux': facility('facility-crownward-woodshop', 'Crownward Woodshop', 3, ['timber-shaping', 'resin-heating', 'wood-sealing', 'repair-stock-assembly', 'composite-fitting']),
     'poi-oldbough-workyard': facility('facility-oldbough-workyard', 'Oldbough Workyard', 2, ['timber-shaping', 'resin-heating', 'wood-sealing', 'repair-stock-assembly', 'composite-fitting']),

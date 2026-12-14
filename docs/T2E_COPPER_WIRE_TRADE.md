@@ -1,6 +1,6 @@
 # T2e — Copper wire drawing and ordinary trade
 
-Status: SELECTED, implementation not started. Planning snapshot `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Data 87. T2d complete, First Playable not accepted. This is one bounded existing-recipe classification plus a real economic sink, not a wholesale metalworking rewrite.
+Status: ACTIVE, implementation and separate natural journey authored; exact hosted validation pending. Planning snapshot `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Data 87. T2d complete, First Playable not accepted. This is one bounded existing-recipe classification plus a real economic sink, not a wholesale metalworking rewrite.
 
 ## Catalog evidence and coverage
 
@@ -37,3 +37,7 @@ Grade 3 minimum and Selka-only explicit installation are provisional authored de
 [T2d exact engineering checkpoint 13747cb](https://github.com/vagabond1215/ffxi-text-rpg/commit/13747cbc6a10030956edbfdc84ef62aa254e03ae): Check 969/969, R1 PASS, R2 overall FAIL solely retained natural hunt; T2d separate QA PASS. Documentation closeout parent `ab0ffe9c96cf62cfb2892342f57359d10969f422`: Check 49214825867 PASS, R1 49214825925 PASS, R2 49214825919 in progress when inspected. No new executable T2e tests run during selection. Local checkout previously unavailable due to DNS; not retested in this selection pass. Repository connector targeted inspection only; no exhaustive source graph scan outside the listed catalog families.
 
 Defer silver wire/settings expansion, alloying, iron/steel, engineering consumers, specialist grades, dynamic commerce, T3/T4/C1 and broad content. Stop after T2e implementation/evidence handoff; no maturity promotion.
+
+## Implementation checkpoint (Data 88)
+
+One explicit Smithing/Copper grade 3 wire-drawing classification, fixed capability at Selka only, trade catalog revision 6. Existing recipes/quantities/proficiency/timing/tools, production engine, sale authority and persistence unchanged. Focused tests cover actual entry, grade/capability, no-mutation skill/material refusal, nested raw provenance, active-work reopen and real sale persistence. T2d boundary now checks deferred silver wire. Separate `npm run browser:brasshaven:wire` uses ordinary established mining and smelting then wire work, real Market Ring merchant discovery/sale of one wire for 22 gil, and save/reopen. Existing commission route retained. Added separate R2 artifact. Syntax screening passed; no local execution (GitHub DNS failure), exact hosted validation pending. Parent b275172 Check/R1 PASS and R2 retained hunt FAIL only. No natural wire E3 claim until actual report passes. No new product/save/benchmark contract.

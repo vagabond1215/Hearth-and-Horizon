@@ -17,15 +17,17 @@ export const JOURNEY_STEPS = [
     'forge production', 'deliver commitment', 'save progress and reopen',
 ];
 
-export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false }) {
+export const WIRE_TRADE_STEPS = [...JOURNEY_STEPS.slice(0,8), 'draw copper wire', 'wire market sale', 'wire trade save and reopen'];
+
+export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false, wireTrade = false }) {
     const region = thornwall ? 'Elderwood' : 'Redstone Reach';
     const destination = thornwall ? 'West Elderwood' : 'South Redstone Reach';
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const copperQa = qa && !thornwall;
-    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
+    report.journey = { kind: wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -371,6 +373,85 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             if (await setting.count() !== 1 || !/Jewelcraft.*Grade 3.*Precision setting/i.test(await setting.innerText())) throw new Error('T1 studio recipe requirements not visible');
             report.journey.t1StudioPresentation = 'PASS';
         });
+        }
+        if (wireTrade) {
+            const name = 'Draw Copper Wire';
+            const card = () => page.locator('.craft-view .opportunity-card').filter({has:page.locator('strong').filter({hasText:name})});
+            const tradeSection = () => page.locator('.primary-view section[aria-labelledby="craft-trade-heading"]');
+            let afterSale;
+            let merchant;
+            async function workshopView() {
+                await view('Craft');
+                const tab=page.locator('[data-view-section="workshop"]');
+                if(await tab.count()===1 && await tab.getAttribute('aria-pressed')!=='true') await click(tab);
+            }
+            async function tradeView() {
+                await view('Craft');
+                const tab=page.locator('[data-view-section="trade"]');
+                if(await tab.count()===1 && await tab.getAttribute('aria-pressed')!=='true') await click(tab);
+            }
+            async function wallet() {
+                const match=(await page.locator('.primary-view').innerText()).match(/(\d+) gil on hand/i);
+                if(!match) throw new Error('Visible settlement wallet unavailable');
+                return Number(match[1]);
+            }
+            async function wireQuantity(quantity) {
+                await view('Character');
+                const text=await page.locator('.primary-view').innerText();
+                if(!new RegExp('Drawn Copper Wire\\s+'+quantity+' · material').test(text)) throw new Error('Expected carried Drawn Copper Wire: '+quantity);
+                if(/Redstone Copper Ingot/.test(text)) throw new Error('Consumed copper ingot still carried');
+            }
+            await stage('draw copper wire',async()=>{
+                await assertScene('venue');await workshopView();
+                if(await card().count()!==1 || !/Smithing.*Copper.*Grade 3.*Wire drawing.*Market Ring Fine-Metal Studio/i.test(await card().innerText())) throw new Error('Classified wire drawing card unavailable at Selka');
+                if(!(await card().innerText()).includes('1 Redstone Copper Ingot (1 carried)')) throw new Error('Natural smelt did not supply wire ingot');
+                await action(card(),/^Start · Draw Copper Wire$/);
+                if(!(await card().getAttribute('class')).split(/\s+/).includes('status-active')) throw new Error('Wire work not active');
+                await click(context().getByRole('button',{name:/^Finish ·/}));
+                if((await card().getAttribute('class')).split(/\s+/).includes('status-active')) throw new Error('Wire work still active');
+                await wireQuantity(2);
+            });
+            await stage('wire market sale',async()=>{
+                const leave=context().getByRole('button',{name:'Leave',exact:true});
+                if(await leave.count()===1) await click(leave);
+                await tradeView();
+                const shopName=/Market Ring (Toolworks|General Goods|Armorer)/;
+                for(let i=0;i<24;i++){
+                    const section=tradeSection();
+                    if(await section.count()===1 && shopName.test(await section.innerText()) && await section.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}).count()===1) break;
+                    const shop=context().getByRole('button',{name:/^Shop · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    if(await shop.count()===1){await click(shop);continue;}
+                    const visit=page.locator('.primary-view').getByRole('button',{name:/^Visit · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    if(await visit.count()){await click(visit.first());continue;}
+                    const approach=context().getByRole('button',{name:/^(Approach|Greet|Go to|Enter) · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    if(await approach.count()){await click(approach.first());continue;}
+                    let advanced=false;
+                    for(const label of ['Leave','Look Around','Continue Exploring','Explore']){
+                        const next=context().getByRole('button',{name:label,exact:true});
+                        if(await next.count()===1 && await next.isEnabled()){await click(next);advanced=true;break;}
+                    }
+                    if(!advanced) throw new Error('No ordinary merchant discovery action');
+                }
+                const text=await tradeSection().innerText();
+                merchant=text.match(shopName)?.[0];
+                if(!merchant) throw new Error('Market Ring merchant discovery budget exhausted');
+                const sale=tradeSection().locator('.nearby-card').filter({has:page.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true})});
+                if(await sale.count()!==1 || !/22 gil each/.test(await sale.innerText())) throw new Error('Expected 22 gil wire sale offer');
+                const before=await wallet();
+                await click(sale.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}));
+                afterSale=await wallet();if(afterSale!==before+22) throw new Error('Wire sale did not credit 22 gil');
+                report.journey.wireSale={merchant,before,afterSale,unitPrice:22,quantitySold:1};
+                await wireQuantity(1);
+            });
+            await stage('wire trade save and reopen',async()=>{
+                await saveAndReopen();await wireQuantity(1);
+                if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' gil')) throw new Error('Wire sale wallet not retained');
+                await view('Journal');
+                if((await contract().innerText()).match(/credited|remembered/i)) throw new Error('Wire route unexpectedly delivered the copper commission');
+                if(report.journey.developerInterventions.length) throw new Error('Unassisted wire journey used developer interventions');
+                report.journey.t2eWireTrade={outcome:'PASS',scope:'Natural copper mining, smelt, draw, one market sale and save/reopen',merchant,remainingWire:1,afterSale,developerInterventions:0,provenance:'Verified separately by E2'};
+            });
+            return;
         }
         await stage('deliver commitment', async () => {
             await view('Journal');

@@ -39,7 +39,7 @@ test('T2d copper operations use independent facility capabilities and existing p
     }
     assert.deepEqual(getProductionTradeOperation(salvage).capabilityIds,['metal-recovery']);
     assert.equal(facilityMatchesOperation({...getPoiFacility(studio),capabilityIds:['metal-heating-shaping','crucible-melting']},getProductionTradeOperation(salvage)),false);
-    assert.equal(getProductionTradeOperation('process-material-copper-wire').classification,'unclassified');
+    assert.equal(getProductionTradeOperation('process-material-silver-wire').classification,'unclassified');
     const state=createNewGameState({nationId:'brasshaven'});
     add(state,ore,2);
     refused(state,smelt,/No accessible classified facility/,{stationTags:['forge']});

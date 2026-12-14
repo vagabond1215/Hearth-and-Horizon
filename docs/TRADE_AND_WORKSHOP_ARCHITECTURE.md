@@ -84,3 +84,5 @@ Five explicit existing recipe classifications and eight POI facility installatio
 ## T2e selection (Data 87 unchanged)
 
 [Selected copper wire and ordinary trade work order](T2E_COPPER_WIRE_TRADE.md): classify existing Draw Copper Wire only, proposed Smithing/Copper grade 3 and explicit fixed wire-drawing installation at Selka's grade 4 studio. Existing copper smelt supplies input and metalworking 2; test natural mining, actual entry, drawing and real market sale/save-reopen. No specific downstream consumer found in inspected production catalogs; generic trade sink is sufficient for this bounded stock pilot, not proof of full production chain. No new recipe, portable tool, mastery or save shape; no implementation in selection pass. Silver wire and wider metals remain deferred.
+
+T2e implementation checkpoint (Data 88): explicit grade 3 wire-drawing classification and Selka studio capability; recipe and runtime authorities unchanged, focused and separate natural browser tests authored. Exact execution pending; see [T2e ledger](T2E_COPPER_WIRE_TRADE.md).
