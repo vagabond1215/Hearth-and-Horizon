@@ -94,3 +94,7 @@ See [craft/resource inventory and formula audit](T3_CRAFT_RESOURCE_AUDIT.md): 25
 ## User-directed learning-band design (2026-12-14)
 
 See [T3 material and technique mastery bands](T3_MATERIAL_TECHNIQUE_MASTERY_BANDS.md). Current fixed integer recipe gain is transitional; future mastery requires hard material/method gates, bounded fractional learning with a gentle start and steep drop near the ceiling, nonuniform overlapping material bands and explicit reachable handoffs. Facility and learning axes remain independent. Gold can be easier than an alloy. No T3 runtime in this design pass.
+
+## T3 metallurgy follow-up
+
+[Metallurgy material and chain audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md) defines user-selected magically receptive/conductive lodestone (mechanically weaker than forge steel), actual existing chain and candidate exceptional bands; identifies missing actual facility capabilities, commercial intermediates and full advanced coverage. T2e bounded engineering COMPLETE on 8f1e45d; 971/971 Check, census/bench/sample PASS, R1 PASS, natural copper wire PASS 79 actions, no dev interventions; retained natural Thornwall hunt FAIL. No runtime change in metallurgy design.

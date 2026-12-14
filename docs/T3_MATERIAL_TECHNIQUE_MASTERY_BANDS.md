@@ -62,3 +62,7 @@ Proposed complexity and cap values for individual techniques still need balancin
 ## Source-derived candidate bands
 
 The [craft and resource audit](T3_CRAFT_RESOURCE_AUDIT.md) supersedes the earlier introductory illustrative table as the candidate per-record work surface (not final balance). See production/gathering inventories, actual ordinary gaps, fixed-point taper and revised performance proposals. Confirm actual material families/owners and access before freezing numeric bands; no 100–200 content assumed.
+
+## Lodestone identity and exceptional handoff
+
+See [metallurgy audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md): user-defined magically receptive/conductive lodestone is mechanically weaker than forge steel. Proposed exceptional mining 55–120, Smelting 85–135, and Smithing Cloudsilver conductor fabrication 100–145; actual method/facility, source reachability, distinct Enchanting and remaining advanced coverage still unverified. No automatic magical effect or gain from ordinary pointer balancing. Supersedes earlier lodestone specialist uncertainty.

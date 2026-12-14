@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Inspected exact prior documentation head `0179d417561fbc865d0b336bf137b6a3564157eb`: Check 49221127022 FAIL 970/971 stale Data 87, R1 49221127032 PASS, R2 49221126993 FAIL only Thornwall observed-blocker step; natural wire PASS. No open PR. This checkpoint adds source-derived T3 design inventory and corrects stale test assertions to actual Data 88. Exact successor hosted validation pending.
+Exact 8f1e45d35815b22b8cb44812eaad4307ecd12faf: Check 49222439462 PASS 971/971 plus audit/census/bench/sample, R1 49222439527 PASS, R2 49222439588 FAIL solely retained natural Thornwall hunt; natural wire PASS. No open PR. T2e bounded engineering COMPLETE. User-directed lodestone and metallurgy chain design audit completed; runtime unchanged.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,9 +19,11 @@ First Playable NOT ACCEPTED.
 
 ## Current assignment
 
-**T2d COMPLETE (bounded engineering: E2 + QA-assisted browser); T2e ACTIVE, focused E2 and natural wire E3 passed; stale version fixture prevents full engineering closeout.** [Copper wire and ordinary trade](T2E_COPPER_WIRE_TRADE.md). T1 and T2a/b/c retained. No maturity promotion, no mastery, Builder or combat pilot.
+**T2d COMPLETE (bounded engineering: E2 + QA-assisted browser); T2e COMPLETE, focused E2 and natural wire E3 verified with full Check.** [Copper wire and ordinary trade](T2E_COPPER_WIRE_TRADE.md). T1 and T2a/b/c retained. No maturity promotion, no mastery, Builder or combat pilot.
 
 ## Validation
+
+Exact 8f1e45d Check 49222439462 job 151426936912 PASS 971/971, audit/census/benchmark/sample PASS; census 254 recipes/processes union, 143 sources, mechanics-scale NOT READY diagnostic. R1 49222439527 PASS. R2 49222439588 job 151426936983 FAIL solely natural Thornwall Barkboar hunt; ordinary Brasshaven, all retained assisted/market/copper and T2e wire steps PASS. T2e natural report 79 actions, Market Ring General Goods, wallet25, one remaining wire after reopen, zero dev interventions; artifact 16720824900, report logs and metadata inspected, ZIP/screenshots not opened. No E4. T2e bounded engineering COMPLETE; not phase promotion.
 
 Exact 7f26677: Check 49216419788 job 151407790428 audit PASS, 970/971 tests PASS; both named T2e and T2d tests PASS. Sole failure tests/pipeline.test.js:24 expected Data 87, actual 88; census/benchmark/sample skipped. R1 49216419763 PASS. R2 49216419750 job 151407790370 overall FAIL solely retained natural hunt; ordinary Brasshaven, T2a, T2b/c/d QA and T2e natural wire steps PASS. T2e report: Market Ring General Goods, one wire sold 22 gil, 3→25 gil, reopened one remaining wire, zero developer interventions, 69 actions, outcome PASS; artifact 16718624976 metadata and log JSON inspected, screenshots/ZIP not independently opened. No local execution this design pass; prior DNS blocker retained. See [T2e ledger](T2E_COPPER_WIRE_TRADE.md).
 
@@ -35,6 +37,9 @@ Exact `13747cbc6a10030956edbfdc84ef62aa254e03ae`:
 Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district search. `13747cb` isolated copper in fresh Brasshaven and restored Thornwall QA. See [T2d ledger](T2D_INTRODUCTORY_COPPER_RECYCLING.md) and [previous handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/13747cbc6a10030956edbfdc84ef62aa254e03ae/docs/THREAD_HANDOFF.md) for detailed historical evidence.
 
 ## Completed this pass
+
+- User-directed [metallurgy material and chain audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md): lodestone magically receptive/conductive, mechanically weaker than forge steel, actual ore→billet→pointer/compass and Cloudsilver chain; ${graph.length} related recipe records source/sink/facility candidates, revised exceptional bands for ore (55–120), billet (85–135), Spellwire Smithing physical fabrication (100–145). Ordinary pointer remains Engineering candidate; Enchanting independent. No live tag, stat, recipe, source, facility, schema or Data change. Candidate ranges/benefits not finalized; actual method/tool/venue and advanced progression gaps remain.
+- T2e exact validation reconciled, closeout complete; no local runtime execution in this pass.
 
 - User-directed [T3 craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md): 252 distinct production definitions (20 T2 classified, 232 not), 143 gathering-source definitions; candidate owner and band for 251 recipes, one Cloudsilver ownership/band review; all gathering sources have candidate band. Per-ID CSVs with current authoritative source fields, proposed owner/method and candidate ordinary entry/cap. Numeric gap analysis; only Smithing/Smelting provisionally spans 0–100, other occupations missing upper ranges; all 100–200 exceptional progression requires actual content/technique verification. Source-level inspection and V8 numerical exploration only, not executable repository census or runtime test. Proposed fixed-point logarithmic learning, independent performance saturation and Grandmaster speed/waste/yield/quality guards. No runtime or Data change.
 - Exact prior Check failure reconfirmed 970/971; corrected both Data 87 expectations in tests/pipeline.test.js (VERSION.data and describeVersion). Local git DNS retry failed; no local tests. R1 PASS and retained R2 steps including natural wire PASS (artifact 16721625319 metadata, not ZIP), only Thornwall observed-blocker step FAIL. Exact successor validation pending. T2e remains ACTIVE until Check/census/benchmark reconciliation.
@@ -58,18 +63,12 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Open blockers
 
-- T2e full Check blocked only by stale version expectation `tests/pipeline.test.js:24` (88 !== 87); fix fixture to actual Data 88, rerun full Check/census/benchmark/sample and retain natural journey evidence. Natural wire trade now verified for recorded fresh-profile browser scenario; no specific downstream wire consumer or E4.
-
-- Exact new-head execution pending. Merchant discovery selectors and actual output/wallet assertions are not yet verified; focused test and legacy fixture compatibility must be checked via hosted Check. Local DNS still blocks checkout. Do not change ordinary balance or bypass access for a test.
-
-- T2e natural acquisition, wire production and sale not yet executed; no concrete downstream wire-consuming recipe found in inspected catalogs. Actual merchant discovery/access and proposed capability need validation. Do not invent filler or mark E3 before it runs.
-
-- Natural Barkboar loss remains legitimate observed gameplay evidence, not a T2d defect. Ordinary glove market acquisition/delivery E3 passed; no independent E4, natural garment/composite/recycling procurement E3, dynamic merchant stock, full trade scale readiness or First Playable acceptance.
-- Local DNS unavailable; exact hosted tests and scripted browser evidence suffice for bounded engineering closeout only. No independent screenshot review of new artifact.
+- T3 full actual coverage to 200 not established. Ordinary mining alone candidate 0–58; combined exceptional lodestone to 120, Smelting to 135, Smithing to 145; no actual advanced extraction/refining/conductor facility/method, item capacity or enchantment contract, or ordinary source/sink validation. Other occupation gaps from original inventory remain. No specific copper wire downstream recipe found. Source-level audit not runtime.
+- Natural Barkboar loss retained as legitimate observed gameplay; no independent E4, natural garment/composite/recycling procurement E3, dynamic stock or First Playable acceptance. Prior local DNS blocker retained.
 
 ## Next bounded action
 
-Verify exact successor Check/full tests/census/benchmark/sample and retained R1/R2 after stale Data 88 fixture correction. If demonstrated fixture issues remain, repair only those and reconcile T2e E2/E3 closeout; no maturity promotion. Then, upon continuation of user-directed craft audit, start the first line-by-line metallurgy source/sink, material-family and venue/technique review from [T3 craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md), using the per-ID inventories, 0–200 and ordinary <=100 requirements. No blanket T3 runtime conversion, no invented exceptional content. Audit wildlife/recovery, cultivation, projects and other families in bounded follow-ups.
+Continue user-directed T3 design audit, not runtime conversion: use [metallurgy chain audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md) and per-ID inventories to identify actual ordinary mining handoffs and exceptional material/technique source/sink paths, actual mentor/exam, facility capability and intermediate market options. Resolve missing 100–200 content deliberately, then audit other material families in bounded tranches. T2e complete; no new T2 tranche or phase promotion. No blanket T3 implementation before explicit bounded work order.
 
 ## Continuity and durable design
 

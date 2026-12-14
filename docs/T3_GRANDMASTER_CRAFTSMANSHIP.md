@@ -54,3 +54,7 @@ After T2 closeout and explicit T3 selection, audit live production, acquisition,
 ## Formula and coverage audit
 
 See [craft/resource audit](T3_CRAFT_RESOURCE_AUDIT.md) for source-derived inventories, candidate fixed-point learning, independent performance saturation, optional Grandmaster method duration, material conservation and quality experiments. Numbers are proposals, not runtime contracts. Actual exceptional material/method coverage through 200 remains a blocker.
+
+## Receptive metal and composites
+
+User-selected lodestone identity: a naturally magically conductive/receptive metal, mechanically weaker than forge steel but better for enhancements/enchantments. Its raw stock is not already imbued. See [metallurgy chain audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md) for existing billet/pointer/compass/Cloudsilver chain, proposed exceptional method bands, and unresolved capacity/stability/material-quality contracts. No runtime enchantment or item stats added.

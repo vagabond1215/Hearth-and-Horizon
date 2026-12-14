@@ -1,6 +1,6 @@
 # T2e — Copper wire drawing and ordinary trade
 
-Status: ACTIVE, implementation and separate natural journey authored; exact hosted validation pending. Planning snapshot `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Data 87. T2d complete, First Playable not accepted. This is one bounded existing-recipe classification plus a real economic sink, not a wholesale metalworking rewrite.
+Status: COMPLETE (bounded engineering E2 and scripted natural E3) on exact 8f1e45d; Check and retained wire journey verified. No E4 or phase promotion. Planning snapshot `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Data 87. T2d complete, First Playable not accepted. This is one bounded existing-recipe classification plus a real economic sink, not a wholesale metalworking rewrite.
 
 ## Catalog evidence and coverage
 
@@ -49,3 +49,7 @@ Check 49216419788 (job 151407790428): audit PASS, 970/971 tests; both T2e focuse
 ## Fixture correction and retained evidence
 
 Exact documentation-only head 0179d41 Check 49221127022 job 151422778585 again 970/971, same stale Data 87 assertion; R1 49221127032 PASS; R2 49221126993 job 151422778431 FAIL solely Thornwall observed-blocker step, all retained assisted and natural trade/copper/wire steps PASS, wire artifact 16721625319 (step/artifact metadata only). Corrected both Data 87 assertions (VERSION.data and describeVersion) in tests/pipeline.test.js. No runtime/Data change. Exact post-correction Check and census/benchmark/sample pending; T2e still ACTIVE for closeout.
+
+## Engineering closeout
+
+Exact 8f1e45d Check 49222439462 job 151426936912 PASS audit, 971/971 tests, census, benchmark and sample; mechanics-scale diagnostic NOT READY. R1 49222439527 PASS. R2 49222439588 job 151426936983 FAIL solely natural Thornwall hunt (Barkboar hunt not won in ordinary combat); ordinary Brasshaven, T2a, T2b/c/d QA and natural wire PASS. Natural wire report: 79 actions, one wire remaining after reopen, wallet 25, no developer interventions, artifact 16720824900, logs/metadata inspected not ZIP/screenshots. Focused E2 and actual ordinary E3 for recorded route; independent E4 not obtained. No further T2e work selected.
