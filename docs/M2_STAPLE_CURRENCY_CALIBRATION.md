@@ -13,7 +13,7 @@
 | Crown Rye | 5 / shop8 | 2 | 4 | Crownfields Produce Exchange |
 | Field Pea | 6 / shop10 | 3 | 5 | Crownfields Produce Exchange |
 | Redstone Rock Salt | 7 | 2 | 4 | No new offer |
-| Mountain Thyme | 7 | 2 | 4 | No new offer |
+| Mountain Thyme | 7 / shop11 | 2 | 4 | Existing Slatewater offer |
 | Crown Rye Flour | 14 | 3 | 5 | No new offer |
 | Crown Rye Hearth Loaf | 28 | 7 | 10 | No new offer |
 | Field Pea Meal | 15 | 4 | 6 | No new offer |
@@ -63,3 +63,5 @@ Remove the recovered reference-only Mug entry describing theft of old money and 
 Starting exact Data93 Check49361454648 job151909391462 PASS983/983, repository audit/census/bench/sample PASS; R1 49361454668 PASS. R2 49361454814 job151909496758 known Barkboar loss plus DEV1 assisted Thornwall encounter did not end in visible victory; natural leather, copper/wire and scripted journey pass. No currency regression demonstrated from those stops; investigate only if evidence links to monetary behavior. No First Playable acceptance.
 
 Data94 runtime bb1c7c44621c4e34ee0dbb41970afd035e70379a, focused quote and batch tests, exact validation pending at initial inspection. No new save fields or schema bump. Next reconcile exact Data94 checks, then bounded monetary wage/fee/reward and household-lodging authority review: candidate delegation fee3–5, actual payment/fare/commission and combat cash sources, staple price effects and affordability; avoid new lodging/wage gameplay without explicit selection. Resume existing resource/gear value revision after monetary anchor review, not recipe expansion.
+
+Exact runtime bb1c7c44 Check49364263495 job151919471733 PASS985/985, R1 49364263561 PASS. Exact documentation checkpoint 114a46fe09ab01ff7fe8045d380bb05008434142 Check49364722114 job151921144907 PASS985/985, repository audit/census/bench/sample PASS, R1 49364722345 PASS. R2 49364722123 in progress at inspection. Connector returned errors during attempted writes; refreshed actual main and verified coherent committed changes rather than overwrite. Independent before/after shop offer inspection: 147 records, identical item ID order; 25 offers across six reviewed stocked IDs (4 bread,11 water,7 ration,1 rye,1 pea,1 thyme). Six reviewed goods have no retail offer. No stock expansion.

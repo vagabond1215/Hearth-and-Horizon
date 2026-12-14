@@ -74,7 +74,7 @@
 "item-crownfields-crown-rye","raw","5 (shop 8)","2","4","12","3","5400","Abundant managed grain, cutting tool needed; cheaper grain anchor","LIVE quote; existing stock repriced"
 "item-crownfields-field-pea","raw","6 (shop 10)","3","5","10","2","4500","Managed pulse, existing field sale preserved","LIVE quote; existing stock repriced"
 "item-redstone-rock-salt","raw","7","2","4","7","1","5400","Bulk seasoning and preservation input; digging and transport; no retail offer","LIVE quote; no stock added"
-"item-slatewater-mountain-thyme","raw","7","2","4","7","2","3600","Common regrowing seasoning, no retail offer","LIVE quote; no stock added"
+"item-slatewater-mountain-thyme","raw","7 (shop 11)","2","4","7","2","3600","Common regrowing seasoning; existing Slatewater offer","LIVE quote; existing stock repriced"
 "item-crownfields-rye-flour","processed","14","3","5","","","","Two rye to two flour, 180s; no new stock","LIVE quote; no stock added"
 "item-crownfields-rye-loaf","processed","28","7","10","","","","Two flour plus salt to two loaves, 240s; no new stock","LIVE quote; no stock added"
 "item-crownfields-pea-meal","processed","15","4","6","","","","Two pea to two meal, 150s; no new stock","LIVE quote; no stock added"
