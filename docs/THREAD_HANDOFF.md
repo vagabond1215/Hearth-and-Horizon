@@ -19,9 +19,11 @@ First Playable NOT ACCEPTED. T2d copper/recycling classification Data 87; no sav
 
 ## Current assignment
 
-**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d ACTIVE, implementation committed, validation pending.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
+**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d BLOCKED, separate Brasshaven QA journey pending.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
 
 ## Validation
+
+Exact runtime `9c1c13ef0d73b9815eed9d5b3f030f91a3d9e1ea`: hosted Check 49186118290 PASS (audit, tests, census, benchmark/sample; both named T2d focused tests passed), R1 49186118351 PASS; R2 49186118196 FAIL: ordinary Brasshaven and T2a trade PASS, retained natural Thornwall and DEV1 assisted manufacturing FAIL. Job 151310065446 reports `District search budget exhausted for Thornwall Crownward` during copper production/recycling. Local clone retried and failed `Could not resolve host: github.com`; no local tests or browser run. Separate Brasshaven copper/recycling QA journey remains unimplemented and unverified in this pass; T2d BLOCKED. No runtime or balance changes.
 
 T2d starting parent b1c66db: Check 49184912026 PASS, R1 49184912008 PASS, R2 49184912007 overall FAIL solely retained hunt; Brasshaven, QA and ordinary market steps PASS. New implementation exact-head CI not yet inspected. Local clone failed GitHub DNS; tests authored but not locally executed. Code search returned no matches even for known IDs; targeted caller/fixture review performed, full CI must catch remaining stale fixtures.
 
@@ -74,7 +76,7 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Next bounded action
 
-Refresh exact main Check/R1/R2. Inspect T2d focused tests and ordinary Brasshaven copper livelihood/commission regression; QA `t2dRecycling` requires seven real timed jobs and one ingot/zero scrap after reopen. Fix only directly related failures (remaining legacy fixtures, actual facility entry or rendered selector/knowledge). Preserve T2a/b/c and intentional natural hunt failure. Close T2d only on actual evidence; do not start next classification until reconciled.
+Create a separate fresh-profile Brasshaven copperworking/recycling QA journey using ordinary studio discovery and entry, with raw-only assistance explicitly labeled if needed. Remove the copper stage dependency on the extended Thornwall QA route while retaining its garment/composite coverage. Verify two smelts, two clasps, two salvages and one remelt, material ancestry, one ingot and zero scrap after save/reopen; run focused tests and browser locally in a repository-capable environment. Preserve ordinary Brasshaven commission, T2a/b/c and natural hunt regression; do not alter combat or facility gates. No next tranche.
 
 ## Continuity and durable design
 
