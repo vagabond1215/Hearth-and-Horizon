@@ -36,6 +36,8 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Completed this pass
 
+- User-directed T3 refinement: [mastery bands](T3_MATERIAL_TECHNIQUE_MASTERY_BANDS.md) now require complete reachable learning coverage through the entire intended proficiency range and replace early-steep exponential decay with a late-steep reflected logarithmic candidate. Current work proficiency usage, independent facility grades and absent occupational title thresholds documented. 0–100 is a proposed calibration scale only; earlier 0–25 bands are introductory, not full coverage. No runtime, title, schema or Data change; no execution this pass. Inspected exact documentation head 86ddd25 Check 49217605997 FAIL, R1 49217605998 PASS, R2 49217606019 FAIL (conclusions only, no new job log analysis). T2e stale fixture remains next.
+
 - User-directed future T3 design: [material and technique mastery bands](T3_MATERIAL_TECHNIQUE_MASTERY_BANDS.md). Independent overlapping per-material/method learning ranges, hard resource/technique skill gates, exponential taper to exact zero, copper cap 1–2 levels above intended successor, fractional deterministic gain, separate facility/rarity/value axes. Provisional numerical metal coverage and formula, not approved balance or runtime. No T3 implementation or data/save change.
 - Reconciled exact T2e hosted E2/E3 evidence; one stale version fixture remains. No fix in this design-only pass.
 
