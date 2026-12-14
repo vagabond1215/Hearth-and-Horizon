@@ -1,6 +1,6 @@
 # T2d introductory copper and recycling — selected work order
 
-Status: ACTIVE, implementation checkpoint; exact-head validation pending. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
+Status: ACTIVE, separate Brasshaven QA harness checkpoint; exact-head validation pending. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
 
 | Operation | Existing input → output | Proposed classification |
 |---|---|---|
@@ -22,3 +22,7 @@ These are provisional authored assignments, to be verified against current produ
 ## Implementation checkpoint
 
 Data 87; catalog revision 5. Four specified classifications and metal-recovery capability at Crownward Smithy, Market Ring Fine-Metal Studio and Foundry Hall metallurgy. No new item/recipe, change to quantities, durations, gains or save shape. Canonical facility blocker integrated into copper livelihood lead; generic station tags cannot bypass it. Three direct-start fixtures changed to actual Selka entry. Added focused E2 raw-to-remelt with distinct ancestry, refusal and active-work reopen; extended QA Thornwall browser with raw ore/reed grants and ordinary Crownward access, seven production jobs and save/reopen. No natural recycling procurement proof. Starting Check/R1 PASS; R2 only known hunt failure. Local clone DNS unavailable; exact new-head validation pending. Code search returned no matches even for known IDs; targeted inspection and hosted Check required.
+
+## Separate Brasshaven QA checkpoint
+
+Prior runtime `9c1c13e` Check/R1 passed, both focused E2 tests passed; R2 extended Thornwall QA stopped at Crownward discovery. Inspected parent `ca885b8c` retains same overall failures. New fresh-profile `npm run browser:brasshaven:qa` uses ordinary guide orientation and Selka livelihood referral, actual studio entry, two raw-material grants only, seven timed production jobs, intermediate visible counts, one-scrap rejection and save/reopen. Nested provenance remains focused E2 evidence because ordinary inventory does not display it. Thornwall garment/composite QA retained independently; R2 uploads separate Brasshaven artifact. No new gameplay/version contract. Local DNS unavailable; new hosted evidence pending.

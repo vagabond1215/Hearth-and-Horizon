@@ -6,24 +6,25 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { VERSION } from '../js/text/version.js';
 
-import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, T2B_QA_STEP, T2C_QA_STEP, T2D_QA_STEP } from './browserJourney.mjs';
+import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, T2B_QA_STEP, T2C_QA_STEP, COPPER_QA_STEPS } from './browserJourney.mjs';
 
 const journey = process.argv.includes('--journey');
 const thornwall = process.argv.includes('--thornwall');
 const qa = process.argv.includes('--qa');
 const trade = process.argv.includes('--trade');
 if (trade && (!journey || !thornwall || qa)) throw new Error('--trade requires normal --journey --thornwall');
-if (qa && (!journey || !thornwall)) throw new Error('--qa requires --journey --thornwall');
+if (qa && !journey) throw new Error('--qa requires --journey');
+const copperQa = qa && !thornwall;
 const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
-const out = resolve(journey ? (thornwall ? (qa ? 'artifacts/browser-thornwall-qa' : trade ? 'artifacts/browser-thornwall-trade' : 'artifacts/browser-thornwall') : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
+const out = resolve(journey ? (thornwall ? (qa ? 'artifacts/browser-thornwall-qa' : trade ? 'artifacts/browser-thornwall-trade' : 'artifacts/browser-thornwall') : copperQa ? 'artifacts/browser-brasshaven-copper-qa' : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
-    scope: trade ? 'T2a unassisted trade and manufacturing; scripted E3, not human playtest' : qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    scope: copperQa ? 'T2d Brasshaven raw-material-assisted copperworking and recycling; NOT E3' : trade ? 'T2a unassisted trade and manufacturing; scripted E3, not human playtest' : qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
     commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP,T2D_QA_STEP] : [])] : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {

@@ -38,6 +38,17 @@ jobs:
       - name: T2a unassisted trade manufacturing
         if: ${{ !cancelled() }}
         run: npm run browser:thornwall:trade
+      - name: T2d Brasshaven copper and recycling (not E3)
+        if: ${{ !cancelled() }}
+        run: npm run browser:brasshaven:qa
+      - name: Upload Brasshaven copper QA evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t2d-brasshaven-copper-qa
+          path: artifacts/browser-brasshaven-copper-qa/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Upload trade evidence
         if: always()
         uses: actions/upload-artifact@v4

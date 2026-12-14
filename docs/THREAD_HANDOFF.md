@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13 (local date); inspected parent `b1c66db284ac57d0606a244bdf2aa61257997afd` Check 49184912026 PASS, R1 49184912008 PASS, R2 49184912007 FAIL solely retained hunt (ordinary market and QA PASS). Last validated runtime/test head 2c6b78e; T2d implementation checkpoint follows. No open PR observed.
+Updated 2026-12-13 (local date); inspected parent `ca885b8cfbb7a546b27e1b0c269ff9bc714bdf1f` Check 49189595533 PASS, R1 49189595511 PASS, R2 49189595505 FAIL (natural hunt and assisted copper; ordinary Brasshaven and T2a trade PASS). Last validated T2d runtime `9c1c13e`; separate Brasshaven browser harness checkpoint follows. No open PR observed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,11 +19,13 @@ First Playable NOT ACCEPTED. T2d copper/recycling classification Data 87; no sav
 
 ## Current assignment
 
-**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d BLOCKED, separate Brasshaven QA journey pending.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
+**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d ACTIVE, separate Brasshaven QA harness implemented; execution evidence pending.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
 
 ## Validation
 
-Exact runtime `9c1c13ef0d73b9815eed9d5b3f030f91a3d9e1ea`: hosted Check 49186118290 PASS (audit, tests, census, benchmark/sample; both named T2d focused tests passed), R1 49186118351 PASS; R2 49186118196 FAIL: ordinary Brasshaven and T2a trade PASS, retained natural Thornwall and DEV1 assisted manufacturing FAIL. Job 151310065446 reports `District search budget exhausted for Thornwall Crownward` during copper production/recycling. Local clone retried and failed `Could not resolve host: github.com`; no local tests or browser run. Separate Brasshaven copper/recycling QA journey remains unimplemented and unverified in this pass; T2d BLOCKED. No runtime or balance changes.
+Inspected `ca885b8c`: [Check 49189595533](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49189595533) PASS; [R1 49189595511](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49189595511) PASS; [R2 49189595505](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49189595505) FAIL (job 151321364333: ordinary Brasshaven PASS, natural Thornwall FAIL, DEV1 assisted manufacturing FAIL, T2a market PASS). Local `git ls-remote` still fails `Could not resolve host: github.com`; no local test/browser execution. New harness exact-head hosted results pending. Provenance is asserted by existing E2 test, not displayed by ordinary browser inventory; no state injection beyond the two raw-material DEV1 grants.
+
+Exact runtime `9c1c13ef0d73b9815eed9d5b3f030f91a3d9e1ea`: hosted Check 49186118290 PASS (audit, tests, census, benchmark/sample; both named T2d focused tests passed), R1 49186118351 PASS; R2 49186118196 FAIL: ordinary Brasshaven and T2a trade PASS, retained natural Thornwall and DEV1 assisted manufacturing FAIL. Job 151310065446 reports `District search budget exhausted for Thornwall Crownward` during copper production/recycling. Local clone retried and failed `Could not resolve host: github.com`; no local tests or browser run. At that checkpoint separate Brasshaven copper/recycling QA was unimplemented and T2d blocked. No runtime or balance changes.
 
 T2d starting parent b1c66db: Check 49184912026 PASS, R1 49184912008 PASS, R2 49184912007 overall FAIL solely retained hunt; Brasshaven, QA and ordinary market steps PASS. New implementation exact-head CI not yet inspected. Local clone failed GitHub DNS; tests authored but not locally executed. Code search returned no matches even for known IDs; targeted caller/fixture review performed, full CI must catch remaining stale fixtures.
 
@@ -52,6 +54,8 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Completed this pass
 
+- Split T2d into a fresh Brasshaven-only `npm run browser:brasshaven:qa` probe (separate QA account/context and artifact). Reuse normal guide orientation and authored copper livelihood referral, assert actual venue and classified studio, seven individually active/completed jobs with intermediate carried quantities and one-scrap rejection, loss and post-reopen quantities. Remove only copper stage from Thornwall QA; retain T2b/T2c. R2 runs and uploads separate evidence. No gameplay, balance, version, or save contract change. Hosted and local execution not yet verified.
+
 - T2d Data 87: four existing copper/recovery processes classified, three existing metal facilities explicitly support recovery, no requirement/cost/time/proficiency-owner changes. Copper livelihood uses canonical classified-facility blocker to preserve Selka referral. Legacy three production fixtures now use ordinary studio entry. Focused raw-to-remelt E2 and assisted Crownward browser stage added; full exact-head validation pending. No independent E3 recycling procurement.
 
 - Closed T2c on exact hosted evidence. Selected four-operation copper/recycling tranche and recorded concrete work order; no code or version changes in this documentation pass.
@@ -72,11 +76,11 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Open blockers
 
-- Natural personal Barkboar defeat remains intentional evidence. Glove market E3, garment/composite assisted browser and E2 proven. Static merchant stock and provisional grades; no independent E4, unassisted composite procurement or scale readiness. T2d implementation exists; exact-head validation pending.
+- Natural personal Barkboar defeat remains intentional evidence. Glove market E3, garment/composite assisted browser and E2 proven. Static merchant stock and provisional grades; no independent E4, unassisted composite procurement or scale readiness. T2d mechanics E2 passed previously; new separate browser harness exact-head validation pending. Local DNS blocks local executable validation.
 
 ## Next bounded action
 
-Create a separate fresh-profile Brasshaven copperworking/recycling QA journey using ordinary studio discovery and entry, with raw-only assistance explicitly labeled if needed. Remove the copper stage dependency on the extended Thornwall QA route while retaining its garment/composite coverage. Verify two smelts, two clasps, two salvages and one remelt, material ancestry, one ingot and zero scrap after save/reopen; run focused tests and browser locally in a repository-capable environment. Preserve ordinary Brasshaven commission, T2a/b/c and natural hunt regression; do not alter combat or facility gates. No next tranche.
+Validate the new separate Brasshaven QA harness on the actual checkpoint: `node --test tests/t2dCopperRecycling.test.js`, `npm run browser:brasshaven:qa`, and hosted Check/R1/R2, inspecting the new artifact and retained Thornwall QA. Verify seven jobs, intermediate quantities, one-scrap rejection, E2 nested material ancestry, one ingot and zero scrap after save/reopen. If local DNS persists, record hosted evidence separately; if browser fails, diagnose only the observed blocker. Preserve ordinary Brasshaven commission, T2a/b/c and natural hunt regression; do not alter combat or facility gates. No next tranche.
 
 ## Continuity and durable design
 

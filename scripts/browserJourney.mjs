@@ -10,6 +10,7 @@ export const THORNWALL_STEPS = [
 export const T2B_QA_STEP = 'garment production from distinct lots';
 export const T2C_QA_STEP = 'composite woodwork and mantle';
 export const T2D_QA_STEP = 'copper production and lossy recycling';
+export const COPPER_QA_STEPS = ['orientation', T2D_QA_STEP];
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'field encounter and recovery', 'gather copper', 'return journey',
@@ -22,8 +23,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
-    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP,T2D_QA_STEP] : [])] : JOURNEY_STEPS;
-    report.journey = { kind: trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    const copperQa = qa && !thornwall;
+    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : JOURNEY_STEPS;
+    report.journey = { kind: copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -205,6 +207,91 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
             throw new Error('Guide not met within 16 ordinary discovery actions');
         });
+        if (copperQa) {
+            await stage(T2D_QA_STEP, async () => {
+                if (await place() !== home) throw new Error('Copper QA must start in Brasshaven Market Ring');
+                // Raw materials only; the live journal and workshop own discovery, entry and production.
+                for (const [id, quantity] of [['item-redstone-copper-ore', 4], ['item-starfen-reed-fiber', 2]]) {
+                    const command = '/dev giveitem ' + id + ' ' + quantity;
+                    const input = page.locator('#omnibox-input');
+                    await input.fill(command);
+                    await input.press('Enter');
+                    const output = await page.locator('.activity-feed-lines').innerText();
+                    if (!output.includes('QA OK: Granted ' + quantity)) throw new Error('Copper raw grant failed ' + id);
+                    report.journey.developerInterventions.push({ phase, command, output, evidence: 'ASSISTED' });
+                }
+                const smelt = 'Smelt Redstone Copper', clasp = 'Craft Copper Trail Clasp';
+                const salvage = 'Salvage Copper Trail Clasp', remelt = 'Remelt Copper Scrap';
+                const card = name => page.locator('.craft-view .opportunity-card').filter({ has: page.locator('strong').filter({ hasText: name }) });
+                async function workshopView() {
+                    await view('Craft');
+                    const tab = page.locator('[data-view-section="workshop"]');
+                    if (await tab.count() === 1 && await tab.getAttribute('aria-pressed') !== 'true') await click(tab);
+                }
+                async function expectCarried(recipe, requirement) {
+                    const entry = card(recipe);
+                    if (await entry.count() !== 1 || !(await entry.innerText()).includes(requirement)) {
+                        throw new Error('Unexpected carried materials for ' + recipe + ': expected ' + requirement);
+                    }
+                }
+                // Use the same authored Selka referral as the ordinary Brasshaven livelihood.
+                // Stop before production so every job is driven by its classified workshop card.
+                await view('Journal');
+                for (let i = 0; i < 16; i++) {
+                    const next = byCategory('livelihood').locator('[data-opportunity-action]');
+                    if (await next.count() !== 1) throw new Error('Copper livelihood lacks a unique facility access action');
+                    const label = await next.innerText();
+                    if (label === 'Start · ' + smelt) break;
+                    if (!/^(Go to|Enter|Leave|Look for|Explore)/.test(label)) throw new Error('Unexpected copper referral action: ' + label);
+                    await click(next);
+                    if (i === 15) throw new Error('Brasshaven studio discovery budget exhausted');
+                }
+                await assertScene('venue');
+                await workshopView();
+                const completedJobs = [];
+                async function doWork(name) {
+                    const entry = card(name);
+                    if (await entry.count() !== 1 || !/Grade 2/.test(await entry.innerText()) || !(await entry.innerText()).includes('Market Ring Fine-Metal Studio')) {
+                        throw new Error('Classified studio recipe unavailable: ' + name);
+                    }
+                    await click(entry.getByRole('button', { name: 'Start · ' + name, exact: true }));
+                    if (!(await entry.getAttribute('class')).split(/\s+/).includes('status-active')) throw new Error('Production not active: ' + name);
+                    await click(context().getByRole('button', { name: /^Finish ·/ }));
+                    if ((await entry.getAttribute('class')).split(/\s+/).includes('status-active')) throw new Error('Production still active: ' + name);
+                    completedJobs.push(name);
+                }
+                await expectCarried(smelt, '2 Redstone Copper Ore (4 carried)');
+                await expectCarried(clasp, '1 Starfen Reed Fiber (2 carried)');
+                await expectCarried(clasp, '1 Redstone Copper Ingot (0 carried)');
+                await doWork(smelt);
+                await expectCarried(clasp, '1 Redstone Copper Ingot (1 carried)');
+                await doWork(smelt);
+                await expectCarried(smelt, '2 Redstone Copper Ore (0 carried)');
+                await expectCarried(clasp, '1 Redstone Copper Ingot (2 carried)');
+                await doWork(clasp);
+                await expectCarried(salvage, '1 Copper Trail Clasp (1 carried)');
+                await doWork(clasp);
+                await expectCarried(clasp, '1 Redstone Copper Ingot (0 carried)');
+                await expectCarried(clasp, '1 Starfen Reed Fiber (0 carried)');
+                await expectCarried(salvage, '1 Copper Trail Clasp (2 carried)');
+                await doWork(salvage);
+                await expectCarried(remelt, '2 Copper Scrap (1 carried)');
+                if (await card(remelt).getByRole('button', { name: 'Start · ' + remelt, exact: true }).count()) throw new Error('Remelt available with only one scrap');
+                await doWork(salvage);
+                await expectCarried(salvage, '1 Copper Trail Clasp (0 carried)');
+                await expectCarried(remelt, '2 Copper Scrap (2 carried)');
+                await doWork(remelt);
+                await expectCarried(clasp, '1 Redstone Copper Ingot (1 carried)');
+                await expectCarried(remelt, '2 Copper Scrap (0 carried)');
+                await saveAndReopen();
+                await workshopView();
+                await expectCarried(clasp, '1 Redstone Copper Ingot (1 carried)');
+                await expectCarried(remelt, '2 Copper Scrap (0 carried)');
+                await expectCarried(salvage, '1 Copper Trail Clasp (0 carried)');
+                report.journey.t2dRecycling = { outcome: 'PASS', scope: 'QA raw ore and reed grants; ordinary studio entry, seven timed jobs and save/reopen', completedJobs, finalIngot: 1, finalScrap: 0, provenance: 'Nested ancestry verified separately by focused E2 test; not exposed by browser inventory' };
+            });
+            return;
+        }
         await stage('field preparation', async () => {
             await view('Journal');
             const prep = byCategory('preparation');
@@ -667,26 +754,6 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await saveAndReopen();await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()))throw new Error('Mantle missing after reopen');
                 report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings and ten timed production jobs'};
-                });
-                await stage(T2D_QA_STEP, async () => {
-                    for(const [id,quantity] of [['item-redstone-copper-ore',4],['item-starfen-reed-fiber',2]]) {
-                        const command='/dev giveitem '+id+' '+quantity;
-                        const input=page.locator('#omnibox-input');await input.fill(command);await input.press('Enter');
-                        const output=await page.locator('.activity-feed-lines').innerText();
-                        if(!output.includes('QA OK: Granted '+quantity)) throw new Error('Copper raw grant failed '+id);
-                        report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
-                    }
-                    await district('Thornwall Crownward');await workshopView();await approachRecipe('Smelt Redstone Copper');
-                    for(const name of ['Smelt Redstone Copper','Smelt Redstone Copper','Craft Copper Trail Clasp','Craft Copper Trail Clasp','Salvage Copper Trail Clasp','Salvage Copper Trail Clasp']) await doWork(name);
-                    const remelt=card('Remelt Copper Scrap');
-                    if(!/2 Copper Scrap \(2 carried\)/i.test(await remelt.innerText()))throw new Error('Two separately recovered scrap lots not available');
-                    await doWork('Remelt Copper Scrap');
-                    await view('Character');
-                    if(!/Redstone Copper Ingot/i.test(await page.locator('.primary-view').innerText()))throw new Error('Remelted ingot missing');
-                    await saveAndReopen();await workshopView();
-                    const clasp=card('Craft Copper Trail Clasp');
-                    if(!/1 Redstone Copper Ingot \(1 carried\)/i.test(await clasp.innerText()) || !/2 Copper Scrap \(0 carried\)/i.test(await card('Remelt Copper Scrap').innerText()))throw new Error('Lossy recycling quantities not retained after reopen');
-                    report.journey.t2dRecycling={outcome:'PASS',scope:'QA raw ore and reed grants; ordinary district access, seven timed jobs and save/reopen'};
                 });
             }
         }
