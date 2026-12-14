@@ -1,4 +1,4 @@
-import { ENTITY_TYPES, CURRENCY_KEYS, EQUIPMENT_SLOTS, createZeroBlock } from '../data/systemConstants.js';
+import { ENTITY_TYPES, EQUIPMENT_SLOTS, createZeroBlock } from '../data/systemConstants.js';
 import { getRace } from '../data/races.js';
 import { getJob } from '../data/jobs.js';
 import { getExpToNextLevel } from '../data/expTables.js';
@@ -124,10 +124,9 @@ export function createEnemy(options = {}) {
 }
 
 export function createWallet(overrides = {}) {
-    return {
-        ...createZeroBlock(CURRENCY_KEYS),
-        ...overrides,
-    };
+    const coin = overrides.coin ?? 0;
+    if (!Number.isSafeInteger(coin) || coin < 0) throw new RangeError('Coin balance must be a non-negative safe integer.');
+    return { coin };
 }
 
 export function createEquipmentSet(overrides = {}) {

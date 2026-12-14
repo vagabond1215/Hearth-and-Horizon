@@ -29,7 +29,7 @@ test('denomination display preserves the exact integer amount, including boundar
 
 test('wallet display interprets existing stored balance once, without mutating or adding currency fields', () => {
     const state = createNewGameState();
-    state.player.wallet.gil = 137;
+    state.player.wallet.coin = 137;
     const before = JSON.stringify(state.player.wallet);
     assert.match(renderWalletPanel(state.player), /137 Coin \(2 Silver, 7 Brass, 2 Cold Iron\)/);
     assert.equal(JSON.stringify(state.player.wallet), before);

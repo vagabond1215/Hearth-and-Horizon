@@ -128,7 +128,7 @@ test('direct route travel releases its terminal task after arrival while retaini
 test('scheduled caravan booking enforces fare and canonical carried cargo and exposes deterministic departure/arrival interrupts', () => {
     const state = createTestState();
     setPositionAndDiscover(state, 'thornwall-rivergate', { coord: 'H-5' });
-    state.player.wallet.gil = 100;
+    state.player.wallet.coin = 100;
 
     for (let index = 0; index < 25; index += 1) {
         assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', EQUIPMENT_CATALOG['bronze-sword']).ok, true);
@@ -137,7 +137,7 @@ test('scheduled caravan booking enforces fare and canonical carried cargo and ex
     assert.equal(overCargo.ok, false);
     assert.equal(overCargo.code, 'transport.cargo-over-limit');
     assert.equal(overCargo.data.cargoUnits, 25);
-    assert.equal(state.player.wallet.gil, 100);
+    assert.equal(state.player.wallet.coin, 100);
 
     assert.equal(removeItemQuantityFromContainer(state.player.inventoryState, 'inventory', 'bronze-sword', 1).ok, true);
     const booked = startScheduledTransport(state, 'service-crown-forge-caravan', 'brasshaven-iron-quay', { cargoUnits: 999 });
@@ -147,7 +147,7 @@ test('scheduled caravan booking enforces fare and canonical carried cargo and ex
     assert.equal(booked.data.travel.cargoUnits, 24);
     assert.equal(booked.data.departAtWorldSeconds, 21600);
     assert.equal(booked.data.arriveAtWorldSeconds, 43200);
-    assert.equal(state.player.wallet.gil, 40);
+    assert.equal(state.player.wallet.coin, 40);
     assert.equal(state.travel.status, 'waiting');
     const taskId = booked.data.travel.taskId;
 

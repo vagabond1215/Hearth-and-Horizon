@@ -14,24 +14,24 @@ function moveToSellaThorn(state) {
     return vendor;
 }
 
-test('buyFromCurrentShop spends gil and adds item to inventory', () => {
+test('buyFromCurrentShop spends coin and adds item to inventory', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 100;
+    state.player.wallet.coin = 100;
 
     const result = buyFromCurrentShop(state, 'Bronze Sword');
 
     assert.match(result, /Bought Bronze Sword/);
-    assert.equal(state.player.wallet.gil, 24);
+    assert.equal(state.player.wallet.coin, 24);
     assert.equal(state.player.inventory.length, 1);
     assert.equal(state.player.inventory[0].id, 'bronze-sword');
     assert.equal(state.player.inventory[0].kind, 'equipment');
 });
 
-test('buyFromCurrentShop rejects insufficient gil', () => {
+test('buyFromCurrentShop rejects insufficient coin', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
 
     const result = buyFromCurrentShop(state, 'Bronze Sword');
 
@@ -42,7 +42,7 @@ test('buyFromCurrentShop rejects insufficient gil', () => {
 test('buyFromCurrentShop rejects missing shop context', () => {
     const state = createInitialState();
     setPositionAndDiscover(state, 'thornwall-southgate', { levelId: 'main', coord: 'G-10' });
-    state.player.wallet.gil = 1000;
+    state.player.wallet.coin = 1000;
 
     assert.match(buyFromCurrentShop(state, 'Bronze Sword'), /no matching shop/i);
 });
@@ -50,7 +50,7 @@ test('buyFromCurrentShop rejects missing shop context', () => {
 test('buyFromCurrentShop respects inventory capacity', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10000;
+    state.player.wallet.coin = 10000;
     const inventory = state.player.inventoryState.containers.inventory.items;
     for (let index = 0; index < 30; index += 1) {
         inventory.push({ id: `filler-${index}`, name: `Filler ${index}`, kind: 'misc', quantity: 1 });
@@ -62,22 +62,22 @@ test('buyFromCurrentShop respects inventory capacity', () => {
     assert.equal(inventory.length, 30);
 });
 
-test('sellToCurrentShop rejects noSell item without mutating inventory or gil', () => {
+test('sellToCurrentShop rejects noSell item without mutating inventory or coin', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'royal-keepsake',
         name: 'Royal Keepsake',
         kind: 'misc',
-        valueGil: 100,
+        valueCoin: 100,
         flags: ['noSell'],
     });
 
     const result = sellToCurrentShop(state, 'Royal Keepsake');
 
     assert.match(result, /noSell/);
-    assert.equal(state.player.wallet.gil, 10);
+    assert.equal(state.player.wallet.coin, 10);
     assert.equal(state.player.inventory.length, 1);
 });
 
@@ -88,7 +88,7 @@ test('sellToCurrentShop rejects key items', () => {
         id: 'gate-pass',
         name: 'Gate Pass',
         kind: 'keyItem',
-        valueGil: 100,
+        valueCoin: 100,
     });
 
     const result = sellToCurrentShop(state, 'Gate Pass');
@@ -100,31 +100,31 @@ test('sellToCurrentShop rejects key items', () => {
 test('sellToCurrentShop rejects zero-value items unless explicitly allowed', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 5;
+    state.player.wallet.coin = 5;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'weathered-note',
         name: 'Weathered Note',
         kind: 'misc',
-        valueGil: 0,
+        valueCoin: 0,
     });
 
     const result = sellToCurrentShop(state, 'Weathered Note');
 
     assert.match(result, /no vendor value/i);
-    assert.equal(state.player.wallet.gil, 5);
+    assert.equal(state.player.wallet.coin, 5);
     assert.equal(state.player.inventory.length, 1);
 });
 
-test('sellToCurrentShop removes one stack item by default and adds gil after removal', () => {
+test('sellToCurrentShop removes one stack item by default and adds coin after removal', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'wild-rabbit-hide',
         name: 'Wild Rabbit Hide',
         kind: 'material',
         quantity: 3,
-        valueGil: 8,
+        valueCoin: 8,
     });
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide');
@@ -133,126 +133,126 @@ test('sellToCurrentShop removes one stack item by default and adds gil after rem
     assert.match(result, /Money now: 14 Coin/);
     assert.equal(state.player.inventory.length, 1);
     assert.equal(state.player.inventory[0].quantity, 2);
-    assert.equal(state.player.wallet.gil, 14);
+    assert.equal(state.player.wallet.coin, 14);
 });
 
 test('sellToCurrentShop does not misparse +1 item names as quantity', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'bronze-harness-plus-one',
         name: 'Bronze Harness +1',
         kind: 'equipment',
-        valueGil: 120,
+        valueCoin: 120,
     });
 
     const result = sellToCurrentShop(state, 'Bronze Harness +1');
 
     assert.match(result, /Sold Bronze Harness \+1 for 60 Coin/);
-    assert.equal(state.player.wallet.gil, 70);
+    assert.equal(state.player.wallet.coin, 70);
     assert.equal(state.player.inventory.length, 0);
 });
 
 test('sellToCurrentShop supports explicit x quantity syntax', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'wild-rabbit-hide',
         name: 'Wild Rabbit Hide',
         kind: 'material',
         quantity: 3,
-        valueGil: 8,
+        valueCoin: 8,
     });
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide x2');
 
     assert.match(result, /Sold Wild Rabbit Hide x2 for 8 Coin/);
-    assert.equal(state.player.wallet.gil, 18);
+    assert.equal(state.player.wallet.coin, 18);
     assert.equal(state.player.inventory[0].quantity, 1);
 });
 
 test('sellToCurrentShop supports explicit qty quantity syntax', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'wild-rabbit-hide',
         name: 'Wild Rabbit Hide',
         kind: 'material',
         quantity: 3,
-        valueGil: 8,
+        valueCoin: 8,
     });
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide qty 2');
 
     assert.match(result, /Sold Wild Rabbit Hide x2 for 8 Coin/);
-    assert.equal(state.player.wallet.gil, 18);
+    assert.equal(state.player.wallet.coin, 18);
     assert.equal(state.player.inventory[0].quantity, 1);
 });
 
 test('sellToCurrentShop treats bare trailing numbers as part of the item name', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'numbered-hide-5',
         name: 'Numbered Hide 5',
         kind: 'material',
         quantity: 1,
-        valueGil: 20,
+        valueCoin: 20,
     });
 
     const result = sellToCurrentShop(state, 'Numbered Hide 5');
 
     assert.match(result, /Sold Numbered Hide 5 for 10 Coin/);
-    assert.equal(state.player.wallet.gil, 20);
+    assert.equal(state.player.wallet.coin, 20);
     assert.equal(state.player.inventory.length, 0);
 });
 
-test('sellToCurrentShop does not add gil when quantity removal fails', () => {
+test('sellToCurrentShop does not add coin when quantity removal fails', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'wild-rabbit-hide',
         name: 'Wild Rabbit Hide',
         kind: 'material',
         quantity: 2,
-        valueGil: 8,
+        valueCoin: 8,
     });
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide x5');
 
     assert.match(result, /Only 2 Wild Rabbit Hide available/);
-    assert.equal(state.player.wallet.gil, 10);
+    assert.equal(state.player.wallet.coin, 10);
     assert.equal(state.player.inventory.length, 1);
     assert.equal(state.player.inventory[0].quantity, 2);
 });
 
 test('sellToCurrentShop requires a current shop POI', () => {
     const state = createInitialState();
-    state.player.wallet.gil = 10;
+    state.player.wallet.coin = 10;
     addItemToContainer(state.player.inventoryState, 'inventory', {
         id: 'wild-rabbit-hide',
         name: 'Wild Rabbit Hide',
         kind: 'material',
         quantity: 1,
-        valueGil: 8,
+        valueCoin: 8,
     });
 
     const result = sellToCurrentShop(state, 'Wild Rabbit Hide');
 
     assert.match(result, /no matching shop/i);
-    assert.equal(state.player.wallet.gil, 10);
+    assert.equal(state.player.wallet.coin, 10);
     assert.equal(state.player.inventory.length, 1);
 });
 
 test('router exposes buy and sell commands', () => {
     const state = createInitialState();
     moveToSellaThorn(state);
-    state.player.wallet.gil = 100;
+    state.player.wallet.coin = 100;
     const router = createCommandRouter(state, {
         saveGame: () => true,
         clearSave: () => {},
@@ -264,4 +264,25 @@ test('router exposes buy and sell commands', () => {
     assert.match(router('inventory'), /Bronze Sword/);
     assert.match(router('sell Bronze Sword'), /Sold Bronze Sword for 38 Coin/);
     assert.match(router('inventory'), /empty/);
+});
+
+test('a sale that would overflow the Coin wallet leaves the item and balance untouched', () => {
+    const state = createInitialState();
+    moveToSellaThorn(state);
+    state.player.wallet.coin = Number.MAX_SAFE_INTEGER;
+    assert.ok(addItemToContainer(state.player.inventoryState, 'inventory', { id: 'overflow-test-hide', name: 'Overflow Test Hide', kind: 'material', valueCoin: 8, quantity: 1 }).ok);
+    const before = JSON.stringify(state.player.inventoryState);
+    assert.match(sellToCurrentShop(state, 'Overflow Test Hide'), /cannot be credited/);
+    assert.equal(state.player.wallet.coin, Number.MAX_SAFE_INTEGER);
+    assert.equal(JSON.stringify(state.player.inventoryState), before);
+});
+
+test('an invalid Coin balance cannot buy merchandise', () => {
+    const state = createInitialState();
+    moveToSellaThorn(state);
+    state.player.wallet.coin = NaN;
+    const before = JSON.stringify(state.player.inventoryState);
+    assert.match(buyFromCurrentShop(state, 'Bronze Sword'), /Not enough money/);
+    assert.equal(JSON.stringify(state.player.inventoryState), before);
+    assert.ok(Number.isNaN(state.player.wallet.coin));
 });

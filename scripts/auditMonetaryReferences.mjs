@@ -3,7 +3,7 @@ import { resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
-const IDENTIFIER = /\b(?:gil[A-Z]\w*|[A-Za-z]\w*Gil(?:[A-Z]\w*)?|Gil[A-Z]\w*|gil|Gil|GIL|CURRENCY_KEYS|conquestPoints|imperialStanding|alliedNotes|bayld|sparks|accolades)\b/g;
+const IDENTIFIER = /\b(?:\w+_GIL(?:_\w*)?|gil[A-Z]\w*|[A-Za-z]\w*Gil(?:[A-Z]\w*)?|Gil[A-Z]\w*|gil|Gil|GIL|CURRENCY_KEYS|conquestPoints|imperialStanding|alliedNotes|bayld|sparks|accolades)\b/g;
 const SECONDARY = /\b(?:conquestPoints|imperialStanding|alliedNotes|bayld|sparks|accolades)\b/;
 const WALLET = /\bwallet\b|\bCURRENCY_KEYS\b|\bcreateWallet\b|\bvalidatePersistedPlayerWallet\b/;
 const EXCLUDED = new Set(['.git', 'node_modules', 'coverage', 'dist', 'docs', 'artifacts', '.cache']);

@@ -44,7 +44,7 @@ export const ITEM_FLAGS = Object.freeze([
 export const ITEM_CONSUMPTION_MODES = Object.freeze(['direct', 'processRequired', 'nonFood']);
 export const ITEM_CONSUMPTION_HAZARDS = Object.freeze(['none', 'pathogenRisk', 'rawToxic', 'rawIrritant']);
 
-export const ITEM_SCHEMA_VERSION = 5;
+export const ITEM_SCHEMA_VERSION = 6;
 
 export function normalizeItem(rawItem = {}) {
     const kind = rawItem.kind ?? ITEM_KINDS.MISC;
@@ -66,7 +66,7 @@ export function normalizeItem(rawItem = {}) {
         quantity,
         stackable,
         maxStack,
-        valueGil: rawItem.valueGil ?? 0,
+        valueCoin: rawItem.valueCoin ?? 0,
         tags: [...(rawItem.tags ?? [])],
         consumption: normalizeItemConsumption(rawItem.consumption),
         source: rawItem.source ?? null,

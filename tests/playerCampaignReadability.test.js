@@ -155,19 +155,19 @@ test('PX5 turns Varric follow-up into an honest semantic Brasshaven to Starfen r
     view = model(state);
     campaign = entry(view, CAMPAIGN_ID);
 
-    // PX4 leaves 36 gil; the real Forge-Mere fare is 52. PX5 should not hide that
+    // PX4 leaves 36 Coin; the real Forge-Mere fare is 52. PX5 should not hide that
     // economy constraint or manufacture a free route merely to keep the quest arrow moving.
     const fare = fareFor(LONG_ROAD_SERVICE_ID, 'brasshaven-iron-quay', 'mistmere-reedport');
     assert.equal(fare, 52);
-    assert.equal(state.player.wallet.gil, 36);
+    assert.equal(state.player.wallet.coin, 36);
     assert.equal(campaign.status, 'blocked');
     assert.equal(campaign.action, null);
-    assert.ok(campaign.blockers.some((blocker) => blocker.includes('52 gil') && blocker.includes('36')));
+    assert.ok(campaign.blockers.some((blocker) => blocker.includes('52 Coin') && blocker.includes('36')));
     assert.doesNotMatch(`${campaign.title} ${campaign.summary} ${campaign.progress}`, /Tall Reedbed|source-west-starfen-reedbed/i);
 
     // Give this focused readiness fixture exactly the missing canonical funds. The same
     // projection must now expose the existing scheduled-transport authority directly.
-    state.player.wallet.gil = fare;
+    state.player.wallet.coin = fare;
     view = model(state);
     campaign = entry(view, CAMPAIGN_ID);
     assert.equal(campaign.status, 'ready');

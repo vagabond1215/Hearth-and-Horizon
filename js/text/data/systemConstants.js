@@ -128,15 +128,7 @@ export const STATUS_CATEGORIES = Object.freeze({
     SPECIAL: 'special',
 });
 
-export const CURRENCY_KEYS = Object.freeze([
-    'gil',
-    'conquestPoints',
-    'imperialStanding',
-    'alliedNotes',
-    'bayld',
-    'sparks',
-    'accolades',
-]);
+export const CURRENCY_KEYS = Object.freeze(['coin']);
 
 export function createZeroBlock(keys) {
     return Object.fromEntries(keys.map((key) => [key, 0]));

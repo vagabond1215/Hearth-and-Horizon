@@ -12,7 +12,7 @@ export const CURRENCY_DENOMINATIONS = Object.freeze([
     { id: 'mythril-crown', name: 'Mythril Crown', value: 5000000, massGrams: null, form: 'reserve-issue' },
 ].map(Object.freeze));
 
-// Temporary 1:1 interpretation of the existing gil amount fields. Do not duplicate balances.
+// One integer Coin amount; denominations are presentation, not separate balances.
 export function formatCurrencyAmount(amount) {
     if (!Number.isSafeInteger(amount)) return 'Unknown amount';
     const fingerValue = CURRENCY_DENOMINATIONS.find(d => d.id === 'gold-finger').value;

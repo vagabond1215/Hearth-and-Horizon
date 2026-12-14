@@ -20,8 +20,8 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
-    assert.equal(VERSION.gameState, 21);
-    assert.equal(VERSION.data, 92);
+    assert.equal(VERSION.gameState, 22);
+    assert.equal(VERSION.data, 93);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);
@@ -107,21 +107,21 @@ test('version manifest separates product package persistence data and scale-cont
             lifecycleHarness: '0.13.0',
             timedTasks: '0.2.0',
             projects: '0.2.0',
-            cultivation: '0.2.0',
+            cultivation: '0.3.0',
             campaignRecovery: '0.3.0',
             workTasks: '0.2.0',
             workProficiencies: '0.2.0',
             dayCycle: '0.2.0',
             dayCyclePersistence: '0.1.0',
-            resourceOpportunities: '0.2.0',
+            resourceOpportunities: '0.3.0',
             abilityEngine: '0.7.0',
-            transport: '0.4.1',
+            transport: '0.4.2',
             liveTick: '0.2.1',
             domRoot: '0.1.0',
             commandShell: '0.5.4',
             slashCommands: '0.5.0',
             accountSaves: '0.7.1',
-            commitments: '0.10.0',
+            commitments: '0.11.0',
             npcSchedules: '0.9.0',
             contentCatalogRegistry: '0.4.0',
             contentPackSchema: '0.2.0',
@@ -136,8 +136,8 @@ test('version manifest separates product package persistence data and scale-cont
             carriedLoad: '0.2.1',
             inventoryContainers: '0.8.0',
             inventoryTransfers: '0.8.1',
-            validation: '0.54.0',
-            walletPersistence: '0.1.0',
+            validation: '0.55.0',
+            walletPersistence: '0.2.0',
             playerDerivedState: '0.1.2',
             npcWorldProjection: '0.1.1',
             enemyEncounterProjection: '0.1.0',
@@ -154,7 +154,7 @@ test('version manifest separates product package persistence data and scale-cont
             battleEngine: '0.14.0',
             combatTurns: '0.7.1',
             combatSimulation: '0.3.0',
-            combatActions: '0.12.0',
+            combatActions: '0.12.1',
             combatResolution: '0.2.0',
             combatGeometry: '0.3.0',
             combatFields: '0.1.0',
@@ -167,7 +167,7 @@ test('version manifest separates product package persistence data and scale-cont
             poiDiscovery: '0.4.0',
             gameViewModels: '0.19.1',
             trainingServices: '0.1.0',
-            playerEntity: '0.11.0',
+            playerEntity: '0.12.0',
             progression: '0.8.1',
             characterAffinity: '0.1.0',
         },
@@ -177,8 +177,8 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Product: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
-    assert.match(describeVersion(), /Game State: 21/);
-    assert.match(describeVersion(), /Data: 92/);
+    assert.match(describeVersion(), /Game State: 22/);
+    assert.match(describeVersion(), /Data: 93/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
@@ -197,16 +197,16 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /capabilities: 0\.5\.0/);
     assert.match(describeSystemVersions(), /abilityCatalog: 0\.11\.0/);
     assert.match(describeSystemVersions(), /npcSchedules: 0\.9\.0/);
-    assert.match(describeSystemVersions(), /validation: 0\.54\.0/);
-    assert.match(describeSystemVersions(), /cultivation: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /commitments: 0\.10\.0/);
+    assert.match(describeSystemVersions(), /validation: 0\.55\.0/);
+    assert.match(describeSystemVersions(), /cultivation: 0\.3\.0/);
+    assert.match(describeSystemVersions(), /commitments: 0\.11\.0/);
     assert.match(describeSystemVersions(), /companionCatalog: 0\.4\.0/);
     assert.match(describeSystemVersions(), /party: 0\.6\.0/);
     assert.match(describeSystemVersions(), /companions: 0\.4\.0/);
     assert.match(describeSystemVersions(), /relationships: 0\.2\.0/);
     assert.match(describeSystemVersions(), /socialRequirements: 0\.1\.0/);
     assert.match(describeSystemVersions(), /socialRequirementEngine: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /playerContinuity: 0\.8\.0/);
+    assert.match(describeSystemVersions(), /playerContinuity: 0\.8\.1/);
     assert.match(describeSystemVersions(), /npcWorldProjection: 0\.1\.1/);
     assert.match(describeSystemVersions(), /enemyEncounterProjection: 0\.1\.0/);
     assert.match(describeSystemVersions(), /presentationLog: 0\.1\.0/);
@@ -223,7 +223,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /combatTurns: 0\.7\.1/);
     assert.match(describeSystemVersions(), /combatSimulation: 0\.3\.0/);
     assert.match(describeSystemVersions(), /abilityEngine: 0\.7\.0/);
-    assert.match(describeSystemVersions(), /combatActions: 0\.12\.0/);
+    assert.match(describeSystemVersions(), /combatActions: 0\.12\.1/);
     assert.match(describeSystemVersions(), /combatResolution: 0\.2\.0/);
     assert.match(describeSystemVersions(), /combatGeometry: 0\.3\.0/);
     assert.match(describeSystemVersions(), /combatFields: 0\.1\.0/);
@@ -233,12 +233,12 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /weaponKataCatalog: 0\.3\.0/);
     assert.match(describeSystemVersions(), /weaponKata: 0\.3\.0/);
     assert.match(describeSystemVersions(), /trainingServices: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /playerEntity: 0\.11\.0/);
+    assert.match(describeSystemVersions(), /playerEntity: 0\.12\.0/);
     assert.match(describeSystemVersions(), /progression: 0\.8\.1/);
     assert.match(describeSystemVersions(), /characterAffinity: 0\.1\.0/);
     assert.match(describeSystemVersions(), /localityNavigation: 0\.5\.1/);
     assert.match(describeSystemVersions(), /pois: 0\.4\.6/);
-    assert.match(describeSystemVersions(), /walletPersistence: 0\.1\.0/);
+    assert.match(describeSystemVersions(), /walletPersistence: 0\.2\.0/);
     assert.match(describeSystemVersions(), /statusEngine: 0\.4\.0/);
     assert.match(describeSystemVersions(), /saveEncoding: 0\.9\.0/);
     assert.match(describeSystemVersions(), /dayCyclePersistence: 0\.1\.0/);

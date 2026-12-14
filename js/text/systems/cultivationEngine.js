@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinDebit } from './walletEngine.js';
 import { getResourceItem } from '../data/resourceItems.js';
 import { validateProvenance } from '../data/resourceProvenance.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
@@ -34,7 +36,7 @@ export const CULTIVATION_TEND_DUE_SECONDS = SECONDS_PER_DAY;
 export const CULTIVATION_BASE_PREPARE_SECONDS = 15 * 60;
 export const CULTIVATION_BASE_TEND_SECONDS = 10 * 60;
 export const CULTIVATION_BASE_HARVEST_QUANTITY = 3;
-export const CULTIVATION_DELEGATION_WAGE_GIL = 12;
+export const CULTIVATION_DELEGATION_WAGE_COIN = 12;
 export const CULTIVATION_DELEGATION_UNLOCK_HARVESTS = 1;
 export const CULTIVATION_DELEGATION_UNLOCK_PROFICIENCY = 4;
 export const CULTIVATION_DELEGATED_TEND_SECONDS = CULTIVATION_BASE_TEND_SECONDS;
@@ -188,7 +190,7 @@ export function canDelegateCultivationTending(state) {
     const plot = cultivation.plot;
     const proficiency = getWorkProficiency(state.player, CULTIVATION_PROFICIENCY_ID);
     const now = ensureWorldTimeState(state).totalSeconds;
-    const gil = state.player?.wallet?.gil ?? 0;
+    const coin = state.player?.wallet?.coin ?? 0;
     const blockers = [];
     if (plot.harvestCount < CULTIVATION_DELEGATION_UNLOCK_HARVESTS || proficiency < CULTIVATION_DELEGATION_UNLOCK_PROFICIENCY) {
         blockers.push('Complete one full Sweetroot cycle yourself before paying someone else to handle the routine tending.');
@@ -200,14 +202,14 @@ export function canDelegateCultivationTending(state) {
     if (state.activeBattle?.phase === 'active') blockers.push('Tending help cannot be arranged during combat.');
     if (state.travel?.active) blockers.push('Tending help cannot be arranged during active travel.');
     if (plot.crop && now >= plot.crop.tendDueAtWorldSeconds) blockers.push('Tending help must be arranged before the crop reaches its tending boundary.');
-    if (gil < CULTIVATION_DELEGATION_WAGE_GIL) blockers.push(`Tending help costs ${CULTIVATION_DELEGATION_WAGE_GIL} gil.`);
+    if (planCoinDebit(state.player?.wallet, CULTIVATION_DELEGATION_WAGE_COIN) === null) blockers.push(`Tending help costs ${formatCurrencyAmount(CULTIVATION_DELEGATION_WAGE_COIN)}.`);
     return Object.freeze({
         ok: blockers.length === 0,
         blockers: Object.freeze(blockers),
         proficiency,
         harvestCount: plot.harvestCount,
-        gil,
-        wageGil: CULTIVATION_DELEGATION_WAGE_GIL,
+        coin,
+        wageCoin: CULTIVATION_DELEGATION_WAGE_COIN,
     });
 }
 
@@ -221,12 +223,14 @@ export function scheduleCultivationTendingDelegation(state) {
     const startsAtWorldSeconds = crop.tendDueAtWorldSeconds;
     const completesAtWorldSeconds = startsAtWorldSeconds + CULTIVATION_DELEGATED_TEND_SECONDS;
 
-    state.player.wallet.gil -= CULTIVATION_DELEGATION_WAGE_GIL;
+    const nextCoin = planCoinDebit(state.player.wallet, CULTIVATION_DELEGATION_WAGE_COIN);
+    if (nextCoin === null) return failure('cultivation.delegation-blocked', 'Insufficient valid Coin balance.');
+    state.player.wallet.coin = nextCoin;
     plot.delegation.assignment = {
         version: CULTIVATION_DELEGATION_VERSION,
         cycle: crop.cycle,
         status: 'active',
-        wageGil: CULTIVATION_DELEGATION_WAGE_GIL,
+        wageCoin: CULTIVATION_DELEGATION_WAGE_COIN,
         hiredAtWorldSeconds: now,
         startsAtWorldSeconds,
         completesAtWorldSeconds,
@@ -235,8 +239,8 @@ export function scheduleCultivationTendingDelegation(state) {
     const event = emitSemanticEvent(state, 'cultivation.tending-delegated', {
         plotId: plot.id,
         cycle: crop.cycle,
-        wageGil: CULTIVATION_DELEGATION_WAGE_GIL,
-        gilRemaining: state.player.wallet.gil,
+        wageCoin: CULTIVATION_DELEGATION_WAGE_COIN,
+        coinRemaining: state.player.wallet.coin,
         hiredAtWorldSeconds: now,
         startsAtWorldSeconds,
         completesAtWorldSeconds,
@@ -247,12 +251,12 @@ export function scheduleCultivationTendingDelegation(state) {
         outcome: 'scheduled',
         data: {
             assignment: snapshotDelegationAssignment(plot.delegation.assignment),
-            wageGil: CULTIVATION_DELEGATION_WAGE_GIL,
-            gilRemaining: state.player.wallet.gil,
+            wageCoin: CULTIVATION_DELEGATION_WAGE_COIN,
+            coinRemaining: state.player.wallet.coin,
             eventId: event.id,
         },
         display: {
-            text: `You pay ${CULTIVATION_DELEGATION_WAGE_GIL} gil for local tending help. The bed will be handled ten fictional minutes after tending becomes due, leaving your own time free.`,
+            text: `You pay ${formatCurrencyAmount(CULTIVATION_DELEGATION_WAGE_COIN)} for local tending help. The bed will be handled ten fictional minutes after tending becomes due, leaving your own time free.`,
         },
     });
 }
@@ -273,7 +277,7 @@ export function reconcileCultivationDelegation(state, cultivationState = null) {
     const event = emitSemanticEvent(state, 'cultivation.delegated-tending-completed', {
         plotId: plot.id,
         cycle: plot.crop.cycle,
-        wageGil: assignment.wageGil,
+        wageCoin: assignment.wageCoin,
         tendedAtWorldSeconds: assignment.completedAtWorldSeconds,
         readyAtWorldSeconds: plot.crop.readyAtWorldSeconds,
     }, { source: 'cultivationEngine' });
@@ -464,7 +468,7 @@ export function createCultivationModel(state) {
     const now = ensureWorldTimeState(state).totalSeconds;
     const delegationUnlocked = plot.harvestCount >= CULTIVATION_DELEGATION_UNLOCK_HARVESTS
         && proficiency >= CULTIVATION_DELEGATION_UNLOCK_PROFICIENCY;
-    const gil = state.player?.wallet?.gil ?? 0;
+    const coin = state.player?.wallet?.coin ?? 0;
 
     let opportunityStatus = atHome ? 'ready' : 'available';
     let summary = 'Keep a small Sweetroot bed at your lodging and turn field material into a repeatable local food-and-medicine crop.';
@@ -495,15 +499,15 @@ export function createCultivationModel(state) {
         const remaining = Math.max(0, plot.crop.tendDueAtWorldSeconds - now);
         progress = `Growing. Tending becomes due in ${formatDuration(remaining)}; maturity follows on the second fictional day.`;
         if (delegationUnlocked) {
-            if (atHome && gil >= CULTIVATION_DELEGATION_WAGE_GIL) {
+            if (atHome && coin >= CULTIVATION_DELEGATION_WAGE_COIN) {
                 action = cultivationAction(
                     'cultivation:delegate-tend',
-                    `Arrange tending help · ${CULTIVATION_DELEGATION_WAGE_GIL} gil`,
+                    `Arrange tending help · ${formatCurrencyAmount(CULTIVATION_DELEGATION_WAGE_COIN)}`,
                     'cultivation.tend',
                 );
-                progress = `Growing. You have earned the option to pay ${CULTIVATION_DELEGATION_WAGE_GIL} gil now so routine tending is handled after the first fictional day while your own time stays free.`;
+                progress = `Growing. You have earned the option to pay ${formatCurrencyAmount(CULTIVATION_DELEGATION_WAGE_COIN)} now so routine tending is handled after the first fictional day while your own time stays free.`;
             } else if (atHome) {
-                progress = `Growing. Tending help is unlocked, but it costs ${CULTIVATION_DELEGATION_WAGE_GIL} gil and you currently have ${gil}.`;
+                progress = `Growing. Tending help is unlocked, but it costs ${formatCurrencyAmount(CULTIVATION_DELEGATION_WAGE_COIN)} and you currently have ${formatCurrencyAmount(coin)}.`;
             } else {
                 progress = `Growing. Return to ${homeName} before the tending boundary if you want to arrange paid local help.`;
             }
@@ -636,7 +640,7 @@ export function validateCultivationState(cultivation, workState = null) {
         if (assignment.version !== CULTIVATION_DELEGATION_VERSION) issues.push(`cultivation.plot.delegation.assignment.version must be ${CULTIVATION_DELEGATION_VERSION}.`);
         if (!positiveInteger(assignment.cycle) || assignment.cycle !== crop?.cycle) issues.push('cultivation.plot.delegation.assignment.cycle must match the growing crop cycle.');
         if (!CULTIVATION_DELEGATION_STATUSES.includes(assignment.status)) issues.push('cultivation.plot.delegation.assignment.status is invalid.');
-        if (assignment.wageGil !== CULTIVATION_DELEGATION_WAGE_GIL) issues.push(`cultivation.plot.delegation.assignment.wageGil must be ${CULTIVATION_DELEGATION_WAGE_GIL}.`);
+        if (assignment.wageCoin !== CULTIVATION_DELEGATION_WAGE_COIN) issues.push(`cultivation.plot.delegation.assignment.wageCoin must be ${CULTIVATION_DELEGATION_WAGE_COIN}.`);
         if (!nonNegativeInteger(assignment.hiredAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.hiredAtWorldSeconds is invalid.');
         if (!nonNegativeInteger(assignment.startsAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.startsAtWorldSeconds is invalid.');
         if (!nonNegativeInteger(assignment.completesAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.completesAtWorldSeconds is invalid.');

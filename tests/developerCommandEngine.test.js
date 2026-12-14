@@ -39,9 +39,9 @@ test('DEV1 heal and victory do not advance time or award victory twice', () => {
     assert.equal(state.activeBattle.phase, 'victory');
     assert.equal(state.activeBattle.rewards.resolved, true);
     assert.ok(state.activeBattle.rewards.resourceOpportunities.length > 0);
-    const gil = state.player.wallet.gil;
+    const coin = state.player.wallet.coin;
     assert.match(qa('/dev win'), /REFUSED/);
-    assert.equal(state.player.wallet.gil, gil);
+    assert.equal(state.player.wallet.coin, coin);
     assert.equal(state.worldTime.totalSeconds, now);
     assert.deepEqual(validateGameState(state), []);
 });

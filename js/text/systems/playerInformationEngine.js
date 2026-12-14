@@ -85,7 +85,7 @@ function createPreparationModel(state) {
 
     const itemCount = containers.reduce((sum, container) => sum + container.items.reduce((inner, item) => inner + item.quantity, 0), 0);
     return Object.freeze({
-        gil: Math.max(0, Number(state.player.wallet?.gil) || 0),
+        coin: Math.max(0, Number(state.player.wallet?.coin) || 0),
         itemCount,
         equipment: Object.freeze(equipment),
         containers: Object.freeze(containers),
@@ -362,7 +362,7 @@ function emptyInformationModel(query) {
     const empty = Object.freeze([]);
     return Object.freeze({
         version: PLAYER_INFORMATION_VERSION,
-        preparation: Object.freeze({ gil: 0, itemCount: 0, equipment: empty, containers: empty }),
+        preparation: Object.freeze({ coin: 0, itemCount: 0, equipment: empty, containers: empty }),
         skills: Object.freeze({ entries: empty }),
         capabilities: Object.freeze({ entries: empty }),
         abilities: Object.freeze({ entries: empty }),

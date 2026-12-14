@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createNewGameState } from '../js/text/gameState.js';
 import {
     CULTIVATION_DELEGATED_TEND_SECONDS,
-    CULTIVATION_DELEGATION_WAGE_GIL,
+    CULTIVATION_DELEGATION_WAGE_COIN,
     CULTIVATION_GROWTH_SECONDS,
     CULTIVATION_TEND_DUE_SECONDS,
     startCultivationPreparation,
@@ -68,7 +68,7 @@ test('cultivation schema rejects forged crop timing, delegated tending, and malf
         version: 1,
         cycle: 1,
         status: 'active',
-        wageGil: CULTIVATION_DELEGATION_WAGE_GIL,
+        wageCoin: CULTIVATION_DELEGATION_WAGE_COIN,
         hiredAtWorldSeconds: plantedAt + CULTIVATION_TEND_DUE_SECONDS,
         startsAtWorldSeconds: plantedAt + CULTIVATION_TEND_DUE_SECONDS,
         completesAtWorldSeconds: plantedAt + CULTIVATION_TEND_DUE_SECONDS + CULTIVATION_DELEGATED_TEND_SECONDS,

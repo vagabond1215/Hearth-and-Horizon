@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinDebit } from './walletEngine.js';
 import {
     getNextServiceDeparture,
     getRoute,
@@ -70,7 +72,7 @@ export function describeTransportServiceBoard(state, options = {}) {
             const readiness = entry.blockers.length
                 ? `Blocked: ${entry.blockers.join(' ')}`
                 : `Boardable; next departure in ${formatDuration(entry.waitSeconds)}.`;
-            return `- ${entry.serviceName} to ${entry.destinationName}: ${entry.fareAmount} ${entry.currencyId}, load ${entry.cargoUnits}/${entry.cargoAllowanceUnits}, every ${formatDuration(entry.cadenceSeconds)}, travel ${formatDuration(entry.durationSeconds)}. ${readiness}`;
+            return `- ${entry.serviceName} to ${entry.destinationName}: ${formatCurrencyAmount(entry.fareAmount)}, load ${entry.cargoUnits}/${entry.cargoAllowanceUnits}, every ${formatDuration(entry.cadenceSeconds)}, travel ${formatDuration(entry.durationSeconds)}. ${readiness}`;
         }),
     ].join('\n');
 }
@@ -99,8 +101,8 @@ function createQuote(state, service, journey, context) {
     if (context.cargoUnits > service.cargoAllowanceUnits) {
         blockers.push(`You are carrying ${context.cargoUnits} cargo units; ${service.name} carries at most ${service.cargoAllowanceUnits}.`);
     }
-    if (availableFunds < fareAmount) {
-        blockers.push(`Fare is ${fareAmount} ${service.fare.currencyId}; you have ${availableFunds}.`);
+    if (service.fare.currencyId !== 'coin' || planCoinDebit(wallet, fareAmount) === null) {
+        blockers.push(`Fare is ${formatCurrencyAmount(fareAmount)}; you have ${formatCurrencyAmount(availableFunds)}.`);
     }
 
     return Object.freeze({

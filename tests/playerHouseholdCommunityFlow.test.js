@@ -37,7 +37,7 @@ const CASES = Object.freeze([
         contactName: 'Mira Fen',
         poiId: 'poi-sandoria-s-aveline',
         commitmentId: 'commitment-thornwall-hearth-sweetroot-share',
-        rewardGil: 18,
+        rewardCoin: 18,
         followUpDelayDays: 2,
         relationshipAfterResolve: { familiarity: 1, respect: 0, trust: 0, obligation: 1 },
         followUpPattern: /neighbor|morning|lodging garden/i,
@@ -48,7 +48,7 @@ const CASES = Object.freeze([
         contactName: 'Mae Oris',
         poiId: 'poi-bastok-markets-carmelide',
         commitmentId: 'commitment-brasshaven-courtyard-sweetroot-share',
-        rewardGil: 24,
+        rewardCoin: 24,
         followUpDelayDays: 1,
         relationshipAfterResolve: { familiarity: 0, respect: 1, trust: 1, obligation: 0 },
         followUpPattern: /courtyard|routine work|bed/i,
@@ -59,7 +59,7 @@ const CASES = Object.freeze([
         contactName: 'Kiri Fen',
         poiId: 'poi-waters-hilkomu-makimu',
         commitmentId: 'commitment-mistmere-canalside-sweetroot-share',
-        rewardGil: 20,
+        rewardCoin: 20,
         followUpDelayDays: 2,
         relationshipAfterResolve: { familiarity: 1, respect: 0, trust: 1, obligation: 0 },
         followUpPattern: /feverish neighbor|remedy|bed/i,
@@ -184,18 +184,18 @@ test('0.8.900 adds three scheduled home-community relationships driven by cultiv
         entry = commitmentEntry(state, fixture.commitmentId);
         assert.equal(entry.status, 'ready');
         assert.equal(entry.action?.intent, 'commitment.resolve');
-        const gilBefore = state.player.wallet.gil;
+        const coinBefore = state.player.wallet.coin;
         dispatchEntry(state, entry);
-        assert.equal(state.player.wallet.gil, gilBefore + fixture.rewardGil);
+        assert.equal(state.player.wallet.coin, coinBefore + fixture.rewardCoin);
         assert.equal(quantityBySource(state, CULTIVATION_PLOT_ID), 0, 'the cultivated delivery is consumed exactly once');
         assert.equal(quantityBySource(state, 'source-west-elderwood-sweetroot-patch'), 1, 'the unrelated wild root remains carried');
         assert.deepEqual(getNpcRelationship(state, fixture.contactNpcId).dimensions, fixture.relationshipAfterResolve);
 
-        const rewardGil = state.player.wallet.gil;
+        const rewardCoin = state.player.wallet.coin;
         entry = commitmentEntry(state, fixture.commitmentId);
         assert.ok(entry);
         assert.notEqual(entry.action?.intent, 'commitment.resolve');
-        assert.equal(state.player.wallet.gil, rewardGil);
+        assert.equal(state.player.wallet.coin, rewardCoin);
 
         assert.equal(saveGame(state), true);
         state = loadCharacter(characterName);

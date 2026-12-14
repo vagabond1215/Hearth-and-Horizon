@@ -84,7 +84,7 @@ export function createDefeatedEnemyResourceOpportunity(state, enemy, options = {
             name: drop.name,
             kind: drop.kind,
             quantity: drop.quantity,
-            valueGil: drop.valueGil,
+            valueCoin: drop.valueCoin,
             tags: [...drop.tags],
             chance: drop.chance,
             recoveryAction: inferRecoveryAction(drop, ecosystem, family),
@@ -309,7 +309,7 @@ function resolveRecoveryOutputs(state, opportunity, action, fallbackRng, contain
             name: output.name,
             kind: output.kind,
             quantity: output.quantity,
-            valueGil: output.valueGil,
+            valueCoin: output.valueCoin,
             tags: [...output.tags],
             provenance: [{
                 type: provenanceTypeForOpportunity(opportunity.type),

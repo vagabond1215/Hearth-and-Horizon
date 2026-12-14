@@ -2,7 +2,7 @@ import { isNavigableCoordinate, isTopologyPlace } from './coordinates.js';
 import { getMap } from './maps.js';
 import { getPlace, isCoordinateInsidePlace } from './places.js';
 
-export const ROUTE_CATALOG_VERSION = 10;
+export const ROUTE_CATALOG_VERSION = 11;
 export const ROUTE_TYPES = Object.freeze(['road', 'track', 'causeway', 'caravanRoad', 'waterway']);
 export const ROUTE_TRAVEL_MODES = Object.freeze(['walk', 'caravan', 'coach', 'wagon', 'ferry', 'mount']);
 
@@ -408,7 +408,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-thornwall-southgate-crownfields', 'stop-crownfields-grange-north-road'],
         cadenceSeconds: 7200,
         firstDepartureOffsetSeconds: 5400,
-        fare: { currencyId: 'gil', baseAmount: 5, perSegmentAmount: 3 },
+        fare: { currencyId: 'coin', baseAmount: 5, perSegmentAmount: 3 },
         cargoAllowanceUnits: 20,
         boardingLeadSeconds: 120,
     }),
@@ -420,7 +420,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-thornwall-rivergate-caravan', 'stop-timbercross-landing-caravan', 'stop-brasshaven-iron-quay-caravan'],
         cadenceSeconds: 21600,
         firstDepartureOffsetSeconds: 21600,
-        fare: { currencyId: 'gil', baseAmount: 24, perSegmentAmount: 18 },
+        fare: { currencyId: 'coin', baseAmount: 24, perSegmentAmount: 18 },
         cargoAllowanceUnits: 24,
         boardingLeadSeconds: 300,
     }),
@@ -432,7 +432,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-timbercross-landing-caravan', 'stop-slatewater-waylodge-caravan', 'stop-brasshaven-iron-quay-caravan'],
         cadenceSeconds: 14400,
         firstDepartureOffsetSeconds: 9000,
-        fare: { currencyId: 'gil', baseAmount: 10, perSegmentAmount: 8 },
+        fare: { currencyId: 'coin', baseAmount: 10, perSegmentAmount: 8 },
         cargoAllowanceUnits: 18,
         boardingLeadSeconds: 180,
     }),
@@ -444,7 +444,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-brasshaven-iron-quay-eastbound', 'stop-mistmere-reedport-westbound'],
         cadenceSeconds: 28800,
         firstDepartureOffsetSeconds: 25200,
-        fare: { currencyId: 'gil', baseAmount: 30, perSegmentAmount: 22 },
+        fare: { currencyId: 'coin', baseAmount: 30, perSegmentAmount: 22 },
         cargoAllowanceUnits: 30,
         boardingLeadSeconds: 300,
     }),
@@ -456,7 +456,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-merewatch-delta-packet', 'stop-starfen-lower-delta-waterway', 'stop-tideglass-delta-packet'],
         cadenceSeconds: 10800,
         firstDepartureOffsetSeconds: 5400,
-        fare: { currencyId: 'gil', baseAmount: 10, perSegmentAmount: 7 },
+        fare: { currencyId: 'coin', baseAmount: 10, perSegmentAmount: 7 },
         cargoAllowanceUnits: 16,
         boardingLeadSeconds: 180,
     }),
@@ -468,7 +468,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-mistmere-reedport-mere-ferry', 'stop-merewatch-ferry', 'stop-reedcrown-isle-ferry'],
         cadenceSeconds: 7200,
         firstDepartureOffsetSeconds: 3600,
-        fare: { currencyId: 'gil', baseAmount: 8, perSegmentAmount: 6 },
+        fare: { currencyId: 'coin', baseAmount: 8, perSegmentAmount: 6 },
         cargoAllowanceUnits: 14,
         boardingLeadSeconds: 180,
     }),
@@ -480,7 +480,7 @@ const TRANSPORT_SERVICE_DEFINITIONS = Object.freeze({
         stopIds: ['stop-mistmere-reedport-ferry', 'stop-west-starfen-ferry'],
         cadenceSeconds: 3600,
         firstDepartureOffsetSeconds: 1800,
-        fare: { currencyId: 'gil', baseAmount: 6, perSegmentAmount: 4 },
+        fare: { currencyId: 'coin', baseAmount: 6, perSegmentAmount: 4 },
         cargoAllowanceUnits: 12,
         boardingLeadSeconds: 120,
     }),
@@ -608,7 +608,7 @@ export function validateRouteCatalog() {
         if (!nonNegativeInteger(service.firstDepartureOffsetSeconds)) issues.push(`${service.id} has invalid firstDepartureOffsetSeconds.`);
         if (!nonNegativeInteger(service.boardingLeadSeconds) || service.boardingLeadSeconds >= service.cadenceSeconds) issues.push(`${service.id} has invalid boardingLeadSeconds.`);
         if (!positiveInteger(service.cargoAllowanceUnits)) issues.push(`${service.id} has invalid cargoAllowanceUnits.`);
-        if (!String(service.fare.currencyId ?? '').trim() || !nonNegativeInteger(service.fare.baseAmount) || !nonNegativeInteger(service.fare.perSegmentAmount)) issues.push(`${service.id} has invalid fare.`);
+        if (service.fare.currencyId !== 'coin' || !Number.isSafeInteger(service.fare.baseAmount) || service.fare.baseAmount < 0 || !Number.isSafeInteger(service.fare.perSegmentAmount) || service.fare.perSegmentAmount < 0) issues.push(`${service.id} has invalid fare.`);
     }
 
     return issues;

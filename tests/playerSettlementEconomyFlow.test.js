@@ -69,9 +69,9 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(smelt.status, 'needsWorkshop');
     assert.equal(smelt.action.intent, 'locality.poi.visit');
     assert.equal(smelt.action.payload.poiId, 'poi-bastok-markets-reinberta');
-    assert.equal(smelt.inputSellGil, 16);
-    assert.equal(smelt.outputSellGil, 22);
-    assert.equal(smelt.tradeDeltaGil, 6);
+    assert.equal(smelt.inputSellCoin, 16);
+    assert.equal(smelt.outputSellCoin, 22);
+    assert.equal(smelt.tradeDeltaCoin, 6);
     assert.equal(smelt.durationSeconds, 300);
 
     assert.equal(useKnownPoi(state, smelt.action.payload.poiId, 'guild').ok, true);
@@ -105,18 +105,18 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     board = createSettlementServiceBoard(state);
     const ingotOffer = board.trade.sellOffers.find((offer) => offer.itemId === 'item-redstone-copper-ingot');
     assert.ok(ingotOffer);
-    assert.equal(ingotOffer.unitPriceGil, 22);
+    assert.equal(ingotOffer.unitPriceCoin, 22);
     assert.equal(ingotOffer.action.intent, 'shop.sell');
 
-    const walletBeforeSale = state.player.wallet.gil;
+    const walletBeforeSale = state.player.wallet.coin;
     const sold = sellToCurrentShopAction(state, ingotOffer.action.payload.itemQuery, ingotOffer.action.payload.shopQuery);
     assert.equal(sold.ok, true, sold.display?.text ?? sold.reason);
-    assert.equal(sold.data.gilEarned, 22);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 22);
+    assert.equal(sold.data.coinEarned, 22);
+    assert.equal(state.player.wallet.coin, walletBeforeSale + 22);
     assert.equal(quantity(state, 'item-redstone-copper-ingot'), 0);
     const duplicateSale = sellToCurrentShopAction(state, ingotOffer.action.payload.itemQuery, ingotOffer.action.payload.shopQuery);
     assert.equal(duplicateSale.ok, false);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 22, 'a sold item cannot pay twice');
+    assert.equal(state.player.wallet.coin, walletBeforeSale + 22, 'a sold item cannot pay twice');
 
     board = createSettlementServiceBoard(state);
     const waterOffer = board.trade.buyOffers.find((offer) => offer.itemId === 'flask-of-water');
@@ -125,8 +125,8 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(waterOffer.action.intent, 'shop.buy');
     const bought = buyFromCurrentShopAction(state, waterOffer.action.payload.itemQuery, waterOffer.action.payload.shopQuery);
     assert.equal(bought.ok, true, bought.display?.text ?? bought.reason);
-    assert.equal(bought.data.gilSpent, 8);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 14);
+    assert.equal(bought.data.coinSpent, 8);
+    assert.equal(state.player.wallet.coin, walletBeforeSale + 14);
     assert.equal(quantity(state, 'flask-of-water'), 1);
 
     state.player.resources.hp = Math.max(1, state.player.resources.hp - 20);
@@ -156,12 +156,12 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.doesNotMatch(html, /data-command="production"/);
     assert.doesNotMatch(html, /canonical authority|semantic event|exactly once/i);
 
-    const walletAfterLoop = state.player.wallet.gil;
+    const walletAfterLoop = state.player.wallet.coin;
     const timeAfterLoop = state.worldTime.totalSeconds;
     assert.equal(saveGame(state), true);
     state = loadCharacter('Market Circuit Auditor');
     assert.ok(state);
-    assert.equal(state.player.wallet.gil, walletAfterLoop);
+    assert.equal(state.player.wallet.coin, walletAfterLoop);
     assert.equal(state.worldTime.totalSeconds, timeAfterLoop);
     assert.equal(getWorkProficiency(state.player, 'metalworking'), 2);
     assert.equal(quantity(state, 'item-redstone-copper-ingot'), 0);

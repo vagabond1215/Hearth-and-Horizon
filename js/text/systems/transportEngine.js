@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinDebit } from './walletEngine.js';
 import { getServiceJourney, getTransportService, getNextServiceDeparture, listTransportServices } from '../data/routeCatalog.js';
 import { getPlace } from '../data/places.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
@@ -55,11 +57,13 @@ export function startScheduledTransport(state, serviceId, destinationPlaceId, op
     const fareAmount = service.fare.baseAmount + service.fare.perSegmentAmount * journey.segmentCount;
     const wallet = state.player?.wallet;
     const currencyId = service.fare.currencyId;
-    if (!wallet || !Number.isFinite(wallet[currencyId]) || wallet[currencyId] < fareAmount) {
-        return failure('transport.fare-required', { serviceId, currencyId, fareAmount, available: wallet?.[currencyId] ?? 0 }, `${service.name} costs ${fareAmount} ${currencyId}; insufficient funds.`);
+    const nextCoin = currencyId === 'coin' ? planCoinDebit(wallet, fareAmount) : null;
+    if (nextCoin === null) {
+        return failure('transport.fare-required', { serviceId, currencyId, fareAmount, available: wallet?.[currencyId] ?? 0 }, `${service.name} costs ${formatCurrencyAmount(fareAmount)}; insufficient funds.`);
     }
 
-    wallet[currencyId] -= fareAmount;
+    const previousCoin = wallet.coin;
+    wallet.coin = nextCoin;
     const started = beginJourney(state, {
         kind: TRAVEL_KINDS.SCHEDULED,
         routeId: journey.route.id,
@@ -80,7 +84,7 @@ export function startScheduledTransport(state, serviceId, destinationPlaceId, op
         startEventType: 'transport.booked',
         startEventSource: 'transportEngine',
     });
-    if (!started.ok) wallet[currencyId] += fareAmount;
+    if (!started.ok) wallet.coin = previousCoin;
     return started;
 }
 

@@ -1,3 +1,4 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getPlace } from '../data/places.js';
 import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
 import { getCommitmentDefinition } from '../data/commitments.js';
@@ -119,7 +120,7 @@ function narrate(event) {
         }
         case 'commitment.resolved': {
             const commission = getCommitmentDefinition(d.commitmentId);
-            return commission ? `You fulfilled the commission “${commission.name}.”${Number.isFinite(d.gilReward) && d.gilReward > 0 ? ` You received ${d.gilReward} gil.` : ''}` : null;
+            return commission ? `You fulfilled the commission “${commission.name}.”${Number.isFinite(d.coinReward) && d.coinReward > 0 ? ` You received ${formatCurrencyAmount(d.coinReward)}.` : ''}` : null;
         }
         case 'recovery.completed':
             if (d.kind === 'recovery.defeat') {

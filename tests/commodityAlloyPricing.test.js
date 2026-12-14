@@ -22,17 +22,17 @@ const expected = [
 ];
 
 test('reviewed alloy ores, stock and fuel have authoritative independent merchant quotes', () => {
-    for (const [id, npcPurchaseGil, npcSaleGil] of expected) {
+    for (const [id, npcPurchaseCoin, npcSaleCoin] of expected) {
         const item = getCanonicalItem(id);
         assert.ok(item, id);
-        assert.deepEqual(getCommodityTradeQuote(id), { npcPurchaseGil, npcSaleGil });
-        assert.equal(item.valueGil, npcSaleGil, id);
-        assert.equal(canSellItem(item).sellValueGil, npcPurchaseGil, id);
-        assert.equal(calculateSellValue({ ...item, valueGil: 1 }), npcPurchaseGil, 'quote independent of stored value');
-        assert.ok(npcPurchaseGil > 0 && npcPurchaseGil < npcSaleGil, id);
+        assert.deepEqual(getCommodityTradeQuote(id), { npcPurchaseCoin, npcSaleCoin });
+        assert.equal(item.valueCoin, npcSaleCoin, id);
+        assert.equal(canSellItem(item).sellValueCoin, npcPurchaseCoin, id);
+        assert.equal(calculateSellValue({ ...item, valueCoin: 1 }), npcPurchaseCoin, 'quote independent of stored value');
+        assert.ok(npcPurchaseCoin > 0 && npcPurchaseCoin < npcSaleCoin, id);
         for (const catalog of listShopCatalogs()) {
             const offer = catalog.items.find(entry => entry.id === id);
-            if (offer) assert.equal(offer.priceGil, npcSaleGil, id);
+            if (offer) assert.equal(offer.priceCoin, npcSaleCoin, id);
         }
     }
     assert.equal(getCommodityTradeQuote('bronze-sword'), null, 'starter equipment remains separately scoped');
@@ -57,10 +57,10 @@ test('existing alloy batch proceeds reflect actual quantities and positive value
     for (const [id, inputBid, outputBid, inputAsk, outputAsk] of batches) {
         const definition = getProductionDefinition(id);
         assert.ok(definition, id);
-        assert.equal(total(definition.inputs, 'npcPurchaseGil'), inputBid, id);
-        assert.equal(total(definition.outputs, 'npcPurchaseGil'), outputBid, id);
-        assert.equal(total(definition.inputs, 'npcSaleGil'), inputAsk, id);
-        assert.equal(total(definition.outputs, 'npcSaleGil'), outputAsk, id);
+        assert.equal(total(definition.inputs, 'npcPurchaseCoin'), inputBid, id);
+        assert.equal(total(definition.outputs, 'npcPurchaseCoin'), outputBid, id);
+        assert.equal(total(definition.inputs, 'npcSaleCoin'), inputAsk, id);
+        assert.equal(total(definition.outputs, 'npcSaleCoin'), outputAsk, id);
         assert.ok(outputBid > inputBid && outputAsk > inputAsk, id);
     }
 });
@@ -75,8 +75,8 @@ test('shared charcoal price covers existing timber feedstock opportunity costs, 
         const input = definition.inputs[0];
         assert.equal(input.quantity, 2);
         const timber = getCanonicalItem(input.itemId);
-        assert.ok(2 * quote.npcPurchaseGil > 2 * calculateSellValue(timber), id);
-        assert.ok(2 * quote.npcSaleGil > 2 * timber.valueGil, id);
+        assert.ok(2 * quote.npcPurchaseCoin > 2 * calculateSellValue(timber), id);
+        assert.ok(2 * quote.npcSaleCoin > 2 * timber.valueCoin, id);
     }
     assert.ok(listShopCatalogs().every(catalog => !catalog.items.some(item => item.id === 'item-material-charcoal')));
 });

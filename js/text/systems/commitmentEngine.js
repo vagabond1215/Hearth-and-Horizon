@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinCredit } from './walletEngine.js';
 import { getCapability } from '../data/capabilities.js';
 import { getCommitmentDefinition } from '../data/commitments.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
@@ -199,6 +201,12 @@ export function resolveCommitment(state, commitmentId) {
 
     const definition = check.definition;
     const record = check.record;
+    const nextCoin = planCoinCredit(state.player.wallet, definition.reward.coin);
+    if (nextCoin === null) return actionFailure({
+        action: 'commitment.resolve', code: 'commitment.wallet-limit', outcome: 'blocked',
+        data: { commitmentId: definition.id },
+        display: { text: 'The reward cannot be credited to the current Coin balance.' },
+    });
     const deliveryPlan = createDeliveryPlan(state, definition.requiredItems);
     if (!deliveryPlan.ok) {
         return actionFailure({
@@ -231,7 +239,7 @@ export function resolveCommitment(state, commitmentId) {
         });
         if (!capabilityResult.ok) throw new Error(capabilityResult.reason ?? `Capability reward ${definition.reward.capabilityId} failed.`);
     }
-    state.player.wallet.gil += definition.reward.gil;
+    state.player.wallet.coin = nextCoin;
     const relationshipResult = applyNpcRelationshipChange(state, definition.giverNpcId, definition.reward.relationship, {
         reason: `Resolved ${definition.id}`,
         sourceId: definition.id,
@@ -248,7 +256,7 @@ export function resolveCommitment(state, commitmentId) {
         commitmentId: definition.id,
         giverNpcId: definition.giverNpcId,
         deliveredItems: removed.map((item) => ({ itemId: item.id, quantity: item.quantity, provenance: item.provenance })),
-        gilReward: definition.reward.gil,
+        coinReward: definition.reward.coin,
         relationshipDeltas: { ...definition.reward.relationship },
         capabilityRewardId: definition.reward.capabilityId,
         capabilityLearned: Boolean(capabilityResult && capabilityResult.unchanged !== true),
@@ -266,14 +274,14 @@ export function resolveCommitment(state, commitmentId) {
         outcome: 'resolved',
         data: {
             commitmentId: definition.id,
-            gilReward: definition.reward.gil,
+            coinReward: definition.reward.coin,
             relationship: relationshipResult.data,
             capabilityRewardId: definition.reward.capabilityId,
             capabilityLearned: Boolean(learnedCapability),
             eventId: event.id,
             followUpAvailableDay: record.followUpAvailableDay,
         },
-        display: { text: `${definition.resolvedText}\nReward: ${definition.reward.gil} gil. ${relationshipResult.display.text}${learnedText}` },
+        display: { text: `${definition.resolvedText}\nReward: ${formatCurrencyAmount(definition.reward.coin)}. ${relationshipResult.display.text}${learnedText}` },
     });
 }
 

@@ -7,7 +7,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-stonepine-cone',
         name: 'Ironspine Stonepine Cone',
         tags: ['flora', 'cone', 'food', 'nuts', 'alpine', 'ironspine'],
-        valueGil: 9,
+        valueCoin: 9,
         sourceId: 'source-ironspine-stonepine-grove',
         placeId: 'ironspine-lower-pass',
         action: 'forage',
@@ -23,7 +23,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-alpine-sorrel',
         name: 'Ironspine Alpine Sorrel',
         tags: ['flora', 'herb', 'food', 'greens', 'alpine', 'ironspine'],
-        valueGil: 8,
+        valueCoin: 8,
         sourceId: 'source-ironspine-alpine-sorrel-patch',
         placeId: 'ironspine-high-meadow',
         action: 'forage',
@@ -39,7 +39,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-frost-lichen',
         name: 'Frost Lichen',
         tags: ['flora', 'lichen', 'dye', 'remedy', 'alpine', 'ironspine'],
-        valueGil: 24,
+        valueCoin: 24,
         sourceId: 'source-ironspine-frost-lichen-face',
         placeId: 'ironspine-high-meadow',
         action: 'forage',
@@ -49,7 +49,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-dwarf-willow-bark',
         name: 'Dwarf Willow Bark',
         tags: ['flora', 'bark', 'tannin', 'remedy', 'alpine', 'ironspine'],
-        valueGil: 12,
+        valueCoin: 12,
         sourceId: 'source-ironspine-dwarf-willow-scrub',
         placeId: 'ironspine-lower-pass',
         action: 'forage',
@@ -59,7 +59,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-lodestone-ore',
         name: 'Ironspine Lodestone Ore',
         tags: ['mineral', 'ore', 'iron', 'lodestone', 'survey', 'ironspine'],
-        valueGil: 28,
+        valueCoin: 28,
         sourceId: 'source-ironspine-lodestone-seam',
         placeId: 'ironspine-high-meadow',
         action: 'mine',
@@ -69,7 +69,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-cloud-quartz',
         name: 'Cloud Quartz',
         tags: ['mineral', 'quartz', 'fine-craft', 'survey', 'luxury', 'ironspine'],
-        valueGil: 44,
+        valueCoin: 44,
         sourceId: 'source-ironspine-cloud-quartz-pocket',
         placeId: 'ironspine-high-meadow',
         action: 'mine',
@@ -79,7 +79,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-snowhorn-hide',
         name: 'Snowhorn Ibex Hide',
         tags: ['material', 'hide', 'beast', 'alpine', 'ironspine'],
-        valueGil: 24,
+        valueCoin: 24,
         sourceId: 'enemy-ironspine-snowhorn-ibex',
         placeId: 'ironspine-high-meadow',
         action: 'skin',
@@ -89,7 +89,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-snowhorn-meat',
         name: 'Fresh Snowhorn Meat',
         tags: ['meat', 'food', 'game', 'beast', 'alpine', 'ironspine'],
-        valueGil: 16,
+        valueCoin: 16,
         sourceId: 'enemy-ironspine-snowhorn-ibex',
         placeId: 'ironspine-high-meadow',
         action: 'butcher',
@@ -105,7 +105,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-cliff-bear-hide',
         name: 'Cliff Bear Hide',
         tags: ['material', 'hide', 'fur', 'beast', 'alpine', 'ironspine'],
-        valueGil: 42,
+        valueCoin: 42,
         sourceId: 'enemy-ironspine-cliff-bear',
         placeId: 'ironspine-lower-pass',
         action: 'skin',
@@ -115,7 +115,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-bear-fat',
         name: 'Cliff Bear Fat',
         tags: ['material', 'fat', 'rendering', 'beast', 'ironspine'],
-        valueGil: 18,
+        valueCoin: 18,
         sourceId: 'enemy-ironspine-cliff-bear',
         placeId: 'ironspine-lower-pass',
         action: 'butcher',
@@ -125,7 +125,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-ironspine-froststep-pelt',
         name: 'Froststep Lynx Pelt',
         tags: ['material', 'hide', 'fur', 'beast', 'alpine', 'ironspine'],
-        valueGil: 48,
+        valueCoin: 48,
         sourceId: 'enemy-ironspine-froststep-lynx',
         placeId: 'ironspine-high-meadow',
         action: 'skin',
@@ -142,22 +142,22 @@ export function listIronspineResourceItems() {
     return Object.values(DEFINITIONS).map((entry) => normalizeItem(entry));
 }
 
-function gathered({ id, name, tags, valueGil, sourceId, placeId, action, consumption = null, sinks }) {
-    return resource({ id, name, tags, valueGil, sourceId, placeId, action, consumption, sinks, provenanceType: tags.includes('mineral') ? 'mineral' : 'flora' });
+function gathered({ id, name, tags, valueCoin, sourceId, placeId, action, consumption = null, sinks }) {
+    return resource({ id, name, tags, valueCoin, sourceId, placeId, action, consumption, sinks, provenanceType: tags.includes('mineral') ? 'mineral' : 'flora' });
 }
 
-function body({ id, name, tags, valueGil, sourceId, placeId, action, consumption = null, sinks }) {
-    return resource({ id, name, tags, valueGil, sourceId, placeId, action, consumption, sinks, provenanceType: 'body' });
+function body({ id, name, tags, valueCoin, sourceId, placeId, action, consumption = null, sinks }) {
+    return resource({ id, name, tags, valueCoin, sourceId, placeId, action, consumption, sinks, provenanceType: 'body' });
 }
 
-function resource({ id, name, tags, valueGil, sourceId, placeId, action, consumption = null, sinks, provenanceType }) {
+function resource({ id, name, tags, valueCoin, sourceId, placeId, action, consumption = null, sinks, provenanceType }) {
     return Object.freeze({
         id,
         name,
         kind: ITEM_KINDS.MATERIAL,
         quantity: 1,
         maxStack: 99,
-        valueGil,
+        valueCoin,
         tags: Object.freeze([...tags]),
         consumption,
         provenance: Object.freeze([Object.freeze({

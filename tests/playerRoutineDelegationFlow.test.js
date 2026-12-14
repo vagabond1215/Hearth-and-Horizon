@@ -8,7 +8,7 @@ import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAd
 import { getBlockingHandsOnTask } from '../js/text/systems/characterActivityEngine.js';
 import {
     CULTIVATION_DELEGATED_TEND_SECONDS,
-    CULTIVATION_DELEGATION_WAGE_GIL,
+    CULTIVATION_DELEGATION_WAGE_COIN,
     CULTIVATION_GROWTH_SECONDS,
     CULTIVATION_ITEM_ID,
     CULTIVATION_PLOT_ID,
@@ -98,7 +98,7 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     let state = createNewGameState({ nationId: 'thornwall', name: 'Delegation Auditor' });
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
     completeManualFirstCycle(state, uiState);
-    state.player.wallet.gil = CULTIVATION_DELEGATION_WAGE_GIL * 2;
+    state.player.wallet.coin = CULTIVATION_DELEGATION_WAGE_COIN * 2;
 
     assert.equal(dispatchCultivation(state, uiState).entry.action.intent, 'cultivation.prepare');
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
@@ -111,14 +111,14 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     assert.equal(delegateEntry.status, 'available', 'delegation should be visible without stealing top recommendation priority');
     assert.equal(delegateEntry.action.intent, 'cultivation.tend');
     assert.match(delegateEntry.action.label, /Arrange tending help/i);
-    assert.match(delegateEntry.action.label, new RegExp(`${CULTIVATION_DELEGATION_WAGE_GIL} gil`));
+    assert.match(delegateEntry.action.label, new RegExp(`${CULTIVATION_DELEGATION_WAGE_COIN} coin`));
     assert.equal(canDelegateCultivationTending(state).ok, true);
 
     const proficiencyBefore = getWorkProficiency(state.player, 'cultivation');
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     const delegated = dispatchCultivation(state, uiState);
     assert.equal(delegated.result.cultivationResult.code, 'cultivation.tending-delegated');
-    assert.equal(state.player.wallet.gil, gilBefore - CULTIVATION_DELEGATION_WAGE_GIL);
+    assert.equal(state.player.wallet.coin, coinBefore - CULTIVATION_DELEGATION_WAGE_COIN);
     assert.equal(state.cultivation.plot.delegation.assignment.status, 'active');
     assert.equal(state.cultivation.plot.delegation.assignment.cycle, 2);
     assert.equal(
@@ -134,8 +134,8 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     assert.ok(state);
     const assignment = state.cultivation.plot.delegation.assignment;
     assert.equal(assignment.status, 'active');
-    assert.equal(assignment.wageGil, CULTIVATION_DELEGATION_WAGE_GIL);
-    assert.equal(state.player.wallet.gil, gilBefore - CULTIVATION_DELEGATION_WAGE_GIL, 'wage is not charged again on load');
+    assert.equal(assignment.wageCoin, CULTIVATION_DELEGATION_WAGE_COIN);
+    assert.equal(state.player.wallet.coin, coinBefore - CULTIVATION_DELEGATION_WAGE_COIN, 'wage is not charged again on load');
 
     advanceTo(state, assignment.completesAtWorldSeconds - 1);
     assert.equal(getCultivationPlotStatus(state), 'delegatedTending');
@@ -199,13 +199,13 @@ test('delegated tending refuses insufficient wages atomically after the routine 
         seedProvenance: [],
     };
     gainWorkProficiency(state, 'cultivation', 4, { sourceId: CULTIVATION_PLOT_ID });
-    state.player.wallet.gil = CULTIVATION_DELEGATION_WAGE_GIL - 1;
+    state.player.wallet.coin = CULTIVATION_DELEGATION_WAGE_COIN - 1;
 
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     const result = scheduleCultivationTendingDelegation(state);
     assert.equal(result.ok, false);
     assert.equal(result.code, 'cultivation.delegation-blocked');
-    assert.equal(state.player.wallet.gil, gilBefore);
+    assert.equal(state.player.wallet.coin, coinBefore);
     assert.equal(state.cultivation.plot.delegation.assignment, null);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });

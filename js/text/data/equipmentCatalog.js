@@ -160,7 +160,7 @@ export function enrichEquipmentItem(item) {
         kind: ITEM_KINDS.EQUIPMENT,
         tags: unique([...(entry.tags ?? []), ...(runtimeItem.tags ?? [])]),
         source: runtimeItem.source,
-        valueGil: runtimeItem.valueGil,
+        valueCoin: runtimeItem.valueCoin,
         family: runtimeItem.family ?? entry.family,
         archetype: runtimeItem.archetype ?? entry.archetype,
         subtype: runtimeItem.subtype ?? entry.subtype,

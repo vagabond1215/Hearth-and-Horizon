@@ -87,12 +87,12 @@ test('PX6 keeps livelihood and field danger as competing semantic goals, then re
     assert.ok(view.contextualActions.some((action) => action.intent === 'combat.wait'));
 
     const expBefore = state.player.progression.exp;
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     winCurrentBattle(state);
     const expAfter = state.player.progression.exp;
-    const gilAfter = state.player.wallet.gil;
+    const coinAfter = state.player.wallet.coin;
     assert.ok(expAfter > expBefore);
-    assert.ok(gilAfter > gilBefore);
+    assert.ok(coinAfter > coinBefore);
 
     const resources = listResourceOpportunities(state);
     assert.equal(resources.length, 1);
@@ -103,7 +103,7 @@ test('PX6 keeps livelihood and field danger as competing semantic goals, then re
 
     finalizeCombatState(state);
     assert.equal(state.player.progression.exp, expAfter, 'victory EXP must remain exactly once');
-    assert.equal(state.player.wallet.gil, gilAfter, 'victory currency must remain exactly once');
+    assert.equal(state.player.wallet.coin, coinAfter, 'victory currency must remain exactly once');
     assert.equal(listResourceOpportunities(state).length, 1, 're-finalizing victory must not duplicate the body opportunity');
 
     view = model(state);

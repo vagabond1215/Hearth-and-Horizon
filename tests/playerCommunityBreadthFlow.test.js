@@ -143,10 +143,10 @@ test('PX7 gives Mistmere a second persistent community loop without collapsing S
     soliWork = commitment(view);
     assert.equal(soliWork.status, 'ready');
     assert.equal(soliWork.action?.intent, 'commitment.resolve');
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     const resolved = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(resolved.ok, true, resolved.display?.text ?? resolved.reason);
-    assert.equal(state.player.wallet.gil, gilBefore + 24);
+    assert.equal(state.player.wallet.coin, coinBefore + 24);
     assert.equal(quantity(state, 'item-starfen-marrowleaf'), 0, 'only the delivered, provenance-qualified Marrowleaf should be consumed');
     assert.deepEqual(getNpcRelationship(state, SOLI_NPC_ID).dimensions, {
         familiarity: 1,
@@ -157,7 +157,7 @@ test('PX7 gives Mistmere a second persistent community loop without collapsing S
 
     const repeatedResolution = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(repeatedResolution.outcome, 'unchanged');
-    assert.equal(state.player.wallet.gil, gilBefore + 24, 'delivery reward must remain exactly once');
+    assert.equal(state.player.wallet.coin, coinBefore + 24, 'delivery reward must remain exactly once');
 
     assert.equal(saveGame(state), true);
     state = loadCharacter('Fen Auditor');

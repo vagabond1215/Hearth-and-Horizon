@@ -12,6 +12,8 @@ test('monetary reference audit inventories real source, schema, tests and browse
         'tests/currentSchemaPlayerWallet.test.js',
     ]) assert.ok(audit.records.some(record => record.path === path), path);
     assert.equal(new Set(audit.records.map(record => record.path)).size, audit.records.length);
-    // Diagnostic inventory, not a zero-legacy assertion until the scoped migration is complete.
+    const activeLegacy = audit.records.filter(record => record.path.startsWith('js/text/') && record.path !== 'js/text/data/legacyRecoveredData.js' && record.identifiers.some(id => id !== 'CURRENCY_KEYS'));
+    assert.deepEqual(activeLegacy, [], 'no legacy monetary fields in current text runtime');
+    // Historical source data and deliberate rejection fixtures remain visible in the diagnostic inventory.
     console.log(formatMonetaryAudit(audit));
 });

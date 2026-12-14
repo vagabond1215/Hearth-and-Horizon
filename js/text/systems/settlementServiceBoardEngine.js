@@ -111,7 +111,7 @@ export function createSettlementServiceBoard(state) {
         version: SETTLEMENT_SERVICE_BOARD_VERSION,
         available: true,
         placeId,
-        walletGil: Math.max(0, Number(state.player.wallet?.gil) || 0),
+        walletCoin: Math.max(0, Number(state.player.wallet?.coin) || 0),
         currentStationTags: Object.freeze(Array.from(currentStationTags)),
         homeWorkshop,
         workshops: Object.freeze(workshops),
@@ -139,7 +139,7 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             name: item?.name ?? input.itemId,
             requiredQuantity: input.quantity,
             carriedQuantity: carriedQuantity(state, input.itemId),
-            estimatedSellGil: (item ? calculateSellValue(item) : 0) * input.quantity,
+            estimatedSellCoin: (item ? calculateSellValue(item) : 0) * input.quantity,
         });
     });
     const outputs = definition.outputs.map((output) => {
@@ -148,7 +148,7 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             itemId: output.itemId,
             name: item?.name ?? output.itemId,
             quantity: output.quantity,
-            estimatedSellGil: (item ? calculateSellValue(item) : 0) * output.quantity,
+            estimatedSellCoin: (item ? calculateSellValue(item) : 0) * output.quantity,
             sinks: Object.freeze((item?.sinks ?? []).map((sink) => sink.type)),
         });
     });
@@ -200,8 +200,8 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
     }
     if (action) actions.push(action);
 
-    const inputSellGil = inputs.reduce((sum, item) => sum + item.estimatedSellGil, 0);
-    const outputSellGil = outputs.reduce((sum, item) => sum + item.estimatedSellGil, 0);
+    const inputSellCoin = inputs.reduce((sum, item) => sum + item.estimatedSellCoin, 0);
+    const outputSellCoin = outputs.reduce((sum, item) => sum + item.estimatedSellCoin, 0);
     return Object.freeze({
         id: definition.id,
         name: definition.name,
@@ -219,9 +219,9 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
         facilityName: check.facility.facility?.name ?? null,
         inputs: Object.freeze(inputs),
         outputs: Object.freeze(outputs),
-        inputSellGil,
-        outputSellGil,
-        tradeDeltaGil: outputSellGil - inputSellGil,
+        inputSellCoin,
+        outputSellCoin,
+        tradeDeltaCoin: outputSellCoin - inputSellCoin,
         blockers: Object.freeze(activeRecord ? [] : [...check.blockers]),
         action,
     });
@@ -237,9 +237,9 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
         });
     }
 
-    const walletGil = Math.max(0, Number(state.player.wallet?.gil) || 0);
+    const walletCoin = Math.max(0, Number(state.player.wallet?.coin) || 0);
     const buyOffers = catalog.items.map((item) => {
-        const affordable = walletGil >= item.priceGil;
+        const affordable = walletCoin >= item.priceCoin;
         const action = affordable ? createAction(
             `settlement:buy:${currentShopPoi.id}:${item.id}`,
             `Buy · ${item.name}`,
@@ -251,9 +251,9 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
         return Object.freeze({
             itemId: item.id,
             name: item.name,
-            priceGil: item.priceGil,
+            priceCoin: item.priceCoin,
             affordable,
-            blocker: affordable ? null : `Needs ${formatCurrencyAmount(item.priceGil - walletGil)} more.`,
+            blocker: affordable ? null : `Needs ${formatCurrencyAmount(item.priceCoin - walletCoin)} more.`,
             action,
         });
     });
@@ -274,8 +274,8 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
             itemId: item.id,
             name: item.name,
             quantity,
-            unitPriceGil: check.sellValueGil,
-            stackPriceGil: check.sellValueGil * quantity,
+            unitPriceCoin: check.sellValueCoin,
+            stackPriceCoin: check.sellValueCoin * quantity,
             action,
         })];
     });
@@ -329,7 +329,7 @@ function emptyBoard(placeId) {
         version: SETTLEMENT_SERVICE_BOARD_VERSION,
         available: false,
         placeId,
-        walletGil: 0,
+        walletCoin: 0,
         currentStationTags: Object.freeze([]),
         homeWorkshop: null,
         workshops: Object.freeze([]),

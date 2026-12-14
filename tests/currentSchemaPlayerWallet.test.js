@@ -23,29 +23,39 @@ function installStorage() { globalThis.localStorage = new MemoryStorage(); }
 
 test('current schema accepts the canonical persisted wallet with nonzero balances', () => {
     const state = createInitialState();
-    state.player.wallet.gil = 4321;
-    state.player.wallet.sparks = 17;
+    state.player.wallet.coin = 4321;
 
-    assert.deepEqual(Object.keys(state.player.wallet).sort(), [...CURRENCY_KEYS].sort());
+    assert.deepEqual(CURRENCY_KEYS, ['coin']);
+    assert.deepEqual(state.player.wallet, { coin: 4321 });
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
 
 test('current schema rejects missing negative fractional string and unknown wallet currency values', () => {
     const missing = createInitialState();
-    delete missing.player.wallet.gil;
-    assert.ok(validateCurrentGameStateStructure(missing).some((issue) => issue.includes('player.wallet.gil must be a non-negative integer')));
+    delete missing.player.wallet.coin;
+    assert.ok(validateCurrentGameStateStructure(missing).some((issue) => issue.includes('player.wallet.coin must be a non-negative safe integer')));
 
     const negative = createInitialState();
-    negative.player.wallet.gil = -1;
-    assert.ok(validateCurrentGameStateStructure(negative).some((issue) => issue.includes('player.wallet.gil must be a non-negative integer')));
+    negative.player.wallet.coin = -1;
+    assert.ok(validateCurrentGameStateStructure(negative).some((issue) => issue.includes('player.wallet.coin must be a non-negative safe integer')));
 
     const fractional = createInitialState();
-    fractional.player.wallet.sparks = 1.5;
-    assert.ok(validateCurrentGameStateStructure(fractional).some((issue) => issue.includes('player.wallet.sparks must be a non-negative integer')));
+    fractional.player.wallet.coin = 1.5;
+    assert.ok(validateCurrentGameStateStructure(fractional).some((issue) => issue.includes('player.wallet.coin must be a non-negative safe integer')));
 
     const stringValue = createInitialState();
-    stringValue.player.wallet.gil = '12';
-    assert.ok(validateCurrentGameStateStructure(stringValue).some((issue) => issue.includes('player.wallet.gil must be a non-negative integer')));
+    stringValue.player.wallet.coin = '12';
+    assert.ok(validateCurrentGameStateStructure(stringValue).some((issue) => issue.includes('player.wallet.coin must be a non-negative safe integer')));
+
+    const unsafe = createInitialState();
+    unsafe.player.wallet.coin = Number.MAX_SAFE_INTEGER + 1;
+    assert.ok(validateCurrentGameStateStructure(unsafe).some(issue => issue.includes('player.wallet.coin must be a non-negative safe integer')));
+
+    for (const legacyKey of ['gil', 'conquestPoints', 'imperialStanding', 'alliedNotes', 'bayld', 'sparks', 'accolades']) {
+        const legacy = createInitialState();
+        legacy.player.wallet[legacyKey] = 1;
+        assert.ok(validateCurrentGameStateStructure(legacy).some(issue => issue.includes('player.wallet.' + legacyKey + ' is not a canonical currency key')));
+    }
 
     const unknown = createInitialState();
     unknown.player.wallet.legacyTokens = 10;
@@ -58,9 +68,7 @@ test('nonzero canonical wallet balances survive real current save and load uncha
 
     const state = createInitialState();
     state.player.identity.name = 'Ledger';
-    state.player.wallet.gil = 4321;
-    state.player.wallet.conquestPoints = 25;
-    state.player.wallet.sparks = 17;
+    state.player.wallet.coin = 4321;
     const expected = structuredClone(state.player.wallet);
 
     assert.equal(saveGame(state), true);
@@ -76,14 +84,14 @@ test('load rejects malformed current wallet values without coercing or deleting 
 
     const state = createInitialState();
     state.player.identity.name = 'Badledger';
-    state.player.wallet.gil = 20;
+    state.player.wallet.coin = 20;
     assert.equal(saveGame(state), true);
 
     const key = 'hearthHorizonAccounts';
     const registry = decodePayload(globalThis.localStorage.getItem(key));
     const record = registry.accounts[0].characters[0];
     const malformed = decodePayload(record.encodedState);
-    malformed.player.wallet.gil = '20';
+    malformed.player.wallet.coin = '20';
     malformed.player.wallet.legacyTokens = 3;
     record.encodedState = encodePayload(malformed);
     globalThis.localStorage.setItem(key, encodePayload(registry));
@@ -91,6 +99,6 @@ test('load rejects malformed current wallet values without coercing or deleting 
     assert.equal(loadCharacter('Badledger'), null);
     const unchangedRegistry = decodePayload(globalThis.localStorage.getItem(key));
     const unchanged = decodePayload(unchangedRegistry.accounts[0].characters[0].encodedState);
-    assert.equal(unchanged.player.wallet.gil, '20');
+    assert.equal(unchanged.player.wallet.coin, '20');
     assert.equal(unchanged.player.wallet.legacyTokens, 3);
 });

@@ -91,7 +91,7 @@ test('0.8.400 earns portable Field Satchel capacity without turning it into free
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Satchel Auditor' });
     setEndOfDayPause(state, false);
-    state.player.wallet.gil = 300;
+    state.player.wallet.coin = 300;
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
 
     const initialHome = createHomeInfrastructureModel(state);

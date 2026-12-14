@@ -74,7 +74,7 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     assert.equal(getWorkProficiency(state.player,'metalworking'),2);
     const row=createSettlementServiceBoard(state).production.find(entry=>entry.id===draw);
     assert.equal(row.facilityName,'Market Ring Fine-Metal Studio');assert.equal(row.available,true);
-    assert.equal(row.outputs[0].estimatedSellGil,32);
+    assert.equal(row.outputs[0].estimatedSellCoin,32);
     assert.equal(startProductionWork(state,draw).ok,true);
     assert.equal(count(state,ingot),0);assert.equal(count(state,wire),0);
     assert.equal(saveGame(state),true);state=loadActiveCharacter();assert.ok(state);
@@ -89,11 +89,11 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     assert.deepEqual(reconcileProductionWork(state),[]);
     assert.equal(leaveLocalityPoi(state).ok,true);
     sight(state,shop);assert.equal(visitLocalityPoi(state,shop).ok,true);
-    const before=state.player.wallet.gil;
+    const before=state.player.wallet.coin;
     assert.equal(sellToCurrentShopAction(state,wire,shop).ok,true);
-    assert.equal(state.player.wallet.gil,before+16);assert.equal(count(state,wire),1);
+    assert.equal(state.player.wallet.coin,before+16);assert.equal(count(state,wire),1);
     assert.deepEqual(state.player.inventory.find(item=>item.id===wire).provenance[0],p);
     assert.equal(saveGame(state),true);state=loadActiveCharacter();assert.ok(state);
-    assert.equal(count(state,wire),1);assert.equal(state.player.wallet.gil,before+16);
+    assert.equal(count(state,wire),1);assert.equal(state.player.wallet.coin,before+16);
     assert.equal(getWorkProficiency(state.player,'metalworking'),4);
 });

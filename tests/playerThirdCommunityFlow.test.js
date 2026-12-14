@@ -140,10 +140,10 @@ test('PX8 gives Thornwall a third several-day community loop while Elderwood liv
     seraWork = commitment(view);
     assert.equal(seraWork.status, 'ready');
     assert.equal(seraWork.action?.intent, 'commitment.resolve');
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     const resolved = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(resolved.ok, true, resolved.display?.text ?? resolved.reason);
-    assert.equal(state.player.wallet.gil, gilBefore + 20);
+    assert.equal(state.player.wallet.coin, coinBefore + 20);
     assert.equal(quantity(state, 'item-elderwood-sweetroot'), 0, 'only the delivered provenance-qualified Sweetroot should be consumed');
     assert.deepEqual(getNpcRelationship(state, SERA_NPC_ID).dimensions, {
         familiarity: 1,
@@ -154,7 +154,7 @@ test('PX8 gives Thornwall a third several-day community loop while Elderwood liv
 
     const repeatedResolution = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(repeatedResolution.outcome, 'unchanged');
-    assert.equal(state.player.wallet.gil, gilBefore + 20, 'Sweetroot payment must remain exactly once');
+    assert.equal(state.player.wallet.coin, coinBefore + 20, 'Sweetroot payment must remain exactly once');
 
     assert.equal(saveGame(state), true);
     state = loadCharacter('Woodroad Auditor');

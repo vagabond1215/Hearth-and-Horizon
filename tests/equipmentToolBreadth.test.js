@@ -89,7 +89,7 @@ test('equipped Prospector Pick satisfies gathering source tool requirement autom
 
 test('settlement shops stock original tools as real equipment purchases', () => {
     const state = createNewGameState();
-    state.player.wallet.gil = 200;
+    state.player.wallet.coin = 200;
     const focused = useKnownPoi(state, 'poi-sandoria-s-ashene', 'shop');
     assert.equal(focused.ok, true);
 
@@ -121,7 +121,7 @@ test('shop purchases use canonical item kind and commerce provenance instead of 
     const state = createNewGameState();
     state.currentPlaceId = 'lantern-sump-station';
     state.location = 'Lantern Sump Station';
-    state.player.wallet.gil = 500;
+    state.player.wallet.coin = 500;
     useKnownPoi(state, 'poi-lantern-sump-exchange', 'shop');
 
     const canonical = getCanonicalItem('item-lower-deepvein-reflector-lamp-kit');

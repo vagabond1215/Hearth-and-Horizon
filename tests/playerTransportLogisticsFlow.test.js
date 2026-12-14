@@ -55,7 +55,7 @@ test('0.8.300 makes scheduled transport capacity depend on actual carried invent
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Load Planner' });
     setEndOfDayPause(state, false);
-    state.player.wallet.gil = 300;
+    state.player.wallet.coin = 300;
 
     for (let index = 0; index < 25; index += 1) {
         const stored = addItemToContainer(state.player.inventoryState, 'inventory', EQUIPMENT_CATALOG['bronze-sword']);
@@ -81,11 +81,11 @@ test('0.8.300 makes scheduled transport capacity depend on actual carried invent
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState);
     assert.match(html, /carrying 25 cargo units/i, 'ordinary browser context should expose the real load blocker');
 
-    const walletBeforeBlockedBooking = state.player.wallet.gil;
+    const walletBeforeBlockedBooking = state.player.wallet.coin;
     const spoofedBooking = startScheduledTransport(state, SERVICE_ID, DESTINATION_ID, { cargoUnits: 0 });
     assert.equal(spoofedBooking.ok, false);
     assert.equal(spoofedBooking.code, 'transport.cargo-over-limit');
-    assert.equal(state.player.wallet.gil, walletBeforeBlockedBooking, 'a cargo-blocked booking must not charge fare');
+    assert.equal(state.player.wallet.coin, walletBeforeBlockedBooking, 'a cargo-blocked booking must not charge fare');
     assert.equal(state.travel, null);
 
     moveHome(state);
@@ -103,11 +103,11 @@ test('0.8.300 makes scheduled transport capacity depend on actual carried invent
     assert.equal(brass.available, true, brass.blockers.join(' '));
     assert.equal(brass.cargoUnits, 24);
 
-    const walletBeforeBooking = state.player.wallet.gil;
+    const walletBeforeBooking = state.player.wallet.coin;
     const booking = startScheduledTransport(state, SERVICE_ID, DESTINATION_ID, { cargoUnits: 999 });
     assert.equal(booking.ok, true, booking.display?.text ?? booking.reason);
     assert.equal(state.travel?.cargoUnits, 24, 'the journey snapshot must record the canonical carried load, not the supplied payload');
-    assert.equal(state.player.wallet.gil, walletBeforeBooking - 60);
+    assert.equal(state.player.wallet.coin, walletBeforeBooking - 60);
 
     assert.equal(saveGame(state), true);
     state = loadCharacter('Load Planner');

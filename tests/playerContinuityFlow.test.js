@@ -127,10 +127,10 @@ test('PX4 turns the proven Brasshaven copper loop into persistent commitment and
     contract = commitment(view);
     assert.equal(contract.action.intent, 'commitment.resolve');
 
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
     const resolved = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(resolved.ok, true, resolved.display?.text ?? resolved.reason);
-    assert.equal(state.player.wallet.gil, gilBefore + 36);
+    assert.equal(state.player.wallet.coin, coinBefore + 36);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-copper-ingot'), false);
     assert.deepEqual(getNpcRelationship(state, 'npc-brasshaven-marshal-varric-stone').dimensions, {
         familiarity: 1,
@@ -141,7 +141,7 @@ test('PX4 turns the proven Brasshaven copper loop into persistent commitment and
 
     const repeated = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(repeated.outcome, 'unchanged');
-    assert.equal(state.player.wallet.gil, gilBefore + 36);
+    assert.equal(state.player.wallet.coin, coinBefore + 36);
 
     setEndOfDayPause(state, false);
     ensureDayCycleState(state);

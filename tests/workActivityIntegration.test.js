@@ -29,7 +29,7 @@ test('hands-on character work blocks direct route travel', () => {
 test('scheduled transport blocked by hands-on work refunds the fare atomically', () => {
     const state = createInitialState();
     setPositionAndDiscover(state, 'thornwall-rivergate', { coord: 'H-5' });
-    state.player.wallet.gil = 100;
+    state.player.wallet.coin = 100;
     const task = startTimedTask(state, {
         kind: 'work.processing',
         label: 'Test Smelting',
@@ -42,6 +42,6 @@ test('scheduled transport blocked by hands-on work refunds the fare atomically',
 
     assert.equal(booked.ok, false);
     assert.equal(booked.code, 'travel.work-active');
-    assert.equal(state.player.wallet.gil, 100);
+    assert.equal(state.player.wallet.coin, 100);
     assert.equal(state.travel, null);
 });

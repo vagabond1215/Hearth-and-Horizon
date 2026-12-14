@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinCredit } from './walletEngine.js';
 import { consumePopulationUnits } from './ecologyEngine.js';
 import { awardExperience } from './progressionEngine.js';
 import { createDefeatedEnemyResourceOpportunity } from './resourceOpportunityEngine.js';
@@ -6,6 +8,12 @@ export function resolveBattleRewards(state, battle, options = {}) {
     if (!state?.player || !battle) return { ok: false, message: 'No battle rewards can be resolved.' };
     if (battle.phase !== 'victory') return { ok: false, message: 'Battle rewards require victory.' };
     if (battle.rewards?.resolved) return { ok: false, duplicate: true, message: 'Battle rewards already resolved.' };
+
+    const defeatedEnemies = battle.combatants.filter((combatant) => combatant.type === 'enemy' && combatant.battle.defeated);
+    const exp = defeatedEnemies.reduce((total, enemy) => total + (Number(enemy.expValue) || 0), 0);
+    const coin = defeatedEnemies.reduce((total, enemy) => total + inferCoinReward(enemy), 0);
+    const nextCoin = planCoinCredit(state.player.wallet, coin);
+    if (nextCoin === null) return { ok: false, code: 'rewards.wallet-limit', message: 'The reward cannot be credited to the current Coin balance.' };
 
     let populationConsumption = null;
     if (battle.source === 'population' && battle.sourcePopulationId && battle.sourcePopulationConsumed !== true) {
@@ -26,13 +34,10 @@ export function resolveBattleRewards(state, battle, options = {}) {
         };
     }
 
-    const defeatedEnemies = battle.combatants.filter((combatant) => combatant.type === 'enemy' && combatant.battle.defeated);
-    const exp = defeatedEnemies.reduce((total, enemy) => total + (Number(enemy.expValue) || 0), 0);
-    const gil = defeatedEnemies.reduce((total, enemy) => total + inferGilReward(enemy), 0);
     const resourceOpportunities = [];
 
     const progression = awardExperience(state.player, exp);
-    state.player.wallet.gil = (state.player.wallet.gil ?? 0) + gil;
+    state.player.wallet.coin = nextCoin;
 
     for (const enemy of defeatedEnemies) {
         const result = createDefeatedEnemyResourceOpportunity(state, enemy, {
@@ -46,7 +51,7 @@ export function resolveBattleRewards(state, battle, options = {}) {
     battle.rewards = {
         resolved: true,
         exp,
-        gil,
+        coin,
         progression,
         items: [],
         failedItems: [],
@@ -57,13 +62,13 @@ export function resolveBattleRewards(state, battle, options = {}) {
     return {
         ok: true,
         exp,
-        gil,
+        coin,
         progression,
         items: [],
         failedItems: [],
         resourceOpportunities,
         populationConsumption,
-        message: describeRewardResult({ exp, gil, progression, resourceOpportunities, populationConsumption }),
+        message: describeRewardResult({ exp, coin, progression, resourceOpportunities, populationConsumption }),
     };
 }
 
@@ -72,7 +77,7 @@ export function describeRewardResult(result) {
     const lines = [
         'Battle rewards:',
         `- EXP: ${result.exp}`,
-        `- Gil: ${result.gil}`,
+        `- Money: ${formatCurrencyAmount(result.coin)}`,
     ];
     if (result.progression?.levelUps?.length) {
         lines.push(`- Level up: ${result.progression.levelUps.join(', ')}`);
@@ -89,8 +94,8 @@ export function describeRewardResult(result) {
     return lines.join('\n');
 }
 
-function inferGilReward(enemy) {
-    if (Number.isFinite(enemy.gilValue)) return Math.max(0, Math.floor(enemy.gilValue));
+function inferCoinReward(enemy) {
+    if (Number.isFinite(enemy.coinValue)) return Math.max(0, Math.floor(enemy.coinValue));
     if ((enemy.identity?.family ?? enemy.family) === 'construct') return 0;
     return Math.max(0, Math.floor((enemy.level ?? 1) * 3));
 }

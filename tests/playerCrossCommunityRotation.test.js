@@ -64,7 +64,7 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.equal(state.currentPlaceId, 'thornwall-rivergate');
     learnLocality(state);
 
-    state.player.wallet.gil = 0;
+    state.player.wallet.coin = 0;
     let board = createTransportServiceBoard(state);
     assert.deepEqual(
         board.entries.map((entry) => entry.destinationPlaceId).sort(),
@@ -78,49 +78,49 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.equal(brassQuote.fareAmount, 60);
     assert.equal(brassQuote.cadenceSeconds, 21600);
     assert.equal(brassQuote.available, false);
-    assert.ok(brassQuote.blockers.some((blocker) => /Fare is 60 gil; you have 0/i.test(blocker)));
+    assert.ok(brassQuote.blockers.some((blocker) => /Fare is 60 Coin; you have 0/i.test(blocker)));
 
     let model = view(state);
     let brassAction = action(model, CROWN_FORGE, 'brasshaven-iron-quay');
     assert.ok(brassAction, 'blocked scheduled transport should still be legible through the ordinary browser context');
     assert.match(brassAction.label, /Crown-Forge Caravan/);
     assert.match(brassAction.label, /Brasshaven Iron Quay/);
-    assert.match(brassAction.label, /60 gil/);
+    assert.match(brassAction.label, /60 Coin/);
     assert.match(brassAction.label, /every 6h/);
-    assert.match(brassAction.label, /Fare is 60 gil; you have 0/);
+    assert.match(brassAction.label, /Fare is 60 Coin; you have 0/);
 
     let html = renderGameScreen(model, createUiState({ screen: 'game', activeView: 'scene' }));
     assert.match(html, /Crown-Forge Caravan/);
-    assert.match(html, /60 gil/);
+    assert.match(html, /60 Coin/);
     assert.doesNotMatch(html, /Tall Reedbed|source-west-starfen/i, 'transport presentation must not leak hidden remote resource topology');
 
-    state.player.wallet.gil = 300;
+    state.player.wallet.coin = 300;
     model = view(state);
     brassAction = action(model, CROWN_FORGE, 'brasshaven-iron-quay');
     assert.ok(brassAction);
     assert.match(brassAction.label, /departs in/i);
 
-    const firstWallet = state.player.wallet.gil;
+    const firstWallet = state.player.wallet.coin;
     const firstBooking = startScheduledTransport(state, brassAction.payload.serviceId, brassAction.payload.destinationPlaceId);
     assert.equal(firstBooking.ok, true, firstBooking.display?.text ?? firstBooking.reason);
-    assert.equal(state.player.wallet.gil, firstWallet - 60);
+    assert.equal(state.player.wallet.coin, firstWallet - 60);
     const duplicateBooking = startScheduledTransport(state, brassAction.payload.serviceId, brassAction.payload.destinationPlaceId);
     assert.equal(duplicateBooking.ok, false);
-    assert.equal(state.player.wallet.gil, firstWallet - 60, 'an already-active booking must not deduct a second fare');
+    assert.equal(state.player.wallet.coin, firstWallet - 60, 'an already-active booking must not deduct a second fare');
 
     assert.equal(saveGame(state), true);
     state = loadCharacter('Road Circuit Auditor');
     assert.ok(state);
-    assert.equal(state.player.wallet.gil, firstWallet - 60, 'save/load must preserve the one paid fare without replaying it');
+    assert.equal(state.player.wallet.coin, firstWallet - 60, 'save/load must preserve the one paid fare without replaying it');
     assert.equal(state.travel?.serviceId, CROWN_FORGE);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(state.currentPlaceId, 'brasshaven-iron-quay');
-    assert.equal(state.player.wallet.gil, firstWallet - 60);
+    assert.equal(state.player.wallet.coin, firstWallet - 60);
 
     const transit = useKnownPoi(state, 'poi-port-bastok-travel-counter', 'travel');
     assert.equal(transit.ok, true);
     assert.match(transit.message, /Scheduled departures from Brasshaven Iron Quay/);
-    assert.match(transit.message, /Forge-Mere Caravan to Mistmere Reedport: 52 gil/);
+    assert.match(transit.message, /Forge-Mere Caravan to Mistmere Reedport: 52 Coin/);
     assert.doesNotMatch(transit.message, /not implemented/i);
 
     board = createTransportServiceBoard(state);
@@ -128,10 +128,10 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.ok(board.entries.some((entry) => entry.serviceId === FORGE_MERE && entry.destinationPlaceId === 'mistmere-reedport'));
     assert.equal(quote(state, FORGE_MERE, 'mistmere-reedport').fareAmount, 52);
 
-    const toMistmereWallet = state.player.wallet.gil;
+    const toMistmereWallet = state.player.wallet.coin;
     const toMistmere = bookFromModel(state, FORGE_MERE, 'mistmere-reedport');
     assert.equal(toMistmere.ok, true, toMistmere.display?.text ?? toMistmere.reason);
-    assert.equal(state.player.wallet.gil, toMistmereWallet - 52);
+    assert.equal(state.player.wallet.coin, toMistmereWallet - 52);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(state.currentPlaceId, 'mistmere-reedport');
 
@@ -155,7 +155,7 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(state.currentPlaceId, 'thornwall-rivergate');
     assert.equal(state.travel, null);
-    assert.equal(state.player.wallet.gil, 76, 'the full 60 + 52 + 52 + 60 fare circuit should be paid exactly once per booking');
+    assert.equal(state.player.wallet.coin, 76, 'the full 60 + 52 + 52 + 60 fare circuit should be paid exactly once per booking');
 
     html = renderGameScreen(view(state), createUiState({ screen: 'game', activeView: 'scene' }));
     assert.match(html, /Crown-Forge Caravan/);

@@ -7,7 +7,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-headwater-upper-bilberry',
         name: 'Upper Vale Bilberries',
         tags: ['flora', 'berry', 'food', 'shrub', 'upland', 'headwater'],
-        valueGil: 9,
+        valueCoin: 9,
         sourceId: 'source-headwater-upper-bilberry-bank',
         placeId: 'headwater-upper-vale',
         action: 'forage',
@@ -29,14 +29,14 @@ export function listHeadwaterHighlandTransitionRepairResourceItems() {
     return Object.values(DEFINITIONS).map((entry) => normalizeItem(entry));
 }
 
-function resource({ id, name, tags, valueGil, sourceId, placeId, action, consumption = null, sinks }) {
+function resource({ id, name, tags, valueCoin, sourceId, placeId, action, consumption = null, sinks }) {
     return Object.freeze({
         id,
         name,
         kind: ITEM_KINDS.MATERIAL,
         quantity: 1,
         maxStack: 99,
-        valueGil,
+        valueCoin,
         tags: Object.freeze([...tags]),
         consumption,
         provenance: Object.freeze([Object.freeze({

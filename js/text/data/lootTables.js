@@ -1,46 +1,46 @@
 export const LOOT_TABLES = Object.freeze({
     starterBeast: lootTable('starterBeast', 'Starter Beast Drops', [
-        drop('wild-rabbit-hide', 'Wild Rabbit Hide', 'material', 0.65, { tags: ['material', 'hide', 'beast'], valueGil: 8 }),
+        drop('wild-rabbit-hide', 'Wild Rabbit Hide', 'material', 0.65, { tags: ['material', 'hide', 'beast'], valueCoin: 8 }),
     ]),
     starterGoblin: lootTable('starterGoblin', 'Starter Goblin Drops', [
-        drop('goblin-scrap', 'Goblin Scrap', 'material', 0.45, { tags: ['material', 'beastman'], valueGil: 12 }),
+        drop('goblin-scrap', 'Goblin Scrap', 'material', 0.45, { tags: ['material', 'beastman'], valueCoin: 12 }),
     ]),
     starterOrc: lootTable('starterOrc', 'Starter Orc Drops', [
-        drop('orcish-scale', 'Orcish Scale', 'material', 0.35, { tags: ['material', 'beastman'], valueGil: 18 }),
+        drop('orcish-scale', 'Orcish Scale', 'material', 0.35, { tags: ['material', 'beastman'], valueCoin: 18 }),
     ]),
     starterWorm: lootTable('starterWorm', 'Starter Worm Drops', [
-        drop('worm-segment', 'Worm Segment', 'material', 0.55, { tags: ['material', 'vermiform'], valueGil: 7 }),
+        drop('worm-segment', 'Worm Segment', 'material', 0.55, { tags: ['material', 'vermiform'], valueCoin: 7 }),
     ]),
     starterMandragora: lootTable('starterMandragora', 'Starter Mandragora Drops', [
-        drop('mandragora-sprout', 'Mandragora Sprout', 'material', 0.55, { tags: ['material', 'plantoid'], valueGil: 7 }),
+        drop('mandragora-sprout', 'Mandragora Sprout', 'material', 0.55, { tags: ['material', 'plantoid'], valueCoin: 7 }),
     ]),
     starterBat: lootTable('starterBat', 'Starter Bat Drops', [
-        drop('bat-wing', 'Bat Wing', 'material', 0.55, { tags: ['material', 'beast'], valueGil: 9 }),
+        drop('bat-wing', 'Bat Wing', 'material', 0.55, { tags: ['material', 'beast'], valueCoin: 9 }),
     ]),
     elderwoodBarkboar: lootTable('elderwoodBarkboar', 'Barkboar Recoveries', [
-        drop('item-elderwood-barkboar-hide', 'Barkboar Hide', 'material', 0.78, { tags: ['material', 'hide', 'beast', 'elderwood'], valueGil: 16 }),
+        drop('item-elderwood-barkboar-hide', 'Barkboar Hide', 'material', 0.78, { tags: ['material', 'hide', 'beast', 'elderwood'], valueCoin: 16 }),
     ]),
     redstoneRidgeIbex: lootTable('redstoneRidgeIbex', 'Ridge Ibex Recoveries', [
-        drop('item-redstone-ibex-hide', 'Ridge Ibex Hide', 'material', 0.74, { tags: ['material', 'hide', 'beast', 'redstone'], valueGil: 18 }),
+        drop('item-redstone-ibex-hide', 'Ridge Ibex Hide', 'material', 0.74, { tags: ['material', 'hide', 'beast', 'redstone'], valueCoin: 18 }),
     ]),
     starfenMireHeron: lootTable('starfenMireHeron', 'Mirecrest Heron Recoveries', [
-        drop('item-starfen-heron-feather', 'Mirecrest Feather', 'material', 0.8, { tags: ['material', 'feather', 'bird', 'starfen'], valueGil: 14 }),
+        drop('item-starfen-heron-feather', 'Mirecrest Feather', 'material', 0.8, { tags: ['material', 'feather', 'bird', 'starfen'], valueCoin: 14 }),
     ]),
     headwaterRedDeer: lootTable('headwaterRedDeer', 'Headwater Red Deer Recoveries', [
-        drop('item-headwater-red-deer-hide', 'Headwater Red Deer Hide', 'material', 0.82, { tags: ['material', 'hide', 'beast', 'game', 'headwater'], valueGil: 22 }),
-        drop('item-headwater-red-deer-venison', 'Fresh Headwater Venison', 'material', 0.9, { tags: ['meat', 'food', 'game', 'beast', 'headwater'], valueGil: 17 }),
-        drop('item-headwater-red-deer-antler', 'Headwater Red Deer Antler', 'material', 0.68, { tags: ['material', 'antler', 'bone', 'game', 'headwater'], valueGil: 20 }),
+        drop('item-headwater-red-deer-hide', 'Headwater Red Deer Hide', 'material', 0.82, { tags: ['material', 'hide', 'beast', 'game', 'headwater'], valueCoin: 22 }),
+        drop('item-headwater-red-deer-venison', 'Fresh Headwater Venison', 'material', 0.9, { tags: ['meat', 'food', 'game', 'beast', 'headwater'], valueCoin: 17 }),
+        drop('item-headwater-red-deer-antler', 'Headwater Red Deer Antler', 'material', 0.68, { tags: ['material', 'antler', 'bone', 'game', 'headwater'], valueCoin: 20 }),
     ]),
     ironspineSnowhorn: lootTable('ironspineSnowhorn', 'Snowhorn Ibex Recoveries', [
-        drop('item-ironspine-snowhorn-hide', 'Snowhorn Ibex Hide', 'material', 0.82, { tags: ['material', 'hide', 'beast', 'ironspine'], valueGil: 24 }),
-        drop('item-ironspine-snowhorn-meat', 'Fresh Snowhorn Meat', 'material', 0.88, { tags: ['meat', 'food', 'game', 'beast', 'ironspine'], valueGil: 16 }),
+        drop('item-ironspine-snowhorn-hide', 'Snowhorn Ibex Hide', 'material', 0.82, { tags: ['material', 'hide', 'beast', 'ironspine'], valueCoin: 24 }),
+        drop('item-ironspine-snowhorn-meat', 'Fresh Snowhorn Meat', 'material', 0.88, { tags: ['meat', 'food', 'game', 'beast', 'ironspine'], valueCoin: 16 }),
     ]),
     ironspineCliffBear: lootTable('ironspineCliffBear', 'Cliff Bear Recoveries', [
-        drop('item-ironspine-cliff-bear-hide', 'Cliff Bear Hide', 'material', 0.72, { tags: ['material', 'hide', 'fur', 'beast', 'ironspine'], valueGil: 42 }),
-        drop('item-ironspine-bear-fat', 'Cliff Bear Fat', 'material', 0.76, { tags: ['material', 'fat', 'beast', 'ironspine'], valueGil: 18 }),
+        drop('item-ironspine-cliff-bear-hide', 'Cliff Bear Hide', 'material', 0.72, { tags: ['material', 'hide', 'fur', 'beast', 'ironspine'], valueCoin: 42 }),
+        drop('item-ironspine-bear-fat', 'Cliff Bear Fat', 'material', 0.76, { tags: ['material', 'fat', 'beast', 'ironspine'], valueCoin: 18 }),
     ]),
     ironspineFroststepLynx: lootTable('ironspineFroststepLynx', 'Froststep Lynx Recoveries', [
-        drop('item-ironspine-froststep-pelt', 'Froststep Lynx Pelt', 'material', 0.7, { tags: ['material', 'hide', 'fur', 'beast', 'ironspine'], valueGil: 48 }),
+        drop('item-ironspine-froststep-pelt', 'Froststep Lynx Pelt', 'material', 0.7, { tags: ['material', 'hide', 'fur', 'beast', 'ironspine'], valueCoin: 48 }),
     ]),
 });
 
@@ -63,7 +63,7 @@ function drop(id, name, kind, chance, options = {}) {
         kind,
         chance,
         quantity: options.quantity ?? 1,
-        valueGil: options.valueGil ?? 0,
+        valueCoin: options.valueCoin ?? 0,
         tags: Object.freeze(options.tags ?? []),
     });
 }

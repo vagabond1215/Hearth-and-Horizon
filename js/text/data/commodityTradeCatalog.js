@@ -1,7 +1,7 @@
 // Static authored commodity quotes; prices do not create shop stock or demand.
-// npcPurchaseGil is paid TO the player; npcSaleGil is charged BY the NPC.
+// npcPurchaseCoin is paid TO the player; npcSaleCoin is charged BY the NPC.
 // Only reviewed commodities use this policy. Unreviewed goods retain legacy behavior.
-export const COMMODITY_TRADE_CATALOG_VERSION = 2;
+export const COMMODITY_TRADE_CATALOG_VERSION = 3;
 
 const QUOTES = Object.freeze({
     'item-redstone-copper-ore': quote(8, 10),
@@ -23,8 +23,8 @@ const QUOTES = Object.freeze({
     'item-material-charcoal': quote(17, 22),
 });
 
-function quote(npcPurchaseGil, npcSaleGil) {
-    return Object.freeze({ npcPurchaseGil, npcSaleGil });
+function quote(npcPurchaseCoin, npcSaleCoin) {
+    return Object.freeze({ npcPurchaseCoin, npcSaleCoin });
 }
 
 export function getCommodityTradeQuote(itemId) {

@@ -22,7 +22,7 @@ function quantity(state, itemId) {
 
 test('Crownfields turns managed field production into Grange trade, provisions, recovery, and wagon logistics', () => {
     const state = createNewGameState({ nationId: 'thornwall', name: 'Crownfields Field Auditor' });
-    state.player.wallet.gil = 20;
+    state.player.wallet.coin = 20;
     advanceWorldTime(state, 8 * 60 * 60);
     setPositionAndDiscover(state, 'crownfields', { x: 5, y: 1 });
 
@@ -47,12 +47,12 @@ test('Crownfields turns managed field production into Grange trade, provisions, 
 
     const peaOffer = board.trade.sellOffers.find((offer) => offer.itemId === 'item-crownfields-field-pea');
     assert.ok(peaOffer, 'the Grange exchange should buy nearby provenance-bearing agricultural goods');
-    assert.equal(peaOffer.unitPriceGil, 3);
+    assert.equal(peaOffer.unitPriceCoin, 3);
 
     const sold = sellToCurrentShopAction(state, peaOffer.action.payload.itemQuery, peaOffer.action.payload.shopQuery);
     assert.equal(sold.ok, true, sold.display?.text ?? sold.reason);
-    assert.equal(sold.data.gilEarned, 3);
-    assert.equal(state.player.wallet.gil, 23);
+    assert.equal(sold.data.coinEarned, 3);
+    assert.equal(state.player.wallet.coin, 23);
     assert.equal(quantity(state, 'item-crownfields-field-pea'), 0);
 
     board = createSettlementServiceBoard(state);
@@ -60,7 +60,7 @@ test('Crownfields turns managed field production into Grange trade, provisions, 
     assert.ok(bread?.action);
     const bought = buyFromCurrentShopAction(state, bread.action.payload.itemQuery, bread.action.payload.shopQuery);
     assert.equal(bought.ok, true, bought.display?.text ?? bought.reason);
-    assert.equal(state.player.wallet.gil, 13);
+    assert.equal(state.player.wallet.coin, 13);
     assert.equal(quantity(state, 'loaf-of-bread'), 1);
 
     state.player.resources.hp = Math.max(1, state.player.resources.hp - 20);

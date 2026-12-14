@@ -1,7 +1,8 @@
+import { formatCurrencyAmount } from './currencyCatalog.js';
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { getCanonicalItem } from './canonicalItemRegistry.js';
 
-export const SHOP_CATALOG_VERSION = 9;
+export const SHOP_CATALOG_VERSION = 10;
 
 export const SHOP_CATALOGS = Object.freeze({
     'poi-sandoria-s-corua': shop('poi-sandoria-s-corua', 'Elderwood Field Supplies', 'Nessa Woodmere supplies resin crews and travelers, buys useful recovered and gathered materials, and keeps locally sourced Barkboar hides on her trade list.', [
@@ -232,7 +233,7 @@ export function describeShopCatalogForPoi(poi) {
         `${catalog.name}`,
         catalog.description,
         'Inventory:',
-        ...catalog.items.map((entry) => `- ${entry.name}: ${entry.priceGil} gil [${entry.tags.join(', ')}]`),
+        ...catalog.items.map((entry) => `- ${entry.name}: ${formatCurrencyAmount(entry.priceCoin)} [${entry.tags.join(', ')}]`),
     ].join('\n');
 }
 
@@ -240,6 +241,6 @@ function shop(poiId, name, description, items) {
     return Object.freeze({ poiId, name, description, items: Object.freeze(items) });
 }
 
-function item(id, name, priceGil, tags = []) {
-    return Object.freeze({ id, name, priceGil: getCommodityTradeQuote(id)?.npcSaleGil ?? priceGil, tags: Object.freeze(tags) });
+function item(id, name, priceCoin, tags = []) {
+    return Object.freeze({ id, name, priceCoin: getCommodityTradeQuote(id)?.npcSaleCoin ?? priceCoin, tags: Object.freeze(tags) });
 }

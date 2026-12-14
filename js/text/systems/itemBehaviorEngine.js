@@ -1,3 +1,4 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getCommodityTradeQuote } from '../data/commodityTradeCatalog.js';
 import { ITEM_KINDS, hasItemFlag, normalizeItem } from '../data/itemSchema.js';
 
@@ -13,7 +14,7 @@ export function canSellItem(item, vendorContext = {}) {
         return { ok: false, item: normalized, reason: `${normalized.name} is marked noSell and cannot be sold.` };
     }
 
-    const baseValue = getBaseValueGil(normalized);
+    const baseValue = getBaseValueCoin(normalized);
     if (baseValue <= 0 && !vendorContext.allowZeroValueSell) {
         return { ok: false, item: normalized, reason: `${normalized.name} has no vendor value and cannot be sold.` };
     }
@@ -21,21 +22,21 @@ export function canSellItem(item, vendorContext = {}) {
     return {
         ok: true,
         item: normalized,
-        sellValueGil: calculateSellValue(normalized, vendorContext),
+        sellValueCoin: calculateSellValue(normalized, vendorContext),
     };
 }
 
 export function calculateSellValue(item, vendorContext = {}) {
     const normalized = normalizeItem(item);
-    const baseValue = getBaseValueGil(normalized);
+    const baseValue = getBaseValueCoin(normalized);
     if (baseValue <= 0) {
         return vendorContext.allowZeroValueSell
-            ? Math.max(0, Number.parseInt(vendorContext.zeroValueSellGil, 10) || 0)
+            ? Math.max(0, Number.parseInt(vendorContext.zeroValueSellCoin, 10) || 0)
             : 0;
     }
 
     const quote = getCommodityTradeQuote(normalized.id);
-    if (quote && vendorContext.sellRate == null) return quote.npcPurchaseGil;
+    if (quote && vendorContext.sellRate == null) return quote.npcPurchaseCoin;
 
     const rawRate = Number(vendorContext.sellRate ?? DEFAULT_SELL_RATE);
     const rate = Number.isFinite(rawRate) ? Math.max(0, Math.min(1, rawRate)) : DEFAULT_SELL_RATE;
@@ -48,7 +49,7 @@ export function describeItemBehavior(item, vendorContext = {}) {
     const metadataOnlyFlags = METADATA_ONLY_RESTRICTION_FLAGS.filter((flag) => hasItemFlag(normalized, flag));
     const lines = [
         sellCheck.ok
-            ? `- selling: allowed, estimated ${sellCheck.sellValueGil} gil each`
+            ? `- selling: allowed, estimated ${formatCurrencyAmount(sellCheck.sellValueCoin)} each`
             : `- selling: restricted - ${sellCheck.reason}`,
     ];
 
@@ -105,8 +106,8 @@ export function describeRangedAmmoBehavior(item) {
     return `- ranged/ammo: ${details.join('; ')}`;
 }
 
-function getBaseValueGil(item) {
-    return getCommodityTradeQuote(item?.id)?.npcSaleGil ?? Math.max(0, Number.parseInt(item?.valueGil, 10) || 0);
+function getBaseValueCoin(item) {
+    return getCommodityTradeQuote(item?.id)?.npcSaleCoin ?? Math.max(0, Number.parseInt(item?.valueCoin, 10) || 0);
 }
 
 function describeCondition(condition) {

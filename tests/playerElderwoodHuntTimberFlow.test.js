@@ -153,19 +153,19 @@ test('Barkboar recovery and forest gathering become provenance-bearing field gea
     assert.equal(oren.scheduled, true);
     assert.equal(oren.available, true);
 
-    const beforeGil = state.player.wallet.gil;
+    const beforeCoin = state.player.wallet.coin;
     const accepted = acceptCommitment(state, 'commitment-thornwall-trail-repair-bundles');
     assert.equal(accepted.ok, true, accepted.display?.text);
     const resolved = resolveCommitment(state, 'commitment-thornwall-trail-repair-bundles');
     assert.equal(resolved.ok, true, resolved.display?.text);
     assert.equal(resolved.code, 'commitment.resolved');
-    assert.equal(state.player.wallet.gil, beforeGil + 84);
+    assert.equal(state.player.wallet.coin, beforeCoin + 84);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-elderwood-trail-repair-bundle'), false);
 
     const replay = resolveCommitment(state, 'commitment-thornwall-trail-repair-bundles');
     assert.equal(replay.ok, true);
     assert.equal(replay.code, 'commitment.already-resolved');
-    assert.equal(state.player.wallet.gil, beforeGil + 84);
+    assert.equal(state.player.wallet.coin, beforeCoin + 84);
 });
 
 test('Oren road works availability is derived from fictional time rather than a social clock', () => {
@@ -229,9 +229,9 @@ test('Forester commission projects missing materials and uses actual tannery ent
         assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     }
     assert.equal(createCommitmentOpportunity(state, id).action?.intent, 'commitment.resolve');
-    const gil = state.player.wallet.gil;
+    const coin = state.player.wallet.coin;
     assert.equal(resolveCommitment(state, id).ok, true);
-    assert.equal(state.player.wallet.gil, gil + 68);
+    assert.equal(state.player.wallet.coin, coin + 68);
     assert.equal(createCommitmentOpportunity(state, id).title, 'Grip for the Resin Crews · credited');
 });
 

@@ -103,19 +103,19 @@ test('Redstone field inputs become provenance-bearing caravan hardware through e
     // Mae owns the later Forge-Road order and is available 11:00–17:00.
     // The work itself advances fictional time; this final wait enters her authored window.
     advanceWorldTime(state, 3 * 60 * 60);
-    const beforeGil = state.player.wallet.gil;
+    const beforeCoin = state.player.wallet.coin;
     const accepted = acceptCommitment(state, 'commitment-brasshaven-caravan-shoes');
     assert.equal(accepted.ok, true, accepted.display?.text);
     const resolved = resolveCommitment(state, 'commitment-brasshaven-caravan-shoes');
     assert.equal(resolved.ok, true, resolved.display?.text);
     assert.equal(resolved.code, 'commitment.resolved');
-    assert.equal(state.player.wallet.gil, beforeGil + 76);
+    assert.equal(state.player.wallet.coin, beforeCoin + 76);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-caravan-shoe'), false);
 
     const replay = resolveCommitment(state, 'commitment-brasshaven-caravan-shoes');
     assert.equal(replay.ok, true);
     assert.equal(replay.code, 'commitment.already-resolved');
-    assert.equal(state.player.wallet.gil, beforeGil + 76);
+    assert.equal(state.player.wallet.coin, beforeCoin + 76);
 });
 
 test('a Redstone technique is character-owned and executable through the existing ability engine', () => {

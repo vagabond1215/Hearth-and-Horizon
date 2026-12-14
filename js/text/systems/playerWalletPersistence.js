@@ -7,8 +7,8 @@ export function validatePersistedPlayerWallet(wallet) {
 
     const issues = [];
     for (const currency of CURRENCY_KEYS) {
-        if (!Number.isInteger(wallet[currency]) || wallet[currency] < 0) {
-            issues.push(`wallet.${currency} must be a non-negative integer.`);
+        if (!Number.isSafeInteger(wallet[currency]) || wallet[currency] < 0) {
+            issues.push(`wallet.${currency} must be a non-negative safe integer.`);
         }
     }
     for (const currency of Object.keys(wallet)) {

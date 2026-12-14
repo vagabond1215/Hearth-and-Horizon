@@ -105,12 +105,12 @@ test('provenance-qualified delivery resolves exactly once and changes a named NP
 
     const ingot = getProductionItem('item-redstone-copper-ingot');
     assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', ingot).ok, true);
-    const gilBefore = state.player.wallet.gil;
+    const coinBefore = state.player.wallet.coin;
 
     const resolved = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(resolved.ok, true, resolved.display?.text ?? resolved.reason);
     assert.equal(resolved.outcome, 'resolved');
-    assert.equal(state.player.wallet.gil, gilBefore + 36);
+    assert.equal(state.player.wallet.coin, coinBefore + 36);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-copper-ingot'), false);
 
     const relationship = getNpcRelationship(state, 'npc-brasshaven-marshal-varric-stone');
@@ -131,7 +131,7 @@ test('provenance-qualified delivery resolves exactly once and changes a named NP
     const second = resolveCommitment(state, COMMITMENT_ID);
     assert.equal(second.ok, true);
     assert.equal(second.outcome, 'unchanged');
-    assert.equal(state.player.wallet.gil, gilBefore + 36);
+    assert.equal(state.player.wallet.coin, coinBefore + 36);
     assert.equal(getNpcRelationship(state, 'npc-brasshaven-marshal-varric-stone').dimensions.respect, 2);
 });
 

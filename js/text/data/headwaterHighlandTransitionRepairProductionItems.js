@@ -8,7 +8,7 @@ const DEFINITIONS = Object.freeze({
         name: 'Bilberry-Meadowsweet Preserve',
         kind: ITEM_KINDS.CONSUMABLE,
         tags: ['food', 'preserve', 'berry', 'herb', 'cooked', 'headwater'],
-        valueGil: 28,
+        valueCoin: 28,
         sourceId: 'cook-headwater-bilberry-meadowsweet-preserve',
         action: 'craft',
         consumption: {
@@ -36,14 +36,14 @@ export function validateHeadwaterHighlandTransitionRepairProductionItems() {
     return issues;
 }
 
-function item({ id, name, kind, tags, valueGil, sourceId, action, consumption = null, sinks }) {
+function item({ id, name, kind, tags, valueCoin, sourceId, action, consumption = null, sinks }) {
     return Object.freeze({
         id,
         name,
         kind,
         quantity: 1,
         maxStack: 99,
-        valueGil,
+        valueCoin,
         tags: Object.freeze([...tags]),
         consumption,
         provenance: Object.freeze([Object.freeze({

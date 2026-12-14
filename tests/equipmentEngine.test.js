@@ -284,7 +284,7 @@ test('item inspection shows behavior metadata for latent enchantment charges and
         allowedSlots: ['ranged'],
         weaponCategory: 'bow',
         weaponDelay: 360,
-        valueGil: 120,
+        valueCoin: 120,
         tags: ['weapon', 'ranged'],
         flags: ['equipmentOnly', 'rangedWeapon', 'latent', 'enchantment', 'chargeBased'],
         latentEffects: [{
@@ -315,7 +315,7 @@ test('item inspection shows behavior metadata for latent enchantment charges and
     const output = inspectItem(state, 'Training Bow');
 
     assert.match(output, /Behavior metadata:/);
-    assert.match(output, /selling: allowed, estimated 60 gil each/);
+    assert.match(output, /selling: allowed, estimated 60 Coin each/);
     assert.match(output, /ranged\/ammo: markers=rangedWeapon flag, ranged tag, ranged slot/);
     assert.match(output, /latent latent-clear-weather: condition=\{"weather":"clear"\}/);
     assert.match(output, /modifiers=derived\(accuracy \+2\)/);

@@ -88,7 +88,7 @@ function restoreCanonicalResourceMetadata(item) {
     if (!canonical) return item;
     item.tags = [...canonical.tags];
     item.sinks = canonical.sinks.map((sink) => ({ ...sink, data: { ...(sink.data ?? {}) } }));
-    item.valueGil = canonical.valueGil;
+    item.valueCoin = canonical.valueCoin;
     item.metadata = canonical.metadata ? { ...canonical.metadata } : item.metadata;
     return item;
 }

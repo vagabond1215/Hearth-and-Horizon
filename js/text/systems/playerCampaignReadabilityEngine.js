@@ -1,3 +1,5 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
+import { planCoinDebit } from './walletEngine.js';
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getPointOfInterest } from '../data/pointsOfInterest.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
@@ -442,7 +444,7 @@ function createLongRoadStep(state, fromPlaceId, toPlaceId, knowledgeSource) {
     const fare = service.fare.baseAmount + service.fare.perSegmentAmount * journey.segmentCount;
     const currencyId = service.fare.currencyId;
     const available = Number(state.player?.wallet?.[currencyId]) || 0;
-    const canPay = available >= fare;
+    const canPay = currencyId === 'coin' && planCoinDebit(state.player?.wallet, fare) !== null;
     const destination = getPlace(toPlaceId);
     return opportunity({
         id: 'campaign-copper-trail-clasp',
@@ -456,16 +458,16 @@ function createLongRoadStep(state, fromPlaceId, toPlaceId, knowledgeSource) {
         status: canPay ? 'ready' : 'blocked',
         requirements: [
             requirement(`Be at ${getPlace(fromPlaceId)?.name ?? fromPlaceId}`, true),
-            requirement(`Pay ${fare} ${currencyId}`, canPay),
+            requirement(`Pay ${formatCurrencyAmount(fare)}`, canPay),
         ],
-        blockers: canPay ? [] : [`Requires ${fare} ${currencyId}; you have ${available}.`],
+        blockers: canPay ? [] : [`Requires ${formatCurrencyAmount(fare)}; you have ${formatCurrencyAmount(available)}.`],
         regionLabel: toPlaceId === proof.mistmereHubId ? 'Starfen' : 'Redstone Reach',
         groupKind: 'region',
         linkedAmbition: proof.ambitionName,
         knowledgeSource,
         action: canPay ? action(
             `book-${proof.longRoadServiceId}-${toPlaceId}`,
-            `Book · ${service.name} (${fare} ${currencyId})`,
+            `Book · ${service.name} (${formatCurrencyAmount(fare)})`,
             'transport.start',
             { serviceId: proof.longRoadServiceId, destinationPlaceId: toPlaceId },
         ) : null,

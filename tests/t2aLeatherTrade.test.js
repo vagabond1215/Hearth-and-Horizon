@@ -20,27 +20,27 @@ const recipes = ['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide'
 test('T2a paid hide supply, commerce provenance, real entry and ordinary work preserve reward and practice', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     assert.equal(acceptCommitment(state, id).ok, true);
-    assert.equal(getShopCatalogForPoi(seller).items.find(x => x.id === hide).priceGil, 20);
+    assert.equal(getShopCatalogForPoi(seller).items.find(x => x.id === hide).priceCoin, 20);
     assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, false);
     referencePoi(state, seller, { learnedName: true }); // known merchant fixture, still requires approach
     assert.equal(exploreLocality(state, { targetPoiId: seller }).ok, true);
     assert.equal(visitLocalityPoi(state, seller).ok, true);
-    state.player.wallet.gil = 19; // affordability fixture, not natural reachability evidence
+    state.player.wallet.coin = 19; // affordability fixture, not natural reachability evidence
     assert.equal(buyFromCurrentShopAction(state, hide, seller).code, 'shop.insufficient-funds');
-    assert.equal(state.player.wallet.gil, 19);
+    assert.equal(state.player.wallet.coin, 19);
     assert.equal(createForesterHideTradeLead(state).status, 'blocked');
-    state.player.wallet.gil = 40;
+    state.player.wallet.coin = 40;
     for (let i = 0; i < 2; i++) {
         assert.equal(createForesterHideTradeLead(state).action.intent, 'shop.buy');
         assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, true);
     }
-    assert.equal(state.player.wallet.gil, 0);
+    assert.equal(state.player.wallet.coin, 0);
     assert.equal(createForesterHideTradeLead(state), null);
     const purchased = state.player.inventory.find(x => x.id === hide);
     assert.equal(purchased.quantity, 2);
     assert.equal(purchased.provenance[0].type, 'commerce');
     assert.equal(purchased.provenance[0].sourceId, seller);
-    assert.equal(purchased.provenance[0].data.priceGil, 20);
+    assert.equal(purchased.provenance[0].data.priceCoin, 20);
     for (const itemId of ['item-elderwood-amber-resin', 'item-elderwood-duskcap']) assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', getCanonicalResourceItem(itemId)).ok, true);
     assert.equal(startProductionWork(state, recipes[0], { stationTags: ['tannery'] }).ok, false);
     assert.equal(leaveLocalityPoi(state).ok, true);
@@ -57,9 +57,9 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     assert.match(ancestry, new RegExp(seller));
     assert.equal(getWorkProficiency(state.player,'crafting'), 8);
     assert.equal(resolveCommitment(state,id).ok, true);
-    assert.equal(state.player.wallet.gil, 68);
+    assert.equal(state.player.wallet.coin, 68);
     assert.equal(resolveCommitment(state,id).ok, true);
-    assert.equal(state.player.wallet.gil, 68);
+    assert.equal(state.player.wallet.coin, 68);
 });
 test('T2a installed tanning capability does not imply stitching; regional grades do not bypass specialty', () => {
     const riverworks = getPoiFacility('poi-headwater-riverworks-yard');

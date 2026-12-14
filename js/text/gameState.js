@@ -142,7 +142,7 @@ export function describeCharacter(state) {
         `HP: ${player.resources.hp}/${combat.resources.maxHp}`,
         `MP: ${player.resources.mp}/${combat.resources.maxMp}`,
         `TP: ${player.resources.tp}/${combat.resources.maxTp}`,
-        `Money: ${formatCurrencyBalance(player.wallet.gil)}`,
+        `Money: ${formatCurrencyBalance(player.wallet.coin)}`,
         `Location: ${state.location}`,
     ].join('\n');
 }

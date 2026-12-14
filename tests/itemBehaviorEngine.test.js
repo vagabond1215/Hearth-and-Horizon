@@ -16,7 +16,7 @@ test('item behavior selling allows metadata-only trade restrictions by default',
         id: 'auction-tagged-hide',
         name: 'Auction Tagged Hide',
         kind: 'material',
-        valueGil: 9,
+        valueCoin: 9,
         flags: ['noTrade', 'noDrop', 'noAuction'],
     };
 
@@ -24,14 +24,14 @@ test('item behavior selling allows metadata-only trade restrictions by default',
     const description = describeItemBehavior(item);
 
     assert.equal(result.ok, true);
-    assert.equal(result.sellValueGil, 4);
+    assert.equal(result.sellValueCoin, 4);
     assert.match(description, /metadata-only restrictions: noTrade, noDrop, noAuction/);
     assert.match(description, /not enforced for shop selling yet/);
 });
 
-test('item behavior sell value is conservative with minimum one gil for valued items', () => {
-    assert.equal(calculateSellValue({ id: 'tiny-shell', name: 'Tiny Shell', kind: 'material', valueGil: 1 }), 1);
-    assert.equal(calculateSellValue({ id: 'wild-rabbit-hide', name: 'Wild Rabbit Hide', kind: 'material', valueGil: 8 }), 4);
+test('item behavior sell value is conservative with minimum one coin for valued items', () => {
+    assert.equal(calculateSellValue({ id: 'tiny-shell', name: 'Tiny Shell', kind: 'material', valueCoin: 1 }), 1);
+    assert.equal(calculateSellValue({ id: 'wild-rabbit-hide', name: 'Wild Rabbit Hide', kind: 'material', valueCoin: 8 }), 4);
 });
 
 test('item behavior describes ranged and ammo metadata without combat wiring', () => {
@@ -57,25 +57,25 @@ test('reviewed copper commodities have canonical retail anchors and explicit NPC
         ['item-copper-scrap', 6, 8],
         ['item-copper-trail-clasp', 33, 42],
     ];
-    for (const [id, npcPurchaseGil, npcSaleGil] of expected) {
+    for (const [id, npcPurchaseCoin, npcSaleCoin] of expected) {
         const item = getCanonicalItem(id);
         assert.ok(item, id);
-        assert.deepEqual(getCommodityTradeQuote(id), { npcPurchaseGil, npcSaleGil });
-        assert.equal(item.valueGil, npcSaleGil);
-        assert.equal(canSellItem(item).sellValueGil, npcPurchaseGil);
-        assert.equal(calculateSellValue({ ...item, valueGil: 999 }), npcPurchaseGil, 'current quote must not depend on acquisition value');
-        assert.ok(npcPurchaseGil < npcSaleGil);
+        assert.deepEqual(getCommodityTradeQuote(id), { npcPurchaseCoin, npcSaleCoin });
+        assert.equal(item.valueCoin, npcSaleCoin);
+        assert.equal(canSellItem(item).sellValueCoin, npcPurchaseCoin);
+        assert.equal(calculateSellValue({ ...item, valueCoin: 999 }), npcPurchaseCoin, 'current quote must not depend on acquisition value');
+        assert.ok(npcPurchaseCoin < npcSaleCoin);
         for (const catalog of listShopCatalogs()) {
             const offer = catalog.items.find(entry => entry.id === id);
-            if (offer) assert.equal(offer.priceGil, npcSaleGil);
+            if (offer) assert.equal(offer.priceCoin, npcSaleCoin);
         }
     }
     const ore = getCommodityTradeQuote('item-redstone-copper-ore');
     const ingot = getCommodityTradeQuote('item-redstone-copper-ingot');
     const wire = getCommodityTradeQuote('item-material-copper-wire');
-    assert.ok(ingot.npcPurchaseGil > 2 * ore.npcPurchaseGil);
-    assert.ok(2 * wire.npcPurchaseGil > ingot.npcPurchaseGil);
-    assert.ok(2 * wire.npcSaleGil > ingot.npcSaleGil);
+    assert.ok(ingot.npcPurchaseCoin > 2 * ore.npcPurchaseCoin);
+    assert.ok(2 * wire.npcPurchaseCoin > ingot.npcPurchaseCoin);
+    assert.ok(2 * wire.npcSaleCoin > ingot.npcSaleCoin);
     assert.equal(getCommodityTradeQuote('wild-rabbit-hide'), null);
     assert.equal(canSellItem({ ...getCanonicalItem('item-material-copper-wire'), flags: ['noSell'] }).ok, false);
 });

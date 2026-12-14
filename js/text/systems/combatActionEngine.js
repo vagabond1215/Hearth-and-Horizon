@@ -1,3 +1,4 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import {
     appendBattleLog,
     createBattleState,
@@ -316,7 +317,7 @@ export function describeBattle(battle) {
     ];
 
     if (battle.rewards?.resolved) {
-        lines.push('', 'Rewards:', `- EXP: ${battle.rewards.exp}`, `- Gil: ${battle.rewards.gil}`);
+        lines.push('', 'Rewards:', `- EXP: ${battle.rewards.exp}`, `- Money: ${formatCurrencyAmount(battle.rewards.coin)}`);
         lines.push(`- Loot: ${battle.rewards.items.length ? battle.rewards.items.map((item) => item.name).join(', ') : 'none'}`);
     }
 

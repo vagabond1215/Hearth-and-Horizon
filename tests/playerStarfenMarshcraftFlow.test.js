@@ -105,7 +105,7 @@ test('Starfen wetland inputs become provenance-bearing medicine and civic delive
     advanceWorldTime(state, 8 * 60 * 60);
     assert.equal(getNpcScheduleStatus(state, 'npc-mistmere-kiri-fen').available, true);
 
-    const beforeGil = state.player.wallet.gil;
+    const beforeCoin = state.player.wallet.coin;
     assert.equal(knowsCapability(state.player, 'spell-wellspring-mending'), false);
     assert.equal(acceptCommitment(state, 'commitment-mistmere-marsh-poultice').ok, true);
     const resolved = resolveCommitment(state, 'commitment-mistmere-marsh-poultice');
@@ -114,25 +114,25 @@ test('Starfen wetland inputs become provenance-bearing medicine and civic delive
     assert.equal(resolved.data.capabilityRewardId, null);
     assert.equal(resolved.data.capabilityLearned, false);
     assert.equal(knowsCapability(state.player, 'spell-wellspring-mending'), false);
-    assert.equal(state.player.wallet.gil, beforeGil + 48);
+    assert.equal(state.player.wallet.coin, beforeCoin + 48);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-starfen-marsh-poultice'), false);
 
     const replay = resolveCommitment(state, 'commitment-mistmere-marsh-poultice');
     assert.equal(replay.ok, true);
     assert.equal(replay.code, 'commitment.already-resolved');
-    assert.equal(state.player.wallet.gil, beforeGil + 48);
+    assert.equal(state.player.wallet.coin, beforeCoin + 48);
 });
 
 test('regional Current Reading instruction still checks character training atomically because it is field knowledge, not magic', () => {
     const state = createNewGameState({ nationId: 'mistmere', mainJobId: 'wayfinder' });
     addItem(state, getProductionItem('item-starfen-marsh-survey-kit'), 1);
 
-    const beforeGil = state.player.wallet.gil;
+    const beforeCoin = state.player.wallet.coin;
     assert.equal(acceptCommitment(state, 'commitment-mistmere-marsh-survey-kit').ok, true);
     const blocked = resolveCommitment(state, 'commitment-mistmere-marsh-survey-kit');
     assert.equal(blocked.ok, false);
     assert.equal(blocked.code, 'commitment.requirements-unmet');
-    assert.equal(state.player.wallet.gil, beforeGil);
+    assert.equal(state.player.wallet.coin, beforeCoin);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-starfen-marsh-survey-kit'), true);
     assert.equal(knowsCapability(state.player, 'practical-starfen-current-reading'), false);
 

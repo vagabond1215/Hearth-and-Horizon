@@ -1,3 +1,4 @@
+import { planCoinCredit, planCoinDebit } from './walletEngine.js';
 import { formatCurrencyAmount, formatCurrencyBalance } from '../data/currencyCatalog.js';
 import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
 import { enrichEquipmentItem } from '../data/equipmentCatalog.js';
@@ -26,17 +27,18 @@ export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') 
         return failure('shop.item-not-found', [
             `No matching item in ${catalog.name}: ${itemQuery || '<empty>'}`,
             'Available:',
-            ...catalog.items.map((entry) => `- ${entry.name}: ${formatCurrencyAmount(entry.priceGil)}`),
+            ...catalog.items.map((entry) => `- ${entry.name}: ${formatCurrencyAmount(entry.priceCoin)}`),
         ].join('\n'), { shopPoiId: shopPoi.id, itemQuery });
     }
 
-    const gil = state.player?.wallet?.gil ?? 0;
-    if (gil < item.priceGil) {
-        return failure('shop.insufficient-funds', `Not enough money. ${item.name} costs ${formatCurrencyAmount(item.priceGil)}; you have ${formatCurrencyAmount(gil)}.`, {
+    const coin = state.player?.wallet?.coin ?? 0;
+    const nextCoin = planCoinDebit(state.player?.wallet, item.priceCoin);
+    if (nextCoin === null) {
+        return failure('shop.insufficient-funds', `Not enough money. ${item.name} costs ${formatCurrencyAmount(item.priceCoin)}; you have ${formatCurrencyAmount(coin)}.`, {
             shopPoiId: shopPoi.id,
             itemId: item.id,
-            priceGil: item.priceGil,
-            gil,
+            priceCoin: item.priceCoin,
+            coin,
         });
     }
 
@@ -45,15 +47,15 @@ export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') 
     const addResult = addItemToContainer(inventoryState, 'inventory', purchaseItem);
     if (!addResult.ok) return failure('shop.storage-blocked', addResult.reason, { shopPoiId: shopPoi.id, itemId: item.id });
 
-    state.player.wallet.gil -= item.priceGil;
+    state.player.wallet.coin = nextCoin;
     discoverPoi(state, shopPoi);
     const event = emitSemanticEvent(state, 'shop.purchase', {
         shopPoiId: shopPoi.id,
         catalogName: catalog.name,
         itemId: item.id,
         quantity: 1,
-        gilSpent: item.priceGil,
-        gilRemaining: state.player.wallet.gil,
+        coinSpent: item.priceCoin,
+        coinRemaining: state.player.wallet.coin,
     }, { source: 'shopEngine' });
 
     return actionSuccess({
@@ -64,14 +66,14 @@ export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') 
             shopPoiId: shopPoi.id,
             itemId: item.id,
             quantity: 1,
-            gilSpent: item.priceGil,
-            gilRemaining: state.player.wallet.gil,
+            coinSpent: item.priceCoin,
+            coinRemaining: state.player.wallet.coin,
             eventId: event.id,
         },
         display: {
             text: [
-                `Bought ${item.name} for ${formatCurrencyAmount(item.priceGil)} from ${shopPoi.name}.`,
-                `Money remaining: ${formatCurrencyBalance(state.player.wallet.gil)}`,
+                `Bought ${item.name} for ${formatCurrencyAmount(item.priceCoin)} from ${shopPoi.name}.`,
+                `Money remaining: ${formatCurrencyBalance(state.player.wallet.coin)}`,
                 'Stored in Inventory.',
             ].join('\n'),
         },
@@ -103,20 +105,24 @@ export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
     const eligibility = canSellItem(found.item, { shopPoi, catalog });
     if (!eligibility.ok) return failure('shop.item-not-sellable', eligibility.reason, { shopPoiId: shopPoi.id, itemId: found.item.id });
 
+    const available = Math.max(1, Number.parseInt(found.item.quantity, 10) || 1);
+    if (request.quantity > available) return failure('shop.quantity-unavailable', `Only ${available} ${found.item.name} available in inventory.`, { shopPoiId: shopPoi.id, itemId: found.item.id, quantity: request.quantity });
+    const coinEarned = eligibility.sellValueCoin * request.quantity;
+    const nextCoin = planCoinCredit(state.player?.wallet, coinEarned);
+    if (nextCoin === null) return failure('shop.wallet-limit', 'The sale cannot be credited to the current Coin balance.', { shopPoiId: shopPoi.id, itemId: found.item.id });
     const removeResult = removeItemQuantityFromContainer(inventoryState, 'inventory', request.itemQuery, request.quantity);
     if (!removeResult.ok) return failure('shop.quantity-unavailable', removeResult.reason, { shopPoiId: shopPoi.id, itemId: found.item.id, quantity: request.quantity });
 
-    const gilEarned = eligibility.sellValueGil * removeResult.quantity;
-    state.player.wallet.gil = (state.player.wallet.gil ?? 0) + gilEarned;
+    state.player.wallet.coin = nextCoin;
     discoverPoi(state, shopPoi);
     const event = emitSemanticEvent(state, 'shop.sale', {
         shopPoiId: shopPoi.id,
         catalogName: catalog.name,
         itemId: removeResult.item.id,
         quantity: removeResult.quantity,
-        unitValueGil: eligibility.sellValueGil,
-        gilEarned,
-        gilNow: state.player.wallet.gil,
+        unitValueCoin: eligibility.sellValueCoin,
+        coinEarned,
+        coinNow: state.player.wallet.coin,
     }, { source: 'shopEngine' });
 
     return actionSuccess({
@@ -127,15 +133,15 @@ export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
             shopPoiId: shopPoi.id,
             itemId: removeResult.item.id,
             quantity: removeResult.quantity,
-            unitValueGil: eligibility.sellValueGil,
-            gilEarned,
-            gilNow: state.player.wallet.gil,
+            unitValueCoin: eligibility.sellValueCoin,
+            coinEarned,
+            coinNow: state.player.wallet.coin,
             eventId: event.id,
         },
         display: {
             text: [
-                `Sold ${removeResult.item.name}${removeResult.quantity > 1 ? ` x${removeResult.quantity}` : ''} for ${formatCurrencyAmount(gilEarned)}.`,
-                `Money now: ${formatCurrencyBalance(state.player.wallet.gil)}`,
+                `Sold ${removeResult.item.name}${removeResult.quantity > 1 ? ` x${removeResult.quantity}` : ''} for ${formatCurrencyAmount(coinEarned)}.`,
+                `Money now: ${formatCurrencyBalance(state.player.wallet.coin)}`,
             ].join('\n'),
         },
     });
@@ -176,13 +182,13 @@ function createInventoryItemFromShopItem(item, shopPoi, catalog) {
                 poiId: shopPoi.id,
                 shopName: catalog.name,
             },
-            valueGil: item.priceGil,
+            valueCoin: item.priceCoin,
             provenance: [{
                 type: 'commerce',
                 sourceId: shopPoi.id,
                 placeId: shopPoi.placeId ?? null,
                 action: 'purchase',
-                data: { catalogName: catalog.name, priceGil: item.priceGil },
+                data: { catalogName: catalog.name, priceCoin: item.priceCoin },
             }],
         };
         return baseItem.kind === 'equipment' ? enrichEquipmentItem(baseItem) : baseItem;
@@ -198,7 +204,7 @@ function createInventoryItemFromShopItem(item, shopPoi, catalog) {
             poiId: shopPoi.id,
             shopName: catalog.name,
         },
-        valueGil: item.priceGil,
+        valueCoin: item.priceCoin,
         tags: [...item.tags],
     };
     return baseItem.kind === 'equipment' ? enrichEquipmentItem(baseItem) : baseItem;

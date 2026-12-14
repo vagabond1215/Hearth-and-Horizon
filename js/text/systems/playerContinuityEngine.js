@@ -1,3 +1,4 @@
+import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getPointOfInterest } from '../data/pointsOfInterest.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
@@ -273,12 +274,12 @@ export function createForesterHideTradeLead(state, definition = listCommitmentDe
     const seller = getPointOfInterest(definition.offerPoiId);
     const offer = getShopCatalogForPoi(seller.id)?.items.find(item => item.id === itemId);
     if (!offer) return null;
-    const gil = state.player.wallet.gil;
-    const total = needed * offer.priceGil;
+    const coin = state.player.wallet.coin;
+    const total = needed * offer.priceCoin;
     const base = { id: 'forester-hide-trade', category: 'service', title: 'Purchase Barkboar hides',
         reason: 'An artisan can buy raw materials from another livelihood instead of personally hunting.',
-        progress: needed + ' remaining at ' + offer.priceGil + ' gil each (' + total + ' gil total); ' + gil + ' gil on hand. Sell surplus field goods if needed; retain the resin and Duskcap for production.',
-        requirements: [requirement('Have ' + total + ' gil for the remaining hides', gil >= total)],
+        progress: needed + ' remaining at ' + formatCurrencyAmount(offer.priceCoin) + ' each (' + formatCurrencyAmount(total) + ' total); ' + formatCurrencyAmount(coin) + ' on hand. Sell surplus field goods if needed; retain the resin and Duskcap for production.',
+        requirements: [requirement('Have ' + formatCurrencyAmount(total) + ' for the remaining hides', coin >= total)],
         regionLabel: getPlace(seller.placeId)?.region ?? null };
     const result = (summary, status, next = null, blockers = []) => opportunity({ ...base, summary, status, action: next, blockers });
     const summary = 'Nessa Woodmere offers Barkboar hides from the local trade list. Purchase is optional; hunting and skinning remain possible.';
@@ -288,8 +289,8 @@ export function createForesterHideTradeLead(state, definition = listCommitmentDe
         return result(summary, step.action ? 'ready' : 'available', step.action);
     }
     if (findCurrentShopPoi(state, seller.id)?.id === seller.id && (!state.activePoiId || state.activePoiId === seller.id)) {
-        return result(summary, gil >= offer.priceGil ? 'ready' : 'blocked', gil >= offer.priceGil ? action('purchase-forester-hide', 'Buy · Barkboar Hide', 'shop.buy', { itemQuery: itemId, shopQuery: seller.id }) : null,
-            gil >= offer.priceGil ? [] : ['Need ' + (offer.priceGil - gil) + ' more gil for the next hide.']);
+        return result(summary, coin >= offer.priceCoin ? 'ready' : 'blocked', coin >= offer.priceCoin ? action('purchase-forester-hide', 'Buy · Barkboar Hide', 'shop.buy', { itemQuery: itemId, shopQuery: seller.id }) : null,
+            coin >= offer.priceCoin ? [] : ['Need ' + formatCurrencyAmount(offer.priceCoin - coin) + ' more for the next hide.']);
     }
     return result(summary, 'ready', createKnownPoiAccessAction(state, seller, 'hide-trade', 'Explore for Nessa Woodmere'));
 }
