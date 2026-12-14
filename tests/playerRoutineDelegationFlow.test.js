@@ -111,7 +111,7 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     assert.equal(delegateEntry.status, 'available', 'delegation should be visible without stealing top recommendation priority');
     assert.equal(delegateEntry.action.intent, 'cultivation.tend');
     assert.match(delegateEntry.action.label, /Arrange tending help/i);
-    assert.match(delegateEntry.action.label, new RegExp(`${CULTIVATION_DELEGATION_WAGE_COIN} coin`));
+    assert.match(delegateEntry.action.label, new RegExp(`${CULTIVATION_DELEGATION_WAGE_COIN} Coin`));
     assert.equal(canDelegateCultivationTending(state).ok, true);
 
     const proficiencyBefore = getWorkProficiency(state.player, 'cultivation');

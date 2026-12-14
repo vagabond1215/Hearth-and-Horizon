@@ -57,7 +57,7 @@ test('Q0 evaluates cross-NPC relationship thresholds without adding state outsid
     evaluated = evaluateRelationshipRequirements(state, requirements);
     assert.equal(evaluated.ok, true);
     assert.deepEqual(evaluated.unmet, []);
-    assert.equal(state.version, 21);
+    assert.equal(state.version, 22);
 });
 
 test('Q0 commitment eligibility composes resolved prerequisites with cross-NPC relationship requirements', () => {

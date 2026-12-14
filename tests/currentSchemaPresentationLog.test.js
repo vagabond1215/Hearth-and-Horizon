@@ -34,7 +34,7 @@ function storedCharacterState() {
 
 test('current Game State raw payload does not require runtime presentation projections', () => {
     const state = createInitialState();
-    assert.equal(VERSION.gameState, 21);
+    assert.equal(VERSION.gameState, 22);
     delete state.npcs;
     delete state.enemies;
     delete state.log;

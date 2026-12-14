@@ -51,3 +51,5 @@ Preserve [development direction](DEVELOPMENT_DIRECTION.md), [world policy](WORLD
 ## Standard new-thread restart prompt
 
 Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and handoff/pipeline/required authorities. Refresh actual main/exact CI. Execute next bounded task; preserve scope and design. Record actual validation/blockers and update handoff/pipeline. No repeated closed audits or deferred recipe expansion.
+
+M1 stabilization: exact d64b2df Check49361114146 job151908158385 repository audit PASS, 974/983 tests PASS, nine stale assertions failed (six old Game State21 assertions, two version assertions in one historical gate, one item schema5 assertion, one lower-case Coin text expectation). All new wallet/reference guard tests passed. Corrected these exact expectations, no monetary behavior change. Exact successor validation pending.

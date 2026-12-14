@@ -36,11 +36,11 @@ test('Phase 0.7 companion-life gate remains satisfied as later tracks extend sha
 
     assert.ok(compareSemver(SYSTEM_VERSIONS.activityAdvance, '0.2.0') >= 0);
     assert.ok(compareSemver(SYSTEM_VERSIONS.campaignRecovery, '0.1.0') >= 0);
-    assert.equal(SYSTEM_VERSIONS.resourceRecoveryWork, '0.3.0');
+    assert.equal(SYSTEM_VERSIONS.resourceRecoveryWork, '0.4.0');
     assert.ok(compareSemver(SYSTEM_VERSIONS.characterActivity, '0.2.0') >= 0);
     assert.ok(compareSemver(SYSTEM_VERSIONS.commitments, '0.2.0') >= 0);
     assert.ok(compareSemver(SYSTEM_VERSIONS.playerContinuity, '0.5.0') >= 0);
-    assert.equal(SYSTEM_VERSIONS.playerCampaignReadability, '0.2.0');
+    assert.equal(SYSTEM_VERSIONS.playerCampaignReadability, '0.3.0');
     assert.equal(SYSTEM_VERSIONS.playerDangerRecovery, '0.2.0');
     assert.ok(compareSemver(SYSTEM_VERSIONS.transportServiceBoard, '0.1.0') >= 0);
     assert.ok(compareSemver(SYSTEM_VERSIONS.settlementServiceBoard, '0.1.0') >= 0);

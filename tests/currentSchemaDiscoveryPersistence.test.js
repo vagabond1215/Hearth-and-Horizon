@@ -40,7 +40,7 @@ function firstVisit(state) {
 test('current Game State persists atlas time plus layered locality and NPC knowledge', () => {
     const state = createInitialState();
     assert.equal(state.version, VERSION.gameState);
-    assert.equal(VERSION.gameState, 21);
+    assert.equal(VERSION.gameState, 22);
     assert.equal(firstVisit(state).visitedAtWorldSeconds, DEFAULT_START_WORLD_TIME_SECONDS);
     assert.equal(Object.hasOwn(firstVisit(state), 'visitedAt'), false);
     assert.equal(Object.hasOwn(state, 'discoveredPois'), false);
