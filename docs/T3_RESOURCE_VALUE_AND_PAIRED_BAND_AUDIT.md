@@ -112,4 +112,7 @@ Source, production and metallurgy chain inventories retain 143/252/54 records; 1
 
 ## Monetary foundation priority (Data 91)
 
-[Monetary system](MONETARY_SYSTEM.md) supersedes Gil as the intended unit; existing numeric quote amounts retain provisional 1:1 CI interpretation, no repricing or stock changes. Cold Iron3g=1, Brass5, Silver50, Rose Gold500, Gold Finger50000, Mythril Crown12500000. Complete bounded currency field/term cleanup and staple wage/lodging calibration before resuming iron/steel/flux/hardware, then linked gear inputs. Current live quote inventory remains68/17, other candidates51. Source/recipe/band inventory unchanged.
+[Monetary system](MONETARY_SYSTEM.md) supersedes Gil as the intended unit; existing numeric quote amounts retain provisional 1:1 CI interpretation, no repricing or stock changes. Cold Iron3g=1, Brass5, Silver50, Rose Gold500, Gold Finger10000, Mythril Crown5000000. Complete bounded currency field/term cleanup and staple wage/lodging calibration before resuming iron/steel/flux/hardware, then linked gear inputs. Current live quote inventory remains68/17, other candidates51. Source/recipe/band inventory unchanged.
+
+
+**Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).

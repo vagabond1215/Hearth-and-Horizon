@@ -5,7 +5,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          91
+Data:          92
 Benchmark:     3
 ```
 
@@ -14,7 +14,7 @@ Benchmark:     3
 ## Version model
 Use three-part SemVer-compatible product/package labels with optional maturity suffix, e.g. 0.1.0-prealpha, 0.1.4-prealpha, 0.2.0-prealpha, 0.5.0-alpha, 0.8.0-beta, 0.9.0-rc.1, 1.0.0. The minor number identifies an accepted product-maturity milestone within major 0; patch increments identify coherent changes within that phase, not engineering packets. Product and package mirror each other. No promotion based on isolated systems or numerical targets; see [ROADMAP.md](ROADMAP.md). Rebaseline is an explicit one-time discontinuity, not a claim of SemVer monotonicity across the historical scheme. Git history is not rewritten; old versions are immutable historical labels. Use commit SHA for chronological identity across the reset, never compare legacy product numbers to current maturity numbers.
 
-The runtime manifest in js/text/version.js is canonical for product/package and independent contracts. Account Save 5, Game State 21, Data 91 (Cold Iron denomination authority and scoped monetary presentation; Data 90 retained existing alloy/fuel commodity prices) and Benchmark 3; the prior gameplay codename is Ironspine Warden Trust Circuit. Only a real relevant contract change advances its version. Keep individual system revisions, except the product-linked manifest label. Schema compatibility is strict current-schema only until an explicit supported-save decision. Do not require migrations because of the product label reset.
+The runtime manifest in js/text/version.js is canonical for product/package and independent contracts. Account Save 5, Game State 21, Data 92 (Coin/Finger commercial display and revised denominations; Data 91 established Cold Iron monetary authority; Data 90 retained existing alloy/fuel commodity prices) and Benchmark 3; the prior gameplay codename is Ironspine Warden Trust Circuit. Only a real relevant contract change advances its version. Keep individual system revisions, except the product-linked manifest label. Schema compatibility is strict current-schema only until an explicit supported-save decision. Do not require migrations because of the product label reset.
 
 ## Promotion discipline
 A bounded implementation requires focused tests, applicable census/benchmarks, full Check and exact SHA evidence. A product phase additionally requires its player acceptance criteria, ordinary browser and human evidence where specified, explicit disposition of blockers and user approval. Check success is not maturity acceptance. Update manifest, package, current profile, authority summaries and version audit coherently; keep historical checkpoints labeled and preserved. Do not claim a new check or playthrough passed before evidence exists.

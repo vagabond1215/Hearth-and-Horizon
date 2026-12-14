@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          91
+Data:          92
 Benchmark:     3
 ```
 
@@ -76,3 +76,9 @@ T3 pass C existing alloy/fuel quote tranche implemented at a2cb63588e674358c4526
 ## User-directed monetary foundation M0 (Data91)
 
 Exact Data90 `006347f755b74d212c700d73755271c3d00cc237` Check49315286949 job151743513439 PASS975/975 audit/census/benchmark/sample; R1 49315286886 PASS; R2 49315286865 job151743677828 known Barkboar loss only, natural wire16 PASS. User selects [monetary system](MONETARY_SYSTEM.md) above iron/alloy continuation. Runtime `2f1bf58d997bd543f9442f49fe49f4951d7ec3c6`: immutable denominations, display-only decomposition, character/craft/sidebar/stats and trade labels, no wallet/schema/repricing. Initial Check49346090289/R1 49346090096/R2 49346090171 in progress at inspection. Correct two additional browser text expectations in successor. Next exact-head CI then M1 legacy monetary field/term audit and clean canonical wallet; M2 staple/wage/lodging calibration, then paused existing iron/steel/flux/hardware and downstream input/gear valuation. Do not add banking, new coins as physical items, mint recipes, stock, occupations or content to fill gaps. No First Playable acceptance.
+
+
+## M0a denomination and pricing display correction (Data92)
+
+**Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).
+Starting exact 75944316 Check49346544879 PASS978/978, R1 PASS, R2 known Barkboar loss only and natural wire sale16 PASS. Runtime `8af9ae304ea5a4acd97ba787839c66318ee0e99e`, new threshold tests and adjusted browser text assertions; exact successor CI pending. Next M1 complete monetary field/term audit, then M2 and paused T3 valuation. No new recipes or save shape changes.
