@@ -9,6 +9,7 @@ export const THORNWALL_STEPS = [
 ];
 export const T2B_QA_STEP = 'garment production from distinct lots';
 export const T2C_QA_STEP = 'composite woodwork and mantle';
+export const T2D_QA_STEP = 'copper production and lossy recycling';
 export const JOURNEY_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'field encounter and recovery', 'gather copper', 'return journey',
@@ -21,7 +22,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
-    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : JOURNEY_STEPS;
+    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP,T2D_QA_STEP] : [])] : JOURNEY_STEPS;
     report.journey = { kind: trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
@@ -589,21 +590,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!/Leather Trousers/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted trousers absent after reload');
                 report.journey.t2bGarments = {outcome:'PASS',scope:'QA raw material grants; ordinary production and save/reopen',separateTanningJobs:3};
             });
-            if (qa) await stage(T2C_QA_STEP, async () => {
-                // Only raw ingredients are assisted. No travel, finished materials, gear or proficiency grants.
-                for(const [id,quantity] of [['item-elderwood-hardwood',3],['item-elderwood-amber-resin',6],['item-elderwood-barkboar-hide',3],['item-elderwood-duskcap',2]]) {
-                    const command='/dev giveitem '+id+' '+quantity;
-                    const input=page.locator('#omnibox-input');
-                    await input.fill(command);await input.press('Enter');
-                    const output=await page.locator('.activity-feed-lines').innerText();
-                    if(!output.includes('QA OK: Granted '+quantity)) throw new Error('Composite raw grant failed '+id);
-                    report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
-                }
+            if (qa) {
                 const card=name=>page.locator('.craft-view .opportunity-card').filter({has:page.locator('strong').filter({hasText:name})});
                 async function workshopView(){await view('Craft');const tab=page.locator('[data-view-section="workshop"]');if(await tab.count()===1) await click(tab);}
                 async function doWork(name){
                     const entry=card(name);
-                    if(await entry.count()!==1 || !/Grade 2/.test(await entry.innerText())) throw new Error('Classified composite recipe missing: '+name);
+                    if(await entry.count()!==1 || !/Grade 2/.test(await entry.innerText())) throw new Error('Classified recipe missing: '+name);
                     await action(entry,new RegExp('^Start · '+name+'$'));
                     await click(context().getByRole('button',{name:/^Finish ·/}));
                 }
@@ -646,6 +638,16 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     }
                     throw new Error('District search budget exhausted for '+destination);
                 }
+                await stage(T2C_QA_STEP, async () => {
+                // Only raw ingredients are assisted. No travel, finished materials, gear or proficiency grants.
+                for(const [id,quantity] of [['item-elderwood-hardwood',3],['item-elderwood-amber-resin',6],['item-elderwood-barkboar-hide',3],['item-elderwood-duskcap',2]]) {
+                    const command='/dev giveitem '+id+' '+quantity;
+                    const input=page.locator('#omnibox-input');
+                    await input.fill(command);await input.press('Enter');
+                    const output=await page.locator('.activity-feed-lines').innerText();
+                    if(!output.includes('QA OK: Granted '+quantity)) throw new Error('Composite raw grant failed '+id);
+                    report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
+                }
                 await workshopView();await approachRecipe('Cure Barkboar Hide Binding');
                 for(const name of ['Cure Barkboar Hide Binding','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap']) await doWork(name);
                 // Production does not teach the route back to a guild. Establish real
@@ -665,7 +667,28 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await saveAndReopen();await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()))throw new Error('Mantle missing after reopen');
                 report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings and ten timed production jobs'};
-            });
+                });
+                await stage(T2D_QA_STEP, async () => {
+                    for(const [id,quantity] of [['item-redstone-copper-ore',4],['item-starfen-reed-fiber',2]]) {
+                        const command='/dev giveitem '+id+' '+quantity;
+                        const input=page.locator('#omnibox-input');await input.fill(command);await input.press('Enter');
+                        const output=await page.locator('.activity-feed-lines').innerText();
+                        if(!output.includes('QA OK: Granted '+quantity)) throw new Error('Copper raw grant failed '+id);
+                        report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
+                    }
+                    await district('Thornwall Crownward');await workshopView();await approachRecipe('Smelt Redstone Copper');
+                    for(const name of ['Smelt Redstone Copper','Smelt Redstone Copper','Craft Copper Trail Clasp','Craft Copper Trail Clasp','Salvage Copper Trail Clasp','Salvage Copper Trail Clasp']) await doWork(name);
+                    const remelt=card('Remelt Copper Scrap');
+                    if(!/2 Copper Scrap \(2 carried\)/i.test(await remelt.innerText()))throw new Error('Two separately recovered scrap lots not available');
+                    await doWork('Remelt Copper Scrap');
+                    await view('Character');
+                    if(!/Redstone Copper Ingot/i.test(await page.locator('.primary-view').innerText()))throw new Error('Remelted ingot missing');
+                    await saveAndReopen();await workshopView();
+                    const clasp=card('Craft Copper Trail Clasp');
+                    if(!/1 Redstone Copper Ingot \(1 carried\)/i.test(await clasp.innerText()) || !/2 Copper Scrap \(0 carried\)/i.test(await card('Remelt Copper Scrap').innerText()))throw new Error('Lossy recycling quantities not retained after reopen');
+                    report.journey.t2dRecycling={outcome:'PASS',scope:'QA raw ore and reed grants; ordinary district access, seven timed jobs and save/reopen'};
+                });
+            }
         }
     } finally {
         report.journey.actionCount = report.journey.actions.length;

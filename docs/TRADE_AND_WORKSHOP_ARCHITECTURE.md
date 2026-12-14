@@ -77,6 +77,6 @@ Five explicit existing recipe classifications and eight POI facility installatio
 
 [Composite woodworking and weatherproof gear](T2C_ELDERWOOD_COMPOSITE.md): five existing operations, home sealing preserved, 967/967 Check, actual E2 work/save and civic delivery verified; COMPLETE: exact 2c6b78e Check 967/967, R1 PASS, assisted composite browser ten jobs and save/reopen PASS, normal market PASS. Natural hunt FAIL retained. No grade or tool override, no maturity promotion.
 
-## T2d selected (not implemented)
+## T2d implementation checkpoint (Data 87)
 
-[Introductory copper and recycling work order](T2D_INTRODUCTORY_COPPER_RECYCLING.md). Four existing operations only; preserve lossy recycling and ordinary Brasshaven access. No new mastery or schema.
+[Introductory copper and recycling work order](T2D_INTRODUCTORY_COPPER_RECYCLING.md). Four existing operations classified; lossy recycling retained and ordinary Brasshaven referral updated. Explicit recovery capability at three existing metal facilities. Focused and assisted browser coverage authored; exact validation pending. No new mastery or schema.

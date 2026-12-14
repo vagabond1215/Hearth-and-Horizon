@@ -309,7 +309,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
         });
     }
 
-    const stationMissing = productionCheck.blockers.some((blocker) => blocker.startsWith('Requires workstation:'));
+    const stationMissing = !productionCheck.facility.ok || productionCheck.blockers.some((blocker) => blocker.startsWith('Requires workstation:'));
     if (stationMissing && workstation?.placeId === state.currentPlaceId) {
         return freezeOpportunity({
             id: `livelihood-${origin.nationId}`,

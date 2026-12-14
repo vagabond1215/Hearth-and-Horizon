@@ -1,6 +1,6 @@
 # T2d introductory copper and recycling — selected work order
 
-Status: SELECTED, implementation not started. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
+Status: ACTIVE, implementation checkpoint; exact-head validation pending. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
 
 | Operation | Existing input → output | Proposed classification |
 |---|---|---|
@@ -18,3 +18,7 @@ These are provisional authored assignments, to be verified against current produ
 - Existing `tests/productionWork.test.js` directly injects generic forge station tags for copper smelt/clasp and in-progress save; update those fixtures to earn route/entry through real locality actions rather than relax pilot guard. Audit other copper recipe callers, especially old commitment/provenance and browser paths. Existing Redstone Forge-Road iron processes remain outside this tranche.
 - Maintain ordinary Brasshaven copper commission and equip/save regression, all T2a/T2b/T2c regressions, and explicit recycling browser path (normal procurement if feasible; any raw-grant assistance labeled separately). Natural Barkboar failure remains separate. Hosted Check/audit/census/benchmark/sample plus R1/R2 exact commit evidence; no inferred pass. Data 87 only if actual classification data changes; keep manifest/profile/current version docs coherent then.
 - Deferred: copper wire, bronze/brass alloying, iron/steel, specialist higher grades, new ranks/mastery (T3), Builder expansion (T4), C1, broad content queues, E4 acceptance. Stop at bounded implementation and validation handoff.
+
+## Implementation checkpoint
+
+Data 87; catalog revision 5. Four specified classifications and metal-recovery capability at Crownward Smithy, Market Ring Fine-Metal Studio and Foundry Hall metallurgy. No new item/recipe, change to quantities, durations, gains or save shape. Canonical facility blocker integrated into copper livelihood lead; generic station tags cannot bypass it. Three direct-start fixtures changed to actual Selka entry. Added focused E2 raw-to-remelt with distinct ancestry, refusal and active-work reopen; extended QA Thornwall browser with raw ore/reed grants and ordinary Crownward access, seven production jobs and save/reopen. No natural recycling procurement proof. Starting Check/R1 PASS; R2 only known hunt failure. Local clone DNS unavailable; exact new-head validation pending. Code search returned no matches even for known IDs; targeted inspection and hosted Check required.

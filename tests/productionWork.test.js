@@ -13,7 +13,8 @@ import { addItemToContainer, transferItemBetweenContainers } from '../js/text/sy
 import { equipItem, unequipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { moveInDirection } from '../js/text/systems/navigationEngine.js';
-import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
+import { performLocalityPoiAction, exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import {
     claimProductionOutputs,
     reconcileProductionWork,
@@ -41,6 +42,13 @@ function addEquipment(state, id) {
     const item = getEquipmentCatalogEntry(id);
     assert.ok(item, `missing equipment ${id}`);
     addItem(state, item, 1);
+}
+
+function enterCopperStudio(state) {
+    const studio = 'poi-bastok-markets-reinberta';
+    referencePoi(state, studio, { learnedName: true });
+    assert.equal(exploreLocality(state, { targetPoiId: studio }).ok, true);
+    assert.equal(enterLocalityPoi(state, studio).ok, true);
 }
 
 function hare() {
@@ -105,10 +113,11 @@ test('environmental gathering is timed, uses equipped tool tags, gains character
 });
 
 test('processing consumes inputs at start and materializes provenance-bearing output only at completion', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'brasshaven' });
+    enterCopperStudio(state);
     addItem(state, getResourceItem('item-redstone-copper-ore'), 2);
 
-    const started = startProductionWork(state, 'process-redstone-copper-ingot', { stationTags: ['forge'] });
+    const started = startProductionWork(state, 'process-redstone-copper-ingot');
     assert.equal(started.ok, true);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-copper-ore'), false);
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-copper-ingot'), false);
@@ -126,11 +135,12 @@ test('processing consumes inputs at start and materializes provenance-bearing ou
 });
 
 test('crafted production equipment is a real equippable item rather than a log-only reward', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'brasshaven' });
+    enterCopperStudio(state);
     addItem(state, getProductionItem('item-redstone-copper-ingot'));
     addItem(state, getResourceItem('item-starfen-reed-fiber'));
 
-    const started = startProductionWork(state, 'craft-copper-trail-clasp', { stationTags: ['forge'] });
+    const started = startProductionWork(state, 'craft-copper-trail-clasp');
     assert.equal(started.ok, true);
     advanceWorldTime(state, started.data.task.durationSeconds);
     reconcileProductionWork(state);
@@ -140,14 +150,15 @@ test('crafted production equipment is a real equippable item rather than a log-o
 });
 
 test('completed production persists pending outputs when storage is full and claims them exactly once later', () => {
-    const state = createNewGameState();
+    const state = createNewGameState({ nationId: 'brasshaven' });
+    enterCopperStudio(state);
     addItem(state, getResourceItem('item-redstone-copper-ore'), 2);
     for (let index = 0; index < 29; index += 1) {
         state.player.inventoryState.containers.inventory.items.push({ id: `filler-${index}`, name: `Filler ${index}`, kind: 'misc', stackable: false, quantity: 1 });
     }
     assert.equal(state.player.inventory.length, 30);
 
-    const started = startProductionWork(state, 'process-redstone-copper-ingot', { stationTags: ['forge'] });
+    const started = startProductionWork(state, 'process-redstone-copper-ingot');
     assert.equal(started.ok, true);
     assert.equal(state.player.inventory.length, 29);
     state.player.inventoryState.containers.inventory.items.push({ id: 'replacement-filler', name: 'Replacement Filler', kind: 'misc', stackable: false, quantity: 1 });

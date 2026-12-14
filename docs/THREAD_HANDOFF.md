@@ -4,24 +4,26 @@
 
 ## Checkpoint
 
-Updated 2026-12-13 (local date); exact validated runtime/test head `2c6b78e0912b35c0132d649776c695cf971ff1d5`, documentation-only closeout follows. No open PR observed. Refresh actual main and CI.
+Updated 2026-12-13 (local date); inspected parent `b1c66db284ac57d0606a244bdf2aa61257997afd` Check 49184912026 PASS, R1 49184912008 PASS, R2 49184912007 FAIL solely retained hunt (ordinary market and QA PASS). Last validated runtime/test head 2c6b78e; T2d implementation checkpoint follows. No open PR observed.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          86
+Data:          87
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED. T2c composite/woodwork classification Data 86; no save, benchmark or product change.
+First Playable NOT ACCEPTED. T2d copper/recycling classification Data 87; no save, benchmark or product change.
 
 ## Current assignment
 
-**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d SELECTED, not started.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
+**T2c COMPLETE (bounded engineering, E2 + assisted browser); T2d ACTIVE, implementation committed, validation pending.** All five recipe classifications and integrated production/save validation passed, including final composite browser route. T2a/T2b retained. No maturity promotion; T3/T4/C1 deferred.
 
 ## Validation
+
+T2d starting parent b1c66db: Check 49184912026 PASS, R1 49184912008 PASS, R2 49184912007 overall FAIL solely retained hunt; Brasshaven, QA and ordinary market steps PASS. New implementation exact-head CI not yet inspected. Local clone failed GitHub DNS; tests authored but not locally executed. Code search returned no matches even for known IDs; targeted caller/fixture review performed, full CI must catch remaining stale fixtures.
 
 Exact head `2c6b78e0912b35c0132d649776c695cf971ff1d5`: [Check 49184465043](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49184465043) PASS 967/967 (audit, census, benchmark and sample PASS; 410 items, 254 recipes, mechanics-scale NOT READY diagnostic); [R1 49184464982](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49184464982) PASS; [R2 49184464956](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49184464956) overall FAIL solely retained natural Barkboar hunt. Brasshaven PASS artifact 16705262429, natural hunt FAIL 16705431818, assisted QA PASS 16704783955, normal market PASS 16705516462. Hosted QA report `t2bGarments` and `t2cComposite` PASS, ten timed production jobs and actual district crossings, explicit ordinary greeting/re-entry to earn route familiarity, mantle start and finish, both gear outputs visible and mantle retained after save/reopen; 263 recorded actions. All four reports diagnostics empty. No unassisted composite procurement E3 or independent E4. Local clone attempt still fails DNS; hosted evidence only.
 
@@ -48,6 +50,8 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Completed this pass
 
+- T2d Data 87: four existing copper/recovery processes classified, three existing metal facilities explicitly support recovery, no requirement/cost/time/proficiency-owner changes. Copper livelihood uses canonical classified-facility blocker to preserve Selka referral. Legacy three production fixtures now use ordinary studio entry. Focused raw-to-remelt E2 and assisted Crownward browser stage added; full exact-head validation pending. No independent E3 recycling procurement.
+
 - Closed T2c on exact hosted evidence. Selected four-operation copper/recycling tranche and recorded concrete work order; no code or version changes in this documentation pass.
 
 - T2c Data 86: five existing composite recipes classified, explicit resin heating, wood sealing, repair stock assembly, composite fitting and weatherproof assembly; preserved home sealing; no recipe cost, duration, proficiency or tool changes. Focused E2 raw-to-mantle and bracer, mixed-lot pitch, actual district crossings, nested provenance and active-work save/reopen PASS; existing civic bundle delivery and home project test PASS. Extended QA journey uses only raw grants and normal controls. Two observed discovery-selector issues corrected; no runtime navigation bypass.
@@ -66,11 +70,11 @@ Manually inspected S6 Brasshaven artifacts 16691793491 and 16693271269: narrow o
 
 ## Open blockers
 
-- Natural personal Barkboar defeat remains intentional evidence. Glove market E3, garment/composite assisted browser and E2 proven. Static merchant stock and provisional grades; no independent E4, unassisted composite procurement or scale readiness. T2d implementation and exact-head validation not started.
+- Natural personal Barkboar defeat remains intentional evidence. Glove market E3, garment/composite assisted browser and E2 proven. Static merchant stock and provisional grades; no independent E4, unassisted composite procurement or scale readiness. T2d implementation exists; exact-head validation pending.
 
 ## Next bounded action
 
-T2d SELECTED (implementation not started): classify the existing four-operation introductory copper and lossy recycling chain: `process-redstone-copper-ingot`, `craft-copper-trail-clasp`, `salvage-copper-trail-clasp`, `process-copper-scrap-remelt`. Follow [T2d bounded work order](T2D_INTRODUCTORY_COPPER_RECYCLING.md). Inspect the real Brasshaven Selka route, facility and production owners, existing copper callers and fixtures; preserve actual grade/capability, access, costs, existing proficiency and provenance. Execute focused E2 (ore → two clasps → two scrap → one ingot, actual entry, refusal atomicity, active work/save/reopen) and ordinary Brasshaven browser regression, plus explicit recycling reachability; full Check/census/benchmarks. Do not classify bronze/brass/wire/iron or start T3/T4/C1. If execution unavailable, checkpoint honestly and reconcile exact hosted evidence.
+Refresh exact main Check/R1/R2. Inspect T2d focused tests and ordinary Brasshaven copper livelihood/commission regression; QA `t2dRecycling` requires seven real timed jobs and one ingot/zero scrap after reopen. Fix only directly related failures (remaining legacy fixtures, actual facility entry or rendered selector/knowledge). Preserve T2a/b/c and intentional natural hunt failure. Close T2d only on actual evidence; do not start next classification until reconciled.
 
 ## Continuity and durable design
 

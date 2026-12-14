@@ -24,13 +24,13 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    21
-Data:          86
+Data:          87
 Benchmark:     3
 ```
 
 ## T2c composite woodwork and weatherproof gear
 
-Data 86: [T2c](T2C_ELDERWOOD_COMPOSITE.md) adds five occupational classifications and fixed capabilities while retaining recipe contracts and home sealing. Integrated tests and Check pass; ACTIVE: engineering verified, final composite browser reachability pending.
+Data 86: [T2c](T2C_ELDERWOOD_COMPOSITE.md) adds five occupational classifications and fixed capabilities while retaining recipe contracts and home sealing. Integrated tests, Check and assisted composite browser pass. COMPLETE at bounded engineering evidence level.
 
 ## T2b lot-aware production and garments — integrated
 
@@ -457,3 +457,7 @@ The creature catalog clears the playable-alpha planning lower bound of 120. Mech
 ## Current decision boundary
 
 First Playable is not accepted. R1 browser/runtime baseline is selected, not started. Former Q2 and additional content expansion are deferred. The system status labels describe engine/integration evidence, not independent human play or product maturity. See [ROADMAP.md](ROADMAP.md).
+
+## T2d introductory copper and recycling
+
+Data 87: [T2d](T2D_INTRODUCTORY_COPPER_RECYCLING.md) classifies four existing operations and explicit metal recovery at three existing facilities. Canonical facility access and existing lossy ratios retained. Exact validation pending.
