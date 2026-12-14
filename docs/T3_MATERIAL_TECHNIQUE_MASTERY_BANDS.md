@@ -66,3 +66,7 @@ The [craft and resource audit](T3_CRAFT_RESOURCE_AUDIT.md) supersedes the earlie
 ## Lodestone identity and exceptional handoff
 
 See [metallurgy audit](T3_METALLURGY_MATERIAL_AND_CHAIN_AUDIT.md): user-defined magically receptive/conductive lodestone is mechanically weaker than forge steel. Proposed exceptional mining 55–120, Smelting 85–135, and Smithing Cloudsilver conductor fabrication 100–145; actual method/facility, source reachability, distinct Enchanting and remaining advanced coverage still unverified. No automatic magical effect or gain from ordinary pointer balancing. Supersedes earlier lodestone specialist uncertainty.
+
+## Paired resource bands and commodity value revision (pass B)
+
+[Current paired resource and value audit](T3_RESOURCE_VALUE_AND_PAIRED_BAND_AUDIT.md) supersedes earlier numerical candidates for affected materials. Align acquisition and primary processing approximately while preserving independent owners and technique complexity. Copper Mining and Smelting 0–10; successor at8 on each axis. Economic value depends on supply, rarity, access, demand, labor and quantity, not tier. Review both NPC purchase and retail anchors as each resource is revised; distinguish actual stock. Data89 activates only five copper quotes; other quoted values and T3 proficiency bands are E0. No recipe expansion or blanket runtime conversion.
