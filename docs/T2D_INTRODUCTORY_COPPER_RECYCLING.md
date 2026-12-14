@@ -1,0 +1,20 @@
+# T2d introductory copper and recycling — selected work order
+
+Status: SELECTED, implementation not started. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
+
+| Operation | Existing input → output | Proposed classification |
+|---|---|---|
+| Smelt Redstone Copper | 2 Redstone Copper Ore → 1 ingot | Smithing / Smelting / Copper, metalworking, grade 2, crucible melting |
+| Craft Copper Trail Clasp | 1 ingot + 1 Starfen Reed Fiber → 1 clasp | Smithing / Copper, metalworking, grade 2, metal heating/shaping |
+| Salvage Copper Trail Clasp | 1 clasp → 1 copper scrap | Smithing / Smelting / Recycling, **salvage** proficiency, grade 2, explicit metal recovery capability |
+| Remelt Copper Scrap | 2 copper scrap → 1 ingot | Smithing / Smelting / Recycling, metalworking, grade 2, crucible melting |
+
+These are provisional authored assignments, to be verified against current production/real facility callers before implementation. Preserve all input/output identities, quantities, duration, gains, existing proficiency gates, equipment and tools. No new recipes, items, portable tool requirements, proficiency store, timers or save shapes. Two ingots are consumed to make two clasps that yield two scrap and then one ingot; do not make recycling lossless or duplicate provenance.
+
+## Implementation and validation boundaries
+
+- Inspect tradeWorkshopCatalog, facilityEngine, productionEngine, settlementServiceBoardEngine, pointsOfInterest, workstationEngine and existing Brasshaven opportunity/browser paths; assign explicit metal recovery where justified at existing Market Ring Fine-Metal Studio (Selka), Crownward Smithy and Foundry Hall metallurgy. All already support crucible melting and heating/shaping. Preserve real entry, no global tag fallback, no higher-grade automatic capability. Keep silver/setting classifications intact; confirm accessible facility with actual UI.
+- Inventory and provenance: use existing lot-aware production/consumption and timed-task authority. Focused tests require raw inputs, two actual clasps, two salvage jobs and remelt, nested provenance/quantities and single completion after active-work save/reopen, actual accessible facility, grade/specialty or absent venue rejection without mutation, existing proficiency owners. Test the actual Brasshaven lead and actual rendered facility access; no finished item/state grant counted as natural reachability.
+- Existing `tests/productionWork.test.js` directly injects generic forge station tags for copper smelt/clasp and in-progress save; update those fixtures to earn route/entry through real locality actions rather than relax pilot guard. Audit other copper recipe callers, especially old commitment/provenance and browser paths. Existing Redstone Forge-Road iron processes remain outside this tranche.
+- Maintain ordinary Brasshaven copper commission and equip/save regression, all T2a/T2b/T2c regressions, and explicit recycling browser path (normal procurement if feasible; any raw-grant assistance labeled separately). Natural Barkboar failure remains separate. Hosted Check/audit/census/benchmark/sample plus R1/R2 exact commit evidence; no inferred pass. Data 87 only if actual classification data changes; keep manifest/profile/current version docs coherent then.
+- Deferred: copper wire, bronze/brass alloying, iron/steel, specialist higher grades, new ranks/mastery (T3), Builder expansion (T4), C1, broad content queues, E4 acceptance. Stop at bounded implementation and validation handoff.
