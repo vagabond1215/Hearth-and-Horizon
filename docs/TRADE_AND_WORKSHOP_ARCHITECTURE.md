@@ -79,4 +79,4 @@ Five explicit existing recipe classifications and eight POI facility installatio
 
 ## T2d implementation checkpoint (Data 87)
 
-[Introductory copper and recycling work order](T2D_INTRODUCTORY_COPPER_RECYCLING.md). Four existing operations classified; lossy recycling retained and ordinary Brasshaven referral updated. Explicit recovery capability at three existing metal facilities. Focused and assisted browser coverage authored; exact validation pending. No new mastery or schema.
+[Introductory copper and recycling work order](T2D_INTRODUCTORY_COPPER_RECYCLING.md). Four existing operations classified; lossy recycling retained and ordinary Brasshaven referral updated. Explicit recovery capability at three existing metal facilities. COMPLETE on exact 13747cb: Check 969/969, both focused T2d tests PASS, R1 PASS, separate Brasshaven QA seven timed jobs and save/reopen PASS (artifact 16715228275); retained Thornwall QA and market PASS, natural hunt FAIL retained. One ingot and zero scrap after reopening, nested ancestry E2. No natural recycling procurement E3, independent E4, new mastery or schema. Remaining T2 tranches require bounded selection.

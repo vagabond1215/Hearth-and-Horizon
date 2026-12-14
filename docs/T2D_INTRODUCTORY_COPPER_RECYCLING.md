@@ -1,6 +1,6 @@
 # T2d introductory copper and recycling — selected work order
 
-Status: ACTIVE, separate Brasshaven QA harness checkpoint; exact-head validation pending. Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
+Status: COMPLETE (bounded engineering E2 + QA-assisted browser; exact 13747cb evidence). Starting evidence: 2c6b78e, Data 86, T2c complete. No product promotion. Four existing recipes from `js/text/data/productionCatalog.js` only:
 
 | Operation | Existing input → output | Proposed classification |
 |---|---|---|
@@ -25,4 +25,11 @@ Data 87; catalog revision 5. Four specified classifications and metal-recovery c
 
 ## Separate Brasshaven QA checkpoint
 
-Prior runtime `9c1c13e` Check/R1 passed, both focused E2 tests passed; R2 extended Thornwall QA stopped at Crownward discovery. Inspected parent `ca885b8c` retains same overall failures. New fresh-profile `npm run browser:brasshaven:qa` uses ordinary guide orientation and Selka livelihood referral, actual studio entry, two raw-material grants only, seven timed production jobs, intermediate visible counts, one-scrap rejection and save/reopen. Nested provenance remains focused E2 evidence because ordinary inventory does not display it. Thornwall garment/composite QA retained independently; R2 uploads separate Brasshaven artifact. No new gameplay/version contract. Local DNS unavailable; new hosted evidence pending.
+Prior runtime `9c1c13e` Check/R1 passed, both focused E2 tests passed; R2 extended Thornwall QA stopped at Crownward discovery. Inspected parent `ca885b8c` retains same overall failures. New fresh-profile `npm run browser:brasshaven:qa` uses ordinary guide orientation and Selka livelihood referral, actual studio entry, two raw-material grants only, seven timed production jobs, intermediate visible counts, one-scrap rejection and save/reopen. Nested provenance remains focused E2 evidence because ordinary inventory does not display it. Thornwall garment/composite QA retained independently; R2 uploads separate Brasshaven artifact. No new gameplay/version contract. Local DNS unavailable; hosted evidence confirmed below.
+
+## Exact-head validation and closeout (2026-12-13 local)
+
+- Exact `13747cbc6a10030956edbfdc84ef62aa254e03ae`: [Check 49207446292](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446292) PASS 969/969, both T2d focused tests PASS, audit/census/benchmark/sample PASS; mechanics-scale NOT READY remains diagnostic. [R1 49207446247](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446247) PASS.
+- [R2 49207446219](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446219) overall FAIL solely natural Barkboar hunt. Ordinary Brasshaven, Thornwall QA garments/composite and T2a natural market PASS. All five reports diagnostics empty.
+- [Separate copper QA artifact 16715228275](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446219/artifacts/16715228275), job 151379046289 report JSON inspected in logs; artifact metadata verified, ZIP/screenshots not independently opened. 9/9 setup/gameplay stages, 31 ordinary actions. Isolated QA storage and only two raw grants: 4 ore and 2 reed. Actual Selka referral/approach/entry and studio labels. Smelts 300/295s; clasps 231/227s; salvages 120/119s; remelt 223s. Intermediate quantities and one-scrap refusal passed. Reopened Day 1 08:29:15: 1 ingot, zero scrap/clasps/ore/fiber; loss of one original ingot preserved. Focused E2 confirms nested provenance and exactly-once completion after active-work reopen, not browser-visible provenance.
+- Local git DNS failed on retry, no local executable validation. No natural procurement E3 or independent E4. No gameplay/version change at closeout. T2d complete only, remaining T2 and T3/T4/C1 deferred pending separate bounded selection.
