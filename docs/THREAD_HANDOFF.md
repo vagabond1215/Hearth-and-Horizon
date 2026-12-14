@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Updated 2026-12-13 (local date). Inspected exact implementation/harness head `13747cbc6a10030956edbfdc84ef62aa254e03ae`; runtime changes last made on `9c1c13e`. Check 49207446292 PASS 969/969, R1 49207446247 PASS, R2 49207446219 FAIL solely retained natural Barkboar hunt. No open PR. This is a documentation-only evidence closeout; no runtime or version change.
+Inspected documentation-only main `ab0ffe9c96cf62cfb2892342f57359d10969f422`; Check 49214825867 PASS, R1 49214825925 PASS, R2 49214825919 in progress. Last fully validated implementation/harness `13747cb`; runtime changes last made on `9c1c13e`. No open PR. T2e selected, no runtime or version change.
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,9 +19,11 @@ First Playable NOT ACCEPTED.
 
 ## Current assignment
 
-**T2d COMPLETE (bounded engineering: E2 + separately labeled QA-assisted browser).** T1 and T2a/b/c retained; broader T2 is not complete. No further tranche implemented, no maturity promotion, no new mastery, Builder or combat pilot.
+**T2d COMPLETE (bounded engineering: E2 + QA-assisted browser); T2e ACTIVE, selected work order, implementation not started.** [Copper wire and ordinary trade](T2E_COPPER_WIRE_TRADE.md). T1 and T2a/b/c retained. No maturity promotion, no mastery, Builder or combat pilot.
 
 ## Validation
+
+Selection pass: exact documentation head `ab0ffe9` Check/R1 PASS, R2 in progress. Targeted static catalog/authority review only; no T2e executable validation. Local DNS blocker from prior pass not retested. No new code or data changes.
 
 Exact `13747cbc6a10030956edbfdc84ef62aa254e03ae`:
 - [Check 49207446292](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49207446292), job 151379046262: audit, all 969/969 tests, census, benchmark and sample PASS. Mechanics-scale NOT READY diagnostic retained. Both named T2d tests passed: independent facility capabilities and existing proficiency owners; two separately smelted/salvaged lots with nested ancestry and active-work reopen.
@@ -34,18 +36,22 @@ Prior T2d: `9c1c13e` Check/R1 PASS; R2 extended QA failed at Crownward district 
 
 ## Completed this pass
 
+- Selected T2e as one existing Draw Copper Wire operation plus natural mining-to-wire-to-sale coverage. Existing smelt earns required metalworking 2; no specific downstream wire consumer found in inspected production catalogs. Proposed grade 3 and explicit fixed wire-drawing capability at Selka's grade 4 studio only; no general grade inference, no added portable tool or recipes. Existing Market Ring Toolworks/General Goods merchant catalogs and sell authority support a testable trade sink. See [work order](T2E_COPPER_WIRE_TRADE.md) for exact source/sink, facility matrix, decisions, acceptance and deferred work. Selection only, no implementation.
+
 - Verified actual main, exact hosted CI and logged reports, focused tests, seven-job sequence, persistence and retained regressions. Closed T2d and reconciled pipeline, trade architecture and T2d ledger. No runtime files changed.
 - Prior T2d implementation: Data 87, four existing classified recipes, explicit metal recovery at three facilities, actual facility guard and copper referral; no costs, durations, gains, tools or save changes. Test-only separation of copper QA from Thornwall retained garment/composite coverage.
 - Earlier completed T1, T2a/b/c evidence remains in [T1 pilot ledger](T1_TRADE_WORKSHOP_PILOT.md), [T2a](T2A_ELDERWOOD_LEATHERWORK.md), [T2b](T2B_LEATHER_GARMENTS.md), [T2c](T2C_ELDERWOOD_COMPOSITE.md) and immutable prior handoff above.
 
 ## Open blockers
 
+- T2e natural acquisition, wire production and sale not yet executed; no concrete downstream wire-consuming recipe found in inspected catalogs. Actual merchant discovery/access and proposed capability need validation. Do not invent filler or mark E3 before it runs.
+
 - Natural Barkboar loss remains legitimate observed gameplay evidence, not a T2d defect. Ordinary glove market acquisition/delivery E3 passed; no independent E4, natural garment/composite/recycling procurement E3, dynamic merchant stock, full trade scale readiness or First Playable acceptance.
 - Local DNS unavailable; exact hosted tests and scripted browser evidence suffice for bounded engineering closeout only. No independent screenshot review of new artifact.
 
 ## Next bounded action
 
-T2d is closed. On the next explicit continuation, select and document one coherent remaining T2 classification tranche using [trade/workshop architecture](TRADE_AND_WORKSHOP_ARCHITECTURE.md), existing catalog and facility coverage. Candidate: copper wire and its immediate existing metalworking dependencies; confirm source/sink, facility capability/grade, real entry, tools, skill and ordinary acquisition before selecting scope. If that chain is not coherent, record the actual candidate and blocker instead; do not bulk reclassify alloying, iron/steel or specialist recipes. Selection/coverage packet only until the next work order authorizes implementation. T3/T4/C1, broad content expansion and phase promotion remain deferred.
+Implement only [T2e copper wire and ordinary trade work order](T2E_COPPER_WIRE_TRADE.md): classify Draw Copper Wire with explicit Selka studio drawing capability and proposed grade 3; preserve all current input/output, proficiency and timed-work authority. Add focused E2 including raw-to-wire provenance and rejection, update stale T2d unclassified assertion, and separate natural Brasshaven mining/smelting/drawing/sale/save-reopen browser probe without changing ordinary commission route. Verify exact-head hosted Check/R1/R2 and record any observed blocker; Data 88 only for actual classification change. If ordinary acquisition or sale fails, diagnose within this packet or record blocker. No next tranche, T3/T4/C1, broad content or phase promotion.
 
 ## Continuity and durable design
 
