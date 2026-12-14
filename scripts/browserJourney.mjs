@@ -648,9 +648,18 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 await workshopView();await approachRecipe('Cure Barkboar Hide Binding');
                 for(const name of ['Cure Barkboar Hide Binding','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap']) await doWork(name);
+                // Production does not teach the route back to a guild. Establish real
+                // familiarity while at the tannery before leaving its district; no state reads or grants.
+                await click(context().getByRole('button',{name:'Greet · Edrin Bale',exact:true}));
+                for(let visit=0;visit<5;visit++){
+                    await click(context().getByRole('button',{name:'Leave',exact:true}));
+                    await click(context().getByRole('button',{name:'Enter · Edrin Bale',exact:true}));
+                }
                 await district('Thornwall Crownward');await workshopView();await approachRecipe('Seal Elderwood Hardwood Board');
                 for(const name of ['Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Cook Amber Resin Pitch','Assemble Elderwood Trail Repair Bundle',"Shape Hunter's Timber Bracer"]) await doWork(name);
-                await district(home);await workshopView();await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
+                await district(home);await workshopView();
+                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously familiar Southgate Tannery not retained on return');
+                await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
                 await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()) || !/Hunter's Timber Bracer/.test(await page.locator('.primary-view').innerText()))throw new Error('Composite gear missing');
                 await saveAndReopen();await view('Character');
