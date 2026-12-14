@@ -574,7 +574,7 @@ function renderCraftView(model, uiState = {}) {
 function renderProductionServiceCard(entry) {
     const inputs = entry.inputs.map((item) => `${item.requiredQuantity} ${item.name} (${item.carriedQuantity} carried)`).join(' + ');
     const outputs = entry.outputs.map((item) => `${item.quantity} ${item.name}`).join(' + ');
-    const delta = entry.tradeDeltaGil > 0 ? `+${entry.tradeDeltaGil}` : String(entry.tradeDeltaGil);
+    const delta = `${entry.tradeDeltaGil > 0 ? '+' : ''}${formatCurrencyAmount(entry.tradeDeltaGil)}`;
     const blockers = entry.blockers?.length
         ? `<p class="opportunity-blockers"><strong>Needs:</strong> ${escapeHtml(entry.blockers.join(' '))}</p>`
         : '';
@@ -585,7 +585,7 @@ function renderProductionServiceCard(entry) {
             <p><strong>Use:</strong> ${escapeHtml(inputs || 'No carried materials required')}</p>
             <p><strong>Make:</strong> ${escapeHtml(outputs)}</p>
             <p><strong>Time:</strong> ${escapeHtml(formatDuration(entry.durationSeconds))} · ${escapeHtml(formatType(entry.proficiencyId))} ${escapeHtml(entry.proficiency)} → +${escapeHtml(entry.proficiencyGain)} practice</p>
-            <p class="muted">Typical value: ${escapeHtml(entry.inputSellGil)} → ${escapeHtml(formatCurrencyAmount(entry.outputSellGil))} (${escapeHtml(delta)} CI; labor excluded)</p>
+            <p class="muted">Typical value: ${escapeHtml(formatCurrencyAmount(entry.inputSellGil))} → ${escapeHtml(formatCurrencyAmount(entry.outputSellGil))} (${escapeHtml(delta)}; labor excluded)</p>
             ${blockers}
             ${serviceActionButton(entry.action)}
         </article>

@@ -84,7 +84,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.ok(unaffordableWater, 'current merchant should expose real stock even when the player cannot afford it yet');
     assert.equal(unaffordableWater.affordable, false);
     assert.equal(unaffordableWater.action, null);
-    assert.match(unaffordableWater.blocker, /Needs 8 CI more/);
+    assert.match(unaffordableWater.blocker, /Needs 8 Coin more/);
 
     const beforeWork = state.worldTime.totalSeconds;
     const started = startProductionWork(state, smelt.action.payload.processId, { containerId: smelt.action.payload.containerId });
@@ -151,7 +151,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     );
     assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Smelt Redstone Copper/);
-    assert.match(html, /Typical value: 16 → 22 CI \(\+6 CI; labor excluded\)/);
+    assert.match(html, /Typical value: 16 Coin → 22 Coin \(\+6 Coin; labor excluded\)/);
     assert.match(html, /data-service-action=/);
     assert.doesNotMatch(html, /data-command="production"/);
     assert.doesNotMatch(html, /canonical authority|semantic event|exactly once/i);

@@ -391,7 +391,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if(await tab.count()===1 && await tab.getAttribute('aria-pressed')!=='true') await click(tab);
             }
             async function wallet() {
-                const match=(await page.locator('.primary-view').innerText()).match(/(\d+) CI on hand/i);
+                const match=(await page.locator('.primary-view').innerText()).match(/(\d+) Coin on hand/i);
                 if(!match) throw new Error('Visible settlement wallet unavailable');
                 return Number(match[1]);
             }
@@ -436,16 +436,16 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 merchant=text.match(shopName)?.[0];
                 if(!merchant) throw new Error('Market Ring merchant discovery budget exhausted');
                 const sale=tradeSection().locator('.nearby-card').filter({has:page.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true})});
-                if(await sale.count()!==1 || !/16 CI each/.test(await sale.innerText())) throw new Error('Expected 16 CI wire sale offer');
+                if(await sale.count()!==1 || !/16 Coin each/.test(await sale.innerText())) throw new Error('Expected 16 Coin wire sale offer');
                 const before=await wallet();
                 await click(sale.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}));
-                afterSale=await wallet();if(afterSale!==before+16) throw new Error('Wire sale did not credit 16 CI');
+                afterSale=await wallet();if(afterSale!==before+16) throw new Error('Wire sale did not credit 16 Coin');
                 report.journey.wireSale={merchant,before,afterSale,unitPrice:16,quantitySold:1};
                 await wireQuantity(1);
             });
             await stage('wire trade save and reopen',async()=>{
                 await saveAndReopen();await wireQuantity(1);
-                if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' ci')) throw new Error('Wire sale wallet not retained');
+                if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' coin')) throw new Error('Wire sale wallet not retained');
                 await view('Journal');
                 if((await contract().innerText()).match(/credited|remembered/i)) throw new Error('Wire route unexpectedly delivered the copper commission');
                 if(report.journey.developerInterventions.length) throw new Error('Unassisted wire journey used developer interventions');
@@ -531,7 +531,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('post-combat save and reopen', async () => {
                 await view('Craft');
                 const wallet = await page.locator('.primary-view').innerText();
-                if (!/23 CI on hand/i.test(wallet)) throw new Error('Expected credited delivery plus combat reward: 23 CI');
+                if (!/23 Coin on hand/i.test(wallet)) throw new Error('Expected credited delivery plus combat reward: 23 Coin');
                 const previousLocation = await place();
                 const previousTime = await page.locator('.time-status').innerText();
                 const previousHp = await hp();
@@ -539,7 +539,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== previousLocation || await page.locator('.time-status').innerText() !== previousTime) throw new Error('Location or time did not persist after combat');
                 if (JSON.stringify(await hp()) !== JSON.stringify(previousHp)) throw new Error('HP did not persist after combat and recovery');
                 await view('Craft');
-                if (!/23 CI on hand/i.test(await page.locator('.primary-view').innerText())) throw new Error('Wallet did not persist after combat');
+                if (!/23 Coin on hand/i.test(await page.locator('.primary-view').innerText())) throw new Error('Wallet did not persist after combat');
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
                 if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
@@ -550,7 +550,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             let tradeWallet = null;
             const tradeSection = () => page.locator('.primary-view section[aria-labelledby="craft-trade-heading"]');
             async function wallet() {
-                const match = (await page.locator('.primary-view').innerText()).match(/(\d+) CI on hand/i);
+                const match = (await page.locator('.primary-view').innerText()).match(/(\d+) Coin on hand/i);
                 if (!match) throw new Error('Visible settlement wallet unavailable');
                 return Number(match[1]);
             }
@@ -560,26 +560,26 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!(await nav('Craft').getAttribute('class')).split(/\s+/).includes('selected')) throw new Error('Shop did not open Craft/Trade');
                 if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');
                 const before = await wallet();
-                if (before !== 23) throw new Error('Expected 23 CI before shopping');
+                if (before !== 23) throw new Error('Expected 23 Coin before shopping');
                 const water = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Buy · Flask of Water', exact: true }) });
-                if (!(await water.innerText()).includes('8 CI')) throw new Error('Water price unavailable');
+                if (!(await water.innerText()).includes('8 Coin')) throw new Error('Water price unavailable');
                 await click(water.getByRole('button', { name: 'Buy · Flask of Water', exact: true }));
                 if (await wallet() !== before - 8) throw new Error('Purchase did not debit wallet');
                 const resin = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }) });
-                const price = (await resin.innerText()).match(/(\d+) CI each/i);
+                const price = (await resin.innerText()).match(/(\d+) Coin each/i);
                 if (!price || Number(price[1]) <= 0) throw new Error('Visible resin sale price unavailable');
                 await click(resin.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }));
                 tradeWallet = before - 8 + Number(price[1]);
                 if (await wallet() !== tradeWallet) throw new Error('Sale did not credit displayed price');
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
-                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' ci') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Character wallet or inventory inconsistent after trade');
+                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' coin') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Character wallet or inventory inconsistent after trade');
             });
             await stage('trade save and reopen', async () => {
                 await saveAndReopen();
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
-                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' ci') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Trade state did not persist');
+                if (!character.toLowerCase().includes('gear & training · ' + tradeWallet + ' coin') || !character.includes('Flask of Water') || character.includes('Amber Resin')) throw new Error('Trade state did not persist');
                 await view('Craft');
                 if (await wallet() !== tradeWallet) throw new Error('Settlement wallet inconsistent after trade reload');
                 await view('Journal');
@@ -636,7 +636,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     const beforePurchase = await wallet();
                     if (beforePurchase !== beforeSales + 20 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');
                     for (let i = 0; i < 2; i++) await click(tradeSection().getByRole('button', { name: 'Buy · Barkboar Hide', exact: true }));
-                    if (await wallet() !== beforePurchase - 40) throw new Error('Hide purchases did not debit 40 CI');
+                    if (await wallet() !== beforePurchase - 40) throw new Error('Hide purchases did not debit 40 Coin');
                     report.journey.hideTrade = { earned: 20, paid: 40, beforeSales, beforePurchase, afterPurchase: await wallet(), developerInterventions: 0 };
                     await view('Character');
                     if (!/Barkboar Hide/i.test(await page.locator('.primary-view').innerText()) || !/Amber Resin/i.test(await page.locator('.primary-view').innerText())) throw new Error('Purchased hides or reserved resin missing');

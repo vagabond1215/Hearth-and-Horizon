@@ -106,6 +106,6 @@ test('Nessa offers existing supplies and buys gathered resin using the canonical
     assert.equal(createPlayerInformationModel(state).preparation.gil, state.player.wallet.gil);
     assert.equal(createSettlementServiceBoard(state).walletGil, state.player.wallet.gil);
     const html = renderGameScreen(createGameViewModel(state), { activeView: 'character' });
-    assert.ok(html.includes('Gear &amp; training · ' + state.player.wallet.gil + ' CI'));
+    assert.ok(html.includes('Gear &amp; training · ' + state.player.wallet.gil + ' Coin'));
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
