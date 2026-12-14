@@ -21,7 +21,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
     assert.equal(VERSION.gameState, 21);
-    assert.equal(VERSION.data, 88);
+    assert.equal(VERSION.data, 89);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);
@@ -129,7 +129,7 @@ test('version manifest separates product package persistence data and scale-cont
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
             productionCatalog: '0.24.0',
-            productionItems: '0.18.0',
+            productionItems: '0.19.0',
             capabilities: '0.5.0',
             abilityCatalog: '0.11.0',
             carriedInventory: '0.2.0',
@@ -178,7 +178,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 21/);
-    assert.match(describeVersion(), /Data: 88/);
+    assert.match(describeVersion(), /Data: 89/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
@@ -193,7 +193,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /starterCasterOffhandProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /remainingBronzeStarterProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /basicLeatherGarmentProductionCatalog: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /productionItems: 0\.18\.0/);
+    assert.match(describeSystemVersions(), /productionItems: 0\.19\.0/);
     assert.match(describeSystemVersions(), /capabilities: 0\.5\.0/);
     assert.match(describeSystemVersions(), /abilityCatalog: 0\.11\.0/);
     assert.match(describeSystemVersions(), /npcSchedules: 0\.9\.0/);

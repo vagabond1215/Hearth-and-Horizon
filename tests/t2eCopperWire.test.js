@@ -91,9 +91,9 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     sight(state,shop);assert.equal(visitLocalityPoi(state,shop).ok,true);
     const before=state.player.wallet.gil;
     assert.equal(sellToCurrentShopAction(state,wire,shop).ok,true);
-    assert.equal(state.player.wallet.gil,before+22);assert.equal(count(state,wire),1);
+    assert.equal(state.player.wallet.gil,before+16);assert.equal(count(state,wire),1);
     assert.deepEqual(state.player.inventory.find(item=>item.id===wire).provenance[0],p);
     assert.equal(saveGame(state),true);state=loadActiveCharacter();assert.ok(state);
-    assert.equal(count(state,wire),1);assert.equal(state.player.wallet.gil,before+22);
+    assert.equal(count(state,wire),1);assert.equal(state.player.wallet.gil,before+16);
     assert.equal(getWorkProficiency(state.player,'metalworking'),4);
 });

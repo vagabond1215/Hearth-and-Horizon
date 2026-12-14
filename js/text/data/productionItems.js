@@ -1,3 +1,4 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 import { getEmberwashProductionItem, listEmberwashProductionItems } from './emberwashProductionItems.js';
 import { getDryUplandSaltpanRepairProductionItem, listDryUplandSaltpanRepairProductionItems } from './dryUplandSaltpanRepairProductionItems.js';
@@ -13,13 +14,13 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 17;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 18;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
-    'item-redstone-copper-ingot': productionItem({ id: 'item-redstone-copper-ingot', name: 'Redstone Copper Ingot', kind: ITEM_KINDS.MATERIAL, tags: ['metal', 'copper', 'component', 'crafted'], valueGil: 28, sourceId: 'process-redstone-copper-ingot', action: 'process', sinks: ['craftIngredient', 'processInput', 'construction', 'trade'] }),
-    'item-copper-trail-clasp': productionItem({ id: 'item-copper-trail-clasp', name: 'Copper Trail Clasp', kind: ITEM_KINDS.EQUIPMENT, tags: ['accessory', 'travel', 'crafted', 'metal'], valueGil: 42, sourceId: 'craft-copper-trail-clasp', action: 'craft', sinks: ['equipment', 'construction', 'salvage', 'trade'], equipmentSlot: 'waist', allowedSlots: ['waist'], modifiers: { derived: { defense: 1 } } }),
+    'item-redstone-copper-ingot': productionItem({ id: 'item-redstone-copper-ingot', name: 'Redstone Copper Ingot', kind: ITEM_KINDS.MATERIAL, tags: ['metal', 'copper', 'component', 'crafted'], valueGil: getCommodityTradeQuote('item-redstone-copper-ingot').npcSaleGil, sourceId: 'process-redstone-copper-ingot', action: 'process', sinks: ['craftIngredient', 'processInput', 'construction', 'trade'] }),
+    'item-copper-trail-clasp': productionItem({ id: 'item-copper-trail-clasp', name: 'Copper Trail Clasp', kind: ITEM_KINDS.EQUIPMENT, tags: ['accessory', 'travel', 'crafted', 'metal'], valueGil: getCommodityTradeQuote('item-copper-trail-clasp').npcSaleGil, sourceId: 'craft-copper-trail-clasp', action: 'craft', sinks: ['equipment', 'construction', 'salvage', 'trade'], equipmentSlot: 'waist', allowedSlots: ['waist'], modifiers: { derived: { defense: 1 } } }),
     'item-silverfin-sweetroot-stew': productionItem({ id: 'item-silverfin-sweetroot-stew', name: 'Silverfin Sweetroot Stew', kind: ITEM_KINDS.CONSUMABLE, tags: ['food', 'meal', 'cooked', 'starfen'], valueGil: 24, sourceId: 'cook-silverfin-sweetroot-stew', action: 'craft', consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'Fully cooked meal; safe to eat as served.' }, sinks: ['consume', 'trade'] }),
-    'item-copper-scrap': productionItem({ id: 'item-copper-scrap', name: 'Copper Scrap', kind: ITEM_KINDS.MATERIAL, tags: ['metal', 'copper', 'scrap', 'salvage'], valueGil: 8, sourceId: 'salvage-copper-trail-clasp', action: 'salvage', sinks: ['processInput', 'trade'] }),
+    'item-copper-scrap': productionItem({ id: 'item-copper-scrap', name: 'Copper Scrap', kind: ITEM_KINDS.MATERIAL, tags: ['metal', 'copper', 'scrap', 'salvage'], valueGil: getCommodityTradeQuote('item-copper-scrap').npcSaleGil, sourceId: 'salvage-copper-trail-clasp', action: 'salvage', sinks: ['processInput', 'trade'] }),
     'item-elderwood-resin-board': productionItem({ id: 'item-elderwood-resin-board', name: 'Resin-Sealed Hardwood Board', kind: ITEM_KINDS.MATERIAL, tags: ['wood', 'component', 'sealed', 'elderwood'], valueGil: 38, sourceId: 'craft-elderwood-resin-board', action: 'craft', sinks: ['craftIngredient', 'construction', 'repair', 'trade'] }),
     'item-elderwood-hide-binding': productionItem({ id: 'item-elderwood-hide-binding', name: 'Resin-Cured Hide Binding', kind: ITEM_KINDS.MATERIAL, tags: ['hide', 'binding', 'component', 'elderwood'], valueGil: 34, sourceId: 'craft-elderwood-hide-binding', action: 'craft', sinks: ['craftIngredient', 'construction', 'repair', 'trade'] }),
     'item-elderwood-tanned-hide': productionItem({ id: 'item-elderwood-tanned-hide', name: 'Dusk-Tanned Barkboar Hide', kind: ITEM_KINDS.MATERIAL, tags: ['hide', 'leather', 'component', 'elderwood'], valueGil: 44, sourceId: 'process-elderwood-tanned-hide', action: 'process', sinks: ['craftIngredient', 'repair', 'contract', 'trade'] }),

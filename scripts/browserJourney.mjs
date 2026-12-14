@@ -436,11 +436,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 merchant=text.match(shopName)?.[0];
                 if(!merchant) throw new Error('Market Ring merchant discovery budget exhausted');
                 const sale=tradeSection().locator('.nearby-card').filter({has:page.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true})});
-                if(await sale.count()!==1 || !/22 gil each/.test(await sale.innerText())) throw new Error('Expected 22 gil wire sale offer');
+                if(await sale.count()!==1 || !/16 gil each/.test(await sale.innerText())) throw new Error('Expected 16 gil wire sale offer');
                 const before=await wallet();
                 await click(sale.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}));
-                afterSale=await wallet();if(afterSale!==before+22) throw new Error('Wire sale did not credit 22 gil');
-                report.journey.wireSale={merchant,before,afterSale,unitPrice:22,quantitySold:1};
+                afterSale=await wallet();if(afterSale!==before+16) throw new Error('Wire sale did not credit 16 gil');
+                report.journey.wireSale={merchant,before,afterSale,unitPrice:16,quantitySold:1};
                 await wireQuantity(1);
             });
             await stage('wire trade save and reopen',async()=>{

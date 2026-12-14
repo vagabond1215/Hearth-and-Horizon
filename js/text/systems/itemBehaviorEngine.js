@@ -1,3 +1,4 @@
+import { getCommodityTradeQuote } from '../data/commodityTradeCatalog.js';
 import { ITEM_KINDS, hasItemFlag, normalizeItem } from '../data/itemSchema.js';
 
 const DEFAULT_SELL_RATE = 0.5;
@@ -32,6 +33,9 @@ export function calculateSellValue(item, vendorContext = {}) {
             ? Math.max(0, Number.parseInt(vendorContext.zeroValueSellGil, 10) || 0)
             : 0;
     }
+
+    const quote = getCommodityTradeQuote(normalized.id);
+    if (quote && vendorContext.sellRate == null) return quote.npcPurchaseGil;
 
     const rawRate = Number(vendorContext.sellRate ?? DEFAULT_SELL_RATE);
     const rate = Number.isFinite(rawRate) ? Math.max(0, Math.min(1, rawRate)) : DEFAULT_SELL_RATE;
@@ -102,7 +106,7 @@ export function describeRangedAmmoBehavior(item) {
 }
 
 function getBaseValueGil(item) {
-    return Math.max(0, Number.parseInt(item?.valueGil, 10) || 0);
+    return getCommodityTradeQuote(item?.id)?.npcSaleGil ?? Math.max(0, Number.parseInt(item?.valueGil, 10) || 0);
 }
 
 function describeCondition(condition) {

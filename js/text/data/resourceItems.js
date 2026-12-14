@@ -1,6 +1,7 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const RESOURCE_ITEM_DEFINITIONS = Object.freeze({
     'item-elderwood-sweetroot': resourceItem({
@@ -28,7 +29,7 @@ const RESOURCE_ITEM_DEFINITIONS = Object.freeze({
         id: 'item-redstone-copper-ore',
         name: 'Redstone Copper Ore',
         tags: ['mineral', 'ore', 'metal'],
-        valueGil: 10,
+        valueGil: getCommodityTradeQuote('item-redstone-copper-ore').npcSaleGil,
         sourceId: 'source-south-redstone-copper-seam',
         placeId: 'south-redstone-reach',
         action: 'mine',

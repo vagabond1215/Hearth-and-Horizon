@@ -105,18 +105,18 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     board = createSettlementServiceBoard(state);
     const ingotOffer = board.trade.sellOffers.find((offer) => offer.itemId === 'item-redstone-copper-ingot');
     assert.ok(ingotOffer);
-    assert.equal(ingotOffer.unitPriceGil, 14);
+    assert.equal(ingotOffer.unitPriceGil, 22);
     assert.equal(ingotOffer.action.intent, 'shop.sell');
 
     const walletBeforeSale = state.player.wallet.gil;
     const sold = sellToCurrentShopAction(state, ingotOffer.action.payload.itemQuery, ingotOffer.action.payload.shopQuery);
     assert.equal(sold.ok, true, sold.display?.text ?? sold.reason);
-    assert.equal(sold.data.gilEarned, 14);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 14);
+    assert.equal(sold.data.gilEarned, 22);
+    assert.equal(state.player.wallet.gil, walletBeforeSale + 22);
     assert.equal(quantity(state, 'item-redstone-copper-ingot'), 0);
     const duplicateSale = sellToCurrentShopAction(state, ingotOffer.action.payload.itemQuery, ingotOffer.action.payload.shopQuery);
     assert.equal(duplicateSale.ok, false);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 14, 'a sold item cannot pay twice');
+    assert.equal(state.player.wallet.gil, walletBeforeSale + 22, 'a sold item cannot pay twice');
 
     board = createSettlementServiceBoard(state);
     const waterOffer = board.trade.buyOffers.find((offer) => offer.itemId === 'flask-of-water');
@@ -126,7 +126,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     const bought = buyFromCurrentShopAction(state, waterOffer.action.payload.itemQuery, waterOffer.action.payload.shopQuery);
     assert.equal(bought.ok, true, bought.display?.text ?? bought.reason);
     assert.equal(bought.data.gilSpent, 8);
-    assert.equal(state.player.wallet.gil, walletBeforeSale + 6);
+    assert.equal(state.player.wallet.gil, walletBeforeSale + 14);
     assert.equal(quantity(state, 'flask-of-water'), 1);
 
     state.player.resources.hp = Math.max(1, state.player.resources.hp - 20);

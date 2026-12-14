@@ -1,6 +1,7 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { getCanonicalItem } from './canonicalItemRegistry.js';
 
-export const SHOP_CATALOG_VERSION = 8;
+export const SHOP_CATALOG_VERSION = 9;
 
 export const SHOP_CATALOGS = Object.freeze({
     'poi-sandoria-s-corua': shop('poi-sandoria-s-corua', 'Elderwood Field Supplies', 'Nessa Woodmere supplies resin crews and travelers, buys useful recovered and gathered materials, and keeps locally sourced Barkboar hides on her trade list.', [
@@ -240,5 +241,5 @@ function shop(poiId, name, description, items) {
 }
 
 function item(id, name, priceGil, tags = []) {
-    return Object.freeze({ id, name, priceGil, tags: Object.freeze(tags) });
+    return Object.freeze({ id, name, priceGil: getCommodityTradeQuote(id)?.npcSaleGil ?? priceGil, tags: Object.freeze(tags) });
 }

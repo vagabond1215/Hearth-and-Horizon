@@ -1,6 +1,7 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const MATERIAL_FOUNDATION_PRODUCTION_ITEM_VERSION = 1;
+export const MATERIAL_FOUNDATION_PRODUCTION_ITEM_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
     'item-material-tin-ingot': item('item-material-tin-ingot','Tin Ingot',['metal','tin','ingot','stock'],32,'process-material-tin-ingot'),
@@ -12,7 +13,7 @@ const DEFINITIONS = Object.freeze({
     'item-material-pewter-ingot': item('item-material-pewter-ingot','Pewter Ingot',['metal','pewter','alloy','ingot','stock','tableware'],48,'process-material-pewter-ingot'),
     'item-material-solder-bar': item('item-material-solder-bar','Soft Solder Bar',['metal','solder','alloy','joining','component'],44,'process-material-solder-bar'),
     'item-material-steel-bar': item('item-material-steel-bar','Forge Steel Bar',['metal','steel','bar','stock','strong','edge-holding'],82,'process-material-steel-bar'),
-    'item-material-copper-wire': item('item-material-copper-wire','Drawn Copper Wire',['metal','copper','wire','stock','conductive'],44,'process-material-copper-wire'),
+    'item-material-copper-wire': item('item-material-copper-wire','Drawn Copper Wire',['metal','copper','wire','stock','conductive'],getCommodityTradeQuote('item-material-copper-wire').npcSaleGil,'process-material-copper-wire'),
     'item-material-silver-wire': item('item-material-silver-wire','Drawn Silver Wire',['metal','silver','wire','stock','conductive','fine-craft'],122,'process-material-silver-wire'),
     'item-material-bronze-sheet': item('item-material-bronze-sheet','Hammered Bronze Sheet',['metal','bronze','sheet','stock','hardware'],72,'process-material-bronze-sheet'),
     'item-material-brass-sheet': item('item-material-brass-sheet','Hammered Brass Sheet',['metal','brass','sheet','stock','decorative','hardware'],76,'process-material-brass-sheet'),
