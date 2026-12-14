@@ -1,7 +1,7 @@
 // Static authored commodity quotes; prices do not create shop stock or demand.
 // npcPurchaseCoin is paid TO the player; npcSaleCoin is charged BY the NPC.
-// Only reviewed commodities use this policy. Unreviewed goods retain legacy behavior.
-export const COMMODITY_TRADE_CATALOG_VERSION = 3;
+// Only reviewed commodities use this policy. Unreviewed goods retain the default vendor valuation.
+export const COMMODITY_TRADE_CATALOG_VERSION = 4;
 
 const QUOTES = Object.freeze({
     'item-redstone-copper-ore': quote(8, 10),
@@ -21,6 +21,19 @@ const QUOTES = Object.freeze({
     'item-material-bronze-sheet': quote(54, 68),
     'item-material-brass-sheet': quote(58, 73),
     'item-material-charcoal': quote(17, 22),
+    // M2 staple anchors; uniform reference quotes, not dynamic regional stock.
+    'loaf-of-bread': quote(6, 10),
+    'flask-of-water': quote(4, 8),
+    'travel-ration': quote(12, 20),
+    'item-elderwood-sweetroot': quote(3, 5),
+    'item-crownfields-crown-rye': quote(2, 4),
+    'item-crownfields-field-pea': quote(3, 5),
+    'item-redstone-rock-salt': quote(2, 4),
+    'item-slatewater-mountain-thyme': quote(2, 4),
+    'item-crownfields-rye-flour': quote(3, 5),
+    'item-crownfields-rye-loaf': quote(7, 10),
+    'item-crownfields-pea-meal': quote(4, 6),
+    'item-crownfields-herbed-pea-pottage': quote(6, 12),
 });
 
 function quote(npcPurchaseCoin, npcSaleCoin) {

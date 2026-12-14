@@ -1,6 +1,7 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 5;
+export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 6;
 
 const DEFINITIONS = Object.freeze({
     'item-elderwood-amber-resin': resource({
@@ -65,7 +66,7 @@ const DEFINITIONS = Object.freeze({
         sinks: ['processInput', 'craftIngredient', 'trade'],
     }),
     'item-redstone-rock-salt': resource({
-        id: 'item-redstone-rock-salt', name: 'Redstone Rock Salt', tags: ['mineral', 'salt', 'food', 'preservation', 'staple'], valueCoin: 7,
+        id: 'item-redstone-rock-salt', name: 'Redstone Rock Salt', tags: ['mineral', 'salt', 'food', 'preservation', 'staple'], valueCoin: getCommodityTradeQuote('item-redstone-rock-salt').npcSaleCoin,
         sourceId: 'source-south-redstone-rock-salt-pan', placeId: 'south-redstone-reach', action: 'gather',
         consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'Food-grade salt is safe as a seasoning, though not a meal by itself.' },
         sinks: ['consume', 'processInput', 'craftIngredient', 'trade'],
@@ -140,7 +141,7 @@ const DEFINITIONS = Object.freeze({
         sinks: ['processInput', 'craftIngredient', 'construction', 'trade'],
     }),
     'item-slatewater-mountain-thyme': resource({
-        id: 'item-slatewater-mountain-thyme', name: 'Mountain Thyme', tags: ['flora', 'herb', 'food', 'medicine', 'staple'], valueCoin: 7,
+        id: 'item-slatewater-mountain-thyme', name: 'Mountain Thyme', tags: ['flora', 'herb', 'food', 'medicine', 'staple'], valueCoin: getCommodityTradeQuote('item-slatewater-mountain-thyme').npcSaleCoin,
         sourceId: 'source-slatewater-mountain-thyme-slope', placeId: 'slatewater-foothills', action: 'forage',
         consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'An edible culinary herb safe to use fresh.' },
         sinks: ['consume', 'craftIngredient', 'trade'],
@@ -156,13 +157,13 @@ const DEFINITIONS = Object.freeze({
         sinks: ['processInput', 'craftIngredient', 'construction', 'trade', 'decorative'],
     }),
     'item-crownfields-crown-rye': resource({
-        id: 'item-crownfields-crown-rye', name: 'Crown Rye', tags: ['flora', 'grain', 'food', 'agriculture', 'staple'], valueCoin: 5,
+        id: 'item-crownfields-crown-rye', name: 'Crown Rye', tags: ['flora', 'grain', 'food', 'agriculture', 'staple'], valueCoin: getCommodityTradeQuote('item-crownfields-crown-rye').npcSaleCoin,
         sourceId: 'source-crownfields-crown-rye-strip', placeId: 'crownfields', action: 'gather',
         consumption: { mode: 'processRequired', hazard: 'none', preparation: ['thresh', 'mill', 'cook-or-bake'], notes: 'Harvested rye is grain stock and must be processed before eating.' },
         sinks: ['processInput', 'craftIngredient', 'trade'],
     }),
     'item-crownfields-field-pea': resource({
-        id: 'item-crownfields-field-pea', name: 'Field Pea', tags: ['flora', 'pulse', 'food', 'agriculture', 'staple'], valueCoin: 6,
+        id: 'item-crownfields-field-pea', name: 'Field Pea', tags: ['flora', 'pulse', 'food', 'agriculture', 'staple'], valueCoin: getCommodityTradeQuote('item-crownfields-field-pea').npcSaleCoin,
         sourceId: 'source-crownfields-field-pea-row', placeId: 'crownfields', action: 'gather',
         consumption: { mode: 'processRequired', hazard: 'rawIrritant', preparation: ['soak-or-grind', 'cook'], notes: 'Dry field peas are intended for cooking rather than eating raw.' },
         sinks: ['processInput', 'craftIngredient', 'trade'],

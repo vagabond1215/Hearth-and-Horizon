@@ -2,12 +2,12 @@ import { formatCurrencyAmount } from './currencyCatalog.js';
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { getCanonicalItem } from './canonicalItemRegistry.js';
 
-export const SHOP_CATALOG_VERSION = 10;
+export const SHOP_CATALOG_VERSION = 11;
 
 export const SHOP_CATALOGS = Object.freeze({
     'poi-sandoria-s-corua': shop('poi-sandoria-s-corua', 'Elderwood Field Supplies', 'Nessa Woodmere supplies resin crews and travelers, buys useful recovered and gathered materials, and keeps locally sourced Barkboar hides on her trade list.', [
         item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
-        item('loaf-of-bread', 'Loaf of Bread', 12, ['food', 'starter']),
+        item('loaf-of-bread', 'Loaf of Bread', 10, ['food', 'starter']),
         item('simple-bandage', 'Simple Bandage', 20, ['consumable', 'healing']),
         item('travel-ration', 'Travel Ration', 20, ['food', 'travel']),
         item('field-knife', 'Field Knife', 72, ['equipment', 'tool', 'weapon', 'dagger', 'cutting', 'field']),
@@ -22,7 +22,7 @@ export const SHOP_CATALOGS = Object.freeze({
         item('iron-buckler', 'Iron Buckler', 110, ['equipment', 'armor', 'shield', 'offhand']),
     ]),
     'poi-sandoria-s-aveline': shop('poi-sandoria-s-aveline', 'Southgate Provisions', 'Bread, water, bandages, and ordinary road supplies.', [
-        item('loaf-of-bread', 'Loaf of Bread', 12, ['food', 'starter']),
+        item('loaf-of-bread', 'Loaf of Bread', 10, ['food', 'starter']),
         item('flask-of-water', 'Flask of Water', 8, ['consumable', 'starter']),
         item('simple-bandage', 'Simple Bandage', 20, ['consumable', 'healing']),
     ]),
@@ -45,8 +45,8 @@ export const SHOP_CATALOGS = Object.freeze({
     'poi-crownfields-grange-exchange': shop('poi-crownfields-grange-exchange', 'Crownfields Produce Exchange', 'A grange market counter buying ordinary sellable farm goods and stocking staple produce, food, water, field tools, and road necessities.', [
         item('loaf-of-bread', 'Loaf of Bread', 10, ['food', 'staple']),
         item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
-        item('item-crownfields-crown-rye', 'Crown Rye', 8, ['material', 'regional', 'grain', 'staple']),
-        item('item-crownfields-field-pea', 'Field Pea', 10, ['material', 'regional', 'pulse', 'staple']),
+        item('item-crownfields-crown-rye', 'Crown Rye', 4, ['material', 'regional', 'grain', 'staple']),
+        item('item-crownfields-field-pea', 'Field Pea', 5, ['material', 'regional', 'pulse', 'staple']),
         item('item-crownfields-flax-straw', 'Blue Flax Straw', 12, ['material', 'regional', 'fiber', 'staple']),
         item('item-crownfields-cider-apple', 'Cider Apple', 11, ['material', 'regional', 'fruit', 'staple']),
         item('item-crownfields-meadow-hay', 'Meadow Hay', 7, ['material', 'regional', 'fodder', 'staple']),
@@ -64,8 +64,8 @@ export const SHOP_CATALOGS = Object.freeze({
         item('field-knife', 'Field Knife', 74, ['equipment', 'tool', 'cutting', 'field']),
     ]),
     'poi-tideglass-exchange': shop('poi-tideglass-exchange', 'Tideglass Delta Exchange', 'A coastal exchange buying ordinary delta goods and stocking prepared seafood, preserved greens, salt, fishing gear, cutting tools, and tide-country provisions.', [
-        item('travel-ration', 'Travel Ration', 22, ['food', 'travel']),
-        item('flask-of-water', 'Flask of Water', 9, ['consumable', 'travel']),
+        item('travel-ration', 'Travel Ration', 20, ['food', 'travel']),
+        item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
         item('simple-bandage', 'Simple Bandage', 22, ['consumable', 'healing']),
         item('item-delta-smoked-eel', 'Willow-Smoked Brackish Eel', 48, ['food', 'prepared', 'preserved']),
         item('item-delta-boiled-mud-crab', 'Boiled Saltflat Mud Crab', 42, ['food', 'prepared', 'shellfish']),
@@ -78,7 +78,7 @@ export const SHOP_CATALOGS = Object.freeze({
         item('prospector-pick', 'Prospector Pick', 104, ['equipment', 'tool', 'mining', 'field']),
     ]),
     'poi-cinderwell-exchange': shop('poi-cinderwell-exchange', 'Cinderwell Exchange', 'A fortified frontier counter buying ordinary Emberwash goods and stocking water, prepared provisions, salt, and route-repair supplies.', [
-        item('flask-of-water', 'Flask of Water', 10, ['consumable', 'travel', 'water']),
+        item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel', 'water']),
         item('item-emberwash-trail-cakes', 'Emberpod Trail Cakes', 32, ['food', 'prepared', 'travel', 'emberwash']),
         item('item-emberwash-dried-cinder-pear', 'Dried Cinder Pear Strips', 28, ['food', 'prepared', 'travel', 'emberwash']),
         item('item-emberwash-caravan-salt', 'Emberwash Caravan Salt', 30, ['material', 'salt', 'preservation', 'emberwash']),
@@ -87,7 +87,7 @@ export const SHOP_CATALOGS = Object.freeze({
         item('field-knife', 'Field Knife', 80, ['equipment', 'tool', 'cutting', 'field']),
     ]),
     'poi-lantern-sump-exchange': shop('poi-lantern-sump-exchange', 'Lantern Sump Exchange', 'A compact underground counter buying ordinary Lower Deepvein finds and stocking water, cooked cave provisions, salt, lampwork, repair stock, and practical delver tools.', [
-        item('flask-of-water', 'Flask of Water', 10, ['consumable', 'travel', 'water']),
+        item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel', 'water']),
         item('item-lower-deepvein-cooked-lampcaps', 'Cooked Lower Deepvein Lampcaps', 32, ['food', 'prepared', 'subterranean', 'lower-deepvein']),
         item('item-lower-deepvein-salt-baked-threadfin', 'Salt-Baked Threadfin Ration', 44, ['food', 'prepared', 'travel', 'lower-deepvein']),
         item('item-lower-deepvein-boiled-sump-crab', 'Boiled Blind Sump Crab', 40, ['food', 'prepared', 'shellfish', 'lower-deepvein']),
@@ -117,14 +117,14 @@ export const SHOP_CATALOGS = Object.freeze({
         item('woodsman-hatchet', 'Woodsman Hatchet', 94, ['equipment', 'tool', 'woodcutting', 'field']),
     ]),
     'poi-cairnward-exchange': shop('poi-cairnward-exchange','Cairnward Relay Exchange','A neutral plateau transfer counter buying ordinary march goods and stocking prepared food, water, field tools, packing supplies, fuel, and road-repair stock.',[
-        item('travel-ration','Travel Ration',22,['food','travel']),item('flask-of-water','Flask of Water',9,['consumable','travel']),item('simple-bandage','Simple Bandage',22,['consumable','healing']),
+        item('travel-ration','Travel Ration',20,['food','travel']),item('flask-of-water','Flask of Water',8,['consumable','travel']),item('simple-bandage','Simple Bandage',22,['consumable','healing']),
         item('item-waymeet-myrtle-roasted-char','Bog-Myrtle Roasted Moor Char',48,['food','prepared','regional']),item('item-waymeet-dried-whortleberry-ration','Dried Windscar Whortleberries',31,['food','prepared','travel']),
         item('item-waymeet-sedge-pack-mat','Plateau Sedge Pack Mat',48,['material','packing','regional']),item('item-waymeet-dried-peat-fuel','Dried South March Peat Fuel',27,['material','fuel','regional']),
         item('item-waymeet-wheel-rut-repair-kit','Cairnward Wheel-Rut Repair Kit',118,['material','roadwork','repair']),item('field-knife','Field Knife',76,['equipment','tool','cutting','field']),item('digging-spade','Digging Spade',86,['equipment','tool','digging','field']),item('prospector-pick','Prospector Pick',104,['equipment','tool','mining','field']),
     ]),
     'poi-ironspine-survey-exchange': shop('poi-ironspine-survey-exchange', 'Ironspine Survey Exchange', 'A high-pass counter buying ordinary sellable mountain finds and stocking durable provisions, warm road gear, cutting tools, and mining equipment.', [
-        item('travel-ration', 'Travel Ration', 22, ['food', 'travel']),
-        item('flask-of-water', 'Flask of Water', 9, ['consumable', 'travel']),
+        item('travel-ration', 'Travel Ration', 20, ['food', 'travel']),
+        item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
         item('simple-bandage', 'Simple Bandage', 22, ['consumable', 'healing']),
         item('item-ironspine-stonepine-kernels', 'Roasted Stonepine Kernels', 24, ['food', 'prepared', 'trail-food']),
         item('item-ironspine-smoked-snowhorn', 'Salt-Smoked Snowhorn', 44, ['food', 'prepared', 'preserved']),
@@ -134,14 +134,14 @@ export const SHOP_CATALOGS = Object.freeze({
         item('road-cloak', 'Road Cloak', 102, ['equipment', 'armor', 'back', 'travel']),
     ]),
     'poi-slatewater-waylodge-exchange': shop('poi-slatewater-waylodge-exchange', 'Slatewater Field Exchange', 'A guild-backed road counter that buys ordinary sellable field finds and stocks food, water, first aid, gathering tools, and durable travel gear.', [
-        item('loaf-of-bread', 'Loaf of Bread', 12, ['food', 'travel']),
+        item('loaf-of-bread', 'Loaf of Bread', 10, ['food', 'travel']),
         item('travel-ration', 'Travel Ration', 20, ['food', 'travel']),
         item('flask-of-water', 'Flask of Water', 8, ['consumable', 'travel']),
         item('simple-bandage', 'Simple Bandage', 20, ['consumable', 'healing']),
         item('item-slatewater-serviceberry', 'Slatewater Serviceberry', 10, ['material', 'regional', 'food', 'staple']),
         item('item-slatewater-pitch-pine-resin', 'Pitch Pine Resin', 13, ['material', 'regional', 'resin', 'staple']),
         item('item-slatewater-white-clay', 'Slatewater White Clay', 12, ['material', 'regional', 'clay', 'staple']),
-        item('item-slatewater-mountain-thyme', 'Mountain Thyme', 11, ['material', 'regional', 'herb', 'staple']),
+        item('item-slatewater-mountain-thyme', 'Mountain Thyme', 4, ['material', 'regional', 'herb', 'staple']),
         item('item-slatewater-silver-lichen', 'Silver Lichen', 50, ['material', 'regional', 'dye', 'luxury']),
         item('item-slatewater-blue-slate', 'Slatewater Blue Slate', 48, ['material', 'regional', 'stone', 'luxury']),
         item('field-knife', 'Field Knife', 74, ['equipment', 'tool', 'weapon', 'dagger', 'cutting', 'field']),

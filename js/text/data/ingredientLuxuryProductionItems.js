@@ -1,32 +1,33 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const INGREDIENT_LUXURY_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const INGREDIENT_LUXURY_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
     'item-crownfields-rye-flour': item({
         id: 'item-crownfields-rye-flour', name: 'Crown Rye Flour', kind: ITEM_KINDS.MATERIAL,
-        tags: ['food', 'grain', 'flour', 'ingredient', 'crownfields'], valueCoin: 14,
+        tags: ['food', 'grain', 'flour', 'ingredient', 'crownfields'], valueCoin: getCommodityTradeQuote('item-crownfields-rye-flour').npcSaleCoin,
         sourceId: 'process-crownfields-rye-flour', action: 'process',
         consumption: { mode: 'processRequired', hazard: 'none', preparation: ['cook-or-bake'], notes: 'Raw flour is a cooking ingredient, not ready-to-eat food.' },
         sinks: ['craftIngredient', 'processInput', 'trade'],
     }),
     'item-crownfields-rye-loaf': item({
         id: 'item-crownfields-rye-loaf', name: 'Crown Rye Hearth Loaf', kind: ITEM_KINDS.CONSUMABLE,
-        tags: ['food', 'bread', 'meal', 'cooked', 'crownfields'], valueCoin: 28,
+        tags: ['food', 'bread', 'meal', 'cooked', 'crownfields'], valueCoin: getCommodityTradeQuote('item-crownfields-rye-loaf').npcSaleCoin,
         sourceId: 'cook-crownfields-rye-loaf', action: 'craft',
         consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'Baked bread; safe to eat as-is.' },
         sinks: ['consume', 'trade'],
     }),
     'item-crownfields-pea-meal': item({
         id: 'item-crownfields-pea-meal', name: 'Field Pea Meal', kind: ITEM_KINDS.MATERIAL,
-        tags: ['food', 'pulse', 'meal', 'ingredient', 'crownfields'], valueCoin: 15,
+        tags: ['food', 'pulse', 'meal', 'ingredient', 'crownfields'], valueCoin: getCommodityTradeQuote('item-crownfields-pea-meal').npcSaleCoin,
         sourceId: 'process-crownfields-pea-meal', action: 'process',
         consumption: { mode: 'processRequired', hazard: 'none', preparation: ['cook'], notes: 'Ground pulse meal must be cooked before eating.' },
         sinks: ['craftIngredient', 'processInput', 'trade'],
     }),
     'item-crownfields-herbed-pea-pottage': item({
         id: 'item-crownfields-herbed-pea-pottage', name: 'Herbed Field Pea Pottage', kind: ITEM_KINDS.CONSUMABLE,
-        tags: ['food', 'meal', 'pulse', 'cooked', 'crownfields'], valueCoin: 32,
+        tags: ['food', 'meal', 'pulse', 'cooked', 'crownfields'], valueCoin: getCommodityTradeQuote('item-crownfields-herbed-pea-pottage').npcSaleCoin,
         sourceId: 'cook-crownfields-herbed-pea-pottage', action: 'craft',
         consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'Fully cooked meal; safe to eat as served.' },
         sinks: ['consume', 'trade'],

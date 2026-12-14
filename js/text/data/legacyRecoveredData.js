@@ -42,7 +42,6 @@ export const RECOVERED_JOB_ABILITIES = Object.freeze({
         ability('steal', 'Steal', 5, 'Attempts to steal an item.'),
         ability('flee', 'Flee', 25, 'Increases movement speed.'),
         ability('sneak-attack', 'Sneak Attack', 30, 'Next attack deals critical damage.'),
-        ability('mug', 'Mug', 35, 'Steals gil from target.'),
         ability('trick-attack', 'Trick Attack', 45, 'Transfers enmity to target ally.'),
         ability('perfect-dodge', 'Perfect Dodge', 1, 'Avoid all attacks.'),
     ]),
@@ -75,7 +74,6 @@ export const RECOVERED_JOB_TRAITS = Object.freeze({
     ]),
     thief: traits('thief', [
         trait('treasure-hunter', 'Treasure Hunter', 5, 'Improves drop rates.'),
-        trait('gilfinder', 'Gilfinder', 20, 'Increases gil earned from enemies.'),
         trait('triple-attack', 'Triple Attack', 79, 'Chance to attack three times.'),
     ]),
 });

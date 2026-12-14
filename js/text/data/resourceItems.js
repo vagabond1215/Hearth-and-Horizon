@@ -1,14 +1,14 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const RESOURCE_ITEM_CATALOG_VERSION = 2;
+export const RESOURCE_ITEM_CATALOG_VERSION = 3;
 
 const RESOURCE_ITEM_DEFINITIONS = Object.freeze({
     'item-elderwood-sweetroot': resourceItem({
         id: 'item-elderwood-sweetroot',
         name: 'Elderwood Sweetroot',
         tags: ['flora', 'root', 'food', 'medicine'],
-        valueCoin: 6,
+        valueCoin: getCommodityTradeQuote('item-elderwood-sweetroot').npcSaleCoin,
         sourceId: 'source-west-elderwood-sweetroot-patch',
         placeId: 'west-elderwood',
         action: 'forage',
