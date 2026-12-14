@@ -1,11 +1,12 @@
+import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const MATERIAL_FOUNDATION_RESOURCE_CATALOG_VERSION = 2;
+export const MATERIAL_FOUNDATION_RESOURCE_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
-    'item-redstone-tin-ore': resource({ id: 'item-redstone-tin-ore', name: 'Redstone Tin Ore', tags: ['mineral','ore','tin','metal','industrial'], valueGil: 16, sourceId: 'source-north-redstone-tin-lode', placeId: 'north-redstone-reach', action: 'mine' }),
-    'item-redstone-calamine-ore': resource({ id: 'item-redstone-calamine-ore', name: 'Redstone Calamine Ore', tags: ['mineral','ore','zinc','brass','industrial'], valueGil: 15, sourceId: 'source-south-redstone-calamine-pocket', placeId: 'south-redstone-reach', action: 'mine' }),
-    'item-redstone-lead-ore': resource({ id: 'item-redstone-lead-ore', name: 'Deepvein Lead Ore', tags: ['mineral','ore','lead','metal','industrial'], valueGil: 13, sourceId: 'source-deepvein-lead-seam', placeId: 'deepvein-mine', action: 'mine' }),
+    'item-redstone-tin-ore': resource({ id: 'item-redstone-tin-ore', name: 'Redstone Tin Ore', tags: ['mineral','ore','tin','metal','industrial'], valueGil: getCommodityTradeQuote('item-redstone-tin-ore').npcSaleGil, sourceId: 'source-north-redstone-tin-lode', placeId: 'north-redstone-reach', action: 'mine' }),
+    'item-redstone-calamine-ore': resource({ id: 'item-redstone-calamine-ore', name: 'Redstone Calamine Ore', tags: ['mineral','ore','zinc','brass','industrial'], valueGil: getCommodityTradeQuote('item-redstone-calamine-ore').npcSaleGil, sourceId: 'source-south-redstone-calamine-pocket', placeId: 'south-redstone-reach', action: 'mine' }),
+    'item-redstone-lead-ore': resource({ id: 'item-redstone-lead-ore', name: 'Deepvein Lead Ore', tags: ['mineral','ore','lead','metal','industrial'], valueGil: getCommodityTradeQuote('item-redstone-lead-ore').npcSaleGil, sourceId: 'source-deepvein-lead-seam', placeId: 'deepvein-mine', action: 'mine' }),
     'item-redstone-silver-ore': resource({ id: 'item-redstone-silver-ore', name: 'Deepvein Silver Ore', tags: ['mineral','ore','silver','metal','decorative','conductive'], valueGil: 52, sourceId: 'source-deepvein-silver-stringer', placeId: 'deepvein-mine', action: 'mine' }),
     'item-ironspine-gold-ore': resource({ id: 'item-ironspine-gold-ore', name: 'Ironspine Gold Ore', tags: ['mineral','ore','gold','metal','decorative','conductive','luxury'], valueGil: 78, sourceId: 'source-ironspine-high-meadow-gold-vein', placeId: 'ironspine-high-meadow', action: 'mine' }),
     'item-slatewater-limestone': resource({ id: 'item-slatewater-limestone', name: 'Slatewater Limestone', tags: ['mineral','stone','lime','masonry','industrial'], valueGil: 9, sourceId: 'source-slatewater-limestone-bench', placeId: 'slatewater-foothills', action: 'mine' }),

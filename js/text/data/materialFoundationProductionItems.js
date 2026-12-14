@@ -1,22 +1,22 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const MATERIAL_FOUNDATION_PRODUCTION_ITEM_VERSION = 2;
+export const MATERIAL_FOUNDATION_PRODUCTION_ITEM_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
-    'item-material-tin-ingot': item('item-material-tin-ingot','Tin Ingot',['metal','tin','ingot','stock'],32,'process-material-tin-ingot'),
-    'item-material-lead-ingot': item('item-material-lead-ingot','Lead Ingot',['metal','lead','ingot','stock','weight'],28,'process-material-lead-ingot'),
+    'item-material-tin-ingot': item('item-material-tin-ingot','Tin Ingot',['metal','tin','ingot','stock'],getCommodityTradeQuote('item-material-tin-ingot').npcSaleGil,'process-material-tin-ingot'),
+    'item-material-lead-ingot': item('item-material-lead-ingot','Lead Ingot',['metal','lead','ingot','stock','weight'],getCommodityTradeQuote('item-material-lead-ingot').npcSaleGil,'process-material-lead-ingot'),
     'item-material-silver-ingot': item('item-material-silver-ingot','Silver Ingot',['metal','silver','ingot','stock','decorative','conductive'],96,'process-material-silver-ingot'),
     'item-material-gold-ingot': item('item-material-gold-ingot','Gold Ingot',['metal','gold','ingot','stock','decorative','conductive','luxury'],148,'process-material-gold-ingot'),
-    'item-material-bronze-ingot': item('item-material-bronze-ingot','Bronze Ingot',['metal','bronze','alloy','ingot','stock','corrosion-resistant'],58,'process-material-bronze-ingot'),
-    'item-material-brass-ingot': item('item-material-brass-ingot','Brass Ingot',['metal','brass','alloy','ingot','stock','decorative','corrosion-resistant'],62,'process-material-brass-ingot'),
-    'item-material-pewter-ingot': item('item-material-pewter-ingot','Pewter Ingot',['metal','pewter','alloy','ingot','stock','tableware'],48,'process-material-pewter-ingot'),
-    'item-material-solder-bar': item('item-material-solder-bar','Soft Solder Bar',['metal','solder','alloy','joining','component'],44,'process-material-solder-bar'),
+    'item-material-bronze-ingot': item('item-material-bronze-ingot','Bronze Ingot',['metal','bronze','alloy','ingot','stock','corrosion-resistant'],getCommodityTradeQuote('item-material-bronze-ingot').npcSaleGil,'process-material-bronze-ingot'),
+    'item-material-brass-ingot': item('item-material-brass-ingot','Brass Ingot',['metal','brass','alloy','ingot','stock','decorative','corrosion-resistant'],getCommodityTradeQuote('item-material-brass-ingot').npcSaleGil,'process-material-brass-ingot'),
+    'item-material-pewter-ingot': item('item-material-pewter-ingot','Pewter Ingot',['metal','pewter','alloy','ingot','stock','tableware'],getCommodityTradeQuote('item-material-pewter-ingot').npcSaleGil,'process-material-pewter-ingot'),
+    'item-material-solder-bar': item('item-material-solder-bar','Soft Solder Bar',['metal','solder','alloy','joining','component'],getCommodityTradeQuote('item-material-solder-bar').npcSaleGil,'process-material-solder-bar'),
     'item-material-steel-bar': item('item-material-steel-bar','Forge Steel Bar',['metal','steel','bar','stock','strong','edge-holding'],82,'process-material-steel-bar'),
     'item-material-copper-wire': item('item-material-copper-wire','Drawn Copper Wire',['metal','copper','wire','stock','conductive'],getCommodityTradeQuote('item-material-copper-wire').npcSaleGil,'process-material-copper-wire'),
     'item-material-silver-wire': item('item-material-silver-wire','Drawn Silver Wire',['metal','silver','wire','stock','conductive','fine-craft'],122,'process-material-silver-wire'),
-    'item-material-bronze-sheet': item('item-material-bronze-sheet','Hammered Bronze Sheet',['metal','bronze','sheet','stock','hardware'],72,'process-material-bronze-sheet'),
-    'item-material-brass-sheet': item('item-material-brass-sheet','Hammered Brass Sheet',['metal','brass','sheet','stock','decorative','hardware'],76,'process-material-brass-sheet'),
+    'item-material-bronze-sheet': item('item-material-bronze-sheet','Hammered Bronze Sheet',['metal','bronze','sheet','stock','hardware'],getCommodityTradeQuote('item-material-bronze-sheet').npcSaleGil,'process-material-bronze-sheet'),
+    'item-material-brass-sheet': item('item-material-brass-sheet','Hammered Brass Sheet',['metal','brass','sheet','stock','decorative','hardware'],getCommodityTradeQuote('item-material-brass-sheet').npcSaleGil,'process-material-brass-sheet'),
     'item-material-iron-nail-set': item('item-material-iron-nail-set','Iron Nail Set',['metal','iron','fastener','nails','construction'],34,'craft-material-iron-nail-set'),
     'item-material-iron-hinge-set': item('item-material-iron-hinge-set','Iron Hinge Set',['metal','iron','hardware','hinge','construction'],48,'craft-material-iron-hinge-set'),
     'item-material-iron-buckle-ring-set': item('item-material-iron-buckle-ring-set','Iron Buckle and Ring Set',['metal','iron','hardware','buckle','ring','harness'],46,'craft-material-iron-buckle-ring-set'),
@@ -28,7 +28,7 @@ const DEFINITIONS = Object.freeze({
     'item-material-silver-setting-kit': item('item-material-silver-setting-kit','Silver Setting Kit',['metal','silver','setting','bezel','jewelry','fine-craft'],138,'craft-material-silver-setting-kit'),
     'item-material-cloudsilver-spellwire': item('item-material-cloudsilver-spellwire','Cloudsilver Spellwire',['metal','silver','wire','arcane-conductor','magical','fine-craft'],228,'craft-material-cloudsilver-spellwire'),
 
-    'item-material-charcoal': item('item-material-charcoal','Hardwood Charcoal',['fuel','charcoal','forge','kiln','industrial'],22,'process-material-charcoal'),
+    'item-material-charcoal': item('item-material-charcoal','Hardwood Charcoal',['fuel','charcoal','forge','kiln','industrial'],getCommodityTradeQuote('item-material-charcoal').npcSaleGil,'process-material-charcoal'),
     'item-material-ash-handle-blank': item('item-material-ash-handle-blank','Ash Handle Blank',['wood','ash','handle','tool-component','flexible'],28,'craft-material-ash-handle-blank'),
     'item-material-oak-plank': item('item-material-oak-plank','Crown Oak Plank',['wood','oak','plank','structural','wide-board'],36,'craft-material-oak-plank'),
     'item-material-oak-beam': item('item-material-oak-beam','Crown Oak Beam',['wood','oak','beam','structural','construction'],42,'craft-material-oak-beam'),
