@@ -598,11 +598,15 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
             async function restToFull() {
                 await view('Journal');
-                for (let rest = 0; rest < 5 && (await hp()).current < (await hp()).max; rest++) {
+                // Field rest restores 40% of missing HP, rounded up, so five
+                // rests need not fully recover a badly wounded character.
+                for (let rest = 0; rest < 10 && (await hp()).current < (await hp()).max; rest++) {
+                    const before = await hp();
                     const recover = byCategory('recovery').getByRole('button', { name: /^Catch your breath$/i });
                     if (await recover.count() !== 1) throw new Error('Ordinary recovery unavailable for another hunt');
                     await click(recover);
                     await click(context().getByRole('button', { name: /^Finish ·/ }));
+                    if ((await hp()).current <= before.current) throw new Error('Ordinary recovery failed to restore HP');
                 }
                 const health = await hp();
                 if (health.current < health.max) throw new Error('Hunt rest budget exhausted');
@@ -864,7 +868,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         await click(context().getByRole('button', { name: /^Finish ·/ }));
                     }
                     await travelTo(home, tradeLead);
-                    for (let i = 0; i < 8; i++) {
+                    for (let i = 0; i < 24; i++) {
                         if (await context().getByRole('button', { name: 'Browse wares with Nessa Woodmere', exact: true }).count() === 1) break;
                         const next = tradeLead().locator('[data-opportunity-action]');
                         if (await next.count() !== 1) throw new Error('Hide trade lacks a visible route to Nessa');
