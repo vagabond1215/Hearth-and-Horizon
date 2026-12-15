@@ -17,6 +17,8 @@ import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import { createSettlementServiceBoard } from '../js/text/systems/settlementServiceBoardEngine.js';
 import { checkProductionRequirements } from '../js/text/systems/productionEngine.js';
+import { startTimedTask } from '../js/text/systems/timedTaskEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 
 test('route profile is contextual, stable, bounded and independent of encounter draws', () => {
     assert.equal(getRouteMemoryProfile({type:'vendor'}, {crowded:true}), 'obscure');
@@ -199,4 +201,19 @@ test('pending search survives an actual save and cannot reveal a result early af
         if (previous === undefined) delete globalThis.localStorage;
         else globalThis.localStorage = previous;
     }
+});
+
+
+test('a paced search has no manual finish shortcut and an earlier fictional interrupt releases it without discovery', () => {
+    const state = createNewGameState({ startWorldTimeSeconds: 100 });
+    assert.equal(startTimedTask(state, { kind:'test.background', channel:'background', durationSeconds: 20 }).ok,true);
+    assert.equal(startPacedLocalitySearch(state,'explore',{nowMs:1000}).ok,true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok,false);
+    assert.equal(state.worldTime.totalSeconds,100);
+    const result = completePacedLocalitySearch(state,11000);
+    assert.equal(result.code,'locality.search-interrupted');
+    assert.equal(state.worldTime.totalSeconds,120);
+    assert.equal(state.localKnowledge.explorationSequence,0);
+    assert.equal(getPendingLocalitySearch(state),null);
+    assert.equal(state.tasks.records.some(task=>task.kind==='locality.search'),false);
 });
