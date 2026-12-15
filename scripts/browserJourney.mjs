@@ -942,22 +942,29 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 // work actions, which must not be consumed by random retrace misses.
                 let navigationActions = 0;
                 let workActions = 0;
+                function spendNavigationAction() {
+                    if (navigationActions >= 30) throw new Error('Glove workshop navigation budget exhausted');
+                    navigationActions++;
+                }
+                function spendWorkAction() {
+                    if (workActions >= 6) throw new Error('Glove production work budget exhausted before delivery');
+                    workActions++;
+                }
                 while (await delivery().count() !== 1) {
-                    if (navigationActions >= 30 || workActions >= 6) throw new Error('Glove production observation budget exhausted before delivery');
                     const finish = context().getByRole('button', { name: /^Finish ·/ });
                     const enter = context().getByRole('button', { name: /^Step inside .*\(Edrin Bale\)$/i });
                     if (await finish.count() === 1) {
+                        spendWorkAction();
                         await click(finish);
-                        workActions++;
                     } else if (await enter.count() === 1) {
+                        spendNavigationAction();
                         await click(enter);
-                        navigationActions++;
                     } else {
                         const next = gloves().locator('[data-opportunity-action]');
                         if (await next.count() !== 1) throw new Error('No unique glove workshop action');
                         const label = await next.innerText();
-                        if (/^Start · /.test(label)) workActions++;
-                        else navigationActions++;
+                        if (/^Start · /.test(label)) spendWorkAction();
+                        else spendNavigationAction();
                         await click(next);
                     }
                 }
