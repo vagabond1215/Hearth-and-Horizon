@@ -234,10 +234,10 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         const denseTransportEntries = transportDesk?.entries ?? [];
         if (denseTransportEntries.length >= 3) {
             return dedupeActions([
-                ...denseTransportEntries.slice(0, 4).map(transportBoardAction),
+                ...denseTransportEntries.map(transportBoardAction),
                 ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
                 directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
-            ]).slice(0, 6);
+            ]);
         }
 
         const actions = [
