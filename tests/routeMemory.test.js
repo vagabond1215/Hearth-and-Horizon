@@ -11,8 +11,10 @@ import {
     recordPoiExposure, recordPoiInteraction, recordConnectorExposure,
     getPoiKnowledge, getConnectorKnowledge, validateLocalKnowledgeState,
 } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, moveWithinLocality } from '../js/text/systems/localityEngine.js';
+import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { SECONDS_PER_DAY } from '../js/text/systems/worldTimeEngine.js';
+import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/text/save.js';
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 
 test('route profile is contextual, stable, bounded and independent of encounter draws', () => {
     assert.equal(getRouteMemoryProfile({type:'vendor'}, {crowded:true}), 'obscure');
@@ -97,4 +99,38 @@ test('crossing credits only the traversed direction, not the reverse entrance', 
     const reverse=getConnectionsFrom(route.to).find(c=>c.to===route.from);
     assert.ok(reverse);
     assert.equal(getConnectorKnowledge(state,reverse.id).routeMemory,undefined);
+});
+
+
+test('actual account save and reopen retains route profile and prevents a second same-day credit', () => {
+    const originalStorage = globalThis.localStorage;
+    const values = new Map();
+    globalThis.localStorage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
+    try {
+        assert.equal(createAccountWithPassword('Memory Auditor', 'local-test', { persistentLogin: true }).ok, true);
+        let state = createNewGameState({ name: 'Memory Auditor', startWorldTimeSeconds: 100 });
+        const poi = getPoisForPlace(state.currentPlaceId).find(p => p.type === 'vendor');
+        recordPoiExposure(state, poi);
+        assert.equal(exploreTowardFixture(state, { targetPoiId: poi.id }).data.targetId, poi.id);
+        const initial = structuredClone(getPoiKnowledge(state, poi.id).routeMemory);
+        assert.equal(initial.visitDays, 1);
+        assert.equal(saveGame(state), true);
+        state = loadActiveCharacter();
+        assert.ok(state);
+        assert.deepEqual(getPoiKnowledge(state, poi.id).routeMemory, initial);
+        assert.equal(visitLocalityPoi(state, poi.id).ok, true);
+        assert.equal(leaveLocalityPoi(state).ok, true);
+        assert.deepEqual(getPoiKnowledge(state, poi.id).routeMemory, initial);
+        assert.equal(exploreTowardFixture(state, { targetPoiId: poi.id }).data.targetId, poi.id);
+        assert.deepEqual(getPoiKnowledge(state, poi.id).routeMemory, initial);
+        state.worldTime.totalSeconds += SECONDS_PER_DAY;
+        assert.equal(exploreTowardFixture(state, { targetPoiId: poi.id }).data.targetId, poi.id);
+        assert.equal(getPoiKnowledge(state, poi.id).routeMemory.visitDays, 2);
+        assert.equal(getPoiKnowledge(state, poi.id).routeMemory.key, initial.key);
+        assert.equal(saveGame(state), true);
+        assert.deepEqual(getPoiKnowledge(loadActiveCharacter(), poi.id).routeMemory, getPoiKnowledge(state, poi.id).routeMemory);
+    } finally {
+        if (originalStorage === undefined) delete globalThis.localStorage;
+        else globalThis.localStorage = originalStorage;
+    }
 });
