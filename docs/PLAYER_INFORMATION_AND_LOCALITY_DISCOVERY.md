@@ -746,3 +746,35 @@ The user's next UI direction supersedes the R4 guaranteed targeted re-find behav
 - Gate greeting/talk on actual person capability, never a travel marker or route exit; preserve real guides, travel desks, availability and scheduled booking. Vary short narrative results by action/outcome and local context without inventing NPC identities or false geography.
 - Expand the map after initial visual retest to show learned connections between multiple previously visited districts with only explicitly sighted edges (do not infer a hidden link just because both endpoint nodes are known). Tooltip/click shows known location information, never teleports or unlocks it.
 - Acceptance: ordinary player can discover a district and a guild, leave, see dim map nodes, attempt a return with both success and failure, revisit across days, gain familiarity slowly, and save/reopen without losing knowledge. Human play validation required; no economy reprioritization or First Playable promotion.
+
+
+## R4c: Contextual nonlinear route familiarity (2026-12-15)
+
+This tuning supersedes the proposed fixed 7/10/14 thresholds and linear retrace probability in R4b. It is a design decision for the pending memory engine, not a runtime change.
+
+Use two related but distinct concepts: the probability of successfully retracing a sighted route and a stable hidden mastery threshold. A prominent public crossing should be much easier to learn than a small shop buried in a crowded, visually repetitive market.
+
+| Route profile | Initial retrace chance after sighting | Qualifying visit-day threshold (inclusive) |
+| --- | ---: | ---: |
+| Major public landmark or obvious district entrance | 75% | 2–3 |
+| Ordinary neighboring district or public lane | 65% | 3–5 |
+| Distinctive shop, guildhall or public service | 45% | 5–8 |
+| Small, inconspicuous shop or crowded market side passage | 20% | 8–12 |
+| Hidden, winding or deliberately concealed route | 10% | 12–16 |
+
+These are initial balancing defaults, not authored facts about particular named venues. Choose the profile from route prominence, signage, access, local density and navigational complexity; type alone is insufficient. A prominent market guild and an unmarked guild entrance need not use the same profile. Secret routes must still satisfy all authored discovery and access conditions.
+
+Let n be the number of credited actual visit days, T the stable threshold, and b the profile's starting probability (fraction). Before mastery:
+
+```text
+p(n) = b + (0.95 - b) * ln(1 + 2*n/T) / ln(3), for 0 <= n < T
+p(n) = 1, for n >= T
+```
+
+This moderately concave curve gives a useful early improvement without jumping to certainty. Temporary guidance may improve a nonmastered attempt (initial proposal: up to +0.15 absolute probability with a 0.95 cap); guidance does not increment visit days or permanently master the route. Fully learned paths remain reliable and still require legal movement, availability and separate access/entry actions.
+
+Assign T once per character and directional connector/POI, using an explicitly stable character-specific seed and canonical target identifier, or persist the assigned threshold when first revealed. Never use fresh randomness on every visit, reload, or rendering. Support a bounded explicit authored override for a particularly easy or hard location; keep the assignment in the existing local knowledge authority and preserve legitimately earned familiarity under the R4b compatibility policy. A new location is not navigable simply because its threshold has been assigned. Do not use a mastery roll that can grant permanent mastery early; this guarantees at least 2 distinct qualifying days even for the most obvious public routes. Merely spotting the reverse entrance does not credit traversal of the reverse direction.
+
+Only a completed qualifying physical visit can earn one credit per target per in-world day. Failed retraces become normal exploration in the same current locality, excluding the intended target for that action; ordinary ambient outcome is acceptable if no alternate is available. Neither attempting nor sighting nor consulting the map grants a visit credit. Keep probabilities and counters internal; communicate progress through the map's visual state and natural prose. Existing familiar routes are grandfathered, not reclassified into an uncertain state.
+
+Acceptance additions: representative probability values at n=0,1,T-1,T; monotonic concavity before mastery; thresholds bounded and reproducible across reloads; two otherwise similar shop profiles may differ by context; public crossing learns sooner than obscure venue; no early certainty or repeat-day gain; deterministic miss/fallback and no remote leakage. Balance by ordinary human journeys, particularly busy Market Ring versus nearby district crossings. Do not promote the phase based on the design alone.
