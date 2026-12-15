@@ -217,7 +217,7 @@ function createLocalModel(state) {
             : poi.navigationState === 'remembered'
                 ? Object.freeze({
                     id: `information:local-poi-refind:${poi.id}`,
-                    label: `Find again · ${poi.name}`,
+                    label: `Retrace your steps toward ${poi.name}`,
                     intent: 'locality.explore',
                     payload: Object.freeze({ targetPoiId: poi.id }),
                 })
@@ -259,7 +259,7 @@ function createLocalModel(state) {
         navigationState: destination.navigationState,
         action: inside ? null : destination.navigationState === 'remembered' ? Object.freeze({
             id: `information:locality-refind:${destination.id}`,
-            label: `Find again · ${destination.name}`,
+            label: `Retrace your steps toward ${destination.name}`,
             intent: 'locality.explore',
             payload: Object.freeze({ targetConnectionId: destination.connectionId }),
         }) : Object.freeze({
@@ -302,10 +302,10 @@ function buildSearchEntries(model) {
         entries.push(searchEntry(`search:known-poi:${poi.id}`, 'Known place', poi.name, poi.placeName, viewAction('world', 'Open World'), [poi.type, poi.notes]));
     }
     for (const destination of model.local.destinations) {
-        entries.push(searchEntry(`search:locality:${destination.id}`, 'Known district', destination.name, destination.navigationState === 'remembered' ? 'Remembered crossing · find again' : formatDuration(destination.travelSeconds), destination.action, [destination.region]));
+        entries.push(searchEntry(`search:locality:${destination.id}`, 'Known district', destination.name, formatDuration(destination.travelSeconds) + ' on foot', destination.action, [destination.region]));
     }
     for (const poi of model.local.points) {
-        entries.push(searchEntry(`search:local-poi:${poi.id}`, poi.navigationState === 'remembered' ? 'Remembered place' : 'Here', poi.name, poi.notes, poi.action, [poi.type, ...(poi.actions ?? [])]));
+        entries.push(searchEntry(`search:local-poi:${poi.id}`, 'Local place', poi.name, poi.notes, poi.action, [poi.type, ...(poi.actions ?? [])]));
     }
     return entries;
 }
