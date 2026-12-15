@@ -743,7 +743,7 @@ function renderCharacterStatus(character, uiState = {}) {
 function renderActivityStatus(activity) {
     if (!activity) return '<section class="panel activity-panel activity-idle"><span>Current Activity</span><strong>None</strong></section>';
     return `
-        <section class="panel activity-panel">
+        <section class="panel activity-panel"${activity.kind === 'locality.search' ? ' data-locality-search' : ''}>
             <p class="eyebrow">Current Activity</p>
             <strong>${escapeHtml(activity.label)}</strong>
             ${activity.detail ? `<span>${escapeHtml(activity.detail)}</span>` : ''}
