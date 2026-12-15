@@ -252,6 +252,7 @@ export function getKnownPoisForPlace(state, placeId = state?.currentPlaceId, opt
             const entry = knowledge.pois?.[poi.id];
             if (!entry || stateRank(entry.knowledgeState) < stateRank(KNOWLEDGE_STATES.SIGHTED)) return false;
             if (options.familiarOnly === true) return entry.knowledgeState === KNOWLEDGE_STATES.FAMILIAR;
+            if (options.includeRemembered === true) return true;
             if (entry.knowledgeState === KNOWLEDGE_STATES.FAMILIAR) return true;
             if (state?.activePoiId === poi.id) return true;
             return anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === placeId;

@@ -9,6 +9,7 @@ import { getLatestDaySummary } from '../systems/dayCycleEngine.js';
 import { decorateHomeInfrastructureOpportunityModel } from '../systems/homeInfrastructureEngine.js';
 import {
     getNavigationMode,
+    getLocalityDiscoveryOptions,
     listLocalityDestinations,
     listLocalityPoints,
 } from '../systems/localityEngine.js';
@@ -206,11 +207,14 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             if (activePoint.actions.includes('travel')) {
                 actions.push(...((transportDesk?.entries ?? []).slice(0, 4).map(transportBoardAction)));
             }
-            actions.push(directAction('context:locality-poi-leave', 'Leave', 'locality.poi.leave', {}, 'travel'));
-            actions.push(directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'));
-            return dedupeActions(actions).slice(0, 6);
+            return [
+                ...dedupeActions(actions).slice(0, 4),
+                directAction('context:locality-poi-leave', 'Leave', 'locality.poi.leave', {}, 'travel'),
+                directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
+            ];
         }
 
+        const discovery = getLocalityDiscoveryOptions(state);
         const entrancePoint = points.find((poi) => poi.atEntrance && poi.requiresEntry) ?? null;
         if (entrancePoint) {
             return [
@@ -221,7 +225,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                     payload: Object.freeze({ poiId: entrancePoint.id }),
                     kind: 'travel',
                 }),
-                directAction('context:locality-explore', 'Continue Exploring', 'locality.explore', {}, 'exploration'),
+                ...(discovery.canLook ? [directAction('context:locality-look', 'Look Around', 'locality.look', {}, 'exploration')] : []),
+                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Continue Exploring', 'locality.explore', {}, 'exploration')] : []),
                 directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
             ];
         }
@@ -229,15 +234,17 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         const denseTransportEntries = transportDesk?.entries ?? [];
         if (denseTransportEntries.length >= 3) {
             return dedupeActions([
-                ...denseTransportEntries.slice(0, 5).map(transportBoardAction),
-                directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration'),
+                ...denseTransportEntries.slice(0, 4).map(transportBoardAction),
+                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
+                directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
             ]).slice(0, 6);
         }
 
         const actions = [
             directAction('context:locality-look', 'Look Around', 'locality.look', {}, 'exploration'),
-            directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration'),
+            ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
             ...listLocalityDestinations(state)
+                .sort((a, b) => Number(b.navigationState === 'sighted') - Number(a.navigationState === 'sighted'))
                 .slice(0, 1)
                 .map((destination) => Object.freeze({
                     id: `context:locality:${destination.id}`,
@@ -259,9 +266,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             }));
         }
         actions.push(...((transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction)));
-        actions.push(directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'));
         const rest = localityOpportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
-        return dedupeActions([...actions.slice(0, 6), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
+        return dedupeActions([...actions.slice(0, 5), directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
     }
 
     const points = nearby ?? getContextualPois(state).map(toNearbyRecord);

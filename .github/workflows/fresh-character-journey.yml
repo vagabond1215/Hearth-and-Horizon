@@ -29,6 +29,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Scripted player journey
         run: npm run browser:journey
+      - name: R4 locality navigation and remembered crossings
+        if: ${{ !cancelled() }}
+        run: npm run browser:locality
       - name: R2 introductory natural hunt and raw material recovery
         if: ${{ !cancelled() }}
         run: npm run browser:thornwall:hunt
@@ -101,6 +104,14 @@ jobs:
         with:
           name: r2-thornwall-journey
           path: artifacts/browser-thornwall/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload locality repair evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r4-locality-navigation
+          path: artifacts/browser-locality-repair/
           if-no-files-found: warn
           retention-days: 14
       - name: Upload journey evidence

@@ -8,6 +8,7 @@
     "serve": "node scripts/serve.js",
     "browser:baseline": "node scripts/browserBaseline.mjs",
     "browser:journey": "node scripts/browserBaseline.mjs --journey",
+    "browser:locality": "node scripts/browserBaseline.mjs --journey --locality-repair",
     "browser:thornwall": "node scripts/browserBaseline.mjs --journey --thornwall",
     "browser:thornwall:hunt": "node scripts/browserBaseline.mjs --journey --thornwall --basic-hunt",
     "browser:brasshaven:wire": "node scripts/browserBaseline.mjs --journey --wire-trade",

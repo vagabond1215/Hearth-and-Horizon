@@ -475,3 +475,6 @@ Data95 cultivation revision0.3.1: new local tending hires cost4 Coin; existing p
 
 
 Data96 / State23: enemyEntity0.5.0, battleRewards0.8.0, activeBattlePersistence0.7.0. Enemy coinValue required nonnegative safe integer in encounter snapshots; four authored raiders9/15/9/9, default0. Settled reward Coin must equal defeated snapshot sum. No automatic level payout, extra currency or migration. [Cash authority](M2_COMBAT_CASH_SOURCE_AUDIT.md). Exact CI pending.
+
+
+R4 remembered locality navigation (State23/Data96 unchanged): localityNavigation0.5.2, playerInformation0.3.3; remembered projection and timed targeted re-find, separate crossing/entry, no-op anchor, finite general discovery. Exact successor validation pending. [Human locality repair](R2_HUMAN_LOCALITY_OBSERVATION.md).

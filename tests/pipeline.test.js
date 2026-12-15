@@ -236,7 +236,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /playerEntity: 0\.12\.0/);
     assert.match(describeSystemVersions(), /progression: 0\.8\.1/);
     assert.match(describeSystemVersions(), /characterAffinity: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /localityNavigation: 0\.5\.1/);
+    assert.match(describeSystemVersions(), /localityNavigation: 0\.5\.2/);
     assert.match(describeSystemVersions(), /pois: 0\.4\.6/);
     assert.match(describeSystemVersions(), /walletPersistence: 0\.2\.0/);
     assert.match(describeSystemVersions(), /statusEngine: 0\.4\.0/);

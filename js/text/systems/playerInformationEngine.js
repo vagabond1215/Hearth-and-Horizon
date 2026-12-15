@@ -6,7 +6,7 @@ import { listAbilityAvailability } from './abilityEngine.js';
 import { listKnownCapabilities } from './capabilityEngine.js';
 import { inferEquipmentSlot, validateEquipmentEligibility } from './equipmentEngine.js';
 import { getContainerCapacity, isContainerAccessible } from './inventoryEngine.js';
-import { getNavigationMode, listLocalityDestinations, listLocalityPoints } from './localityEngine.js';
+import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints } from './localityEngine.js';
 import { getDiscoveredPoisForPlace } from './poiEngine.js';
 import { listEffectiveSkillsForCurrentJob } from './skillProgressionEngine.js';
 
@@ -203,7 +203,8 @@ function createLocalModel(state) {
         return Object.freeze({ mode: 'exploration', points: Object.freeze([]), destinations: Object.freeze([]) });
     }
 
-    const points = listLocalityPoints(state, { limit: 100 }).map((poi) => {
+    const inside = Boolean(state.activePoiId);
+    const points = listLocalityPoints(state, { limit: 100, includeRemembered: true }).map((poi) => {
         const action = LOCALITY_ACTION_PRIORITY.find((candidate) => poi.actions.includes(candidate)) ?? 'talk';
         const primaryAction = poi.present
             ? Object.freeze({
@@ -212,6 +213,14 @@ function createLocalModel(state) {
                 intent: 'locality.poi',
                 payload: Object.freeze({ poiId: poi.id, action }),
             })
+            : inside ? null
+            : poi.navigationState === 'remembered'
+                ? Object.freeze({
+                    id: `information:local-poi-refind:${poi.id}`,
+                    label: `Find again · ${poi.name}`,
+                    intent: 'locality.explore',
+                    payload: Object.freeze({ targetPoiId: poi.id }),
+                })
             : poi.atEntrance && poi.requiresEntry
                 ? Object.freeze({
                     id: `information:local-poi-enter:${poi.id}`,
@@ -231,6 +240,7 @@ function createLocalModel(state) {
             type: poi.type,
             notes: poi.notes ?? '',
             knowledgeState: poi.knowledgeState,
+            navigationState: poi.navigationState,
             familiarityPoints: poi.familiarityPoints,
             present: Boolean(poi.present),
             atEntrance: Boolean(poi.atEntrance),
@@ -240,14 +250,19 @@ function createLocalModel(state) {
         });
     });
 
-    const destinations = listLocalityDestinations(state).map((destination) => Object.freeze({
+    const destinations = listLocalityDestinations(state, { includeRemembered: true }).map((destination) => Object.freeze({
         id: destination.id,
         name: destination.name,
         region: destination.region ?? '',
         travelSeconds: destination.travelSeconds,
         knowledgeState: destination.knowledgeState,
         navigationState: destination.navigationState,
-        action: Object.freeze({
+        action: inside ? null : destination.navigationState === 'remembered' ? Object.freeze({
+            id: `information:locality-refind:${destination.id}`,
+            label: `Find again · ${destination.name}`,
+            intent: 'locality.explore',
+            payload: Object.freeze({ targetConnectionId: destination.connectionId }),
+        }) : Object.freeze({
             id: `information:locality:${destination.id}`,
             label: `${destination.navigationState === 'familiar' ? 'Walk to' : 'Enter'} · ${destination.name}`,
             intent: 'locality.move',
@@ -255,7 +270,7 @@ function createLocalModel(state) {
         }),
     }));
 
-    return Object.freeze({ mode: 'locality', points: Object.freeze(points), destinations: Object.freeze(destinations) });
+    return Object.freeze({ mode: 'locality', inside, ...getLocalityDiscoveryOptions(state), points: Object.freeze(points), destinations: Object.freeze(destinations) });
 }
 
 function buildSearchEntries(model) {
@@ -287,10 +302,10 @@ function buildSearchEntries(model) {
         entries.push(searchEntry(`search:known-poi:${poi.id}`, 'Known place', poi.name, poi.placeName, viewAction('world', 'Open World'), [poi.type, poi.notes]));
     }
     for (const destination of model.local.destinations) {
-        entries.push(searchEntry(`search:locality:${destination.id}`, 'Nearby district', destination.name, formatDuration(destination.travelSeconds), destination.action, [destination.region]));
+        entries.push(searchEntry(`search:locality:${destination.id}`, 'Known district', destination.name, destination.navigationState === 'remembered' ? 'Remembered crossing · find again' : formatDuration(destination.travelSeconds), destination.action, [destination.region]));
     }
     for (const poi of model.local.points) {
-        entries.push(searchEntry(`search:local-poi:${poi.id}`, 'Here', poi.name, poi.notes, poi.action, [poi.type, ...(poi.actions ?? [])]));
+        entries.push(searchEntry(`search:local-poi:${poi.id}`, poi.navigationState === 'remembered' ? 'Remembered place' : 'Here', poi.name, poi.notes, poi.action, [poi.type, ...(poi.actions ?? [])]));
     }
     return entries;
 }

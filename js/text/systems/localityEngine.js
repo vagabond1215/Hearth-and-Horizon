@@ -42,7 +42,7 @@ export function getNavigationMode(state) {
     return isSettlementLocality(state?.currentPlaceId) ? 'locality' : 'exploration';
 }
 
-export function listLocalityDestinations(state) {
+export function listLocalityDestinations(state, options = {}) {
     const current = getPlace(state?.currentPlaceId);
     if (!isSettlementLocality(current)) return [];
     const anchor = getCurrentLocalAnchor(state);
@@ -51,6 +51,7 @@ export function listLocalityDestinations(state) {
         .filter(({ connection }) => {
             const knowledge = getConnectorKnowledge(state, connection.id);
             if (knowledge?.knowledgeState === KNOWLEDGE_STATES.FAMILIAR) return true;
+            if (options.includeRemembered === true && hasSightedConnection(state, connection.id)) return true;
             return anchor?.type === 'connection' && anchor.id === connection.id && anchor.placeId === current.id;
         })
         .map(({ connection, destination }) => {
@@ -64,7 +65,8 @@ export function listLocalityDestinations(state) {
                 connectionId: connection.id,
                 knowledgeState: knowledge?.knowledgeState ?? KNOWLEDGE_STATES.SIGHTED,
                 familiarityPoints: knowledge?.familiarityPoints ?? 0,
-                navigationState: familiar ? 'familiar' : 'sighted',
+                navigationState: familiar ? 'familiar'
+                    : anchor?.type === 'connection' && anchor.id === connection.id && anchor.placeId === current.id ? 'sighted' : 'remembered',
             });
         });
 }
@@ -73,10 +75,21 @@ export function listLocalityPoints(state, options = {}) {
     if (!isSettlementLocality(state?.currentPlaceId)) return [];
     const limit = Math.max(1, Number(options.limit) || 8);
     const activePoiId = state.activePoiId ?? null;
-    return getKnownPoisForPlace(state, state.currentPlaceId)
-        .sort((left, right) => Number(right.id === activePoiId) - Number(left.id === activePoiId))
+    const anchor = getCurrentLocalAnchor(state);
+    const priority = poi => poi.id === activePoiId ? 2 : anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId ? 1 : 0;
+    return getKnownPoisForPlace(state, state.currentPlaceId, { includeRemembered: options.includeRemembered === true })
+        .sort((left, right) => priority(right) - priority(left))
         .slice(0, limit)
         .map((poi) => decoratePoiAvailability(state, poi));
+}
+
+// Read-only UI hints; no undiscovered identities or counts leave this authority.
+export function getLocalityDiscoveryOptions(state) {
+    const current = getPlace(state?.currentPlaceId);
+    if (!isSettlementLocality(current)) return { canLook: false, canExplore: false };
+    const canLook = getPoisForPlace(current.id).some(poi => !hasSightedPoi(state, poi.id)) ||
+        listCanonicalLocalityConnections(current).some(({ connection }) => !hasSightedConnection(state, connection.id));
+    return { canLook, canExplore: createExplorationCandidates(state, current).length > 0 };
 }
 
 export function lookAroundLocality(state) {
@@ -107,7 +120,7 @@ export function lookAroundLocality(state) {
             beforeKnowledgeState: before,
             afterKnowledgeState: knowledge.knowledgeState,
         }, { source: 'localityEngine' });
-        return ok('locality.observed', `You take in the immediate surroundings and notice ${label}. You have not entered or approached it yet.`, {
+        return ok('locality.observed', `You notice ${label} nearby.`, {
             targetType: 'poi',
             targetId: poi.id,
             knowledgeState: knowledge.knowledgeState,
@@ -119,9 +132,8 @@ export function lookAroundLocality(state) {
         return revealConnection(state, current, connection.connection, connection.destination, 'look');
     }
 
-    clearCurrentLocalAnchor(state);
-    state.activePoiId = null;
-    return ok('locality.observed', 'You take in the immediate surroundings. Nothing newly identifiable stands out from what you already know.', {
+    // Looking without a new observation does not move the player.
+    return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to return to a remembered location.', {
         targetType: null,
         targetId: null,
     });
@@ -135,6 +147,21 @@ export function exploreLocality(state, options = {}) {
     const target = options.targetPoiId ? getPointOfInterest(options.targetPoiId) : null;
     if (options.targetPoiId && (!target || target.placeId !== current.id || !getPoiKnowledge(state, target.id))) {
         return fail('locality.search-target-unknown', 'You need a local lead before searching for a particular contact or workshop.');
+    }
+    const targetConnection = options.targetConnectionId
+        ? listCanonicalLocalityConnections(current).find(({ connection }) => connection.id === options.targetConnectionId)
+        : null;
+    if (options.targetConnectionId && (!targetConnection || !hasSightedConnection(state, targetConnection.connection.id))) {
+        return fail('locality.search-target-unknown', 'You need to have seen that district entrance before looking for it again.');
+    }
+    if (options.targetPoiId && options.targetConnectionId) {
+        return fail('locality.search-target-ambiguous', 'Choose one place or district entrance to look for.');
+    }
+    const candidates = createExplorationCandidates(state, current);
+    if (!target && !targetConnection && !candidates.length) {
+        return ok('locality.exploration-exhausted', 'You know your way around this district. Choose a place or route from Known Places.', {
+            outcome: 'exhausted', secondsAdvanced: 0,
+        });
     }
     const seconds = Math.max(1, Math.floor(Number(options.durationSeconds) || DEFAULT_LOCALITY_EXPLORE_SECONDS));
     const beforeWorldSeconds = ensureWorldTimeState(state).totalSeconds;
@@ -150,17 +177,16 @@ export function exploreLocality(state, options = {}) {
 
     recordPlaceExposure(state, current.id, { points: 1, learnedName: true });
     const sequence = nextExplorationSequence(state);
-    const candidates = createExplorationCandidates(state, current);
-    // A named, acquired lead can be followed deliberately. The search still consumes
-    // normal locality time, is interruptible, and only exposes the entrance/contact.
-    // General exploration retains its existing weighted discovery behavior.
+    // Deliberate re-finding spends normal, interruptible exploration time; it never
+    // enters the venue or crosses a district. General exploration now always
+    // advances some still-unfamiliar candidate rather than rolling an empty event.
     const chosen = target
         ? { kind: 'poi', poi: target }
-        : chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
+        : targetConnection ? { kind: 'connection', ...targetConnection }
+            : chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
 
     state.activePoiId = null;
-    if (!chosen || chosen.kind === 'ambient') {
-        clearCurrentLocalAnchor(state);
+    if (!chosen) {
         const event = emitSemanticEvent(state, 'locality.explored', {
             placeId: current.id,
             outcome: 'ambient',
@@ -168,7 +194,7 @@ export function exploreLocality(state, options = {}) {
             beforeWorldSeconds,
             afterWorldSeconds: ensureWorldTimeState(state).totalSeconds,
         }, { source: 'localityEngine' });
-        return ok('locality.explored', 'You spend time working through the local streets and foot traffic, but nothing new resolves into a reliable landmark or entrance this time.', {
+        return ok('locality.explored', 'You pause in the local streets. Use Known Places to choose your next destination.', {
             outcome: 'ambient',
             secondsAdvanced: seconds,
             eventId: event.id,
@@ -490,7 +516,6 @@ function createExplorationCandidates(state, current) {
         const guidance = getGuidanceWeightBonus(state, 'connection', connection.id);
         candidates.push({ kind: 'connection', connection, destination, weight: stateWeight + guidance });
     }
-    candidates.push({ kind: 'ambient', weight: 2 });
     return candidates;
 }
 
@@ -513,7 +538,9 @@ function revealConnection(state, current, connection, destination, source, detai
         afterWorldSeconds: ensureWorldTimeState(state).totalSeconds,
     }, { source: 'localityEngine' });
     return ok(source === 'explore' ? 'locality.explored' : 'locality.observed',
-        `You come upon a clear way into ${destination.name}. The entrance is before you; crossing it is still your choice.`,
+        before === KNOWLEDGE_STATES.UNKNOWN || before === KNOWLEDGE_STATES.REFERENCED
+            ? `You find a way to ${destination.name}. You can cross from here.`
+            : `You find your way back to the crossing for ${destination.name}.`,
         {
             outcome: 'connection',
             targetId: connection.id,
@@ -588,12 +615,12 @@ function normalizeRoll(value) {
 
 function describePoiExplorationResult(label, before, after) {
     if (after === KNOWLEDGE_STATES.FAMILIAR) {
-        return `You work through the streets until ${label} falls into place against routes and landmarks you now remember reliably. You can find it directly from this locality in the future.`;
+        return `You now know the way to ${label}. You can return directly.`;
     }
     if (before === KNOWLEDGE_STATES.UNKNOWN || before === KNOWLEDGE_STATES.REFERENCED) {
-        return `You work your way through the locality and come upon ${label}. It is before you now; you still choose whether to approach or enter.`;
+        return `You find ${label}.`;
     }
-    return `Your wandering brings you back to ${label}. The surrounding turns and landmarks are becoming easier to recognize.`;
+    return `You find ${label} again. The route is becoming familiar.`;
 }
 
 function decoratePoiAvailability(state, poi) {
@@ -618,6 +645,9 @@ function decoratePoiAvailability(state, poi) {
         present: state.activePoiId === poi.id,
         atEntrance: getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id && state.activePoiId !== poi.id,
         requiresEntry: requiresPoiEntryTransition(poi),
+        navigationState: state.activePoiId === poi.id ? 'present'
+            : getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id && getCurrentLocalAnchor(state)?.placeId === state.currentPlaceId ? 'sighted'
+                : canDirectlyNavigateToPoi(state, poi.id) ? 'familiar' : 'remembered',
         availability,
     });
 }

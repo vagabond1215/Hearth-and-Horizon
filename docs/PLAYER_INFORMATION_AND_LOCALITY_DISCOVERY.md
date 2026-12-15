@@ -713,3 +713,10 @@ This contract does not authorize:
 - a second simulation clock.
 
 The goal is a world that must be **learned**, not a database that is displayed.
+
+
+## R4 remembered navigation repair (Data96 / State23)
+
+World now projects all previously sighted/recognized local POIs and district crossings (never unknown or merely referred). Remembered nonfamiliar entries expose Find again, timed 120s via existing interruptible explore authority; connector target must be already sighted and valid here, POI leads preserve existing targeted Journal behavior. No crossing/entry/service until separate normal action; familiar direct routes retain existing guards. While engaged/inside, remembered options stay visible but external travel actions are unavailable until Leave. Context reserves Leave/Known Places, prioritizes the immediate anchor, and allows Look from a sighted entrance. No-op Look preserves anchor and costs no time. Generic Explore selects only meaningful nonfamiliar candidates with existing deterministic weighted roll, no empty ambient result; when exhausted, no time/event/sequence advance and generic Explore hidden. Shorter discovery feedback, no person/venue semantic changes. No new persistent state, authored data or migration; State23/Data96 unchanged. System revisions localityNavigation0.5.2 and playerInformation0.3.3.
+
+The memory projection is not omniscient and does not grant direct navigation. The World/Codex actions distinguish remembered, reached and familiar routes. General exploration currently has no implemented meaningful ambient event pool; remove the empty ambient roll rather than simulate empty activity. Ambient events may return when authored and meaningful, without replacing remembered choices. See [human observation and repair evidence](R2_HUMAN_LOCALITY_OBSERVATION.md). Exact hosted validation pending.

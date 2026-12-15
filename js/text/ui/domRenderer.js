@@ -648,18 +648,18 @@ function partyActionButton(action) {
 function renderWorldView(model) {
     const information = model.information;
     const destinations = information?.local?.destinations?.length
-        ? information.local.destinations.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatDuration(entry.travelSeconds))}</small></div>${informationActionButton(entry.action)}</article>`).join('')
-        : '<p class="empty-note">No named district crossing is available here.</p>';
+        ? information.local.destinations.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.navigationState === 'remembered' ? 'Remembered · find again (2 min)' : entry.navigationState === 'sighted' ? 'Crossing reached' : 'Familiar route')} · ${escapeHtml(formatDuration(entry.travelSeconds))}</small></div>${informationActionButton(entry.action)}</article>`).join('')
+        : '<p class="empty-note">No district crossings discovered yet. Look Around or Explore to find a way onward.</p>';
     const points = information?.local?.points?.length
-        ? information.local.points.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p>${informationActionButton(entry.action)}</article>`).join('')
-        : '<p class="empty-note">No named local service or contact is available here.</p>';
+        ? information.local.points.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}${entry.navigationState === 'remembered' ? ' · Remembered · find again (2 min)' : entry.navigationState === 'present' ? ' · Here now' : entry.navigationState === 'sighted' ? ' · Nearby' : ' · Familiar'}</small></div><p>${escapeHtml(entry.notes)}</p>${informationActionButton(entry.action)}</article>`).join('')
+        : '<p class="empty-note">No local places discovered yet. Look Around or Explore.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
         : '<p class="empty-note">No acquired maps are recorded yet.</p>';
     return `
         <section class="panel primary-view world-view compact-view" aria-label="World">
             ${model.map ? renderMinimap(model.map) : ''}
-            ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>reachable now</small></div><div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>usable here</small></div><div class="nearby-list">${points}</div></section>` : ''}
+            ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>known crossings</small></div>${information.local.inside ? '<p class="empty-note">Leave the current place before setting out.</p>' : !information.local.canExplore ? '<p class="empty-note">You know your way around this district. Choose a known destination.</p>' : '<p class="empty-note">Find again takes 2 minutes to return to a remembered entrance. Crossing or entering is a separate action.</p>'}<div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>known locations</small></div><div class="nearby-list">${points}</div></section>` : ''}
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Your maps</h2><small>acquired</small></div><div class="nearby-list">${maps}</div></section>
         </section>
     `;

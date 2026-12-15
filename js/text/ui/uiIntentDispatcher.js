@@ -125,7 +125,7 @@ export function dispatchUiIntent(request = {}) {
         case 'creator.confirm': return confirmCreator(context);
         case 'creator.begin': return beginCreatedCharacter(context);
         case 'locality.look': return recordLocalityResult(context, lookAroundLocality(context.state));
-        case 'locality.explore': return recordLocalityResult(context, exploreLocality(context.state));
+        case 'locality.explore': return recordLocalityResult(context, exploreLocality(context.state, { targetPoiId: context.payload.targetPoiId, targetConnectionId: context.payload.targetConnectionId }));
         case 'locality.move': return recordLocalityResult(context, moveWithinLocality(context.state, context.payload.destinationId));
         case 'locality.poi.visit': return recordLocalityResult(context, visitLocalityPoi(context.state, context.payload.poiId));
         case 'locality.poi.enter': return recordLocalityResult(context, enterLocalityPoi(context.state, context.payload.poiId));

@@ -6,6 +6,9 @@ import { getPoisForPlace } from '../js/text/data/pointsOfInterest.js';
 import { createNewGameState } from '../js/text/gameState.js';
 import {
     exploreLocality,
+    getLocalityDiscoveryOptions,
+    enterLocalityPoi,
+    leaveLocalityPoi,
     getNavigationMode,
     listLocalityDestinations,
     listLocalityPoints,
@@ -17,7 +20,10 @@ import {
 import {
     recordConnectorExposure,
     recordPoiExposure,
+    getConnectorKnowledge,
+    getPoiKnowledge,
 } from '../js/text/systems/localKnowledgeEngine.js';
+import { createPlayerInformationModel } from '../js/text/systems/playerInformationEngine.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { listSemanticEvents } from '../js/text/systems/semanticEventEngine.js';
 
@@ -126,4 +132,79 @@ test('Brasshaven and Mistmere remain locality-mode places without omniscient adj
     assert.deepEqual(listLocalityDestinations(brass), []);
     assert.equal(getNavigationMode(mist), 'locality');
     assert.deepEqual(listLocalityDestinations(mist), []);
+});
+
+
+test('remembered district and contact remain visible without granting direct movement', () => {
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds: 100 });
+    const route = getConnectionsFrom(state.currentPlaceId).find(entry => entry.to === 'brasshaven-foundry-hall');
+    const guild = getPoisForPlace(state.currentPlaceId).find(entry => entry.name === 'Selka Aurum');
+    assert.ok(route && guild);
+    assert.equal(exploreLocality(state, { targetConnectionId: route.id }).code, 'locality.search-target-unknown');
+    assert.equal(exploreLocality(state, { targetPoiId: guild.id }).code, 'locality.search-target-unknown');
+    assert.equal(state.worldTime.totalSeconds, 100);
+    recordConnectorExposure(state, route, { points: 1, learnedDestinationName: true });
+    recordPoiExposure(state, guild, { points: 1 });
+    state.localKnowledge.currentAnchor = { type: 'poi', id: guild.id, placeId: state.currentPlaceId };
+    let info = createPlayerInformationModel(state).local;
+    const remembered = info.destinations.find(entry => entry.id === route.to);
+    assert.equal(remembered.navigationState, 'remembered');
+    assert.equal(remembered.action.intent, 'locality.explore');
+    assert.deepEqual(remembered.action.payload, { targetConnectionId: route.id });
+    assert.equal(moveWithinLocality(state, route.to).ok, false);
+    assert.equal(info.points.find(entry => entry.id === guild.id).name, 'a guild office');
+    assert.equal(enterLocalityPoi(state, guild.id).ok, true);
+    assert.equal(createPlayerInformationModel(state).local.destinations.find(entry => entry.id === route.to).action, null);
+    assert.equal(exploreLocality(state, { targetConnectionId: route.id }).code, 'locality.inside-poi');
+    assert.equal(leaveLocalityPoi(state).ok, true);
+    const before = state.worldTime.totalSeconds;
+    const result = exploreLocality(state, remembered.action.payload);
+    assert.equal(result.ok, true);
+    assert.equal(result.data.destinationId, route.to);
+    assert.equal(state.worldTime.totalSeconds, before + 120);
+    assert.equal(state.currentPlaceId, route.from);
+    assert.equal(state.activePoiId, null);
+    assert.equal(getConnectorKnowledge(state, route.id).familiarityPoints, 2);
+    info = createPlayerInformationModel(state).local;
+    assert.equal(info.destinations.find(entry => entry.id === route.to).action.intent, 'locality.move');
+    const contact = info.points.find(entry => entry.id === guild.id);
+    assert.equal(contact.navigationState, 'remembered');
+    assert.equal(contact.action.intent, 'locality.explore');
+    assert.equal(contact.name, 'a guild office');
+    assert.equal(visitLocalityPoi(state, guild.id).ok, false);
+    assert.equal(exploreLocality(state, contact.action.payload).ok, true);
+    assert.equal(state.activePoiId, null);
+    assert.equal(getPoiKnowledge(state, guild.id).learnedName, false);
+    assert.equal(exploreLocality(state, remembered.action.payload).ok, true);
+    assert.equal(moveWithinLocality(state, route.to).ok, true);
+    assert.equal(state.currentPlaceId, route.to);
+    assert.equal(state.worldTime.totalSeconds, before + 360 + route.travelSeconds);
+});
+
+test('no-op Look preserves last sighting, Explore always progresses or stops without time cost', () => {
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds: 100 });
+    for (let i = 0; i < 100 && getLocalityDiscoveryOptions(state).canLook; i++) assert.equal(lookAroundLocality(state).ok, true);
+    assert.equal(getLocalityDiscoveryOptions(state).canLook, false);
+    const anchor = structuredClone(state.localKnowledge.currentAnchor);
+    const before = state.worldTime.totalSeconds;
+    assert.equal(lookAroundLocality(state).data.targetId, null);
+    assert.deepEqual(state.localKnowledge.currentAnchor, anchor);
+    assert.equal(state.worldTime.totalSeconds, before);
+    assert.equal(exploreLocality(state, { rng: () => 0.999999 }).data.outcome === 'ambient', false);
+    for (let i = 0; i < 200 && getLocalityDiscoveryOptions(state).canExplore; i++) {
+        const result = exploreLocality(state, { rng: () => 0.999999, durationSeconds: 1 });
+        assert.ok(result.ok);
+        assert.ok(['poi', 'connection'].includes(result.data.outcome));
+    }
+    assert.equal(getLocalityDiscoveryOptions(state).canExplore, false);
+    const last = structuredClone(state.localKnowledge.currentAnchor);
+    const time = state.worldTime.totalSeconds;
+    const sequence = state.localKnowledge.explorationSequence;
+    assert.equal(exploreLocality(state).data.outcome, 'exhausted');
+    assert.deepEqual(state.localKnowledge.currentAnchor, last);
+    assert.equal(state.worldTime.totalSeconds, time);
+    assert.equal(state.localKnowledge.explorationSequence, sequence);
+    const model = createGameViewModel(state);
+    assert.equal(model.contextualActions.some(action => action.intent === 'locality.explore'), false);
+    assert.ok(model.contextualActions.some(action => action.label === 'Known Places'));
 });
