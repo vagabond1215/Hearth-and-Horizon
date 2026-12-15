@@ -338,7 +338,9 @@ test('learned district network survives crossing and does not infer unseen direc
     assert.equal(view.information.local.points.some(p=>p.id===guild.id),false);
     const html=renderGameScreen(view,{screen:'game',activeView:'world'});
     const network=html.match(/<section class="opportunity-group locality-network">[\s\S]*?<\/section>/)?.[0] ?? '';
-    assert.ok(network.includes('data-network-edge="'+reverse.id+'"'));
+    // Serialized attributes encode the canonical directed connector separator.
+    const encodedReverseId = reverse.id.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;').replaceAll('`', '&#096;');
+    assert.ok(network.includes('data-network-edge="'+encodedReverseId+'"'));
     assert.ok(network.includes('href="#local-network-'+market+'"'));
     assert.ok(network.includes('id="local-network-'+market+'"'));
     assert.match(network,/a guild office/);
