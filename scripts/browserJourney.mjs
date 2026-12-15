@@ -204,7 +204,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             async function cross(name) {
                 await findCard(() => route(name), name);
                 const button = routeButton(name);
-                if (/^Find again/.test(await button.innerText())) {
+                if (/^Retrace your steps toward /.test(await button.innerText())) {
                     const before = await place();
                     await click(button);
                     if (await place() !== before) throw new Error('Re-find crossed district without separate action');
@@ -225,14 +225,14 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('visit guild without losing routes', async () => {
                 const button = guild().locator('[data-information-action]');
                 // If the last discovery was the district crossing, re-find the guild.
-                if (/^Find again/.test(await button.innerText())) await click(button);
+                if (/^Retrace your steps toward /.test(await button.innerText())) await click(button);
                 if (/^(Approach|Go to)/.test(await button.innerText())) await click(button);
                 if (!/^Enter ·/.test(await button.innerText())) throw new Error('Guild entrance unavailable');
                 await click(button);
                 if (await context().getByRole('button', { name: 'Leave', exact: true }).count() !== 1) throw new Error('Guild has no leave action');
                 if (await route(foundry).count() !== 1 || await routeButton(foundry).count()) throw new Error('Inside guild route should be remembered but crossing blocked');
                 await click(context().getByRole('button', { name: 'Leave', exact: true }));
-                if (await routeButton(foundry).count() !== 1 || !/^Find again ·/.test(await routeButton(foundry).innerText())) throw new Error('Remembered Foundry crossing not recoverable after leaving guild');
+                if (await routeButton(foundry).count() !== 1 || !/^Retrace your steps toward /.test(await routeButton(foundry).innerText())) throw new Error('Remembered Foundry crossing not recoverable after leaving guild');
             });
             await stage('return to remembered district and reopen', async () => {
                 const before = await page.locator('.time-status').innerText();
