@@ -7,9 +7,16 @@ const GUILD_NAMES = Object.freeze({
     weaving: 'weavers’ guild', alchemy: 'alchemists’ guild',
 });
 const indefinite = name => /^(a |an |the )/i.test(name ?? '');
+// These authored landmark POIs represent named resident keepers, even when
+// the keeper has no recurring schedule. Do not infer personhood from a name.
+const LANDMARK_CONTACTS = new Set([
+    'poi-tideglass-smokehouse', 'poi-cinderwell-shade-hearth',
+    'poi-lantern-sump-hearth', 'poi-oldbough-common-hearth',
+    'poi-headwater-common-hearth', 'poi-cairnward-hearth', 'poi-ironspine-common-hearth',
+]);
 export function isSceneryPoint(poi) {
     return ['routeExit', 'travelMarker'].includes(poi?.type) ||
-        (poi?.type === 'landmark' && !poi.availability?.npcId);
+        (poi?.type === 'landmark' && !poi.availability?.npcId && !LANDMARK_CONTACTS.has(poi.id));
 }
 export function localityVenueName(poi) {
     const name = poi.name;
