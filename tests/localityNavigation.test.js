@@ -6,6 +6,7 @@ import { getPoisForPlace } from '../js/text/data/pointsOfInterest.js';
 import { createNewGameState } from '../js/text/gameState.js';
 import {
     exploreLocality,
+    createLearnedLocalityGraph,
     getLocalityDiscoveryOptions,
     enterLocalityPoi,
     leaveLocalityPoi,
@@ -296,4 +297,50 @@ test('an inanimate gate is examined rather than greeted or automatically crossed
     assert.match(result.message,/Deepvein Mine Gate/);
     assert.equal(state.currentPlaceId,route.to);
     assert.equal(getPoiKnowledge(state,gate.id).interactionCount,0);
+});
+
+test('learned district network survives crossing and does not infer unseen directions or remote services', () => {
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds:100 });
+    const market = state.currentPlaceId;
+    const foundry = 'brasshaven-foundry-hall';
+    const delvers = 'brasshaven-delvers-ward';
+    const quay = 'brasshaven-iron-quay';
+    const route = getConnectionsFrom(market).find(c => c.to === foundry);
+    const second = getConnectionsFrom(market).find(c => c.to === delvers);
+    const reverse = getConnectionsFrom(foundry).find(c => c.to === market);
+    const guild = getPoisForPlace(market).find(p => p.name === 'Selka Aurum');
+    const graph = () => createLearnedLocalityGraph(state);
+    assert.deepEqual(graph().nodes.map(n => n.id), [market]);
+    assert.deepEqual(graph().edges, []);
+    recordConnectorExposure(state, route);
+    recordConnectorExposure(state, second, { grantFamiliarity:true });
+    recordPoiExposure(state, guild);
+    const before = JSON.stringify(state);
+    let model = graph();
+    assert.deepEqual(new Set(model.nodes.map(n=>n.id)), new Set([market,foundry,delvers]));
+    assert.equal(model.edges.length,2);
+    assert.equal(model.edges.find(e=>e.id===route.id).familiar,false);
+    assert.equal(model.edges.find(e=>e.id===second.id).familiar,true);
+    assert.equal(model.edges.some(e=>e.id===reverse.id),false);
+    assert.equal(model.nodes.some(n=>n.id===quay),false);
+    assert.equal(model.nodes.find(n=>n.id===market).points.find(p=>p.id===guild.id).name,'a guild office');
+    assert.equal(JSON.stringify(state),before);
+    assert.equal(moveWithinLocality(state,foundry).ok,false);
+    state.localKnowledge.currentAnchor={type:'connection',id:route.id,placeId:market};
+    assert.equal(moveWithinLocality(state,foundry).ok,true);
+    model=graph();
+    assert.equal(model.currentId,foundry);
+    assert.equal(model.nodes.find(n=>n.id===market).current,false);
+    assert.ok(model.nodes.some(n=>n.id===delvers));
+    assert.equal(model.edges.find(e=>e.id===reverse.id).familiar,false);
+    assert.equal(model.nodes.find(n=>n.id===market).points.find(p=>p.id===guild.id).name,'a guild office');
+    const view=createGameViewModel(state);
+    assert.equal(view.information.local.points.some(p=>p.id===guild.id),false);
+    const html=renderGameScreen(view,{screen:'game',activeView:'world'});
+    const network=html.match(/<section class="opportunity-group locality-network">[\s\S]*?<\/section>/)?.[0] ?? '';
+    assert.ok(network.includes('data-network-edge="'+reverse.id+'"'));
+    assert.ok(network.includes('href="#local-network-'+market+'"'));
+    assert.ok(network.includes('id="local-network-'+market+'"'));
+    assert.match(network,/a guild office/);
+    assert.doesNotMatch(network,/Selka Aurum|Iron Quay|data-information-action|data-context-action/);
 });
