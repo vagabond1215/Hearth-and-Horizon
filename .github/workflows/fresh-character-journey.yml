@@ -16,7 +16,9 @@ concurrency:
 jobs:
   journey:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    # The ordinary journey includes real 5s/10s locality activities; do not
+    # bypass those timers in the browser or truncate later regression lanes.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
