@@ -6,7 +6,7 @@ import { listAbilityAvailability } from './abilityEngine.js';
 import { listKnownCapabilities } from './capabilityEngine.js';
 import { inferEquipmentSlot, validateEquipmentEligibility } from './equipmentEngine.js';
 import { getContainerCapacity, isContainerAccessible } from './inventoryEngine.js';
-import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints } from './localityEngine.js';
+import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints, createLearnedLocalityGraph } from './localityEngine.js';
 import { getDiscoveredPoisForPlace } from './poiEngine.js';
 import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, localityInteractionLabel } from './localityNarrative.js';
 import { listEffectiveSkillsForCurrentJob } from './skillProgressionEngine.js';
@@ -263,7 +263,7 @@ function createLocalModel(state) {
         }),
     }));
 
-    return Object.freeze({ mode: 'locality', inside, ...getLocalityDiscoveryOptions(state), points: Object.freeze(points), destinations: Object.freeze(destinations) });
+    return Object.freeze({ mode: 'locality', inside, ...getLocalityDiscoveryOptions(state), points: Object.freeze(points), destinations: Object.freeze(destinations), graph: createLearnedLocalityGraph(state) });
 }
 
 function buildSearchEntries(model) {
