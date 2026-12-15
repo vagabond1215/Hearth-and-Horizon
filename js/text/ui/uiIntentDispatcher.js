@@ -44,9 +44,9 @@ import {
 import { moveInDirection, stopTravel } from '../systems/navigationEngine.js';
 import {
     enterLocalityPoi,
-    exploreLocality,
+    startPacedLocalitySearch,
+    getPendingLocalitySearch,
     leaveLocalityPoi,
-    lookAroundLocality,
     moveWithinLocality,
     performLocalityPoiAction,
     visitLocalityPoi,
@@ -83,6 +83,11 @@ const DST_MODES = Object.freeze(['auto', 'on', 'off']);
 
 export function dispatchUiIntent(request = {}) {
     const context = createDispatchContext(request);
+    if (context.uiState?.screen === 'game' && getPendingLocalitySearch(context.state) &&
+        !/^(ui\.|settings\.)/.test(context.intent) &&
+        !(context.intent === 'command.route' && /^\/?save$/i.test(String(context.payload.command ?? '').trim()))) {
+        return fail(context, 'You are still searching the surrounding streets.');
+    }
     switch (context.intent) {
         case 'ui.menu.open': return openTopMenu(context);
         case 'ui.modal.close': return closeModal(context);
@@ -124,8 +129,8 @@ export function dispatchUiIntent(request = {}) {
         case 'creator.cancel': return cancelCreator(context);
         case 'creator.confirm': return confirmCreator(context);
         case 'creator.begin': return beginCreatedCharacter(context);
-        case 'locality.look': return recordLocalityResult(context, lookAroundLocality(context.state));
-        case 'locality.explore': return recordLocalityResult(context, exploreLocality(context.state, { targetPoiId: context.payload.targetPoiId, targetConnectionId: context.payload.targetConnectionId }));
+        case 'locality.look': return recordLocalityResult(context, startPacedLocalitySearch(context.state, 'look', { nowMs: context.services.nowMs?.() ?? Date.now() }));
+        case 'locality.explore': return recordLocalityResult(context, startPacedLocalitySearch(context.state, 'explore', { targetPoiId: context.payload.targetPoiId, targetConnectionId: context.payload.targetConnectionId, nowMs: context.services.nowMs?.() ?? Date.now() }));
         case 'locality.move': return recordLocalityResult(context, moveWithinLocality(context.state, context.payload.destinationId));
         case 'locality.poi.visit': return recordLocalityResult(context, visitLocalityPoi(context.state, context.payload.poiId));
         case 'locality.poi.enter': return recordLocalityResult(context, enterLocalityPoi(context.state, context.payload.poiId));
