@@ -15,6 +15,8 @@ import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi
 import { SECONDS_PER_DAY } from '../js/text/systems/worldTimeEngine.js';
 import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/text/save.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
+import { createSettlementServiceBoard } from '../js/text/systems/settlementServiceBoardEngine.js';
+import { checkProductionRequirements } from '../js/text/systems/productionEngine.js';
 
 test('route profile is contextual, stable, bounded and independent of encounter draws', () => {
     assert.equal(getRouteMemoryProfile({type:'vendor'}, {crowded:true}), 'obscure');
@@ -133,4 +135,23 @@ test('actual account save and reopen retains route profile and prevents a second
         if (originalStorage === undefined) delete globalThis.localStorage;
         else globalThis.localStorage = originalStorage;
     }
+});
+
+
+test('discovered workshop remains listed after leaving the anchor, without remote production access', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const tannery = getPoisForPlace(state.currentPlaceId).find(p => p.id === 'poi-sandoria-s-faulpie');
+    const recipe = 'craft-elderwood-hide-binding';
+    const board = () => createSettlementServiceBoard(state);
+    assert.equal(board().workshops.some(row => row.poiId === tannery.id), false);
+    recordPoiExposure(state, tannery);
+    const workshop = board().workshops.find(row => row.poiId === tannery.id);
+    assert.ok(workshop);
+    assert.equal(workshop.action.intent, 'locality.explore');
+    assert.equal(workshop.action.payload.targetPoiId, tannery.id);
+    assert.equal(checkProductionRequirements(state, recipe).ok, false);
+    assert.equal(board().production.find(row => row.id === recipe).action.intent, 'locality.explore');
+    assert.equal(exploreTowardFixture(state, { targetPoiId: tannery.id }).data.targetId, tannery.id);
+    assert.equal(board().workshops.find(row => row.poiId === tannery.id).action.intent, 'locality.poi.enter');
+    assert.equal(checkProductionRequirements(state, recipe).ok, false);
 });
