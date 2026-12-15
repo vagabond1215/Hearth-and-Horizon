@@ -65,6 +65,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         const label = (await locator.innerText()).trim();
         report.journey.actions.push({ phase, label, before: await place() });
         await locator.click();
+        // Real browser pacing is part of the ordinary action, not a test bypass.
+        if (await page.locator('[data-locality-search]').count()) {
+            await page.locator('[data-locality-search]').first().waitFor({ state: 'detached', timeout: 15000 });
+        }
         await observe('after ' + label);
     }
     async function view(label) {
