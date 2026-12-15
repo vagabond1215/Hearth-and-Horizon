@@ -30,7 +30,7 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -215,6 +215,24 @@ try {
             await page.locator('[data-journal-section="all"]').click();
             await nav.getByRole('button', { name: 'Scene', exact: true }).click();
             await shot('05-adaptive-scene');
+        });
+    }
+    if (!journey) {
+        await checkpoint('paced locality search', async () => {
+            const contextActions = page.getByRole('region', { name: 'Context actions' });
+            const look = contextActions.getByRole('button', { name: 'Look Around', exact: true });
+            const before = await page.locator('.time-status').innerText();
+            await look.click();
+            const pending = page.locator('[data-locality-search]').first();
+            await visible(pending);
+            assert.equal(await page.locator('.time-status').innerText(), before);
+            assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'activity');
+            assert.equal(await page.getByRole('button', { name: /^Finish · Looking around$/ }).count(), 0);
+            assert.equal(await page.locator('[data-context-action]:not([disabled])').count(), 0);
+            await shot('05-paced-locality-search');
+            await pending.waitFor({ state: 'detached', timeout: 15000 });
+            assert.notEqual(await page.locator('.time-status').innerText(), before);
+            assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'settlement');
         });
     }
     if (journey) {
