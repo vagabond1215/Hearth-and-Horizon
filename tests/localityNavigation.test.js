@@ -275,3 +275,25 @@ test('public district crossings use a narrative action without changing the cros
     assert.equal(action.payload.destinationId, route.to);
     assert.equal(state.currentPlaceId, route.from);
 });
+
+test('an inanimate gate is examined rather than greeted or automatically crossed', () => {
+    const state = createNewGameState({ nationId:'brasshaven' });
+    const route = getConnectionsFrom(state.currentPlaceId).find(c => c.to === 'brasshaven-delvers-ward');
+    recordConnectorExposure(state, route, { grantFamiliarity:true });
+    assert.equal(moveWithinLocality(state, route.to).ok,true);
+    const gate = getPoisForPlace(state.currentPlaceId).find(p => p.id === 'poi-bastok-mines-zeruhn-gate');
+    assert.ok(gate);
+    recordPoiExposure(state, gate);
+    state.localKnowledge.currentAnchor = { type:'poi', id:gate.id, placeId:state.currentPlaceId };
+    assert.equal(visitLocalityPoi(state, gate.id).ok,true);
+    const model = createGameViewModel(state);
+    assert.equal(model.contextualActions.some(a => a.payload?.action === 'talk'),false);
+    assert.ok(model.contextualActions.some(a => a.payload?.action === 'inspect' && a.label.startsWith('Examine ')));
+    const known = model.information.local.points.find(p => p.id === gate.id);
+    assert.equal(known.action.payload.action,'inspect');
+    const result = performLocalityPoiAction(state,gate.id,'inspect');
+    assert.equal(result.ok,true);
+    assert.match(result.message,/Deepvein Mine Gate/);
+    assert.equal(state.currentPlaceId,route.to);
+    assert.equal(getPoiKnowledge(state,gate.id).interactionCount,0);
+});
