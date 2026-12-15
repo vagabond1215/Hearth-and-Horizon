@@ -31,9 +31,11 @@ import { startGatheringWork } from '../systems/gatheringWorkEngine.js';
 import { trainCapabilityAtPoi } from '../systems/trainingServiceEngine.js';
 import {
     enterLocalityPoi,
-    exploreLocality,
+    startPacedLocalitySearch,
+    completePacedLocalitySearch,
+    getPendingLocalitySearch,
+    getLocalitySearchProgress,
     leaveLocalityPoi,
-    lookAroundLocality,
     moveWithinLocality,
     performLocalityPoiAction,
     visitLocalityPoi,
@@ -139,6 +141,14 @@ export function createDomApp({ host }) {
 
     function dispatch(intent, payload = {}, options = {}) {
         let result;
+        if (getPendingLocalitySearch(state) && uiState.screen === 'game' &&
+            !/^(ui\.|settings\.)/.test(intent) &&
+            !(intent === 'command.route' && /^\/?save$/i.test(String(payload.command ?? '').trim()))) {
+            result = { ok: false, code: 'locality.search-active', message: 'You are still searching the surrounding streets.' };
+            recordGameplayFeedback(result);
+            if (options.render !== false) render();
+            return result;
+        }
         if (intent === 'ui.view.open') {
             const view = setActiveView(uiState, payload.view);
             result = { ok: true, view };
@@ -167,10 +177,10 @@ export function createDomApp({ host }) {
             uiState.informationQuery = '';
             result = { ok: true };
         } else if (intent === 'locality.look') {
-            result = lookAroundLocality(state);
+            result = startPacedLocalitySearch(state, 'look', { nowMs: Date.now() });
             recordGameplayFeedback(result);
         } else if (intent === 'locality.explore') {
-            result = exploreLocality(state, { targetPoiId: payload.targetPoiId, targetConnectionId: payload.targetConnectionId });
+            result = startPacedLocalitySearch(state, 'explore', { targetPoiId: payload.targetPoiId, targetConnectionId: payload.targetConnectionId, nowMs: Date.now() });
             recordGameplayFeedback(result);
         } else if (intent === 'locality.move') {
             result = moveWithinLocality(state, payload.destinationId);
@@ -309,11 +319,15 @@ export function createDomApp({ host }) {
     }
 
     function render() {
+        uiState.localitySearchNowMs = Date.now();
         refreshSession();
         const model = uiState.screen === 'game' ? createGameViewModel(state, uiState) : null;
         host.innerHTML = renderDomApp({ state, uiState, session });
         host.dataset.screen = uiState.screen;
         host.dataset.navigationMode = model?.navigation?.mode ?? '';
+        if (getPendingLocalitySearch(state) && uiState.screen === 'game') {
+            for (const button of host.querySelectorAll('[data-context-action], [data-information-action], [data-opportunity-action], [data-service-action], [data-party-action], [data-move]')) button.disabled = true;
+        }
         if (uiState.screen === 'creator') {
             const nameInput = host.querySelector('#creator-name');
             if (nameInput && document.activeElement === host) nameInput.focus();
@@ -474,6 +488,23 @@ export function createDomApp({ host }) {
     window.addEventListener('keydown', handleKeyDown);
 
     const movementTimer = window.setInterval(() => {
+        if (uiState.screen === 'game' && getPendingLocalitySearch(state)) {
+            const nowMs = Date.now();
+            const progress = getLocalitySearchProgress(state, nowMs);
+            if (progress.remainingMs === 0 && !uiState.modal) {
+                const result = completePacedLocalitySearch(state, nowMs);
+                if (result) recordGameplayFeedback(result);
+                render();
+            } else {
+                // Reuse the existing app-owned interval; do not replace the DOM or steal focus.
+                for (const panel of host.querySelectorAll('[data-locality-search]')) {
+                    panel.querySelector('.activity-meter span')?.style.setProperty('--value', Math.round(progress.progress * 100) + '%');
+                    const countdown = panel.querySelector('small');
+                    if (countdown) countdown.textContent = Math.ceil(progress.remainingMs / 1000) + 's remaining';
+                }
+            }
+            return;
+        }
         if (uiState.modal || uiState.screen !== 'game' || !uiState.activeAutoRunDirection) return;
         if (createGameViewModel(state, uiState).navigation.mode !== 'exploration') return;
         const nowMs = Date.now();
