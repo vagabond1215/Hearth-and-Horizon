@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-2026-12-15. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415) successfully squash-merged into main at `cd0c77db99091290436d8a58f79e145401af054d`; verified actual main. Premerge evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`, followed only by documentation. This is a documentation-only successor to the merge. All new locality work is now on main; resume there, not on the old branch. Resolve current main/exact CI on restart.
+2026-12-15. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415) successfully squash-merged into main at `cd0c77db99091290436d8a58f79e145401af054d`; verified actual main. Premerge evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`, followed only by documentation. Post-merge repair runtime/test head `410f3cea5de13dba65ae18285dfff066535ed97f`; this is its documentation-only successor. All new locality work is now on main; resume there, not on the old branch. Resolve current main/exact CI on restart.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,7 +27,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - Draft 8da3326: Check49484071178 PASS1008/1008; R1 49484071312 PASS including real paced-search checkpoint. Actual save/reopen memory and pending-search tests, no-Finish/interrupt/one-resolution checks pass.
 - Narrative/graph runtime checkpoint c2c9306: R1 49552583271 PASS; Check49552583302 1011/1012 (one serialized HTML attribute assertion). Prior Mara Fell unscheduled lodge keeper regression fixed in 871104c; Q1 passes again.
 - Exact f046458: [Check49569619945](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49569619945), job152631283597: all steps PASS, 1012/1012 tests, audit/census/benchmark/sample PASS. Corrected assertion compares escaped canonical directional edge ID (arrow > encoded as &gt;); no runtime change or weakened knowledge guards. R1 49569620071 was running at inspection; prior identical runtime R1 passed. Documentation successor may cancel redundant PR runs.
-- Dedicated ordinary browser:locality/R2 on new runtime NOT verified. Existing workflow triggers on main or manual dispatch, not PR. Connector has no dispatch action; prior local checkout DNS blocked. Main integration is complete and enables hosted R2. At inspection of cd0c77d, R1 49570105084 was in progress; Check/R2 runs were not yet returned. No post-merge success claim. Inspect actual step outcomes, including runtime pacing and workflow budget, not just aggregate result. No E4/human acceptance.
+- Main 251c72e Check49570236608 PASS; R1 49570236712 PASS. R2 49570236765 job152633937525 cancelled at 12-minute budget: Brasshaven scripted journey PASS, locality discovery and guild visit PASS, return/reopen reached Foundry and retained network but SVG click FAIL (unpainted interior intercepts pointer); basic hare preparation PASS, first honest victory/skin NO YIELD retained, retry stopped at 47/48 HP after five rests; advanced Barkboar actual defeat diagnostic; Thornwall QA PASS; T2a natural trade stopped after retrace found Nessa but insufficient-coin lead hid approach; Brasshaven copper QA PASS; wire journey cancelled. Do not claim full R2 pass. 
+- Related repairs on main: c9c611c SVG node rectangle pointer-events=all (both maps); b900448 hide trade lead requires active merchant before affordability gate, allowing approach before sale, regression assertion 51cd0c3; b80a36c bounded ten ordinary rests with positive HP progress and 24 merchant approach/retrace attempts; 410f3ce hosted R2 timeout 12->25min to accommodate real pacing, no timer bypass. Exact head Check49609102660 pending, R1 49609102587 and R2 49609102666 in progress at inspection; documentation successor may supersede. No balance changes, no claim successor results. Local DNS checkout unavailable in prior runs.
 - Prior T2a wallet17+25=42 minus40=2; T2e wire0->16; Data96 cash and intro hunt evidence retained. Advanced Barkboar actual loss legitimate diagnostic. Historical evidence in Git history.
 
 ## Completed
@@ -42,14 +43,14 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Open blockers
 
-- Verify main integration and exact main Check/R1/R2. Dedicated locality journey must pass ordinary discovery/retrace, entry, separate crossing, save/reopen and map inspection. Check actual selectors and time budget with pacing; no QA grants or state injection to claim ordinary E3.
+- Verify exact successor main Check/R1/R2 after targeted repairs. Dedicated locality journey must pass ordinary discovery/retrace, entry, separate crossing, save/reopen and map inspection. Check actual selectors and time budget with pacing; no QA grants or state injection to claim ordinary E3.
 - Human retest and actual map layout/narrow viewport review outstanding. Private residence/knocking and authored individual difficulty/access refinements are not implemented. Wider wilderness narrative parity and remaining command/transport callers need targeted review.
 - Resolve persisted seed uniqueness/contract-version decision; do not add migration or delete saves silently. Bram's original save refusal cause remains unverified; keep distinct from validated new save/reopen behavior.
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
 
-Continue from current main (PR415 merged). Refresh exact main Check/R1/R2 and inspect hosted R2/locality outcomes and fix only actual related regressions; run the focused gate and record evidence. After this unit, update handoff and stop. Later work (not automatic authorization): human usability/map polish, authored difficulty/access, private entrances, save refusal feedback and seed/contract review.
+Continue from current main. Refresh exact successor Check/R1/R2 and inspect individual locality, basic hunt and natural trade outcomes; distinguish genuine combat/yield results from reachability defects. Fix only actual related regressions, run focused validation and record evidence. After this unit, update handoff and stop. Later work (not automatic authorization): human usability/map polish, authored difficulty/access, private entrances, save refusal feedback and seed/contract review.
 
 ## Continuity
 
