@@ -245,3 +245,33 @@ test('local schematic renders only discovered current-district connections and p
     assert.doesNotMatch(render(), /Remembered · find again/);
     assert.equal(moveWithinLocality(state, route.to).ok, false, 'map viewing does not grant travel');
 });
+
+test('Scene and World distinguish guild entry from the person and do not expose an unknown name', () => {
+    const state = createNewGameState({ nationId: 'brasshaven' });
+    const guild = getPoisForPlace(state.currentPlaceId).find(p => p.name === 'Selka Aurum');
+    recordPoiExposure(state, guild);
+    state.localKnowledge.currentAnchor = { type: 'poi', id: guild.id, placeId: state.currentPlaceId };
+    const view = () => createGameViewModel(state);
+    const world = () => view().information.local.points.find(p => p.id === guild.id);
+    const context = () => view().contextualActions.find(a => a.intent === 'locality.poi.enter');
+    assert.equal(context().label, 'Step inside the goldsmiths’ guild');
+    assert.equal(world().action.label, context().label);
+    assert.doesNotMatch(context().label, /Selka Aurum/);
+    assert.equal(context().payload.poiId, guild.id);
+    assert.equal(enterLocalityPoi(state, guild.id).ok, true);
+    assert.ok(view().contextualActions.some(a => a.payload?.action === 'talk' && /^Speak with /.test(a.label)));
+    assert.equal(performLocalityPoiAction(state, guild.id, 'inspect').ok, false);
+});
+
+test('public district crossings use a narrative action without changing the crossing intent', () => {
+    const state = createNewGameState();
+    const route = getConnectionsFrom(state.currentPlaceId).find(c => c.to === 'thornwall-crownward');
+    recordConnectorExposure(state, route);
+    state.localKnowledge.currentAnchor = { type:'connection', id:route.id, placeId:state.currentPlaceId };
+    const model = createGameViewModel(state);
+    const action = model.contextualActions.find(a => a.intent === 'locality.move');
+    assert.equal(action.label, 'Follow the way into Thornwall Crownward');
+    assert.equal(model.information.local.destinations.find(d => d.id === route.to).action.label, action.label);
+    assert.equal(action.payload.destinationId, route.to);
+    assert.equal(state.currentPlaceId, route.from);
+});
