@@ -262,7 +262,16 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== foundry) throw new Error('Did not reach Foundry Hall');
                 await saveAndReopen();
                 if (await place() !== foundry) throw new Error('District crossing did not persist');
-                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, retraceAttempts, retraceMisses, reopened: true, developerInterventions: 0 };
+                await view('World');
+                const network = world().locator('.locality-network');
+                const marketNode = network.locator('[data-network-node="brasshaven-market-ring"]');
+                if (await marketNode.count() !== 1 || await network.locator('[data-network-node="brasshaven-delvers-ward"]').count() !== 1) throw new Error('Learned network lost districts on crossing/reopen');
+                if (await network.locator('[data-network-edge="brasshaven-market-ring->brasshaven-foundry-hall"]').count() !== 1) throw new Error('Learned outgoing edge lost');
+                await marketNode.click();
+                if (await place() !== foundry) throw new Error('Map inspection performed movement');
+                if (await network.locator('#local-network-brasshaven-market-ring [data-information-action]').count()) throw new Error('Remote map offered direct service access');
+
+                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, retraceAttempts, retraceMisses, learnedNetworkAfterReopen: true, reopened: true, developerInterventions: 0 };
             });
             return;
         }
