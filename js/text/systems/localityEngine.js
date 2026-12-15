@@ -35,6 +35,7 @@ export { SETTLEMENT_LOCALITY_TYPES, isSettlementLocality } from './localityClass
 
 export const LOCALITY_NAVIGATION_VERSION = 3;
 export const DEFAULT_LOCALITY_EXPLORE_SECONDS = 120;
+export const DEFAULT_LOCALITY_LOOK_SECONDS = 30;
 
 export function getNavigationMode(state) {
     if (state?.activeBattle?.phase === 'active') return 'combat';
@@ -92,21 +93,21 @@ export function getLocalityDiscoveryOptions(state) {
     return { canLook, canExplore: createExplorationCandidates(state, current).length > 0 };
 }
 
-export function lookAroundLocality(state) {
+export function lookAroundLocality(state, options = {}) {
     const blocker = validateLocalityExplorationAction(state);
     if (blocker) return blocker;
 
     const current = getPlace(state.currentPlaceId);
-    const contextual = getPoisAtGrid(current.id, state.position)
-        .filter((poi) => !hasSightedPoi(state, poi.id));
-    const otherPois = getPoisForPlace(current.id)
-        .filter((poi) => !hasSightedPoi(state, poi.id))
-        .filter((poi) => !contextual.some((candidate) => candidate.id === poi.id))
-        .sort((a, b) => visibilityRank(a) - visibilityRank(b) || a.id.localeCompare(b.id));
-    const connection = listCanonicalLocalityConnections(current)
-        .find(({ connection: candidate }) => !hasSightedConnection(state, candidate.id));
-
-    const poi = contextual[0] ?? otherPois[0] ?? null;
+    const immediate = new Set(getPoisAtGrid(current.id, state.position).map(poi => poi.id));
+    const candidates = createExplorationCandidates(state, current)
+        .filter(candidate => candidate.kind === 'poi' ? !hasSightedPoi(state, candidate.poi.id) : !hasSightedConnection(state, candidate.connection.id))
+        .map(candidate => ({ ...candidate, weight: candidate.weight * (candidate.kind === 'poi' && immediate.has(candidate.poi.id) ? 6 : 1) }));
+    if (!candidates.length) return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to choose your next destination.', { targetType: null, targetId: null });
+    const advance = advanceSimulationUntilInterrupt(state, DEFAULT_LOCALITY_LOOK_SECONDS, { worldTimeOptions: { source: 'localityEngine' } });
+    if (advance.data?.interrupted) return fail('locality.look-interrupted', 'Your attention is drawn elsewhere.', { interrupt: advance.data.interrupt, secondsAdvanced: advance.data.secondsAdvanced });
+    const chosen = chooseWeighted(candidates, resolveExplorationRoll(state, nextExplorationSequence(state), options.rng));
+    const poi = chosen?.kind === 'poi' ? chosen.poi : null;
+    const connection = chosen?.kind === 'connection' ? chosen : null;
     if (poi) {
         const before = getPoiKnowledge(state, poi.id)?.knowledgeState ?? KNOWLEDGE_STATES.UNKNOWN;
         const knowledge = recordPoiExposure(state, poi, { points: 1 });
@@ -177,16 +178,20 @@ export function exploreLocality(state, options = {}) {
 
     recordPlaceExposure(state, current.id, { points: 1, learnedName: true });
     const sequence = nextExplorationSequence(state);
-    // Deliberate re-finding spends normal, interruptible exploration time; it never
-    // enters the venue or crosses a district. General exploration now always
-    // advances some still-unfamiliar candidate rather than rolling an empty event.
-    const chosen = target
-        ? { kind: 'poi', poi: target }
-        : targetConnection ? { kind: 'connection', ...targetConnection }
-            : chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
+    // Purposeful retracing biases encounter selection, never the memory roll.
+    const intendedId = target?.id ?? targetConnection?.connection.id;
+    const candidateId = candidate => candidate.kind === 'poi' ? candidate.poi.id : candidate.connection.id;
+    const pool = candidates.map(candidate => ({ ...candidate, weight: candidate.weight * (candidateId(candidate) === intendedId ? 4 : 1) }));
+    if (intendedId && !pool.some(candidate => candidateId(candidate) === intendedId)) {
+        pool.push(target ? { kind: 'poi', poi: target, weight: 24 } : { kind: 'connection', ...targetConnection, weight: 24 });
+    }
+    // Include a bounded no-find outcome. One selection gives either the intended
+    // destination, a lawful local alternative, or ordinary wandering.
+    const chosen = chooseWeighted([...pool, { kind: 'ambient', weight: 2 }], resolveExplorationRoll(state, sequence, options.rng));
 
     state.activePoiId = null;
-    if (!chosen) {
+    if (!chosen || chosen.kind === 'ambient') {
+        clearCurrentLocalAnchor(state);
         const event = emitSemanticEvent(state, 'locality.explored', {
             placeId: current.id,
             outcome: 'ambient',
@@ -194,7 +199,7 @@ export function exploreLocality(state, options = {}) {
             beforeWorldSeconds,
             afterWorldSeconds: ensureWorldTimeState(state).totalSeconds,
         }, { source: 'localityEngine' });
-        return ok('locality.explored', 'You pause in the local streets. Use Known Places to choose your next destination.', {
+        return ok('locality.explored', 'You wander the local streets, but nothing familiar catches your attention.', {
             outcome: 'ambient',
             secondsAdvanced: seconds,
             eventId: event.id,
@@ -204,7 +209,9 @@ export function exploreLocality(state, options = {}) {
     if (chosen.kind === 'poi') {
         const poi = chosen.poi;
         const before = getPoiKnowledge(state, poi.id)?.knowledgeState ?? KNOWLEDGE_STATES.UNKNOWN;
-        const knowledge = recordPoiExposure(state, poi, { points: 1 });
+        const positioned = setPositionAndDiscover(state, current.id, poi.coordinate);
+        if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
+        const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true, memoryRng: options.memoryRng });
         setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: current.id });
         const label = getPlayerFacingPoiName(state, poi);
         const event = emitSemanticEvent(state, 'locality.explored', {
@@ -254,7 +261,7 @@ export function visitLocalityPoi(state, poiId) {
     });
     if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
 
-    const knowledge = recordPoiExposure(state, poi, { points: 1 });
+    const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true });
     const requiresEntry = requiresPoiEntryTransition(poi);
     state.activePoiId = requiresEntry ? null : poi.id;
     setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: state.currentPlaceId });
@@ -288,10 +295,7 @@ export function enterLocalityPoi(state, poiId) {
     const poi = getPointOfInterest(poiId);
     if (!poi || poi.placeId !== state.currentPlaceId) return fail('locality.poi-missing', 'That point of interest is not in this locality.');
     if (!requiresPoiEntryTransition(poi)) {
-        if (getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id) {
-            state.activePoiId = poi.id;
-            return ok('locality.poi-entered', `You are already close enough to interact with ${getPlayerFacingPoiName(state, poi)}.`, { poiId: poi.id });
-        }
+        if (getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id) return visitLocalityPoi(state, poi.id);
         return fail('locality.poi-no-entry', 'That local point does not have a separate interior entrance.');
     }
     const anchor = getCurrentLocalAnchor(state);
@@ -318,7 +322,7 @@ export function enterLocalityPoi(state, poiId) {
         if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
     }
     state.activePoiId = poi.id;
-    const knowledge = recordPoiExposure(state, poi, { points: 1 });
+    const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true });
     const event = emitSemanticEvent(state, 'locality.poi-entered', {
         placeId: state.currentPlaceId,
         poiId: poi.id,
@@ -380,6 +384,7 @@ export function moveWithinLocality(state, destinationId) {
 
     const connectorKnowledge = recordConnectorExposure(state, canonical.connection, {
         points: 2,
+        qualifyingVisit: true,
         learnedDestinationName: true,
     });
     recordPlaceExposure(state, canonical.destination.id, { points: 1, learnedName: true });
