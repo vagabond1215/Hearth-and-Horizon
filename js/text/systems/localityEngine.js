@@ -30,12 +30,15 @@ import { performPoiAction, talkAtCurrentGrid } from './poiEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { advanceSimulationUntilInterrupt } from './simulationInterruptEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
+import { startTimedTask, listTimedTasks, findTimedTask, cancelTimedTask, releaseTimedTask } from './timedTaskEngine.js';
 
 export { SETTLEMENT_LOCALITY_TYPES, isSettlementLocality } from './localityClassificationEngine.js';
 
 export const LOCALITY_NAVIGATION_VERSION = 3;
 export const DEFAULT_LOCALITY_EXPLORE_SECONDS = 120;
 export const DEFAULT_LOCALITY_LOOK_SECONDS = 30;
+export const LOCALITY_SEARCH_PACING_MS = Object.freeze({ look: 5000, explore: 10000 });
+const SEARCH_KIND = 'locality.search';
 
 export function getNavigationMode(state) {
     if (state?.activeBattle?.phase === 'active') return 'combat';
@@ -94,6 +97,10 @@ export function getLocalityDiscoveryOptions(state) {
 }
 
 export function lookAroundLocality(state, options = {}) {
+    return resolveLocalityLook(state, options);
+}
+
+function resolveLocalityLook(state, options = {}, elapsed = null) {
     const blocker = validateLocalityExplorationAction(state);
     if (blocker) return blocker;
 
@@ -103,8 +110,8 @@ export function lookAroundLocality(state, options = {}) {
         .filter(candidate => candidate.kind === 'poi' ? !hasSightedPoi(state, candidate.poi.id) : !hasSightedConnection(state, candidate.connection.id))
         .map(candidate => ({ ...candidate, weight: candidate.weight * (candidate.kind === 'poi' && immediate.has(candidate.poi.id) ? 6 : 1) }));
     if (!candidates.length) return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to choose your next destination.', { targetType: null, targetId: null });
-    const advance = advanceSimulationUntilInterrupt(state, DEFAULT_LOCALITY_LOOK_SECONDS, { worldTimeOptions: { source: 'localityEngine' } });
-    if (advance.data?.interrupted) return fail('locality.look-interrupted', 'Your attention is drawn elsewhere.', { interrupt: advance.data.interrupt, secondsAdvanced: advance.data.secondsAdvanced });
+    const advance = elapsed ? null : advanceSimulationUntilInterrupt(state, DEFAULT_LOCALITY_LOOK_SECONDS, { worldTimeOptions: { source: 'localityEngine' } });
+    if (advance?.data?.interrupted) return fail('locality.look-interrupted', 'Your attention is drawn elsewhere.', { interrupt: advance.data.interrupt, secondsAdvanced: advance.data.secondsAdvanced });
     const chosen = chooseWeighted(candidates, resolveExplorationRoll(state, nextExplorationSequence(state), options.rng));
     const poi = chosen?.kind === 'poi' ? chosen.poi : null;
     const connection = chosen?.kind === 'connection' ? chosen : null;
@@ -141,6 +148,10 @@ export function lookAroundLocality(state, options = {}) {
 }
 
 export function exploreLocality(state, options = {}) {
+    return resolveLocalityExplore(state, options);
+}
+
+function resolveLocalityExplore(state, options = {}, elapsed = null) {
     const blocker = validateLocalityExplorationAction(state);
     if (blocker) return blocker;
 
@@ -165,11 +176,11 @@ export function exploreLocality(state, options = {}) {
         });
     }
     const seconds = Math.max(1, Math.floor(Number(options.durationSeconds) || DEFAULT_LOCALITY_EXPLORE_SECONDS));
-    const beforeWorldSeconds = ensureWorldTimeState(state).totalSeconds;
-    const advance = advanceSimulationUntilInterrupt(state, seconds, {
+    const beforeWorldSeconds = elapsed?.beforeWorldSeconds ?? ensureWorldTimeState(state).totalSeconds;
+    const advance = elapsed ? null : advanceSimulationUntilInterrupt(state, seconds, {
         worldTimeOptions: { source: 'localityEngine' },
     });
-    if (advance.data?.interrupted) {
+    if (advance?.data?.interrupted) {
         return fail('locality.explore-interrupted', `Your exploration is interrupted after ${advance.data.secondsAdvanced}s.`, {
             interrupt: advance.data.interrupt,
             secondsAdvanced: advance.data.secondsAdvanced,
@@ -238,6 +249,75 @@ export function exploreLocality(state, options = {}) {
         secondsAdvanced: seconds,
         beforeWorldSeconds,
     });
+}
+
+// The existing timed-task registry owns the pending action and fictional duration.
+// Wall time is only a player-input pacing gate; it never advances world time itself.
+export function getPendingLocalitySearch(state) {
+    if (!state?.tasks) return null;
+    return listTimedTasks(state).find(task => task.kind === SEARCH_KIND && task.status !== 'cancelled') ?? null;
+}
+
+export function getLocalitySearchProgress(state, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    if (!task) return null;
+    const total = task.data.readyAtMs - task.data.startedAtMs;
+    const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - nowMs));
+    return { taskId: task.id, label: task.label, remainingMs, progress: 1 - remainingMs / total };
+}
+
+export function startPacedLocalitySearch(state, mode, options = {}) {
+    if (getPendingLocalitySearch(state)) return fail('locality.search-active', 'You are already searching the surrounding streets.');
+    const blocker = validateLocalityExplorationAction(state);
+    if (blocker) return blocker;
+    if (!Object.hasOwn(LOCALITY_SEARCH_PACING_MS, mode)) return fail('locality.invalid-search', 'Choose how to search the locality.');
+    const nowMs = options.nowMs;
+    if (!Number.isSafeInteger(nowMs) || nowMs < 0) return fail('locality.invalid-clock', 'The exploration timer is unavailable.');
+    const current = getPlace(state.currentPlaceId);
+    const targetPoiId = mode === 'explore' ? options.targetPoiId ?? null : null;
+    const targetConnectionId = mode === 'explore' ? options.targetConnectionId ?? null : null;
+    if (targetPoiId && targetConnectionId) return fail('locality.search-target-ambiguous', 'Choose one place to look for.');
+    const poi = targetPoiId ? getPointOfInterest(targetPoiId) : null;
+    if (targetPoiId && (!poi || poi.placeId !== current.id || !getPoiKnowledge(state, poi.id))) return fail('locality.search-target-unknown', 'You need a local lead before searching for that place.');
+    const crossing = targetConnectionId ? listCanonicalLocalityConnections(current).find(({ connection }) => connection.id === targetConnectionId) : null;
+    if (targetConnectionId && (!crossing || !hasSightedConnection(state, targetConnectionId))) return fail('locality.search-target-unknown', 'You need to have seen that district entrance first.');
+    const discovery = getLocalityDiscoveryOptions(state);
+    if (mode === 'look' && !discovery.canLook) return ok('locality.observed', 'Nothing else catches your attention here.', { targetId: null });
+    if (mode === 'explore' && !targetPoiId && !targetConnectionId && !discovery.canExplore) return ok('locality.exploration-exhausted', 'You know your way around this district.', { outcome: 'exhausted' });
+    const label = mode === 'look' ? 'Looking around' : poi ? 'Searching for ' + getPlayerFacingPoiName(state, poi) : crossing ? 'Retracing the way toward ' + crossing.destination.name : 'Exploring the local streets';
+    const durationSeconds = mode === 'look' ? DEFAULT_LOCALITY_LOOK_SECONDS : DEFAULT_LOCALITY_EXPLORE_SECONDS;
+    const result = startTimedTask(state, { kind: SEARCH_KIND, channel: 'locality:character', label, durationSeconds,
+        data: { mode, placeId: current.id, targetPoiId, targetConnectionId, startedAtMs: nowMs, readyAtMs: nowMs + LOCALITY_SEARCH_PACING_MS[mode] } });
+    if (!result.ok) return result;
+    return ok('locality.search-started', label + '…', { taskId: result.data.task.id });
+}
+
+export function completePacedLocalitySearch(state, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    if (!task) return null;
+    if (!Number.isSafeInteger(nowMs) || nowMs < task.data.readyAtMs) return fail('locality.search-not-ready', 'You are still searching.');
+    const live = findTimedTask(state, task.id);
+    const abandon = () => {
+        if (live.status === 'active') cancelTimedTask(state, live.id);
+        releaseTimedTask(state, live.id);
+    };
+    if (state.currentPlaceId !== task.data.placeId || state.activePoiId || state.travel?.active || state.activeBattle?.phase === 'active') {
+        abandon();
+        return fail('locality.search-interrupted', 'Your search is interrupted.');
+    }
+    const beforeWorldSeconds = task.startedAtWorldSeconds;
+    const remaining = Math.max(0, task.completesAtWorldSeconds - ensureWorldTimeState(state).totalSeconds);
+    if (live.status === 'active') {
+        const advance = advanceSimulationUntilInterrupt(state, remaining, { worldTimeOptions: { source: 'localityEngine' } });
+        if (!advance.ok || live.status !== 'completed' || (advance.data?.interrupted && advance.data.interrupt?.data?.taskId !== task.id)) {
+            abandon();
+            return fail('locality.search-interrupted', 'Something interrupts your search.', { secondsAdvanced: advance.data?.secondsAdvanced ?? 0 });
+        }
+    }
+    releaseTimedTask(state, live.id);
+    const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId };
+    const elapsed = { beforeWorldSeconds };
+    return task.data.mode === 'look' ? resolveLocalityLook(state, options, elapsed) : resolveLocalityExplore(state, options, elapsed);
 }
 
 export function visitLocalityPoi(state, poiId) {
