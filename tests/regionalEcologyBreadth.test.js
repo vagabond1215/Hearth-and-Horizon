@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -22,7 +23,7 @@ import { startProductionWork, reconcileProductionWork } from '../js/text/systems
 import { createDefeatedEnemyResourceOpportunity } from '../js/text/systems/resourceOpportunityEngine.js';
 import { reconcileCharacterResourceRecoveries, startCharacterResourceRecovery } from '../js/text/systems/resourceRecoveryWorkAdapter.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
@@ -148,7 +149,7 @@ test('regional hunting body recovery restores production sinks and can feed cano
     assert.equal(startTravel(state, 'thornwall-southgate').ok, true);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
     assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     const craft = startProductionWork(state, 'craft-elderwood-hide-binding');
     assert.equal(craft.ok, true);
