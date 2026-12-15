@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -18,7 +19,7 @@ import { createCommandRouter } from '../js/text/commandRouter.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
-import { exploreLocality, enterLocalityPoi, leaveLocalityPoi, moveWithinLocality } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi, leaveLocalityPoi, moveWithinLocality } from '../js/text/systems/localityEngine.js';
 import { referencePoi, getPoiKnowledge, recordConnectorExposure } from '../js/text/systems/localKnowledgeEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { activateAbility } from '../js/text/systems/abilityEngine.js';
@@ -53,7 +54,7 @@ function crossDistrict(state, destination) {
     if (state.activePoiId) assert.equal(leaveLocalityPoi(state).ok, true);
     if (state.currentPlaceId === destination) return;
     // E2 fixture: known district connection, actual crossing uses locality time.
-    recordConnectorExposure(state, state.currentPlaceId + '->' + destination, { points: 5, learnedDestinationName: true });
+    recordConnectorExposure(state, state.currentPlaceId + '->' + destination, { grantFamiliarity: true, points: 5, learnedDestinationName: true });
     const crossed = moveWithinLocality(state, destination);
     assert.equal(crossed.ok, true, crossed.display?.text);
 }
@@ -63,7 +64,7 @@ function completeWork(state, processId, stationTag) {
     if (state.activePoiId !== poiId) {
         crossDistrict(state, destination);
         referencePoi(state, poiId, { learnedName: true });
-        assert.equal(exploreLocality(state, { targetPoiId: poiId }).ok, true);
+        assert.equal(exploreTowardFixture(state, { targetPoiId: poiId }).ok, true);
         assert.equal(enterLocalityPoi(state, poiId).ok, true);
     }
     const started = startProductionWork(state, processId, { stationTags: [stationTag] });
@@ -218,7 +219,7 @@ test('Forester commission projects missing materials and uses actual tannery ent
     }
     assert.equal(lead.action.intent, 'locality.explore');
     assert.equal(lead.action.payload.targetPoiId, tannery);
-    assert.equal(exploreLocality(state, lead.action.payload).ok, true);
+    assert.equal(exploreTowardFixture(state, lead.action.payload).ok, true);
     assert.equal(enterLocalityPoi(state, tannery).ok, true);
     for (const processId of ['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves']) {
         lead = createCommitmentOpportunity(state, id);
