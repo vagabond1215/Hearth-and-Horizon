@@ -201,14 +201,26 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 if (await card().count() !== 1) throw new Error('Could not discover ' + description);
             }
+            let retraceAttempts = 0;
+            let retraceMisses = 0;
+            async function retrace(button, description) {
+                for (let i = 0; i < 60; i++) {
+                    if (await button.count() !== 1) throw new Error('Missing remembered action for ' + description);
+                    if (!/^Retrace your steps toward /.test(await button.innerText())) return;
+                    const beforePlace = await place();
+                    const beforeTime = await page.locator('.time-status').innerText();
+                    await click(button);
+                    retraceAttempts++;
+                    if (await place() !== beforePlace) throw new Error('Retrace crossed district without separate action');
+                    if (await page.locator('.time-status').innerText() === beforeTime) throw new Error('Retrace did not spend fictional time');
+                    if (/^Retrace your steps toward /.test(await button.innerText())) retraceMisses++;
+                }
+                throw new Error('Ordinary retrace observation budget exhausted for ' + description);
+            }
             async function cross(name) {
                 await findCard(() => route(name), name);
                 const button = routeButton(name);
-                if (/^Retrace your steps toward /.test(await button.innerText())) {
-                    const before = await place();
-                    await click(button);
-                    if (await place() !== before) throw new Error('Re-find crossed district without separate action');
-                }
+                await retrace(button, name);
                 if (!/^(Enter|Walk to) ·/.test(await button.innerText())) throw new Error('Expected crossing action for ' + name);
                 await click(button);
                 if (await place() !== name) throw new Error('Wrong crossing destination');
@@ -225,7 +237,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('visit guild without losing routes', async () => {
                 const button = guild().locator('[data-information-action]');
                 // If the last discovery was the district crossing, re-find the guild.
-                if (/^Retrace your steps toward /.test(await button.innerText())) await click(button);
+                await retrace(button, 'goldsmithing guild');
                 if (/^(Approach|Go to)/.test(await button.innerText())) await click(button);
                 if (!/^Enter ·/.test(await button.innerText())) throw new Error('Guild entrance unavailable');
                 await click(button);
@@ -236,7 +248,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('return to remembered district and reopen', async () => {
                 const before = await page.locator('.time-status').innerText();
-                await click(routeButton(foundry));
+                await retrace(routeButton(foundry), foundry);
                 if (await place() !== market || await page.locator('.time-status').innerText() === before) throw new Error('Re-find must spend ordinary fictional time without crossing');
                 if (!/^Enter ·/.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing does not expose separate entry');
                 await saveAndReopen();
@@ -246,7 +258,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== foundry) throw new Error('Did not reach Foundry Hall');
                 await saveAndReopen();
                 if (await place() !== foundry) throw new Error('District crossing did not persist');
-                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, reopened: true, developerInterventions: 0 };
+                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, retraceAttempts, retraceMisses, reopened: true, developerInterventions: 0 };
             });
             return;
         }
