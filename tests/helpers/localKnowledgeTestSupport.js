@@ -25,6 +25,7 @@ export function makePoiFamiliar(state, poiOrId, options = {}) {
     const poi = resolvePoi(state, poiOrId);
     assert.ok(poi, `Expected POI ${String(poiOrId)} in ${state.currentPlaceId}.`);
     recordPoiExposure(state, poi, {
+        grantFamiliarity: true,
         points: options.points ?? getPoiFamiliarityThreshold(poi),
         learnedName: options.learnedName !== false,
     });
@@ -65,7 +66,8 @@ export function learnLocality(state, options = {}) {
     }
     for (const connection of getConnectionsFrom(state.currentPlaceId)) {
         recordConnectorExposure(state, connection, {
-            points: FAMILIARITY_THRESHOLDS[1],
+            grantFamiliarity: true,
+        points: FAMILIARITY_THRESHOLDS[1],
             learnedDestinationName: true,
         });
     }
@@ -77,6 +79,7 @@ export function learnConnectionTo(state, destinationId, options = {}) {
         .find((candidate) => candidate.to === destinationId);
     assert.ok(connection, `Expected a canonical connection from ${state.currentPlaceId} to ${destinationId}.`);
     recordConnectorExposure(state, connection, {
+        grantFamiliarity: true,
         points: options.points ?? FAMILIARITY_THRESHOLDS[1],
         learnedDestinationName: true,
     });
@@ -98,7 +101,8 @@ export function moveToKnownLocality(state, destinationId, options = {}) {
 export function learnAllPoisInPlace(state, placeId = state.currentPlaceId) {
     for (const poi of getPoisForPlace(placeId)) {
         recordPoiExposure(state, poi, {
-            points: getPoiFamiliarityThreshold(poi),
+            grantFamiliarity: true,
+        points: getPoiFamiliarityThreshold(poi),
             learnedName: true,
         });
     }
