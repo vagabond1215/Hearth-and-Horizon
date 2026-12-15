@@ -288,7 +288,9 @@ export function createForesterHideTradeLead(state, definition = listCommitmentDe
         const step = state.activePoiId ? { action: action('leave-for-hide-trade', 'Leave current venue', 'locality.poi.leave') } : createReturnStep(state, definition);
         return result(summary, step.action ? 'ready' : 'available', step.action);
     }
-    if (findCurrentShopPoi(state, seller.id)?.id === seller.id && (!state.activePoiId || state.activePoiId === seller.id)) {
+    // A retrace can reach the seller's grid without engaging their stall. Keep
+    // the approach action available even when the character cannot yet afford a hide.
+    if (state.activePoiId === seller.id && findCurrentShopPoi(state, seller.id)?.id === seller.id) {
         return result(summary, coin >= offer.priceCoin ? 'ready' : 'blocked', coin >= offer.priceCoin ? action('purchase-forester-hide', 'Buy · Barkboar Hide', 'shop.buy', { itemQuery: itemId, shopQuery: seller.id }) : null,
             coin >= offer.priceCoin ? [] : ['Need ' + formatCurrencyAmount(offer.priceCoin - coin) + ' more for the next hide.']);
     }
