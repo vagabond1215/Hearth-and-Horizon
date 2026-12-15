@@ -70,3 +70,5 @@ New tending assistance quote4 Coin, previously12. The stored assignment.wageCoin
 ## M2e explicit combat cash (Data96 / State23)
 
 Enemy coinValue is an integer carried-cash snapshot, default0, individually authored raider9/15/9/9, no level fallback. Wallet credit preflight rejects invalid individual amounts, aggregate or balance overflow before economic consequences. Active and resolved battle persistence validate snapshot/settled sum. State23 required, no State22 migration. Hunter material recovery and commission payer remain independent. No new physical purse, banking, wage or recipe. Ordinary journey expected Thornwall20 before shopping, extra resin lot to fund hide trade, Brasshaven wire0->16; exact CI pending. [Implementation and audit](M2_COMBAT_CASH_SOURCE_AUDIT.md#data96--state23-implementation).
+
+Data96 observed natural trade validation: Thornwall five resin sales25, wallet17->42->2 after two hides; Brasshaven wire sale0->16, one wire retained. Both zero interventions. All eight new cash tests passed. Full Check994/995 solely stale social test version assertion; corrected in test-only successor; exact successor Check pending.

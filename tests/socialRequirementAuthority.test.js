@@ -7,6 +7,7 @@ import {
     validateRelationshipRequirements,
 } from '../js/text/data/socialRequirements.js';
 import { createNewGameState } from '../js/text/gameState.js';
+import { VERSION } from '../js/text/version.js';
 import { checkCommitmentEligibility } from '../js/text/systems/commitmentEngine.js';
 import { applyNpcRelationshipChange } from '../js/text/systems/relationshipEngine.js';
 import { evaluateRelationshipRequirements } from '../js/text/systems/socialRequirementEngine.js';
@@ -57,7 +58,7 @@ test('Q0 evaluates cross-NPC relationship thresholds without adding state outsid
     evaluated = evaluateRelationshipRequirements(state, requirements);
     assert.equal(evaluated.ok, true);
     assert.deepEqual(evaluated.unmet, []);
-    assert.equal(state.version, 22);
+    assert.equal(state.version, VERSION.gameState);
 });
 
 test('Q0 commitment eligibility composes resolved prerequisites with cross-NPC relationship requirements', () => {
