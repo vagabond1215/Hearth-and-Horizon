@@ -937,19 +937,31 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('glove tannery production', async () => {
                 await travelTo(home, gloves);
                 await view('Journal');
-                for (let i = 0; i < 12; i++) {
-                    if (await gloves().getByRole('button', { name: /^Deliver · Grip for the Resin Crews$/ }).count() === 1) break;
+                const delivery = () => gloves().getByRole('button', { name: /^Deliver · Grip for the Resin Crews$/ });
+                // Separate ordinary navigation attempts from the six start/finish
+                // work actions, which must not be consumed by random retrace misses.
+                let navigationActions = 0;
+                let workActions = 0;
+                while (await delivery().count() !== 1) {
+                    if (navigationActions >= 30 || workActions >= 6) throw new Error('Glove production observation budget exhausted before delivery');
                     const finish = context().getByRole('button', { name: /^Finish ·/ });
                     const enter = context().getByRole('button', { name: /^Step inside .*\(Edrin Bale\)$/i });
-                    if (await finish.count() === 1) await click(finish);
-                    else if (await enter.count() === 1) await click(enter);
-                    else {
+                    if (await finish.count() === 1) {
+                        await click(finish);
+                        workActions++;
+                    } else if (await enter.count() === 1) {
+                        await click(enter);
+                        navigationActions++;
+                    } else {
                         const next = gloves().locator('[data-opportunity-action]');
                         if (await next.count() !== 1) throw new Error('No unique glove workshop action');
+                        const label = await next.innerText();
+                        if (/^Start · /.test(label)) workActions++;
+                        else navigationActions++;
                         await click(next);
                     }
-                    if (i === 11) throw new Error('Glove production action budget exhausted');
                 }
+                report.journey.gloveWorkshopActions = { navigationActions, workActions };
                 await view('Character');
                 if (!/Forester Grip Gloves/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted gloves not visible');
             });
