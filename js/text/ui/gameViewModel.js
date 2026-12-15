@@ -265,9 +265,10 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                 kind: 'exploration',
             }));
         }
-        actions.push(...((transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction)));
+        // Keep every local scheduled departure in the contextual action budget.
+        const bookingActions = (transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction);
         const rest = localityOpportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
-        return dedupeActions([...actions.slice(0, 5), directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
+        return dedupeActions([...actions.slice(0, 5 - bookingActions.length), ...bookingActions, directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
     }
 
     const points = nearby ?? getContextualPois(state).map(toNearbyRecord);
