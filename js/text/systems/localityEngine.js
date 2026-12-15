@@ -3,6 +3,7 @@ import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/poin
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { isSettlementLocality } from './localityClassificationEngine.js';
+import { localityVenueName, isSceneryPoint, localityInteractionActions } from './localityNarrative.js';
 import {
     KNOWLEDGE_STATES,
     canDirectlyNavigateToPoi,
@@ -347,6 +348,7 @@ export function visitLocalityPoi(state, poiId) {
     setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: state.currentPlaceId });
 
     const label = getPlayerFacingPoiName(state, poi);
+    const venue = localityVenueName({ ...poi, name: label });
     const event = emitSemanticEvent(state, 'locality.poi-reached', {
         placeId: state.currentPlaceId,
         poiId: poi.id,
@@ -356,8 +358,8 @@ export function visitLocalityPoi(state, poiId) {
 
     return ok('locality.poi-reached',
         requiresEntry
-            ? `You make your way to ${label}. The entrance is before you; entering is still your choice.`
-            : `You approach ${label}. You can greet them, ask for service, or move on.`,
+            ? `You make your way to ${venue}. The entrance is before you; entering is still your choice.`
+            : isSceneryPoint({ ...poi, availability: getPoiScheduleStatus(state, poi) }) ? `You draw closer to ${label}. You can examine it or move on.` : `You approach ${label}. You can speak with them or move on.`,
         {
             poiId: poi.id,
             knowledgeState: knowledge.knowledgeState,
@@ -408,7 +410,7 @@ export function enterLocalityPoi(state, poiId) {
         poiId: poi.id,
         knowledgeState: knowledge.knowledgeState,
     }, { source: 'localityEngine' });
-    return ok('locality.poi-entered', `You enter ${getPlayerFacingPoiName(state, poi)}.`, {
+    return ok('locality.poi-entered', `You step inside ${localityVenueName({ ...poi, name: getPlayerFacingPoiName(state, poi) })}.`, {
         poiId: poi.id,
         knowledgeState: knowledge.knowledgeState,
         eventId: event.id,
@@ -509,6 +511,14 @@ export function performLocalityPoiAction(state, poiId, action = 'talk') {
     }
 
     const availability = getPoiScheduleStatus(state, poi);
+    const canonicalAction = String(action ?? 'talk').trim().toLowerCase();
+    const scenery = isSceneryPoint({ ...poi, availability });
+    if (canonicalAction === 'inspect' || (canonicalAction === 'talk' && scenery)) {
+        if (!scenery) return fail('locality.poi-action-unsupported', 'There is someone here to speak with instead.');
+        learnPoiName(state, poi);
+        return ok('locality.poi-inspected', `You take a closer look at ${getPlayerFacingPoiName(state, poi)}. ${poi.notes}`, { poiId: poi.id, action: 'inspect' });
+    }
+    if (!poi.actions.includes(canonicalAction)) return fail('locality.poi-action-unsupported', 'That action is not available here.');
     if (availability.scheduled && !availability.available) {
         return fail('locality.poi-unavailable-now', describeUnavailablePoi(availability), {
             poiId: poi.id,
@@ -531,7 +541,6 @@ export function performLocalityPoiAction(state, poiId, action = 'talk') {
     learnPoiName(state, poi);
     if (availability.npcId) identifyNpc(state, availability.npcId, { points: 1 });
 
-    const canonicalAction = String(action ?? 'talk').trim().toLowerCase();
     if (canonicalAction === 'companion') {
         const recruitment = recruitCompanion(state, poi.name);
         if (!recruitment.ok) {
@@ -724,6 +733,7 @@ function decoratePoiAvailability(state, poi) {
         name,
         notes,
         canonicalName: poi.name,
+        actions: localityInteractionActions({ ...poi, availability }),
         knowledgeState: knowledge?.knowledgeState ?? KNOWLEDGE_STATES.SIGHTED,
         familiarityPoints: knowledge?.familiarityPoints ?? 0,
         learnedName: Boolean(knowledge?.learnedName),
