@@ -1,3 +1,4 @@
+import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
@@ -42,7 +43,7 @@ export function createSettlementServiceBoard(state) {
     const currentShopCatalog = currentShopPoi ? getShopCatalogForPoi(currentShopPoi.id) : null;
 
     const workshops = workshopPois.map(({ poi, stationTags }) => {
-        const action = createVenueAccessAction(state, poi, `settlement:workshop:${poi.id}`, 'work', 'Visit');
+        const action = createVenueAccessAction(state, poi, `settlement:workshop:${poi.id}`, 'work');
         if (action) actions.push(action);
         return Object.freeze({
             poiId: poi.id,
@@ -68,7 +69,7 @@ export function createSettlementServiceBoard(state) {
         .map((poi) => {
             const catalog = getShopCatalogForPoi(poi.id);
             const current = currentShopPoi?.id === poi.id;
-            const action = current ? null : createVenueAccessAction(state, poi, `settlement:shop:${poi.id}`, 'trade', 'Visit');
+            const action = current ? null : createVenueAccessAction(state, poi, `settlement:shop:${poi.id}`, 'trade');
             if (action) actions.push(action);
             return Object.freeze({
                 poiId: poi.id,
@@ -294,16 +295,16 @@ function carriedQuantity(state, itemId) {
 
 // Knowing a venue exists is not the same as knowing how to reach it.
 // Keep the service visible, but always use the lawful approach/entry sequence.
-function createVenueAccessAction(state, poi, id, kind, approach = 'Go to') {
+function createVenueAccessAction(state, poi, id, kind) {
     if (state.activePoiId === poi.id) return null;
     if (state.activePoiId) return createAction(id, 'Leave current venue', 'locality.poi.leave', {}, kind);
     const anchor = getCurrentLocalAnchor(state);
     const reached = anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId;
     if (reached && requiresPoiEntryTransition(poi)) {
-        return createAction(id, 'Enter · ' + poi.name, 'locality.poi.enter', { poiId: poi.id }, kind);
+        return createAction(id, localityEntryLabel(poi), 'locality.poi.enter', { poiId: poi.id }, kind);
     }
     if (reached || canDirectlyNavigateToPoi(state, poi.id)) {
-        return createAction(id, approach + ' · ' + poi.name, 'locality.poi.visit', { poiId: poi.id }, kind);
+        return createAction(id, localityApproachLabel(poi), 'locality.poi.visit', { poiId: poi.id }, kind);
     }
     return createAction(id, 'Retrace your steps toward ' + poi.name, 'locality.explore', { targetPoiId: poi.id }, kind);
 }
