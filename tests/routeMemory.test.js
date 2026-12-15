@@ -11,7 +11,7 @@ import {
     recordPoiExposure, recordPoiInteraction, recordConnectorExposure,
     getPoiKnowledge, getConnectorKnowledge, validateLocalKnowledgeState,
 } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi, startPacedLocalitySearch, completePacedLocalitySearch, getLocalitySearchProgress, getPendingLocalitySearch } from '../js/text/systems/localityEngine.js';
 import { SECONDS_PER_DAY } from '../js/text/systems/worldTimeEngine.js';
 import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/text/save.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
@@ -154,4 +154,49 @@ test('discovered workshop remains listed after leaving the anchor, without remot
     assert.equal(exploreTowardFixture(state, { targetPoiId: tannery.id }).data.targetId, tannery.id);
     assert.equal(board().workshops.find(row => row.poiId === tannery.id).action.intent, 'locality.poi.enter');
     assert.equal(checkProductionRequirements(state, recipe).ok, false);
+});
+
+
+test('paced exploration has no early discovery, blocks repeated actions and resolves once', () => {
+    const state = createNewGameState({ startWorldTimeSeconds: 100 });
+    const before = structuredClone(state.localKnowledge);
+    assert.equal(startPacedLocalitySearch(state, 'explore', { nowMs: 1000 }).code, 'locality.search-started');
+    assert.deepEqual(state.localKnowledge, before);
+    assert.equal(state.worldTime.totalSeconds, 100);
+    assert.equal(getLocalitySearchProgress(state, 6000).progress, 0.5);
+    assert.equal(startPacedLocalitySearch(state, 'look', { nowMs: 6000 }).code, 'locality.search-active');
+    assert.equal(exploreLocality(state).ok, false);
+    assert.equal(completePacedLocalitySearch(state, 10999).code, 'locality.search-not-ready');
+    assert.equal(state.localKnowledge.explorationSequence, 0);
+    assert.equal(completePacedLocalitySearch(state, 11000).ok, true);
+    assert.equal(state.worldTime.totalSeconds, 220);
+    assert.equal(state.localKnowledge.explorationSequence, 1);
+    assert.equal(getPendingLocalitySearch(state), null);
+    assert.equal(completePacedLocalitySearch(state, 12000), null);
+    assert.equal(state.tasks.records.length, 0);
+});
+
+test('pending search survives an actual save and cannot reveal a result early after reopening', () => {
+    const previous = globalThis.localStorage;
+    const values = new Map();
+    globalThis.localStorage = { getItem: k => values.get(k) ?? null, setItem: (k,v) => values.set(k,String(v)), removeItem: k => values.delete(k) };
+    try {
+        assert.equal(createAccountWithPassword('Search Auditor', 'local-test', { persistentLogin: true }).ok, true);
+        let state = createNewGameState({ name:'Search Auditor', startWorldTimeSeconds:100 });
+        assert.equal(startPacedLocalitySearch(state, 'look', { nowMs:1000 }).ok,true);
+        const id = getPendingLocalitySearch(state).id;
+        assert.equal(saveGame(state),true);
+        state = loadActiveCharacter();
+        assert.ok(state);
+        assert.equal(getPendingLocalitySearch(state).id,id);
+        assert.equal(completePacedLocalitySearch(state,5999).code,'locality.search-not-ready');
+        assert.equal(state.worldTime.totalSeconds,100);
+        assert.equal(completePacedLocalitySearch(state,6000).ok,true);
+        assert.equal(state.worldTime.totalSeconds,130);
+        assert.equal(state.localKnowledge.explorationSequence,1);
+        assert.equal(state.tasks.records.length,0);
+    } finally {
+        if (previous === undefined) delete globalThis.localStorage;
+        else globalThis.localStorage = previous;
+    }
 });
