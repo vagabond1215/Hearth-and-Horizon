@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-2026-12-15. Main parent inspected: `8a9299b75f9b285ec1d0e92c4dd6d2ec46727ebd`. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415), branch `r4d-independent-locality-memory`, evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`. This is a documentation-only successor to the tested implementation. Resolve actual main/PR state on restart; the intended next integration is to merge this coherent checkpoint and continue on main. Do not repeat the implementation on a separate branch.
+2026-12-15. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415) successfully squash-merged into main at `cd0c77db99091290436d8a58f79e145401af054d`; verified actual main. Premerge evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`, followed only by documentation. This is a documentation-only successor to the merge. All new locality work is now on main; resume there, not on the old branch. Resolve current main/exact CI on restart.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,10 +27,12 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - Draft 8da3326: Check49484071178 PASS1008/1008; R1 49484071312 PASS including real paced-search checkpoint. Actual save/reopen memory and pending-search tests, no-Finish/interrupt/one-resolution checks pass.
 - Narrative/graph runtime checkpoint c2c9306: R1 49552583271 PASS; Check49552583302 1011/1012 (one serialized HTML attribute assertion). Prior Mara Fell unscheduled lodge keeper regression fixed in 871104c; Q1 passes again.
 - Exact f046458: [Check49569619945](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49569619945), job152631283597: all steps PASS, 1012/1012 tests, audit/census/benchmark/sample PASS. Corrected assertion compares escaped canonical directional edge ID (arrow > encoded as &gt;); no runtime change or weakened knowledge guards. R1 49569620071 was running at inspection; prior identical runtime R1 passed. Documentation successor may cancel redundant PR runs.
-- Dedicated ordinary browser:locality/R2 on new runtime NOT verified. Existing workflow triggers on main or manual dispatch, not PR. Connector has no dispatch action; prior local checkout DNS blocked. Main integration enables hosted R2. Inspect actual step outcomes, including runtime pacing and workflow budget, not just aggregate result. No E4/human acceptance.
+- Dedicated ordinary browser:locality/R2 on new runtime NOT verified. Existing workflow triggers on main or manual dispatch, not PR. Connector has no dispatch action; prior local checkout DNS blocked. Main integration is complete and enables hosted R2. At inspection of cd0c77d, R1 49570105084 was in progress; Check/R2 runs were not yet returned. No post-merge success claim. Inspect actual step outcomes, including runtime pacing and workflow budget, not just aggregate result. No E4/human acceptance.
 - Prior T2a wallet17+25=42 minus40=2; T2e wire0->16; Data96 cash and intro hunt evidence retained. Advanced Barkboar actual loss legitimate diagnostic. Historical evidence in Git history.
 
 ## Completed
+
+- PR #415 merged successfully to main at cd0c77d; final premerge Check 1012/1012. The old branch is not the active development authority.
 
 - Y weighted local encounter chance independent of X contextual 1–50% base memory chance; minimum distinct qualifying visit days, convex exponent1.6 and provisional guaranteed cap. One physical credit per target per world day; no repeat-day greeting/entry mastery; reverse entrance sighting is not traversal. Preserve old earned familiarity, never claim old exposure counts were actual visit days. Targeted retrace biases Y (4x provisional), miss can find lawful local alternate or ambient outcome (weight2). World/Craft/Trade remember discovered routes and venues without remote access.
 - Existing locality.search timed task ownership, interrupt-aware canonical advance and terminal release; real 5s Look/10s Explore/retrace, fictional30/120s. Existing DOM250ms interval; no separate simulation clock. No early discovery or instant Finish; pending task saved/reopened; competing actions blocked in browser. [Resource lifecycle](RESOURCE_LIFECYCLE.md). Values provisional.
@@ -47,7 +49,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-Resolve actual main and PR415 status. If not merged, reconcile exact evidence and integrate the coherent checkpoint per AGENTS, then continue from main. Inspect hosted main R2/locality outcomes and fix only actual related regressions; run the focused gate and record evidence. After this unit, update handoff and stop. Later work (not automatic authorization): human usability/map polish, authored difficulty/access, private entrances, save refusal feedback and seed/contract review.
+Continue from current main (PR415 merged). Refresh exact main Check/R1/R2 and inspect hosted R2/locality outcomes and fix only actual related regressions; run the focused gate and record evidence. After this unit, update handoff and stop. Later work (not automatic authorization): human usability/map polish, authored difficulty/access, private entrances, save refusal feedback and seed/contract review.
 
 ## Continuity
 
@@ -55,4 +57,4 @@ Preserve AGENTS, [development direction](DEVELOPMENT_DIRECTION.md), [world polic
 
 ## Standard restart
 
-Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md and required authorities. Refresh actual main, PR #415 status and exact CI. Resume the single next bounded action from the current handoff, not earlier conversation or stale branches. Validate, commit, update the rolling handoff, report actual evidence and blockers. No deferred recipe expansion, no repeated closed audits, no First Playable promotion without human acceptance and user approval.
+Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md and required authorities. Refresh actual main and exact CI; PR #415 is already merged. Resume the single next bounded action from the current handoff, not earlier conversation or stale branches. Validate, commit, update the rolling handoff, report actual evidence and blockers. No deferred recipe expansion, no repeated closed audits, no First Playable promotion without human acceptance and user approval.
