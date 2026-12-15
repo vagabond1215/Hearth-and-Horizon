@@ -462,8 +462,8 @@ quality:
   current_product_version: 0.1.4-prealpha
   current_package_version: 0.1.4-prealpha
   current_account_save: 5
-  current_game_state: 22
-  current_data_version: 95
+  current_game_state: 23
+  current_data_version: 96
   current_benchmark_version: 3
   current_codename: Ironspine Warden Trust Circuit
   local_knowledge_foundation:

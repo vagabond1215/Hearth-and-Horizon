@@ -51,12 +51,15 @@ test('victory consumes one population unit exactly once and still creates ordina
     const started = startPopulationEncounter(state, 'population-west-elderwood-brush-hare', { rng: () => 0 });
     assert.equal(started.ok, true, started.display?.text);
 
+    const coinBefore = state.player.wallet.coin;
     const enemy = state.activeBattle.combatants.find((entry) => entry.type === 'enemy');
     enemy.resources.hp = 1;
 
     const result = performPlayerAttack(state);
     assert.match(result, /Battle: victory/);
     assert.equal(state.activeBattle.sourcePopulationConsumed, true);
+    assert.equal(state.activeBattle.rewards.coin, 0);
+    assert.equal(state.player.wallet.coin, coinBefore);
     assert.equal(state.activeBattle.rewards.populationConsumption.populationId, 'population-west-elderwood-brush-hare');
     assert.equal(state.activeBattle.rewards.populationConsumption.remaining, 7);
     assert.equal(getPopulationAvailability(state, 'population-west-elderwood-brush-hare').availableUnits, 7);

@@ -23,8 +23,8 @@ No system is marked `balanced` merely because tests are green.
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    22
-Data:          95
+Game State:    23
+Data:          96
 Benchmark:     3
 ```
 
@@ -472,3 +472,6 @@ One persisted `wallet.coin` non-negative safe integer; no separate denomination 
 
 
 Data95 cultivation revision0.3.1: new local tending hires cost4 Coin; existing paid12 assignments remain valid without repricing or additional debit. Existing crop, delegation and save shape unchanged. See [M2 service audit](M2_SERVICE_INCOME_CALIBRATION.md).
+
+
+Data96 / State23: enemyEntity0.5.0, battleRewards0.8.0, activeBattlePersistence0.7.0. Enemy coinValue required nonnegative safe integer in encounter snapshots; four authored raiders9/15/9/9, default0. Settled reward Coin must equal defeated snapshot sum. No automatic level payout, extra currency or migration. [Cash authority](M2_COMBAT_CASH_SOURCE_AUDIT.md). Exact CI pending.

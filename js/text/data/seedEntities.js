@@ -212,12 +212,12 @@ export function createSeedEnemies() {
             aggro: { sight: false, sound: false, magic: false, lowHp: false },
         }),
         createEnemy({
-            id: 'enemy-mossback-goblin', speciesId: 'species-mossback-goblin', name: 'Mossback Goblin', family: 'goblin', ecosystem: 'raider',
+            id: 'enemy-mossback-goblin', coinValue: 9, speciesId: 'species-mossback-goblin', name: 'Mossback Goblin', family: 'goblin', ecosystem: 'raider',
             zoneId: 'west-elderwood', level: 3, expValue: 75, lootTableId: 'starterGoblin', baseAttributes: { str: 1, dex: 1 },
             aggro: { sight: true, sound: false, magic: false, lowHp: false },
         }),
         createEnemy({
-            id: 'enemy-redfang-raider', speciesId: 'species-redfang-raider', name: 'Redfang Raider', family: 'redfang', ecosystem: 'raider',
+            id: 'enemy-redfang-raider', coinValue: 15, speciesId: 'species-redfang-raider', name: 'Redfang Raider', family: 'redfang', ecosystem: 'raider',
             zoneId: 'redfang-camp', level: 5, expValue: 120, lootTableId: 'starterOrc', baseAttributes: { str: 2, vit: 1 },
             combatAbilityIds: ['enemy-ability-rushing-cleave'], aggro: { sight: true, sound: true, magic: false, lowHp: false },
         }),
@@ -227,7 +227,7 @@ export function createSeedEnemies() {
             aggro: { sight: false, sound: false, magic: false, lowHp: false },
         }),
         createEnemy({
-            id: 'enemy-ashcap-scavenger', speciesId: 'species-ashcap-scavenger', name: 'Ashcap Scavenger', family: 'goblin', ecosystem: 'raider',
+            id: 'enemy-ashcap-scavenger', coinValue: 9, speciesId: 'species-ashcap-scavenger', name: 'Ashcap Scavenger', family: 'goblin', ecosystem: 'raider',
             zoneId: 'south-redstone-reach', level: 3, expValue: 75, lootTableId: 'starterGoblin', baseAttributes: { str: 1, dex: 1 },
             aggro: { sight: true, sound: false, magic: false, lowHp: false },
         }),
@@ -242,7 +242,7 @@ export function createSeedEnemies() {
             aggro: { sight: false, sound: false, magic: false, lowHp: false },
         }),
         createEnemy({
-            id: 'enemy-reedmask-acolyte', speciesId: 'species-reedmask-acolyte', name: 'Reedmask Acolyte', family: 'reedmask', ecosystem: 'raider',
+            id: 'enemy-reedmask-acolyte', coinValue: 9, speciesId: 'species-reedmask-acolyte', name: 'Reedmask Acolyte', family: 'reedmask', ecosystem: 'raider',
             zoneId: 'west-starfen', level: 3, expValue: 75, lootTableId: 'starterGoblin', baseAttributes: { dex: 1, agi: 1 },
             aggro: { sight: true, sound: false, magic: false, lowHp: false },
         }),

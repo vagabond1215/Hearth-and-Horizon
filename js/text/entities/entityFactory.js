@@ -89,6 +89,8 @@ export function createNpc(options = {}) {
 }
 
 export function createEnemy(options = {}) {
+    const coinValue = Object.hasOwn(options, 'coinValue') ? options.coinValue : 0;
+    if (!Number.isSafeInteger(coinValue) || coinValue < 0) throw new RangeError('Enemy coinValue must be a non-negative safe integer.');
     const level = clampLevel(options.level ?? 1);
     const entity = {
         id: options.id ?? `enemy-${cryptoSafeId()}`,
@@ -106,6 +108,7 @@ export function createEnemy(options = {}) {
         skills: options.skills ?? {},
         lootTableId: options.lootTableId ?? null,
         expValue: options.expValue ?? level * 25,
+        coinValue,
         aggro: options.aggro ?? { sight: false, sound: false, magic: false, lowHp: false },
         links: options.links ?? false,
         combatAbilityIds: [...(options.combatAbilityIds ?? [])],

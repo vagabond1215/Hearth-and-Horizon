@@ -19,7 +19,7 @@ function clone(value) {
 
 test('current Game State requires durable cultivation and delegation authority before runtime normalization', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
-    assert.equal(VERSION.gameState, 22);
+    assert.equal(VERSION.gameState, 23);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
     assert.equal(state.cultivation.version, 2);
     assert.equal(state.cultivation.plot.delegation.version, 1);

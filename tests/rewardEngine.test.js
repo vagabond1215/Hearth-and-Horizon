@@ -31,16 +31,16 @@ function createStateWithBattle({ inventoryFill = 0, rngValues = [0], expValue = 
     return { state, battle };
 }
 
-test('resolveBattleRewards awards EXP and currency while leaving creature materials as recoverable world resources', () => {
+test('resolveBattleRewards awards EXP without wildlife cash while leaving creature materials as recoverable world resources', () => {
     const { state, battle } = createStateWithBattle({ rngValues: [0] });
 
     const result = resolveBattleRewards(state, battle);
 
     assert.equal(result.ok, true);
     assert.equal(result.exp, 35);
-    assert.equal(result.coin, 3);
+    assert.equal(result.coin, 0);
     assert.equal(state.player.progression.exp, 35);
-    assert.equal(state.player.wallet.coin, 3);
+    assert.equal(state.player.wallet.coin, 0);
     assert.deepEqual(result.items, []);
     assert.equal(result.resourceOpportunities.length, 1);
     assert.equal(result.resourceOpportunities[0].sourceName, 'Reward Hare');
@@ -73,7 +73,7 @@ test('resolveBattleRewards does not pay twice or create duplicate resource oppor
     assert.equal(first.ok, true);
     assert.equal(second.duplicate, true);
     assert.equal(state.player.progression.exp, 35);
-    assert.equal(state.player.wallet.coin, 3);
+    assert.equal(state.player.wallet.coin, 0);
     assert.equal(state.resourceOpportunities.records.length, 1);
 });
 
@@ -86,7 +86,7 @@ test('resource opportunities can be created even when inventory is full because 
     assert.equal(result.resourceOpportunities.length, 1);
     assert.equal(state.player.inventoryState.containers.inventory.items.length, 30);
     assert.equal(state.player.progression.exp, 35);
-    assert.equal(state.player.wallet.coin, 3);
+    assert.equal(state.player.wallet.coin, 0);
 });
 
 test('resolveBattleRewards requires victory', () => {

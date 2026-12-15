@@ -65,3 +65,8 @@ New tending assistance quote4 Coin, previously12. The stored assignment.wageCoin
 ## M2d combat cash-source audit (Data95)
 
 [Combat cash source and affordability audit](M2_COMBAT_CASH_SOURCE_AUDIT.md) reconciles exact Data95 PASS987/987, R1 PASS, retained natural R2 blocker. Proposed individual fixed carried money for four raider seeds9/15/9/9; wildlife and dummy0, no level fallback. Values are provisional authored amounts preserving current raider numbers, not measured wealth. Existing materials/recovery, commission payments and fares unchanged. Required persisted enemy coinValue snapshot and safe integer/aggregate preflight proposed next; deliberate State23/Data96 schema/version decision, no runtime change yet. No second currency or physical purse mechanic.
+
+
+## M2e explicit combat cash (Data96 / State23)
+
+Enemy coinValue is an integer carried-cash snapshot, default0, individually authored raider9/15/9/9, no level fallback. Wallet credit preflight rejects invalid individual amounts, aggregate or balance overflow before economic consequences. Active and resolved battle persistence validate snapshot/settled sum. State23 required, no State22 migration. Hunter material recovery and commission payer remain independent. No new physical purse, banking, wage or recipe. Ordinary journey expected Thornwall20 before shopping, extra resin lot to fund hide trade, Brasshaven wire0->16; exact CI pending. [Implementation and audit](M2_COMBAT_CASH_SOURCE_AUDIT.md#data96--state23-implementation).

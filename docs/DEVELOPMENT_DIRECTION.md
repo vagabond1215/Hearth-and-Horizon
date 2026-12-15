@@ -604,3 +604,6 @@ Canonical Coin wallet validated at Data93; [M2 staple evidence](M2_STAPLE_CURREN
 
 
 Data95 monetary continuation: existing tending fee4 Coin for new hires (paid historical12 retained), no salary or paid lodging introduced. [Service authority](M2_SERVICE_INCOME_CALIBRATION.md). Combat monetary-source review follows before resource/gear pricing resumes.
+
+
+Data96/State23: explicit carried cash for four authored raider encounters, other enemies default zero; materials and social payments preserve independent provenance. No implicit level-generated money. Exact validation pending. See [combat cash audit](M2_COMBAT_CASH_SOURCE_AUDIT.md).

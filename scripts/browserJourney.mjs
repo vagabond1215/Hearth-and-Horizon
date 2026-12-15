@@ -438,6 +438,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const sale=tradeSection().locator('.nearby-card').filter({has:page.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true})});
                 if(await sale.count()!==1 || !/16 Coin each/.test(await sale.innerText())) throw new Error('Expected 16 Coin wire sale offer');
                 const before=await wallet();
+                if(before!==0) throw new Error('Wildlife encounter must not create Coin before wire sale');
                 await click(sale.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}));
                 afterSale=await wallet();if(afterSale!==before+16) throw new Error('Wire sale did not credit 16 Coin');
                 report.journey.wireSale={merchant,before,afterSale,unitPrice:16,quantitySold:1};
@@ -531,7 +532,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('post-combat save and reopen', async () => {
                 await view('Craft');
                 const wallet = await page.locator('.primary-view').innerText();
-                if (!/23 Coin on hand/i.test(wallet)) throw new Error('Expected credited delivery plus combat reward: 23 Coin');
+                if (!/20 Coin on hand/i.test(wallet)) throw new Error('Expected credited delivery without wildlife cash: 20 Coin');
                 const previousLocation = await place();
                 const previousTime = await page.locator('.time-status').innerText();
                 const previousHp = await hp();
@@ -539,7 +540,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== previousLocation || await page.locator('.time-status').innerText() !== previousTime) throw new Error('Location or time did not persist after combat');
                 if (JSON.stringify(await hp()) !== JSON.stringify(previousHp)) throw new Error('HP did not persist after combat and recovery');
                 await view('Craft');
-                if (!/23 Coin on hand/i.test(await page.locator('.primary-view').innerText())) throw new Error('Wallet did not persist after combat');
+                if (!/20 Coin on hand/i.test(await page.locator('.primary-view').innerText())) throw new Error('Wallet did not persist after combat');
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
                 if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
@@ -560,7 +561,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!(await nav('Craft').getAttribute('class')).split(/\s+/).includes('selected')) throw new Error('Shop did not open Craft/Trade');
                 if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');
                 const before = await wallet();
-                if (before !== 23) throw new Error('Expected 23 Coin before shopping');
+                if (before !== 20) throw new Error('Expected 20 Coin before shopping');
                 const water = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Buy · Flask of Water', exact: true }) });
                 if (!(await water.innerText()).includes('8 Coin')) throw new Error('Water price unavailable');
                 await click(water.getByRole('button', { name: 'Buy · Flask of Water', exact: true }));
@@ -613,8 +614,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await view('Journal');
                 if (trade) {
                     const tradeLead = () => cards().filter({ hasText: 'Purchase Barkboar hides' });
-                    // Earn purchasing power through normal gathering, without selling the reserved resin.
-                    for (let i = 0; i < 4; i++) {
+                    // Five surplus lots cover both hides without wildlife cash; reserve one for production.
+                    for (let i = 0; i < 5; i++) {
                         await action(byCategory('livelihood'), /^Forage at Amber Resin Grove$/i);
                         await click(context().getByRole('button', { name: /^Finish ·/ }));
                     }
@@ -627,17 +628,17 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     }
                     await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
                     const beforeSales = await wallet();
-                    for (let i = 0; i < 4; i++) {
+                    for (let i = 0; i < 5; i++) {
                         // Distinct harvest timestamps preserve distinct provenance stacks; sell one displayed lot at a time.
                         const lots = tradeSection().getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true });
                         if (await lots.count() < 2) throw new Error('No surplus resin lot to sell while retaining one for production');
                         await click(lots.first());
                     }
                     const beforePurchase = await wallet();
-                    if (beforePurchase !== beforeSales + 20 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');
+                    if (beforePurchase !== beforeSales + 25 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');
                     for (let i = 0; i < 2; i++) await click(tradeSection().getByRole('button', { name: 'Buy · Barkboar Hide', exact: true }));
                     if (await wallet() !== beforePurchase - 40) throw new Error('Hide purchases did not debit 40 Coin');
-                    report.journey.hideTrade = { earned: 20, paid: 40, beforeSales, beforePurchase, afterPurchase: await wallet(), developerInterventions: 0 };
+                    report.journey.hideTrade = { earned: 25, paid: 40, beforeSales, beforePurchase, afterPurchase: await wallet(), developerInterventions: 0 };
                     await view('Character');
                     if (!/Barkboar Hide/i.test(await page.locator('.primary-view').innerText()) || !/Amber Resin/i.test(await page.locator('.primary-view').innerText())) throw new Error('Purchased hides or reserved resin missing');
                     await saveAndReopen();

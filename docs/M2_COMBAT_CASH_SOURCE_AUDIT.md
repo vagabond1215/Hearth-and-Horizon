@@ -68,3 +68,8 @@ Inspected rewardEngine, populationEncounterEngine, playerDangerRecoveryFlow, pla
 - Update exact current-schema assertions and affected ordinary journey expectations; run hosted Check, R1, R2 and natural wire/trade; do not count seeded E2 as E3. Investigate any new cash-related blocker, not unrelated combat balance.
 - No implementation yet; exact Data95 remains unchanged. Subsequent iron/steel/flux/hardware, then linked wood/textile/adhesive/gear pricing; no recipes, stock expansion, new incomes, banking or minting.
 
+
+
+## Data96 / State23 implementation
+
+Factory retains required nonnegative safe integer enemy coinValue; default0 when omitted by author, explicitly malformed inputs rejected. Four authored purses9/15/9/9, all other seeds0. Existing battle spread preserves primitive snapshot; reward uses validated exact sum before wallet/EXP/ecology/body changes. Persisted resolved victory Coin must match defeated snapshot sum. State23 is deliberate required-field contract change, no migration; State22 saves unsupported. Current product/account/benchmark unchanged. Added mixed enemy, invalid values, aggregate/wallet overflow, root reprojection vs saved snapshot, active/completed reopen, malformed save and replay tests. Updated real journey assertions: Thornwall20 before water8, ordinary hide trade now needs five surplus resin lots (+25) instead of four (+20), giving projected42 before 40 hide purchase (retain one resin lot). Wire expects0->16. No combat difficulty or prices changed. Exact CI pending, no local execution (DNS). Next reconcile evidence and fix only related regressions before material valuations resume.

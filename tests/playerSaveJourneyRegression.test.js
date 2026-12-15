@@ -79,14 +79,14 @@ for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
         assert.equal(state.player.resources.hp, victoryPlayer.resources.hp, 'ordinary victory does not refill health');
         const historicalCombatants = structuredClone(state.activeBattle.combatants);
         checkpoint(state, 'victory');
-        assert.equal(state.player.wallet.coin, 23);
+        assert.equal(state.player.wallet.coin, 20);
         assert.match(equipItem(state, 'field-knife'), /Equipped/);
         checkpoint(state, 'post-victory equipment');
         assert.deepEqual(state.activeBattle.combatants, historicalCombatants, 'equipment must not mutate historical battle');
         const currentResources = structuredClone(state.player.resources);
         finalizeCombatState(state);
         assert.deepEqual(state.player.resources, currentResources, 'repeat finalization must not overwrite current resources');
-        assert.equal(state.player.wallet.coin, 23, 'no repeat reward');
+        assert.equal(state.player.wallet.coin, 20, 'no repeat reward');
         const opportunity = state.resourceOpportunities.records.find(entry => entry.sourceName === 'Brush Hare');
         assert.ok(opportunity);
         const recovery = startCharacterResourceRecovery(state, opportunity.id, 'skin', { rng: () => roll });
@@ -103,7 +103,7 @@ for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
         assert.equal(acceptCommitment(state, 'commitment-thornwall-forester-gloves').ok, true);
         assert.deepEqual(state.activeBattle.combatants, historicalCombatants, 'field work and social progress must not mutate historical battle');
         const reopened = checkpoint(state, 'accepted glove commitment');
-        assert.equal(reopened.player.wallet.coin, 23);
+        assert.equal(reopened.player.wallet.coin, 20);
         assert.equal(reopened.commitments.records['commitment-thornwall-forester-gloves'].status, 'active');
     });
 }

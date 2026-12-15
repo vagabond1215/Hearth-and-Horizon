@@ -20,8 +20,8 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
-    assert.equal(VERSION.gameState, 22);
-    assert.equal(VERSION.data, 95);
+    assert.equal(VERSION.gameState, 23);
+    assert.equal(VERSION.data, 96);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);
@@ -144,7 +144,7 @@ test('version manifest separates product package persistence data and scale-cont
             presentationLog: '0.1.0',
             playerEquipmentPersistence: '0.2.0',
             playerStatusPersistence: '0.1.0',
-            activeBattlePersistence: '0.6.0',
+            activeBattlePersistence: '0.7.0',
             battleDerivedCachePersistence: '0.1.0',
             playerPersistenceHarness: '0.1.0',
             playerIdentityPersistence: '0.2.0',
@@ -177,8 +177,8 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Product: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
-    assert.match(describeVersion(), /Game State: 22/);
-    assert.match(describeVersion(), /Data: 95/);
+    assert.match(describeVersion(), /Game State: 23/);
+    assert.match(describeVersion(), /Data: 96/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
@@ -212,7 +212,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeSystemVersions(), /presentationLog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /locationPersistence: 0\.1\.0/);
     assert.match(describeSystemVersions(), /combatIdentityPersistence: 0\.3\.0/);
-    assert.match(describeSystemVersions(), /activeBattlePersistence: 0\.6\.0/);
+    assert.match(describeSystemVersions(), /activeBattlePersistence: 0\.7\.0/);
     assert.match(describeSystemVersions(), /battleDerivedCachePersistence: 0\.1\.0/);
     assert.match(describeSystemVersions(), /playerStatusPersistence: 0\.1\.0/);
     assert.match(describeSystemVersions(), /playerEquipmentPersistence: 0\.2\.0/);

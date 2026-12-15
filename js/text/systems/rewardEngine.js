@@ -1,5 +1,5 @@
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
-import { planCoinCredit } from './walletEngine.js';
+import { isCoinAmount, planCoinCredit } from './walletEngine.js';
 import { consumePopulationUnits } from './ecologyEngine.js';
 import { awardExperience } from './progressionEngine.js';
 import { createDefeatedEnemyResourceOpportunity } from './resourceOpportunityEngine.js';
@@ -11,7 +11,8 @@ export function resolveBattleRewards(state, battle, options = {}) {
 
     const defeatedEnemies = battle.combatants.filter((combatant) => combatant.type === 'enemy' && combatant.battle.defeated);
     const exp = defeatedEnemies.reduce((total, enemy) => total + (Number(enemy.expValue) || 0), 0);
-    const coin = defeatedEnemies.reduce((total, enemy) => total + inferCoinReward(enemy), 0);
+    const coin = sumDefeatedEnemyCoin(battle.combatants);
+    if (coin === null) return { ok: false, code: 'rewards.invalid-enemy-coin', message: 'Defeated enemy Coin values must have a valid safe-integer total.' };
     const nextCoin = planCoinCredit(state.player.wallet, coin);
     if (nextCoin === null) return { ok: false, code: 'rewards.wallet-limit', message: 'The reward cannot be credited to the current Coin balance.' };
 
@@ -94,8 +95,14 @@ export function describeRewardResult(result) {
     return lines.join('\n');
 }
 
-function inferCoinReward(enemy) {
-    if (Number.isFinite(enemy.coinValue)) return Math.max(0, Math.floor(enemy.coinValue));
-    if ((enemy.identity?.family ?? enemy.family) === 'construct') return 0;
-    return Math.max(0, Math.floor((enemy.level ?? 1) * 3));
+// Battle snapshots, never enemy level or current seed data, own carried cash.
+export function sumDefeatedEnemyCoin(combatants) {
+    let coin = 0;
+    for (const enemy of combatants) {
+        if (enemy?.type !== 'enemy' || enemy.battle?.defeated !== true) continue;
+        if (!isCoinAmount(enemy.coinValue)) return null;
+        coin += enemy.coinValue;
+        if (!isCoinAmount(coin)) return null;
+    }
+    return coin;
 }

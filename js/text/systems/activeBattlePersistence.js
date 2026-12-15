@@ -7,7 +7,10 @@ import { COMBAT_ACTION_HISTORY_LIMIT, validateCombatContract } from './combatTur
 import { validatePersistedPlayerStatuses } from './playerStatusPersistence.js';
 import { validateBattleWeaponKataState } from './weaponKataEngine.js';
 
-export const ACTIVE_BATTLE_PERSISTENCE_VERSION = 5;
+import { isCoinAmount } from './walletEngine.js';
+import { sumDefeatedEnemyCoin } from './rewardEngine.js';
+
+export const ACTIVE_BATTLE_PERSISTENCE_VERSION = 6;
 const BATTLE_PHASES = Object.freeze(['active', 'victory', 'defeat']);
 const COMBATANT_TYPES = Object.freeze(['player', 'companion', 'enemy']);
 
@@ -55,7 +58,10 @@ export function validatePersistedActiveBattle(battle) {
         else ids.add(combatant.id);
         if (!COMBATANT_TYPES.includes(combatant.type)) issues.push(`${path}.type is invalid.`);
         if (combatant.type === 'player') playerCount += 1;
-        if (combatant.type === 'enemy') enemyCount += 1;
+        if (combatant.type === 'enemy') {
+            enemyCount += 1;
+            if (!isCoinAmount(combatant.coinValue)) issues.push(`${path}.coinValue must be a non-negative safe integer.`);
+        }
         if (!isObject(combatant.identity) || !nonEmptyString(combatant.identity.name)) issues.push(`${path}.identity.name must be a non-empty string.`);
         issues.push(...validateResources(combatant.resources, `${path}.resources`));
         if (!isObject(combatant.combat)) issues.push(`${path}.combat must be a persisted combat snapshot.`);
@@ -83,6 +89,17 @@ export function validatePersistedActiveBattle(battle) {
     if (battle.phase === 'active' && (livingAllies < 1 || livingEnemies < 1)) issues.push('activeBattle.phase active requires at least one living ally and enemy.');
     if (battle.phase === 'victory' && (livingAllies < 1 || livingEnemies !== 0)) issues.push('activeBattle.phase victory requires living allies and no living enemies.');
     if (battle.phase === 'defeat' && livingAllies !== 0) issues.push('activeBattle.phase defeat requires no living allies.');
+
+    if (battle.rewards !== undefined && battle.rewards !== null) {
+        if (!isObject(battle.rewards) || battle.rewards.resolved !== true || battle.phase !== 'victory') {
+            issues.push('activeBattle.rewards must be a resolved victory record.');
+        } else {
+            const expectedCoin = sumDefeatedEnemyCoin(battle.combatants);
+            if (!isCoinAmount(battle.rewards.coin) || expectedCoin === null || battle.rewards.coin !== expectedCoin) {
+                issues.push('activeBattle.rewards.coin must equal the safe integer defeated enemy Coin total.');
+            }
+        }
+    }
 
     const contractIssues = validateCombatContract(battle);
     issues.push(...prefix(contractIssues, 'activeBattle.'));

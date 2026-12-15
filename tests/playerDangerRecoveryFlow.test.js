@@ -92,7 +92,7 @@ test('PX6 keeps livelihood and field danger as competing semantic goals, then re
     const expAfter = state.player.progression.exp;
     const coinAfter = state.player.wallet.coin;
     assert.ok(expAfter > expBefore);
-    assert.ok(coinAfter > coinBefore);
+    assert.equal(coinAfter, coinBefore, 'wildlife victory creates no direct cash');
 
     const resources = listResourceOpportunities(state);
     assert.equal(resources.length, 1);

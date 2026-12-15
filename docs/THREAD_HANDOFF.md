@@ -4,14 +4,14 @@
 
 ## Checkpoint
 
-2026-12-14. Inspected exact main `373073a7879ea334172f3843ade3f6fef502b1cd`; Data95 tending fee validated. Documentation-only combat cash-source audit follows. [Previous handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/373073a7879ea334172f3843ade3f6fef502b1cd/docs/THREAD_HANDOFF.md).
+2026-12-14. Inspected exact main `99b55ba04082aa748224e901003443cb10b128ac`; Data96 / State23 combat monetary implementation follows. [Previous handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/99b55ba04082aa748224e901003443cb10b128ac/docs/THREAD_HANDOFF.md).
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    22
-Data:          95
+Game State:    23
+Data:          96
 Benchmark:     3
 ```
 
@@ -19,31 +19,29 @@ First Playable NOT ACCEPTED.
 
 ## Current assignment
 
-**M2 tending fee VALIDATED; combat cash-source audit COMPLETE (E0 recommendation; payout unchanged).** User directs currency focus and incidental removal of unused FFXI reference material only. [Monetary authority](MONETARY_SYSTEM.md), [staples](M2_STAPLE_CURRENCY_CALIBRATION.md), [service and household audit](M2_SERVICE_INCOME_CALIBRATION.md). Coin=Cold Iron3g=1; Brass5, Silver50, Rose Gold500, Gold Finger10000, Mythril Crown5000000; one safe integer wallet.coin; Coin/Finger trade display, Crown reserved. No new paid gameplay or recipe expansion.
+**M2e combat cash IMPLEMENTED, exact CI pending.** [Combat cash authority](M2_COMBAT_CASH_SOURCE_AUDIT.md), [monetary system](MONETARY_SYSTEM.md), [service audit](M2_SERVICE_INCOME_CALIBRATION.md). User currency focus, incidental unused legacy currency cleanup only. Coin=Cold Iron3g=1, Brass5, Silver50, Rose Gold500, Gold Finger10000, Mythril Crown5000000; wallet.coin only. No new recipes/stock/income systems.
 
 ## Validation
 
-- Exact inspected main [Check49365145363](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145363) job151922656885 PASS985/985, repository audit/census/bench/sample PASS; [R1 49365145249](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145249) PASS.
-- [R2 49365145098](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145098) job151922909546 FAIL only known natural Barkboar hunt; scripted, DEV1 assisted manufacturing, T2a unassisted market, T2d copper and T2e natural wire sale all PASS. Prior intermittent assisted failure did not recur. No new monetary regression, no E4. Exact 5b44a00 Check49424770039 job152134159953 PASS985/985, R1 49424769971 PASS, R2 49424769974 retained Thornwall blocker only; DEV1 and trade passed. Exact Data95 [Check49449337664](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49449337664) job152218586246 PASS987/987 incl both paid-fee reopen cases and invalid fee rejection; audit/census/bench/sample PASS. R1 49449337708 PASS; R2 49449337577 job152218585539 FAIL retained natural Thornwall blocker only; DEV1 and trade passed incl wire3->19 at16. Documentation successor CI pending; no local execution claimed.
-- Data95 changes only the existing tending fee/paid validation and cultivation0.3.1. State22 and Account5 unchanged. 80 valuation records, 29 live/51 candidate; 17 metal/fuel and 12 staple quote pairs; 147 shop offers unchanged in count, 25 across six reviewed stocked IDs. 143/252/54 source/production/chain inventories, 14 method candidates, census254 recipes/processes.
+- Exact prior Data95 `373073a` Check49449337664 job152218586246 PASS987/987 incl paid4/12 reload tests; R1 PASS, R2 natural Thornwall failure only. Exact inspected main `99b55ba` [Check49451744712](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49451744712) job152226632206 PASS987/987, audit/census/bench/sample PASS; [R1 49451744648](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49451744648) PASS; [R2 49451744710](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49451744710) job152226632473 FAIL only known natural Thornwall hunt, all other scripted/DEV1/T2a/T2d/T2e PASS. No E4.
+- Data96 exact successor CI pending; local git DNS failed, no local execution claimed. Added test coverage for fixed seeds, zero default, invalid amount, mixed enemy, aggregate/wallet overflow, ecology atomicity, required snapshot, real save/reopen and resolved reward match/replay. Targeted reference inspection, not exhaustive code search.
+- 80 valuation records29 live/51 candidate, 17 metal/fuel and12 staple quote pairs,147 shop offers (25 across six reviewed stocked IDs), 143/252/54 source/production/chain, 14 method candidates, census254 recipes/processes retained.
 
 ## Completed
 
-- Reconciled exact-head CI and R2 blocker. Read actual transport, commitment, delegation, reward, enemy creation, training, recovery and home payment authorities. 21 explicit commission Coin rewards 18–92, seven scheduled fare services; no ordinary employment or paid lodging authority demonstrated. Preserved all prices.
-- New hires pay4 Coin, existing accepted paid12 assignments stay valid; strict paid fee whitelist4/12, no additional debit/refund or new field. Focused tests cover fresh/exact/insufficient balance, duplicate requests, active/completed reopen at4/12, completion event amount and invalid fee rejection. Historical paid12 fixture is simulated, not an imported old save.
-- Confirmed wildlife cash fallback level*3, construct exception, explicit coinValue read but createEnemy does not preserve option; reward test expects hare3. Recommend no direct wildlife cash unless authored physical explanation, explicitly authored purse-bearing reward; projection/persistence audit before change. Keep actual recovery/provenance and combat balance.
-- [Combat cash audit](M2_COMBAT_CASH_SOURCE_AUDIT.md): all 17 seed templates/16 distinct ecology-backed IDs, factory/projection/battle/save/reward chain and actual journey dependencies. Propose fixed 9/15/9/9 Coin for four raiders, zero for 12 natural creatures and dummy; no automatic level payout. Current 23-Coin Thornwall pre-shopping would become20, water8 affordable; natural wire 3->19 would become0->16. These are projected, not validated post-change. Proposed State23/Data96 for required persisted enemy coinValue; no runtime change.
-- Household/wage/fare affordability comparisons recorded; no paid inn, rent, salary, cash generation, bank or currency item implemented. No further legacy removal warranted in reviewed surface.
+- Enemy factory retains coinValue (default0 only when omitted), rejects malformed authored amount. Four fixed raider purses9/15/9/9; 12 natural templates and dummy0. Existing seed/battle projection preserves primitive, reward settlement uses exact safe sum before any economy/XP/ecology/body mutation. Resolved reward record Coin checked against defeated snapshot. State23/Data96 deliberate current-schema contract; no State22 migration; enemyEntity0.5.0, battleRewards0.8.0, activeBattlePersistence0.7.0.
+- Updated prior stale wildlife reward tests and current schema version assertions. Ordinary journey projected Thornwall20 before water8, five surplus resin lots instead of four (+25 rather than +20) to cover two hides40 without substitute cash; reserve one lot. Natural wire expected0->16. Preserve commissions, prices, EXP, ecology, physical recovery, no combat tune. E2/E3 not yet observed on new runtime.
+- Earlier tending quote4 validated, prior paid12 accepted within current schema; no additional debit/refund. Existing finite commissions18–92, seven fares unchanged. No new wage/lodging systems, banking or minting.
 
 ## Open blockers
 
-- Natural Barkboar journey remains blocked; combat balancing outside currency scope. First Playable not accepted.
-- Combat cash runtime not changed; next implementation needs explicit safe integer snapshot/aggregate authority, State23 decision and new ordinary journey evidence. Daily income and finite demand not simulated; household and lodging quotes E0.
-- Iron/steel/flux/hardware and linked wood/fiber/adhesive/gear values outstanding; manufactured starter gear canonical value0 and retail below material cost. No new recipes/stock.
+- Natural Barkboar hunt known legitimate loss; not a currency defect. First Playable not accepted.
+- Exact Data96 Check and ordinary browser evidence pending. Correct only related regressions; if extra resin route hits actual resource/availability constraint diagnose it, do not inject cash.
+- Iron/steel/flux/hardware and linked wood/fiber/adhesive/gear values outstanding; manufactured starter gear canonical value0 and retail below material cost. No new recipes.
 
 ## Next bounded action
 
-Refresh actual main and exact CI. Implement only the [combat cash snapshot tranche](M2_COMBAT_CASH_SOURCE_AUDIT.md): explicit nonnegative safe integer enemy coinValue, zero default, authored four fixed raider purses, no wildlife cash, preflight aggregate before any mutation; required persisted snapshot and deliberate State23/Data96 contract (pre-alpha, no automatic migration), exactly-once/save tests, update affected actual browser wallet assertions. Preserve XP, body/recovery, ecology, combat, commissions and other prices. Verify Check/R1/R2; isolate known Barkboar failure. Then existing iron/steel/flux/hardware and connected gear economics. No new wages/lodging, banking/minting or recipes.
+Refresh actual main/exact Data96 Check/R1/R2; reconcile/fix related regressions only (particularly State23 current-schema assertions, natural hide trade funding and wire0->16). If clean, next selected existing iron/steel/flux/hardware valuation tranche: audit existing resource/production/merchant pairs and input/output economics, revise coherent bounded bid/ask set, no recipes/stock or new mastery systems. Preserve E0/E2/E3 distinctions and known natural hunt blocker; no maturity promotion.
 
 ## Continuity
 

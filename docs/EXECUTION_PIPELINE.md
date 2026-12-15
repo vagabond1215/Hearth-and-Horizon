@@ -6,8 +6,8 @@
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    22
-Data:          95
+Game State:    23
+Data:          96
 Benchmark:     3
 ```
 
@@ -110,3 +110,8 @@ Exact starting 5b44a00 Check49424770039 job152134159953 PASS985/985, audit/censu
 ## M2d combat cash-source audit (Data95)
 
 Exact 373073a7879ea334172f3843ade3f6fef502b1cd Check49449337664 job152218586246 PASS987/987 incl paid4/12 and invalid fee tests; R1 49449337708 PASS, R2 49449337577 known natural Thornwall blocker only, DEV1 and trade PASS incl wire3->19. [Combat cash source and route audit](M2_COMBAT_CASH_SOURCE_AUDIT.md) traces all17 seeds/16 ecology refs, entity/battle projection, save/reward validation gaps; proposed 4 authored raider amounts9/15/9/9, wildlife/dummy0. Thornwall expected20 before water8, wire0->16 projected. Next implement required enemy coinValue snapshot with strict safe integer/aggregate and exactly-once/save evidence, deliberate State23/Data96 contract; no runtime or version change in this audit. Then metallurgy and linked gear. No new recipes or maturity promotion.
+
+
+## M2e explicit combat cash implementation (Data96 / State23)
+
+Exact parent99b55ba Check49451744712 job152226632206 PASS987/987 audit/census/bench/sample; R1 49451744648 PASS; R2 49451744710 job152226632473 retained natural Thornwall blocker only; other steps PASS. New required enemy coinValue snapshot, four fixed raider amounts9/15/9/9, default0, validated aggregate and wallet preflight, no level fallback. State23/Data96, no migration; existing XP/body/ecology/commissions retained. Focused regression and actual journey expectation updates: Thornwall20 before water8; five resin lots instead of four to fund 40 hide purchase, keep one lot; wire0->16. These outcomes are projected until exact successor Check/R1/R2. Next reconcile CI and related failures only, then separately existing iron/steel/flux/hardware valuation. No recipe expansion or maturity promotion.
