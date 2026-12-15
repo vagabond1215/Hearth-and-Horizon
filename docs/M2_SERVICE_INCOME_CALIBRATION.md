@@ -61,3 +61,8 @@ The household 25 is illustrative, not a runtime debit (food15–25 and shared ho
 ## Closeout and next bounded task
 
 No runtime/data version change; source/recipe/shop counts and currency ratios preserved. This is a source-backed design audit, not executable validation of proposed prices. Next: implement the narrowly scoped tending fee and paid-record test tranche above, then separately review explicit combat cash authority and natural affordability before any removal of fallback. Resume iron/steel/flux/hardware and linked gear valuation after selected monetary work; no recipe expansion, new occupations, housing charges, banking, minting, physical cash, or broad FFXI cleanup.
+
+
+## Data95 tending fee implementation
+
+New hires now cost4 Coin. The existing assignment.wageCoin records the prepaid fee and accepts exactly 4 or historical12; no migration, refund, repeated debit, or new assignment field. Completion continues using the paid value and existing deterministic boundary. Existing seed and harvest yields unchanged; gross contribution per delegated cycle now2 before other costs (prior -6). Cultivation system0.3.1; Data95, State22/Account5 unchanged. Tests extend the real routine UI/save flow for current4 and constructed prior12 paid record, duplicate, exact/insufficient funds, invalid fees, completion event, save/reopen and no replay. Exact CI pending; no local run due DNS. Combat cash authority remains the next separate audit.

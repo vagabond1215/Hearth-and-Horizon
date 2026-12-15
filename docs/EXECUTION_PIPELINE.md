@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    22
-Data:          94
+Data:          95
 Benchmark:     3
 ```
 
@@ -100,3 +100,8 @@ M2 exact evidence correction: Exact runtime bb1c7c44 Check49364263495 job1519194
 ## M2 existing service and cash-source audit (Data94, design only)
 
 Exact 1b4ed625e31318706a9e74e27a974e097f7b6cc0 Check49365145363 job151922656885 PASS985/985, audit/census/benchmark/sample PASS; R1 49365145249 PASS; R2 49365145098 job151922909546 only natural Barkboar failure, assisted manufacturing and other trade/journey steps PASS. [Service/income audit](M2_SERVICE_INCOME_CALIBRATION.md) records current payment paths, fares, commissions, actual paid assignment validator, wildlife cash fallback and household affordability. Recommend future tending fee4 vs live12, preserve accepted historical 12/4 assignment amounts and exact-once behavior. No runtime or version change. Next bounded implementation tending fee, then separately combat money-source projection/provenance audit, then iron/steel/flux/hardware and linked gear. No new wages/lodging, stock, recipe, physical money, or maturity promotion.
+
+
+## M2 existing tending fee recalibration (Data95)
+
+Exact starting 5b44a00 Check49424770039 job152134159953 PASS985/985, audit/census/benchmark/sample PASS; R1 49424769971 PASS; R2 49424769974 natural Thornwall blocker only, DEV1 and existing trade flows PASS. Data95 changes existing new-hire fee12->4 and validates paid records4/12; cultivation0.3.1, State22 unchanged, no new clock, refund, field or income system. Focused tests cover exact funds, insufficient funds, repeat hire, active/completed reopen, historical paid12 fixture and invalid amounts. Exact successor CI pending. Next separately trace explicit combat cash-source projection/persistence before changing payout. No recipe expansion or maturity promotion.

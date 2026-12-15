@@ -36,7 +36,9 @@ export const CULTIVATION_TEND_DUE_SECONDS = SECONDS_PER_DAY;
 export const CULTIVATION_BASE_PREPARE_SECONDS = 15 * 60;
 export const CULTIVATION_BASE_TEND_SECONDS = 10 * 60;
 export const CULTIVATION_BASE_HARVEST_QUANTITY = 3;
-export const CULTIVATION_DELEGATION_WAGE_COIN = 12;
+export const CULTIVATION_DELEGATION_WAGE_COIN = 4;
+// Persisted assignments record the accepted prepaid fee, not today's quote.
+const CULTIVATION_ACCEPTED_PAID_FEES_COIN = Object.freeze([12, CULTIVATION_DELEGATION_WAGE_COIN]);
 export const CULTIVATION_DELEGATION_UNLOCK_HARVESTS = 1;
 export const CULTIVATION_DELEGATION_UNLOCK_PROFICIENCY = 4;
 export const CULTIVATION_DELEGATED_TEND_SECONDS = CULTIVATION_BASE_TEND_SECONDS;
@@ -640,7 +642,7 @@ export function validateCultivationState(cultivation, workState = null) {
         if (assignment.version !== CULTIVATION_DELEGATION_VERSION) issues.push(`cultivation.plot.delegation.assignment.version must be ${CULTIVATION_DELEGATION_VERSION}.`);
         if (!positiveInteger(assignment.cycle) || assignment.cycle !== crop?.cycle) issues.push('cultivation.plot.delegation.assignment.cycle must match the growing crop cycle.');
         if (!CULTIVATION_DELEGATION_STATUSES.includes(assignment.status)) issues.push('cultivation.plot.delegation.assignment.status is invalid.');
-        if (assignment.wageCoin !== CULTIVATION_DELEGATION_WAGE_COIN) issues.push(`cultivation.plot.delegation.assignment.wageCoin must be ${CULTIVATION_DELEGATION_WAGE_COIN}.`);
+        if (!CULTIVATION_ACCEPTED_PAID_FEES_COIN.includes(assignment.wageCoin)) issues.push(`cultivation.plot.delegation.assignment.wageCoin must be an accepted paid fee (${CULTIVATION_ACCEPTED_PAID_FEES_COIN.join(', ')} Coin).`);
         if (!nonNegativeInteger(assignment.hiredAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.hiredAtWorldSeconds is invalid.');
         if (!nonNegativeInteger(assignment.startsAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.startsAtWorldSeconds is invalid.');
         if (!nonNegativeInteger(assignment.completesAtWorldSeconds)) issues.push('cultivation.plot.delegation.assignment.completesAtWorldSeconds is invalid.');

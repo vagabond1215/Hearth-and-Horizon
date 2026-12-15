@@ -601,3 +601,6 @@ If the answer to several is no, redesign or defer it.
 ## Current monetary calibration (Data94)
 
 Canonical Coin wallet validated at Data93; [M2 staple evidence](M2_STAPLE_CURRENCY_CALIBRATION.md) sets existing bread10, water8, ration20 and grain/meal quote anchors. Wage, service fees, household and lodging feasibility remain calibration work. Historical currency-only reference entries pruned as encountered; no broad legacy purge. No physical currency or automatic class wage.
+
+
+Data95 monetary continuation: existing tending fee4 Coin for new hires (paid historical12 retained), no salary or paid lodging introduced. [Service authority](M2_SERVICE_INCOME_CALIBRATION.md). Combat monetary-source review follows before resource/gear pricing resumes.

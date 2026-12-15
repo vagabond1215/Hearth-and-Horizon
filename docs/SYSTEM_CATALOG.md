@@ -24,7 +24,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    22
-Data:          94
+Data:          95
 Benchmark:     3
 ```
 
@@ -469,3 +469,6 @@ One persisted `wallet.coin` non-negative safe integer; no separate denomination 
 ## Staple purchasing power (Data94)
 
 [Monetary calibration](M2_STAPLE_CURRENCY_CALIBRATION.md) adds 12 existing commodity quotes. Current wallet schema22, safe integer authority, no new saved state or content. Wage/lodging and banking remain design targets, not paid systems.
+
+
+Data95 cultivation revision0.3.1: new local tending hires cost4 Coin; existing paid12 assignments remain valid without repricing or additional debit. Existing crop, delegation and save shape unchanged. See [M2 service audit](M2_SERVICE_INCOME_CALIBRATION.md).

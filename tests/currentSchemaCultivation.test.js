@@ -86,3 +86,45 @@ test('cultivation schema rejects forged crop timing, delegated tending, and malf
     const workIssues = validateCurrentGameStateStructure(active);
     assert.ok(workIssues.some((issue) => issue.includes('activeWorkId work-999999 must reference persisted work')));
 });
+
+test('cultivation paid-fee validation accepts only actual historic and current prices', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const now = state.worldTime.totalSeconds;
+    const plot = state.cultivation.plot;
+    plot.phase = 'growing';
+    plot.cycle = 1;
+    plot.crop = {
+        itemId: 'item-elderwood-sweetroot',
+        cycle: 1,
+        plantedAtWorldSeconds: now,
+        tendDueAtWorldSeconds: now + CULTIVATION_TEND_DUE_SECONDS,
+        readyAtWorldSeconds: now + CULTIVATION_GROWTH_SECONDS,
+        tendedAtWorldSeconds: null,
+        seedProvenance: [],
+    };
+    plot.delegation.assignment = {
+        version: 1,
+        cycle: 1,
+        status: 'active',
+        wageCoin: 4,
+        hiredAtWorldSeconds: now,
+        startsAtWorldSeconds: plot.crop.tendDueAtWorldSeconds,
+        completesAtWorldSeconds: plot.crop.tendDueAtWorldSeconds + CULTIVATION_DELEGATED_TEND_SECONDS,
+        completedAtWorldSeconds: null,
+    };
+    assert.equal(CULTIVATION_DELEGATION_WAGE_COIN, 4);
+    for (const fee of [4, 12]) {
+        plot.delegation.assignment.wageCoin = fee;
+        assert.deepEqual(validateCultivationState(state.cultivation, state.work), []);
+    }
+    for (const fee of [undefined, null, '4', 0, -4, 3, 5, 8, 4.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+        plot.delegation.assignment.wageCoin = fee;
+        assert.ok(validateCultivationState(state.cultivation, state.work)
+            .some((issue) => issue.includes('assignment.wageCoin must be an accepted paid fee')), String(fee));
+    }
+    plot.delegation.assignment.wageCoin = 12;
+    plot.delegation.assignment.status = 'completed';
+    plot.delegation.assignment.completedAtWorldSeconds = plot.delegation.assignment.completesAtWorldSeconds;
+    plot.crop.tendedAtWorldSeconds = plot.delegation.assignment.completedAtWorldSeconds;
+    assert.deepEqual(validateCultivationState(state.cultivation, state.work), []);
+});

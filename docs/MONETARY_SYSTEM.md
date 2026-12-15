@@ -55,3 +55,8 @@ M1 Game State22/Data93 replaces the inherited seven-field wallet with `wallet.co
 ## M2 service and income audit (Data94, E0 proposals)
 
 [Existing payment and household feasibility audit](M2_SERVICE_INCOME_CALIBRATION.md) reconciles exact head 985/985, R1 PASS, known natural Barkboar R2 failure only. Proposed tending callout4 Coin (live12 unchanged); historical paid amount is authoritative, not the current price. Preserve accepted assignments and exact-once debit. Combat inherited level*3 payout has no physical provenance for wildlife; explicit coinValue is read but not retained by createEnemy. Future separate audit must preserve authored payment, projection/persistence and ordinary affordability before changing rewards. Existing transport fares and finite commissions retained. No new salary/rent/inn/banking or physical money; wage/lodging targets remain E0.
+
+
+## M2 tending fee implementation (Data95)
+
+New tending assistance quote4 Coin, previously12. The stored assignment.wageCoin is historical payment authority; accepted values4 and12 only. No repricing/refund/recharge, additional clock, automatic salary or save field. Existing yield3 and seed bid3 imply2 Coin gross contribution per delegated cycle before other costs. Cultivation0.3.1; State22/Account5 unchanged. [Evidence and focused test scope](M2_SERVICE_INCOME_CALIBRATION.md#data95-tending-fee-implementation). Exact validation pending.

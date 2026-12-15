@@ -91,14 +91,16 @@ function completeManualFirstCycle(state, uiState) {
     assert.equal(getWorkProficiency(state.player, 'cultivation'), 4);
 }
 
-test('0.8.800 earns paid Sweetroot tending delegation without a second clock, hands-on lock, or duplicate consequence', () => {
+for (const paidFee of [4, 12]) {
+test(`Sweetroot tending preserves ${paidFee} Coin paid fee through reopen and exactly-once completion`, () => {
     installStorage();
     assert.equal(createAccountWithPassword('Delegation Audit', 'pwd', { persistentLogin: true }).ok, true);
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Delegation Auditor' });
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
     completeManualFirstCycle(state, uiState);
-    state.player.wallet.coin = CULTIVATION_DELEGATION_WAGE_COIN * 2;
+    assert.equal(CULTIVATION_DELEGATION_WAGE_COIN, 4);
+    state.player.wallet.coin = 24;
 
     assert.equal(dispatchCultivation(state, uiState).entry.action.intent, 'cultivation.prepare');
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
@@ -129,13 +131,36 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     assert.equal(getBlockingHandsOnTask(state), null, 'paid tending does not occupy the character hands-on work channel');
     assert.equal(state.tasks.records.some((task) => task.kind.includes('cultivation') && task.status === 'active'), false, 'delegated tending creates no crop/helper timed task');
 
+    const originalHire = state.events.records.find((event) => event.type === 'cultivation.tending-delegated');
+    assert.equal(originalHire.data.wageCoin, 4);
+    const initialPaidBalance = state.player.wallet.coin;
+    const duplicateHire = scheduleCultivationTendingDelegation(state);
+    assert.equal(duplicateHire.ok, false);
+    assert.equal(state.player.wallet.coin, initialPaidBalance);
+    assert.equal(state.events.records.filter((event) => event.type === 'cultivation.tending-delegated').length, 1);
+
+    // Construct the prior State22/Data94 paid record using the same shape and
+    // actual historic 12-Coin debit. New hires always use the current 4-Coin quote.
+    if (paidFee === 12) {
+        state.cultivation.plot.delegation.assignment.wageCoin = paidFee;
+        state.player.wallet.coin = coinBefore - paidFee;
+        const index = state.events.records.indexOf(originalHire);
+        state.events.records[index] = {
+            ...originalHire,
+            data: { ...originalHire.data, wageCoin: paidFee, coinRemaining: state.player.wallet.coin },
+        };
+    }
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
     assert.equal(saveGame(state), true);
     state = loadCharacter('Delegation Auditor');
     assert.ok(state);
     const assignment = state.cultivation.plot.delegation.assignment;
     assert.equal(assignment.status, 'active');
-    assert.equal(assignment.wageCoin, CULTIVATION_DELEGATION_WAGE_COIN);
-    assert.equal(state.player.wallet.coin, coinBefore - CULTIVATION_DELEGATION_WAGE_COIN, 'wage is not charged again on load');
+    assert.equal(assignment.wageCoin, paidFee);
+    assert.equal(state.player.wallet.coin, coinBefore - paidFee, 'paid fee is not charged again on load');
+    assert.equal(state.events.records.find((event) => event.type === 'cultivation.tending-delegated').data.wageCoin, paidFee);
+    assert.equal(scheduleCultivationTendingDelegation(state).ok, false);
+    assert.equal(state.player.wallet.coin, coinBefore - paidFee);
 
     advanceTo(state, assignment.completesAtWorldSeconds - 1);
     assert.equal(getCultivationPlotStatus(state), 'delegatedTending');
@@ -153,10 +178,15 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
         1,
     );
 
+    assert.equal(state.events.records.find((event) => event.type === 'cultivation.delegated-tending-completed').data.wageCoin, paidFee);
+    assert.equal(state.player.wallet.coin, coinBefore - paidFee, 'completion neither charges nor refunds');
     assert.equal(saveGame(state), true);
     state = loadCharacter('Delegation Auditor');
     assert.ok(state);
     assert.equal(state.cultivation.plot.delegation.assignment.status, 'completed');
+    assert.equal(state.cultivation.plot.delegation.assignment.wageCoin, paidFee);
+    assert.equal(state.player.wallet.coin, coinBefore - paidFee);
+    assert.deepEqual(reconcileCultivationDelegation(state), []);
     assert.equal(state.cultivation.plot.delegation.completedCount, 1);
     advanceTo(state, state.cultivation.plot.crop.readyAtWorldSeconds);
     assert.equal(getCultivationPlotStatus(state), 'ready');
@@ -182,6 +212,7 @@ test('0.8.800 earns paid Sweetroot tending delegation without a second clock, ha
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
     assert.deepEqual(validateGameState(state), []);
 });
+}
 
 test('delegated tending refuses insufficient wages atomically after the routine is earned', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
@@ -207,5 +238,14 @@ test('delegated tending refuses insufficient wages atomically after the routine 
     assert.equal(result.code, 'cultivation.delegation-blocked');
     assert.equal(state.player.wallet.coin, coinBefore);
     assert.equal(state.cultivation.plot.delegation.assignment, null);
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
+
+    state.player.wallet.coin = 4;
+    const funded = scheduleCultivationTendingDelegation(state);
+    assert.equal(funded.ok, true, funded.display?.text);
+    assert.equal(state.player.wallet.coin, 0, 'exact fee can be paid');
+    assert.equal(state.cultivation.plot.delegation.assignment.wageCoin, 4);
+    assert.equal(scheduleCultivationTendingDelegation(state).ok, false);
+    assert.equal(state.player.wallet.coin, 0);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
