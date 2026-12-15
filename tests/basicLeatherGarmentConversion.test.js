@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -30,7 +31,7 @@ import {
 } from '../js/text/systems/productionEngine.js';
 import { calculateCombatProfile } from '../js/text/systems/statEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 
@@ -139,7 +140,7 @@ test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => 
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
 
     referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
     assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);
@@ -164,7 +165,7 @@ test('crafted Leather Vest and Leather Trousers drive canonical light-armor stat
     addCanonicalItem(state, 'field-knife');
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
     referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
     assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);
@@ -196,7 +197,7 @@ test('A5 crafted leather loadout preserves canonical identities and provenance t
     addCanonicalItem(state, 'field-knife');
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
     referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
     assert.equal(enterLocalityPoi(state, 'poi-sandoria-s-faulpie').ok, true);
     addCanonicalItem(state, 'item-elderwood-tanned-hide', 3);
     addCanonicalItem(state, 'item-elderwood-hide-binding', 2);

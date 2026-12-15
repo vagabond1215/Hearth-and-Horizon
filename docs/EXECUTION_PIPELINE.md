@@ -12,6 +12,8 @@ Benchmark:     3
 ```
 
 ## Current assignment
+**Active bounded unit (2026-12-15): R4d locality integration.** Independent discovery/memory, paced actions, narrative access and learned district network implemented on PR #415; exact f046458 Check 1012/1012 and prior identical-runtime R1 pass. Reconcile actual merge state and main R2/locality results using THREAD_HANDOFF.md. No new content packet or phase promotion. Earlier status below is historical evidence, not the active queue.
+
 R0 — product rebaseline and maturity roadmap (governance only). R1 COMPLETE; [baseline evidence](R1_BROWSER_RUNTIME_BASELINE.md). R2 scripted baseline PASS; independent acceptance pending; [plan and evidence](R2_FRESH_CHARACTER_JOURNEY.md). R4.1 focused activity repair verified on Thornwall; [repair](R4_1_ACTIVITY_PROGRESSION_REPAIR.md). R4.2 save integrity VERIFIED (E2/E3 Thornwall); [evidence and ledger](R4_2_SAVE_INTEGRITY_AND_CONNECTIVITY.md). R4.3 merchant transactions observed E2/E3, trade persistence verified on aabcc25b; [repair ledger](R4_3_MERCHANT_CONNECTIVITY.md). R4.4a forge reachability VERIFIED; R4.4b glove mechanics VERIFIED (QA-assisted); ordinary market hide reachability verified in T2a; [ledger](R4_4_MANUFACTURING_REACHABILITY.md). [Trade/workshop/Builder design](TRADE_AND_WORKSHOP_ARCHITECTURE.md) approved; follow its staged sequence. Do not run future work automatically. See [ROADMAP.md](ROADMAP.md) for R1–R5 and later phase gates. See [THREAD_HANDOFF.md](THREAD_HANDOFF.md) for exact current evidence. First Playable is NOT ACCEPTED.
 
 | Order | Unit | Status |

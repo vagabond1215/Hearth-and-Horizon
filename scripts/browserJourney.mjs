@@ -65,6 +65,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         const label = (await locator.innerText()).trim();
         report.journey.actions.push({ phase, label, before: await place() });
         await locator.click();
+        // Real browser pacing is part of the ordinary action, not a test bypass.
+        if (await page.locator('[data-locality-search]').count()) {
+            await page.locator('[data-locality-search]').first().waitFor({ state: 'detached', timeout: 15000 });
+        }
         await observe('after ' + label);
     }
     async function view(label) {
@@ -201,15 +205,27 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 if (await card().count() !== 1) throw new Error('Could not discover ' + description);
             }
+            let retraceAttempts = 0;
+            let retraceMisses = 0;
+            async function retrace(button, description) {
+                for (let i = 0; i < 60; i++) {
+                    if (await button.count() !== 1) throw new Error('Missing remembered action for ' + description);
+                    if (!/^Retrace your steps toward /.test(await button.innerText())) return;
+                    const beforePlace = await place();
+                    const beforeTime = await page.locator('.time-status').innerText();
+                    await click(button);
+                    retraceAttempts++;
+                    if (await place() !== beforePlace) throw new Error('Retrace crossed district without separate action');
+                    if (await page.locator('.time-status').innerText() === beforeTime) throw new Error('Retrace did not spend fictional time');
+                    if (/^Retrace your steps toward /.test(await button.innerText())) retraceMisses++;
+                }
+                throw new Error('Ordinary retrace observation budget exhausted for ' + description);
+            }
             async function cross(name) {
                 await findCard(() => route(name), name);
                 const button = routeButton(name);
-                if (/^Retrace your steps toward /.test(await button.innerText())) {
-                    const before = await place();
-                    await click(button);
-                    if (await place() !== before) throw new Error('Re-find crossed district without separate action');
-                }
-                if (!/^(Enter|Walk to) ·/.test(await button.innerText())) throw new Error('Expected crossing action for ' + name);
+                await retrace(button, name);
+                if (!/^Follow the way into /.test(await button.innerText())) throw new Error('Expected crossing action for ' + name);
                 await click(button);
                 if (await place() !== name) throw new Error('Wrong crossing destination');
             }
@@ -225,9 +241,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('visit guild without losing routes', async () => {
                 const button = guild().locator('[data-information-action]');
                 // If the last discovery was the district crossing, re-find the guild.
-                if (/^Retrace your steps toward /.test(await button.innerText())) await click(button);
-                if (/^(Approach|Go to)/.test(await button.innerText())) await click(button);
-                if (!/^Enter ·/.test(await button.innerText())) throw new Error('Guild entrance unavailable');
+                await retrace(button, 'goldsmithing guild');
+                if (/^(Approach|Go to|Make your way to|Go closer to)/.test(await button.innerText())) await click(button);
+                if (!/^Step inside /.test(await button.innerText())) throw new Error('Guild entrance unavailable');
                 await click(button);
                 if (await context().getByRole('button', { name: 'Leave', exact: true }).count() !== 1) throw new Error('Guild has no leave action');
                 if (await route(foundry).count() !== 1 || await routeButton(foundry).count()) throw new Error('Inside guild route should be remembered but crossing blocked');
@@ -236,17 +252,26 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('return to remembered district and reopen', async () => {
                 const before = await page.locator('.time-status').innerText();
-                await click(routeButton(foundry));
+                await retrace(routeButton(foundry), foundry);
                 if (await place() !== market || await page.locator('.time-status').innerText() === before) throw new Error('Re-find must spend ordinary fictional time without crossing');
-                if (!/^Enter ·/.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing does not expose separate entry');
+                if (!/^Follow the way into /.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing does not expose separate entry');
                 await saveAndReopen();
                 await view('World');
-                if (!/^Enter ·/.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing lost after reopening');
+                if (!/^Follow the way into /.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing lost after reopening');
                 await click(routeButton(foundry));
                 if (await place() !== foundry) throw new Error('Did not reach Foundry Hall');
                 await saveAndReopen();
                 if (await place() !== foundry) throw new Error('District crossing did not persist');
-                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, reopened: true, developerInterventions: 0 };
+                await view('World');
+                const network = world().locator('.locality-network');
+                const marketNode = network.locator('[data-network-node="brasshaven-market-ring"]');
+                if (await marketNode.count() !== 1 || await network.locator('[data-network-node="brasshaven-delvers-ward"]').count() !== 1) throw new Error('Learned network lost districts on crossing/reopen');
+                if (await network.locator('[data-network-edge="brasshaven-market-ring->brasshaven-foundry-hall"]').count() !== 1) throw new Error('Learned outgoing edge lost');
+                await marketNode.click();
+                if (await place() !== foundry) throw new Error('Map inspection performed movement');
+                if (await network.locator('#local-network-brasshaven-market-ring [data-information-action]').count()) throw new Error('Remote map offered direct service access');
+
+                report.journey.localityRepair = { outcome: 'PASS', route: [market, ward, market, foundry], guildVisited: true, rememberedCrossingAfterLeave: true, refindSeparateFromCrossing: true, retraceAttempts, retraceMisses, learnedNetworkAfterReopen: true, reopened: true, developerInterventions: 0 };
             });
             return;
         }
@@ -256,23 +281,23 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const greeted = new Set();
             for (let i = 0; i < 16; i++) {
                 if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
-                const greet = context().getByRole('button', { name: new RegExp('^Greet · .*' + guide, 'i') });
+                const greet = context().getByRole('button', { name: new RegExp('^Speak with .*' + guide, 'i') });
                 if (await greet.count() === 1) { await click(greet); continue; }
-                const unknownGreet = context().getByRole('button', { name: /^Greet ·/i });
+                const unknownGreet = context().getByRole('button', { name: /^Speak with /i });
                 const leave = context().getByRole('button', { name: 'Leave', exact: true });
                 if (await leave.count() === 1) {
                     if (await unknownGreet.count() === 1) {
                         const label = await unknownGreet.innerText();
-                        if (!greeted.has(label) && /^Greet · (a |an |the )/i.test(label)) {
+                        if (!greeted.has(label) && /^Speak with (a |an |the )/i.test(label)) {
                             greeted.add(label);
                             await click(unknownGreet); continue;
                         }
                     }
                     await click(leave); continue;
                 }
-                const enter = context().getByRole('button', { name: new RegExp('^Enter · .*' + guide, 'i') });
+                const enter = context().getByRole('button', { name: new RegExp('^Step inside .*' + guide, 'i') });
                 if (await enter.count() === 1) { await click(enter); continue; }
-                const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Greet|Go to|Enter)/i });
+                const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Speak with|Go to|Enter|Step inside|Make your way to|Retrace your steps|Look for)/i });
                 if (await contact.count() === 1) { await click(contact); continue; }
                 // Continue past unrelated entrances; do not repeatedly enter a known wrong venue.
                 const continuation = context().getByRole('button', { name: 'Continue Exploring', exact: true });
@@ -319,7 +344,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await next.count() !== 1) throw new Error('Copper livelihood lacks a unique facility access action');
                     const label = await next.innerText();
                     if (label === 'Start · ' + smelt) break;
-                    if (!/^(Go to|Enter|Leave|Look for|Explore)/.test(label)) throw new Error('Unexpected copper referral action: ' + label);
+                    if (!/^(Go to|Enter|Step inside|Make your way to|Approach|Go closer to|Leave|Look for|Explore|Retrace your steps)/.test(label)) throw new Error('Unexpected copper referral action: ' + label);
                     await click(next);
                     if (i === 15) throw new Error('Brasshaven studio discovery budget exhausted');
                 }
@@ -494,11 +519,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 for(let i=0;i<24;i++){
                     const section=tradeSection();
                     if(await section.count()===1 && shopName.test(await section.innerText()) && await section.getByRole('button',{name:'Sell 1 · Drawn Copper Wire',exact:true}).count()===1) break;
-                    const shop=context().getByRole('button',{name:/^Shop · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    const shop=context().getByRole('button',{name:/^Browse wares with (Tessa Rook|Mae Oris|Dessa Rivet)$/});
                     if(await shop.count()===1){await click(shop);continue;}
-                    const visit=page.locator('.primary-view').getByRole('button',{name:/^Visit · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    const visit=page.locator('.primary-view').getByRole('button',{name:/^(Approach|Retrace your steps toward) (Tessa Rook|Mae Oris|Dessa Rivet)$/});
                     if(await visit.count()){await click(visit.first());continue;}
-                    const approach=context().getByRole('button',{name:/^(Approach|Greet|Go to|Enter) · (Tessa Rook|Mae Oris|Dessa Rivet)$/});
+                    const approach=context().getByRole('button',{name:/^(Approach|Speak with|Go to|Enter) (Tessa Rook|Mae Oris|Dessa Rivet)$/});
                     if(await approach.count()){await click(approach.first());continue;}
                     let advanced=false;
                     for(const label of ['Leave','Look Around','Continue Exploring','Explore']){
@@ -776,7 +801,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
             await stage('merchant purchase and sale', async () => {
                 await assertScene('venue');
-                await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
+                await click(context().getByRole('button', { name: 'Browse wares with Nessa Woodmere', exact: true }));
                 if (!(await nav('Craft').getAttribute('class')).split(/\s+/).includes('selected')) throw new Error('Shop did not open Craft/Trade');
                 if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');
                 const before = await wallet();
@@ -840,12 +865,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     }
                     await travelTo(home, tradeLead);
                     for (let i = 0; i < 8; i++) {
-                        if (await context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }).count() === 1) break;
+                        if (await context().getByRole('button', { name: 'Browse wares with Nessa Woodmere', exact: true }).count() === 1) break;
                         const next = tradeLead().locator('[data-opportunity-action]');
                         if (await next.count() !== 1) throw new Error('Hide trade lacks a visible route to Nessa');
                         await click(next);
                     }
-                    await click(context().getByRole('button', { name: 'Shop · Nessa Woodmere', exact: true }));
+                    await click(context().getByRole('button', { name: 'Browse wares with Nessa Woodmere', exact: true }));
                     const beforeSales = await wallet();
                     for (let i = 0; i < 5; i++) {
                         // Distinct harvest timestamps preserve distinct provenance stacks; sell one displayed lot at a time.
@@ -911,7 +936,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 for (let i = 0; i < 12; i++) {
                     if (await gloves().getByRole('button', { name: /^Deliver · Grip for the Resin Crews$/ }).count() === 1) break;
                     const finish = context().getByRole('button', { name: /^Finish ·/ });
-                    const enter = context().getByRole('button', { name: /^Enter · Edrin Bale$/i });
+                    const enter = context().getByRole('button', { name: /^Step inside .*\(Edrin Bale\)$/i });
                     if (await finish.count() === 1) await click(finish);
                     else if (await enter.count() === 1) await click(enter);
                     else {
@@ -961,7 +986,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     const next=entry.locator('[data-service-action]');
                     if (await next.count()!==1) break;
                     const label=await next.innerText();
-                    if (!/^(Go to|Enter|Leave)/.test(label)) break;
+                    if (!/^(Go to|Enter|Step inside|Make your way to|Approach|Leave|Retrace your steps)/.test(label)) break;
                     await click(next);
                 }
                 for (const name of ['Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Cure Barkboar Hide Binding','Cure Barkboar Hide Binding','Stitch Leather Vest','Stitch Leather Trousers']) {
@@ -1004,7 +1029,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                             if(await next.count()===1){
                                 const label=await next.innerText();
                                 if(/^Start ·/.test(label)) return;
-                                if(/^(Go to|Enter|Leave|Look for|Explore)/.test(label)){await click(next);continue;}
+                                if(/^(Go to|Enter|Step inside|Make your way to|Approach|Go closer to|Leave|Look for|Explore|Retrace your steps)/.test(label)){await click(next);continue;}
                             }
                         }
                         const look=await discoveryAction(i);
@@ -1018,7 +1043,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await view('World');
                     for(let i=0;i<32;i++){
                         if(await place()===destination)return;
-                        const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Walk to|Enter) · '+destination+'$')});
+                        const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Follow the way into |Retrace your steps toward )'+destination+'$')});
                         if(await go.count()===1){await click(go);continue;}
                         const look=await discoveryAction(i);
                         if(await look.count()===1){await click(look);continue;}
@@ -1038,23 +1063,19 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 await workshopView();await approachRecipe('Cure Barkboar Hide Binding');
                 for(const name of ['Cure Barkboar Hide Binding','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap']) await doWork(name);
-                // Production does not teach the route back to a guild. Establish real
-                // familiarity while at the tannery before leaving its district; no state reads or grants.
-                await click(context().getByRole('button',{name:'Greet · Edrin Bale',exact:true}));
-                for(let visit=0;visit<5;visit++){
-                    await click(context().getByRole('button',{name:'Leave',exact:true}));
-                    await click(context().getByRole('button',{name:'Enter · Edrin Bale',exact:true}));
-                }
+                // Same-day greeting and reentry must not be used to master the route.
+                // On return, the discovered facility remains visible and can be retraced.
+                await click(context().getByRole('button',{name:'Speak with Edrin Bale',exact:true}));
                 await district('Thornwall Crownward');await workshopView();await approachRecipe('Seal Elderwood Hardwood Board');
                 for(const name of ['Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Cook Amber Resin Pitch','Assemble Elderwood Trail Repair Bundle',"Shape Hunter's Timber Bracer"]) await doWork(name);
                 await district(home);await workshopView();
-                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously familiar Southgate Tannery not retained on return');
+                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously discovered Southgate Tannery not retained on return');
                 await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
                 await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()) || !/Hunter's Timber Bracer/.test(await page.locator('.primary-view').innerText()))throw new Error('Composite gear missing');
                 await saveAndReopen();await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()))throw new Error('Mantle missing after reopen');
-                report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings and ten timed production jobs'};
+                report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings, uncertain return and ten timed production jobs'};
                 });
             }
         }

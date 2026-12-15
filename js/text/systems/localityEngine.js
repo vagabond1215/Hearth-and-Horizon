@@ -3,6 +3,7 @@ import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/poin
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { isSettlementLocality } from './localityClassificationEngine.js';
+import { localityVenueName, isSceneryPoint, localityInteractionActions } from './localityNarrative.js';
 import {
     KNOWLEDGE_STATES,
     canDirectlyNavigateToPoi,
@@ -30,11 +31,15 @@ import { performPoiAction, talkAtCurrentGrid } from './poiEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { advanceSimulationUntilInterrupt } from './simulationInterruptEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
+import { startTimedTask, listTimedTasks, findTimedTask, cancelTimedTask, releaseTimedTask } from './timedTaskEngine.js';
 
 export { SETTLEMENT_LOCALITY_TYPES, isSettlementLocality } from './localityClassificationEngine.js';
 
 export const LOCALITY_NAVIGATION_VERSION = 3;
 export const DEFAULT_LOCALITY_EXPLORE_SECONDS = 120;
+export const DEFAULT_LOCALITY_LOOK_SECONDS = 30;
+export const LOCALITY_SEARCH_PACING_MS = Object.freeze({ look: 5000, explore: 10000 });
+const SEARCH_KIND = 'locality.search';
 
 export function getNavigationMode(state) {
     if (state?.activeBattle?.phase === 'active') return 'combat';
@@ -71,6 +76,48 @@ export function listLocalityDestinations(state, options = {}) {
         });
 }
 
+// Read-only map of the connected component of recorded local crossings. A known
+// destination never implies that its other entrances or reverse route are known.
+export function createLearnedLocalityGraph(state) {
+    const current = getPlace(state?.currentPlaceId);
+    if (!isSettlementLocality(current)) return null;
+    const recorded = Object.values(state.localKnowledge?.connectors ?? {});
+    const edges = [];
+    for (const entry of recorded) {
+        if (![KNOWLEDGE_STATES.SIGHTED, KNOWLEDGE_STATES.RECOGNIZED, KNOWLEDGE_STATES.FAMILIAR].includes(entry.knowledgeState)) continue;
+        const from = getPlace(entry.fromPlaceId);
+        if (!isSettlementLocality(from) || from.nation !== current.nation) continue;
+        const route = listCanonicalLocalityConnections(from).find(({ connection }) => connection.id === entry.connectionId && connection.to === entry.toPlaceId);
+        if (!route) continue;
+        edges.push({ id: route.connection.id, from: from.id, to: route.destination.id,
+            familiar: entry.knowledgeState === KNOWLEDGE_STATES.FAMILIAR,
+            travelSeconds: route.connection.travelSeconds });
+    }
+    // Use edges undirected only for display grouping, never for movement or
+    // for manufacturing a reverse-direction edge.
+    const seen = new Set([current.id]);
+    for (let changed = true; changed;) {
+        changed = false;
+        for (const edge of edges) {
+            if (!seen.has(edge.from) && !seen.has(edge.to)) continue;
+            for (const id of [edge.from, edge.to]) if (!seen.has(id)) { seen.add(id); changed = true; }
+        }
+    }
+    const nodes = [...seen].map(id => {
+        const place = getPlace(id);
+        const knowledge = state.localKnowledge?.places?.[id];
+        const points = getKnownPoisForPlace(state, id, { includeRemembered: true }).map(poi => Object.freeze({
+            id: poi.id, name: getPlayerFacingPoiName(state, poi), type: poi.type,
+            familiar: getPoiKnowledge(state, poi.id)?.knowledgeState === KNOWLEDGE_STATES.FAMILIAR,
+        }));
+        return Object.freeze({ id, name: place.name, current: id === current.id,
+            visited: id === current.id || (knowledge && [KNOWLEDGE_STATES.SIGHTED, KNOWLEDGE_STATES.RECOGNIZED, KNOWLEDGE_STATES.FAMILIAR].includes(knowledge.knowledgeState)) || false,
+            firstSeen: knowledge?.firstSeenAtWorldSeconds ?? 0, points: Object.freeze(points) });
+    }).sort((a,b) => a.firstSeen - b.firstSeen || a.id.localeCompare(b.id));
+    return Object.freeze({ currentId: current.id, nodes: Object.freeze(nodes),
+        edges: Object.freeze(edges.filter(edge => seen.has(edge.from) && seen.has(edge.to)).sort((a,b)=>a.id.localeCompare(b.id)).map(edge=>Object.freeze(edge))) });
+}
+
 export function listLocalityPoints(state, options = {}) {
     if (!isSettlementLocality(state?.currentPlaceId)) return [];
     const limit = Math.max(1, Number(options.limit) || 8);
@@ -92,21 +139,25 @@ export function getLocalityDiscoveryOptions(state) {
     return { canLook, canExplore: createExplorationCandidates(state, current).length > 0 };
 }
 
-export function lookAroundLocality(state) {
+export function lookAroundLocality(state, options = {}) {
+    return resolveLocalityLook(state, options);
+}
+
+function resolveLocalityLook(state, options = {}, elapsed = null) {
     const blocker = validateLocalityExplorationAction(state);
     if (blocker) return blocker;
 
     const current = getPlace(state.currentPlaceId);
-    const contextual = getPoisAtGrid(current.id, state.position)
-        .filter((poi) => !hasSightedPoi(state, poi.id));
-    const otherPois = getPoisForPlace(current.id)
-        .filter((poi) => !hasSightedPoi(state, poi.id))
-        .filter((poi) => !contextual.some((candidate) => candidate.id === poi.id))
-        .sort((a, b) => visibilityRank(a) - visibilityRank(b) || a.id.localeCompare(b.id));
-    const connection = listCanonicalLocalityConnections(current)
-        .find(({ connection: candidate }) => !hasSightedConnection(state, candidate.id));
-
-    const poi = contextual[0] ?? otherPois[0] ?? null;
+    const immediate = new Set(getPoisAtGrid(current.id, state.position).map(poi => poi.id));
+    const candidates = createExplorationCandidates(state, current)
+        .filter(candidate => candidate.kind === 'poi' ? !hasSightedPoi(state, candidate.poi.id) : !hasSightedConnection(state, candidate.connection.id))
+        .map(candidate => ({ ...candidate, weight: candidate.weight * (candidate.kind === 'poi' && immediate.has(candidate.poi.id) ? 6 : 1) }));
+    if (!candidates.length) return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to choose your next destination.', { targetType: null, targetId: null });
+    const advance = elapsed ? null : advanceSimulationUntilInterrupt(state, DEFAULT_LOCALITY_LOOK_SECONDS, { worldTimeOptions: { source: 'localityEngine' } });
+    if (advance?.data?.interrupted) return fail('locality.look-interrupted', 'Your attention is drawn elsewhere.', { interrupt: advance.data.interrupt, secondsAdvanced: advance.data.secondsAdvanced });
+    const chosen = chooseWeighted(candidates, resolveExplorationRoll(state, nextExplorationSequence(state), options.rng));
+    const poi = chosen?.kind === 'poi' ? chosen.poi : null;
+    const connection = chosen?.kind === 'connection' ? chosen : null;
     if (poi) {
         const before = getPoiKnowledge(state, poi.id)?.knowledgeState ?? KNOWLEDGE_STATES.UNKNOWN;
         const knowledge = recordPoiExposure(state, poi, { points: 1 });
@@ -140,6 +191,10 @@ export function lookAroundLocality(state) {
 }
 
 export function exploreLocality(state, options = {}) {
+    return resolveLocalityExplore(state, options);
+}
+
+function resolveLocalityExplore(state, options = {}, elapsed = null) {
     const blocker = validateLocalityExplorationAction(state);
     if (blocker) return blocker;
 
@@ -164,11 +219,11 @@ export function exploreLocality(state, options = {}) {
         });
     }
     const seconds = Math.max(1, Math.floor(Number(options.durationSeconds) || DEFAULT_LOCALITY_EXPLORE_SECONDS));
-    const beforeWorldSeconds = ensureWorldTimeState(state).totalSeconds;
-    const advance = advanceSimulationUntilInterrupt(state, seconds, {
+    const beforeWorldSeconds = elapsed?.beforeWorldSeconds ?? ensureWorldTimeState(state).totalSeconds;
+    const advance = elapsed ? null : advanceSimulationUntilInterrupt(state, seconds, {
         worldTimeOptions: { source: 'localityEngine' },
     });
-    if (advance.data?.interrupted) {
+    if (advance?.data?.interrupted) {
         return fail('locality.explore-interrupted', `Your exploration is interrupted after ${advance.data.secondsAdvanced}s.`, {
             interrupt: advance.data.interrupt,
             secondsAdvanced: advance.data.secondsAdvanced,
@@ -177,16 +232,20 @@ export function exploreLocality(state, options = {}) {
 
     recordPlaceExposure(state, current.id, { points: 1, learnedName: true });
     const sequence = nextExplorationSequence(state);
-    // Deliberate re-finding spends normal, interruptible exploration time; it never
-    // enters the venue or crosses a district. General exploration now always
-    // advances some still-unfamiliar candidate rather than rolling an empty event.
-    const chosen = target
-        ? { kind: 'poi', poi: target }
-        : targetConnection ? { kind: 'connection', ...targetConnection }
-            : chooseWeighted(candidates, resolveExplorationRoll(state, sequence, options.rng));
+    // Purposeful retracing biases encounter selection, never the memory roll.
+    const intendedId = target?.id ?? targetConnection?.connection.id;
+    const candidateId = candidate => candidate.kind === 'poi' ? candidate.poi.id : candidate.connection.id;
+    const pool = candidates.map(candidate => ({ ...candidate, weight: candidate.weight * (candidateId(candidate) === intendedId ? 4 : 1) }));
+    if (intendedId && !pool.some(candidate => candidateId(candidate) === intendedId)) {
+        pool.push(target ? { kind: 'poi', poi: target, weight: 24 } : { kind: 'connection', ...targetConnection, weight: 24 });
+    }
+    // Include a bounded no-find outcome. One selection gives either the intended
+    // destination, a lawful local alternative, or ordinary wandering.
+    const chosen = chooseWeighted([...pool, { kind: 'ambient', weight: 2 }], resolveExplorationRoll(state, sequence, options.rng));
 
     state.activePoiId = null;
-    if (!chosen) {
+    if (!chosen || chosen.kind === 'ambient') {
+        clearCurrentLocalAnchor(state);
         const event = emitSemanticEvent(state, 'locality.explored', {
             placeId: current.id,
             outcome: 'ambient',
@@ -194,7 +253,7 @@ export function exploreLocality(state, options = {}) {
             beforeWorldSeconds,
             afterWorldSeconds: ensureWorldTimeState(state).totalSeconds,
         }, { source: 'localityEngine' });
-        return ok('locality.explored', 'You pause in the local streets. Use Known Places to choose your next destination.', {
+        return ok('locality.explored', 'You wander the local streets, but nothing familiar catches your attention.', {
             outcome: 'ambient',
             secondsAdvanced: seconds,
             eventId: event.id,
@@ -204,7 +263,9 @@ export function exploreLocality(state, options = {}) {
     if (chosen.kind === 'poi') {
         const poi = chosen.poi;
         const before = getPoiKnowledge(state, poi.id)?.knowledgeState ?? KNOWLEDGE_STATES.UNKNOWN;
-        const knowledge = recordPoiExposure(state, poi, { points: 1 });
+        const positioned = setPositionAndDiscover(state, current.id, poi.coordinate);
+        if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
+        const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true, memoryRng: options.memoryRng });
         setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: current.id });
         const label = getPlayerFacingPoiName(state, poi);
         const event = emitSemanticEvent(state, 'locality.explored', {
@@ -233,6 +294,75 @@ export function exploreLocality(state, options = {}) {
     });
 }
 
+// The existing timed-task registry owns the pending action and fictional duration.
+// Wall time is only a player-input pacing gate; it never advances world time itself.
+export function getPendingLocalitySearch(state) {
+    if (!state?.tasks) return null;
+    return listTimedTasks(state).find(task => task.kind === SEARCH_KIND && task.status !== 'cancelled') ?? null;
+}
+
+export function getLocalitySearchProgress(state, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    if (!task) return null;
+    const total = task.data.readyAtMs - task.data.startedAtMs;
+    const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - nowMs));
+    return { taskId: task.id, label: task.label, remainingMs, progress: 1 - remainingMs / total };
+}
+
+export function startPacedLocalitySearch(state, mode, options = {}) {
+    if (getPendingLocalitySearch(state)) return fail('locality.search-active', 'You are already searching the surrounding streets.');
+    const blocker = validateLocalityExplorationAction(state);
+    if (blocker) return blocker;
+    if (!Object.hasOwn(LOCALITY_SEARCH_PACING_MS, mode)) return fail('locality.invalid-search', 'Choose how to search the locality.');
+    const nowMs = options.nowMs;
+    if (!Number.isSafeInteger(nowMs) || nowMs < 0) return fail('locality.invalid-clock', 'The exploration timer is unavailable.');
+    const current = getPlace(state.currentPlaceId);
+    const targetPoiId = mode === 'explore' ? options.targetPoiId ?? null : null;
+    const targetConnectionId = mode === 'explore' ? options.targetConnectionId ?? null : null;
+    if (targetPoiId && targetConnectionId) return fail('locality.search-target-ambiguous', 'Choose one place to look for.');
+    const poi = targetPoiId ? getPointOfInterest(targetPoiId) : null;
+    if (targetPoiId && (!poi || poi.placeId !== current.id || !getPoiKnowledge(state, poi.id))) return fail('locality.search-target-unknown', 'You need a local lead before searching for that place.');
+    const crossing = targetConnectionId ? listCanonicalLocalityConnections(current).find(({ connection }) => connection.id === targetConnectionId) : null;
+    if (targetConnectionId && (!crossing || !hasSightedConnection(state, targetConnectionId))) return fail('locality.search-target-unknown', 'You need to have seen that district entrance first.');
+    const discovery = getLocalityDiscoveryOptions(state);
+    if (mode === 'look' && !discovery.canLook) return ok('locality.observed', 'Nothing else catches your attention here.', { targetId: null });
+    if (mode === 'explore' && !targetPoiId && !targetConnectionId && !discovery.canExplore) return ok('locality.exploration-exhausted', 'You know your way around this district.', { outcome: 'exhausted' });
+    const label = mode === 'look' ? 'Looking around' : poi ? 'Searching for ' + getPlayerFacingPoiName(state, poi) : crossing ? 'Retracing the way toward ' + crossing.destination.name : 'Exploring the local streets';
+    const durationSeconds = mode === 'look' ? DEFAULT_LOCALITY_LOOK_SECONDS : DEFAULT_LOCALITY_EXPLORE_SECONDS;
+    const result = startTimedTask(state, { kind: SEARCH_KIND, channel: 'locality:character', label, durationSeconds,
+        data: { mode, placeId: current.id, targetPoiId, targetConnectionId, startedAtMs: nowMs, readyAtMs: nowMs + LOCALITY_SEARCH_PACING_MS[mode] } });
+    if (!result.ok) return result;
+    return ok('locality.search-started', label + '…', { taskId: result.data.task.id });
+}
+
+export function completePacedLocalitySearch(state, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    if (!task) return null;
+    if (!Number.isSafeInteger(nowMs) || nowMs < task.data.readyAtMs) return fail('locality.search-not-ready', 'You are still searching.');
+    const live = findTimedTask(state, task.id);
+    const abandon = () => {
+        if (live.status === 'active') cancelTimedTask(state, live.id);
+        releaseTimedTask(state, live.id);
+    };
+    if (state.currentPlaceId !== task.data.placeId || state.activePoiId || state.travel?.active || state.activeBattle?.phase === 'active') {
+        abandon();
+        return fail('locality.search-interrupted', 'Your search is interrupted.');
+    }
+    const beforeWorldSeconds = task.startedAtWorldSeconds;
+    const remaining = Math.max(0, task.completesAtWorldSeconds - ensureWorldTimeState(state).totalSeconds);
+    if (live.status === 'active') {
+        const advance = advanceSimulationUntilInterrupt(state, remaining, { worldTimeOptions: { source: 'localityEngine' } });
+        if (!advance.ok || live.status !== 'completed' || (advance.data?.interrupted && advance.data.interrupt?.data?.taskId !== task.id)) {
+            abandon();
+            return fail('locality.search-interrupted', 'Something interrupts your search.', { secondsAdvanced: advance.data?.secondsAdvanced ?? 0 });
+        }
+    }
+    releaseTimedTask(state, live.id);
+    const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId };
+    const elapsed = { beforeWorldSeconds };
+    return task.data.mode === 'look' ? resolveLocalityLook(state, options, elapsed) : resolveLocalityExplore(state, options, elapsed);
+}
+
 export function visitLocalityPoi(state, poiId) {
     if (state?.activeBattle?.phase === 'active') return fail('locality.in-combat', 'You cannot cross the settlement while in battle.');
     if (state?.travel?.active) return fail('locality.travel-active', 'Finish or stop the current journey first.');
@@ -254,12 +384,13 @@ export function visitLocalityPoi(state, poiId) {
     });
     if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
 
-    const knowledge = recordPoiExposure(state, poi, { points: 1 });
+    const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true });
     const requiresEntry = requiresPoiEntryTransition(poi);
     state.activePoiId = requiresEntry ? null : poi.id;
     setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: state.currentPlaceId });
 
     const label = getPlayerFacingPoiName(state, poi);
+    const venue = localityVenueName({ ...poi, name: label });
     const event = emitSemanticEvent(state, 'locality.poi-reached', {
         placeId: state.currentPlaceId,
         poiId: poi.id,
@@ -269,8 +400,8 @@ export function visitLocalityPoi(state, poiId) {
 
     return ok('locality.poi-reached',
         requiresEntry
-            ? `You make your way to ${label}. The entrance is before you; entering is still your choice.`
-            : `You approach ${label}. You can greet them, ask for service, or move on.`,
+            ? `You make your way to ${venue}. The entrance is before you; entering is still your choice.`
+            : isSceneryPoint({ ...poi, availability: getPoiScheduleStatus(state, poi) }) ? `You draw closer to ${label}. You can examine it or move on.` : `You approach ${label}. You can speak with them or move on.`,
         {
             poiId: poi.id,
             knowledgeState: knowledge.knowledgeState,
@@ -288,10 +419,7 @@ export function enterLocalityPoi(state, poiId) {
     const poi = getPointOfInterest(poiId);
     if (!poi || poi.placeId !== state.currentPlaceId) return fail('locality.poi-missing', 'That point of interest is not in this locality.');
     if (!requiresPoiEntryTransition(poi)) {
-        if (getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id) {
-            state.activePoiId = poi.id;
-            return ok('locality.poi-entered', `You are already close enough to interact with ${getPlayerFacingPoiName(state, poi)}.`, { poiId: poi.id });
-        }
+        if (getCurrentLocalAnchor(state)?.type === 'poi' && getCurrentLocalAnchor(state)?.id === poi.id) return visitLocalityPoi(state, poi.id);
         return fail('locality.poi-no-entry', 'That local point does not have a separate interior entrance.');
     }
     const anchor = getCurrentLocalAnchor(state);
@@ -318,13 +446,13 @@ export function enterLocalityPoi(state, poiId) {
         if (!positioned.ok) return fail('locality.poi-position-failed', positioned.reason);
     }
     state.activePoiId = poi.id;
-    const knowledge = recordPoiExposure(state, poi, { points: 1 });
+    const knowledge = recordPoiExposure(state, poi, { points: 1, qualifyingVisit: true });
     const event = emitSemanticEvent(state, 'locality.poi-entered', {
         placeId: state.currentPlaceId,
         poiId: poi.id,
         knowledgeState: knowledge.knowledgeState,
     }, { source: 'localityEngine' });
-    return ok('locality.poi-entered', `You enter ${getPlayerFacingPoiName(state, poi)}.`, {
+    return ok('locality.poi-entered', `You step inside ${localityVenueName({ ...poi, name: getPlayerFacingPoiName(state, poi) })}.`, {
         poiId: poi.id,
         knowledgeState: knowledge.knowledgeState,
         eventId: event.id,
@@ -380,6 +508,7 @@ export function moveWithinLocality(state, destinationId) {
 
     const connectorKnowledge = recordConnectorExposure(state, canonical.connection, {
         points: 2,
+        qualifyingVisit: true,
         learnedDestinationName: true,
     });
     recordPlaceExposure(state, canonical.destination.id, { points: 1, learnedName: true });
@@ -424,6 +553,14 @@ export function performLocalityPoiAction(state, poiId, action = 'talk') {
     }
 
     const availability = getPoiScheduleStatus(state, poi);
+    const canonicalAction = String(action ?? 'talk').trim().toLowerCase();
+    const scenery = isSceneryPoint({ ...poi, availability });
+    if (canonicalAction === 'inspect' || (canonicalAction === 'talk' && scenery)) {
+        if (!scenery) return fail('locality.poi-action-unsupported', 'There is someone here to speak with instead.');
+        learnPoiName(state, poi);
+        return ok('locality.poi-inspected', `You take a closer look at ${getPlayerFacingPoiName(state, poi)}. ${poi.notes}`, { poiId: poi.id, action: 'inspect' });
+    }
+    if (!poi.actions.includes(canonicalAction)) return fail('locality.poi-action-unsupported', 'That action is not available here.');
     if (availability.scheduled && !availability.available) {
         return fail('locality.poi-unavailable-now', describeUnavailablePoi(availability), {
             poiId: poi.id,
@@ -446,7 +583,6 @@ export function performLocalityPoiAction(state, poiId, action = 'talk') {
     learnPoiName(state, poi);
     if (availability.npcId) identifyNpc(state, availability.npcId, { points: 1 });
 
-    const canonicalAction = String(action ?? 'talk').trim().toLowerCase();
     if (canonicalAction === 'companion') {
         const recruitment = recruitCompanion(state, poi.name);
         if (!recruitment.ok) {
@@ -639,6 +775,7 @@ function decoratePoiAvailability(state, poi) {
         name,
         notes,
         canonicalName: poi.name,
+        actions: localityInteractionActions({ ...poi, availability }),
         knowledgeState: knowledge?.knowledgeState ?? KNOWLEDGE_STATES.SIGHTED,
         familiarityPoints: knowledge?.familiarityPoints ?? 0,
         learnedName: Boolean(knowledge?.learnedName),

@@ -1,3 +1,4 @@
+import { isSceneryPoint } from './localityNarrative.js';
 import {
     describeAllPoisSummary,
     findPoiInPlace,
@@ -84,6 +85,10 @@ export function talkAtCurrentGrid(state, query = '') {
         : pois[0];
 
     if (!poi) return `No matching point of interest here for: ${query}`;
+    if (isSceneryPoint({ ...poi, availability: getPoiScheduleStatus(state, poi) })) {
+        learnPoiName(state, poi);
+        return `You examine ${getPlayerFacingPoiName(state, poi)}. ${poi.notes}`;
+    }
 
     recordPoiInteraction(state, poi, { points: 1, learnedName: true });
     learnPoiName(state, poi);

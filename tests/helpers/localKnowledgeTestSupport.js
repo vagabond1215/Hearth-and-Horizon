@@ -14,6 +14,7 @@ import {
 } from '../../js/text/systems/localKnowledgeEngine.js';
 import {
     enterLocalityPoi,
+    exploreLocality,
     leaveLocalityPoi,
     moveWithinLocality,
     performLocalityPoiAction,
@@ -25,6 +26,7 @@ export function makePoiFamiliar(state, poiOrId, options = {}) {
     const poi = resolvePoi(state, poiOrId);
     assert.ok(poi, `Expected POI ${String(poiOrId)} in ${state.currentPlaceId}.`);
     recordPoiExposure(state, poi, {
+        grantFamiliarity: true,
         points: options.points ?? getPoiFamiliarityThreshold(poi),
         learnedName: options.learnedName !== false,
     });
@@ -65,7 +67,8 @@ export function learnLocality(state, options = {}) {
     }
     for (const connection of getConnectionsFrom(state.currentPlaceId)) {
         recordConnectorExposure(state, connection, {
-            points: FAMILIARITY_THRESHOLDS[1],
+            grantFamiliarity: true,
+        points: FAMILIARITY_THRESHOLDS[1],
             learnedDestinationName: true,
         });
     }
@@ -77,6 +80,7 @@ export function learnConnectionTo(state, destinationId, options = {}) {
         .find((candidate) => candidate.to === destinationId);
     assert.ok(connection, `Expected a canonical connection from ${state.currentPlaceId} to ${destinationId}.`);
     recordConnectorExposure(state, connection, {
+        grantFamiliarity: true,
         points: options.points ?? FAMILIARITY_THRESHOLDS[1],
         learnedDestinationName: true,
     });
@@ -98,7 +102,8 @@ export function moveToKnownLocality(state, destinationId, options = {}) {
 export function learnAllPoisInPlace(state, placeId = state.currentPlaceId) {
     for (const poi of getPoisForPlace(placeId)) {
         recordPoiExposure(state, poi, {
-            points: getPoiFamiliarityThreshold(poi),
+            grantFamiliarity: true,
+        points: getPoiFamiliarityThreshold(poi),
             learnedName: true,
         });
     }
@@ -111,4 +116,18 @@ function resolvePoi(state, poiOrId) {
     return getPointOfInterest(poiOrId)
         ?? getPoisForPlace(state.currentPlaceId)
             .find((poi) => poi.name.toLowerCase() === query || poi.name.toLowerCase().includes(query));
+}
+
+// For tests of unrelated crafting/commerce systems: pick an encounter draw that
+// reaches the intended known lead, without granting route mastery or bypassing
+// the real exploration action, time, or subsequent approach/entry checks.
+export function exploreTowardFixture(state, payload) {
+    const id = payload.targetPoiId ?? payload.targetConnectionId;
+    assert.ok(id, 'Fixture exploration must identify a known local target');
+    for (let i = 0; i < 100; i++) {
+        const rng = () => i / 100;
+        const trial = exploreLocality(structuredClone(state), { ...payload, rng });
+        if (trial.ok && trial.data?.targetId === id) return exploreLocality(state, { ...payload, rng });
+    }
+    assert.fail('No weighted discovery interval for fixture target ' + id);
 }

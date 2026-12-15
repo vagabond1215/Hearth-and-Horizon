@@ -55,7 +55,7 @@ test('talking at a physically present POI learns its name but does not make it i
     setPositionAndDiscover(state, 'thornwall-southgate', { levelId: 'main', coord: 'H-8' });
     assert.match(fastTravelToPoi(state, 'Sella Thorn'), /do not yet know the locality well enough/i);
 
-    recordPoiExposure(state, vendor, { points: 10 });
+    recordPoiExposure(state, vendor, { grantFamiliarity: true, points: 10 });
     assert.match(fastTravelToPoi(state, 'Sella Thorn'), /Went directly to Sella Thorn/);
     assert.equal(state.position.coord, vendor.coordinate.coord);
 });
@@ -101,7 +101,7 @@ test('router keeps legacy POI commands but direct-return command obeys familiari
     assert.match(router('shop Sella Thorn'), /Bronze Sword/);
     assert.match(router('discovered'), /Sella Thorn/);
     assert.match(router('fastpoi Sella Thorn'), /do not yet know the locality well enough/i);
-    recordPoiExposure(state, vendor, { points: 10 });
+    recordPoiExposure(state, vendor, { grantFamiliarity: true, points: 10 });
     assert.match(router('fastpoi Sella Thorn'), /Went directly to Sella Thorn/);
     assert.match(router('exits'), /Route connections/);
 

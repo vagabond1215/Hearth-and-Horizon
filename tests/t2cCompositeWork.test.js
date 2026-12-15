@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGameState } from '../js/text/gameState.js';
@@ -6,7 +7,7 @@ import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
 import { getProductionTradeOperation, getPoiFacility, getFurnitureFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { addItemToContainer, getContainerItemQuantity } from '../js/text/systems/inventoryEngine.js';
 import { referencePoi, recordConnectorExposure } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, enterLocalityPoi, leaveLocalityPoi, moveWithinLocality } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi, leaveLocalityPoi, moveWithinLocality } from '../js/text/systems/localityEngine.js';
 import { startProductionWork, checkProductionRequirements } from '../js/text/systems/productionEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { getWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
@@ -22,12 +23,12 @@ function add(state,id,quantity,provenance){
 function enter(state,poi){
     if(state.activePoiId) assert.equal(leaveLocalityPoi(state).ok,true);
     referencePoi(state,poi,{learnedName:true});
-    assert.equal(exploreLocality(state,{targetPoiId:poi}).ok,true);
+    assert.equal(exploreTowardFixture(state,{targetPoiId:poi}).ok,true);
     assert.equal(enterLocalityPoi(state,poi).ok,true);
 }
 function cross(state,destination){
     if(state.activePoiId) assert.equal(leaveLocalityPoi(state).ok,true);
-    recordConnectorExposure(state,state.currentPlaceId+'->'+destination,{points:5,learnedDestinationName:true});
+    recordConnectorExposure(state,state.currentPlaceId+'->'+destination,{grantFamiliarity: true, points:5,learnedDestinationName:true});
     assert.equal(moveWithinLocality(state,destination).ok,true);
 }
 function work(state,id){

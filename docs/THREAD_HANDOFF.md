@@ -1,10 +1,10 @@
 # Thread Handoff
 
-> Repository: `vagabond1215/ffxi-text-rpg` only. Follow AGENTS.md and refresh actual main/exact CI.
+> Repository: `vagabond1215/ffxi-text-rpg` only. Follow AGENTS.md. Refresh actual main, active PR and exact CI before work. Do not restart closed audits.
 
 ## Checkpoint
 
-2026-12-15. Inspected exact main `a652fe24faf13e5248485de11bd697b640779eb7`; user-selected first R4 locality repair implemented, exact validation pending. [Previous handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/a652fe24faf13e5248485de11bd697b640779eb7/docs/THREAD_HANDOFF.md).
+2026-12-15. Main parent inspected: `8a9299b75f9b285ec1d0e92c4dd6d2ec46727ebd`. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415), branch `r4d-independent-locality-memory`, evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`. This is a documentation-only successor to the tested implementation. Resolve actual main/PR state on restart; the intended next integration is to merge this coherent checkpoint and continue on main. Do not repeat the implementation on a separate branch.
 
 ```text
 Product:       0.1.4-prealpha
@@ -15,34 +15,39 @@ Data:          96
 Benchmark:     3
 ```
 
-First Playable NOT ACCEPTED.
+First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
 
-**R4 remembered locality navigation IMPLEMENTED, exact CI pending.** [Human observation and repair ledger](R2_HUMAN_LOCALITY_OBSERVATION.md), [locality design](PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md). User reported Bram load refusal, repeated Look/Explore loops, sparse options, Enter NPC and Greet marker. First bounded repair targets route agency only. Typed place/person/actions, narrative, save refusal remain next separate tasks.
+R4d user-directed locality discovery, route memory, paced actions, narrative access and learned network integration. [Design contract R4b/R4c/R4d](PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md); [human observation ledger](R2_HUMAN_LOCALITY_OBSERVATION.md). Immediate next unit is post-integration ordinary locality/browser regression; no unrelated content expansion.
 
 ## Validation
 
-- Exact parent a652fe24faf13e5248485de11bd697b640779eb7 Check49458874062 job152250670703 PASS995/995, audit/census/benchmark/sample PASS; R1 49458874050 PASS; R2 49458874139 job152250670724 required steps PASS, advanced Barkboar actual loss retained in report. Prior 7f4a100 dedicated hare E3 PASS with one hide, population8->7, zero wildlife cash, two reopen checks.
-- Added two focused locality tests and required browser:locality fresh ordinary Market Ring -> Delvers’ Ward -> Market Ring -> known guild -> remembered Foundry crossing, before/after crossing reopen. No runtime execution claimed on new successor, local checkout previously DNS blocked. Exact successor Check/R1/R2 pending.
-- Natural economic evidence: prior T2a wallet17+25=42 minus40=2, T2e wire0->16. Data96 cash and intro hunt validated. No independent completed E4 protocol, no acceptance. 80 valuation records29 live/51 candidate, 17 metal/fuel and12 staple quote pairs,147 offers,143/252/54 source/production/chain,14 method candidates, census254 unchanged.
+- Main parent 8a9299b: Check49479327023 PASS; R1 49479326987 PASS; R2 49479327076 FAIL. Historical main evidence is not draft evidence.
+- Draft 8da3326: Check49484071178 PASS1008/1008; R1 49484071312 PASS including real paced-search checkpoint. Actual save/reopen memory and pending-search tests, no-Finish/interrupt/one-resolution checks pass.
+- Narrative/graph runtime checkpoint c2c9306: R1 49552583271 PASS; Check49552583302 1011/1012 (one serialized HTML attribute assertion). Prior Mara Fell unscheduled lodge keeper regression fixed in 871104c; Q1 passes again.
+- Exact f046458: [Check49569619945](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49569619945), job152631283597: all steps PASS, 1012/1012 tests, audit/census/benchmark/sample PASS. Corrected assertion compares escaped canonical directional edge ID (arrow > encoded as &gt;); no runtime change or weakened knowledge guards. R1 49569620071 was running at inspection; prior identical runtime R1 passed. Documentation successor may cancel redundant PR runs.
+- Dedicated ordinary browser:locality/R2 on new runtime NOT verified. Existing workflow triggers on main or manual dispatch, not PR. Connector has no dispatch action; prior local checkout DNS blocked. Main integration enables hosted R2. Inspect actual step outcomes, including runtime pacing and workflow budget, not just aggregate result. No E4/human acceptance.
+- Prior T2a wallet17+25=42 minus40=2; T2e wire0->16; Data96 cash and intro hunt evidence retained. Advanced Barkboar actual loss legitimate diagnostic. Historical evidence in Git history.
 
 ## Completed
 
-- World now projects all previously sighted/recognized local POIs and district crossings (never unknown or merely referred). Remembered nonfamiliar entries expose Find again, timed 120s via existing interruptible explore authority; connector target must be already sighted and valid here, POI leads preserve existing targeted Journal behavior. No crossing/entry/service until separate normal action; familiar direct routes retain existing guards. While engaged/inside, remembered options stay visible but external travel actions are unavailable until Leave. Context reserves Leave/Known Places, prioritizes the immediate anchor, and allows Look from a sighted entrance. No-op Look preserves anchor and costs no time. Generic Explore selects only meaningful nonfamiliar candidates with existing deterministic weighted roll, no empty ambient result; when exhausted, no time/event/sequence advance and generic Explore hidden. Shorter discovery feedback, no person/venue semantic changes. No new persistent state, authored data or migration; State23/Data96 unchanged. System revisions localityNavigation0.5.2 and playerInformation0.3.3.
-- Shared existing explore UI dispatch now forwards POI and connector target payloads on both dispatch paths; engine rejects unknown connector and ambiguous targets; no direct travel bypass. World headings distinguish known, reached, remembered, familiar; inside list remains visible but blocked. Context always reserves leave/known places, even when other actions compete.
-- New tests for unknown target rejection, no identity leak, remembered crossing/contact, explicit entry and move, exact fictional time, no-op anchor preservation, high-roll progress and finite exhaustion. Browser regression requires normal actions only, distinct from E4.
+- Y weighted local encounter chance independent of X contextual 1–50% base memory chance; minimum distinct qualifying visit days, convex exponent1.6 and provisional guaranteed cap. One physical credit per target per world day; no repeat-day greeting/entry mastery; reverse entrance sighting is not traversal. Preserve old earned familiarity, never claim old exposure counts were actual visit days. Targeted retrace biases Y (4x provisional), miss can find lawful local alternate or ambient outcome (weight2). World/Craft/Trade remember discovered routes and venues without remote access.
+- Existing locality.search timed task ownership, interrupt-aware canonical advance and terminal release; real 5s Look/10s Explore/retrace, fictional30/120s. Existing DOM250ms interval; no separate simulation clock. No early discovery or instant Finish; pending task saved/reopened; competing actions blocked in browser. [Resource lifecycle](RESOURCE_LIFECYCLE.md). Values provisional.
+- Shared localityNarrative.js type-sensitive Scene/World/Search/Craft/Trade and relevant Journal labels; guild entry versus person, crossing versus inspection, no greeting scenery or inventing doors. Authored resident landmark keepers remain conversational even without schedules. Known identity only. Preserve access/service/schedule guards.
+- Read-only learned district network projects recorded sighted+ canonical same-nation settlement walk edges in current connected component. Directions independent; no inferred unseen adjacency or automatic reverse. Solid familiar/dashed uncertain arrows, current node, hover/link to known details, previous district POIs by learned names, no remote travel/services. Existing local sketch remains. Schematic layout, not authored geography. Regression covers crossing, unseen connections, identity, read-only/no mutation/no bypass. Browser journey checks retained network on reopen and inspection; not yet validated.
+- Optional persisted routeMemory and existing timed-task payload fields validated; State23 remains unchanged for now to avoid rejecting existing saves. Final contract/character-specific seed review remains. No claim old clients can safely rewrite newer saves.
 
 ## Open blockers
 
-- New repair exact CI pending. Weighted pool change may alter deterministic scripted discovery order; inspect actual failure rather than weaken tests, diagnose directly related issues only. New UI has not been human retested.
-- Typed venue/person/action labels and narrative still incomplete (Selka entry wording, generic talk on markers, actual guide retention). Save refusal remains generic; Bram exact cause unverified. No migration or deletion.
-- Advanced Barkboar actual loss diagnostic only; not First Playable acceptance.
-- Iron/steel/flux/hardware and linked wood/fiber/adhesive/gear valuation outstanding; deferred while locality repaired. No recipe expansion.
+- Verify main integration and exact main Check/R1/R2. Dedicated locality journey must pass ordinary discovery/retrace, entry, separate crossing, save/reopen and map inspection. Check actual selectors and time budget with pacing; no QA grants or state injection to claim ordinary E3.
+- Human retest and actual map layout/narrow viewport review outstanding. Private residence/knocking and authored individual difficulty/access refinements are not implemented. Wider wilderness narrative parity and remaining command/transport callers need targeted review.
+- Resolve persisted seed uniqueness/contract-version decision; do not add migration or delete saves silently. Bram's original save refusal cause remains unverified; keep distinct from validated new save/reopen behavior.
+- No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
 
-Refresh actual main and exact successor Check/R1/R2 (especially browser:locality and existing routes). Fix related test/harness/runtime regressions only. If clean, next bounded typed venue/person/action presentation repair across localityEngine, localKnowledgeEngine, pointsOfInterest, poiEngine, gameViewModel, playerInformationEngine, Scene/World/Journal and existing browser expectations; distinguish actual physical venue from contact, do not greet inanimate marker, retain guide/travel desk and all service guards. Then save refusal feedback and human retest, no metallurgy until reprioritized or usability repaired.
+Resolve actual main and PR415 status. If not merged, reconcile exact evidence and integrate the coherent checkpoint per AGENTS, then continue from main. Inspect hosted main R2/locality outcomes and fix only actual related regressions; run the focused gate and record evidence. After this unit, update handoff and stop. Later work (not automatic authorization): human usability/map polish, authored difficulty/access, private entrances, save refusal feedback and seed/contract review.
 
 ## Continuity
 
@@ -50,11 +55,4 @@ Preserve AGENTS, [development direction](DEVELOPMENT_DIRECTION.md), [world polic
 
 ## Standard restart
 
-Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS and handoff/pipeline/required authorities, refresh actual main/exact CI, execute next bounded task, record actual evidence and blockers. No deferred recipe expansion, no repeated closed audits.
-
-## R4b user-directed locality UI and memory follow-up (2026-12-15, latest checkpoint)
-
-- User asks for gradual remembered navigation, failed retraces falling back to local exploration, distinct-day familiarity, story-driven action/venue text, hidden graph edges, local-only discovery and anti-spam pacing.
-- Repaired the previous exact c6791d93 browser script duplicate/regex syntax failure and transport contextual action truncation. First schematic in World is local hub and sighted adjacent crossings/POIs only; current node, faint dashed remembered paths, title tooltip, map node links to existing known info card (not movement). Removed mechanical World card and search badges, changed Find again to Retrace your steps toward. Semantic IDs and guards unchanged. Added focused map rendering/no-identity-leak/no-travel test, updated locality browser expectation. No new persistent state or data.
-- Exact runtime/test head b2ef1140f44da45d524616548ca7d4f7a03e351b Check49476161981 job152308151335 PASS998/998 including schematic test; audit/census/benchmark/sample PASS. R1 49476162141 and R2 49476162080 were still running at inspection. Documentation successor may cancel those runs; reconcile exact current main runs before claiming browser acceptance. Local checkout remains DNS-blocked.
-- User-directed next rules and test matrix recorded in [R4b design](PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md#r4b-character-earned-locality-memory-and-schematic-map-user-direction-2026-12-15). Not yet implemented: 7/10 distinct visit-day mastery, probabilistic target re-find/fallback, real pacing, typed venue/person labels/knock/marker rules, multi-district map. Need protect State23 saves and existing legitimate familiarity; no arbitrary reset, no extra clock. Browser journeys currently grind same-day enter/leave; refactor naturally, do not use QA grants to claim ordinary acceptance. Save refusal still separate. First Playable not accepted; metallurgy remains deferred.
+Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md and required authorities. Refresh actual main, PR #415 status and exact CI. Resume the single next bounded action from the current handoff, not earlier conversation or stale branches. Validate, commit, update the rolling handoff, report actual evidence and blockers. No deferred recipe expansion, no repeated closed audits, no First Playable promotion without human acceptance and user approval.

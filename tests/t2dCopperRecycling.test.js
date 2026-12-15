@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGameState } from '../js/text/gameState.js';
@@ -6,7 +7,7 @@ import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { addItemToContainer, getContainerItemQuantity } from '../js/text/systems/inventoryEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { startProductionWork, checkProductionRequirements, reconcileProductionWork } from '../js/text/systems/productionEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { getWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
@@ -20,7 +21,7 @@ function add(state,id,quantity,provenance){
     assert.equal(addItemToContainer(state.player.inventoryState,'inventory',{...getCanonicalItem(id),quantity,...(provenance?{provenance}:{})}).ok,true);
 }
 function count(state,id){return getContainerItemQuantity(state.player.inventoryState,'inventory',id);}
-function sight(state,id){referencePoi(state,id,{learnedName:true});assert.equal(exploreLocality(state,{targetPoiId:id}).ok,true);}
+function sight(state,id){referencePoi(state,id,{learnedName:true});assert.equal(exploreTowardFixture(state,{targetPoiId:id}).ok,true);}
 function work(state,id){const result=startProductionWork(state,id);assert.equal(result.ok,true,result.display?.text);assert.equal(advanceActiveActivityToCompletion(state).ok,true,id);}
 function refused(state,id,pattern,options={}){
     const before=JSON.stringify(state),result=startProductionWork(state,id,options);

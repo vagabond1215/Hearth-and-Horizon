@@ -10,6 +10,8 @@ import { decorateHomeInfrastructureOpportunityModel } from '../systems/homeInfra
 import {
     getNavigationMode,
     getLocalityDiscoveryOptions,
+    getPendingLocalitySearch,
+    getLocalitySearchProgress,
     listLocalityDestinations,
     listLocalityPoints,
 } from '../systems/localityEngine.js';
@@ -34,6 +36,7 @@ import { createTransportServiceBoard } from '../systems/transportServiceBoardEng
 import { describeWorldTime, ensureWorldTimeState } from '../systems/worldTimeEngine.js';
 import { createMinimapModel } from './minimapModel.js';
 import { createScenePresentation } from './scenePresentation.js';
+import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, localityInteractionLabel } from '../systems/localityNarrative.js';
 
 const POI_ACTION_LABELS = Object.freeze({
     shop: 'Shop',
@@ -57,7 +60,7 @@ export function createGameViewModel(state, uiState = {}) {
         ? listLocalityPoints(state, { limit: 8 })
         : getContextualPois(state);
     const nearby = nearbySource.map(toNearbyRecord);
-    const activity = createActivityModel(state);
+    const activity = createActivityModel(state, uiState.localitySearchNowMs);
     const spellbook = createSpellbookModel(state);
     const party = createPartyModel(state);
     const guidance = createPlayerExperienceModel(state);
@@ -137,6 +140,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         ].slice(0, 6);
     }
 
+    if (getPendingLocalitySearch(state)) return [];
     const activeTarget = getActiveActivityTarget(state);
     if (activeTarget?.kind === 'travel') {
         return [
@@ -174,12 +178,13 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         if (activePoint) {
             const actions = [];
             if (activeRecommended) actions.push(Object.freeze({ ...activeRecommended.action, kind: activeRecommended.category }));
-            actions.push(
+            const contactAction = activePoint.actions.includes('inspect') ? 'inspect' : activePoint.actions.includes('talk') ? 'talk' : null;
+            if (contactAction) actions.push(
                 Object.freeze({
-                    id: `context:locality-poi:${activePoint.id}:talk`,
-                    label: `Greet · ${activePoint.name}`,
+                    id: `context:locality-poi:${activePoint.id}:${contactAction}`,
+                    label: localityInteractionLabel(activePoint, contactAction),
                     intent: 'locality.poi',
-                    payload: Object.freeze({ poiId: activePoint.id, action: 'talk' }),
+                    payload: Object.freeze({ poiId: activePoint.id, action: contactAction }),
                     kind: 'social',
                 }),
             );
@@ -187,7 +192,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             if (serviceAction && (!activePoint.availability?.scheduled || activePoint.availability.available)) {
                 actions.push(Object.freeze({
                     id: `context:locality-poi:${activePoint.id}:${serviceAction}`,
-                    label: `${POI_ACTION_LABELS[serviceAction] ?? 'Use'} · ${activePoint.name}`,
+                    label: localityInteractionLabel(activePoint, serviceAction),
                     intent: 'locality.poi',
                     payload: Object.freeze({ poiId: activePoint.id, action: serviceAction }),
                     kind: serviceAction,
@@ -220,7 +225,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             return [
                 Object.freeze({
                     id: `context:locality-poi-enter:${entrancePoint.id}`,
-                    label: `Enter · ${entrancePoint.name}`,
+                    label: localityEntryLabel(entrancePoint),
                     intent: 'locality.poi.enter',
                     payload: Object.freeze({ poiId: entrancePoint.id }),
                     kind: 'travel',
@@ -248,7 +253,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                 .slice(0, 1)
                 .map((destination) => Object.freeze({
                     id: `context:locality:${destination.id}`,
-                    label: `${destination.navigationState === 'familiar' ? 'Walk to' : 'Enter'} · ${destination.name}`,
+                    label: localityCrossingLabel(destination),
                     intent: 'locality.move',
                     payload: Object.freeze({ destinationId: destination.id }),
                     kind: 'travel',
@@ -259,7 +264,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         if (firstKnownPoi) {
             actions.push(Object.freeze({
                 id: `context:locality-poi-visit:${firstKnownPoi.id}`,
-                label: `${firstKnownPoi.knowledgeState === 'familiar' ? 'Go to' : 'Approach'} · ${firstKnownPoi.name}`,
+                label: localityApproachLabel(firstKnownPoi),
                 intent: 'locality.poi.visit',
                 payload: Object.freeze({ poiId: firstKnownPoi.id }),
                 kind: 'exploration',
@@ -419,7 +424,14 @@ function createCharacterModel(player, combat, activity) {
     });
 }
 
-function createActivityModel(state) {
+function createActivityModel(state, nowMs) {
+    const search = getPendingLocalitySearch(state);
+    if (search) {
+        const pacing = getLocalitySearchProgress(state, nowMs ?? search.data.startedAtMs);
+        return Object.freeze({ kind: 'locality.search', canAdvance: false, label: pacing.label,
+            detail: 'Following the sights and sounds of the surrounding streets.',
+            remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress });
+    }
     const now = ensureWorldTimeState(state).totalSeconds;
     const target = getActiveActivityTarget(state);
     if (state.travel?.active) {
@@ -467,6 +479,7 @@ function toNearbyRecord(poi) {
         id: poi.id,
         name: poi.name,
         type: poi.type,
+        tags: Object.freeze([...(poi.tags ?? [])]),
         notes: poi.notes,
         knowledgeState: poi.knowledgeState ?? null,
         familiarityPoints: poi.familiarityPoints ?? 0,

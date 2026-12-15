@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { getPlace } from '../js/text/data/places.js';
@@ -7,7 +8,7 @@ import { getProductionTradeOperation, getProjectTradeOperation, getPoiFacility, 
 import { createNewGameState } from '../js/text/gameState.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, enterLocalityPoi, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { enterLocalityPoi, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { checkProductionRequirements, startProductionWork } from '../js/text/systems/productionEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
@@ -29,7 +30,7 @@ function move(state, placeId) {
 }
 function sight(state, id) {
     referencePoi(state, id, { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: id }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: id }).ok, true);
 }
 function rejectedUnchanged(state, id, reason, options = {}) {
     const before = JSON.stringify(state);

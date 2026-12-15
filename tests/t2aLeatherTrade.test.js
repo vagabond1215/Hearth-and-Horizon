@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGameState } from '../js/text/gameState.js';
@@ -6,7 +7,7 @@ import { getShopCatalogForPoi } from '../js/text/data/shopCatalogs.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { buyFromCurrentShopAction } from '../js/text/systems/shopEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, visitLocalityPoi, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { visitLocalityPoi, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { acceptCommitment, resolveCommitment } from '../js/text/systems/commitmentEngine.js';
 import { createForesterHideTradeLead, createCommitmentOpportunity } from '../js/text/systems/playerContinuityEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
@@ -23,7 +24,7 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     assert.equal(getShopCatalogForPoi(seller).items.find(x => x.id === hide).priceCoin, 20);
     assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, false);
     referencePoi(state, seller, { learnedName: true }); // known merchant fixture, still requires approach
-    assert.equal(exploreLocality(state, { targetPoiId: seller }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: seller }).ok, true);
     assert.equal(visitLocalityPoi(state, seller).ok, true);
     state.player.wallet.coin = 19; // affordability fixture, not natural reachability evidence
     assert.equal(buyFromCurrentShopAction(state, hide, seller).code, 'shop.insufficient-funds');
@@ -44,7 +45,7 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     for (const itemId of ['item-elderwood-amber-resin', 'item-elderwood-duskcap']) assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', getCanonicalResourceItem(itemId)).ok, true);
     assert.equal(startProductionWork(state, recipes[0], { stationTags: ['tannery'] }).ok, false);
     assert.equal(leaveLocalityPoi(state).ok, true);
-    assert.equal(exploreLocality(state, { targetPoiId: tannery }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: tannery }).ok, true);
     assert.equal(enterLocalityPoi(state, tannery).ok, true);
     for (const recipe of recipes) {
         assert.equal(createCommitmentOpportunity(state,id).action.payload.processId, recipe);

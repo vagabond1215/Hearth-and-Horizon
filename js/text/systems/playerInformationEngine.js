@@ -6,22 +6,15 @@ import { listAbilityAvailability } from './abilityEngine.js';
 import { listKnownCapabilities } from './capabilityEngine.js';
 import { inferEquipmentSlot, validateEquipmentEligibility } from './equipmentEngine.js';
 import { getContainerCapacity, isContainerAccessible } from './inventoryEngine.js';
-import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints } from './localityEngine.js';
+import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints, createLearnedLocalityGraph } from './localityEngine.js';
 import { getDiscoveredPoisForPlace } from './poiEngine.js';
+import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, localityInteractionLabel } from './localityNarrative.js';
 import { listEffectiveSkillsForCurrentJob } from './skillProgressionEngine.js';
 
 export const PLAYER_INFORMATION_VERSION = 1;
 
-const LOCALITY_ACTION_PRIORITY = Object.freeze(['shop', 'guild', 'quest', 'storage', 'companion', 'travel', 'talk']);
-const LOCALITY_ACTION_LABELS = Object.freeze({
-    shop: 'Shop',
-    guild: 'Guild',
-    quest: 'Commission',
-    storage: 'Storage',
-    companion: 'Companion',
-    travel: 'Travel Desk',
-    talk: 'Talk',
-});
+const LOCALITY_ACTION_PRIORITY = Object.freeze(['shop', 'guild', 'quest', 'storage', 'companion', 'inspect', 'travel', 'talk']);
+
 
 export function createPlayerInformationModel(state, options = {}) {
     if (!state?.player) return emptyInformationModel(options.query);
@@ -209,7 +202,7 @@ function createLocalModel(state) {
         const primaryAction = poi.present
             ? Object.freeze({
                 id: `information:local-poi:${poi.id}:${action}`,
-                label: `${LOCALITY_ACTION_LABELS[action] ?? 'Use'} · ${poi.name}`,
+                label: localityInteractionLabel(poi, action),
                 intent: 'locality.poi',
                 payload: Object.freeze({ poiId: poi.id, action }),
             })
@@ -224,13 +217,13 @@ function createLocalModel(state) {
             : poi.atEntrance && poi.requiresEntry
                 ? Object.freeze({
                     id: `information:local-poi-enter:${poi.id}`,
-                    label: `Enter · ${poi.name}`,
+                    label: localityEntryLabel(poi),
                     intent: 'locality.poi.enter',
                     payload: Object.freeze({ poiId: poi.id }),
                 })
                 : Object.freeze({
                     id: `information:local-poi-visit:${poi.id}`,
-                    label: `${poi.knowledgeState === 'familiar' ? 'Go to' : 'Approach'} · ${poi.name}`,
+                    label: localityApproachLabel(poi),
                     intent: 'locality.poi.visit',
                     payload: Object.freeze({ poiId: poi.id }),
                 });
@@ -264,13 +257,13 @@ function createLocalModel(state) {
             payload: Object.freeze({ targetConnectionId: destination.connectionId }),
         }) : Object.freeze({
             id: `information:locality:${destination.id}`,
-            label: `${destination.navigationState === 'familiar' ? 'Walk to' : 'Enter'} · ${destination.name}`,
+            label: localityCrossingLabel(destination),
             intent: 'locality.move',
             payload: Object.freeze({ destinationId: destination.id }),
         }),
     }));
 
-    return Object.freeze({ mode: 'locality', inside, ...getLocalityDiscoveryOptions(state), points: Object.freeze(points), destinations: Object.freeze(destinations) });
+    return Object.freeze({ mode: 'locality', inside, ...getLocalityDiscoveryOptions(state), points: Object.freeze(points), destinations: Object.freeze(destinations), graph: createLearnedLocalityGraph(state) });
 }
 
 function buildSearchEntries(model) {

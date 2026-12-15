@@ -646,6 +646,69 @@ function partyActionButton(action) {
 }
 
 // A schematic, not a geographic map: draw only the player's local projection.
+// Stable schematic layers derive from first-known district and observed adjacency;
+// positions are layout choices, not claimed compass directions or physical distance.
+function renderLearnedLocalityNetwork(graph) {
+    if (!graph?.nodes?.length) return '';
+    const nodes = graph.nodes;
+    const neighbors = new Map(nodes.map(node => [node.id, new Set()]));
+    for (const edge of graph.edges) {
+        neighbors.get(edge.from).add(edge.to);
+        neighbors.get(edge.to).add(edge.from);
+    }
+    const levels = new Map([[nodes[0].id, 0]]);
+    const queue = [nodes[0].id];
+    for (let i = 0; i < queue.length; i++) {
+        for (const id of [...neighbors.get(queue[i])].sort()) {
+            if (levels.has(id)) continue;
+            levels.set(id, levels.get(queue[i]) + 1);
+            queue.push(id);
+        }
+    }
+    const layers = [];
+    for (const node of nodes) (layers[levels.get(node.id) ?? 0] ??= []).push(node);
+    const width = Math.max(340, layers.length * 218 + 24);
+    const height = Math.max(146, Math.max(...layers.map(layer => layer.length)) * 100 + 24);
+    const coords = new Map();
+    for (const [level, layer] of layers.entries()) for (const [index, node] of layer.entries()) {
+        coords.set(node.id, { x: 109 + level * 218, y: height / 2 + (index - (layer.length - 1) / 2) * 100 });
+    }
+    const edgeKeys = new Set(graph.edges.map(edge => edge.from + '|' + edge.to));
+    const paths = graph.edges.map(edge => {
+        const p = coords.get(edge.from), q = coords.get(edge.to);
+        const dx = q.x - p.x, dy = q.y - p.y;
+        const length = Math.hypot(dx, dy) || 1;
+        const offset = edgeKeys.has(edge.to + '|' + edge.from) ? 7 : 0;
+        const ox = -dy / length * offset, oy = dx / length * offset;
+        const t = Math.min(86 / Math.max(Math.abs(dx), .01), 27 / Math.max(Math.abs(dy), .01));
+        const from = nodes.find(node => node.id === edge.from);
+        const to = nodes.find(node => node.id === edge.to);
+        const info = from.name + ' to ' + to.name + ' · ' + (edge.familiar ? 'Known route' : 'May need to retrace');
+        return `<path data-network-edge="${escapeAttr(edge.id)}" d="M ${p.x + dx*t + ox} ${p.y + dy*t + oy} L ${q.x - dx*t + ox} ${q.y - dy*t + oy}" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#learned-locality-arrow)" ${edge.familiar ? '' : 'stroke-dasharray="5 4" opacity=".5"'}><title>${escapeHtml(info)}</title></path>`;
+    }).join('');
+    const boxes = nodes.map(node => {
+        const {x,y} = coords.get(node.id);
+        const lines = [];
+        for (const word of node.name.split(/\s+/)) {
+            if (lines.length && (lines[lines.length-1] + ' ' + word).length <= 23) lines[lines.length-1] += ' ' + word;
+            else lines.push(word);
+        }
+        const label = lines.slice(0,2).map((line,index) => `<tspan x="${x}" y="${y-4+index*15}">${escapeHtml(line)}</tspan>`).join('');
+        const info = node.name + (node.current ? ' · You are here' : '') + ' · ' + node.points.length + ' discovered local points';
+        return `<a href="#local-network-${escapeAttr(node.id)}" data-network-node="${escapeAttr(node.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="${x-86}" y="${y-27}" width="172" height="54" rx="5" stroke="currentColor" fill="none" stroke-width="${node.current ? 2.8 : 1.2}" ${node.visited ? '' : 'stroke-dasharray="4 3" opacity=".6"'}/><text text-anchor="middle" font-size="12" fill="currentColor">${label}</text>${node.current ? `<text x="${x}" y="${y+21}" text-anchor="middle" font-size="8" fill="currentColor">YOU ARE HERE</text>` : ''}</a>`;
+    }).join('');
+    const details = nodes.map(node => {
+        const outgoing = graph.edges.filter(edge => edge.from === node.id);
+        const routes = outgoing.map(edge => {
+            const target = nodes.find(item => item.id === edge.to);
+            return `<li>${escapeHtml(target.name)} · ${escapeHtml(formatDuration(edge.travelSeconds))} on foot${edge.familiar ? '' : ' · may need to retrace'}</li>`;
+        }).join('');
+        const points = node.points.map(point => `<li>${escapeHtml(point.name)} · ${escapeHtml(formatType(point.type))}</li>`).join('');
+        return `<article class="panel locality-network-detail" id="local-network-${escapeAttr(node.id)}" tabindex="-1"><div><strong>${escapeHtml(node.name)}</strong><small>${node.current ? 'Here now' : node.visited ? 'Previously visited' : 'Entrance discovered'}</small></div>${routes ? '<ul>' + routes + '</ul>' : ''}${points ? '<ul>' + points + '</ul>' : ''}</article>`;
+    }).join('');
+    return `<section class="opportunity-group locality-network"><div class="panel-heading opportunity-group-heading"><h2>District network</h2><small>your learned map</small></div><div style="overflow:auto;max-height:420px"><svg viewBox="0 0 ${width} ${height}" style="display:block;width:100%;min-width:${Math.min(width, 640)}px" role="group" aria-label="Discovered directional district connections"><title>Learned district network</title><defs><marker id="learned-locality-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>${paths}${boxes}</svg></div><p class="empty-note">Solid arrows show familiar routes; faint arrows may need retracing. Select a district for known details. This schematic is not a travel action.</p><div class="nearby-list">${details}</div></section>`;
+}
+
 function renderLocalitySketch(local, header) {
     const entries = [...local.destinations.map(entry => ({ ...entry, kind: 'district' })), ...local.points.map(entry => ({ ...entry, kind: 'place' }))];
     const height = Math.max(126, entries.length * 56 + 20);
@@ -690,7 +753,7 @@ function renderWorldView(model) {
     return `
         <section class="panel primary-view world-view compact-view" aria-label="World">
             ${model.map ? renderMinimap(model.map) : ''}
-            ${information?.local?.mode === 'locality' ? renderLocalitySketch(information.local, model.header) : ''}
+            ${information?.local?.mode === 'locality' ? renderLearnedLocalityNetwork(information.local.graph) + renderLocalitySketch(information.local, model.header) : ''}
             ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>known crossings</small></div>${information.local.inside ? '<p class="empty-note">Leave the current place before setting out.</p>' : !information.local.canExplore ? '<p class="empty-note">You know your way around this district. Choose a known destination.</p>' : '<p class="empty-note">Follow a familiar path, or retrace your steps toward somewhere you have seen.</p>'}<div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>known locations</small></div><div class="nearby-list">${points}</div></section>` : ''}
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Your maps</h2><small>acquired</small></div><div class="nearby-list">${maps}</div></section>
         </section>
@@ -743,7 +806,7 @@ function renderCharacterStatus(character, uiState = {}) {
 function renderActivityStatus(activity) {
     if (!activity) return '<section class="panel activity-panel activity-idle"><span>Current Activity</span><strong>None</strong></section>';
     return `
-        <section class="panel activity-panel">
+        <section class="panel activity-panel"${activity.kind === 'locality.search' ? ' data-locality-search' : ''}>
             <p class="eyebrow">Current Activity</p>
             <strong>${escapeHtml(activity.label)}</strong>
             ${activity.detail ? `<span>${escapeHtml(activity.detail)}</span>` : ''}

@@ -1,10 +1,11 @@
+import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
 import { collectAccessibleFacilities } from './facilityEngine.js';
 import { getContainerItemQuantity } from './inventoryEngine.js';
 import { getPoisForPlace } from '../data/pointsOfInterest.js';
-import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition } from './localKnowledgeEngine.js';
+import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition, canDirectlyNavigateToPoi } from './localKnowledgeEngine.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
 import { createCampaignRecoveryModel } from './campaignRecoveryEngine.js';
 import { calculateSellValue, canSellItem } from './itemBehaviorEngine.js';
@@ -26,7 +27,7 @@ export function createSettlementServiceBoard(state) {
 
     const actions = [];
     const localPois = state
-        ? getKnownPoisForPlace(state, placeId).map((poi) => ({ ...poi, name: getPlayerFacingPoiName(state, poi) }))
+        ? getKnownPoisForPlace(state, placeId, { includeRemembered: true }).map((poi) => ({ ...poi, name: getPlayerFacingPoiName(state, poi) }))
         : getPoisForPlace(placeId);
     const workshopPois = localPois
         .map((poi) => ({ poi, stationTags: getWorkstationTagsForPoi(poi) }))
@@ -42,14 +43,8 @@ export function createSettlementServiceBoard(state) {
     const currentShopCatalog = currentShopPoi ? getShopCatalogForPoi(currentShopPoi.id) : null;
 
     const workshops = workshopPois.map(({ poi, stationTags }) => {
-        const action = createAction(
-            `settlement:workshop:${poi.id}`,
-            `Visit · ${poi.name}`,
-            'locality.poi.visit',
-            { poiId: poi.id },
-            'work',
-        );
-        actions.push(action);
+        const action = createVenueAccessAction(state, poi, `settlement:workshop:${poi.id}`, 'work');
+        if (action) actions.push(action);
         return Object.freeze({
             poiId: poi.id,
             name: poi.name,
@@ -74,13 +69,7 @@ export function createSettlementServiceBoard(state) {
         .map((poi) => {
             const catalog = getShopCatalogForPoi(poi.id);
             const current = currentShopPoi?.id === poi.id;
-            const action = current ? null : createAction(
-                `settlement:shop:${poi.id}`,
-                `Visit · ${poi.name}`,
-                'locality.poi.visit',
-                { poiId: poi.id },
-                'trade',
-            );
+            const action = current ? null : createVenueAccessAction(state, poi, `settlement:shop:${poi.id}`, 'trade');
             if (action) actions.push(action);
             return Object.freeze({
                 poiId: poi.id,
@@ -183,20 +172,10 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
         );
     } else if (target && operation.classification === 'pilot') {
         status = 'needsWorkshop';
-        const anchor = getCurrentLocalAnchor(state);
-        const atEntrance = anchor?.type === 'poi' && anchor.id === target.id && anchor.placeId === state.currentPlaceId && requiresPoiEntryTransition(target);
-        const intent = state.activePoiId ? 'locality.poi.leave' : atEntrance ? 'locality.poi.enter' : 'locality.poi.visit';
-        const label = state.activePoiId ? 'Leave current venue' : atEntrance ? 'Enter · ' + target.name : 'Go to · ' + target.name;
-        action = createAction('settlement:production:facility:' + definition.id + ':' + target.id, label, intent, intent === 'locality.poi.leave' ? {} : { poiId: target.id }, 'work');
+        action = createVenueAccessAction(state, target, 'settlement:production:facility:' + definition.id + ':' + target.id, 'work');
     } else if (target) {
         status = 'needsWorkshop';
-        action = createAction(
-            `settlement:production:workshop:${definition.id}:${target.id}`,
-            `Go to · ${target.name}`,
-            'locality.poi.visit',
-            { poiId: target.id },
-            'work',
-        );
+        action = createVenueAccessAction(state, target, `settlement:production:workshop:${definition.id}:${target.id}`, 'work');
     }
     if (action) actions.push(action);
 
@@ -312,6 +291,22 @@ function createRecoveryEntry(state) {
 
 function carriedQuantity(state, itemId) {
     return getContainerItemQuantity(state.player.inventoryState, 'inventory', itemId);
+}
+
+// Knowing a venue exists is not the same as knowing how to reach it.
+// Keep the service visible, but always use the lawful approach/entry sequence.
+function createVenueAccessAction(state, poi, id, kind) {
+    if (state.activePoiId === poi.id) return null;
+    if (state.activePoiId) return createAction(id, 'Leave current venue', 'locality.poi.leave', {}, kind);
+    const anchor = getCurrentLocalAnchor(state);
+    const reached = anchor?.type === 'poi' && anchor.id === poi.id && anchor.placeId === state.currentPlaceId;
+    if (reached && requiresPoiEntryTransition(poi)) {
+        return createAction(id, localityEntryLabel(poi), 'locality.poi.enter', { poiId: poi.id }, kind);
+    }
+    if (reached || canDirectlyNavigateToPoi(state, poi.id)) {
+        return createAction(id, localityApproachLabel(poi), 'locality.poi.visit', { poiId: poi.id }, kind);
+    }
+    return createAction(id, 'Retrace your steps toward ' + poi.name, 'locality.explore', { targetPoiId: poi.id }, kind);
 }
 
 function createAction(id, label, intent, payload, kind) {

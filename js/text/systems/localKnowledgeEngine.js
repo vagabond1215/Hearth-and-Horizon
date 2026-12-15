@@ -1,6 +1,9 @@
 import { createSeedNpcs } from '../data/seedEntities.js';
 import { getConnectionsFrom, getPlace, listPlaces } from '../data/places.js';
 import { getPointOfInterest, getPoisForPlace } from '../data/pointsOfInterest.js';
+import { isSettlementLocality } from './localityClassificationEngine.js';
+import { getWorldTimeParts } from './worldTimeEngine.js';
+import { createRouteMemory, creditRouteMemoryVisit, getRouteMemoryProfile, isValidRouteMemory } from './routeMemoryEngine.js';
 
 export const LOCAL_KNOWLEDGE_VERSION = 1;
 
@@ -131,7 +134,12 @@ export function recordPoiExposure(state, poiOrId, options = {}) {
     if (!poi) return null;
     const entry = referencePoi(state, poi, { learnedName: options.learnedName === true });
     entry.familiarityPoints += normalizePoints(options.points, 1);
-    entry.knowledgeState = deriveKnowledgeState(entry.familiarityPoints, options.threshold ?? getPoiFamiliarityThreshold(poi));
+    const threshold = options.threshold ?? getPoiFamiliarityThreshold(poi);
+    if (isSettlementLocality(poi.placeId)) {
+        updateRouteKnowledge(state, entry, poi, 'poi', options, threshold);
+    } else {
+        entry.knowledgeState = deriveKnowledgeState(entry.familiarityPoints, threshold);
+    }
     entry.lastSeenAtWorldSeconds = currentWorldSeconds(state);
     if (options.learnedName === true) entry.learnedName = true;
     return entry;
@@ -175,7 +183,11 @@ export function recordConnectorExposure(state, connectionOrId, options = {}) {
         lastSeenAtWorldSeconds: now,
     };
     entry.familiarityPoints += normalizePoints(options.points, 1);
-    entry.knowledgeState = deriveKnowledgeState(entry.familiarityPoints, options.threshold ?? FAMILIARITY_THRESHOLDS[1]);
+    if (connection.mode === 'walk' && isSettlementLocality(connection.from) && isSettlementLocality(connection.to)) {
+        updateRouteKnowledge(state, entry, connection, 'connection', options, options.threshold ?? FAMILIARITY_THRESHOLDS[1]);
+    } else {
+        entry.knowledgeState = deriveKnowledgeState(entry.familiarityPoints, options.threshold ?? FAMILIARITY_THRESHOLDS[1]);
+    }
     entry.lastSeenAtWorldSeconds = now;
     knowledge.connectors[connection.id] = entry;
     referencePlace(state, connection.from, { learnedName: true });
@@ -450,12 +462,35 @@ export function validateLocalKnowledgeState(localKnowledge, options = {}) {
     return issues;
 }
 
+// Existing bulk fixture/import grants are explicit; normal exposure never grants
+// mastery. Familiar routes from older saves remain usable without inventing days.
+function updateRouteKnowledge(state, entry, target, kind, options, threshold) {
+    if (entry.knowledgeState === KNOWLEDGE_STATES.FAMILIAR) return;
+    if (options.grantFamiliarity === true) {
+        entry.knowledgeState = KNOWLEDGE_STATES.FAMILIAR;
+        return;
+    }
+    entry.knowledgeState = deriveKnowledgeState(Math.min(2, entry.familiarityPoints), threshold);
+    if (options.qualifyingVisit !== true) return;
+    if (!entry.routeMemory) {
+        const identity = state.player?.identity ?? {};
+        const characterKey = JSON.stringify([state.player?.id ?? '', identity.name ?? '', identity.raceId ?? '', identity.nation ?? '', identity.startingCity ?? '']);
+        // Density is a conservative proxy until venue-specific prominence is authored.
+        const crowded = kind === 'poi' && getPoisForPlace(target.placeId).filter(p => ['shop', 'vendor'].includes(p.type)).length >= 6;
+        const profile = getRouteMemoryProfile(target, { kind, crowded });
+        entry.routeMemory = createRouteMemory(characterKey + '|' + kind + '|' + target.id, profile);
+    }
+    const result = creditRouteMemoryVisit(entry.routeMemory, getWorldTimeParts(state).dayIndex, { rng: options.memoryRng });
+    if (result.learned) entry.knowledgeState = KNOWLEDGE_STATES.FAMILIAR;
+}
+
 function validateKnowledgeEntry(entry, path, idField, idValue) {
     const issues = [];
     if (!isObject(entry)) return [`${path} must be an object.`];
     if (entry[idField] !== idValue) issues.push(`${path}.${idField} must match its key.`);
     if (!VALID_STATES.has(entry.knowledgeState) || entry.knowledgeState === KNOWLEDGE_STATES.UNKNOWN) issues.push(`${path}.knowledgeState must be referenced, sighted, recognized, or familiar.`);
     if (!Number.isFinite(entry.familiarityPoints) || entry.familiarityPoints < 0) issues.push(`${path}.familiarityPoints must be non-negative.`);
+    if (entry.routeMemory !== undefined && !isValidRouteMemory(entry.routeMemory)) issues.push(`${path}.routeMemory is invalid.`);
     for (const field of ['firstSeenAtWorldSeconds', 'lastSeenAtWorldSeconds']) {
         if (!Number.isInteger(entry[field]) || entry[field] < 0) issues.push(`${path}.${field} must be a non-negative integer.`);
     }

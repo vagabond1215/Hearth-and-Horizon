@@ -1,3 +1,4 @@
+import { localityEntryLabel, localityApproachLabel, localityInteractionLabel } from './localityNarrative.js';
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
 import { getCanonicalResourceItem } from '../data/resourceItemRegistry.js';
 import { getEquipmentCatalogEntry } from '../data/equipmentCatalog.js';
@@ -11,6 +12,7 @@ import { isSettlementLocality, listLocalityDestinations } from './localityEngine
 import {
     canDirectlyNavigateToPoi,
     getPoiKnowledge,
+    getPlayerFacingPoiName,
     hasInteractedWithPoi,
     requiresPoiEntryTransition,
 } from './localKnowledgeEngine.js';
@@ -353,13 +355,13 @@ export function createKnownPoiAccessAction(state, poi, id, fallbackLabel = 'Expl
     if (here && requiresPoiEntryTransition(poi) && state.activePoiId !== poi.id) {
         // A sighting from exploration is not necessarily physical arrival at the entrance.
         const atPosition = getContextualPois(state).some((candidate) => candidate.id === poi.id);
-        if (atPosition) return action(`enter-${id}`, `Enter · ${poi.name}`, 'locality.poi.enter', { poiId: poi.id });
+        if (atPosition) return action(`enter-${id}`, localityEntryLabel({ ...poi, name: getPlayerFacingPoiName(state, poi) }), 'locality.poi.enter', { poiId: poi.id });
     }
     if (here || canDirectlyNavigateToPoi(state, poi.id)) {
-        return action(`visit-${id}`, `Go to · ${poi.name}`, 'locality.poi.visit', { poiId: poi.id });
+        return action(`visit-${id}`, localityApproachLabel({ ...poi, name: getPlayerFacingPoiName(state, poi) }), 'locality.poi.visit', { poiId: poi.id });
     }
     if (getPoiKnowledge(state, poi.id)) {
-        return action(`find-${id}`, `Look for ${poi.name}`, 'locality.explore', { targetPoiId: poi.id });
+        return action(`find-${id}`, getPoiKnowledge(state, poi.id)?.knowledgeState === 'referenced' ? `Look for ${getPlayerFacingPoiName(state, poi)}` : `Retrace your steps toward ${getPlayerFacingPoiName(state, poi)}`, 'locality.explore', { targetPoiId: poi.id });
     }
     // A character without the guide referral must acquire a lead normally.
     return action(`explore-${id}`, fallbackLabel, 'locality.explore');
@@ -450,16 +452,16 @@ function createServiceOpportunity({ state, origin, service, serviceKnowledge, se
         status = OPPORTUNITY_STATUSES.READY;
         if (atService) {
             summary = `You are with ${service.name}. Ask about available supplies when you are ready.`;
-            nextAction = action('use-local-service', `Shop with ${service.name}`, 'locality.poi', { poiId: service.id, action: 'shop' });
+            nextAction = action('use-local-service', localityInteractionLabel({ ...service, name: getPlayerFacingPoiName(state, service) }, 'shop'), 'locality.poi', { poiId: service.id, action: 'shop' });
         } else if (atEntrance && requiresPoiEntryTransition(service)) {
             summary = `You have reached ${service.name}'s service location. Enter before trying to use the service.`;
-            nextAction = action('enter-local-service', `Enter · ${service.name}`, 'locality.poi.enter', { poiId: service.id });
-        } else if (serviceKnowledge.knowledgeState === 'referenced') {
+            nextAction = action('enter-local-service', localityEntryLabel({ ...service, name: getPlayerFacingPoiName(state, service) }), 'locality.poi.enter', { poiId: service.id });
+        } else if (!atEntrance && !canDirectlyNavigateToPoi(state, service.id)) {
             summary = `Ask for ${service.name} in ${getPlace(origin.startingPlaceId)?.name ?? origin.nationName}. Follow the referral to find the supplier and learn what is available for your travels.`;
             nextAction = action('find-local-service', `Look for ${service.name}`, 'locality.explore', { targetPoiId: service.id });
         } else {
             summary = `You can recognize ${service.name}'s local service, but reaching it is still a separate choice.`;
-            nextAction = action('visit-local-service', `Go to · ${service.name}`, 'locality.poi.visit', { poiId: service.id });
+            nextAction = action('visit-local-service', localityApproachLabel({ ...service, name: getPlayerFacingPoiName(state, service) }), 'locality.poi.visit', { poiId: service.id });
         }
     } else if (!inStart && serviceKnowledge) {
         const step = createTransitionStep(state, origin.startingPlaceId, {

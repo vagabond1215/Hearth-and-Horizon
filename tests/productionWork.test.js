@@ -1,3 +1,4 @@
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
@@ -13,7 +14,7 @@ import { addItemToContainer, transferItemBetweenContainers } from '../js/text/sy
 import { equipItem, unequipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { moveInDirection } from '../js/text/systems/navigationEngine.js';
-import { performLocalityPoiAction, exploreLocality, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { performLocalityPoiAction, enterLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import {
     claimProductionOutputs,
@@ -47,7 +48,7 @@ function addEquipment(state, id) {
 function enterCopperStudio(state) {
     const studio = 'poi-bastok-markets-reinberta';
     referencePoi(state, studio, { learnedName: true });
-    assert.equal(exploreLocality(state, { targetPoiId: studio }).ok, true);
+    assert.equal(exploreTowardFixture(state, { targetPoiId: studio }).ok, true);
     assert.equal(enterLocalityPoi(state, studio).ok, true);
 }
 

@@ -187,7 +187,25 @@ export function validateTimedTaskState(tasks) {
             issues.push(`${prefix}.completesAtWorldSeconds does not match duration.`);
         }
         if (!plainObject(task.data)) issues.push(`${prefix}.data must be an object.`);
+        if (task.kind === 'locality.search') {
+            const data = task.data;
+            const look = data?.mode === 'look';
+            const explore = data?.mode === 'explore';
+            const expectedMs = look ? 5000 : 10000;
+            if ((!look && !explore) || task.channel !== 'locality:character' ||
+                task.durationSeconds !== (look ? 30 : 120) ||
+                typeof data?.placeId !== 'string' || !data.placeId ||
+                !Number.isSafeInteger(data.startedAtMs) || data.startedAtMs < 0 ||
+                !Number.isSafeInteger(data.readyAtMs) || data.readyAtMs - data.startedAtMs !== expectedMs ||
+                (data.targetPoiId !== null && typeof data.targetPoiId !== 'string') ||
+                (data.targetConnectionId !== null && typeof data.targetConnectionId !== 'string') ||
+                (data.targetPoiId && data.targetConnectionId) ||
+                (look && (data.targetPoiId || data.targetConnectionId))) {
+                issues.push(`${prefix} has invalid locality search data.`);
+            }
+        }
     }
+    if (tasks.records.filter(task => task?.kind === 'locality.search' && task.status !== 'cancelled').length > 1) issues.push('Only one locality search may be pending.');
     if (tasks.nextSequence <= maxSequence) issues.push('tasks.nextSequence must be greater than stored task sequences.');
     return issues;
 }
