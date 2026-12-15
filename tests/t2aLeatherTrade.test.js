@@ -25,6 +25,12 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, false);
     referencePoi(state, seller, { learnedName: true }); // known merchant fixture, still requires approach
     assert.equal(exploreTowardFixture(state, { targetPoiId: seller }).ok, true);
+    state.player.wallet.coin = 19;
+    // Reaching the stall is not the same as engaging the merchant. Low funds
+    // must not hide the approach action, since selling surplus goods is lawful.
+    assert.equal(state.activePoiId, null);
+    assert.equal(createForesterHideTradeLead(state).action.intent, 'locality.poi.visit');
+    assert.equal(createForesterHideTradeLead(state).action.payload.poiId, seller);
     assert.equal(visitLocalityPoi(state, seller).ok, true);
     state.player.wallet.coin = 19; // affordability fixture, not natural reachability evidence
     assert.equal(buyFromCurrentShopAction(state, hide, seller).code, 'shop.insufficient-funds');
