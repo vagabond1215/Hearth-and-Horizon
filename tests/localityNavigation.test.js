@@ -25,6 +25,7 @@ import {
 } from '../js/text/systems/localKnowledgeEngine.js';
 import { createPlayerInformationModel } from '../js/text/systems/playerInformationEngine.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
+import { renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { listSemanticEvents } from '../js/text/systems/semanticEventEngine.js';
 
 test('fresh settlement arrival hides canonical locality options behind Look Around and Explore', () => {
@@ -207,4 +208,26 @@ test('no-op Look preserves last sighting, Explore always progresses or stops wit
     const model = createGameViewModel(state);
     assert.equal(model.contextualActions.some(action => action.intent === 'locality.explore'), false);
     assert.ok(model.contextualActions.some(action => action.label === 'Known Places'));
+});
+
+test('local schematic renders only discovered current-district connections and player-facing points', () => {
+    const state = createNewGameState({ nationId: 'brasshaven' });
+    const render = () => renderGameScreen(createGameViewModel(state), { screen: 'game', activeView: 'world' });
+    const sketch = () => render().match(/<section class="opportunity-group locality-sketch">[\s\S]*?<\/section>/)?.[0] ?? '';
+    const route = getConnectionsFrom(state.currentPlaceId).find(entry => entry.to === 'brasshaven-foundry-hall');
+    const guild = getPoisForPlace(state.currentPlaceId).find(entry => entry.name === 'Selka Aurum');
+    assert.ok(route && guild);
+    assert.match(sketch(), /YOU ARE HERE/);
+    assert.doesNotMatch(sketch(), /Foundry Hall|Selka Aurum/);
+    recordConnectorExposure(state, route, { points: 1, learnedDestinationName: true });
+    recordPoiExposure(state, guild, { points: 1 });
+    state.localKnowledge.currentAnchor = null;
+    assert.match(sketch(), /Foundry Hall/);
+    assert.match(sketch(), /a guild office/);
+    assert.match(sketch(), /stroke-dasharray/);
+    assert.doesNotMatch(sketch(), /Selka Aurum/);
+    assert.ok(sketch().includes('href="#local-sketch-' + route.to + '"'));
+    assert.ok(render().includes('id="local-sketch-' + route.to + '"'));
+    assert.doesNotMatch(render(), /Remembered · find again/);
+    assert.equal(moveWithinLocality(state, route.to).ok, false, 'map viewing does not grant travel');
 });
