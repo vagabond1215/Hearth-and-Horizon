@@ -645,13 +645,44 @@ function partyActionButton(action) {
     return `<button type="button" class="primary-button" data-party-action="${escapeAttr(action.id)}">${escapeHtml(action.label ?? 'Choose')}</button>`;
 }
 
+// A schematic, not a geographic map: draw only the player's local projection.
+function renderLocalitySketch(local, header) {
+    const entries = [...local.destinations.map(entry => ({ ...entry, kind: 'district' })), ...local.points.map(entry => ({ ...entry, kind: 'place' }))];
+    const height = Math.max(126, entries.length * 56 + 20);
+    const center = height / 2;
+    const lines = entries.map((entry, i) => `<path d="M 206 ${center} H 228 V ${38 + i * 56} H 252" stroke="currentColor" stroke-width="1.5" fill="none" ${entry.navigationState === 'remembered' ? 'stroke-dasharray="4 4" opacity=".5"' : 'opacity=".8"'}/>`).join('');
+    const nodes = entries.map((entry, i) => {
+        const y = 14 + i * 56;
+        const muted = entry.navigationState === 'remembered';
+        const words = String(entry.name).split(/\s+/);
+        const rows = [];
+        for (const word of words) {
+            if (rows.length && (rows[rows.length - 1] + ' ' + word).length <= 31) rows[rows.length - 1] += ' ' + word;
+            else rows.push(word);
+        }
+        const display = rows.length > 2 ? [rows[0], rows[1].slice(0, 28) + '…'] : rows;
+        const label = display.map((line, index) => `<tspan x="264" y="${y + (display.length === 1 ? 28 : 20) + index * 15}">${escapeHtml(line)}</tspan>`).join('');
+        const info = [entry.name, entry.kind === 'district' ? 'District crossing' : formatType(entry.type), entry.notes].filter(Boolean).join(' · ');
+        return `<a href="#local-sketch-${escapeAttr(entry.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="252" y="${y}" width="278" height="48" rx="4" fill="none" stroke="currentColor" opacity="${muted ? '.45' : '.85'}" ${muted ? 'stroke-dasharray="4 3"' : ''}/><text font-size="13" fill="currentColor" opacity="${muted ? '.65' : '1'}">${label}</text></a>`;
+    }).join('');
+    const current = String(header.placeName ?? 'Current district');
+    const currentWords = current.split(/\s+/);
+    const currentRows = [];
+    for (const word of currentWords) {
+        if (currentRows.length && (currentRows[currentRows.length - 1] + ' ' + word).length <= 23) currentRows[currentRows.length - 1] += ' ' + word;
+        else currentRows.push(word);
+    }
+    const currentLabel = currentRows.slice(0, 3).map((line, index) => `<tspan x="109" y="${center - 12 + index * 15}">${escapeHtml(line)}</tspan>`).join('');
+    return `<section class="opportunity-group locality-sketch"><div class="panel-heading opportunity-group-heading"><h2>Local map</h2><small>your surroundings</small></div><div style="overflow:auto;max-height:420px"><svg viewBox="0 0 544 ${height}" style="display:block;width:100%;min-width:330px" role="group" aria-label="Known locations connected to your current district"><title>Local map of discovered surroundings</title>${lines}<g><title>${escapeHtml(current)}: you are here</title><rect x="12" y="${center - 43}" width="194" height="86" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><text x="109" y="${center - 27}" text-anchor="middle" font-size="10" fill="currentColor">YOU ARE HERE</text><text text-anchor="middle" font-size="13" fill="currentColor">${currentLabel}</text></g>${nodes}</svg></div><p class="empty-note">${entries.length ? 'Faint paths are places you have seen but may need to find again. Select a place to read what you know.' : 'The map will fill in as you discover your surroundings.'}</p></section>`;
+}
+
 function renderWorldView(model) {
     const information = model.information;
     const destinations = information?.local?.destinations?.length
-        ? information.local.destinations.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.navigationState === 'remembered' ? 'Remembered · find again (2 min)' : entry.navigationState === 'sighted' ? 'Crossing reached' : 'Familiar route')} · ${escapeHtml(formatDuration(entry.travelSeconds))}</small></div>${informationActionButton(entry.action)}</article>`).join('')
+        ? information.local.destinations.map((entry) => `<article class="nearby-card" id="local-sketch-${escapeAttr(entry.id)}"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatDuration(entry.travelSeconds))} on foot</small></div>${informationActionButton(entry.action)}</article>`).join('')
         : '<p class="empty-note">No district crossings discovered yet. Look Around or Explore to find a way onward.</p>';
     const points = information?.local?.points?.length
-        ? information.local.points.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}${entry.navigationState === 'remembered' ? ' · Remembered · find again (2 min)' : entry.navigationState === 'present' ? ' · Here now' : entry.navigationState === 'sighted' ? ' · Nearby' : ' · Familiar'}</small></div><p>${escapeHtml(entry.notes)}</p>${informationActionButton(entry.action)}</article>`).join('')
+        ? information.local.points.map((entry) => `<article class="nearby-card" id="local-sketch-${escapeAttr(entry.id)}"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}${entry.navigationState === 'present' ? ' · Here now' : ''}</small></div><p>${escapeHtml(entry.notes)}</p>${informationActionButton(entry.action)}</article>`).join('')
         : '<p class="empty-note">No local places discovered yet. Look Around or Explore.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
@@ -659,7 +690,8 @@ function renderWorldView(model) {
     return `
         <section class="panel primary-view world-view compact-view" aria-label="World">
             ${model.map ? renderMinimap(model.map) : ''}
-            ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>known crossings</small></div>${information.local.inside ? '<p class="empty-note">Leave the current place before setting out.</p>' : !information.local.canExplore ? '<p class="empty-note">You know your way around this district. Choose a known destination.</p>' : '<p class="empty-note">Find again takes 2 minutes to return to a remembered entrance. Crossing or entering is a separate action.</p>'}<div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>known locations</small></div><div class="nearby-list">${points}</div></section>` : ''}
+            ${information?.local?.mode === 'locality' ? renderLocalitySketch(information.local, model.header) : ''}
+            ${information?.local?.mode === 'locality' ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Nearby districts</h2><small>known crossings</small></div>${information.local.inside ? '<p class="empty-note">Leave the current place before setting out.</p>' : !information.local.canExplore ? '<p class="empty-note">You know your way around this district. Choose a known destination.</p>' : '<p class="empty-note">Follow a familiar path, or retrace your steps toward somewhere you have seen.</p>'}<div class="nearby-list">${destinations}</div></section><section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Local places &amp; people</h2><small>known locations</small></div><div class="nearby-list">${points}</div></section>` : ''}
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Your maps</h2><small>acquired</small></div><div class="nearby-list">${maps}</div></section>
         </section>
     `;
