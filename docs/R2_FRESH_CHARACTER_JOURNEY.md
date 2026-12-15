@@ -44,3 +44,10 @@ Exact Data96 corrected runtime d19fb7d9db0ea8b95d889ace2395092522687d39 Check494
 - Advanced challenge: `npm run browser:thornwall` remains the original full natural Barkboar/Forester route. The hosted R2 step runs separately as an explicitly nonblocking diagnostic with unmodified failure report/artifacts and step outcome in the summary; locally the command still exits nonzero on failure. This does not accept the advanced hunt, classify it as a defect, or promote First Playable. New introductory gate is required; other required checks are unchanged.
 
 Exact successor execution pending. No gameplay or schema/data change.
+
+
+## Introductory hunt result and human locality observation
+
+Exact 7f4a10037fea22ad9175f046850232242e3218a4 Check49457005701 job152244427090 PASS995/995, audit/census/benchmark/sample PASS; R1 49457005687 PASS; R2 49457005644 job152244427312 required steps PASS. Dedicated natural hare first attempt yielded one Wild Rabbit Hide, population8->7, wallet20 unchanged, exact body/source/place/action/opportunity provenance, two reopen checks, 85 actions, zero interventions. Advanced Barkboar still actually failed (ordinary combat not won), step nonblocking; not advanced acceptance. Scripted/DEV1/T2a/T2d/T2e PASS.
+
+User subsequently reports inability to load old character Bram, repetitive discovery loops, vanishing available routes, person/venue naming and inappropriate greetings. [Human locality observation and source diagnosis](R2_HUMAN_LOCALITY_OBSERVATION.md) records concrete screenshots and code paths, not full E4 acceptance. Locality navigation/usability repair now selected before metallurgy. No runtime change in diagnosis.

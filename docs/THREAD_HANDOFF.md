@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-2026-12-14. Inspected exact main `d19fb7d9db0ea8b95d889ace2395092522687d39`; Data96 / State23 cash implementation fully validated. User selects a simpler natural hunt before metallurgy; [prior handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/d19fb7d9db0ea8b95d889ace2395092522687d39/docs/THREAD_HANDOFF.md).
+2026-12-14 local date. Inspected exact main `7f4a10037fea22ad9175f046850232242e3218a4`; introductory hunt validated; user human play observation now selects locality usability before metallurgy. [Previous handoff](https://github.com/vagabond1215/ffxi-text-rpg/blob/7f4a10037fea22ad9175f046850232242e3218a4/docs/THREAD_HANDOFF.md).
 
 ```text
 Product:       0.1.4-prealpha
@@ -19,30 +19,31 @@ First Playable NOT ACCEPTED.
 
 ## Current assignment
 
-**M2e combat cash VALIDATED; R2 introductory hunt split IMPLEMENTED, exact validation pending.** [R2 validation contract](R2_FRESH_CHARACTER_JOURNEY.md), [combat cash authority](M2_COMBAT_CASH_SOURCE_AUDIT.md), [monetary system](MONETARY_SYSTEM.md). User wants simpler basic hunt and independent gathering/trade validation. No new recipes/stock or combat tuning.
+**M2e and introductory hunting VALIDATED. R4 human locality usability diagnosis COMPLETE; repair next.** [Human observations and source diagnosis](R2_HUMAN_LOCALITY_OBSERVATION.md), [R2 contract](R2_FRESH_CHARACTER_JOURNEY.md). User reports Bram cannot load (actual save unavailable), free exploration loops and repeated awkward prose, Enter NPC rather than establishment, Greet travel marker. Two screenshots show Selka Aurum guild and no named district crossing despite prior sightings. Prioritize player agency over deferred material valuation. No runtime changes this audit.
 
 ## Validation
 
-- Exact Data96 corrected runtime d19fb7d9db0ea8b95d889ace2395092522687d39 Check49454210342 job152234987579 PASS995/995, repository audit/census/benchmark/sample PASS; R1 49454210376 PASS; R2 49454210362 job152234987592 FAIL solely the advanced natural Barkboar hunt, scripted/DEV1/T2a/T2d/T2e PASS. Latest observed hare skinning legitimately yields no material in one run; natural trade run visibly retained one Wild Rabbit Hide. These are prior-route observations, not new dedicated hunt acceptance.
-- Previous exact Data96 `46ce05e` Check994/995 sole stale social version assertion (corrected); all eight cash tests PASS, natural T2a wallet17+25=42, two hides40, remaining2, 166 actions, zero interventions; T2e wire0->16, one retained, 73 actions, zero interventions. No E4.
-- New dedicated hunt and E2 stronger save tests authored; exact successor Check/R1/R2 not yet observed. Local execution unavailable (prior DNS blocker). Advanced Barkboar step deliberately nonblocking, still reports raw outcome; no claim of advanced hunt pass.
-- 80 valuation records29 live/51 candidate, 17 metal/fuel and12 staple quote pairs,147 offers (25 across six reviewed stocked IDs), 143/252/54 source/production/chain, 14 method candidates, census254 recipes/processes retained.
+- Exact 7f4a10037fea22ad9175f046850232242e3218a4 Check49457005701 job152244427090 PASS995/995, audit/census/benchmark/sample PASS; R1 49457005687 PASS; R2 49457005644 job152244427312 required steps PASS. Dedicated natural hare first attempt yielded one Wild Rabbit Hide, population8->7, wallet20 unchanged, exact body/source/place/action/opportunity provenance, two reopen checks, 85 actions, zero interventions. Advanced Barkboar still actually failed (ordinary combat not won), step nonblocking; not advanced acceptance. Scripted/DEV1/T2a/T2d/T2e PASS.
+- Prior Data96 exact d19fb7d Check49454210342 PASS995/995 and R1 PASS, prior R2 retained Barkboar loss. New gate now passes independently; earlier natural trade wallet17+25=42 minus40=2, wire0->16. No automatic wildlife cash. No independent completed E4 protocol; user qualitative observations are useful actual human evidence, not phase acceptance.
+- 80 valuation records29 live/51 candidate, 17 metal/fuel and12 staple quote pairs,147 offers (25 across six stocked IDs), 143/252/54 source/production/chain,14 method candidates, census254 recipes/processes unchanged. Documentation successor CI not yet observed.
 
 ## Completed
 
-- Data96 explicit enemy coinValue default0, four fixed purses9/15/9/9, State23 strict snapshot, safe aggregate/credit, exactly once. No wildlife cash. Previous tending4/paid12 acceptance, commission18–92 and seven fares unchanged.
-- Separate `npm run browser:thornwall:hunt` uses fresh ordinary profile, existing commission/gear route, actual West Elderwood population via public /wildlife and /hunt commands, ordinary combat/field knife/skin, at most six honest hunts with rest. Require actual successful hide, reject automatic item payout, retain no-yield evidence, zero battle cash, exhausted body with no repeat skin action, two reopen checks. Supplemental read-only saved disposable record inspection for population debit, exact body/source/place/action/opportunity and quantity; no state writes, RNG overrides or developer assistance. Existing deterministic save journey tests now assert both yield/no-yield quantities and exact provenance, rejected duplicate recovery after reopen.
-- R2 required intro hunt, existing gathering and natural purchased-hide manufacturing independently; preserve original Barkboar command/diagnostic artifacts and raw step outcome in summary, nonblocking only for advanced challenge. All other gates retained. No runtime/data/version increment.
+- Data96 cash and basic hunt validation closed; one actual hide with body provenance and no duplicate recovery, no injected cash. Advanced Barkboar diagnostic remains unsuccessful without tuning.
+- Source trace: localityEngine.lookAroundLocality clears anchor on no-op; exploreLocality ambient always possible, clears anchor, familiar candidates removed; listLocalityDestinations and getKnownPoisForPlace hide nonfamiliar previously sighted choices except active anchor. Existing knowledge/familiarity policy explicitly rejects grinding. UI does not offer purposeful return to remembered routes. Confirmed generic messages.
+- Selka Aurum guild POI has NPC name as shared POI name; both contextual and World labels reuse it for entry. Authored inferActions starts with talk universally; contextual Greet and wilderness Talk unconditional; command talk fallback may target objects. Distinguish actual person capability, venue and marker; preserve real travel guide services.
+- Save State23 mismatch is likely for old Bram but unverified. save.loadCharacter gives console warning and UI generic failure. No migration or deletion performed. Evidence and repair sequence recorded in ledger.
 
 ## Open blockers
 
-- Advanced natural Barkboar remains an observed loss, no combat balance change or claim of acceptance. Introductory hunt must pass independently.
-- Exact new harness Check and R2 pending; if six actual no-yield attempts occur record genuine random outcome rather than force loot. Inspect logs for actual ordinary command, visible inventory/recovery and read-only persistence assertions. No E4, no phase promotion.
-- Iron/steel/flux/hardware and linked wood/fiber/adhesive/gear values outstanding; manufactured starter gear canonical value0 and retail below material cost. No new recipes.
+- User actual navigation friction, person/venue wording and repetitive narrative. Exact user path not fully reproduced, but confirmed code causes. First repair next. No human acceptance.
+- Advanced Barkboar challenge remains actual legitimate combat loss, diagnostic only.
+- Old character save cause not confirmed; improve explicit refusal without automatic migration. No local save access.
+- Iron/steel/flux/hardware and linked wood/fiber/adhesive/gear values outstanding; postpone pending usability repair. No new recipes.
 
 ## Next bounded action
 
-Refresh main and exact successor Check/R1/R2; validate introductory hunt successful raw hide, zero cash, actual population source, exhaustion, provenance and reopen; retain advanced diagnostic failure separately. Fix directly related test/harness failures only. If clean, next existing iron/steel/flux/hardware valuation tranche: audit resource/production/merchant pairs and input/output economics, revise coherent bounded bid/ask set, no recipes/stock or new mastery systems. Preserve E0/E2/E3 distinctions.
+Read [human locality observation](R2_HUMAN_LOCALITY_OBSERVATION.md) and locality design authorities; refresh exact main CI. Implement first bounded locality progression/navigation repair only: preserve valid anchor on no-op, visible remembered sighted routes and lawful targeted re-find distinct from familiar direct crossing, useful discovery exhaustion/next options; tests and ordinary browser path Delvers' Ward -> Market Ring -> sight multiple -> enter/leave guild -> re-find prior district without blind loop. Keep actual knowledge, time, entry/exit and route guards; no omniscient maps. Then separate typed venue/person/action and narrative pass, explicit save-refusal feedback and human retest. No metallurgy until user-facing repair or explicit reprioritization.
 
 ## Continuity
 
