@@ -1,4 +1,4 @@
-// Scripted player journey only: all progression uses rendered buttons, never domain APIs.
+// Scripted player journey only: progression uses ordinary rendered controls or public gameplay commands, never domain APIs.
 export const THORNWALL_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'gather sweetroot', 'return journey', 'deliver commitment', 'save progress and reopen',
@@ -6,6 +6,12 @@ export const THORNWALL_STEPS = [
     'gather resin and return', 'supplier commitment', 'post-combat save and reopen',
     'merchant purchase and sale', 'trade save and reopen',
     'glove field materials', 'glove Barkboar hunting', 'glove tannery production', 'glove delivery and reopen',
+];
+// Independent natural hunt: ordinary origin preparation, actual population encounter,
+// successful recovery, and persistence. No Barkboar or crafting dependency.
+export const BASIC_HUNT_STEPS = [
+    ...THORNWALL_STEPS.slice(0, 8),
+    'basic hunt preparation', 'basic hare hunt and material recovery', 'basic hunt save and reopen',
 ];
 export const T2B_QA_STEP = 'garment production from distinct lots';
 export const T2C_QA_STEP = 'composite woodwork and mantle';
@@ -19,15 +25,15 @@ export const JOURNEY_STEPS = [
 
 export const WIRE_TRADE_STEPS = [...JOURNEY_STEPS.slice(0,8), 'draw copper wire', 'wire market sale', 'wire trade save and reopen'];
 
-export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false, wireTrade = false }) {
+export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false, wireTrade = false, basicHunt = false }) {
     const region = thornwall ? 'Elderwood' : 'Redstone Reach';
     const destination = thornwall ? 'West Elderwood' : 'South Redstone Reach';
     const home = thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
     const guide = thornwall ? 'Sera Talwin' : 'Varric';
     const contractName = thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const copperQa = qa && !thornwall;
-    const steps = thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    const steps = basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
+    report.journey = { kind: basicHunt ? 'R2 introductory population hunt and raw material recovery (scripted E3)' : wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -467,6 +473,150 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             if (!(await page.locator('.chronicle-list').innerText()).includes(contractName)) throw new Error('Completed commission missing from reopened Chronicle');
             await click(page.locator('[data-journal-section="all"]'));
         });
+        if (basicHunt) {
+            const hunt = report.journey.basicHunt = {
+                outcome: 'NOT COMPLETE', species: 'Brush Hare', maxAttempts: 6,
+                attempts: [], developerInterventions: 0,
+                provenanceEvidence: 'Read-only inspection of ordinary disposable character save after UI Save/reopen; never used to drive progression.',
+            };
+            let previousAudit = null;
+            const skinAction = /^Skin · Brush Hare$/i;
+            const populationId = 'population-west-elderwood-brush-hare';
+            const expectedSource = 'enemy-brush-hare';
+            const hideId = 'wild-rabbit-hide';
+            const feed = () => page.locator('.activity-feed-lines').innerText();
+            async function playerCommand(command) {
+                const input = page.locator('#omnibox-input');
+                if (!await input.isVisible() || !await input.isEnabled()) throw new Error('Ordinary command input unavailable');
+                report.journey.actions.push({ phase, label: command, before: await place() });
+                await input.fill(command);
+                await input.press('Enter');
+                await observe('after ' + command);
+            }
+            async function inventoryHasHide() {
+                await view('Character');
+                // Keep the All section selected so later equip actions retain their normal controls.
+                const text = await page.locator('.primary-view').innerText();
+                const count = [...text.matchAll(/Wild Rabbit Hide\s+(\d+) · material/gi)]
+                    .reduce((sum, match) => sum + Number(match[1]), 0);
+                if (count > 1) throw new Error('More than one recovered hide visible');
+                return count === 1;
+            }
+            async function restToFull() {
+                await view('Journal');
+                for (let rest = 0; rest < 5 && (await hp()).current < (await hp()).max; rest++) {
+                    const recover = byCategory('recovery').getByRole('button', { name: /^Catch your breath$/i });
+                    if (await recover.count() !== 1) throw new Error('Ordinary recovery unavailable for another hunt');
+                    await click(recover);
+                    await click(context().getByRole('button', { name: /^Finish ·/ }));
+                }
+                const health = await hp();
+                if (health.current < health.max) throw new Error('Hunt rest budget exhausted');
+            }
+            // Only the already-saved disposable record is read, after normal UI save/reopen.
+            // Do not write storage, consume RNG, change state, call a game API or use this
+            // evidence to select player actions. Return only audit fields, not account data.
+            async function inspectSavedHunt(expectedAttempts, yielded) {
+                const raw = await page.evaluate(() => localStorage.getItem('hearthHorizonAccounts'));
+                function decode(value) {
+                    if (typeof value !== 'string' || !value.startsWith('base64-json-v1:')) throw new Error('Unexpected disposable save encoding');
+                    return JSON.parse(Buffer.from(value.slice('base64-json-v1:'.length), 'base64').toString('utf8'));
+                }
+                const account = decode(raw);
+                if (account.accounts.length !== 1 || account.accounts[0].characters.length !== 1) throw new Error('Hunt audit requires one disposable character');
+                const state = decode(account.accounts[0].characters[0].encodedState);
+                const bodies = state.resourceOpportunities.records.filter(entry => entry.sourceEnemyId === expectedSource);
+                const ids = bodies.map(entry => entry.id);
+                if (bodies.length !== expectedAttempts || new Set(ids).size !== ids.length ||
+                    bodies.some(entry => entry.placeId !== 'west-elderwood' || entry.status !== 'exhausted' ||
+                        !entry.actions.some(action => action.id === 'skin' && action.status === 'completed'))) {
+                    throw new Error('Saved body recovery count, origin or exhausted ownership inconsistent');
+                }
+                const battle = state.activeBattle;
+                if (battle?.phase !== 'victory' || battle.source !== 'population' ||
+                    battle.sourcePopulationId !== populationId || battle.sourcePopulationConsumed !== true ||
+                    battle.rewards?.resolved !== true || battle.rewards.coin !== 0 ||
+                    battle.rewards.populationConsumption?.populationId !== populationId ||
+                    battle.rewards.resourceOpportunities?.length !== 1 ||
+                    battle.rewards.resourceOpportunities[0].id !== ids.at(-1)) {
+                    throw new Error('Saved population victory or exactly-once body creation evidence inconsistent');
+                }
+                const hides = state.player.inventoryState.containers.inventory.items.filter(item => item.id === hideId);
+                const quantity = hides.reduce((sum, item) => sum + item.quantity, 0);
+                if (quantity !== Number(yielded) || state.player.wallet.coin !== 20) throw new Error('Saved hide quantity or wildlife cash inconsistent');
+                if (yielded && !hides.some(item => item.provenance?.some(source =>
+                    source.type === 'body' && source.sourceId === expectedSource &&
+                    source.placeId === 'west-elderwood' && source.action === 'skin' &&
+                    source.data?.opportunityId === ids.at(-1)))) {
+                    throw new Error('Recovered hide lacks matching saved body provenance');
+                }
+                return { bodyIds: ids, hideQuantity: quantity, walletCoin: state.player.wallet.coin,
+                    populationId, populationRemaining: battle.rewards.populationConsumption.remaining,
+                    provenance: hides.flatMap(item => item.provenance ?? []) };
+            }
+            await stage('basic hunt preparation', async () => {
+                await equip('Leather Vest');
+                await equip('Bronze Sword');
+                if (await inventoryHasHide()) throw new Error('Fresh hunt already has a hide');
+                await travelTo(destination, () => byCategory('training'));
+                await restToFull();
+            });
+            await stage('basic hare hunt and material recovery', async () => {
+                for (let attempt = 1; attempt <= hunt.maxAttempts; attempt++) {
+                    if (attempt > 1) {
+                        await restToFull();
+                        await equip('Bronze Sword');
+                    }
+                    await view('Journal');
+                    // Public gameplay slash commands are ordinary player input, not dev or console injection.
+                    await playerCommand('/wildlife');
+                    if (!/Brush Hare[^\n]*available/i.test(await feed())) throw new Error('No available local hare population visible');
+                    await playerCommand('/hunt Brush Hare');
+                    await assertScene('combat');
+                    const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
+                    if (await attack().count() !== 1) throw new Error('Hare hunt did not expose Attack');
+                    for (let i = 0; i < 80 && await attack().count() === 1; i++) {
+                        await click(attack());
+                        const wait = context().getByRole('button', { name: 'Wait · 3s', exact: true });
+                        if (await wait.count() === 1) await click(wait);
+                    }
+                    if (await attack().count() || (await hp()).current <= 0 || !/Battle ended: victory/i.test(await feed())) {
+                        throw new Error('Basic hare hunt did not end in ordinary victory');
+                    }
+                    if (await inventoryHasHide()) throw new Error('Victory granted hide before physical recovery');
+                    await equip('Field Knife');
+                    await view('Journal');
+                    const body = cards().filter({ has: page.getByRole('button', { name: skinAction }) });
+                    await action(body, skinAction);
+                    await click(context().getByRole('button', { name: /^Finish ·/ }));
+                    const completion = await feed();
+                    const yielded = await inventoryHasHide();
+                    if (!/Recovery work completed/i.test(completion)) throw new Error('Hare recovery completion not visible');
+                    if (!yielded && !/no usable material was recovered/i.test(completion)) throw new Error('No hide and no visible no-yield explanation');
+                    await view('Journal');
+                    if (await cards().getByRole('button', { name: skinAction }).count()) throw new Error('Exhausted hare offers a repeat skin action');
+                    await saveAndReopen();
+                    if (await inventoryHasHide() !== yielded) throw new Error('Hare hide inventory did not persist after reopen');
+                    const audit = await inspectSavedHunt(attempt, yielded);
+                    previousAudit = audit;
+                    hunt.attempts.push({ attempt, outcome: yielded ? 'YIELD' : 'NO YIELD', ...audit });
+                    if (yielded) return;
+                }
+                hunt.outcome = 'NO YIELD WITHIN BUDGET';
+                throw new Error('No usable hare hide within six honest population hunts; not a guaranteed drop or a diagnosed combat defect');
+            });
+            await stage('basic hunt save and reopen', async () => {
+                await view('Journal');
+                if (await cards().getByRole('button', { name: skinAction }).count()) throw new Error('Reopened body still offers duplicate recovery');
+                await saveAndReopen();
+                if (!await inventoryHasHide()) throw new Error('Recovered raw hide missing after second reopen');
+                const audit = await inspectSavedHunt(hunt.attempts.length, true);
+                if (JSON.stringify(audit) !== JSON.stringify(previousAudit)) throw new Error('Second reopen changed recovery evidence');
+                hunt.outcome = 'PASS';
+                hunt.retained = audit;
+            });
+            return;
+        }
         if (thornwall) {
             const supplier = () => cards().filter({ hasText: /Find Nessa Woodmere|Nessa Woodmere is a known local supplier/ });
             const gloves = () => cards().filter({ hasText: 'Grip for the Resin Crews' });

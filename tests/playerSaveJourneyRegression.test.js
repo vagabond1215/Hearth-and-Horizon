@@ -89,11 +89,22 @@ for (const [label, roll] of [['no-yield', 0.999999], ['yield', 0]]) {
         assert.equal(state.player.wallet.coin, 20, 'no repeat reward');
         const opportunity = state.resourceOpportunities.records.find(entry => entry.sourceName === 'Brush Hare');
         assert.ok(opportunity);
+        assert.equal(state.player.inventory.some(item => item.id === 'wild-rabbit-hide'), false, 'victory creates a body, not raw loot');
         const recovery = startCharacterResourceRecovery(state, opportunity.id, 'skin', { rng: () => roll });
         assert.equal(recovery.ok, true, recovery.display?.text);
         checkpoint(state, 'active skinning');
         assert.equal(advanceActiveActivityToCompletion(state).ok, true);
-        checkpoint(state, 'completed skinning');
+        const recovered = checkpoint(state, 'completed skinning');
+        const hides = recovered.player.inventory.filter(item => item.id === 'wild-rabbit-hide');
+        assert.equal(hides.reduce((sum, item) => sum + item.quantity, 0), roll === 0 ? 1 : 0);
+        if (roll === 0) assert.ok(hides.some(item => item.provenance.some(source =>
+            source.type === 'body' && source.sourceId === 'enemy-brush-hare' &&
+            source.placeId === 'west-elderwood' && source.action === 'skin' &&
+            source.data.opportunityId === opportunity.id)));
+        assert.equal(recovered.resourceOpportunities.records.find(entry => entry.id === opportunity.id).status, 'exhausted');
+        assert.equal(startCharacterResourceRecovery(recovered, opportunity.id, 'skin').code, 'resource.exhausted');
+        const again = checkpoint(recovered, 'rejected duplicate skinning');
+        assert.equal(again.player.inventory.filter(item => item.id === 'wild-rabbit-hide').reduce((sum, item) => sum + item.quantity, 0), roll === 0 ? 1 : 0);
         gather(state, 'source-west-elderwood-amber-resin-grove', 1);
         checkpoint(state, 'resin gathering');
         travel(state, 'thornwall-southgate');

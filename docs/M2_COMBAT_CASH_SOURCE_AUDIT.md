@@ -77,3 +77,8 @@ Factory retains required nonnegative safe integer enemy coinValue; default0 when
 ## Data96 observed validation and test correction
 
 Exact Data96/State23 46ce05ec662c74f8050f0ba759764fddbedbf0ee: Check49452688332 job152229821433 audit PASS, tests994/995; all eight new cash tests PASS, sole failure tests/socialRequirementAuthority.test.js:60 stale state.version22 vs23, census/benchmark/sample skipped. R1 49452688420 PASS; R2 49452688425 job152229821925 FAIL only known natural Thornwall hunt; scripted, DEV1, T2a, T2d, T2e PASS. Actual T2a wallet17+25=42, hides40, remaining2, 166 actions, zero interventions; T2e wire0->16, remaining wire1, 73 actions, zero interventions. Corrected social test to canonical VERSION.gameState (exact version independently pinned in pipeline test); no runtime or schema/Data change. Exact successor Check pending.
+
+
+## Data96 closure
+
+Exact Data96 corrected runtime d19fb7d9db0ea8b95d889ace2395092522687d39 Check49454210342 job152234987579 PASS995/995, repository audit/census/benchmark/sample PASS; R1 49454210376 PASS; R2 49454210362 job152234987592 FAIL solely the advanced natural Barkboar hunt, scripted/DEV1/T2a/T2d/T2e PASS. Latest observed hare skinning legitimately yields no material in one run; natural trade run visibly retained one Wild Rabbit Hide. These are prior-route observations, not new dedicated hunt acceptance. Currency implementation fully validated at corrected runtime; user selects independent introductory hunting validation next. No price or runtime change.

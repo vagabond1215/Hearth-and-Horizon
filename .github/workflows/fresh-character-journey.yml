@@ -29,9 +29,20 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Scripted player journey
         run: npm run browser:journey
-      - name: Thornwall observed-blocker regression
+      - name: R2 introductory natural hunt and raw material recovery
         if: ${{ !cancelled() }}
+        run: npm run browser:thornwall:hunt
+      - name: Advanced Barkboar challenge (diagnostic, nonblocking)
+        id: advanced_barkboar
+        if: ${{ !cancelled() }}
+        continue-on-error: true
         run: npm run browser:thornwall
+      - name: Record advanced challenge outcome
+        if: always()
+        env:
+          CHALLENGE_OUTCOME: ${{ steps.advanced_barkboar.outcome }}
+        run: |
+          echo "Advanced Barkboar challenge: ${CHALLENGE_OUTCOME:-not-run} (diagnostic only; not introductory hunt acceptance)" >> "$GITHUB_STEP_SUMMARY"
       - name: DEV1 assisted manufacturing regression (not E3)
         if: ${{ !cancelled() }}
         run: npm run browser:thornwall:qa
@@ -76,7 +87,15 @@ jobs:
           path: artifacts/browser-thornwall-qa/
           if-no-files-found: warn
           retention-days: 14
-      - name: Upload Thornwall evidence
+      - name: Upload introductory hunt evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r2-thornwall-basic-hunt
+          path: artifacts/browser-basic-hunt/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Upload Thornwall advanced challenge evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:

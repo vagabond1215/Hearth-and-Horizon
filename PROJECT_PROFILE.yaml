@@ -409,7 +409,8 @@ validation:
   browser_journey: npm run browser:journey
   browser_journey_plan: docs/R2_FRESH_CHARACTER_JOURNEY.md
   activity_progression_repair: docs/R4_1_ACTIVITY_PROGRESSION_REPAIR.md
-  browser_thornwall: npm run browser:thornwall
+  browser_thornwall: npm run browser:thornwall # advanced challenge diagnostic
+  browser_thornwall_basic_hunt: npm run browser:thornwall:hunt # required ordinary raw monster recovery
   hosted_check: Check
   node_baseline: 24
   great_mere_flow_guard: tests/playerGreatMereFreshwaterFlow.test.js
