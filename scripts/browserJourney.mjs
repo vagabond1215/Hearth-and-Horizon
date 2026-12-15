@@ -331,7 +331,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await next.count() !== 1) throw new Error('Copper livelihood lacks a unique facility access action');
                     const label = await next.innerText();
                     if (label === 'Start · ' + smelt) break;
-                    if (!/^(Go to|Enter|Leave|Look for|Explore)/.test(label)) throw new Error('Unexpected copper referral action: ' + label);
+                    if (!/^(Go to|Enter|Leave|Look for|Explore|Retrace your steps)/.test(label)) throw new Error('Unexpected copper referral action: ' + label);
                     await click(next);
                     if (i === 15) throw new Error('Brasshaven studio discovery budget exhausted');
                 }
@@ -1016,7 +1016,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                             if(await next.count()===1){
                                 const label=await next.innerText();
                                 if(/^Start ·/.test(label)) return;
-                                if(/^(Go to|Enter|Leave|Look for|Explore)/.test(label)){await click(next);continue;}
+                                if(/^(Go to|Enter|Leave|Look for|Explore|Retrace your steps)/.test(label)){await click(next);continue;}
                             }
                         }
                         const look=await discoveryAction(i);
@@ -1030,7 +1030,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await view('World');
                     for(let i=0;i<32;i++){
                         if(await place()===destination)return;
-                        const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Walk to|Enter) · '+destination+'$')});
+                        const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^((Walk to|Enter) · |Retrace your steps toward )'+destination+'$')});
                         if(await go.count()===1){await click(go);continue;}
                         const look=await discoveryAction(i);
                         if(await look.count()===1){await click(look);continue;}
@@ -1050,23 +1050,19 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 await workshopView();await approachRecipe('Cure Barkboar Hide Binding');
                 for(const name of ['Cure Barkboar Hide Binding','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap']) await doWork(name);
-                // Production does not teach the route back to a guild. Establish real
-                // familiarity while at the tannery before leaving its district; no state reads or grants.
+                // Same-day greeting and reentry must not be used to master the route.
+                // On return, the discovered facility remains visible and can be retraced.
                 await click(context().getByRole('button',{name:'Greet · Edrin Bale',exact:true}));
-                for(let visit=0;visit<5;visit++){
-                    await click(context().getByRole('button',{name:'Leave',exact:true}));
-                    await click(context().getByRole('button',{name:'Enter · Edrin Bale',exact:true}));
-                }
                 await district('Thornwall Crownward');await workshopView();await approachRecipe('Seal Elderwood Hardwood Board');
                 for(const name of ['Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Cook Amber Resin Pitch','Assemble Elderwood Trail Repair Bundle',"Shape Hunter's Timber Bracer"]) await doWork(name);
                 await district(home);await workshopView();
-                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously familiar Southgate Tannery not retained on return');
+                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously discovered Southgate Tannery not retained on return');
                 await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
                 await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()) || !/Hunter's Timber Bracer/.test(await page.locator('.primary-view').innerText()))throw new Error('Composite gear missing');
                 await saveAndReopen();await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()))throw new Error('Mantle missing after reopen');
-                report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings and ten timed production jobs'};
+                report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings, uncertain return and ten timed production jobs'};
                 });
             }
         }
