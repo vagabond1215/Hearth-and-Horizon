@@ -76,6 +76,48 @@ export function listLocalityDestinations(state, options = {}) {
         });
 }
 
+// Read-only map of the connected component of recorded local crossings. A known
+// destination never implies that its other entrances or reverse route are known.
+export function createLearnedLocalityGraph(state) {
+    const current = getPlace(state?.currentPlaceId);
+    if (!isSettlementLocality(current)) return null;
+    const recorded = Object.values(state.localKnowledge?.connectors ?? {});
+    const edges = [];
+    for (const entry of recorded) {
+        if (![KNOWLEDGE_STATES.SIGHTED, KNOWLEDGE_STATES.RECOGNIZED, KNOWLEDGE_STATES.FAMILIAR].includes(entry.knowledgeState)) continue;
+        const from = getPlace(entry.fromPlaceId);
+        if (!isSettlementLocality(from) || from.nation !== current.nation) continue;
+        const route = listCanonicalLocalityConnections(from).find(({ connection }) => connection.id === entry.connectionId && connection.to === entry.toPlaceId);
+        if (!route) continue;
+        edges.push({ id: route.connection.id, from: from.id, to: route.destination.id,
+            familiar: entry.knowledgeState === KNOWLEDGE_STATES.FAMILIAR,
+            travelSeconds: route.connection.travelSeconds });
+    }
+    // Use edges undirected only for display grouping, never for movement or
+    // for manufacturing a reverse-direction edge.
+    const seen = new Set([current.id]);
+    for (let changed = true; changed;) {
+        changed = false;
+        for (const edge of edges) {
+            if (!seen.has(edge.from) && !seen.has(edge.to)) continue;
+            for (const id of [edge.from, edge.to]) if (!seen.has(id)) { seen.add(id); changed = true; }
+        }
+    }
+    const nodes = [...seen].map(id => {
+        const place = getPlace(id);
+        const knowledge = state.localKnowledge?.places?.[id];
+        const points = getKnownPoisForPlace(state, id, { includeRemembered: true }).map(poi => Object.freeze({
+            id: poi.id, name: getPlayerFacingPoiName(state, poi), type: poi.type,
+            familiar: getPoiKnowledge(state, poi.id)?.knowledgeState === KNOWLEDGE_STATES.FAMILIAR,
+        }));
+        return Object.freeze({ id, name: place.name, current: id === current.id,
+            visited: id === current.id || (knowledge && [KNOWLEDGE_STATES.SIGHTED, KNOWLEDGE_STATES.RECOGNIZED, KNOWLEDGE_STATES.FAMILIAR].includes(knowledge.knowledgeState)) || false,
+            firstSeen: knowledge?.firstSeenAtWorldSeconds ?? 0, points: Object.freeze(points) });
+    }).sort((a,b) => a.firstSeen - b.firstSeen || a.id.localeCompare(b.id));
+    return Object.freeze({ currentId: current.id, nodes: Object.freeze(nodes),
+        edges: Object.freeze(edges.filter(edge => seen.has(edge.from) && seen.has(edge.to)).sort((a,b)=>a.id.localeCompare(b.id)).map(edge=>Object.freeze(edge))) });
+}
+
 export function listLocalityPoints(state, options = {}) {
     if (!isSettlementLocality(state?.currentPlaceId)) return [];
     const limit = Math.max(1, Number(options.limit) || 8);
