@@ -10,6 +10,8 @@ import { decorateHomeInfrastructureOpportunityModel } from '../systems/homeInfra
 import {
     getNavigationMode,
     getLocalityDiscoveryOptions,
+    getPendingLocalitySearch,
+    getLocalitySearchProgress,
     listLocalityDestinations,
     listLocalityPoints,
 } from '../systems/localityEngine.js';
@@ -57,7 +59,7 @@ export function createGameViewModel(state, uiState = {}) {
         ? listLocalityPoints(state, { limit: 8 })
         : getContextualPois(state);
     const nearby = nearbySource.map(toNearbyRecord);
-    const activity = createActivityModel(state);
+    const activity = createActivityModel(state, uiState.localitySearchNowMs);
     const spellbook = createSpellbookModel(state);
     const party = createPartyModel(state);
     const guidance = createPlayerExperienceModel(state);
@@ -137,6 +139,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         ].slice(0, 6);
     }
 
+    if (getPendingLocalitySearch(state)) return [];
     const activeTarget = getActiveActivityTarget(state);
     if (activeTarget?.kind === 'travel') {
         return [
@@ -419,7 +422,14 @@ function createCharacterModel(player, combat, activity) {
     });
 }
 
-function createActivityModel(state) {
+function createActivityModel(state, nowMs) {
+    const search = getPendingLocalitySearch(state);
+    if (search) {
+        const pacing = getLocalitySearchProgress(state, nowMs ?? search.data.startedAtMs);
+        return Object.freeze({ kind: 'locality.search', canAdvance: false, label: pacing.label,
+            detail: 'Following the sights and sounds of the surrounding streets.',
+            remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress });
+    }
     const now = ensureWorldTimeState(state).totalSeconds;
     const target = getActiveActivityTarget(state);
     if (state.travel?.active) {
