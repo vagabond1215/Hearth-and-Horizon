@@ -105,3 +105,8 @@ Exact 1b4ed625e31318706a9e74e27a974e097f7b6cc0 Check49365145363 job151922656885 
 ## M2 existing tending fee recalibration (Data95)
 
 Exact starting 5b44a00 Check49424770039 job152134159953 PASS985/985, audit/census/benchmark/sample PASS; R1 49424769971 PASS; R2 49424769974 natural Thornwall blocker only, DEV1 and existing trade flows PASS. Data95 changes existing new-hire fee12->4 and validates paid records4/12; cultivation0.3.1, State22 unchanged, no new clock, refund, field or income system. Focused tests cover exact funds, insufficient funds, repeat hire, active/completed reopen, historical paid12 fixture and invalid amounts. Exact successor CI pending. Next separately trace explicit combat cash-source projection/persistence before changing payout. No recipe expansion or maturity promotion.
+
+
+## M2d combat cash-source audit (Data95)
+
+Exact 373073a7879ea334172f3843ade3f6fef502b1cd Check49449337664 job152218586246 PASS987/987 incl paid4/12 and invalid fee tests; R1 49449337708 PASS, R2 49449337577 known natural Thornwall blocker only, DEV1 and trade PASS incl wire3->19. [Combat cash source and route audit](M2_COMBAT_CASH_SOURCE_AUDIT.md) traces all17 seeds/16 ecology refs, entity/battle projection, save/reward validation gaps; proposed 4 authored raider amounts9/15/9/9, wildlife/dummy0. Thornwall expected20 before water8, wire0->16 projected. Next implement required enemy coinValue snapshot with strict safe integer/aggregate and exactly-once/save evidence, deliberate State23/Data96 contract; no runtime or version change in this audit. Then metallurgy and linked gear. No new recipes or maturity promotion.

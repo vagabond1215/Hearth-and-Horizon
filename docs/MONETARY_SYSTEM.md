@@ -60,3 +60,8 @@ M1 Game State22/Data93 replaces the inherited seven-field wallet with `wallet.co
 ## M2 tending fee implementation (Data95)
 
 New tending assistance quote4 Coin, previously12. The stored assignment.wageCoin is historical payment authority; accepted values4 and12 only. No repricing/refund/recharge, additional clock, automatic salary or save field. Existing yield3 and seed bid3 imply2 Coin gross contribution per delegated cycle before other costs. Cultivation0.3.1; State22/Account5 unchanged. [Evidence and focused test scope](M2_SERVICE_INCOME_CALIBRATION.md#data95-tending-fee-implementation). Exact validation pending.
+
+
+## M2d combat cash-source audit (Data95)
+
+[Combat cash source and affordability audit](M2_COMBAT_CASH_SOURCE_AUDIT.md) reconciles exact Data95 PASS987/987, R1 PASS, retained natural R2 blocker. Proposed individual fixed carried money for four raider seeds9/15/9/9; wildlife and dummy0, no level fallback. Values are provisional authored amounts preserving current raider numbers, not measured wealth. Existing materials/recovery, commission payments and fares unchanged. Required persisted enemy coinValue snapshot and safe integer/aggregate preflight proposed next; deliberate State23/Data96 schema/version decision, no runtime change yet. No second currency or physical purse mechanic.

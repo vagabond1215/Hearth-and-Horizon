@@ -66,3 +66,6 @@ No runtime/data version change; source/recipe/shop counts and currency ratios pr
 ## Data95 tending fee implementation
 
 New hires now cost4 Coin. The existing assignment.wageCoin records the prepaid fee and accepts exactly 4 or historical12; no migration, refund, repeated debit, or new assignment field. Completion continues using the paid value and existing deterministic boundary. Existing seed and harvest yields unchanged; gross contribution per delegated cycle now2 before other costs (prior -6). Cultivation system0.3.1; Data95, State22/Account5 unchanged. Tests extend the real routine UI/save flow for current4 and constructed prior12 paid record, duplicate, exact/insufficient funds, invalid fees, completion event, save/reopen and no replay. Exact CI pending; no local run due DNS. Combat cash authority remains the next separate audit.
+
+
+Exact Data95 373073a Check49449337664 job152218586246 PASS987/987 including both paid4/12 reopen paths and invalid-fee rejection, audit/census/benchmark/sample PASS; R1 49449337708 PASS; R2 49449337577 retained natural Thornwall blocker only; DEV1 and trade PASS. M2c validated. [Next combat cash-source audit](M2_COMBAT_CASH_SOURCE_AUDIT.md) records snapshot and route dependencies; no combat payout changed yet.
