@@ -227,3 +227,10 @@ For lifecycle-sensitive changes, inspect:
 - repeated multi-day advancement with periodic persistence.
 
 The desired steady state is bounded, explicitly owned resource growth after warm-up.
+
+
+## R4d locality search pacing
+
+One direct task owner is added: localityEngine owns the pending locality.search task in the existing timed-task registry, with a single exclusive character locality channel. It stores mode, originating locality, known target (if any), fictional duration, and a real-input eligibility deadline. The deadline is a pacing gate, not a simulation clock. No discovery draw, familiarity credit, fictional advance or anchor change occurs at start. At expiry the owner advances canonical time once using the existing interrupt-aware advancement; if an earlier interruption occurs it records cancellation and releases the search without discovery. On success it releases the terminal task and resolves one lawful local encounter, without advancing time again. Completed but unresolved locality tasks remain blocking. No manual Finish action; repeated exploration, competing gameplay and command shortcuts through the browser dispatcher are blocked while pending. UI navigation and ordinary explicit Save remain available.
+
+The DOM app reuses its existing 250ms interval for progress display and eligible completion; it does not add a search-specific timer, listener or background process. Unmount already disposes that interval. Progress updates do not replace the DOM until completion. Inactive views or a menu can delay resolution but cannot trigger additional rolls. A saved pending task resumes with its existing deadline when the character is reopened; unsaved actions have the same discard semantics as ordinary gameplay. No offline world advancement occurs. The provisional wall-input durations are 5s Look, 10s Explore/retrace; fictional costs remain 30/120s. The architecture guard explicitly registers the new task owner; focused tests exercise single resolution, early input refusal, real save/load, no Finish shortcut and interrupted release. Browser evidence must be recorded separately.
