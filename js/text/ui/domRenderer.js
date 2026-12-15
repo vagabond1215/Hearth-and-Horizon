@@ -695,7 +695,7 @@ function renderLearnedLocalityNetwork(graph) {
         }
         const label = lines.slice(0,2).map((line,index) => `<tspan x="${x}" y="${y-4+index*15}">${escapeHtml(line)}</tspan>`).join('');
         const info = node.name + (node.current ? ' · You are here' : '') + ' · ' + node.points.length + ' discovered local points';
-        return `<a href="#local-network-${escapeAttr(node.id)}" data-network-node="${escapeAttr(node.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="${x-86}" y="${y-27}" width="172" height="54" rx="5" stroke="currentColor" fill="none" stroke-width="${node.current ? 2.8 : 1.2}" ${node.visited ? '' : 'stroke-dasharray="4 3" opacity=".6"'}/><text text-anchor="middle" font-size="12" fill="currentColor">${label}</text>${node.current ? `<text x="${x}" y="${y+21}" text-anchor="middle" font-size="8" fill="currentColor">YOU ARE HERE</text>` : ''}</a>`;
+        return `<a href="#local-network-${escapeAttr(node.id)}" data-network-node="${escapeAttr(node.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="${x-86}" y="${y-27}" width="172" height="54" rx="5" stroke="currentColor" fill="none" stroke-width="${node.current ? 2.8 : 1.2}" pointer-events="all" ${node.visited ? '' : 'stroke-dasharray="4 3" opacity=".6"'}/><text text-anchor="middle" font-size="12" fill="currentColor">${label}</text>${node.current ? `<text x="${x}" y="${y+21}" text-anchor="middle" font-size="8" fill="currentColor">YOU ARE HERE</text>` : ''}</a>`;
     }).join('');
     const details = nodes.map(node => {
         const outgoing = graph.edges.filter(edge => edge.from === node.id);
@@ -726,7 +726,7 @@ function renderLocalitySketch(local, header) {
         const display = rows.length > 2 ? [rows[0], rows[1].slice(0, 28) + '…'] : rows;
         const label = display.map((line, index) => `<tspan x="264" y="${y + (display.length === 1 ? 28 : 20) + index * 15}">${escapeHtml(line)}</tspan>`).join('');
         const info = [entry.name, entry.kind === 'district' ? 'District crossing' : formatType(entry.type), entry.notes].filter(Boolean).join(' · ');
-        return `<a href="#local-sketch-${escapeAttr(entry.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="252" y="${y}" width="278" height="48" rx="4" fill="none" stroke="currentColor" opacity="${muted ? '.45' : '.85'}" ${muted ? 'stroke-dasharray="4 3"' : ''}/><text font-size="13" fill="currentColor" opacity="${muted ? '.65' : '1'}">${label}</text></a>`;
+        return `<a href="#local-sketch-${escapeAttr(entry.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="252" y="${y}" width="278" height="48" rx="4" fill="none" stroke="currentColor" opacity="${muted ? '.45' : '.85'}" pointer-events="all" ${muted ? 'stroke-dasharray="4 3"' : ''}/><text font-size="13" fill="currentColor" opacity="${muted ? '.65' : '1'}">${label}</text></a>`;
     }).join('');
     const current = String(header.placeName ?? 'Current district');
     const currentWords = current.split(/\s+/);
