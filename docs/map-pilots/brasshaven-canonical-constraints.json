@@ -1,0 +1,414 @@
+{
+  "version": 1,
+  "kind": "development-canonical-constraint-snapshot",
+  "sourceCommit": "ca296cd040c0b433444027bb6aada2f8e33b7f2b",
+  "places": [
+    {
+      "id": "brasshaven-market-ring",
+      "name": "Brasshaven Market Ring",
+      "type": "city",
+      "width": 5,
+      "height": 5,
+      "start": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-delvers-ward",
+      "name": "Brasshaven Delvers’ Ward",
+      "type": "city",
+      "width": 5,
+      "height": 5,
+      "start": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-iron-quay",
+      "name": "Brasshaven Iron Quay",
+      "type": "city",
+      "width": 5,
+      "height": 5,
+      "start": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-foundry-hall",
+      "name": "Brasshaven Foundry Hall",
+      "type": "cityInterior",
+      "width": 4,
+      "height": 4,
+      "start": {
+        "x": 1,
+        "y": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-delvers-ward",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 0
+      }
+    },
+    {
+      "id": "brasshaven-delvers-ward->brasshaven-market-ring",
+      "from": "brasshaven-delvers-ward",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 0
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 4
+      }
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-iron-quay",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-iron-quay",
+      "mode": "walk",
+      "travelSeconds": 25,
+      "departFrom": {
+        "x": 4,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 0,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-iron-quay->brasshaven-market-ring",
+      "from": "brasshaven-iron-quay",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 25,
+      "departFrom": {
+        "x": 0,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 4,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-foundry-hall",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 0
+      },
+      "arriveAt": {
+        "x": 1,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-foundry-hall->brasshaven-market-ring",
+      "from": "brasshaven-foundry-hall",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 1,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 0
+      }
+    },
+    {
+      "id": "brasshaven-iron-quay->north-redstone-reach",
+      "from": "brasshaven-iron-quay",
+      "to": "north-redstone-reach",
+      "mode": "walk",
+      "travelSeconds": 45,
+      "departFrom": {
+        "x": 4,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 1,
+        "y": 4
+      }
+    },
+    {
+      "id": "north-redstone-reach->brasshaven-iron-quay",
+      "from": "north-redstone-reach",
+      "to": "brasshaven-iron-quay",
+      "mode": "walk",
+      "travelSeconds": 45,
+      "departFrom": {
+        "x": 1,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 4,
+        "y": 2
+      }
+    },
+    {
+      "id": "brasshaven-delvers-ward->deepvein-mine",
+      "from": "brasshaven-delvers-ward",
+      "to": "deepvein-mine",
+      "mode": "walk",
+      "travelSeconds": 30,
+      "departFrom": {
+        "x": 2,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 3,
+        "y": 5
+      }
+    },
+    {
+      "id": "deepvein-mine->brasshaven-delvers-ward",
+      "from": "deepvein-mine",
+      "to": "brasshaven-delvers-ward",
+      "mode": "walk",
+      "travelSeconds": 30,
+      "departFrom": {
+        "x": 3,
+        "y": 5
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 4
+      }
+    }
+  ],
+  "pois": [
+    {
+      "id": "poi-bastok-markets-rabid-wolf",
+      "placeId": "brasshaven-market-ring",
+      "name": "Marshal Varric Stone",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "E-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-brunhilde",
+      "placeId": "brasshaven-market-ring",
+      "name": "Dessa Rivet",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-ciqala",
+      "placeId": "brasshaven-market-ring",
+      "name": "Tessa Rook",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-peritrage",
+      "placeId": "brasshaven-market-ring",
+      "name": "Joren Flint",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-zhikkom",
+      "placeId": "brasshaven-market-ring",
+      "name": "Kerris Anvil",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-carmelide",
+      "placeId": "brasshaven-market-ring",
+      "name": "Mae Oris",
+      "typeKey": "VENDOR",
+      "sourcePosition": "I-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-bastok-markets-olwyn",
+      "placeId": "brasshaven-market-ring",
+      "name": "Perrin Coil",
+      "typeKey": "VENDOR",
+      "sourcePosition": "E-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-markets-reinberta",
+      "placeId": "brasshaven-market-ring",
+      "name": "Selka Aurum",
+      "typeKey": "GUILD",
+      "sourcePosition": "I-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-bastok-markets-teerth",
+      "placeId": "brasshaven-market-ring",
+      "name": "Brann Coil",
+      "typeKey": "GUILD",
+      "sourcePosition": "H-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-bastok-markets-karine",
+      "placeId": "brasshaven-market-ring",
+      "name": "Oda Chart",
+      "typeKey": "VENDOR",
+      "sourcePosition": "H-9",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-bastok-markets-cleades",
+      "placeId": "brasshaven-market-ring",
+      "name": "Clerk Merrow",
+      "typeKey": "MISSION",
+      "sourcePosition": "D-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      }
+    },
+    {
+      "id": "poi-bastok-mines-zeruhn-gate",
+      "placeId": "brasshaven-delvers-ward",
+      "name": "Deepvein Mine Gate",
+      "typeKey": "ROUTE_EXIT",
+      "sourcePosition": "I-9",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-bastok-mines-gate-guard",
+      "placeId": "brasshaven-delvers-ward",
+      "name": "Delvers’ Ward Watch",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "H-6",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-metalworks-cid",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Master Engineer Caldris",
+      "typeKey": "QUEST",
+      "sourcePosition": "H-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-metalworks-cornelia",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Envoy Tessa Mar",
+      "typeKey": "MISSION",
+      "sourcePosition": "K-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-metalworks-iron-eater",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Captain Brannic Voss",
+      "typeKey": "MISSION",
+      "sourcePosition": "J-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-metalworks-raibaht",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Gearwright Noll",
+      "typeKey": "QUEST",
+      "sourcePosition": "G-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-port-bastok-travel-counter",
+      "placeId": "brasshaven-iron-quay",
+      "name": "Iron Quay Transit Office",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "K-7",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      }
+    },
+    {
+      "id": "poi-port-bastok-shops",
+      "placeId": "brasshaven-iron-quay",
+      "name": "Iron Quay Exchange",
+      "typeKey": "SHOP",
+      "sourcePosition": "F-6",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      }
+    }
+  ]
+}
