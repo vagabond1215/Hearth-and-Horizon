@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+C1b foundation based on verified c9ed3a0: Check 49726767682, R1 49726767700 (registered decision pause/save/reopen/continue/stop), R2 49726767656, Pages 49726765927 all PASS. Added opt-in timed task suspension/resumption, original start retained, due date extended by excluded fictional time; suspended tasks excluded by existing active-only reconciliation/interrupt filters. Cancel/release and validation covered. Only one suspended task, explicit allowSuspension capability; no production caller yet. Child linkage/ownership and locality checkpoint offset integration deferred to next bounded unit; no live investigation yet. Optional task fields, no schema-number bump at foundation stage; successor CI pending.
+
 C1a browser harness repair based on 8be7ad9: Check 49725915947 and Pages 49725914263 PASS; R1 49725915890 FAIL (job 153180395934), R2 49725915856 running. R1 passed existing steps through save/reopen; new decision scenario missing from predeclared reporting registry caused undefined status assignment after its callback. Callback may have run, but no attributable result was recorded; no decision acceptance claim. Register scenario and assert registration before callback, preserve all gameplay assertions. No runtime changes. Exact successor CI pending.
 
 C1a browser evidence extension based on 52f2681: exact Check 49725778440, R1 49725778507, Pages 49725776550 running; R2 49725778361 pending. B3 R2 49723842405 cancelled. Added normal-control R1 pause/frozen clock and ring/save/reopen/token/continue/stop scenario, with no state injection. No runtime changes; C1b investigation and child ownership intentionally held until decision lifecycle validated. Successor CI pending.
@@ -96,6 +98,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify C1b foundation exact Check/R1/R2. Then integrate one locality investigation with explicit parent-child ownership, offset accounting and persisted lifecycle; do not expose generic suspension to unsupported domain callers. Add browser evidence. Tactics remain deferred.
 
 Verify exact successor R1 registered decision scenario and R2. C1b remains gated on decision lifecycle evidence. No new runtime complexity in harness repair.
 

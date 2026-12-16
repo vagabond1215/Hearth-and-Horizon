@@ -7,6 +7,7 @@ import { LOCALITY_DURATION_BOUNDS } from './localityNarrative.js';
 export const TIMED_TASK_STATE_VERSION = 1;
 export const TIMED_TASK_STATUSES = Object.freeze({
     ACTIVE: 'active',
+    SUSPENDED: 'suspended',
     COMPLETED: 'completed',
     CANCELLED: 'cancelled',
 });
@@ -88,15 +89,62 @@ export function reconcileTimedTasks(state) {
     return completed;
 }
 
+// Owner-controlled suspension. Only one suspended task is permitted initially.
+ // No wall clock or child registry: the owner is responsible for child lifecycle.
+export function suspendTimedTask(state, taskId) {
+    const task = findTimedTask(state, taskId);
+    const now = ensureWorldTimeState(state).totalSeconds;
+    if (!task || task.data?.allowSuspension !== true || task.status !== TIMED_TASK_STATUSES.ACTIVE || now < task.startedAtWorldSeconds ||
+        now >= task.completesAtWorldSeconds || task.data?.pendingDecision ||
+        state.tasks.records.some(entry => entry.status === TIMED_TASK_STATUSES.SUSPENDED)) {
+        return failure('task.suspend-unavailable', { taskId }, 'This task cannot be suspended.');
+    }
+    task.suspendedAtWorldSeconds = now;
+    task.status = TIMED_TASK_STATUSES.SUSPENDED;
+    const event = emitSemanticEvent(state, 'task.suspended', taskEventData(task), { source: 'timedTaskEngine' });
+    return actionSuccess({ action: 'task.suspend', code: 'task.suspended', outcome: 'suspended',
+        data: { task: snapshotTask(task), eventId: event.id }, display: { text: 'Task suspended.' } });
+}
+
+export function resumeTimedTask(state, taskId) {
+    const task = findTimedTask(state, taskId);
+    const now = ensureWorldTimeState(state).totalSeconds;
+    if (!task || task.status !== TIMED_TASK_STATUSES.SUSPENDED || now < task.suspendedAtWorldSeconds) {
+        return failure('task.resume-unavailable', { taskId }, 'This task cannot be resumed.');
+    }
+    const shift = now - task.suspendedAtWorldSeconds;
+    if (!Number.isSafeInteger(task.completesAtWorldSeconds + shift)) {
+        return failure('task.resume-unavailable', { taskId }, 'Task timing exceeds the supported range.');
+    }
+    // Keep the actual original start for provenance. Shift only the due date.
+    task.suspendedSeconds = (task.suspendedSeconds ?? 0) + shift;
+    task.completesAtWorldSeconds += shift;
+    delete task.suspendedAtWorldSeconds;
+    task.status = TIMED_TASK_STATUSES.ACTIVE;
+    const event = emitSemanticEvent(state, 'task.resumed', taskEventData(task), { source: 'timedTaskEngine' });
+    return actionSuccess({ action: 'task.resume', code: 'task.resumed', outcome: 'resumed',
+        data: { task: snapshotTask(task), eventId: event.id }, display: { text: 'Task resumed.' } });
+}
+
 export function cancelTimedTask(state, taskId) {
     const task = findTimedTask(state, taskId);
     if (!task) return failure('task.not-found', { taskId }, `Unknown timed task: ${taskId}`);
-    if (task.status !== TIMED_TASK_STATUSES.ACTIVE) {
+    if (![TIMED_TASK_STATUSES.ACTIVE, TIMED_TASK_STATUSES.SUSPENDED].includes(task.status)) {
         return failure('task.not-active', { task: snapshotTask(task) }, `${task.label} is ${task.status} and cannot be cancelled.`);
     }
 
+    const now = ensureWorldTimeState(state).totalSeconds;
+    if (task.status === TIMED_TASK_STATUSES.SUSPENDED) {
+        if (now < task.suspendedAtWorldSeconds || !Number.isSafeInteger(task.completesAtWorldSeconds + now - task.suspendedAtWorldSeconds)) {
+            return failure('task.cancel-invalid-time', { taskId }, 'Task timing is invalid.');
+        }
+        const shift = now - task.suspendedAtWorldSeconds;
+        task.suspendedSeconds = (task.suspendedSeconds ?? 0) + shift;
+        task.completesAtWorldSeconds += shift;
+        delete task.suspendedAtWorldSeconds;
+    }
     task.status = TIMED_TASK_STATUSES.CANCELLED;
-    task.cancelledAtWorldSeconds = ensureWorldTimeState(state).totalSeconds;
+    task.cancelledAtWorldSeconds = now;
     const event = emitSemanticEvent(state, 'task.cancelled', taskEventData(task), { source: 'timedTaskEngine' });
     return actionSuccess({
         action: 'task.cancel',
@@ -114,7 +162,7 @@ export function releaseTimedTask(state, taskId) {
     const index = tasks.records.findIndex((task) => task.id === id);
     if (index < 0) return failure('task.not-found', { taskId: id }, `Unknown timed task: ${id}`);
     const task = tasks.records[index];
-    if (task.status === TIMED_TASK_STATUSES.ACTIVE) {
+    if ([TIMED_TASK_STATUSES.ACTIVE, TIMED_TASK_STATUSES.SUSPENDED].includes(task.status)) {
         return failure('task.release-active', { task: snapshotTask(task) }, `${task.label} is still active and cannot be released.`);
     }
 
@@ -133,8 +181,8 @@ export function getTimedTaskProgress(state, taskId) {
     if (!task) return null;
     const now = ensureWorldTimeState(state).totalSeconds;
     const terminalAt = task.completedAtWorldSeconds ?? task.cancelledAtWorldSeconds ?? now;
-    const observedAt = task.status === TIMED_TASK_STATUSES.ACTIVE ? now : terminalAt;
-    const elapsedSeconds = Math.max(0, Math.min(task.durationSeconds, observedAt - task.startedAtWorldSeconds));
+    const observedAt = task.status === TIMED_TASK_STATUSES.SUSPENDED ? task.suspendedAtWorldSeconds : task.status === TIMED_TASK_STATUSES.ACTIVE ? now : terminalAt;
+    const elapsedSeconds = Math.max(0, Math.min(task.durationSeconds, observedAt - task.startedAtWorldSeconds - (task.suspendedSeconds ?? 0)));
     const remainingSeconds = Math.max(0, task.durationSeconds - elapsedSeconds);
     return Object.freeze({
         taskId: task.id,
@@ -185,9 +233,16 @@ export function validateTimedTaskState(tasks) {
         if (!nonNegativeInteger(task.startedAtWorldSeconds)) issues.push(`${prefix}.startedAtWorldSeconds is invalid.`);
         if (!nonNegativeInteger(task.completesAtWorldSeconds)) issues.push(`${prefix}.completesAtWorldSeconds is invalid.`);
         if (nonNegativeInteger(task.startedAtWorldSeconds) && nonNegativeInteger(task.completesAtWorldSeconds)
-            && task.completesAtWorldSeconds !== task.startedAtWorldSeconds + task.durationSeconds) {
+            && task.completesAtWorldSeconds !== task.startedAtWorldSeconds + task.durationSeconds + (task.suspendedSeconds ?? 0)) {
             issues.push(`${prefix}.completesAtWorldSeconds does not match duration.`);
         }
+        if (task.suspendedSeconds !== undefined && (!Number.isSafeInteger(task.suspendedSeconds) || task.suspendedSeconds < 0)) issues.push(`${prefix}.suspendedSeconds is invalid.`);
+        if (task.status === TIMED_TASK_STATUSES.SUSPENDED) {
+            if (task.data?.allowSuspension !== true || !Number.isSafeInteger(task.suspendedAtWorldSeconds) || task.suspendedAtWorldSeconds < task.startedAtWorldSeconds + (task.suspendedSeconds ?? 0) ||
+                task.suspendedAtWorldSeconds >= task.completesAtWorldSeconds || task.completedAtWorldSeconds !== null || task.cancelledAtWorldSeconds !== null) {
+                issues.push(`${prefix} has invalid suspension state.`);
+            }
+        } else if (task.suspendedAtWorldSeconds !== undefined) issues.push(`${prefix} has a stale suspension timestamp.`);
         if (!plainObject(task.data)) issues.push(`${prefix}.data must be an object.`);
         if (task.kind === 'locality.search') {
             const data = task.data;
@@ -236,6 +291,7 @@ export function validateTimedTaskState(tasks) {
         }
     }
     if (tasks.records.filter(task => task?.kind === 'locality.search' && task.status !== 'cancelled').length > 1) issues.push('Only one locality search may be pending.');
+    if (tasks.records.filter(task => task?.status === TIMED_TASK_STATUSES.SUSPENDED).length > 1) issues.push('Only one task may be suspended.');
     if (tasks.nextSequence <= maxSequence) issues.push('tasks.nextSequence must be greater than stored task sequences.');
     return issues;
 }
@@ -254,6 +310,8 @@ function taskEventData(task) {
         durationSeconds: task.durationSeconds,
         startedAtWorldSeconds: task.startedAtWorldSeconds,
         completesAtWorldSeconds: task.completesAtWorldSeconds,
+        ...(task.suspendedSeconds !== undefined ? { suspendedSeconds: task.suspendedSeconds } : {}),
+        ...(task.suspendedAtWorldSeconds !== undefined ? { suspendedAtWorldSeconds: task.suspendedAtWorldSeconds } : {}),
         completedAtWorldSeconds: task.completedAtWorldSeconds,
         cancelledAtWorldSeconds: task.cancelledAtWorldSeconds,
         data: { ...task.data },
