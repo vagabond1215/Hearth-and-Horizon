@@ -13,6 +13,8 @@ Benchmark:     3
 
 ## Current assignment
 
+User-selected spatial/UI redesign supersedes C1b integration sequence: [Settlement sectors and generated maps](SETTLEMENT_SECTOR_PLAN.md). L1 original generation pilot authored; L1b actual export normalization and canonical POI mapping next. L2 sector knowledge, L3 navigation/search, L4 Current Situation/horizontal actions, L5 minimap directories, L6 subordinate investigation, then tactics. Suspension foundation verified on d9095b1. No phase promotion.
+
 User-selected forward design: [Activity checkpoints, tactics and character-directed execution](ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md) (E0). A0 correction and A1 qualitative progress verified on 405eab1 (all four workflows PASS). B1 pure planner Check/R1/Pages PASS, R2 pending at inspection. B2 Check/R1/Pages PASS, R2 pending at inspection. B3 Check/R1/Pages PASS, R2 pending. C1a verified on c9ed3a0. C1b timed-task suspension foundation authored; verify then integrate one knowledge-safe investigation and explicit child ownership; later units queued, not authorized automatically. See current handoff for actual evidence.
 **Active bounded unit (2026-12-15): R4d locality integration.** Independent discovery/memory, paced actions, narrative access and learned district network implemented on PR #415; exact f046458 Check 1012/1012 and prior identical-runtime R1 pass. Reconcile actual merge state and main R2/locality results using THREAD_HANDOFF.md. No new content packet or phase promotion. Earlier status below is historical evidence, not the active queue.
 

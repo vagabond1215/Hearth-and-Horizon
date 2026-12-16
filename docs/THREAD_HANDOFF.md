@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+L1 development map pilot based on d9095b1: exact Check 49862472635, R1 49862472625, R2 49862472607, Pages 49862468129 all PASS. User redirected priority to irregular locality sectors, situation-first layout and map directory following human browser observation. Original deterministic 25-sector Brasshaven fixture generated with four canonical district IDs and three internal crossings; 31 seeds exercised in connector JS, deterministic repeat verified, no local Node suite or browser run. No actual Watabou export available, no runtime or save changes. See SETTLEMENT_SECTOR_PLAN.md. C1b investigation deferred behind sector architecture.
+
 C1b foundation based on verified c9ed3a0: Check 49726767682, R1 49726767700 (registered decision pause/save/reopen/continue/stop), R2 49726767656, Pages 49726765927 all PASS. Added opt-in timed task suspension/resumption, original start retained, due date extended by excluded fictional time; suspended tasks excluded by existing active-only reconciliation/interrupt filters. Cancel/release and validation covered. Only one suspended task, explicit allowSuspension capability; no production caller yet. Child linkage/ownership and locality checkpoint offset integration deferred to next bounded unit; no live investigation yet. Optional task fields, no schema-number bump at foundation stage; successor CI pending.
 
 C1a browser harness repair based on 8be7ad9: Check 49725915947 and Pages 49725914263 PASS; R1 49725915890 FAIL (job 153180395934), R2 49725915856 running. R1 passed existing steps through save/reopen; new decision scenario missing from predeclared reporting registry caused undefined status assignment after its callback. Callback may have run, but no attributable result was recorded; no decision acceptance claim. Register scenario and assert registration before callback, preserve all gameplay assertions. No runtime changes. Exact successor CI pending.
@@ -98,6 +100,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+L1b: inspect actual Watabou export when supplied, verify district geometry and map existing POIs/canonical external exits to sectors without runtime change. Then persistent sector knowledge. Do not resume subordinate investigation ahead of the new spatial architecture.
 
 Verify C1b foundation exact Check/R1/R2. Then integrate one locality investigation with explicit parent-child ownership, offset accounting and persisted lifecycle; do not expose generic suspension to unsupported domain callers. Add browser evidence. Tactics remain deferred.
 

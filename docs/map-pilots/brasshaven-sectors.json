@@ -1,0 +1,1171 @@
+{
+  "version": 1,
+  "kind": "development-fixture",
+  "source": "original clipped Voronoi pilot; not Watabou export",
+  "seed": 5905836,
+  "districts": [
+    {
+      "id": "brasshaven-market-ring",
+      "name": "Market Ring",
+      "color": "#c4ae78",
+      "polygon": [
+        [
+          75,
+          115
+        ],
+        [
+          190,
+          75
+        ],
+        [
+          310,
+          100
+        ],
+        [
+          350,
+          185
+        ],
+        [
+          305,
+          295
+        ],
+        [
+          155,
+          325
+        ],
+        [
+          65,
+          245
+        ]
+      ]
+    },
+    {
+      "id": "brasshaven-foundry-hall",
+      "name": "Foundry Hall",
+      "color": "#ba8777",
+      "polygon": [
+        [
+          190,
+          75
+        ],
+        [
+          245,
+          25
+        ],
+        [
+          375,
+          35
+        ],
+        [
+          440,
+          115
+        ],
+        [
+          350,
+          185
+        ],
+        [
+          310,
+          100
+        ]
+      ]
+    },
+    {
+      "id": "brasshaven-delvers-ward",
+      "name": "Delvers’ Ward",
+      "color": "#8eaa85",
+      "polygon": [
+        [
+          155,
+          325
+        ],
+        [
+          305,
+          295
+        ],
+        [
+          350,
+          365
+        ],
+        [
+          290,
+          445
+        ],
+        [
+          155,
+          460
+        ],
+        [
+          65,
+          390
+        ],
+        [
+          65,
+          245
+        ]
+      ]
+    },
+    {
+      "id": "brasshaven-iron-quay",
+      "name": "Iron Quay",
+      "color": "#86aebc",
+      "polygon": [
+        [
+          350,
+          185
+        ],
+        [
+          440,
+          115
+        ],
+        [
+          480,
+          175
+        ],
+        [
+          465,
+          265
+        ],
+        [
+          410,
+          340
+        ],
+        [
+          350,
+          365
+        ],
+        [
+          305,
+          295
+        ]
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "id": "brasshaven-market-ring-sector-01",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        157.96067255665548,
+        159.00591160170734
+      ],
+      "polygon": [
+        [
+          147.9237227185438,
+          89.63522688050652
+        ],
+        [
+          163.11974142939374,
+          84.34965515499348
+        ],
+        [
+          218.2716776764325,
+          149.74381753922614
+        ],
+        [
+          170.17141898252083,
+          230.341171751241
+        ],
+        [
+          164.1802749750734,
+          231.4680281864143
+        ],
+        [
+          139.7397381887587,
+          223.36681520814952
+        ],
+        [
+          105.83596466758226,
+          162.968788995657
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-02",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        276.4722436782904,
+        297.53331454703584
+      ],
+      "polygon": [
+        [
+          316.89671803048685,
+          265.9191337032543
+        ],
+        [
+          305,
+          295
+        ],
+        [
+          231.01284305046454,
+          309.7974313899071
+        ],
+        [
+          229.17409081869368,
+          264.2553663707901
+        ],
+        [
+          269.7981342191176,
+          247.28805341393888
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-03",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        321.19446424301714,
+        143.31007049186155
+      ],
+      "polygon": [
+        [
+          292.45447266713336,
+          96.34468180565278
+        ],
+        [
+          310,
+          100
+        ],
+        [
+          350,
+          185
+        ],
+        [
+          349.9404701450226,
+          185.1455174232781
+        ],
+        [
+          278.23373265225206,
+          173.02208004201492
+        ],
+        [
+          259.858976436087,
+          149.3198705191346
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-04",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        115.90997918974608,
+        285.8685827697627
+      ],
+      "polygon": [
+        [
+          145.2271610170438,
+          316.31303201515004
+        ],
+        [
+          76.53991938202448,
+          255.2577061173551
+        ],
+        [
+          139.73973818875865,
+          223.36681520814955
+        ],
+        [
+          164.18027497507325,
+          231.4680281864143
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-05",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        237.5762226106599,
+        91.85998326865956
+      ],
+      "polygon": [
+        [
+          163.11974142939374,
+          84.34965515499348
+        ],
+        [
+          190,
+          75
+        ],
+        [
+          292.45447266713325,
+          96.34468180565277
+        ],
+        [
+          259.8589764360869,
+          149.31987051913458
+        ],
+        [
+          218.27167767643243,
+          149.74381753922611
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-06",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        238.75224070157856,
+        207.22207658691332
+      ],
+      "polygon": [
+        [
+          269.79813421911757,
+          247.28805341393888
+        ],
+        [
+          229.17409081869368,
+          264.2553663707901
+        ],
+        [
+          170.17141898252078,
+          230.34117175124095
+        ],
+        [
+          218.27167767643246,
+          149.7438175392261
+        ],
+        [
+          259.85897643608695,
+          149.3198705191346
+        ],
+        [
+          278.2337326522521,
+          173.02208004201498
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-07",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        75.30663785757497,
+        205.40285283932462
+      ],
+      "polygon": [
+        [
+          105.83596466758223,
+          162.968788995657
+        ],
+        [
+          139.73973818875868,
+          223.36681520814957
+        ],
+        [
+          76.53991938202448,
+          255.2577061173551
+        ],
+        [
+          65,
+          245
+        ],
+        [
+          71.53596084920689,
+          160.03250896031057
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-08",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        82.96319335466251,
+        115.96319462405518
+      ],
+      "polygon": [
+        [
+          75,
+          115
+        ],
+        [
+          147.92372271854376,
+          89.63522688050652
+        ],
+        [
+          105.83596466758226,
+          162.968788995657
+        ],
+        [
+          71.53596084920687,
+          160.03250896031057
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-09",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        184.71269919769838,
+        301.23808874050155
+      ],
+      "polygon": [
+        [
+          231.0128430504645,
+          309.7974313899071
+        ],
+        [
+          155,
+          325
+        ],
+        [
+          145.2271610170438,
+          316.31303201515004
+        ],
+        [
+          164.1802749750733,
+          231.4680281864143
+        ],
+        [
+          170.17141898252083,
+          230.34117175124098
+        ],
+        [
+          229.17409081869368,
+          264.25536637079006
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-market-ring-sector-10",
+      "districtId": "brasshaven-market-ring",
+      "site": [
+        309.0390907647088,
+        215.20570105640218
+      ],
+      "polygon": [
+        [
+          349.9404701450226,
+          185.14551742327814
+        ],
+        [
+          316.89671803048685,
+          265.9191337032543
+        ],
+        [
+          269.79813421911757,
+          247.28805341393888
+        ],
+        [
+          278.23373265225206,
+          173.02208004201495
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-foundry-hall-sector-01",
+      "districtId": "brasshaven-foundry-hall",
+      "site": [
+        358.60731807537377,
+        124.2872990295291
+      ],
+      "polygon": [
+        [
+          401.0444803321892,
+          145.2987375194084
+        ],
+        [
+          350,
+          185
+        ],
+        [
+          310,
+          100
+        ],
+        [
+          298.02137355544016,
+          97.50445282405003
+        ],
+        [
+          338.21640362424307,
+          77.65791955011828
+        ],
+        [
+          391.2144666986871,
+          97.05626872392462
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-foundry-hall-sector-02",
+      "districtId": "brasshaven-foundry-hall",
+      "site": [
+        205.73813060531393,
+        70.35219416022301
+      ],
+      "polygon": [
+        [
+          190,
+          75
+        ],
+        [
+          245,
+          25
+        ],
+        [
+          250.58386058010643,
+          25.429527736931263
+        ],
+        [
+          273.71766945675046,
+          92.441181136823
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-foundry-hall-sector-03",
+      "districtId": "brasshaven-foundry-hall",
+      "site": [
+        313.59228829154745,
+        33.1187079846859
+      ],
+      "polygon": [
+        [
+          250.58386058010637,
+          25.42952773693126
+        ],
+        [
+          352.1732949682252,
+          33.2440996129404
+        ],
+        [
+          338.216403624243,
+          77.65791955011831
+        ],
+        [
+          298.02137355544016,
+          97.50445282405003
+        ],
+        [
+          273.7176694567504,
+          92.441181136823
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-foundry-hall-sector-04",
+      "districtId": "brasshaven-foundry-hall",
+      "site": [
+        383.8910429016687,
+        55.20985171198845
+      ],
+      "polygon": [
+        [
+          352.1732949682252,
+          33.2440996129404
+        ],
+        [
+          375,
+          35
+        ],
+        [
+          411.1013910875152,
+          79.43248133848022
+        ],
+        [
+          391.2144666986871,
+          97.05626872392466
+        ],
+        [
+          338.216403624243,
+          77.65791955011831
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-foundry-hall-sector-05",
+      "districtId": "brasshaven-foundry-hall",
+      "site": [
+        431.8768554343842,
+        109.35770340263844
+      ],
+      "polygon": [
+        [
+          411.10139108751525,
+          79.43248133848027
+        ],
+        [
+          440,
+          115
+        ],
+        [
+          401.0444803321892,
+          145.29873751940838
+        ],
+        [
+          391.21446669868715,
+          97.05626872392466
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-delvers-ward-sector-01",
+      "districtId": "brasshaven-delvers-ward",
+      "site": [
+        197.35896061290987,
+        377.9179608868435
+      ],
+      "polygon": [
+        [
+          155,
+          325
+        ],
+        [
+          259.45335318904347,
+          304.1093293621913
+        ],
+        [
+          267.0443429332866,
+          367.8938544135159
+        ],
+        [
+          199.90465391041178,
+          455.0105940099542
+        ],
+        [
+          155,
+          460
+        ],
+        [
+          145.19053142678447,
+          452.3704133319435
+        ],
+        [
+          133.51500574056513,
+          326.5541025024868
+        ],
+        [
+          143.23294276128715,
+          314.5403935655886
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-delvers-ward-sector-02",
+      "districtId": "brasshaven-delvers-ward",
+      "site": [
+        69.94464624556713,
+        274.85201438656077
+      ],
+      "polygon": [
+        [
+          65,
+          332.72877221754993
+        ],
+        [
+          65,
+          245
+        ],
+        [
+          143.23294276128712,
+          314.54039356558854
+        ],
+        [
+          133.51500574056513,
+          326.55410250248667
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-delvers-ward-sector-03",
+      "districtId": "brasshaven-delvers-ward",
+      "site": [
+        337.135949813528,
+        361.2831158260815
+      ],
+      "polygon": [
+        [
+          259.45335318904347,
+          304.1093293621913
+        ],
+        [
+          305,
+          295
+        ],
+        [
+          350,
+          365
+        ],
+        [
+          317.29117842352167,
+          408.6117621019711
+        ],
+        [
+          267.0443429332866,
+          367.8938544135159
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-delvers-ward-sector-04",
+      "districtId": "brasshaven-delvers-ward",
+      "site": [
+        80.21280144457705,
+        388.7889122078195
+      ],
+      "polygon": [
+        [
+          145.19053142678447,
+          452.3704133319435
+        ],
+        [
+          65,
+          390
+        ],
+        [
+          65,
+          332.72877221754993
+        ],
+        [
+          133.5150057405651,
+          326.55410250248667
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-delvers-ward-sector-05",
+      "districtId": "brasshaven-delvers-ward",
+      "site": [
+        275.10248469538055,
+        437.8338399087079
+      ],
+      "polygon": [
+        [
+          317.29117842352167,
+          408.6117621019711
+        ],
+        [
+          290,
+          445
+        ],
+        [
+          199.90465391041167,
+          455.0105940099543
+        ],
+        [
+          267.04434293328654,
+          367.89385441351584
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-iron-quay-sector-01",
+      "districtId": "brasshaven-iron-quay",
+      "site": [
+        463.6072226171382,
+        155.76955310301855
+      ],
+      "polygon": [
+        [
+          392.35942921210074,
+          152.05377727947723
+        ],
+        [
+          440,
+          115
+        ],
+        [
+          480,
+          175
+        ],
+        [
+          473.54826682869384,
+          213.71039902783687
+        ],
+        [
+          419.0752974113125,
+          209.90496414243825
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-iron-quay-sector-02",
+      "districtId": "brasshaven-iron-quay",
+      "site": [
+        336.59915615106,
+        331.72034059884027
+      ],
+      "polygon": [
+        [
+          372.1150750022164,
+          355.7853854157432
+        ],
+        [
+          350,
+          365
+        ],
+        [
+          305,
+          295
+        ],
+        [
+          316.2351483770274,
+          267.53630396726635
+        ],
+        [
+          375.07667789794226,
+          273.46184569040395
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-iron-quay-sector-03",
+      "districtId": "brasshaven-iron-quay",
+      "site": [
+        348.9875936252065,
+        208.701274425257
+      ],
+      "polygon": [
+        [
+          350,
+          185
+        ],
+        [
+          392.35942921210074,
+          152.05377727947723
+        ],
+        [
+          419.0752974113125,
+          209.90496414243822
+        ],
+        [
+          385.61579318588235,
+          268.4050141955587
+        ],
+        [
+          375.07667789794226,
+          273.46184569040395
+        ],
+        [
+          316.23514837702743,
+          267.53630396726635
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-iron-quay-sector-04",
+      "districtId": "brasshaven-iron-quay",
+      "site": [
+        455.6477024871856,
+        269.70625407760963
+      ],
+      "polygon": [
+        [
+          473.54826682869384,
+          213.71039902783687
+        ],
+        [
+          465,
+          265
+        ],
+        [
+          435.9919352095196,
+          304.55645198701865
+        ],
+        [
+          385.61579318588235,
+          268.4050141955587
+        ],
+        [
+          419.0752974113125,
+          209.90496414243825
+        ]
+      ],
+      "poiIds": []
+    },
+    {
+      "id": "brasshaven-iron-quay-sector-05",
+      "districtId": "brasshaven-iron-quay",
+      "site": [
+        409.26843226887286,
+        334.3346297717653
+      ],
+      "polygon": [
+        [
+          435.9919352095197,
+          304.5564519870186
+        ],
+        [
+          410,
+          340
+        ],
+        [
+          372.1150750022164,
+          355.7853854157432
+        ],
+        [
+          375.07667789794226,
+          273.4618456904039
+        ],
+        [
+          385.6157931858824,
+          268.4050141955586
+        ]
+      ],
+      "poiIds": []
+    }
+  ],
+  "edges": [
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-06",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-07",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-08",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-01",
+      "to": "brasshaven-market-ring-sector-09",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-02",
+      "to": "brasshaven-market-ring-sector-06",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-02",
+      "to": "brasshaven-market-ring-sector-09",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-02",
+      "to": "brasshaven-market-ring-sector-10",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-03",
+      "to": "brasshaven-market-ring-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-03",
+      "to": "brasshaven-market-ring-sector-06",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-03",
+      "to": "brasshaven-market-ring-sector-10",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-04",
+      "to": "brasshaven-market-ring-sector-07",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-04",
+      "to": "brasshaven-market-ring-sector-09",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-05",
+      "to": "brasshaven-market-ring-sector-06",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-06",
+      "to": "brasshaven-market-ring-sector-09",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-06",
+      "to": "brasshaven-market-ring-sector-10",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-07",
+      "to": "brasshaven-market-ring-sector-08",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-01",
+      "to": "brasshaven-foundry-hall-sector-03",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-01",
+      "to": "brasshaven-foundry-hall-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-01",
+      "to": "brasshaven-foundry-hall-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-02",
+      "to": "brasshaven-foundry-hall-sector-03",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-03",
+      "to": "brasshaven-foundry-hall-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-foundry-hall-sector-04",
+      "to": "brasshaven-foundry-hall-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-01",
+      "to": "brasshaven-delvers-ward-sector-02",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-01",
+      "to": "brasshaven-delvers-ward-sector-03",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-01",
+      "to": "brasshaven-delvers-ward-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-01",
+      "to": "brasshaven-delvers-ward-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-02",
+      "to": "brasshaven-delvers-ward-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-delvers-ward-sector-03",
+      "to": "brasshaven-delvers-ward-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-01",
+      "to": "brasshaven-iron-quay-sector-03",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-01",
+      "to": "brasshaven-iron-quay-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-02",
+      "to": "brasshaven-iron-quay-sector-03",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-02",
+      "to": "brasshaven-iron-quay-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-03",
+      "to": "brasshaven-iron-quay-sector-04",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-03",
+      "to": "brasshaven-iron-quay-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-iron-quay-sector-04",
+      "to": "brasshaven-iron-quay-sector-05",
+      "kind": "street",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-03",
+      "to": "brasshaven-foundry-hall-sector-01",
+      "kind": "district-crossing",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-09",
+      "to": "brasshaven-delvers-ward-sector-01",
+      "kind": "district-crossing",
+      "seconds": 20
+    },
+    {
+      "from": "brasshaven-market-ring-sector-10",
+      "to": "brasshaven-iron-quay-sector-03",
+      "kind": "district-crossing",
+      "seconds": 25
+    }
+  ]
+}
