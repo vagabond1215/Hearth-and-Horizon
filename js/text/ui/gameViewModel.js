@@ -427,7 +427,7 @@ function createActivityModel(state, nowMs) {
         const pacing = getLocalitySearchProgress(state, nowMs ?? search.data.startedAtMs);
         return Object.freeze({ kind: 'locality.search', canAdvance: false, label: pacing.label,
             detail: '',
-            remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress });
+            remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress, displayProgress: pacing.displayProgress });
     }
     const now = ensureWorldTimeState(state).totalSeconds;
     const target = getActiveActivityTarget(state);

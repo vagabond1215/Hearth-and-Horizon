@@ -306,7 +306,12 @@ export function getLocalitySearchProgress(state, nowMs) {
     if (!task) return null;
     const total = task.data.readyAtMs - task.data.startedAtMs;
     const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - nowMs));
-    return { taskId: task.id, label: task.label, remainingMs, progress: 1 - remainingMs / total };
+    const progress = 1 - remainingMs / total;
+    // Presentation estimate only; fictional time is committed by the task owner.
+    const estimatedElapsedSeconds = task.durationSeconds * progress;
+    return { taskId: task.id, label: task.label, remainingMs, progress,
+        durationSeconds: task.durationSeconds, estimatedElapsedSeconds,
+        displayProgress: Math.min(.99, estimatedElapsedSeconds / task.durationSeconds) };
 }
 
 export function startPacedLocalitySearch(state, mode, options = {}) {

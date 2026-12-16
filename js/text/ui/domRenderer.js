@@ -821,7 +821,7 @@ function renderCharacterStatus(character, uiState = {}) {
 }
 
 function renderActivityStatus(activity) {
-    if (activity?.kind === 'locality.search') return `<section class="panel activity-panel" data-locality-search><p class="locality-action-prose">${escapeHtml(activity.label)}</p></section>`;
+    if (activity?.kind === 'locality.search') return `<section class="panel activity-panel" data-locality-search><div class="locality-action-display"><svg class="locality-progress-ring" viewBox="0 0 48 48" role="img" aria-label="Estimated activity progress" focusable="false"><circle class="locality-progress-track" cx="24" cy="24" r="19" pathLength="100"/><circle class="locality-progress-arc" cx="24" cy="24" r="19" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${100 - Math.round((activity.displayProgress ?? 0) * 100)}" transform="rotate(-90 24 24)"/><path class="locality-progress-symbol" d="M24 12 L28 24 L24 36 L20 24 Z"/></svg><div><p class="locality-action-prose">${escapeHtml(activity.label)}</p><span class="sr-only">Activity underway</span></div></div></section>`;
     if (!activity) return '<section class="panel activity-panel activity-idle"><span>Current Activity</span><strong>None</strong></section>';
     return `
         <section class="panel activity-panel"${activity.kind === 'locality.search' ? ' data-locality-search' : ''}>

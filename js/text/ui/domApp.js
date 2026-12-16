@@ -495,6 +495,11 @@ export function createDomApp({ host }) {
                 const result = completePacedLocalitySearch(state, nowMs);
                 if (result) recordGameplayFeedback(result);
                 render();
+            } else if (!uiState.modal) {
+                // The existing app interval owns this cosmetic update. No render or new timer.
+                for (const arc of host.querySelectorAll('[data-locality-search] .locality-progress-arc')) {
+                    arc.setAttribute('stroke-dashoffset', String(100 - Math.round(progress.displayProgress * 100)));
+                }
             }
             return;
         }

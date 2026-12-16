@@ -226,6 +226,15 @@ try {
             const pending = page.locator('[data-locality-search]').first();
             await visible(pending);
             assert.equal(await pending.locator('.activity-meter, small').count(), 0);
+            const arc = pending.locator('.locality-progress-arc');
+            await visible(pending.locator('.locality-progress-ring'));
+            const initialOffset = Number(await arc.getAttribute('stroke-dashoffset'));
+            assert.ok(initialOffset >= 1 && initialOffset <= 100);
+            await page.waitForFunction(initial => {
+                const ring = document.querySelector('[data-locality-search] .locality-progress-arc');
+                return ring && Number(ring.getAttribute('stroke-dashoffset')) < initial;
+            }, initialOffset, { timeout: 3000 });
+            assert.ok(Number(await arc.getAttribute('stroke-dashoffset')) >= 1);
             assert.equal(await page.locator('.time-status').innerText(), before);
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'activity');
             assert.equal(await page.getByRole('button', { name: /^Finish ·/ }).count(), 0);

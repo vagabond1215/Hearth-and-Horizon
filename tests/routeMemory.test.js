@@ -168,6 +168,12 @@ test('paced exploration has no early discovery, blocks repeated actions and reso
     const duration = getPendingLocalitySearch(state).durationSeconds;
     assert.ok(duration >= 60 && duration <= 180);
     assert.equal(getLocalitySearchProgress(state, 6000).progress, 0.5);
+    assert.equal(getLocalitySearchProgress(state, 0).displayProgress, 0);
+    assert.equal(getLocalitySearchProgress(state, 6000).estimatedElapsedSeconds, duration / 2);
+    assert.equal(getLocalitySearchProgress(state, 6000).displayProgress, .5);
+    assert.equal(getLocalitySearchProgress(state, 11000).displayProgress, .99);
+    assert.equal(getLocalitySearchProgress(state, 15000).displayProgress, .99);
+    assert.equal(state.worldTime.totalSeconds, 100);
     assert.equal(startPacedLocalitySearch(state, 'look', { nowMs: 6000 }).code, 'locality.search-active');
     assert.equal(exploreLocality(state).ok, false);
     assert.equal(completePacedLocalitySearch(state, 10999).code, 'locality.search-not-ready');
@@ -198,6 +204,7 @@ test('pending search survives an actual save and cannot reveal a result early af
         assert.equal(getPendingLocalitySearch(state).id,id);
         assert.equal(getPendingLocalitySearch(state).durationSeconds,duration);
         assert.equal(getPendingLocalitySearch(state).label,label);
+        assert.equal(getLocalitySearchProgress(state,3500).estimatedElapsedSeconds,duration / 2);
         assert.equal(completePacedLocalitySearch(state,5999).code,'locality.search-not-ready');
         assert.equal(state.worldTime.totalSeconds,100);
         assert.equal(completePacedLocalitySearch(state,6000).ok,true);
