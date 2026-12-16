@@ -1,0 +1,109 @@
+{
+  "kind": "illustrative-land-economy",
+  "region": "Redstone Reach",
+  "biome": "dry continental upland",
+  "assumptions": "Synthetic site factors and capacity units; no new canonical deposits or farms",
+  "land": [
+    {
+      "id": "river-bench",
+      "farmPotential": 0.675,
+      "ranchPotential": 0.6582857142857144,
+      "feature": "lowland",
+      "developmentOnly": true
+    },
+    {
+      "id": "dry-pasture",
+      "farmPotential": 0,
+      "ranchPotential": 0.31999999999999995,
+      "feature": "upland",
+      "developmentOnly": true
+    },
+    {
+      "id": "floodplain",
+      "farmPotential": 0,
+      "ranchPotential": 0,
+      "feature": "floodplain",
+      "developmentOnly": true
+    },
+    {
+      "id": "unassessed",
+      "farmPotential": null,
+      "ranchPotential": null,
+      "feature": "lowland",
+      "developmentOnly": true
+    }
+  ],
+  "sites": [
+    {
+      "id": "unworked-deposit",
+      "resource": "iron",
+      "potential": "present",
+      "developed": false,
+      "production": 0,
+      "bottleneck": 0,
+      "blockers": [
+        "access",
+        "undeveloped",
+        "missing-capability",
+        "capacity"
+      ],
+      "missing": [
+        "mining",
+        "haulage"
+      ],
+      "investmentBlockers": [
+        "capital",
+        "access",
+        "missing-capability"
+      ],
+      "developmentOpportunity": true,
+      "investmentReady": false,
+      "status": "development-only",
+      "grantsItems": false
+    },
+    {
+      "id": "working-mine",
+      "resource": "iron",
+      "potential": "present",
+      "developed": true,
+      "production": 40,
+      "bottleneck": 40,
+      "blockers": [],
+      "missing": [],
+      "investmentBlockers": [],
+      "developmentOpportunity": true,
+      "investmentReady": true,
+      "status": "development-only",
+      "grantsItems": false
+    },
+    {
+      "id": "unknown-deposit",
+      "resource": "iron",
+      "potential": "unknown",
+      "developed": false,
+      "production": 0,
+      "bottleneck": 0,
+      "blockers": [
+        "resource-unknown",
+        "access",
+        "undeveloped",
+        "missing-capability",
+        "capacity"
+      ],
+      "missing": [
+        "mining",
+        "haulage"
+      ],
+      "investmentBlockers": [
+        "resource-unknown",
+        "capital",
+        "access",
+        "missing-capability"
+      ],
+      "developmentOpportunity": false,
+      "investmentReady": false,
+      "status": "development-only",
+      "grantsItems": false
+    }
+  ]
+}
