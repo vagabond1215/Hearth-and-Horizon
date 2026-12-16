@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+C1a browser evidence extension based on 52f2681: exact Check 49725778440, R1 49725778507, Pages 49725776550 running; R2 49725778361 pending. B3 R2 49723842405 cancelled. Added normal-control R1 pause/frozen clock and ring/save/reopen/token/continue/stop scenario, with no state injection. No runtime changes; C1b investigation and child ownership intentionally held until decision lifecycle validated. Successor CI pending.
+
 C1a opt-in benign decision pilot based on 2e185f0: exact Check 49723842401, R1 49723842516, Pages 49723840747 PASS; R2 49723842405 running. Player can request pause at next intermediate observation, then continue or stop with committed time retained and no extra discovery. Persisted decision token, frozen progress/clock, pacing shifted on resume, stale token rejected, existing locality task owner; no child activity or investigation yet. Ordinary actions retain automatic ambient behavior. Focused serialized decision tests authored, successor CI and actual browser decision/save-reopen verification pending. No new version contract number for optional task.data fields.
 
 B3 contextual ambient checkpoint successor based on 41c2ed3: exact Check 49723514588, R1 49723514558, Pages 49723512573 PASS; R2 49723514729 still running at inspection. Added 12 authored observation families, 25 variants across 11 established places plus generic fallback; deterministic context-filtered selection at committed boundary, avoids adjacent repeat family, stores actual prose and observation ID in existing semantic event. Reopening active task restores start and retained checkpoint prose once in live output; Journal excludes routine events, no second history. No discovery/physical movement/rewards/interaction changes. B3 full durable cross-activity narrative and arrival dedup deferred; exact successor CI and desktop review pending.
@@ -92,6 +94,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify exact successor Check/R1/R2 including new decision scenario; fix observed failures before C1b. C1b requires a canonical known-target investigation and explicit child ownership/time accounting, not a cosmetic invented encounter.
 
 Verify C1a exact CI and add ordinary browser pause/continue/stop/save-reopen evidence; C1b actual benign investigation and suspend/resume child ownership remain next before tactics. No automatic consequential encounters yet.
 

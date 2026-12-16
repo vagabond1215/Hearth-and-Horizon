@@ -272,6 +272,46 @@ try {
         assert.equal(await page.locator('.place-heading strong').innerText(), place);
         await shot('06-reopened');
     });
+    await checkpoint('locality decision pause and reopen', async () => {
+        const nav = page.getByRole('navigation', { name: 'Game views' });
+        await nav.getByRole('button', { name: 'Area', exact: true }).click();
+        const wander = () => page.getByRole('region', { name: 'Context actions' }).getByRole('button', { name: /^(Wander|Keep Wandering)$/ });
+        for (const choice of ['continue', 'stop']) {
+            const before = await page.locator('.time-status').innerText();
+            await wander().click();
+            await page.getByRole('button', { name: 'Pause at next observation', exact: true }).click();
+            const decision = page.locator('[data-locality-choice="continue"]');
+            await visible(decision);
+            const token = await decision.getAttribute('data-decision-token');
+            const frozenTime = await page.locator('.time-status').innerText();
+            assert.notEqual(frozenTime, before);
+            const arc = page.locator('[data-locality-search] .locality-progress-arc');
+            const frozenOffset = await arc.getAttribute('stroke-dashoffset');
+            await page.waitForTimeout(1100);
+            assert.equal(await page.locator('.time-status').innerText(), frozenTime);
+            assert.equal(await arc.getAttribute('stroke-dashoffset'), frozenOffset);
+            if (choice === 'continue') {
+                await shot('06-locality-decision');
+                await page.getByRole('button', { name: 'Open menu', exact: true }).click();
+                await page.getByRole('dialog').getByRole('button', { name: 'Save', exact: true }).first().click();
+                await page.close();
+                page = await context.newPage();
+                page.setDefaultTimeout(12000);
+                attachDiagnostics(page);
+                await page.goto(origin, { waitUntil: 'load' });
+                await visible(screen('game'));
+                await visible(page.locator('[data-locality-choice="continue"]'));
+                assert.equal(await page.locator('[data-locality-choice="continue"]').getAttribute('data-decision-token'), token);
+                assert.equal(await page.locator('.time-status').innerText(), frozenTime);
+                assert.equal(await page.locator('[data-locality-search] .locality-progress-arc').getAttribute('stroke-dashoffset'), frozenOffset);
+            }
+            await page.locator('[data-locality-choice="' + choice + '"]').click();
+            await page.locator('[data-locality-search]').first().waitFor({ state: 'detached', timeout: 15000 });
+            if (choice === 'stop') assert.equal(await page.locator('.time-status').innerText(), frozenTime);
+            else assert.notEqual(await page.locator('.time-status').innerText(), frozenTime);
+            assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'settlement');
+        }
+    });
     await checkpoint('narrow viewport', async () => {
         await page.setViewportSize({ width: 390, height: 844 });
         await visible(page.getByRole('navigation', { name: 'Game views' }));
