@@ -98,7 +98,7 @@ export function createGameViewModel(state, uiState = {}) {
             dangerLevel: place?.dangerLevel ?? 0,
             coordinate: coordinateLabel,
             description: place?.description ?? 'The surroundings are not yet described.',
-            presentation: createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds: uiState.pinnedPursuitIds, local: information.local }),
+            presentation: createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds: uiState.pinnedPursuitIds }),
             nearby: Object.freeze(nearby),
             nearbyTotal: navigationMode === 'locality' ? listLocalityPoints(state, { limit: 100 }).length : nearby.length,
             recent: Object.freeze(createRecentSceneLines(uiState.outputLines ?? [])),

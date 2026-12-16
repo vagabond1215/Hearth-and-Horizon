@@ -23,17 +23,14 @@
     }
 }
 
-/* Area overview uses the existing locality projection; no new map state. */
-.area-heading { margin: .35rem 0; font-size: 1.15rem; }
-.area-with-minimap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 170px); gap: .8rem; align-items: start; }
+/* Narrative-first Area: compact map above character status. */
 .area-narrative { min-width: 0; }
-.area-minimap { display: grid; gap: .25rem; text-align: center; color: var(--muted); min-width: 0; }
+.area-minimap { display: grid; gap: .25rem; text-align: center; color: var(--muted); min-width: 0; padding: .65rem; border: 1px solid var(--border-soft); border-radius: .5rem; }
 .area-minimap svg { display: block; width: 100%; max-height: 170px; border: 1px solid currentColor; border-radius: .5rem; }
 .area-minimap small { font-size: .7rem; }
 .area-minimap button { font-size: .75rem; }
-@media (max-width: 540px) { .area-with-minimap { grid-template-columns: minmax(0, 1fr); } .area-minimap { grid-row: 1; width: 140px; justify-self: start; } }
-
-.area-awareness { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: .45rem .8rem; margin: .65rem 0; padding: .55rem 0; border-top: 1px solid rgba(128,128,128,.25); border-bottom: 1px solid rgba(128,128,128,.25); }
-.area-awareness div { min-width: 0; }
-.area-awareness dt { color: var(--muted); font-size: .72rem; }
-.area-awareness dd { margin: .15rem 0 0; font-size: .85rem; overflow-wrap: anywhere; }
+.area-field-minimap { padding: .65rem; min-width: 0; }
+.area-field-minimap .minimap { max-height: 170px; }
+.status-column:has(.area-minimap) .status-panel, .status-column:has(.area-field-minimap) .status-panel { position: static; }
+.scene-view .area-story-feed { padding: .6rem 0; }
+.scene-view .area-story-feed .activity-feed-lines { max-height: none; overflow: visible; font-family: inherit; font-size: .9rem; line-height: 1.55; gap: .45rem; }

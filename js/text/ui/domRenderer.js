@@ -49,10 +49,12 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
                 ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
                 ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
-                ${renderActivityFeed(model.scene.recent)}
+                ${sceneActive ? '' : renderActivityFeed(model.scene.recent)}
             </section>
 
             <aside class="status-column" aria-label="Character status">
+                ${sceneActive && ['settlement', 'venue'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, model.scene.title) : ''}
+                ${centralMap ? `<section class="panel area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map)}${renderMovementPad(model.movement)}</section>` : ''}
                 ${renderCharacterStatus(model.character, uiState)}
                 ${centralActivity ? '' : renderActivityStatus(model.activity)}
                 ${sceneActive && sceneMode !== 'combat' ? renderPursuits(model.scene.presentation?.pursuits ?? []) : ''}
@@ -247,7 +249,7 @@ function renderSceneView(model, uiState = {}) {
     const guide = calm && uiState.journalGuideTips !== false && presentation.guide
         ? `<details class="scene-guide"><summary>Guide tip</summary><p>${escapeHtml(presentation.guide)}</p></details>` : '';
     const venue = presentation.venue;
-    const surroundings = `<p class="scene-description">${escapeHtml(scene.description)}</p>`;
+    const surroundings = `<p class="scene-description">You find yourself in ${escapeHtml(scene.title)}.</p><p class="scene-description">${escapeHtml(scene.description)}</p>`;
     let focal = surroundings;
     if (mode === 'combat') {
         focal = renderSceneCombat(presentation.combat);
@@ -261,12 +263,10 @@ function renderSceneView(model, uiState = {}) {
     } else if (mode === 'venue' && venue) {
         focal = `<h2 class="scene-venue-name">${escapeHtml(venue.name)}</h2><p class="scene-description">${escapeHtml(venue.notes)}</p>`;
     } else if (mode === 'wilderness' && model.map) {
-        focal = `<div class="scene-field-map"><div class="panel-heading"><span>Local Map</span><small>${escapeHtml(model.map.exploredCount ?? 0)} places traced</small></div>
-            <div class="scene-map-layout">${renderMinimap(model.map)}${renderMovementPad(model.movement)}</div></div>${surroundings}`;
+        focal = surroundings;
     } else if (presentation.entrance) {
         focal += `<p class="scene-observation">You are at the entrance to ${escapeHtml(presentation.entrance.name)}.</p>`;
     }
-    const localMap = calm && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, scene.title) : '';
     const known = scene.nearby.filter(entry => entry.id !== venue?.id);
     const nearby = known.length
         ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance && entry.requiresEntry ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
@@ -274,12 +274,10 @@ function renderSceneView(model, uiState = {}) {
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
             <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
-            <h2 class="area-heading">${escapeHtml(mode === 'travel' ? 'On the road' : scene.title)}</h2>
-            <div class="scene-focal${localMap ? ' area-with-minimap' : ''}"><div class="area-narrative">${focal}</div>${localMap}</div>
-            ${calm && presentation.awareness?.length ? `<dl class="area-awareness" aria-label="Area awareness">${presentation.awareness.map(row => `<div><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd></div>`).join('')}</dl>` : ''}
+            <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
+            ${renderActivityFeed(scene.recent, true)}
             ${renderContextActions(model.contextualActions)}
             ${calm ? nearby : ''}
-            ${mode !== 'combat' && presentation.chronicle?.length ? `<section class="scene-chronicle"><h2>Recent experiences</h2>${renderChronicle(presentation.chronicle.slice(0, 3))}</section>` : ''}
         </section>`;
 }
 
@@ -835,11 +833,11 @@ function renderActivityStatus(activity) {
     `;
 }
 
-function renderActivityFeed(lines) {
+function renderActivityFeed(lines, narrative = false) {
     if (!lines?.length) return '';
     return `
-        <section class="activity-feed" aria-label="Recent events">
-            <div class="activity-feed-heading"><span>Recent</span></div>
+        <section class="activity-feed${narrative ? ' area-story-feed' : ''}" aria-label="Recent events">
+            ${narrative ? '' : '<div class="activity-feed-heading"><span>Recent</span></div>'}
             <div class="activity-feed-lines">${lines.map((line) => `<p>${escapeHtml(line)}</p>`).join('')}</div>
         </section>
     `;

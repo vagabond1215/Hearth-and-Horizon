@@ -14,7 +14,7 @@ import { startCampaignRecovery } from '../js/text/systems/campaignRecoveryEngine
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createUiState } from '../js/text/ui/uiState.js';
-import { createSceneChronicle, createAreaAwareness, togglePursuitId } from '../js/text/ui/scenePresentation.js';
+import { createSceneChronicle, togglePursuitId } from '../js/text/ui/scenePresentation.js';
 
 const model = (state, ui = {}) => createGameViewModel(state, ui);
 const mode = state => model(state).scene.presentation.mode;
@@ -152,18 +152,15 @@ test('Area minimap omits remembered routes and keeps the detailed map in World',
     assert.match(render(state, createUiState({ activeView: 'world' })), /class="opportunity-group locality-sketch"/);
 });
 
-test('Area awareness uses only familiar routes and current venue service status', () => {
-    const time = { day: 3, hour: 9, minute: 7 };
-    const local = { mode: 'locality', destinations: [{ navigationState: 'familiar' }, { navigationState: 'remembered' }], points: [{ navigationState: 'sighted' }] };
-    const before = JSON.stringify(local);
-    const rows = Object.fromEntries(createAreaAwareness({ mode: 'settlement', time, local }).map(row => [row.label, row.value]));
-    assert.deepEqual(rows, { 'Local time': 'Day 3 · 09:07', 'At present': 'Local streets', 'Familiar routes': '1 district crossing', 'Familiar places': '0' });
-    assert.equal(JSON.stringify(local), before);
-    const venue = { name: 'Known workshop', availability: { scheduled: true, available: false } };
-    const inside = Object.fromEntries(createAreaAwareness({ mode: 'venue', time, local, venue }).map(row => [row.label, row.value]));
-    assert.equal(inside['Service here'], 'Unavailable now');
-    assert.equal(inside['At present'], 'Known workshop');
+test('Area narrative and recent actions precede controls, with the map above character status', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
-    assert.match(render(state), /aria-label="Area awareness"/);
-    assert.match(render(state), /Familiar routes/);
+    const ui = createUiState({ outputLines: ['You look around the streets.'] });
+    const view = model(state, ui);
+    const html = renderGameScreen({ ...view, scene: { ...view.scene, recent: ['You look around the streets.'] } }, ui);
+    assert.doesNotMatch(html, /area-awareness|Familiar routes|Familiar places|area-heading/);
+    assert.match(html, /You find yourself in/);
+    assert.ok(html.indexOf('You look around the streets.') < html.indexOf('class="context-bar"'));
+    assert.equal(count(html, /class="activity-feed-lines"/g), 1);
+    assert.ok(html.indexOf('class="status-column"') < html.indexOf('class="area-minimap"'));
+    assert.ok(html.indexOf('class="area-minimap"') < html.indexOf('class="panel status-panel"'));
 });
