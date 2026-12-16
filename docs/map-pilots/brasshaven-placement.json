@@ -1,0 +1,1905 @@
+{
+  "version": 1,
+  "kind": "development-brasshaven-placement",
+  "seed": 5905836,
+  "grid": [
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 0,
+        "y": 0
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 0
+      },
+      "sectorId": "sector-5030",
+      "cell": 5030,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "sectorId": "sector-5030",
+      "cell": 5030,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 0
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 0
+      },
+      "sectorId": "sector-5434",
+      "cell": 5437,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 0,
+        "y": 1
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "sectorId": "sector-5030",
+      "cell": 5030,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 1
+      },
+      "sectorId": "sector-5030",
+      "cell": 5226,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 1
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 1
+      },
+      "sectorId": "sector-5434",
+      "cell": 5437,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 0,
+        "y": 2
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 2
+      },
+      "sectorId": "sector-5403",
+      "cell": 5411,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 2
+      },
+      "sectorId": "sector-5434",
+      "cell": 5437,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 0,
+        "y": 3
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "sectorId": "sector-5403",
+      "cell": 5411,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "sectorId": "sector-5030",
+      "cell": 5420,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 3
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 3
+      },
+      "sectorId": "sector-5434",
+      "cell": 5437,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 0,
+        "y": 4
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 4
+      },
+      "sectorId": "sector-5403",
+      "cell": 5411,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "sectorId": "sector-5403",
+      "cell": 5403,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 4
+      },
+      "sectorId": "sector-5428",
+      "cell": 5428,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 4
+      },
+      "sectorId": "sector-5434",
+      "cell": 5437,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 0,
+        "y": 0
+      },
+      "sectorId": "sector-5398",
+      "cell": 5398,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 1,
+        "y": 0
+      },
+      "sectorId": "sector-5398",
+      "cell": 5398,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "sectorId": "sector-5398",
+      "cell": 5402,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 0
+      },
+      "sectorId": "sector-5398",
+      "cell": 5398,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 4,
+        "y": 0
+      },
+      "sectorId": "sector-5398",
+      "cell": 5402,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 0,
+        "y": 1
+      },
+      "sectorId": "sector-5398",
+      "cell": 5782,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "sectorId": "sector-5398",
+      "cell": 5782,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 1
+      },
+      "sectorId": "sector-5398",
+      "cell": 5782,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 1
+      },
+      "sectorId": "sector-5398",
+      "cell": 5782,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 4,
+        "y": 1
+      },
+      "sectorId": "sector-5398",
+      "cell": 5402,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 0,
+        "y": 2
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 1,
+        "y": 2
+      },
+      "sectorId": "sector-6166",
+      "cell": 6646,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "sectorId": "sector-7414",
+      "cell": 7414,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "sectorId": "sector-6166",
+      "cell": 6646,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 4,
+        "y": 2
+      },
+      "sectorId": "sector-6166",
+      "cell": 6646,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 0,
+        "y": 3
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "sectorId": "sector-7884",
+      "cell": 7889,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 3
+      },
+      "sectorId": "sector-7414",
+      "cell": 7510,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 4,
+        "y": 3
+      },
+      "sectorId": "sector-7414",
+      "cell": 7510,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 0,
+        "y": 4
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 1,
+        "y": 4
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "sectorId": "sector-7884",
+      "cell": 7884,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 4
+      },
+      "sectorId": "sector-7414",
+      "cell": 7894,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 4,
+        "y": 4
+      },
+      "sectorId": "sector-7414",
+      "cell": 7894,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 0
+      },
+      "sectorId": "sector-5438",
+      "cell": 5438,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 1,
+        "y": 0
+      },
+      "sectorId": "sector-5637",
+      "cell": 5441,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "sectorId": "sector-5637",
+      "cell": 5442,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 0
+      },
+      "sectorId": "sector-5637",
+      "cell": 5637,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 0
+      },
+      "sectorId": "sector-5637",
+      "cell": 5637,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 1
+      },
+      "sectorId": "sector-5438",
+      "cell": 5438,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "sectorId": "sector-5637",
+      "cell": 6021,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 1
+      },
+      "sectorId": "sector-5637",
+      "cell": 6021,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 1
+      },
+      "sectorId": "sector-5637",
+      "cell": 6021,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 1
+      },
+      "sectorId": "sector-5637",
+      "cell": 6021,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 2
+      },
+      "sectorId": "sector-5438",
+      "cell": 5438,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 1,
+        "y": 2
+      },
+      "sectorId": "sector-6213",
+      "cell": 7077,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "sectorId": "sector-5637",
+      "cell": 5637,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "sectorId": "sector-6213",
+      "cell": 7077,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 2
+      },
+      "sectorId": "sector-8517",
+      "cell": 9190,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 3
+      },
+      "sectorId": "sector-7365",
+      "cell": 8133,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "sectorId": "sector-7365",
+      "cell": 8133,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "sectorId": "sector-7365",
+      "cell": 8133,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 3
+      },
+      "sectorId": "sector-7365",
+      "cell": 8133,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 3
+      },
+      "sectorId": "sector-7365",
+      "cell": 8133,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 4
+      },
+      "sectorId": "sector-8517",
+      "cell": 9189,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 1,
+        "y": 4
+      },
+      "sectorId": "sector-8517",
+      "cell": 9189,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "sectorId": "sector-8517",
+      "cell": 9189,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 4
+      },
+      "sectorId": "sector-8517",
+      "cell": 9190,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 4
+      },
+      "sectorId": "sector-8517",
+      "cell": 9190,
+      "space": "outdoor-approach"
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 0,
+        "y": 0
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 1,
+        "y": 0
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 3,
+        "y": 0
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 0,
+        "y": 1
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 1,
+        "y": 1
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 2,
+        "y": 1
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 3,
+        "y": 1
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 0,
+        "y": 2
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 1,
+        "y": 2
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 0,
+        "y": 3
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    },
+    {
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 3,
+        "y": 3
+      },
+      "space": "interior-grid",
+      "sectorId": null,
+      "cell": null
+    }
+  ],
+  "pois": [
+    {
+      "id": "poi-bastok-markets-rabid-wolf",
+      "placeId": "brasshaven-market-ring",
+      "name": "Marshal Varric Stone",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "E-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 1,
+          "y": 3
+        },
+        "sectorId": "sector-5403",
+        "cell": 5411,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-brunhilde",
+      "placeId": "brasshaven-market-ring",
+      "name": "Dessa Rivet",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 3
+        },
+        "sectorId": "sector-5030",
+        "cell": 5420,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-ciqala",
+      "placeId": "brasshaven-market-ring",
+      "name": "Tessa Rook",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 3
+        },
+        "sectorId": "sector-5030",
+        "cell": 5420,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-peritrage",
+      "placeId": "brasshaven-market-ring",
+      "name": "Joren Flint",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 3
+        },
+        "sectorId": "sector-5030",
+        "cell": 5420,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-zhikkom",
+      "placeId": "brasshaven-market-ring",
+      "name": "Kerris Anvil",
+      "typeKey": "VENDOR",
+      "sourcePosition": "F-10",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 3
+        },
+        "sectorId": "sector-5030",
+        "cell": 5420,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-carmelide",
+      "placeId": "brasshaven-market-ring",
+      "name": "Mae Oris",
+      "typeKey": "VENDOR",
+      "sourcePosition": "I-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "sectorId": "sector-5428",
+        "cell": 5428,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-olwyn",
+      "placeId": "brasshaven-market-ring",
+      "name": "Perrin Coil",
+      "typeKey": "VENDOR",
+      "sourcePosition": "E-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 1,
+          "y": 3
+        },
+        "sectorId": "sector-5403",
+        "cell": 5411,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-reinberta",
+      "placeId": "brasshaven-market-ring",
+      "name": "Selka Aurum",
+      "typeKey": "GUILD",
+      "sourcePosition": "I-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "sectorId": "sector-5428",
+        "cell": 5428,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": [
+        "facility-market-ring-fine-metal"
+      ]
+    },
+    {
+      "id": "poi-bastok-markets-teerth",
+      "placeId": "brasshaven-market-ring",
+      "name": "Brann Coil",
+      "typeKey": "GUILD",
+      "sourcePosition": "H-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "sectorId": "sector-5428",
+        "cell": 5428,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-karine",
+      "placeId": "brasshaven-market-ring",
+      "name": "Oda Chart",
+      "typeKey": "VENDOR",
+      "sourcePosition": "H-9",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "sectorId": "sector-5428",
+        "cell": 5428,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-markets-cleades",
+      "placeId": "brasshaven-market-ring",
+      "name": "Clerk Merrow",
+      "typeKey": "MISSION",
+      "sourcePosition": "D-11",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 1,
+          "y": 3
+        },
+        "sectorId": "sector-5403",
+        "cell": 5411,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-bastok-mines-zeruhn-gate",
+      "placeId": "brasshaven-delvers-ward",
+      "name": "Deepvein Mine Gate",
+      "typeKey": "ROUTE_EXIT",
+      "sourcePosition": "I-9",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "sectorId": "sector-6166",
+        "cell": 6646,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": [],
+      "relatedPortalId": "brasshaven-delvers-ward->deepvein-mine"
+    },
+    {
+      "id": "poi-bastok-mines-gate-guard",
+      "placeId": "brasshaven-delvers-ward",
+      "name": "Delvers’ Ward Watch",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "H-6",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "sectorId": "sector-7414",
+        "cell": 7414,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-metalworks-cid",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Master Engineer Caldris",
+      "typeKey": "QUEST",
+      "sourcePosition": "H-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "facilityIds": [
+        "facility-foundry-hall-metallurgy"
+      ]
+    },
+    {
+      "id": "poi-metalworks-cornelia",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Envoy Tessa Mar",
+      "typeKey": "MISSION",
+      "sourcePosition": "K-8",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-metalworks-iron-eater",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Captain Brannic Voss",
+      "typeKey": "MISSION",
+      "sourcePosition": "J-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-metalworks-raibaht",
+      "placeId": "brasshaven-foundry-hall",
+      "name": "Gearwright Noll",
+      "typeKey": "QUEST",
+      "sourcePosition": "G-8",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-port-bastok-travel-counter",
+      "placeId": "brasshaven-iron-quay",
+      "name": "Iron Quay Transit Office",
+      "typeKey": "TRAVEL",
+      "sourcePosition": "K-7",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "sectorId": "sector-6213",
+        "cell": 7077,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    },
+    {
+      "id": "poi-port-bastok-shops",
+      "placeId": "brasshaven-iron-quay",
+      "name": "Iron Quay Exchange",
+      "typeKey": "SHOP",
+      "sourcePosition": "F-6",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "sectorId": "sector-5637",
+        "cell": 5637,
+        "space": "outdoor-approach"
+      },
+      "facilityIds": []
+    }
+  ],
+  "connections": [
+    {
+      "id": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-delvers-ward",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 0
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "departure": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-5403",
+        "cell": 5403,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5398",
+        "cell": 5402,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-delvers-ward->brasshaven-market-ring",
+      "from": "brasshaven-delvers-ward",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 0
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 4
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "departure": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5398",
+        "cell": 5402,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-5403",
+        "cell": 5403,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-iron-quay",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-iron-quay",
+      "mode": "walk",
+      "travelSeconds": 25,
+      "departFrom": {
+        "x": 4,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 0,
+        "y": 2
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-iron-quay",
+      "departure": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-5434",
+        "cell": 5437,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 0,
+          "y": 2
+        },
+        "sectorId": "sector-5438",
+        "cell": 5438,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-iron-quay->brasshaven-market-ring",
+      "from": "brasshaven-iron-quay",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 25,
+      "departFrom": {
+        "x": 0,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 4,
+        "y": 2
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-iron-quay",
+      "departure": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 0,
+          "y": 2
+        },
+        "sectorId": "sector-5438",
+        "cell": 5438,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-5434",
+        "cell": 5437,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-foundry-hall",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 2,
+        "y": 0
+      },
+      "arriveAt": {
+        "x": 1,
+        "y": 2
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "departure": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5030",
+        "cell": 5030,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 1,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      }
+    },
+    {
+      "id": "brasshaven-foundry-hall->brasshaven-market-ring",
+      "from": "brasshaven-foundry-hall",
+      "to": "brasshaven-market-ring",
+      "mode": "walk",
+      "travelSeconds": 20,
+      "departFrom": {
+        "x": 1,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 0
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "departure": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 1,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "arrival": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5030",
+        "cell": 5030,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-iron-quay->north-redstone-reach",
+      "from": "brasshaven-iron-quay",
+      "to": "north-redstone-reach",
+      "mode": "walk",
+      "travelSeconds": 45,
+      "departFrom": {
+        "x": 4,
+        "y": 2
+      },
+      "arriveAt": {
+        "x": 1,
+        "y": 4
+      },
+      "portalId": "brasshaven-iron-quay->north-redstone-reach",
+      "departure": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-8517",
+        "cell": 9190,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "north-redstone-reach",
+        "coordinate": {
+          "x": 1,
+          "y": 4
+        },
+        "space": "external-grid",
+        "sectorId": null,
+        "cell": null
+      }
+    },
+    {
+      "id": "north-redstone-reach->brasshaven-iron-quay",
+      "from": "north-redstone-reach",
+      "to": "brasshaven-iron-quay",
+      "mode": "walk",
+      "travelSeconds": 45,
+      "departFrom": {
+        "x": 1,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 4,
+        "y": 2
+      },
+      "portalId": "brasshaven-iron-quay->north-redstone-reach",
+      "departure": {
+        "placeId": "north-redstone-reach",
+        "coordinate": {
+          "x": 1,
+          "y": 4
+        },
+        "space": "external-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "arrival": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-8517",
+        "cell": 9190,
+        "space": "outdoor-approach"
+      }
+    },
+    {
+      "id": "brasshaven-delvers-ward->deepvein-mine",
+      "from": "brasshaven-delvers-ward",
+      "to": "deepvein-mine",
+      "mode": "walk",
+      "travelSeconds": 30,
+      "departFrom": {
+        "x": 2,
+        "y": 4
+      },
+      "arriveAt": {
+        "x": 3,
+        "y": 5
+      },
+      "portalId": "brasshaven-delvers-ward->deepvein-mine",
+      "departure": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-7884",
+        "cell": 7884,
+        "space": "outdoor-approach"
+      },
+      "arrival": {
+        "placeId": "deepvein-mine",
+        "coordinate": {
+          "x": 3,
+          "y": 5
+        },
+        "space": "external-grid",
+        "sectorId": null,
+        "cell": null
+      }
+    },
+    {
+      "id": "deepvein-mine->brasshaven-delvers-ward",
+      "from": "deepvein-mine",
+      "to": "brasshaven-delvers-ward",
+      "mode": "walk",
+      "travelSeconds": 30,
+      "departFrom": {
+        "x": 3,
+        "y": 5
+      },
+      "arriveAt": {
+        "x": 2,
+        "y": 4
+      },
+      "portalId": "brasshaven-delvers-ward->deepvein-mine",
+      "departure": {
+        "placeId": "deepvein-mine",
+        "coordinate": {
+          "x": 3,
+          "y": 5
+        },
+        "space": "external-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "arrival": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-7884",
+        "cell": 7884,
+        "space": "outdoor-approach"
+      }
+    }
+  ],
+  "markers": [
+    {
+      "id": "connection-brasshaven-market-ring->brasshaven-delvers-ward",
+      "connectionId": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-5403",
+        "cell": 5403,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-delvers-ward"
+    },
+    {
+      "id": "connection-brasshaven-delvers-ward->brasshaven-market-ring",
+      "connectionId": "brasshaven-delvers-ward->brasshaven-market-ring",
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "placement": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5398",
+        "cell": 5402,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-delvers-ward"
+    },
+    {
+      "id": "connection-brasshaven-market-ring->brasshaven-iron-quay",
+      "connectionId": "brasshaven-market-ring->brasshaven-iron-quay",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 4,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-5434",
+        "cell": 5437,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-iron-quay"
+    },
+    {
+      "id": "connection-brasshaven-iron-quay->brasshaven-market-ring",
+      "connectionId": "brasshaven-iron-quay->brasshaven-market-ring",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 0,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 0,
+          "y": 2
+        },
+        "sectorId": "sector-5438",
+        "cell": 5438,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-iron-quay"
+    },
+    {
+      "id": "connection-brasshaven-market-ring->brasshaven-foundry-hall",
+      "connectionId": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 0
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 0
+        },
+        "sectorId": "sector-5030",
+        "cell": 5030,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-foundry-hall"
+    },
+    {
+      "id": "connection-brasshaven-foundry-hall->brasshaven-market-ring",
+      "connectionId": "brasshaven-foundry-hall->brasshaven-market-ring",
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 1,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 1,
+          "y": 2
+        },
+        "space": "interior-grid",
+        "sectorId": null,
+        "cell": null
+      },
+      "portalId": "brasshaven-market-ring->brasshaven-foundry-hall"
+    },
+    {
+      "id": "connection-brasshaven-iron-quay->north-redstone-reach",
+      "connectionId": "brasshaven-iron-quay->north-redstone-reach",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 4,
+        "y": 2
+      },
+      "placement": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 4,
+          "y": 2
+        },
+        "sectorId": "sector-8517",
+        "cell": 9190,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-iron-quay->north-redstone-reach"
+    },
+    {
+      "id": "connection-brasshaven-delvers-ward->deepvein-mine",
+      "connectionId": "brasshaven-delvers-ward->deepvein-mine",
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "placement": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-7884",
+        "cell": 7884,
+        "space": "outdoor-approach"
+      },
+      "portalId": "brasshaven-delvers-ward->deepvein-mine"
+    }
+  ],
+  "stops": [
+    {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "placement": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 4
+        },
+        "sectorId": "sector-5403",
+        "cell": 5403,
+        "space": "outdoor-approach"
+      },
+      "status": "provisional-grid-approach"
+    },
+    {
+      "routeId": "route-crown-forge-caravan-road",
+      "stopId": "stop-brasshaven-iron-quay-caravan",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": null,
+      "placement": null,
+      "status": "unresolved-coordinate"
+    },
+    {
+      "routeId": "route-forge-mere-caravan-road",
+      "stopId": "stop-brasshaven-iron-quay-eastbound",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": null,
+      "placement": null,
+      "status": "unresolved-coordinate"
+    }
+  ],
+  "districtRef": "brasshaven-districts.json"
+}

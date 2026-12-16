@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G5b2 placement based on 56e5bee: Check 49900766831, R1 49900766728, Pages 49900763393 PASS; R2 49900766897 running at inspection. 91 grid addresses, 19 authored POIs, ten directional links, eight outgoing markers, three regional stops; two null coordinates deliberately unresolved; indoor grid separate. Reference and 30 alternate seeds, repeat determinism exercised in connector JS, Node test authored not locally run. JSON/SVG generated. No runtime/canon/save changes.
+
 G5b1 district and service audit based on 432ce38: Check 49899881647, R1 49899881572, Pages 49899877364 PASS; R2 49899881780 running at inspection. Three exclusive outdoor districts, legal road sectors and explicit canonical portals. Service inventory captures four shops, two facilities, one guild, schedule, three regional stops and three caravan services. North Redstone north per canon but sample exit south; orientation and coastline remain unresolved acceptance blockers, no compass assertion. Reference + 30 seeds and repeat determinism exercised in connector JS; Node tests authored not locally run. No runtime/canon/save changes.
 
 G5a conditioned coastal pilot based on ca296cd: Check 49897807803, R1 49897807913, Pages 49897805680 PASS; R2 49897807865 running at inspection. Canonical places/POI source inspected: four places, ten directional walking links, 19 authored POIs; snapshot includes original IDs and grid coordinates, generated connection POIs remain separate. Conditioned coastal dry routes for five canonical pairs and provisional shore access, interior/mine thresholds, no invented crossing. Reference + 30 seeds and repeat determinism exercised in connector JS; Node test authored not locally run. North Redstone boundary orientation provisional (south edge), shared paths not district assignment. No runtime/canon/save changes.
@@ -123,7 +125,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G5b2: map 19 authored POIs, eight generated outgoing connection markers and three regional route stops to district sectors/thresholds; preserve existing grid coordinates, IDs, facility associations, null stop coordinates and interior separation. No new canonical links. North Redstone orientation and water profile remain explicit acceptance blockers before live integration; then L2 knowledge after review.
+G5c: acceptance/reconciliation of Brasshaven physical geography: resolve north/south regional orientation, inland river versus coastal water profile, separate South Quarry Road physical access and null caravan stops; assess actual urban detail and map readability. Preserve source IDs and runtime grid; do not adopt provisional geometry as canon without review. Then L2 persistent spatial knowledge. No runtime integration yet.
 
 ## Continuity
 
@@ -131,4 +133,4 @@ Preserve AGENTS, [development direction](DEVELOPMENT_DIRECTION.md), [world polic
 
 ## Standard restart
 
-Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and required authorities in order, then docs/GEOGRAPHY_AND_STARTING_WORLD_PLAN.md, docs/PROCEDURAL_GEOGRAPHY_REFERENCES.md, docs/SETTLEMENT_SECTOR_PLAN.md and relevant pilot scripts/data. Refresh actual main, open PRs and exact CI. Current priority is geography-first G5b2, not historic R4, polygon-first L1c or C1b investigation. Follow the single next bounded action above; preserve canonical world, deterministic generation, legal topology, knowledge-safe UI and separate fictional time. Existing pilots are development artifacts, not runtime canon. Watabou is read-only reference, no GPL copying or dependency. Starting-city generation remains a proposal. Validate, commit, update handoff and pipeline, report exact evidence/blockers. No maturity promotion without human acceptance and explicit approval.
+Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and required authorities in order, then docs/GEOGRAPHY_AND_STARTING_WORLD_PLAN.md, docs/PROCEDURAL_GEOGRAPHY_REFERENCES.md, docs/SETTLEMENT_SECTOR_PLAN.md and relevant pilot scripts/data. Refresh actual main, open PRs and exact CI. Current priority is geography-first G5c, not historic R4, polygon-first L1c or C1b investigation. Follow the single next bounded action above; preserve canonical world, deterministic generation, legal topology, knowledge-safe UI and separate fictional time. Existing pilots are development artifacts, not runtime canon. Watabou is read-only reference, no GPL copying or dependency. Starting-city generation remains a proposal. Validate, commit, update handoff and pipeline, report exact evidence/blockers. No maturity promotion without human acceptance and explicit approval.
