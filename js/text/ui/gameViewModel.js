@@ -229,8 +229,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                     payload: Object.freeze({ poiId: entrancePoint.id }),
                     kind: 'travel',
                 }),
-                ...(discovery.canLook ? [directAction('context:locality-look', 'Look Around', 'locality.look', {}, 'exploration')] : []),
-                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Continue Exploring', 'locality.explore', {}, 'exploration')] : []),
+                ...(discovery.canLook ? [directAction('context:locality-look', 'Observe', 'locality.look', {}, 'exploration')] : []),
+                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Keep Wandering', 'locality.explore', {}, 'exploration')] : []),
             ];
         }
 
@@ -238,13 +238,13 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         if (denseTransportEntries.length >= 3) {
             return dedupeActions([
                 ...denseTransportEntries.map(transportBoardAction),
-                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
+                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Wander', 'locality.explore', {}, 'exploration')] : []),
             ]);
         }
 
         const actions = [
-            directAction('context:locality-look', 'Look Around', 'locality.look', {}, 'exploration'),
-            ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
+            directAction('context:locality-look', 'Observe', 'locality.look', {}, 'exploration'),
+            ...(discovery.canExplore ? [directAction('context:locality-explore', 'Wander', 'locality.explore', {}, 'exploration')] : []),
             ...listLocalityDestinations(state)
                 .sort((a, b) => Number(b.navigationState === 'sighted') - Number(a.navigationState === 'sighted'))
                 .slice(0, 1)
@@ -426,7 +426,7 @@ function createActivityModel(state, nowMs) {
     if (search) {
         const pacing = getLocalitySearchProgress(state, nowMs ?? search.data.startedAtMs);
         return Object.freeze({ kind: 'locality.search', canAdvance: false, label: pacing.label,
-            detail: 'Following the sights and sounds of the surrounding streets.',
+            detail: '',
             remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress });
     }
     const now = ensureWorldTimeState(state).totalSeconds;

@@ -40,8 +40,8 @@ test('fresh settlement arrival hides canonical locality options behind Look Arou
     assert.equal(model.header.coordinate, 'Local streets');
     assert.deepEqual(model.navigation.destinations, []);
     assert.deepEqual(listLocalityPoints(state), []);
-    assert.ok(model.contextualActions.some((entry) => entry.intent === 'locality.look' && entry.label === 'Look Around'));
-    assert.ok(model.contextualActions.some((entry) => entry.intent === 'locality.explore' && entry.label === 'Explore'));
+    assert.ok(model.contextualActions.some((entry) => entry.intent === 'locality.look' && entry.label === 'Observe'));
+    assert.ok(model.contextualActions.some((entry) => entry.intent === 'locality.explore' && entry.label === 'Wander'));
     assert.equal(model.contextualActions.some((entry) => entry.intent === 'locality.move'), false);
 });
 

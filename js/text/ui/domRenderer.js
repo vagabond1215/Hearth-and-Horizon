@@ -760,10 +760,10 @@ function renderWorldView(model) {
     const information = model.information;
     const destinations = information?.local?.destinations?.length
         ? information.local.destinations.map((entry) => `<article class="nearby-card" id="local-sketch-${escapeAttr(entry.id)}"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatDuration(entry.travelSeconds))} on foot</small></div>${informationActionButton(entry.action)}</article>`).join('')
-        : '<p class="empty-note">No district crossings discovered yet. Look Around or Explore to find a way onward.</p>';
+        : '<p class="empty-note">No district crossings discovered yet. Observe or Wander to find a way onward.</p>';
     const points = information?.local?.points?.length
         ? information.local.points.map((entry) => `<article class="nearby-card" id="local-sketch-${escapeAttr(entry.id)}"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.type))}${entry.navigationState === 'present' ? ' · Here now' : ''}</small></div><p>${escapeHtml(entry.notes)}</p>${informationActionButton(entry.action)}</article>`).join('')
-        : '<p class="empty-note">No local places discovered yet. Look Around or Explore.</p>';
+        : '<p class="empty-note">No local places discovered yet. Observe or Wander.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
         : '<p class="empty-note">No acquired maps are recorded yet.</p>';
@@ -821,6 +821,7 @@ function renderCharacterStatus(character, uiState = {}) {
 }
 
 function renderActivityStatus(activity) {
+    if (activity?.kind === 'locality.search') return `<section class="panel activity-panel" data-locality-search><p class="locality-action-prose">${escapeHtml(activity.label)}</p></section>`;
     if (!activity) return '<section class="panel activity-panel activity-idle"><span>Current Activity</span><strong>None</strong></section>';
     return `
         <section class="panel activity-panel"${activity.kind === 'locality.search' ? ' data-locality-search' : ''}>

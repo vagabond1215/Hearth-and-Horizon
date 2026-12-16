@@ -495,13 +495,6 @@ export function createDomApp({ host }) {
                 const result = completePacedLocalitySearch(state, nowMs);
                 if (result) recordGameplayFeedback(result);
                 render();
-            } else {
-                // Reuse the existing app-owned interval; do not replace the DOM or steal focus.
-                for (const panel of host.querySelectorAll('[data-locality-search]')) {
-                    panel.querySelector('.activity-meter span')?.style.setProperty('--value', Math.round(progress.progress * 100) + '%');
-                    const countdown = panel.querySelector('small');
-                    if (countdown) countdown.textContent = Math.ceil(progress.remainingMs / 1000) + 's remaining';
-                }
             }
             return;
         }

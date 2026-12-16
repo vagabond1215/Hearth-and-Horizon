@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+Observe/Wander narrative action pass based on `06e1121`; exact parent Check 49710265330, R1 49710265376 and Pages 49710264047 PASS; R2 49710265372 in progress at inspection. Successor CI pending.
+
 Desktop three-column Area pass based on `5a6cdb5`; exact parent R1/R2/Pages passed, Check failed one obsolete wilderness map heading/count assertion (corrected here). Successor CI and visual review pending.
 
 Narrative-first layout pass based on verified `e28bd8a`; successor exact CI pending. User confirmed minimap belongs above character data on right.
@@ -24,6 +26,8 @@ Benchmark:     3
 First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
+
+Observe/Wander replaces Look Around/Explore labels, not underlying discovery semantics. Locality search prose selected once from generic and authored place-context variants; no hidden identities or fabricated encounters. Hide real-time progress/countdown, retain internal 5/10s pacing and interrupt owner. Fictional Observe 60±30s, Wander 120±60s, including retrace; persisted task duration and prose stable across reload, elapsed approximate prose after successful resolution. Existing 30/120s pending tasks accepted; no schema shape change. Other activity types and header/timepiece work deferred. Exact duration changes may alter deterministic discovery outcomes through world clock; browser journeys require retest.
 
 Desktop landscape Area: narrative majority left, commands and knowledge-filtered actionable Places central, minimap full rail width above character right. Remove Known Places and map shortcuts/caption; observable vendor tags replace generic merchant label. Keep Look Around (observation) and Explore (qualifying movement) distinct pending user decision. Header/timepiece awareness remains deferred. No save or simulation changes.
 
@@ -72,6 +76,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify Observe/Wander exact-head Check/R1/R2, including variable-duration save/reopen, interruption, and no visible countdown. Inspect desktop activity presentation. Expand authored contextual variants and other activity timing only after this locality pass is verified.
 
 Verify narrative layout successor exact-head Check/R1/R2 and viewport. Then implement region/calendar header and timepiece-gated time with read-only canonical clock test evidence, followed by outcome-specific narrative. The previous R2 harness gate has a successful workflow on inspected main; inspect detailed evidence before claiming independent human acceptance.
 

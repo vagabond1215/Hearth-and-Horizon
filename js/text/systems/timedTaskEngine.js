@@ -1,6 +1,7 @@
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
+import { LOCALITY_DURATION_BOUNDS } from './localityNarrative.js';
 
 export const TIMED_TASK_STATE_VERSION = 1;
 export const TIMED_TASK_STATUSES = Object.freeze({
@@ -192,8 +193,9 @@ export function validateTimedTaskState(tasks) {
             const look = data?.mode === 'look';
             const explore = data?.mode === 'explore';
             const expectedMs = look ? 5000 : 10000;
+            const bounds = LOCALITY_DURATION_BOUNDS[look ? 'look' : 'explore'];
             if ((!look && !explore) || task.channel !== 'locality:character' ||
-                task.durationSeconds !== (look ? 30 : 120) ||
+                (task.durationSeconds < bounds.base - bounds.deviation || task.durationSeconds > bounds.base + bounds.deviation) ||
                 typeof data?.placeId !== 'string' || !data.placeId ||
                 !Number.isSafeInteger(data.startedAtMs) || data.startedAtMs < 0 ||
                 !Number.isSafeInteger(data.readyAtMs) || data.readyAtMs - data.startedAtMs !== expectedMs ||

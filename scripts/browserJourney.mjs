@@ -160,7 +160,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const work = byCategory('livelihood');
             const next = (lead ? lead() : thornwall && destination === home ? contract() : work).getByRole('button', { name: /^(Travel|Return|Go to|Explore for|Walk to)/i });
             if (await next.count() === 1) { await click(next); continue; }
-            const look = context().getByRole('button', { name: 'Look Around', exact: true });
+            const look = context().getByRole('button', { name: 'Observe', exact: true });
             if (await look.count() === 1) { await click(look); continue; }
             throw new Error('No visible livelihood route action to ' + destination);
         }
@@ -197,8 +197,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             async function findCard(card, description) {
                 await view('World');
                 for (let i = 0; i < 32 && await card().count() === 0; i++) {
-                    const look = context().getByRole('button', { name: 'Look Around', exact: true });
-                    const explore = context().getByRole('button', { name: /^(Continue Exploring|Explore)$/ });
+                    const look = context().getByRole('button', { name: 'Observe', exact: true });
+                    const explore = context().getByRole('button', { name: /^(Keep Wandering|Wander)$/ });
                     if (await look.count() === 1) await click(look);
                     else if (await explore.count() === 1) await click(explore);
                     else throw new Error('No discovery action for ' + description);
@@ -300,9 +300,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Speak with|Go to|Enter|Step inside|Make your way to|Retrace your steps|Look for)/i });
                 if (await contact.count() === 1) { await click(contact); continue; }
                 // Continue past unrelated entrances; do not repeatedly enter a known wrong venue.
-                const continuation = context().getByRole('button', { name: 'Continue Exploring', exact: true });
+                const continuation = context().getByRole('button', { name: 'Keep Wandering', exact: true });
                 if (await continuation.count() === 1) { await click(continuation); continue; }
-                const look = context().getByRole('button', { name: i < 8 ? 'Look Around' : 'Explore', exact: true });
+                const look = context().getByRole('button', { name: i < 8 ? 'Observe' : 'Wander', exact: true });
                 if (await look.count() === 1) { await click(look); continue; }
                 throw new Error('No visible orientation or discovery action');
             }
@@ -526,7 +526,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     const approach=context().getByRole('button',{name:/^(Approach|Speak with|Go to|Enter) (Tessa Rook|Mae Oris|Dessa Rivet)$/});
                     if(await approach.count()){await click(approach.first());continue;}
                     let advanced=false;
-                    for(const label of ['Leave','Look Around','Continue Exploring','Explore']){
+                    for(const label of ['Leave','Observe','Keep Wandering','Wander']){
                         const next=context().getByRole('button',{name:label,exact:true});
                         if(await next.count()===1 && await next.isEnabled()){await click(next);advanced=true;break;}
                     }
@@ -1037,12 +1037,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 }
                 async function discoveryAction(attempt){
                     // Prefer systematic observation before repeat exploration; exact labels avoid ambiguity.
-                    const labels=attempt<18?['Look Around','Continue Exploring','Explore']:['Continue Exploring','Explore','Look Around'];
+                    const labels=attempt<18?['Observe','Keep Wandering','Wander']:['Keep Wandering','Wander','Observe'];
                     for(const label of labels){
                         const next=context().getByRole('button',{name:label,exact:true});
                         if(await next.count()===1 && await next.isEnabled()) return next;
                     }
-                    return context().getByRole('button',{name:'Look Around',exact:true});
+                    return context().getByRole('button',{name:'Observe',exact:true});
                 }
                 async function approachRecipe(name){
                     for(let i=0;i<30;i++){

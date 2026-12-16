@@ -165,13 +165,15 @@ test('paced exploration has no early discovery, blocks repeated actions and reso
     assert.equal(startPacedLocalitySearch(state, 'explore', { nowMs: 1000 }).code, 'locality.search-started');
     assert.deepEqual(state.localKnowledge, before);
     assert.equal(state.worldTime.totalSeconds, 100);
+    const duration = getPendingLocalitySearch(state).durationSeconds;
+    assert.ok(duration >= 60 && duration <= 180);
     assert.equal(getLocalitySearchProgress(state, 6000).progress, 0.5);
     assert.equal(startPacedLocalitySearch(state, 'look', { nowMs: 6000 }).code, 'locality.search-active');
     assert.equal(exploreLocality(state).ok, false);
     assert.equal(completePacedLocalitySearch(state, 10999).code, 'locality.search-not-ready');
     assert.equal(state.localKnowledge.explorationSequence, 0);
     assert.equal(completePacedLocalitySearch(state, 11000).ok, true);
-    assert.equal(state.worldTime.totalSeconds, 220);
+    assert.equal(state.worldTime.totalSeconds, 100 + duration);
     assert.equal(state.localKnowledge.explorationSequence, 1);
     assert.equal(getPendingLocalitySearch(state), null);
     assert.equal(completePacedLocalitySearch(state, 12000), null);
@@ -187,14 +189,19 @@ test('pending search survives an actual save and cannot reveal a result early af
         let state = createNewGameState({ name:'Search Auditor', startWorldTimeSeconds:100 });
         assert.equal(startPacedLocalitySearch(state, 'look', { nowMs:1000 }).ok,true);
         const id = getPendingLocalitySearch(state).id;
+        const duration = getPendingLocalitySearch(state).durationSeconds;
+        const label = getPendingLocalitySearch(state).label;
+        assert.ok(duration >= 30 && duration <= 90);
         assert.equal(saveGame(state),true);
         state = loadActiveCharacter();
         assert.ok(state);
         assert.equal(getPendingLocalitySearch(state).id,id);
+        assert.equal(getPendingLocalitySearch(state).durationSeconds,duration);
+        assert.equal(getPendingLocalitySearch(state).label,label);
         assert.equal(completePacedLocalitySearch(state,5999).code,'locality.search-not-ready');
         assert.equal(state.worldTime.totalSeconds,100);
         assert.equal(completePacedLocalitySearch(state,6000).ok,true);
-        assert.equal(state.worldTime.totalSeconds,130);
+        assert.equal(state.worldTime.totalSeconds,100 + duration);
         assert.equal(state.localKnowledge.explorationSequence,1);
         assert.equal(state.tasks.records.length,0);
     } finally {
@@ -216,4 +223,16 @@ test('a paced search has no manual finish shortcut and an earlier fictional inte
     assert.equal(state.localKnowledge.explorationSequence,0);
     assert.equal(getPendingLocalitySearch(state),null);
     assert.equal(state.tasks.records.some(task=>task.kind==='locality.search'),false);
+});
+
+test('locality duration and prose variation are selected once with independent inputs', () => {
+    const first = createNewGameState({ startWorldTimeSeconds: 100 });
+    const second = createNewGameState({ startWorldTimeSeconds: 100 });
+    assert.equal(startPacedLocalitySearch(first, 'explore', { nowMs: 1000, durationRng: () => 0, proseRng: () => 0 }).ok, true);
+    assert.equal(startPacedLocalitySearch(second, 'explore', { nowMs: 1000, durationRng: () => .999, proseRng: () => .999 }).ok, true);
+    assert.equal(getPendingLocalitySearch(first).durationSeconds, 60);
+    assert.equal(getPendingLocalitySearch(second).durationSeconds, 180);
+    assert.notEqual(getPendingLocalitySearch(first).label, getPendingLocalitySearch(second).label);
+    assert.equal(first.localKnowledge.explorationSequence, 0);
+    assert.equal(second.localKnowledge.explorationSequence, 0);
 });

@@ -3,7 +3,7 @@ import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/poin
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { isSettlementLocality } from './localityClassificationEngine.js';
-import { localityVenueName, isSceneryPoint, localityInteractionActions } from './localityNarrative.js';
+import { localityVenueName, isSceneryPoint, localityInteractionActions, localitySearchDuration, localitySearchProse, describeLocalityElapsed } from './localityNarrative.js';
 import {
     KNOWLEDGE_STATES,
     canDirectlyNavigateToPoi,
@@ -327,12 +327,15 @@ export function startPacedLocalitySearch(state, mode, options = {}) {
     const discovery = getLocalityDiscoveryOptions(state);
     if (mode === 'look' && !discovery.canLook) return ok('locality.observed', 'Nothing else catches your attention here.', { targetId: null });
     if (mode === 'explore' && !targetPoiId && !targetConnectionId && !discovery.canExplore) return ok('locality.exploration-exhausted', 'You know your way around this district.', { outcome: 'exhausted' });
-    const label = mode === 'look' ? 'Looking around' : poi ? 'Searching for ' + getPlayerFacingPoiName(state, poi) : crossing ? 'Retracing the way toward ' + crossing.destination.name : 'Exploring the local streets';
-    const durationSeconds = mode === 'look' ? DEFAULT_LOCALITY_LOOK_SECONDS : DEFAULT_LOCALITY_EXPLORE_SECONDS;
+    // Separate deterministic streams: flavor and duration do not consume discovery rolls.
+    const sequence = state.localKnowledge?.explorationSequence ?? 0;
+    const durationSeconds = localitySearchDuration(mode, resolveExplorationRoll(state, sequence + '|duration|' + mode, options.durationRng));
+    const label = localitySearchProse(mode, current, poi ? getPlayerFacingPoiName(state, poi) : crossing?.destination.name,
+        resolveExplorationRoll(state, sequence + '|prose|' + mode, options.proseRng));
     const result = startTimedTask(state, { kind: SEARCH_KIND, channel: 'locality:character', label, durationSeconds,
         data: { mode, placeId: current.id, targetPoiId, targetConnectionId, startedAtMs: nowMs, readyAtMs: nowMs + LOCALITY_SEARCH_PACING_MS[mode] } });
     if (!result.ok) return result;
-    return ok('locality.search-started', label + '…', { taskId: result.data.task.id });
+    return ok('locality.search-started', label, { taskId: result.data.task.id });
 }
 
 export function completePacedLocalitySearch(state, nowMs) {
@@ -358,9 +361,10 @@ export function completePacedLocalitySearch(state, nowMs) {
         }
     }
     releaseTimedTask(state, live.id);
-    const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId };
+    const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId, durationSeconds: task.durationSeconds };
     const elapsed = { beforeWorldSeconds };
-    return task.data.mode === 'look' ? resolveLocalityLook(state, options, elapsed) : resolveLocalityExplore(state, options, elapsed);
+    const result = task.data.mode === 'look' ? resolveLocalityLook(state, options, elapsed) : resolveLocalityExplore(state, options, elapsed);
+    return result.ok ? { ...result, message: describeLocalityElapsed(task.durationSeconds) + ' ' + result.message } : result;
 }
 
 export function visitLocalityPoi(state, poiId) {
@@ -626,7 +630,7 @@ export function describeLocality(state) {
         `${place.name} — learned locality`,
         destinations.length ? `Known adjacent ways: ${destinations.map((entry) => entry.name).join(', ')}` : 'Known adjacent ways: none yet',
         points.length ? `Locatable places: ${points.map((poi) => poi.name).join(', ')}` : 'Locatable places: none yet',
-        'Look Around reveals the immediate surroundings. Explore spends fictional time learning the locality.',
+        'Observe reveals the immediate surroundings. Wander spends fictional time learning the locality.',
     ].join('\n');
 }
 
@@ -701,7 +705,7 @@ function validateLocalityExplorationAction(state) {
     if (isCharacterHandsOnBusy(state)) return fail('locality.work-active', describeBlockingHandsOnTask(state));
     if (state.activePoiId) return fail('locality.inside-poi', 'Leave the current venue before exploring the surrounding locality.');
     const current = getPlace(state?.currentPlaceId);
-    if (!isSettlementLocality(current)) return fail('locality.not-locality', 'Look Around and locality exploration are available in safe settlement areas.');
+    if (!isSettlementLocality(current)) return fail('locality.not-locality', 'Observation and wandering are available in safe settlement areas.');
     return null;
 }
 

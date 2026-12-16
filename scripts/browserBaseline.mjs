@@ -220,14 +220,15 @@ try {
     if (!journey) {
         await checkpoint('paced locality search', async () => {
             const contextActions = page.getByRole('region', { name: 'Context actions' });
-            const look = contextActions.getByRole('button', { name: 'Look Around', exact: true });
+            const look = contextActions.getByRole('button', { name: 'Observe', exact: true });
             const before = await page.locator('.time-status').innerText();
             await look.click();
             const pending = page.locator('[data-locality-search]').first();
             await visible(pending);
+            assert.equal(await pending.locator('.activity-meter, small').count(), 0);
             assert.equal(await page.locator('.time-status').innerText(), before);
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'activity');
-            assert.equal(await page.getByRole('button', { name: /^Finish · Looking around$/ }).count(), 0);
+            assert.equal(await page.getByRole('button', { name: /^Finish ·/ }).count(), 0);
             assert.equal(await page.locator('[data-context-action]:not([disabled])').count(), 0);
             await shot('05-paced-locality-search');
             await pending.waitFor({ state: 'detached', timeout: 15000 });
