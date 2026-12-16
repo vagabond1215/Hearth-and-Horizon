@@ -12,3 +12,6 @@ Recommend two modes, canonical start default and optional generated frontier arr
 
 ## G1 limitations
 Original seeded 96x96 coastal-upland fixture (10 m sampling, illustrative dimensions), analytic hills, graded river corridor, shore, moisture, slope, flood and conservative ordinary-building suitability. No hydraulic flow solver, groundwater, real cliff survey, cave/lake/ravine generation or actual settlement growth. Render terrain, elevation and suitability separately; contour segments are coarse sample-boundary approximations. No canonical new coast or river claims. Next G2: make terrain constraints profile-driven, validate hydrologic connectivity and build terrain-aware route/anchor selection. No maturity promotion.
+
+## G2a infrastructure pilot
+Six provisional anchors, five weighted routes on dry land, one explicit bridge across river/flood margins. Bridge selection requires far-bank connectivity to northern map edge (initial test seed 6 exposed this requirement). Quay is inland approach, not actual port. Terrain routing uses four-neighbor sample graph, elevation/slope/woodland cost; not smoothed physical roads or game time. G2b profile-driven hydrology/drainage and shoreline access remain next. No canon/runtime changes.

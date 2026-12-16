@@ -1,0 +1,1233 @@
+{
+  "version": 1,
+  "kind": "development-infrastructure-fixture",
+  "seed": 5905836,
+  "anchors": [
+    {
+      "id": "market",
+      "cell": 5428
+    },
+    {
+      "id": "foundry",
+      "cell": 5030
+    },
+    {
+      "id": "delvers",
+      "cell": 7414
+    },
+    {
+      "id": "quay-approach",
+      "cell": 5637
+    },
+    {
+      "id": "south-exit",
+      "cell": 9170
+    },
+    {
+      "id": "north-exit",
+      "cell": 45
+    }
+  ],
+  "bridges": [
+    {
+      "id": "bridge-01",
+      "from": 3243,
+      "to": 2187,
+      "cells": [
+        3147,
+        3051,
+        2955,
+        2859,
+        2763,
+        2667,
+        2571,
+        2475,
+        2379,
+        2283
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "id": "road-foundry",
+      "from": "market",
+      "to": "foundry",
+      "cost": 33.281,
+      "steps": [
+        {
+          "from": 5428,
+          "to": 5427,
+          "bridgeId": null
+        },
+        {
+          "from": 5427,
+          "to": 5426,
+          "bridgeId": null
+        },
+        {
+          "from": 5426,
+          "to": 5425,
+          "bridgeId": null
+        },
+        {
+          "from": 5425,
+          "to": 5424,
+          "bridgeId": null
+        },
+        {
+          "from": 5424,
+          "to": 5423,
+          "bridgeId": null
+        },
+        {
+          "from": 5423,
+          "to": 5422,
+          "bridgeId": null
+        },
+        {
+          "from": 5422,
+          "to": 5421,
+          "bridgeId": null
+        },
+        {
+          "from": 5421,
+          "to": 5420,
+          "bridgeId": null
+        },
+        {
+          "from": 5420,
+          "to": 5419,
+          "bridgeId": null
+        },
+        {
+          "from": 5419,
+          "to": 5323,
+          "bridgeId": null
+        },
+        {
+          "from": 5323,
+          "to": 5322,
+          "bridgeId": null
+        },
+        {
+          "from": 5322,
+          "to": 5226,
+          "bridgeId": null
+        },
+        {
+          "from": 5226,
+          "to": 5225,
+          "bridgeId": null
+        },
+        {
+          "from": 5225,
+          "to": 5129,
+          "bridgeId": null
+        },
+        {
+          "from": 5129,
+          "to": 5128,
+          "bridgeId": null
+        },
+        {
+          "from": 5128,
+          "to": 5032,
+          "bridgeId": null
+        },
+        {
+          "from": 5032,
+          "to": 5031,
+          "bridgeId": null
+        },
+        {
+          "from": 5031,
+          "to": 5030,
+          "bridgeId": null
+        }
+      ]
+    },
+    {
+      "id": "road-delvers",
+      "from": "market",
+      "to": "delvers",
+      "cost": 106.321,
+      "steps": [
+        {
+          "from": 5428,
+          "to": 5427,
+          "bridgeId": null
+        },
+        {
+          "from": 5427,
+          "to": 5426,
+          "bridgeId": null
+        },
+        {
+          "from": 5426,
+          "to": 5425,
+          "bridgeId": null
+        },
+        {
+          "from": 5425,
+          "to": 5424,
+          "bridgeId": null
+        },
+        {
+          "from": 5424,
+          "to": 5423,
+          "bridgeId": null
+        },
+        {
+          "from": 5423,
+          "to": 5422,
+          "bridgeId": null
+        },
+        {
+          "from": 5422,
+          "to": 5421,
+          "bridgeId": null
+        },
+        {
+          "from": 5421,
+          "to": 5420,
+          "bridgeId": null
+        },
+        {
+          "from": 5420,
+          "to": 5419,
+          "bridgeId": null
+        },
+        {
+          "from": 5419,
+          "to": 5418,
+          "bridgeId": null
+        },
+        {
+          "from": 5418,
+          "to": 5417,
+          "bridgeId": null
+        },
+        {
+          "from": 5417,
+          "to": 5416,
+          "bridgeId": null
+        },
+        {
+          "from": 5416,
+          "to": 5415,
+          "bridgeId": null
+        },
+        {
+          "from": 5415,
+          "to": 5414,
+          "bridgeId": null
+        },
+        {
+          "from": 5414,
+          "to": 5413,
+          "bridgeId": null
+        },
+        {
+          "from": 5413,
+          "to": 5412,
+          "bridgeId": null
+        },
+        {
+          "from": 5412,
+          "to": 5411,
+          "bridgeId": null
+        },
+        {
+          "from": 5411,
+          "to": 5410,
+          "bridgeId": null
+        },
+        {
+          "from": 5410,
+          "to": 5409,
+          "bridgeId": null
+        },
+        {
+          "from": 5409,
+          "to": 5408,
+          "bridgeId": null
+        },
+        {
+          "from": 5408,
+          "to": 5407,
+          "bridgeId": null
+        },
+        {
+          "from": 5407,
+          "to": 5406,
+          "bridgeId": null
+        },
+        {
+          "from": 5406,
+          "to": 5405,
+          "bridgeId": null
+        },
+        {
+          "from": 5405,
+          "to": 5404,
+          "bridgeId": null
+        },
+        {
+          "from": 5404,
+          "to": 5403,
+          "bridgeId": null
+        },
+        {
+          "from": 5403,
+          "to": 5402,
+          "bridgeId": null
+        },
+        {
+          "from": 5402,
+          "to": 5401,
+          "bridgeId": null
+        },
+        {
+          "from": 5401,
+          "to": 5400,
+          "bridgeId": null
+        },
+        {
+          "from": 5400,
+          "to": 5399,
+          "bridgeId": null
+        },
+        {
+          "from": 5399,
+          "to": 5398,
+          "bridgeId": null
+        },
+        {
+          "from": 5398,
+          "to": 5494,
+          "bridgeId": null
+        },
+        {
+          "from": 5494,
+          "to": 5590,
+          "bridgeId": null
+        },
+        {
+          "from": 5590,
+          "to": 5686,
+          "bridgeId": null
+        },
+        {
+          "from": 5686,
+          "to": 5782,
+          "bridgeId": null
+        },
+        {
+          "from": 5782,
+          "to": 5878,
+          "bridgeId": null
+        },
+        {
+          "from": 5878,
+          "to": 5974,
+          "bridgeId": null
+        },
+        {
+          "from": 5974,
+          "to": 6070,
+          "bridgeId": null
+        },
+        {
+          "from": 6070,
+          "to": 6166,
+          "bridgeId": null
+        },
+        {
+          "from": 6166,
+          "to": 6262,
+          "bridgeId": null
+        },
+        {
+          "from": 6262,
+          "to": 6358,
+          "bridgeId": null
+        },
+        {
+          "from": 6358,
+          "to": 6454,
+          "bridgeId": null
+        },
+        {
+          "from": 6454,
+          "to": 6550,
+          "bridgeId": null
+        },
+        {
+          "from": 6550,
+          "to": 6646,
+          "bridgeId": null
+        },
+        {
+          "from": 6646,
+          "to": 6742,
+          "bridgeId": null
+        },
+        {
+          "from": 6742,
+          "to": 6838,
+          "bridgeId": null
+        },
+        {
+          "from": 6838,
+          "to": 6934,
+          "bridgeId": null
+        },
+        {
+          "from": 6934,
+          "to": 7030,
+          "bridgeId": null
+        },
+        {
+          "from": 7030,
+          "to": 7126,
+          "bridgeId": null
+        },
+        {
+          "from": 7126,
+          "to": 7222,
+          "bridgeId": null
+        },
+        {
+          "from": 7222,
+          "to": 7318,
+          "bridgeId": null
+        },
+        {
+          "from": 7318,
+          "to": 7414,
+          "bridgeId": null
+        }
+      ]
+    },
+    {
+      "id": "road-quay-approach",
+      "from": "market",
+      "to": "quay-approach",
+      "cost": 36.134,
+      "steps": [
+        {
+          "from": 5428,
+          "to": 5429,
+          "bridgeId": null
+        },
+        {
+          "from": 5429,
+          "to": 5430,
+          "bridgeId": null
+        },
+        {
+          "from": 5430,
+          "to": 5431,
+          "bridgeId": null
+        },
+        {
+          "from": 5431,
+          "to": 5432,
+          "bridgeId": null
+        },
+        {
+          "from": 5432,
+          "to": 5433,
+          "bridgeId": null
+        },
+        {
+          "from": 5433,
+          "to": 5434,
+          "bridgeId": null
+        },
+        {
+          "from": 5434,
+          "to": 5435,
+          "bridgeId": null
+        },
+        {
+          "from": 5435,
+          "to": 5436,
+          "bridgeId": null
+        },
+        {
+          "from": 5436,
+          "to": 5437,
+          "bridgeId": null
+        },
+        {
+          "from": 5437,
+          "to": 5438,
+          "bridgeId": null
+        },
+        {
+          "from": 5438,
+          "to": 5439,
+          "bridgeId": null
+        },
+        {
+          "from": 5439,
+          "to": 5440,
+          "bridgeId": null
+        },
+        {
+          "from": 5440,
+          "to": 5441,
+          "bridgeId": null
+        },
+        {
+          "from": 5441,
+          "to": 5442,
+          "bridgeId": null
+        },
+        {
+          "from": 5442,
+          "to": 5443,
+          "bridgeId": null
+        },
+        {
+          "from": 5443,
+          "to": 5444,
+          "bridgeId": null
+        },
+        {
+          "from": 5444,
+          "to": 5540,
+          "bridgeId": null
+        },
+        {
+          "from": 5540,
+          "to": 5636,
+          "bridgeId": null
+        },
+        {
+          "from": 5636,
+          "to": 5637,
+          "bridgeId": null
+        }
+      ]
+    },
+    {
+      "id": "road-south-exit",
+      "from": "market",
+      "to": "south-exit",
+      "cost": 69.09,
+      "steps": [
+        {
+          "from": 5428,
+          "to": 5427,
+          "bridgeId": null
+        },
+        {
+          "from": 5427,
+          "to": 5523,
+          "bridgeId": null
+        },
+        {
+          "from": 5523,
+          "to": 5619,
+          "bridgeId": null
+        },
+        {
+          "from": 5619,
+          "to": 5715,
+          "bridgeId": null
+        },
+        {
+          "from": 5715,
+          "to": 5811,
+          "bridgeId": null
+        },
+        {
+          "from": 5811,
+          "to": 5907,
+          "bridgeId": null
+        },
+        {
+          "from": 5907,
+          "to": 6003,
+          "bridgeId": null
+        },
+        {
+          "from": 6003,
+          "to": 6099,
+          "bridgeId": null
+        },
+        {
+          "from": 6099,
+          "to": 6195,
+          "bridgeId": null
+        },
+        {
+          "from": 6195,
+          "to": 6291,
+          "bridgeId": null
+        },
+        {
+          "from": 6291,
+          "to": 6387,
+          "bridgeId": null
+        },
+        {
+          "from": 6387,
+          "to": 6483,
+          "bridgeId": null
+        },
+        {
+          "from": 6483,
+          "to": 6579,
+          "bridgeId": null
+        },
+        {
+          "from": 6579,
+          "to": 6675,
+          "bridgeId": null
+        },
+        {
+          "from": 6675,
+          "to": 6771,
+          "bridgeId": null
+        },
+        {
+          "from": 6771,
+          "to": 6867,
+          "bridgeId": null
+        },
+        {
+          "from": 6867,
+          "to": 6963,
+          "bridgeId": null
+        },
+        {
+          "from": 6963,
+          "to": 7059,
+          "bridgeId": null
+        },
+        {
+          "from": 7059,
+          "to": 7155,
+          "bridgeId": null
+        },
+        {
+          "from": 7155,
+          "to": 7251,
+          "bridgeId": null
+        },
+        {
+          "from": 7251,
+          "to": 7347,
+          "bridgeId": null
+        },
+        {
+          "from": 7347,
+          "to": 7443,
+          "bridgeId": null
+        },
+        {
+          "from": 7443,
+          "to": 7539,
+          "bridgeId": null
+        },
+        {
+          "from": 7539,
+          "to": 7635,
+          "bridgeId": null
+        },
+        {
+          "from": 7635,
+          "to": 7731,
+          "bridgeId": null
+        },
+        {
+          "from": 7731,
+          "to": 7827,
+          "bridgeId": null
+        },
+        {
+          "from": 7827,
+          "to": 7923,
+          "bridgeId": null
+        },
+        {
+          "from": 7923,
+          "to": 8019,
+          "bridgeId": null
+        },
+        {
+          "from": 8019,
+          "to": 8115,
+          "bridgeId": null
+        },
+        {
+          "from": 8115,
+          "to": 8211,
+          "bridgeId": null
+        },
+        {
+          "from": 8211,
+          "to": 8307,
+          "bridgeId": null
+        },
+        {
+          "from": 8307,
+          "to": 8403,
+          "bridgeId": null
+        },
+        {
+          "from": 8403,
+          "to": 8499,
+          "bridgeId": null
+        },
+        {
+          "from": 8499,
+          "to": 8595,
+          "bridgeId": null
+        },
+        {
+          "from": 8595,
+          "to": 8691,
+          "bridgeId": null
+        },
+        {
+          "from": 8691,
+          "to": 8690,
+          "bridgeId": null
+        },
+        {
+          "from": 8690,
+          "to": 8786,
+          "bridgeId": null
+        },
+        {
+          "from": 8786,
+          "to": 8882,
+          "bridgeId": null
+        },
+        {
+          "from": 8882,
+          "to": 8978,
+          "bridgeId": null
+        },
+        {
+          "from": 8978,
+          "to": 9074,
+          "bridgeId": null
+        },
+        {
+          "from": 9074,
+          "to": 9170,
+          "bridgeId": null
+        }
+      ]
+    },
+    {
+      "id": "road-north-exit",
+      "from": "market",
+      "to": "north-exit",
+      "cost": 194.929,
+      "steps": [
+        {
+          "from": 5428,
+          "to": 5332,
+          "bridgeId": null
+        },
+        {
+          "from": 5332,
+          "to": 5236,
+          "bridgeId": null
+        },
+        {
+          "from": 5236,
+          "to": 5140,
+          "bridgeId": null
+        },
+        {
+          "from": 5140,
+          "to": 5044,
+          "bridgeId": null
+        },
+        {
+          "from": 5044,
+          "to": 4948,
+          "bridgeId": null
+        },
+        {
+          "from": 4948,
+          "to": 4852,
+          "bridgeId": null
+        },
+        {
+          "from": 4852,
+          "to": 4756,
+          "bridgeId": null
+        },
+        {
+          "from": 4756,
+          "to": 4757,
+          "bridgeId": null
+        },
+        {
+          "from": 4757,
+          "to": 4661,
+          "bridgeId": null
+        },
+        {
+          "from": 4661,
+          "to": 4565,
+          "bridgeId": null
+        },
+        {
+          "from": 4565,
+          "to": 4566,
+          "bridgeId": null
+        },
+        {
+          "from": 4566,
+          "to": 4567,
+          "bridgeId": null
+        },
+        {
+          "from": 4567,
+          "to": 4471,
+          "bridgeId": null
+        },
+        {
+          "from": 4471,
+          "to": 4472,
+          "bridgeId": null
+        },
+        {
+          "from": 4472,
+          "to": 4376,
+          "bridgeId": null
+        },
+        {
+          "from": 4376,
+          "to": 4377,
+          "bridgeId": null
+        },
+        {
+          "from": 4377,
+          "to": 4378,
+          "bridgeId": null
+        },
+        {
+          "from": 4378,
+          "to": 4282,
+          "bridgeId": null
+        },
+        {
+          "from": 4282,
+          "to": 4283,
+          "bridgeId": null
+        },
+        {
+          "from": 4283,
+          "to": 4187,
+          "bridgeId": null
+        },
+        {
+          "from": 4187,
+          "to": 4188,
+          "bridgeId": null
+        },
+        {
+          "from": 4188,
+          "to": 4189,
+          "bridgeId": null
+        },
+        {
+          "from": 4189,
+          "to": 4093,
+          "bridgeId": null
+        },
+        {
+          "from": 4093,
+          "to": 4094,
+          "bridgeId": null
+        },
+        {
+          "from": 4094,
+          "to": 3998,
+          "bridgeId": null
+        },
+        {
+          "from": 3998,
+          "to": 3999,
+          "bridgeId": null
+        },
+        {
+          "from": 3999,
+          "to": 4000,
+          "bridgeId": null
+        },
+        {
+          "from": 4000,
+          "to": 3904,
+          "bridgeId": null
+        },
+        {
+          "from": 3904,
+          "to": 3905,
+          "bridgeId": null
+        },
+        {
+          "from": 3905,
+          "to": 3906,
+          "bridgeId": null
+        },
+        {
+          "from": 3906,
+          "to": 3907,
+          "bridgeId": null
+        },
+        {
+          "from": 3907,
+          "to": 3908,
+          "bridgeId": null
+        },
+        {
+          "from": 3908,
+          "to": 3909,
+          "bridgeId": null
+        },
+        {
+          "from": 3909,
+          "to": 3910,
+          "bridgeId": null
+        },
+        {
+          "from": 3910,
+          "to": 3911,
+          "bridgeId": null
+        },
+        {
+          "from": 3911,
+          "to": 3815,
+          "bridgeId": null
+        },
+        {
+          "from": 3815,
+          "to": 3816,
+          "bridgeId": null
+        },
+        {
+          "from": 3816,
+          "to": 3720,
+          "bridgeId": null
+        },
+        {
+          "from": 3720,
+          "to": 3624,
+          "bridgeId": null
+        },
+        {
+          "from": 3624,
+          "to": 3625,
+          "bridgeId": null
+        },
+        {
+          "from": 3625,
+          "to": 3626,
+          "bridgeId": null
+        },
+        {
+          "from": 3626,
+          "to": 3530,
+          "bridgeId": null
+        },
+        {
+          "from": 3530,
+          "to": 3531,
+          "bridgeId": null
+        },
+        {
+          "from": 3531,
+          "to": 3435,
+          "bridgeId": null
+        },
+        {
+          "from": 3435,
+          "to": 3339,
+          "bridgeId": null
+        },
+        {
+          "from": 3339,
+          "to": 3243,
+          "bridgeId": null
+        },
+        {
+          "from": 3243,
+          "to": 2187,
+          "bridgeId": "bridge-01"
+        },
+        {
+          "from": 2187,
+          "to": 2091,
+          "bridgeId": null
+        },
+        {
+          "from": 2091,
+          "to": 1995,
+          "bridgeId": null
+        },
+        {
+          "from": 1995,
+          "to": 1899,
+          "bridgeId": null
+        },
+        {
+          "from": 1899,
+          "to": 1803,
+          "bridgeId": null
+        },
+        {
+          "from": 1803,
+          "to": 1707,
+          "bridgeId": null
+        },
+        {
+          "from": 1707,
+          "to": 1611,
+          "bridgeId": null
+        },
+        {
+          "from": 1611,
+          "to": 1515,
+          "bridgeId": null
+        },
+        {
+          "from": 1515,
+          "to": 1419,
+          "bridgeId": null
+        },
+        {
+          "from": 1419,
+          "to": 1323,
+          "bridgeId": null
+        },
+        {
+          "from": 1323,
+          "to": 1227,
+          "bridgeId": null
+        },
+        {
+          "from": 1227,
+          "to": 1131,
+          "bridgeId": null
+        },
+        {
+          "from": 1131,
+          "to": 1035,
+          "bridgeId": null
+        },
+        {
+          "from": 1035,
+          "to": 939,
+          "bridgeId": null
+        },
+        {
+          "from": 939,
+          "to": 843,
+          "bridgeId": null
+        },
+        {
+          "from": 843,
+          "to": 747,
+          "bridgeId": null
+        },
+        {
+          "from": 747,
+          "to": 651,
+          "bridgeId": null
+        },
+        {
+          "from": 651,
+          "to": 555,
+          "bridgeId": null
+        },
+        {
+          "from": 555,
+          "to": 459,
+          "bridgeId": null
+        },
+        {
+          "from": 459,
+          "to": 363,
+          "bridgeId": null
+        },
+        {
+          "from": 363,
+          "to": 362,
+          "bridgeId": null
+        },
+        {
+          "from": 362,
+          "to": 361,
+          "bridgeId": null
+        },
+        {
+          "from": 361,
+          "to": 360,
+          "bridgeId": null
+        },
+        {
+          "from": 360,
+          "to": 359,
+          "bridgeId": null
+        },
+        {
+          "from": 359,
+          "to": 263,
+          "bridgeId": null
+        },
+        {
+          "from": 263,
+          "to": 167,
+          "bridgeId": null
+        },
+        {
+          "from": 167,
+          "to": 71,
+          "bridgeId": null
+        },
+        {
+          "from": 71,
+          "to": 70,
+          "bridgeId": null
+        },
+        {
+          "from": 70,
+          "to": 69,
+          "bridgeId": null
+        },
+        {
+          "from": 69,
+          "to": 68,
+          "bridgeId": null
+        },
+        {
+          "from": 68,
+          "to": 67,
+          "bridgeId": null
+        },
+        {
+          "from": 67,
+          "to": 66,
+          "bridgeId": null
+        },
+        {
+          "from": 66,
+          "to": 65,
+          "bridgeId": null
+        },
+        {
+          "from": 65,
+          "to": 64,
+          "bridgeId": null
+        },
+        {
+          "from": 64,
+          "to": 63,
+          "bridgeId": null
+        },
+        {
+          "from": 63,
+          "to": 62,
+          "bridgeId": null
+        },
+        {
+          "from": 62,
+          "to": 61,
+          "bridgeId": null
+        },
+        {
+          "from": 61,
+          "to": 60,
+          "bridgeId": null
+        },
+        {
+          "from": 60,
+          "to": 59,
+          "bridgeId": null
+        },
+        {
+          "from": 59,
+          "to": 58,
+          "bridgeId": null
+        },
+        {
+          "from": 58,
+          "to": 57,
+          "bridgeId": null
+        },
+        {
+          "from": 57,
+          "to": 56,
+          "bridgeId": null
+        },
+        {
+          "from": 56,
+          "to": 55,
+          "bridgeId": null
+        },
+        {
+          "from": 55,
+          "to": 54,
+          "bridgeId": null
+        },
+        {
+          "from": 54,
+          "to": 53,
+          "bridgeId": null
+        },
+        {
+          "from": 53,
+          "to": 52,
+          "bridgeId": null
+        },
+        {
+          "from": 52,
+          "to": 51,
+          "bridgeId": null
+        },
+        {
+          "from": 51,
+          "to": 50,
+          "bridgeId": null
+        },
+        {
+          "from": 50,
+          "to": 49,
+          "bridgeId": null
+        },
+        {
+          "from": 49,
+          "to": 48,
+          "bridgeId": null
+        },
+        {
+          "from": 48,
+          "to": 47,
+          "bridgeId": null
+        },
+        {
+          "from": 47,
+          "to": 46,
+          "bridgeId": null
+        },
+        {
+          "from": 46,
+          "to": 45,
+          "bridgeId": null
+        }
+      ]
+    }
+  ],
+  "terrainRef": "brasshaven-terrain.json"
+}

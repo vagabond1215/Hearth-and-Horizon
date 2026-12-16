@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G2a infrastructure pilot based on b814ed3: Check 49889834954, R1 49889834985, Pages 49889832558 PASS; R2 49889834900 running at inspection. Six provisional anchors, five weighted routes, explicit bridge with far-bank exit connectivity. Initial seed 6 disconnected approach fixed by selecting only north-edge-connected bridge landings. Reference plus 30 seeds and deterministic repeat exercised in connector JS; Node test authored, not locally run. SVG/JSON generated. G2b hydrology/profile and shoreline access pending; no canon/runtime/save change.
+
 G1 geography-first pilot based on ded5bf4: Check 49888287464, R1 49888287519, Pages 49888285956 PASS; R2 49888287257 running at inspection. User selected geography/topography before settlement growth, asked about player-generated starting city. Recorded design and recommended optional isolated generated frontier world vs default canonical arrival, not implemented/approved. Added deterministic 96x96 terrain fixture, elevation, provisional graded river/coast, slope/moisture/flood and conservative suitability, 3 SVG views. Seed 5905836 plus 30 additional seeds validated in connector JS and repeat determinism; Node suite authored not locally run. No real drainage solver, route/growth, canonical geography, runtime or save changes. See GEOGRAPHY_AND_STARTING_WORLD_PLAN.md.
 
 L1b original detailed generation based on bb64427: Check 49887076704, R1 49887076880, Pages 49887073577 PASS; R2 49887076969 running at inspection. Original implementation, Watabou reference only. Initial convex-only attempt rejected concave sector, resolved with ear clipping. Generated 698 footprints, 31 blocks, 78 open spaces; seed 5905836 plus 30 further seeds and repeat determinism validated in connector JS. Node tests authored, not locally executed. Within-block overlap and containment validated; global district geometry and explicit street/portal topology remain next. No canonical POI assignments, runtime or save changes.
@@ -104,6 +106,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+G2b profile-driven hydrology/drainage and explicit shoreline access; retain validated route constraints. Then G3 sparse corridor growth. No generated-world runtime yet.
 
 G2 terrain constraints and anchor/route pilot: profile-driven terrain, explicit hydrology connectivity and suitable settlement anchors/roads, no urban fill until route constraints validated. Generated starter mode remains design proposal, not runtime assignment.
 
