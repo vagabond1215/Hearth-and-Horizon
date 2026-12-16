@@ -32,7 +32,7 @@ import { trainCapabilityAtPoi } from '../systems/trainingServiceEngine.js';
 import {
     enterLocalityPoi,
     startPacedLocalitySearch,
-    completePacedLocalitySearch,
+    advancePacedLocalityCheckpoint,
     getPendingLocalitySearch,
     getLocalitySearchProgress,
     leaveLocalityPoi,
@@ -491,8 +491,8 @@ export function createDomApp({ host }) {
         if (uiState.screen === 'game' && getPendingLocalitySearch(state)) {
             const nowMs = Date.now();
             const progress = getLocalitySearchProgress(state, nowMs);
-            if (progress.remainingMs === 0 && !uiState.modal) {
-                const result = completePacedLocalitySearch(state, nowMs);
+            if (progress.checkpointDue && !uiState.modal) {
+                const result = advancePacedLocalityCheckpoint(state, nowMs);
                 if (result) recordGameplayFeedback(result);
                 render();
             } else if (!uiState.modal) {

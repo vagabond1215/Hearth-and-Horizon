@@ -11,7 +11,7 @@ import {
     recordPoiExposure, recordPoiInteraction, recordConnectorExposure,
     getPoiKnowledge, getConnectorKnowledge, validateLocalKnowledgeState,
 } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi, startPacedLocalitySearch, completePacedLocalitySearch, getLocalitySearchProgress, getPendingLocalitySearch } from '../js/text/systems/localityEngine.js';
+import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi, startPacedLocalitySearch, advancePacedLocalityCheckpoint, completePacedLocalitySearch, getLocalitySearchProgress, getPendingLocalitySearch } from '../js/text/systems/localityEngine.js';
 import { SECONDS_PER_DAY } from '../js/text/systems/worldTimeEngine.js';
 import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/text/save.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
@@ -169,10 +169,10 @@ test('paced exploration has no early discovery, blocks repeated actions and reso
     assert.ok(duration >= 60 && duration <= 180);
     assert.equal(getLocalitySearchProgress(state, 6000).progress, 0.5);
     assert.equal(getLocalitySearchProgress(state, 0).displayProgress, 0);
-    assert.equal(getLocalitySearchProgress(state, 6000).estimatedElapsedSeconds, duration / 2);
-    assert.equal(getLocalitySearchProgress(state, 6000).displayProgress, .5);
-    assert.equal(getLocalitySearchProgress(state, 11000).displayProgress, .99);
-    assert.equal(getLocalitySearchProgress(state, 15000).displayProgress, .99);
+    assert.ok(getLocalitySearchProgress(state, 6000).estimatedElapsedSeconds <= duration / 2);
+    assert.ok(getLocalitySearchProgress(state, 6000).displayProgress <= .5);
+    assert.ok(getLocalitySearchProgress(state, 11000).displayProgress < 1);
+    assert.equal(getLocalitySearchProgress(state, 15000).displayProgress, getLocalitySearchProgress(state, 11000).displayProgress);
     assert.equal(state.worldTime.totalSeconds, 100);
     assert.equal(startPacedLocalitySearch(state, 'look', { nowMs: 6000 }).code, 'locality.search-active');
     assert.equal(exploreLocality(state).ok, false);
@@ -204,7 +204,7 @@ test('pending search survives an actual save and cannot reveal a result early af
         assert.equal(getPendingLocalitySearch(state).id,id);
         assert.equal(getPendingLocalitySearch(state).durationSeconds,duration);
         assert.equal(getPendingLocalitySearch(state).label,label);
-        assert.equal(getLocalitySearchProgress(state,3500).estimatedElapsedSeconds,duration / 2);
+        assert.ok(getLocalitySearchProgress(state,3500).estimatedElapsedSeconds <= duration / 2);
         assert.equal(completePacedLocalitySearch(state,5999).code,'locality.search-not-ready');
         assert.equal(state.worldTime.totalSeconds,100);
         assert.equal(completePacedLocalitySearch(state,6000).ok,true);
@@ -242,4 +242,24 @@ test('locality duration and prose variation are selected once with independent i
     assert.notEqual(getPendingLocalitySearch(first).label, getPendingLocalitySearch(second).label);
     assert.equal(first.localKnowledge.explorationSequence, 0);
     assert.equal(second.localKnowledge.explorationSequence, 0);
+});
+
+test('locality checkpoint advances actual time once, preserves discovery, and resumes from serialized cursor', () => {
+    const state = createNewGameState({ startWorldTimeSeconds: 100 });
+    assert.equal(startPacedLocalitySearch(state, 'explore', { nowMs: 1000, durationRng: () => 0 }).ok, true);
+    const task = getPendingLocalitySearch(state);
+    const first = task.data.checkpointPlan.checkpoints[0];
+    const due = 1000 + Math.ceil(10000 * first.offsetSeconds / task.durationSeconds);
+    const knowledge = structuredClone(state.localKnowledge);
+    assert.equal(advancePacedLocalityCheckpoint(state, due - 1), null);
+    assert.equal(advancePacedLocalityCheckpoint(state, due).code, 'locality.checkpoint');
+    assert.equal(state.worldTime.totalSeconds, 100 + first.offsetSeconds);
+    assert.deepEqual(state.localKnowledge, knowledge);
+    const restored = JSON.parse(JSON.stringify(state));
+    assert.equal(getPendingLocalitySearch(restored).data.checkpointCursor, 1);
+    assert.equal(advancePacedLocalityCheckpoint(restored, due), null);
+    assert.equal(completePacedLocalitySearch(restored, 11000).ok, true);
+    assert.equal(restored.worldTime.totalSeconds, 100 + task.durationSeconds);
+    assert.equal(restored.localKnowledge.explorationSequence, 1);
+    assert.equal(getPendingLocalitySearch(restored), null);
 });

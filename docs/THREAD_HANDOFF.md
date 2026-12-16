@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+B2 incremental locality execution successor based on 62c37fb: exact Check 49721991191, R1 49721991093, Pages 49721988831 PASS; R2 49721991187 in progress. New tasks carry validated versioned checkpoint plan and scalar cursor in existing extensible task.data; existing pending tasks without either field retain original single boundary (no reroll). Existing app interval advances one due boundary via canonical interrupt engine, ambient checkpoint commits time and event only; final discovery once. No new clock or task owner; no schema-number bump for optional compatible data extension. Generic intermediate prose provisional; B3 context catalog deferred. Tests authored; exact successor CI pending, no local execution.
+
 B1 pure checkpoint planner successor based on verified 405eab1: exact Check 49718452092, R1 49718452068, R2 49718451968, Pages 49718449363 all PASS. A0 original R2 49718152806 cancelled; successor exact R2 supersedes it. New planner produces immutable JSON-safe plans from caller-supplied duration/seed, deterministic independent count/offset streams, strict integer boundaries and final domain-resolution family, no outcomes or runtime callers. Focused tests authored; successor CI pending. No save schema, clock, task owner, gameplay or UI changes.
 
 A1 cosmetic qualitative radial progress successor based on 7b80ddf: exact Check 49718152735, R1 49718152605, Pages 49718150624 PASS; R2 49718152806 still running at inspection (not accepted). Proceeded with isolated presentation only, no gameplay timing/selection change. Existing fixed wall pacing drives estimate of elapsed selected fictional duration; capped at 99% while pending, no numerical display, existing interval updates SVG without DOM replacement. Existing modal completion gate preserved; visual updates skipped while modal open, no new pause-time accounting. Focused tests authored; successor CI/desktop visual review pending.
@@ -86,6 +88,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify B2 exact Check/R1/R2, actual checkpoint clock and save/reopen, interrupt conservation, ordinary discovery and downstream manufacturing. Repair verified regressions before B3 authored context/narrative projection. Do not add interactive events or tactics yet.
 
 Verify B1 exact Check/R1/R2. Next B2 is incremental locality checkpoint execution using existing timed-task and interrupt owners; inspect persistence/version contract and exactly-once receipts before integrating. Do not implement tactics or consequential events in that unit.
 

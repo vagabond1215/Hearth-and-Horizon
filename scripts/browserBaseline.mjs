@@ -235,7 +235,7 @@ try {
                 return ring && Number(ring.getAttribute('stroke-dashoffset')) < initial;
             }, initialOffset, { timeout: 3000 });
             assert.ok(Number(await arc.getAttribute('stroke-dashoffset')) >= 1);
-            assert.equal(await page.locator('.time-status').innerText(), before);
+            // Intermediate boundaries may now advance fictional time; discovery remains pending.
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'activity');
             assert.equal(await page.getByRole('button', { name: /^Finish ·/ }).count(), 0);
             assert.equal(await page.locator('[data-context-action]:not([disabled])').count(), 0);

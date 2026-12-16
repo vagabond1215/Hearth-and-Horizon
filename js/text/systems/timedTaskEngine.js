@@ -1,6 +1,7 @@
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
+import { validateActivityCheckpointPlan, LOCALITY_CHECKPOINT_POLICIES } from './activityCheckpointPlanner.js';
 import { LOCALITY_DURATION_BOUNDS } from './localityNarrative.js';
 
 export const TIMED_TASK_STATE_VERSION = 1;
@@ -204,6 +205,22 @@ export function validateTimedTaskState(tasks) {
                 (data.targetPoiId && data.targetConnectionId) ||
                 (look && (data.targetPoiId || data.targetConnectionId))) {
                 issues.push(`${prefix} has invalid locality search data.`);
+            }
+            // Optional extension of existing task.data; pre-checkpoint pending tasks
+            // remain single-boundary tasks. Both fields must exist together.
+            if (data?.checkpointPlan !== undefined || data?.checkpointCursor !== undefined) {
+                const plan = data.checkpointPlan;
+                const kind = look ? 'observe' : data.targetPoiId || data.targetConnectionId ? 'retrace' : 'wander';
+                const policy = LOCALITY_CHECKPOINT_POLICIES[kind];
+                const count = plan?.checkpoints?.length;
+                if (validateActivityCheckpointPlan(plan).length || plan?.activityKind !== kind
+                    || plan?.sequenceId !== 'locality-' + Number.parseInt(task.id.slice(5), 10)
+                    || plan?.durationSeconds !== task.durationSeconds
+                    || count < Math.min(policy.minimum, task.durationSeconds) || count > policy.maximum
+                    || !Number.isSafeInteger(data.checkpointCursor) || data.checkpointCursor < 0 || data.checkpointCursor >= count
+                    || plan.checkpoints.some(entry => entry.eventFamily !== (entry.kind === 'final' ? 'locality-resolution' : 'ambient'))) {
+                    issues.push(`${prefix} has invalid locality checkpoint data.`);
+                }
             }
         }
     }

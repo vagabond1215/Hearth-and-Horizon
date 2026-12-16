@@ -1,5 +1,6 @@
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/pointsOfInterest.js';
+import { createLocalityCheckpointPlan } from './activityCheckpointPlanner.js';
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { isSettlementLocality } from './localityClassificationEngine.js';
@@ -308,9 +309,12 @@ export function getLocalitySearchProgress(state, nowMs) {
     const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - nowMs));
     const progress = 1 - remainingMs / total;
     // Presentation estimate only; fictional time is committed by the task owner.
-    const estimatedElapsedSeconds = task.durationSeconds * progress;
+    const committedSeconds = task.data.checkpointCursor ? task.data.checkpointPlan.checkpoints[task.data.checkpointCursor - 1].offsetSeconds : 0;
+    const next = task.data.checkpointPlan?.checkpoints[task.data.checkpointCursor];
+    const estimatedElapsedSeconds = Math.max(committedSeconds, Math.min(next?.offsetSeconds ?? task.durationSeconds, task.durationSeconds * progress));
     return { taskId: task.id, label: task.label, remainingMs, progress,
         durationSeconds: task.durationSeconds, estimatedElapsedSeconds,
+        checkpointDue: next ? nowMs >= checkpointReadyAt(task, next) : remainingMs === 0,
         displayProgress: Math.min(.99, estimatedElapsedSeconds / task.durationSeconds) };
 }
 
@@ -337,16 +341,27 @@ export function startPacedLocalitySearch(state, mode, options = {}) {
     const durationSeconds = localitySearchDuration(mode, resolveExplorationRoll(state, sequence + '|duration|' + mode, options.durationRng));
     const label = localitySearchProse(mode, current, poi ? getPlayerFacingPoiName(state, poi) : crossing?.destination.name,
         resolveExplorationRoll(state, sequence + '|prose|' + mode, options.proseRng));
+    const activityKind = mode === 'look' ? 'observe' : targetPoiId || targetConnectionId ? 'retrace' : 'wander';
+    const sequenceId = 'locality-' + (state.tasks?.nextSequence ?? 1);
+    const checkpointPlan = createLocalityCheckpointPlan({ sequenceId, activityKind, durationSeconds,
+        seed: JSON.stringify([current.id, ensureWorldTimeState(state).totalSeconds, sequence, sequenceId]) });
     const result = startTimedTask(state, { kind: SEARCH_KIND, channel: 'locality:character', label, durationSeconds,
-        data: { mode, placeId: current.id, targetPoiId, targetConnectionId, startedAtMs: nowMs, readyAtMs: nowMs + LOCALITY_SEARCH_PACING_MS[mode] } });
+        data: { mode, placeId: current.id, targetPoiId, targetConnectionId, startedAtMs: nowMs, readyAtMs: nowMs + LOCALITY_SEARCH_PACING_MS[mode], checkpointPlan, checkpointCursor: 0 } });
     if (!result.ok) return result;
     return ok('locality.search-started', label, { taskId: result.data.task.id });
 }
 
-export function completePacedLocalitySearch(state, nowMs) {
+function checkpointReadyAt(task, checkpoint) {
+    return task.data.startedAtMs + Math.ceil((task.data.readyAtMs - task.data.startedAtMs) * checkpoint.offsetSeconds / task.durationSeconds);
+}
+
+// One due boundary per app tick. Existing pending searches without a plan retain
+// their original single final boundary; no reconstruction or reroll on load.
+export function advancePacedLocalityCheckpoint(state, nowMs) {
     const task = getPendingLocalitySearch(state);
     if (!task) return null;
-    if (!Number.isSafeInteger(nowMs) || nowMs < task.data.readyAtMs) return fail('locality.search-not-ready', 'You are still searching.');
+    const checkpoint = task.data.checkpointPlan?.checkpoints[task.data.checkpointCursor];
+    if (!Number.isSafeInteger(nowMs) || nowMs < (checkpoint ? checkpointReadyAt(task, checkpoint) : task.data.readyAtMs)) return null;
     const live = findTimedTask(state, task.id);
     const abandon = () => {
         if (live.status === 'active') cancelTimedTask(state, live.id);
@@ -357,19 +372,50 @@ export function completePacedLocalitySearch(state, nowMs) {
         return fail('locality.search-interrupted', 'Your search is interrupted.');
     }
     const beforeWorldSeconds = task.startedAtWorldSeconds;
-    const remaining = Math.max(0, task.completesAtWorldSeconds - ensureWorldTimeState(state).totalSeconds);
+    const final = !checkpoint || checkpoint.kind === 'final';
+    const boundary = beforeWorldSeconds + (checkpoint?.offsetSeconds ?? task.durationSeconds);
+    const now = ensureWorldTimeState(state).totalSeconds;
+    if (!final && (live.status !== 'active' || now > boundary)) {
+        abandon();
+        return fail('locality.search-interrupted', 'Your search is interrupted.');
+    }
+    const remaining = Math.max(0, boundary - now);
     if (live.status === 'active') {
         const advance = advanceSimulationUntilInterrupt(state, remaining, { worldTimeOptions: { source: 'localityEngine' } });
-        if (!advance.ok || live.status !== 'completed' || (advance.data?.interrupted && advance.data.interrupt?.data?.taskId !== task.id)) {
+        if (!advance.ok || (final ? live.status !== 'completed' : live.status !== 'active') || (advance.data?.interrupted && (!final || advance.data.interrupt?.data?.taskId !== task.id))) {
             abandon();
             return fail('locality.search-interrupted', 'Something interrupts your search.', { secondsAdvanced: advance.data?.secondsAdvanced ?? 0 });
         }
+    }
+    if (!final) {
+        // Cursor is the durable receipt for an ambient, consequence-free boundary.
+        // Event data is scalar: never share the mutable cursor with task history.
+        live.data.checkpointCursor += 1;
+        const event = emitSemanticEvent(state, 'locality.checkpoint', {
+            taskId: task.id, checkpointId: checkpoint.id, offsetSeconds: checkpoint.offsetSeconds,
+            placeId: task.data.placeId, eventFamily: checkpoint.eventFamily,
+        }, { source: 'localityEngine' });
+        return ok('locality.checkpoint', 'You take a little more time to acquaint yourself with your surroundings.', { eventId: event.id, checkpointId: checkpoint.id });
     }
     releaseTimedTask(state, live.id);
     const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId, durationSeconds: task.durationSeconds };
     const elapsed = { beforeWorldSeconds };
     const result = task.data.mode === 'look' ? resolveLocalityLook(state, options, elapsed) : resolveLocalityExplore(state, options, elapsed);
     return result.ok ? { ...result, message: describeLocalityElapsed(task.durationSeconds) + ' ' + result.message } : result;
+}
+
+// Completion compatibility entry point for domain callers: never resolves early.
+// Drain only the bounded due plan, not an unbounded simulation loop.
+export function completePacedLocalitySearch(state, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    if (!task) return null;
+    if (!Number.isSafeInteger(nowMs) || nowMs < task.data.readyAtMs) return fail('locality.search-not-ready', 'You are still searching.');
+    const count = task.data.checkpointPlan?.checkpoints.length ?? 1;
+    for (let i = 0; i < count; i++) {
+        const result = advancePacedLocalityCheckpoint(state, nowMs);
+        if (!result || result.code !== 'locality.checkpoint') return result;
+    }
+    return fail('locality.search-interrupted', 'Your search could not be completed.');
 }
 
 export function visitLocalityPoi(state, poiId) {
