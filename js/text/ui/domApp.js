@@ -1,4 +1,5 @@
 import { getPlace } from '../data/places.js';
+import { getRetainedLocalityCheckpointLines } from '../systems/activityCheckpointCatalog.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
 import { createCommandRouter } from '../commandRouter.js';
 import { createInitialState, replaceState } from '../gameState.js';
@@ -95,11 +96,12 @@ export function createDomApp({ host }) {
     const state = loadedState ?? createInitialState();
     let session = loadAccountSession();
     const hasPlayableCharacter = Boolean(session.loggedIn && session.characterCount > 0 && loadedState);
+    const restoredSearch = hasPlayableCharacter ? getPendingLocalitySearch(state) : null;
     const uiState = createUiState({
         screen: hasPlayableCharacter ? 'game' : 'menu',
         activeView: 'scene',
         activeFeedback: '',
-        outputLines: ['Hearth & Horizon interface initialized.'],
+        outputLines: restoredSearch ? [restoredSearch.label, ...getRetainedLocalityCheckpointLines(state, restoredSearch.id)] : ['Hearth & Horizon interface initialized.'],
         selectedAccountId: session.accounts?.[0]?.id ?? null,
     });
 

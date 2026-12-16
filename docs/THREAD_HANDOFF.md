@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+B3 contextual ambient checkpoint successor based on 41c2ed3: exact Check 49723514588, R1 49723514558, Pages 49723512573 PASS; R2 49723514729 still running at inspection. Added 12 authored observation families, 25 variants across 11 established places plus generic fallback; deterministic context-filtered selection at committed boundary, avoids adjacent repeat family, stores actual prose and observation ID in existing semantic event. Reopening active task restores start and retained checkpoint prose once in live output; Journal excludes routine events, no second history. No discovery/physical movement/rewards/interaction changes. B3 full durable cross-activity narrative and arrival dedup deferred; exact successor CI and desktop review pending.
+
 B2 incremental locality execution successor based on 62c37fb: exact Check 49721991191, R1 49721991093, Pages 49721988831 PASS; R2 49721991187 in progress. New tasks carry validated versioned checkpoint plan and scalar cursor in existing extensible task.data; existing pending tasks without either field retain original single boundary (no reroll). Existing app interval advances one due boundary via canonical interrupt engine, ambient checkpoint commits time and event only; final discovery once. No new clock or task owner; no schema-number bump for optional compatible data extension. Generic intermediate prose provisional; B3 context catalog deferred. Tests authored; exact successor CI pending, no local execution.
 
 B1 pure checkpoint planner successor based on verified 405eab1: exact Check 49718452092, R1 49718452068, R2 49718451968, Pages 49718449363 all PASS. A0 original R2 49718152806 cancelled; successor exact R2 supersedes it. New planner produces immutable JSON-safe plans from caller-supplied duration/seed, deterministic independent count/offset streams, strict integer boundaries and final domain-resolution family, no outcomes or runtime callers. Focused tests authored; successor CI pending. No save schema, clock, task owner, gameplay or UI changes.
@@ -88,6 +90,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify B3 exact Check/R1/R2 and context/narrative restore tests. Reconcile B2 R2 if not superseded. Then C1 benign interactive decision checkpoint design/implementation using canonical locality intent and persisted token; no theft/combat tactics yet. Full cross-activity narrative history remains separate.
 
 Verify B2 exact Check/R1/R2, actual checkpoint clock and save/reopen, interrupt conservation, ordinary discovery and downstream manufacturing. Repair verified regressions before B3 authored context/narrative projection. Do not add interactive events or tactics yet.
 

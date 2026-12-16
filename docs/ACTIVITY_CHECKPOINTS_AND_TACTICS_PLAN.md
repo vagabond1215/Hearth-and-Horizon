@@ -1,6 +1,6 @@
 # Activity checkpoints, tactics and character-directed execution
 
-Status: staged design; A0/A1 verified on 405eab1, B1 pure planner Check/R1/Pages passed; B2 incremental locality execution authored, exact successor validation pending. B3+ not implemented. 2026-12-15.
+Status: staged design; A0/A1 verified on 405eab1, B1 pure planner Check/R1/Pages passed; B2 incremental locality execution Check/R1/Pages PASS, R2 pending at inspection. B3 contextual ambient events authored, exact successor validation pending. C1+ not implemented. 2026-12-15.
 Baseline: main 827ee3a; Product 0.1.4-prealpha / Account 5 / State 23 / Data 96 / Benchmark 3. First Playable not accepted.
 
 ## 1. Purpose and boundaries

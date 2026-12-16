@@ -1,5 +1,6 @@
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/pointsOfInterest.js';
+import { selectLocalityCheckpointEvent } from './activityCheckpointCatalog.js';
 import { createLocalityCheckpointPlan } from './activityCheckpointPlanner.js';
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
@@ -390,12 +391,20 @@ export function advancePacedLocalityCheckpoint(state, nowMs) {
     if (!final) {
         // Cursor is the durable receipt for an ambient, consequence-free boundary.
         // Event data is scalar: never share the mutable cursor with task history.
+        const previous = (state.events?.records ?? []).findLast(event =>
+            event.type === 'locality.checkpoint' && event.data?.taskId === task.id);
+        const observation = selectLocalityCheckpointEvent({
+            placeId: task.data.placeId, activityKind: task.data.checkpointPlan.activityKind,
+            seed: task.data.checkpointPlan.seed, index: task.data.checkpointCursor,
+            previousEventId: previous?.data?.observationId, previousText: previous?.data?.text,
+        });
         live.data.checkpointCursor += 1;
         const event = emitSemanticEvent(state, 'locality.checkpoint', {
             taskId: task.id, checkpointId: checkpoint.id, offsetSeconds: checkpoint.offsetSeconds,
             placeId: task.data.placeId, eventFamily: checkpoint.eventFamily,
+            observationId: observation.eventId, text: observation.text,
         }, { source: 'localityEngine' });
-        return ok('locality.checkpoint', 'You take a little more time to acquaint yourself with your surroundings.', { eventId: event.id, checkpointId: checkpoint.id });
+        return ok('locality.checkpoint', observation.text, { eventId: event.id, checkpointId: checkpoint.id });
     }
     releaseTimedTask(state, live.id);
     const options = { targetPoiId: task.data.targetPoiId, targetConnectionId: task.data.targetConnectionId, durationSeconds: task.durationSeconds };

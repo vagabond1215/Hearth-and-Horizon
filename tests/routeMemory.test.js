@@ -252,7 +252,11 @@ test('locality checkpoint advances actual time once, preserves discovery, and re
     const due = 1000 + Math.ceil(10000 * first.offsetSeconds / task.durationSeconds);
     const knowledge = structuredClone(state.localKnowledge);
     assert.equal(advancePacedLocalityCheckpoint(state, due - 1), null);
-    assert.equal(advancePacedLocalityCheckpoint(state, due).code, 'locality.checkpoint');
+    const checkpointResult = advancePacedLocalityCheckpoint(state, due);
+    assert.equal(checkpointResult.code, 'locality.checkpoint');
+    const checkpointEvent = state.events.records.find(event => event.id === checkpointResult.data.eventId);
+    assert.equal(checkpointEvent.data.text, checkpointResult.message);
+    assert.match(checkpointEvent.data.observationId, /^ambient\./);
     assert.equal(state.worldTime.totalSeconds, 100 + first.offsetSeconds);
     assert.deepEqual(state.localKnowledge, knowledge);
     const restored = JSON.parse(JSON.stringify(state));
