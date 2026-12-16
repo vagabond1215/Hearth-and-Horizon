@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+Design-only activity checkpoints and tactics plan added, based on main 827ee3a. Exact Check 49712194490, R1 49712194447, Pages 49712192316 PASS; R2 49712194477 FAIL (DEV1 assisted manufacturing missing/ambiguous Accept · Grip for the Resin Crews card; Barkboar loss also logged as historical diagnostic). Cause not established. No runtime changes.
+
 Observe/Wander narrative action pass based on `06e1121`; exact parent Check 49710265330, R1 49710265376 and Pages 49710264047 PASS; R2 49710265372 in progress at inspection. Successor CI pending.
 
 Desktop three-column Area pass based on `5a6cdb5`; exact parent R1/R2/Pages passed, Check failed one obsolete wilderness map heading/count assertion (corrected here). Successor CI and visual review pending.
@@ -26,6 +28,8 @@ Benchmark:     3
 First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
+
+User-directed [activity checkpoints and tactics implementation plan](ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md): narrative sequences, qualitative progress, assisted/manual/automated modes, prioritized Gambit-inspired rules using existing domain engines. E0 only. Next A0 diagnose exact R2 assisted manufacturing failure; A1 qualitative progress after disposition. No phase promotion.
 
 Observe/Wander replaces Look Around/Explore labels, not underlying discovery semantics. Locality search prose selected once from generic and authored place-context variants; no hidden identities or fabricated encounters. Hide real-time progress/countdown, retain internal 5/10s pacing and interrupt owner. Fictional Observe 60±30s, Wander 120±60s, including retrace; persisted task duration and prose stable across reload, elapsed approximate prose after successful resolution. Existing 30/120s pending tasks accepted; no schema shape change. Other activity types and header/timepiece work deferred. Exact duration changes may alter deterministic discovery outcomes through world clock; browser journeys require retest.
 
@@ -76,6 +80,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+A0 in ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md: inspect DEV1 failure trace and actual eligibility, fix only verified related regression or record explicit disposition. Then A1 on a subsequent bounded instruction. No new runtime work in design-only pass.
 
 Verify Observe/Wander exact-head Check/R1/R2, including variable-duration save/reopen, interruption, and no visible countdown. Inspect desktop activity presentation. Expand authored contextual variants and other activity timing only after this locality pass is verified.
 

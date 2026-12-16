@@ -10,6 +10,10 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 [Trade, workshop and construction architecture](TRADE_AND_WORKSHOP_ARCHITECTURE.md) records the user-approved trade/branch/focus model, independent facility capability and grade, and Builder development/project role. It is the forward design authority for this subsystem; its staged implementation is governed by the execution pipeline and maturity gates. Existing runtime mechanics are not represented as already implementing that design.
 
+## Activity execution and tactics
+
+[Activity checkpoints, tactics and character-directed execution](ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md) defines the proposed sequence/decision architecture: manual and character-directed decisions share canonical domain resolution, perception limits and fictional time. Staged E0 design, not an implemented capability; execution pipeline and handoff govern selected work.
+
 ## Product identity
 
 The player develops one continuous person and one persistent life across a connected fantasy world.
