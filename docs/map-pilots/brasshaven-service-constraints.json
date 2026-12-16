@@ -1,0 +1,87 @@
+{
+  "sourceCommit": "432ce38c99ac22fd38ae8a72566497e45e06d6f1",
+  "kind": "development-service-constraint-snapshot",
+  "shops": [
+    {
+      "poiId": "poi-bastok-markets-brunhilde",
+      "name": "Market Ring Armorer"
+    },
+    {
+      "poiId": "poi-bastok-markets-ciqala",
+      "name": "Market Ring Toolworks"
+    },
+    {
+      "poiId": "poi-bastok-markets-carmelide",
+      "name": "Market Ring General Goods"
+    },
+    {
+      "poiId": "poi-port-bastok-shops",
+      "name": "Iron Quay Chandlery"
+    }
+  ],
+  "facilities": [
+    {
+      "poiId": "poi-bastok-markets-reinberta",
+      "id": "facility-market-ring-fine-metal",
+      "name": "Market Ring Fine-Metal Studio",
+      "grade": 4
+    },
+    {
+      "poiId": "poi-metalworks-cid",
+      "id": "facility-foundry-hall-metallurgy",
+      "name": "Foundry Hall Metallurgy Works",
+      "grade": 3
+    }
+  ],
+  "guilds": [
+    {
+      "poiId": "poi-bastok-markets-reinberta",
+      "name": "Goldsmiths’ Guild"
+    }
+  ],
+  "scheduleIds": [
+    "schedule-brasshaven-mae-oris"
+  ],
+  "regionalStops": [
+    {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      }
+    },
+    {
+      "routeId": "route-crown-forge-caravan-road",
+      "stopId": "stop-brasshaven-iron-quay-caravan",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": null
+    },
+    {
+      "routeId": "route-forge-mere-caravan-road",
+      "stopId": "stop-brasshaven-iron-quay-eastbound",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": null
+    }
+  ],
+  "scheduledServiceIds": [
+    "service-crown-forge-caravan",
+    "service-slatewater-foothill-caravan",
+    "service-forge-mere-caravan"
+  ],
+  "orientation": {
+    "northRedstone": "north of Brasshaven per places.js; current sample boundary is south, unresolved; do not label map north",
+    "southRedstone": "south of Brasshaven per places.js; separate South Quarry Road route",
+    "coast": "provisional water profile; macro plan specifies future air/river, no confirmed seacoast"
+  },
+  "sources": [
+    "js/text/data/shopCatalogs.js",
+    "js/text/data/tradeWorkshopCatalog.js",
+    "js/text/data/guildServices.js",
+    "js/text/data/npcSchedules.js",
+    "js/text/data/routeCatalog.js",
+    "js/text/data/places.js",
+    "docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md"
+  ]
+}
