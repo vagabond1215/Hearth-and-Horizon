@@ -307,15 +307,16 @@ export function getLocalitySearchProgress(state, nowMs) {
     const task = getPendingLocalitySearch(state);
     if (!task) return null;
     const total = task.data.readyAtMs - task.data.startedAtMs;
-    const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - nowMs));
+    const effectiveNow = task.data.pendingDecision?.pausedAtMs ?? nowMs;
+    const remainingMs = Math.max(0, Math.min(total, task.data.readyAtMs - effectiveNow));
     const progress = 1 - remainingMs / total;
     // Presentation estimate only; fictional time is committed by the task owner.
     const committedSeconds = task.data.checkpointCursor ? task.data.checkpointPlan.checkpoints[task.data.checkpointCursor - 1].offsetSeconds : 0;
     const next = task.data.checkpointPlan?.checkpoints[task.data.checkpointCursor];
-    const estimatedElapsedSeconds = Math.max(committedSeconds, Math.min(next?.offsetSeconds ?? task.durationSeconds, task.durationSeconds * progress));
+    const estimatedElapsedSeconds = task.data.pendingDecision ? committedSeconds : Math.max(committedSeconds, Math.min(next?.offsetSeconds ?? task.durationSeconds, task.durationSeconds * progress));
     return { taskId: task.id, label: task.label, remainingMs, progress,
         durationSeconds: task.durationSeconds, estimatedElapsedSeconds,
-        checkpointDue: next ? nowMs >= checkpointReadyAt(task, next) : remainingMs === 0,
+        checkpointDue: !task.data.pendingDecision && (next ? nowMs >= checkpointReadyAt(task, next) : remainingMs === 0),
         displayProgress: Math.min(.99, estimatedElapsedSeconds / task.durationSeconds) };
 }
 
@@ -361,6 +362,7 @@ function checkpointReadyAt(task, checkpoint) {
 export function advancePacedLocalityCheckpoint(state, nowMs) {
     const task = getPendingLocalitySearch(state);
     if (!task) return null;
+    if (task.data.pendingDecision) return null;
     const checkpoint = task.data.checkpointPlan?.checkpoints[task.data.checkpointCursor];
     if (!Number.isSafeInteger(nowMs) || nowMs < (checkpoint ? checkpointReadyAt(task, checkpoint) : task.data.readyAtMs)) return null;
     const live = findTimedTask(state, task.id);
@@ -404,6 +406,14 @@ export function advancePacedLocalityCheckpoint(state, nowMs) {
             placeId: task.data.placeId, eventFamily: checkpoint.eventFamily,
             observationId: observation.eventId, text: observation.text,
         }, { source: 'localityEngine' });
+        if (live.data.pauseRequested) {
+            delete live.data.pauseRequested;
+            live.data.pendingDecision = Object.freeze({ token: checkpoint.id + ':decision', pausedAtMs: nowMs });
+            emitSemanticEvent(state, 'locality.decision-opened', {
+                taskId: task.id, checkpointId: checkpoint.id, token: live.data.pendingDecision.token,
+            }, { source: 'localityEngine' });
+            return ok('locality.decision-pending', observation.text + ' You pause to decide whether to continue your search.', { eventId: event.id, checkpointId: checkpoint.id });
+        }
         return ok('locality.checkpoint', observation.text, { eventId: event.id, checkpointId: checkpoint.id });
     }
     releaseTimedTask(state, live.id);
@@ -413,11 +423,56 @@ export function advancePacedLocalityCheckpoint(state, nowMs) {
     return result.ok ? { ...result, message: describeLocalityElapsed(task.durationSeconds) + ' ' + result.message } : result;
 }
 
+// Opt-in pilot: pause at the next actual intermediate observation.
+export function requestLocalityCheckpointPause(state, taskId) {
+    const task = getPendingLocalitySearch(state);
+    const next = task?.data.checkpointPlan?.checkpoints[task.data.checkpointCursor];
+    if (!task || task.id !== taskId || task.status !== 'active' || task.data.pendingDecision ||
+        task.data.pauseRequested || next?.kind !== 'intermediate') {
+        return fail('locality.pause-unavailable', 'There is no further observation at which to pause.');
+    }
+    findTimedTask(state, task.id).data.pauseRequested = true;
+    return ok('locality.pause-requested', 'You will pause at your next observation.');
+}
+
+export function resolveLocalityCheckpointDecision(state, token, choice, nowMs) {
+    const task = getPendingLocalitySearch(state);
+    const decision = task?.data.pendingDecision;
+    if (!decision || decision.token !== token || !['continue', 'stop'].includes(choice) ||
+        !Number.isSafeInteger(nowMs) || nowMs < decision.pausedAtMs) {
+        return fail('locality.decision-invalid', 'That choice is no longer available.');
+    }
+    const live = findTimedTask(state, task.id);
+    const committed = task.data.checkpointPlan.checkpoints[task.data.checkpointCursor - 1].offsetSeconds;
+    const contextValid = live.status === 'active' && state.currentPlaceId === task.data.placeId &&
+        !state.activePoiId && !state.travel?.active && state.activeBattle?.phase !== 'active' &&
+        ensureWorldTimeState(state).totalSeconds === task.startedAtWorldSeconds + committed;
+    const stopped = choice === 'stop' || !contextValid;
+    // Waiting for a human decision consumes no fictional time and no pacing budget.
+    const shift = nowMs - decision.pausedAtMs;
+    if (!stopped && !Number.isSafeInteger(live.data.readyAtMs + shift)) {
+        return fail('locality.decision-invalid', 'The search cannot resume at this time.');
+    }
+    delete live.data.pendingDecision;
+    emitSemanticEvent(state, 'locality.decision-resolved', {
+        taskId: task.id, token, choice: contextValid ? choice : 'interrupted',
+    }, { source: 'localityEngine' });
+    if (stopped) {
+        if (live.status === 'active') cancelTimedTask(state, live.id);
+        releaseTimedTask(state, live.id);
+        return ok('locality.search-stopped', contextValid ? 'You decide to end your search here. ' + describeLocalityElapsed(committed) : 'Your search has been interrupted.');
+    }
+    live.data.startedAtMs += shift;
+    live.data.readyAtMs += shift;
+    return ok('locality.search-resumed', 'You decide to continue your search.');
+}
+
 // Completion compatibility entry point for domain callers: never resolves early.
 // Drain only the bounded due plan, not an unbounded simulation loop.
 export function completePacedLocalitySearch(state, nowMs) {
     const task = getPendingLocalitySearch(state);
     if (!task) return null;
+    if (task.data.pendingDecision) return fail('locality.decision-pending', 'Choose whether to continue your search.');
     if (!Number.isSafeInteger(nowMs) || nowMs < task.data.readyAtMs) return fail('locality.search-not-ready', 'You are still searching.');
     const count = task.data.checkpointPlan?.checkpoints.length ?? 1;
     for (let i = 0; i < count; i++) {

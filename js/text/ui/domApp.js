@@ -34,6 +34,8 @@ import {
     enterLocalityPoi,
     startPacedLocalitySearch,
     advancePacedLocalityCheckpoint,
+    requestLocalityCheckpointPause,
+    resolveLocalityCheckpointDecision,
     getPendingLocalitySearch,
     getLocalitySearchProgress,
     leaveLocalityPoi,
@@ -59,6 +61,8 @@ import { togglePursuitId } from './scenePresentation.js';
 
 const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'locality.look',
+    'locality.checkpoint.pause',
+    'locality.checkpoint.choose',
     'locality.explore',
     'locality.move',
     'locality.poi.visit',
@@ -145,6 +149,7 @@ export function createDomApp({ host }) {
         let result;
         if (getPendingLocalitySearch(state) && uiState.screen === 'game' &&
             !/^(ui\.|settings\.)/.test(intent) &&
+            !['locality.checkpoint.pause', 'locality.checkpoint.choose'].includes(intent) &&
             !(intent === 'command.route' && /^\/?save$/i.test(String(payload.command ?? '').trim()))) {
             result = { ok: false, code: 'locality.search-active', message: 'You are still searching the surrounding streets.' };
             recordGameplayFeedback(result);
@@ -178,6 +183,12 @@ export function createDomApp({ host }) {
         } else if (intent === 'ui.search.clear') {
             uiState.informationQuery = '';
             result = { ok: true };
+        } else if (intent === 'locality.checkpoint.pause') {
+            result = requestLocalityCheckpointPause(state, payload.taskId);
+            recordGameplayFeedback(result);
+        } else if (intent === 'locality.checkpoint.choose') {
+            result = resolveLocalityCheckpointDecision(state, payload.token, payload.choice, Date.now());
+            recordGameplayFeedback(result);
         } else if (intent === 'locality.look') {
             result = startPacedLocalitySearch(state, 'look', { nowMs: Date.now() });
             recordGameplayFeedback(result);
@@ -344,6 +355,14 @@ export function createDomApp({ host }) {
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
 
+        if (button.dataset.localityPause) {
+            dispatch('locality.checkpoint.pause', { taskId: button.dataset.localityPause });
+            return;
+        }
+        if (button.dataset.localityChoice) {
+            dispatch('locality.checkpoint.choose', { token: button.dataset.decisionToken, choice: button.dataset.localityChoice });
+            return;
+        }
         if (button.dataset.view) {
             setActiveView(uiState, button.dataset.view);
             render();

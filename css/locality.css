@@ -60,3 +60,7 @@
 .locality-progress-track { stroke: currentColor; opacity: .18; }
 .locality-progress-arc { stroke: currentColor; stroke-linecap: round; }
 .locality-progress-symbol { fill: currentColor; opacity: .65; }
+
+.locality-checkpoint-controls { display: grid; gap: .45rem; margin-top: .65rem; }
+.locality-checkpoint-controls p { margin: 0; }
+.locality-pause-note { margin-top: .55rem; font-size: .8rem; }

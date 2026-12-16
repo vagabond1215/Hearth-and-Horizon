@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+C1a opt-in benign decision pilot based on 2e185f0: exact Check 49723842401, R1 49723842516, Pages 49723840747 PASS; R2 49723842405 running. Player can request pause at next intermediate observation, then continue or stop with committed time retained and no extra discovery. Persisted decision token, frozen progress/clock, pacing shifted on resume, stale token rejected, existing locality task owner; no child activity or investigation yet. Ordinary actions retain automatic ambient behavior. Focused serialized decision tests authored, successor CI and actual browser decision/save-reopen verification pending. No new version contract number for optional task.data fields.
+
 B3 contextual ambient checkpoint successor based on 41c2ed3: exact Check 49723514588, R1 49723514558, Pages 49723512573 PASS; R2 49723514729 still running at inspection. Added 12 authored observation families, 25 variants across 11 established places plus generic fallback; deterministic context-filtered selection at committed boundary, avoids adjacent repeat family, stores actual prose and observation ID in existing semantic event. Reopening active task restores start and retained checkpoint prose once in live output; Journal excludes routine events, no second history. No discovery/physical movement/rewards/interaction changes. B3 full durable cross-activity narrative and arrival dedup deferred; exact successor CI and desktop review pending.
 
 B2 incremental locality execution successor based on 62c37fb: exact Check 49721991191, R1 49721991093, Pages 49721988831 PASS; R2 49721991187 in progress. New tasks carry validated versioned checkpoint plan and scalar cursor in existing extensible task.data; existing pending tasks without either field retain original single boundary (no reroll). Existing app interval advances one due boundary via canonical interrupt engine, ambient checkpoint commits time and event only; final discovery once. No new clock or task owner; no schema-number bump for optional compatible data extension. Generic intermediate prose provisional; B3 context catalog deferred. Tests authored; exact successor CI pending, no local execution.
@@ -90,6 +92,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify C1a exact CI and add ordinary browser pause/continue/stop/save-reopen evidence; C1b actual benign investigation and suspend/resume child ownership remain next before tactics. No automatic consequential encounters yet.
 
 Verify B3 exact Check/R1/R2 and context/narrative restore tests. Reconcile B2 R2 if not superseded. Then C1 benign interactive decision checkpoint design/implementation using canonical locality intent and persisted token; no theft/combat tactics yet. Full cross-activity narrative history remains separate.
 

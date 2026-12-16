@@ -11,7 +11,7 @@ import {
     recordPoiExposure, recordPoiInteraction, recordConnectorExposure,
     getPoiKnowledge, getConnectorKnowledge, validateLocalKnowledgeState,
 } from '../js/text/systems/localKnowledgeEngine.js';
-import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi, startPacedLocalitySearch, advancePacedLocalityCheckpoint, completePacedLocalitySearch, getLocalitySearchProgress, getPendingLocalitySearch } from '../js/text/systems/localityEngine.js';
+import { exploreLocality, moveWithinLocality, visitLocalityPoi, leaveLocalityPoi, startPacedLocalitySearch, requestLocalityCheckpointPause, resolveLocalityCheckpointDecision, advancePacedLocalityCheckpoint, completePacedLocalitySearch, getLocalitySearchProgress, getPendingLocalitySearch } from '../js/text/systems/localityEngine.js';
 import { SECONDS_PER_DAY } from '../js/text/systems/worldTimeEngine.js';
 import { createAccountWithPassword, saveGame, loadActiveCharacter } from '../js/text/save.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
@@ -266,4 +266,37 @@ test('locality checkpoint advances actual time once, preserves discovery, and re
     assert.equal(restored.worldTime.totalSeconds, 100 + task.durationSeconds);
     assert.equal(restored.localKnowledge.explorationSequence, 1);
     assert.equal(getPendingLocalitySearch(restored), null);
+});
+
+for (const choice of ['continue', 'stop']) test('checkpoint decision ' + choice + ' preserves elapsed time and rejects replay', () => {
+    let state = createNewGameState({ startWorldTimeSeconds: 100 });
+    assert.equal(startPacedLocalitySearch(state, 'explore', { nowMs: 1000, durationRng: () => 0 }).ok, true);
+    const task = getPendingLocalitySearch(state);
+    const first = task.data.checkpointPlan.checkpoints[0];
+    const due = 1000 + Math.ceil(10000 * first.offsetSeconds / task.durationSeconds);
+    assert.equal(requestLocalityCheckpointPause(state, task.id).ok, true);
+    assert.equal(requestLocalityCheckpointPause(state, task.id).ok, false);
+    assert.equal(advancePacedLocalityCheckpoint(state, due).code, 'locality.decision-pending');
+    const elapsed = state.worldTime.totalSeconds;
+    const token = getPendingLocalitySearch(state).data.pendingDecision.token;
+    state = JSON.parse(JSON.stringify(state));
+    assert.equal(advancePacedLocalityCheckpoint(state, 60000), null);
+    assert.equal(getLocalitySearchProgress(state, 60000).checkpointDue, false);
+    assert.equal(completePacedLocalitySearch(state, 60000).code, 'locality.decision-pending');
+    assert.equal(state.worldTime.totalSeconds, elapsed);
+    assert.equal(resolveLocalityCheckpointDecision(state, 'wrong-token', choice, 60000).ok, false);
+    assert.equal(resolveLocalityCheckpointDecision(state, token, choice, 60000).ok, true);
+    assert.equal(resolveLocalityCheckpointDecision(state, token, choice, 60000).ok, false);
+    assert.equal(state.worldTime.totalSeconds, elapsed);
+    assert.equal(state.localKnowledge.explorationSequence, 0);
+    if (choice === 'stop') {
+        assert.equal(getPendingLocalitySearch(state), null);
+    } else {
+        const ready = getPendingLocalitySearch(state).data.readyAtMs;
+        assert.equal(ready, 11000 + 60000 - due);
+        assert.equal(completePacedLocalitySearch(state, ready - 1).ok, false);
+        assert.equal(completePacedLocalitySearch(state, ready).ok, true);
+        assert.equal(state.worldTime.totalSeconds, 100 + task.durationSeconds);
+        assert.equal(state.localKnowledge.explorationSequence, 1);
+    }
 });

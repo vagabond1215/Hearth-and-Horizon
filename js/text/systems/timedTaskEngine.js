@@ -206,6 +206,17 @@ export function validateTimedTaskState(tasks) {
                 (look && (data.targetPoiId || data.targetConnectionId))) {
                 issues.push(`${prefix} has invalid locality search data.`);
             }
+            if (data?.pauseRequested !== undefined && (data.pauseRequested !== true || data.pendingDecision || data.checkpointPlan?.checkpoints?.[data.checkpointCursor]?.kind !== 'intermediate')) {
+                issues.push(`${prefix} has invalid locality pause request.`);
+            }
+            if (data?.pendingDecision !== undefined) {
+                const decision = data.pendingDecision;
+                const previous = data.checkpointPlan?.checkpoints?.[data.checkpointCursor - 1];
+                if (!plainObject(decision) || previous?.kind !== 'intermediate' || decision.token !== previous.id + ':decision' ||
+                    !Number.isSafeInteger(decision.pausedAtMs) || decision.pausedAtMs < data.startedAtMs || task.status !== 'active') {
+                    issues.push(`${prefix} has invalid locality pending decision.`);
+                }
+            }
             // Optional extension of existing task.data; pre-checkpoint pending tasks
             // remain single-boundary tasks. Both fields must exist together.
             if (data?.checkpointPlan !== undefined || data?.checkpointCursor !== undefined) {

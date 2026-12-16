@@ -426,7 +426,10 @@ function createActivityModel(state, nowMs) {
     if (search) {
         const pacing = getLocalitySearchProgress(state, nowMs ?? search.data.startedAtMs);
         return Object.freeze({ kind: 'locality.search', canAdvance: false, label: pacing.label,
-            detail: '',
+            detail: '', taskId: search.id,
+            pendingDecision: search.data.pendingDecision ? Object.freeze({ token: search.data.pendingDecision.token }) : null,
+            pauseRequested: Boolean(search.data.pauseRequested),
+            canRequestPause: !search.data.pendingDecision && !search.data.pauseRequested && search.data.checkpointPlan?.checkpoints[search.data.checkpointCursor]?.kind === 'intermediate',
             remainingSeconds: Math.ceil(pacing.remainingMs / 1000), progress: pacing.progress, displayProgress: pacing.displayProgress });
     }
     const now = ensureWorldTimeState(state).totalSeconds;
