@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+L1b original detailed generation based on bb64427: Check 49887076704, R1 49887076880, Pages 49887073577 PASS; R2 49887076969 running at inspection. Original implementation, Watabou reference only. Initial convex-only attempt rejected concave sector, resolved with ear clipping. Generated 698 footprints, 31 blocks, 78 open spaces; seed 5905836 plus 30 further seeds and repeat determinism validated in connector JS. Node tests authored, not locally executed. Within-block overlap and containment validated; global district geometry and explicit street/portal topology remain next. No canonical POI assignments, runtime or save changes.
+
 L1 development map pilot based on d9095b1: exact Check 49862472635, R1 49862472625, R2 49862472607, Pages 49862468129 all PASS. User redirected priority to irregular locality sectors, situation-first layout and map directory following human browser observation. Original deterministic 25-sector Brasshaven fixture generated with four canonical district IDs and three internal crossings; 31 seeds exercised in connector JS, deterministic repeat verified, no local Node suite or browser run. No actual Watabou export available, no runtime or save changes. See SETTLEMENT_SECTOR_PLAN.md. C1b investigation deferred behind sector architecture.
 
 C1b foundation based on verified c9ed3a0: Check 49726767682, R1 49726767700 (registered decision pause/save/reopen/continue/stop), R2 49726767656, Pages 49726765927 all PASS. Added opt-in timed task suspension/resumption, original start retained, due date extended by excluded fictional time; suspended tasks excluded by existing active-only reconciliation/interrupt filters. Cancel/release and validation covered. Only one suspended task, explicit allowSuspension capability; no production caller yet. Child linkage/ownership and locality checkpoint offset integration deferred to next bounded unit; no live investigation yet. Optional task fields, no schema-number bump at foundation stage; successor CI pending.
@@ -100,6 +102,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+L1c: validate and correct district envelope geometry, construct explicit street centerlines and shared-boundary portals; preserve three canonical crossings. Then map canonical POIs and external exits. Watabou export not required.
 
 L1b: inspect actual Watabou export when supplied, verify district geometry and map existing POIs/canonical external exits to sectors without runtime change. Then persistent sector knowledge. Do not resume subordinate investigation ahead of the new spatial architecture.
 
