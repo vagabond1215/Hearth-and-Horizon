@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G3a sparse rural growth based on daf2b4f: Check 49893582386, R1 49893582401, Pages 49893579966 PASS; R2 49893582339 running at inspection. Generated commercial nucleus, roadside houses, farm plots with gates and reserved access on validated inland profile. Reference and 30 alternate seeds, repeat determinism validated in connector JS; Node tests authored not locally run. 34 lots, 8 fields in reference. SVG/JSON generated. Coarse sample lots provisional, no canon/runtime/save changes.
+
 G2b2 profile pilot based on 362f8f1: Check 49892177384, R1 49892177392, Pages 49892175243 PASS; R2 49892177389 running at inspection. Two seeded profiles, conditioned downhill water heads and channel bed/slope adjustment; inland dry-land market/farm/exits and explicit bridge. 60 alternate profile/seed combinations plus both reference seeds and deterministic repeats validated in connector JS, Node tests authored not locally run. Generated JSON/SVG for both. Coastal conditioned terrain has no revalidated infrastructure yet; use inland network for G3. No full hydrology, canon/runtime/save changes.
 
 G2b1 waterfront and reference closeout based on 1211ecf: Check 49891107619, R1 49891107553, Pages 49891105008 PASS; R2 49891107635 running at inspection. Captured all inspected Watabou session URLs, seeds, source review, UI/knowledge design, shared region-to-room spatial contract and deferred starting-world proposal in PROCEDURAL_GEOGRAPHY_REFERENCES.md. Added water-only outlet graph, designated raised access/pier to coastal landing; reference seed + 30 alternate seeds and deterministic repeat exercised in connector JS, Node test authored not locally run. No physical flow or additional terrain profile yet. No canon/runtime/save change. Restart prompt refreshed; older next-action entries superseded.
@@ -111,7 +113,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G3a: sparse road-oriented growth on the validated inland-valley profile; reserve floodplains, woodland and open land; generate occupied lots only where suitable and accessible. Preserve explicit bridge topology. Coastal conditioned terrain needs rerouting before growth there. No canonical POIs or runtime integration yet.
+G3b: improve rural parcel geometry and settlement-scale growth profiles, preserve woodland/open land and legal access; use G3a validated inland fixture. Coastal conditioned terrain still needs rerouting. Then G4 sectors/portals and G5 canonical POIs. No runtime integration yet.
 
 ## Continuity
 
@@ -119,4 +121,4 @@ Preserve AGENTS, [development direction](DEVELOPMENT_DIRECTION.md), [world polic
 
 ## Standard restart
 
-Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and required authorities in order, then docs/GEOGRAPHY_AND_STARTING_WORLD_PLAN.md, docs/PROCEDURAL_GEOGRAPHY_REFERENCES.md, docs/SETTLEMENT_SECTOR_PLAN.md and relevant pilot scripts/data. Refresh actual main, open PRs and exact CI. Current priority is geography-first G3a, not historic R4, polygon-first L1c or C1b investigation. Follow the single next bounded action above; preserve canonical world, deterministic generation, legal topology, knowledge-safe UI and separate fictional time. Existing pilots are development artifacts, not runtime canon. Watabou is read-only reference, no GPL copying or dependency. Starting-city generation remains a proposal. Validate, commit, update handoff and pipeline, report exact evidence/blockers. No maturity promotion without human acceptance and explicit approval.
+Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and required authorities in order, then docs/GEOGRAPHY_AND_STARTING_WORLD_PLAN.md, docs/PROCEDURAL_GEOGRAPHY_REFERENCES.md, docs/SETTLEMENT_SECTOR_PLAN.md and relevant pilot scripts/data. Refresh actual main, open PRs and exact CI. Current priority is geography-first G3b, not historic R4, polygon-first L1c or C1b investigation. Follow the single next bounded action above; preserve canonical world, deterministic generation, legal topology, knowledge-safe UI and separate fictional time. Existing pilots are development artifacts, not runtime canon. Watabou is read-only reference, no GPL copying or dependency. Starting-city generation remains a proposal. Validate, commit, update handoff and pipeline, report exact evidence/blockers. No maturity promotion without human acceptance and explicit approval.
