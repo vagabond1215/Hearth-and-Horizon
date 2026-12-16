@@ -4,6 +4,12 @@
 
 ## Checkpoint
 
+G5c1 road grade feasibility (2026-12-16), implementation 2b75b17, tests f4e2f30. Previous exact head 82bf244: Check 49901306542 and R1 49901306602 PASS; R2 49901306939 running at inspection; no open PRs.
+User requested realistic road logic across elevation, diagonals, nonorthogonal alignments and switchbacks. Existing four-neighbor routes penalize slope but do not cap longitudinal grade. Keep sample grid internal; road class determines preferred grade, turning radius, width and permissible construction. Provisional experiment limits 5/8/12/20 percent (not accepted historical standards). Distinguish terrain cross-slope from longitudinal road grade; diagonal run is cellMeters*sqrt(2). No unsafe corner cutting. Report impossible routes rather than silently relaxing constraints.
+Reference seed 5905836: Market 20.64 m, Delvers 81.96 m, Quay 5.02 m, Foundry entry 33.10 m, North Redstone exit 18.09 m, Mine 67.32 m; terrain maximum 135.10 m. Existing Market–Delvers 510 m, 20.5% maximum grade, 61.32 m net ascent. Grade pilot at 8% gives candidate lengths (same five pairs in source order) 1353.68, 307.99, 235.56, 449.71, 283.14 m; maximum grades 7.90, 7.80, 7.71, 7.99, 7.57%. At 5%, three pairs unreachable. Connector JS executed reference audit and synthetic diagonal/corner tests; Node regression authored, not locally executed. See scripts/roadGradePilot.mjs and tests/roadGradePilot.test.js. Candidate paths are independent, not integrated network geometry.
+Next G5c2: compare anchor elevations and road classes, route efficiency and shared network; generate contour-following alignments, explicit switchback/turn radius validation and safe continuous simplification (resample grade, clearance, water, flood and cross-slope). Rebuild district/sector projection only after validating shared road ownership and legal portals; preserve old fixture as baseline. Orientation, water profile, South Quarry access and null caravan stops remain unresolved. No runtime, save, canonical geometry or maturity changes.
+
+
 G5b2 placement based on 56e5bee: Check 49900766831, R1 49900766728, Pages 49900763393 PASS; R2 49900766897 running at inspection. 91 grid addresses, 19 authored POIs, ten directional links, eight outgoing markers, three regional stops; two null coordinates deliberately unresolved; indoor grid separate. Reference and 30 alternate seeds, repeat determinism exercised in connector JS, Node test authored not locally run. JSON/SVG generated. No runtime/canon/save changes.
 
 G5b1 district and service audit based on 432ce38: Check 49899881647, R1 49899881572, Pages 49899877364 PASS; R2 49899881780 running at inspection. Three exclusive outdoor districts, legal road sectors and explicit canonical portals. Service inventory captures four shops, two facilities, one guild, schedule, three regional stops and three caravan services. North Redstone north per canon but sample exit south; orientation and coastline remain unresolved acceptance blockers, no compass assertion. Reference + 30 seeds and repeat determinism exercised in connector JS; Node tests authored not locally run. No runtime/canon/save changes.
@@ -125,7 +131,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G5c: acceptance/reconciliation of Brasshaven physical geography: resolve north/south regional orientation, inland river versus coastal water profile, separate South Quarry Road physical access and null caravan stops; assess actual urban detail and map readability. Preserve source IDs and runtime grid; do not adopt provisional geometry as canon without review. Then L2 persistent spatial knowledge. No runtime integration yet.
+G5c2: compare class-specific road feasibility and anchor alternatives, build validated shared road geometry with contour-following, safe simplification and turning constraints; then reconcile regional orientation/water and rebuild district and placement projections. No runtime adoption.
 
 ## Continuity
 
