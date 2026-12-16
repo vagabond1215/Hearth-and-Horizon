@@ -1,0 +1,186 @@
+{
+  "seed": 5905836,
+  "kind": "development-only",
+  "roads": [
+    {
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-delvers-ward",
+      "status": "development-candidate",
+      "roadClass": "freight",
+      "points": [
+        [
+          52,
+          56
+        ],
+        [
+          40,
+          58
+        ],
+        [
+          28,
+          58
+        ],
+        [
+          20,
+          61
+        ],
+        [
+          26,
+          70
+        ],
+        [
+          26,
+          77
+        ],
+        [
+          22,
+          77
+        ]
+      ],
+      "radiusMeters": null,
+      "warnings": [
+        "steeper-than-preferred",
+        "unrounded-turns"
+      ],
+      "detourRatio": 1.4889863105478571,
+      "metrics": {
+        "length": 545.2618263230565,
+        "ascent": 61.31999999999999,
+        "descent": 0,
+        "maxGrade": 14.700000000004872,
+        "meanGrade": 11.245973409418394,
+        "gradeDeviation": 2.8177238120833676,
+        "gradeChange": 91.13279468702036
+      }
+    },
+    {
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-iron-quay",
+      "status": "development-candidate",
+      "roadClass": "freight",
+      "points": [
+        [
+          52,
+          56
+        ],
+        [
+          63.90203625159143,
+          57.983672708598576
+        ],
+        [
+          64.00033839850398,
+          57.995911211235665
+        ],
+        [
+          64.09931503635786,
+          58
+        ],
+        [
+          69,
+          58
+        ]
+      ],
+      "radiusMeters": 12,
+      "warnings": [
+        "steeper-than-preferred"
+      ],
+      "detourRatio": 1.0027910063617906,
+      "metrics": {
+        "length": 171.65017102087236,
+        "ascent": 0,
+        "descent": 15.62,
+        "maxGrade": 14.943867946072777,
+        "meanGrade": -9.09990354632425,
+        "gradeDeviation": 5.434461978417837,
+        "gradeChange": 18.48783830382813
+      }
+    },
+    {
+      "from": "brasshaven-market-ring",
+      "to": "brasshaven-foundry-hall",
+      "status": "development-candidate",
+      "roadClass": "local",
+      "points": [
+        [
+          52,
+          56
+        ],
+        [
+          40.123160084678766,
+          52.04105336155959
+        ],
+        [
+          40.0404652915319,
+          52.01833370630218
+        ],
+        [
+          39.95581362678619,
+          52.00459663221789
+        ],
+        [
+          39.870177871865295,
+          52
+        ],
+        [
+          38,
+          52
+        ]
+      ],
+      "radiusMeters": 8,
+      "warnings": [
+        "steeper-than-preferred"
+      ],
+      "detourRatio": 1.0059424722148707,
+      "metrics": {
+        "length": 146.46743480037546,
+        "ascent": 12.46,
+        "descent": 0,
+        "maxGrade": 13.534548385520363,
+        "meanGrade": 8.507010460708946,
+        "gradeDeviation": 3.2819797110536073,
+        "gradeChange": 12.196120990593869
+      }
+    },
+    {
+      "from": "brasshaven-iron-quay",
+      "to": "north-redstone-reach",
+      "status": "construction-or-relocation-needed",
+      "roadClass": "freight"
+    },
+    {
+      "from": "brasshaven-delvers-ward",
+      "to": "deepvein-mine",
+      "status": "development-candidate",
+      "roadClass": "freight",
+      "points": [
+        [
+          22,
+          77
+        ],
+        [
+          16,
+          85
+        ],
+        [
+          12,
+          82
+        ]
+      ],
+      "radiusMeters": null,
+      "warnings": [
+        "steeper-than-preferred",
+        "unrounded-turns"
+      ],
+      "detourRatio": 1.3416407864998732,
+      "metrics": {
+        "length": 149.99999999999991,
+        "ascent": 0,
+        "descent": 14.64,
+        "maxGrade": 13.43999999998856,
+        "meanGrade": -9.760000000000003,
+        "gradeDeviation": 2.876366020081844,
+        "gradeChange": 24.500000000979753
+      }
+    }
+  ]
+}
