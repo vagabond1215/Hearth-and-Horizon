@@ -77,7 +77,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     // Only change primary views; never inject state, bypass time, or force a context.
     async function assertScene(expected) {
         const previous = (await page.getByRole('navigation', { name: 'Game views' }).locator('button.selected').innerText()).trim();
-        await view('Scene');
+        await view('Area');
         const scene = page.locator('.scene-view');
         const actual = await scene.getAttribute('data-scene-mode');
         if (actual !== expected) throw new Error('Scene expected ' + expected + '; got ' + actual);

@@ -257,7 +257,7 @@ test('compact primary views retain known actions and meaningful sections without
     };
     for (const view of ['scene', 'character', 'spellbook', 'codex', 'craft', 'world']) {
         const html = render(view);
-        assert.match(html, new RegExp('aria-label="' + view[0].toUpperCase() + view.slice(1) + '"'));
+        assert.match(html, new RegExp('aria-label="' + (view === 'scene' ? 'Area' : view[0].toUpperCase() + view.slice(1)) + '"'));
         assert.doesNotMatch(html, /<h1>/);
         assert.doesNotMatch(html, /Open Journal/);
     }

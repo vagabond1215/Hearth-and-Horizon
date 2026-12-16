@@ -141,7 +141,7 @@ try {
     });
     await checkpoint('primary navigation', async () => {
         const nav = page.getByRole('navigation', { name: 'Game views' });
-        for (const label of ['Character', 'Spellbook', 'Journal', 'Codex', 'Craft', 'World', 'Scene']) {
+        for (const label of ['Character', 'Spellbook', 'Journal', 'Codex', 'Craft', 'World', 'Area']) {
             const btn = nav.getByRole('button', { name: label, exact: true });
             await btn.click();
             assert.ok((await btn.getAttribute('class')).split(/\s+/).includes('selected'), label + ' not selected');
@@ -184,7 +184,7 @@ try {
                 await primary.locator('[data-view-section="all"]').click();
                 await shot('05-compact-' + view.toLowerCase());
             }
-            for (const view of ['Scene', 'Spellbook', 'World']) {
+            for (const view of ['Area', 'Spellbook', 'World']) {
                 await nav.getByRole('button', { name: view, exact: true }).click();
                 assert.equal(await page.locator('.primary-view h1').count(), 0);
             }
@@ -193,7 +193,7 @@ try {
     if (!journey) {
         await checkpoint('adaptive scene', async () => {
             const nav = page.getByRole('navigation', { name: 'Game views' });
-            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            await nav.getByRole('button', { name: 'Area', exact: true }).click();
             const scene = page.locator('.scene-view');
             assert.equal(await scene.getAttribute('data-scene-mode'), 'settlement');
             assert.equal(await page.locator('.context-bar').count(), 1);
@@ -204,7 +204,7 @@ try {
             await visible(pin);
             const id = await pin.getAttribute('data-pursuit-pin');
             await pin.click();
-            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            await nav.getByRole('button', { name: 'Area', exact: true }).click();
             const pursuit = page.locator('.pursuit-panel');
             await visible(pursuit);
             await pursuit.locator('[data-pursuit-pin="' + id + '"]').click();
@@ -213,7 +213,7 @@ try {
             await page.locator('[data-journal-section="chronicle"]').click();
             assert.equal(await page.locator('[data-journal-section="chronicle"]').getAttribute('aria-pressed'), 'true');
             await page.locator('[data-journal-section="all"]').click();
-            await nav.getByRole('button', { name: 'Scene', exact: true }).click();
+            await nav.getByRole('button', { name: 'Area', exact: true }).click();
             await shot('05-adaptive-scene');
         });
     }
@@ -274,7 +274,7 @@ try {
         assert.equal(await sections.locator('[data-journal-section="projects"]').getAttribute('aria-pressed'), 'true');
         await sections.locator('[data-journal-section="all"]').click();
         await shot('07-journal-narrow');
-        await page.getByRole('button', { name: 'Scene', exact: true }).click();
+        await page.getByRole('button', { name: 'Area', exact: true }).click();
         assert.equal(await page.locator('.scene-view .context-bar').count(), 1);
         await shot('08-scene-narrow');
     });
