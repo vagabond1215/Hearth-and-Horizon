@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+C1a browser harness repair based on 8be7ad9: Check 49725915947 and Pages 49725914263 PASS; R1 49725915890 FAIL (job 153180395934), R2 49725915856 running. R1 passed existing steps through save/reopen; new decision scenario missing from predeclared reporting registry caused undefined status assignment after its callback. Callback may have run, but no attributable result was recorded; no decision acceptance claim. Register scenario and assert registration before callback, preserve all gameplay assertions. No runtime changes. Exact successor CI pending.
+
 C1a browser evidence extension based on 52f2681: exact Check 49725778440, R1 49725778507, Pages 49725776550 running; R2 49725778361 pending. B3 R2 49723842405 cancelled. Added normal-control R1 pause/frozen clock and ring/save/reopen/token/continue/stop scenario, with no state injection. No runtime changes; C1b investigation and child ownership intentionally held until decision lifecycle validated. Successor CI pending.
 
 C1a opt-in benign decision pilot based on 2e185f0: exact Check 49723842401, R1 49723842516, Pages 49723840747 PASS; R2 49723842405 running. Player can request pause at next intermediate observation, then continue or stop with committed time retained and no extra discovery. Persisted decision token, frozen progress/clock, pacing shifted on resume, stale token rejected, existing locality task owner; no child activity or investigation yet. Ordinary actions retain automatic ambient behavior. Focused serialized decision tests authored, successor CI and actual browser decision/save-reopen verification pending. No new version contract number for optional task.data fields.
@@ -94,6 +96,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify exact successor R1 registered decision scenario and R2. C1b remains gated on decision lifecycle evidence. No new runtime complexity in harness repair.
 
 Verify exact successor Check/R1/R2 including new decision scenario; fix observed failures before C1b. C1b requires a canonical known-target investigation and explicit child ownership/time accounting, not a cosmetic invented encounter.
 

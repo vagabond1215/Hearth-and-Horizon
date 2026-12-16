@@ -30,11 +30,12 @@ const report = {
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'locality decision pause and reopen', 'narrow viewport'])];
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
     active = report.steps.find(s => s.name === name);
+    assert.ok(active, 'Unregistered browser checkpoint: ' + name);
     await fn();
     active.status = 'PASS';
     active = null;
