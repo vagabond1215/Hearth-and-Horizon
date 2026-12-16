@@ -14,6 +14,10 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 [Activity checkpoints, tactics and character-directed execution](ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md) defines the proposed sequence/decision architecture: manual and character-directed decisions share canonical domain resolution, perception limits and fictional time. Staged E0 design, not an implemented capability; execution pipeline and handoff govern selected work.
 
+## Geography and settlement generation
+
+[Geography-first settlement generation and starting-world options](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md) establishes terrain and hydrology as the constraints for urban growth, with unbuilt land as a first-class feature and visual geometry separate from legal navigation and player knowledge. Generated starting-world mode is a proposal, not a shipped capability.
+
 ## Product identity
 
 The player develops one continuous person and one persistent life across a connected fantasy world.

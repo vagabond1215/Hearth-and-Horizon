@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G1 geography-first pilot based on ded5bf4: Check 49888287464, R1 49888287519, Pages 49888285956 PASS; R2 49888287257 running at inspection. User selected geography/topography before settlement growth, asked about player-generated starting city. Recorded design and recommended optional isolated generated frontier world vs default canonical arrival, not implemented/approved. Added deterministic 96x96 terrain fixture, elevation, provisional graded river/coast, slope/moisture/flood and conservative suitability, 3 SVG views. Seed 5905836 plus 30 additional seeds validated in connector JS and repeat determinism; Node suite authored not locally run. No real drainage solver, route/growth, canonical geography, runtime or save changes. See GEOGRAPHY_AND_STARTING_WORLD_PLAN.md.
+
 L1b original detailed generation based on bb64427: Check 49887076704, R1 49887076880, Pages 49887073577 PASS; R2 49887076969 running at inspection. Original implementation, Watabou reference only. Initial convex-only attempt rejected concave sector, resolved with ear clipping. Generated 698 footprints, 31 blocks, 78 open spaces; seed 5905836 plus 30 further seeds and repeat determinism validated in connector JS. Node tests authored, not locally executed. Within-block overlap and containment validated; global district geometry and explicit street/portal topology remain next. No canonical POI assignments, runtime or save changes.
 
 L1 development map pilot based on d9095b1: exact Check 49862472635, R1 49862472625, R2 49862472607, Pages 49862468129 all PASS. User redirected priority to irregular locality sectors, situation-first layout and map directory following human browser observation. Original deterministic 25-sector Brasshaven fixture generated with four canonical district IDs and three internal crossings; 31 seeds exercised in connector JS, deterministic repeat verified, no local Node suite or browser run. No actual Watabou export available, no runtime or save changes. See SETTLEMENT_SECTOR_PLAN.md. C1b investigation deferred behind sector architecture.
@@ -102,6 +104,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+G2 terrain constraints and anchor/route pilot: profile-driven terrain, explicit hydrology connectivity and suitable settlement anchors/roads, no urban fill until route constraints validated. Generated starter mode remains design proposal, not runtime assignment.
 
 L1c: validate and correct district envelope geometry, construct explicit street centerlines and shared-boundary portals; preserve three canonical crossings. Then map canonical POIs and external exits. Watabou export not required.
 

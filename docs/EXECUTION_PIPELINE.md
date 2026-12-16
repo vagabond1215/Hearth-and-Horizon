@@ -13,6 +13,8 @@ Benchmark:     3
 
 ## Current assignment
 
+Latest user-selected geography-first sequence: [Geography and starting-world plan](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md). G1 terrain pilot authored; G2 terrain constraints, hydrology and anchors/routes next, then G3 growth, G4 sectors, G5 footprints/POIs, L2–L6 and tactics. Existing L1 geometry is reusable prototype only. Optional generated starting world is proposal pending decision; no runtime implementation authorized.
+
 User-selected spatial/UI redesign supersedes C1b integration sequence: [Settlement sectors and generated maps](SETTLEMENT_SECTOR_PLAN.md). L1a sector pilot and L1b original detailed footprint pilot authored; L1c envelope validation, street/portal topology and canonical POI mapping next. Watabou reference only. L2 sector knowledge, L3 navigation/search, L4 Current Situation/horizontal actions, L5 minimap directories, L6 subordinate investigation, then tactics. Suspension foundation verified on d9095b1. No phase promotion.
 
 User-selected forward design: [Activity checkpoints, tactics and character-directed execution](ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md) (E0). A0 correction and A1 qualitative progress verified on 405eab1 (all four workflows PASS). B1 pure planner Check/R1/Pages PASS, R2 pending at inspection. B2 Check/R1/Pages PASS, R2 pending at inspection. B3 Check/R1/Pages PASS, R2 pending. C1a verified on c9ed3a0. C1b timed-task suspension foundation authored; verify then integrate one knowledge-safe investigation and explicit child ownership; later units queued, not authorized automatically. See current handoff for actual evidence.

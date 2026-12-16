@@ -11,3 +11,6 @@ Next L1b: inspect actual export and existing POI coordinates, define authored ma
 
 ## L1b original detailed geometry
 Watabou is inspiration only, not an import requirement. Read-only reference: https://github.com/watabou/TownGeneratorOS (historical GPL-3.0 source); no source copied or ported. Original convex setbacks, concave ear clipping, recursive lot division and four provisional density profiles create footprints, yards and a conceptual plaza. Existing 25 sectors and graph retained. Concave decomposition creates extra visual gaps, not traversable routes. Validation covers containment and overlap within each block, not global district overlaps. Foundry Hall remains canonically an interior; all geometry provisional. No POI assignment or runtime change. Next L1c: correct/validate district envelope geometry, explicit street centerlines and legal shared-boundary portals, then canonical POI and external exit mapping.
+
+## Geography-first superseding plan
+See [Geography-first settlement generation](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md). G1–G5 precede L2–L6; L1a/b remain development-only reusable fixtures. Watabou is reference only. Generated starting-city mode is a proposal pending approval.
