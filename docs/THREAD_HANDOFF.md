@@ -19,9 +19,13 @@ First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
 
+User-directed Area overview pass: rename player-facing Scene to Area (internal scene identifier retained), add current-area heading and compact read-only settlement schematic from existing local knowledge. World retains detailed maps. Responsive narrative/environment and broader contextual information are subsequent bounded work. No new state or discovery rules.
+
 R4d user-directed locality discovery, route memory, paced actions, narrative access and learned network integration. [Design contract R4b/R4c/R4d](PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md); [human observation ledger](R2_HUMAN_LOCALITY_OBSERVATION.md). Immediate next unit is post-integration ordinary locality/browser regression; no unrelated content expansion.
 
 ## Validation
+
+- Exact inspected main `67c6e41` Check 49657477212, R1 49657477446, R2 49657477239 and Pages 49657484036 all completed successfully. Area successor focused regression assertions added, but execution and browser review not yet run in this connector session.
 
 - Main parent 8a9299b: Check49479327023 PASS; R1 49479326987 PASS; R2 49479327076 FAIL. Historical main evidence is not draft evidence.
 - Draft 8da3326: Check49484071178 PASS1008/1008; R1 49484071312 PASS including real paced-search checkpoint. Actual save/reopen memory and pending-search tests, no-Finish/interrupt/one-resolution checks pass.
@@ -50,6 +54,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+First verify Area successor exact-head Check and browser workflows, inspect the Area minimap on desktop and narrow viewport, and confirm World retains its detailed maps. Then refine contextual narrative and at-a-glance information from existing state only. The previous R2 harness gate has a successful workflow on inspected main; inspect detailed evidence before claiming independent human acceptance.
 
 Continue from current main. Refresh exact successor Check/R1/R2; inspect T2a natural glove manufacturing and final delivery/reopen. Fix only actual related regressions and record evidence. Once the remaining blocking ordinary journey passes, select the next bounded user-directed locality refinement: authored location discovery difficulty and access constraints, preserving independent Y/X and unknown-location hiding. Private entrances, map polish, human testing, save refusal feedback, seed/contract review remain separate follow-ups. No automatic phase promotion.
 

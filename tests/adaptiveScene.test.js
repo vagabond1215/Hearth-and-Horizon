@@ -26,6 +26,10 @@ test('Scene follows actual locality, journey, wilderness, work and combat withou
     assert.equal(mode(state), 'settlement');
     let html = render(state);
     assert.equal(count(html, /class="context-bar"/g), 1);
+    assert.match(html, /data-view="scene"[^>]*>Area<\/button>/);
+    assert.match(html, /aria-label="Area"/);
+    assert.match(html, /class="area-minimap"/);
+    assert.match(html, /data-view="world">World map<\/button>/);
     assert.equal(count(html, /<svg class="minimap"/g), 0);
     assert.equal(model(state).scene.presentation.weather, null);
     assert.doesNotMatch(render(state, createUiState({ journalGuideTips: false })), /class="scene-guide"/);
@@ -129,4 +133,21 @@ test('Disappeared pursuit references cannot prevent pinning a known pursuit', ()
     assert.doesNotMatch(renderGameScreen(view, ui), /disabled title="Unpin a pursuit first"/);
     const known = view.opportunities.entries.find(entry => entry.status !== 'complete' && !['recovery','day-review'].includes(entry.category));
     assert.deepEqual(togglePursuitId(ui.pinnedPursuitIds, view.opportunities.entries, known.id), [known.id]);
+});
+
+test('Area minimap omits remembered routes and keeps the detailed map in World', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const ui = createUiState();
+    const view = model(state, ui);
+    const local = { ...view.information.local, destinations: [
+        { name: 'Familiar crossing fixture', navigationState: 'familiar' },
+        { name: 'Remembered crossing fixture', navigationState: 'remembered' },
+    ], points: [] };
+    const html = renderGameScreen({ ...view, information: { ...view.information, local } }, ui);
+    const map = html.match(/<aside class="area-minimap".*?<\/aside>/s)?.[0];
+    assert.ok(map);
+    assert.match(map, /Familiar crossing fixture/);
+    assert.doesNotMatch(map, /Remembered crossing fixture|data-intent=/);
+    assert.doesNotMatch(render(state), /class="opportunity-group locality-sketch"/);
+    assert.match(render(state, createUiState({ activeView: 'world' })), /class="opportunity-group locality-sketch"/);
 });

@@ -13,7 +13,7 @@ import { isPursuitEntry } from './scenePresentation.js';
 import { JOURNAL_SECTIONS, matchesJournalSection, normalizeJournalSection, VIEW_SECTIONS, normalizeViewSection } from './uiState.js';
 
 const PRIMARY_NAV = Object.freeze([
-    ['scene', 'Scene'],
+    ['scene', 'Area'],
     ['character', 'Character'],
     ['spellbook', 'Spellbook'],
     ['journal', 'Journal'],
@@ -266,18 +266,36 @@ function renderSceneView(model, uiState = {}) {
     } else if (presentation.entrance) {
         focal += `<p class="scene-observation">You are at the entrance to ${escapeHtml(presentation.entrance.name)}.</p>`;
     }
+    const localMap = calm && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, scene.title) : '';
     const known = scene.nearby.filter(entry => entry.id !== venue?.id);
     const nearby = known.length
         ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance && entry.requiresEntry ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
         : '';
     return `
-        <section class="panel primary-view scene-view compact-view" aria-label="Scene" data-scene-mode="${escapeAttr(mode)}">
+        <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
             <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
-            <div class="scene-focal">${focal}</div>
+            <h2 class="area-heading">${escapeHtml(mode === 'travel' ? 'On the road' : scene.title)}</h2>
+            <div class="scene-focal${localMap ? ' area-with-minimap' : ''}"><div class="area-narrative">${focal}</div>${localMap}</div>
             ${renderContextActions(model.contextualActions)}
             ${calm ? nearby : ''}
             ${mode !== 'combat' && presentation.chronicle?.length ? `<section class="scene-chronicle"><h2>Recent experiences</h2>${renderChronicle(presentation.chronicle.slice(0, 3))}</section>` : ''}
         </section>`;
+}
+
+// Compact schematic: only directly navigable or physically reached entries.
+// Remembered identities without a reliable route remain in World, not on this map.
+function renderAreaMinimap(local, title) {
+    const entries = [...local.destinations, ...local.points]
+        .filter(entry => ['familiar', 'sighted'].includes(entry.navigationState))
+        .slice(0, 8);
+    const markers = entries.map((entry, index) => {
+        const angle = index * Math.PI * 2 / entries.length - Math.PI / 2;
+        const x = (80 + 54 * Math.cos(angle)).toFixed(2);
+        const y = (80 + 54 * Math.sin(angle)).toFixed(2);
+        const uncertain = entry.navigationState === 'sighted';
+        return `<g><title>${escapeHtml(entry.name)} · ${uncertain ? 'Currently reached' : 'Familiar route'}</title><line x1="80" y1="80" x2="${x}" y2="${y}" stroke="currentColor" opacity=".55" ${uncertain ? 'stroke-dasharray="3 3"' : ''}/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="2" fill="currentColor" opacity="${uncertain ? '.55' : '.85'}"/></g>`;
+    }).join('');
+    return `<aside class="area-minimap" aria-label="Local minimap"><svg viewBox="0 0 160 160" role="img" aria-label="Schematic of known nearby routes"><title>Local surroundings of ${escapeHtml(title)}</title><circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" opacity=".15"/>${markers}<circle cx="80" cy="80" r="7" class="map-cell map-current"><title>You are here</title></circle></svg><small>You are here · schematic</small><button type="button" data-view="world">World map</button></aside>`;
 }
 
 function renderSceneCombat(combat) {
