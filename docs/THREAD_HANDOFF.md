@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G5c2a partial implementation (2026-12-16): continuous bilinear centerline elevation/grade audit, signed mean/variance/grade changes, conservative shortcut simplification and tangent-space radius diagnostic in scripts/roadAlignmentPilot.mjs (32aa168); scenario capacity/capital/technology/terrain and lifecycle-cost comparison in scripts/infrastructureEconomicsPilot.mjs (bb1bf46); Node regression authored b31a0ec. Connector JS executed flat 5% slope and rejection at 4%, reference five routes at 8%: Market–Delvers, Market–Foundry and Quay–Redstone fail interpolated grade or clearance; Market–Quay 289.84 m and Delvers–Mine 258.39 m pass centerline grade but fail 12 m turning-space diagnostic. No curve geometry or continuous corridor width validation yet. Illustrative economics selects manual/pack for demand 60, budget 500 and no machinery; winch for demand 700, budget 4000 and available technology; no canonical prices or profitability claims. Previous head 65871c4 Check 49903861021 and R1 49903860937 PASS, R2 49903860870 pending at inspection; no open PRs. Node tests not locally run; newest CI [{"id":49905534572,"name":"R1 Browser Baseline","status":"in_progress","conclusion":null},{"id":49905532821,"name":"R2 Fresh Character Journey","status":"pending","conclusion":null},{"id":49905532880,"name":"Check","status":"in_progress","conclusion":null}]. No runtime/save/canon changes. G5c2 remains ACTIVE: next implement route search using continuous edge constraints and signed grade/heading continuity, actual fillet geometry and sampled width/clearance validation, then compare anchors and shared network; typed infrastructure alternatives and operational profitability still deferred within G5c2. Preserve original fixtures and legal topology.
+
 User refinement after ff0015b: G5c2 must prefer consistent uphill grades and terrain-following switchbacks; evaluate economically justified steps, ladders, terraces, walkways and vertical/inclined lifts. Design requirements recorded in geography plan and pipeline; no executable change or new validation claimed in this design-only pass.
 
 G5c1 road grade feasibility (2026-12-16), implementation 2b75b17, tests f4e2f30. Previous exact head 82bf244: Check 49901306542 and R1 49901306602 PASS; R2 49901306939 running at inspection; no open PRs.
@@ -133,7 +135,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G5c2: compare class-specific road feasibility and anchor alternatives; implement terrain-validated signed grade continuity, contour-following switchbacks, safe simplification and turning constraints; compare low/high-demand infrastructure candidates with explicit technology, capital, operating cost and capacity assumptions. Preserve legal topology and baseline fixtures; then reconcile regional orientation/water and rebuild district and placement projections. No runtime adoption.
+G5c2b: integrate continuous-grade edge feasibility into route search with signed grade and heading continuity; construct and validate actual rounded switchbacks and corridor clearance. Compare anchors and shared network only after these pass. Extend economic alternatives with typed infrastructure and profitability evidence before adoption. Preserve existing topology; no runtime changes.
 
 ## Continuity
 
