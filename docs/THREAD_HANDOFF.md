@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+User refinement after ff0015b: G5c2 must prefer consistent uphill grades and terrain-following switchbacks; evaluate economically justified steps, ladders, terraces, walkways and vertical/inclined lifts. Design requirements recorded in geography plan and pipeline; no executable change or new validation claimed in this design-only pass.
+
 G5c1 road grade feasibility (2026-12-16), implementation 2b75b17, tests f4e2f30. Previous exact head 82bf244: Check 49901306542 and R1 49901306602 PASS; R2 49901306939 running at inspection; no open PRs.
 User requested realistic road logic across elevation, diagonals, nonorthogonal alignments and switchbacks. Existing four-neighbor routes penalize slope but do not cap longitudinal grade. Keep sample grid internal; road class determines preferred grade, turning radius, width and permissible construction. Provisional experiment limits 5/8/12/20 percent (not accepted historical standards). Distinguish terrain cross-slope from longitudinal road grade; diagonal run is cellMeters*sqrt(2). No unsafe corner cutting. Report impossible routes rather than silently relaxing constraints.
 Reference seed 5905836: Market 20.64 m, Delvers 81.96 m, Quay 5.02 m, Foundry entry 33.10 m, North Redstone exit 18.09 m, Mine 67.32 m; terrain maximum 135.10 m. Existing Market–Delvers 510 m, 20.5% maximum grade, 61.32 m net ascent. Grade pilot at 8% gives candidate lengths (same five pairs in source order) 1353.68, 307.99, 235.56, 449.71, 283.14 m; maximum grades 7.90, 7.80, 7.71, 7.99, 7.57%. At 5%, three pairs unreachable. Connector JS executed reference audit and synthetic diagonal/corner tests; Node regression authored, not locally executed. See scripts/roadGradePilot.mjs and tests/roadGradePilot.test.js. Candidate paths are independent, not integrated network geometry.
@@ -131,7 +133,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G5c2: compare class-specific road feasibility and anchor alternatives, build validated shared road geometry with contour-following, safe simplification and turning constraints; then reconcile regional orientation/water and rebuild district and placement projections. No runtime adoption.
+G5c2: compare class-specific road feasibility and anchor alternatives; implement terrain-validated signed grade continuity, contour-following switchbacks, safe simplification and turning constraints; compare low/high-demand infrastructure candidates with explicit technology, capital, operating cost and capacity assumptions. Preserve legal topology and baseline fixtures; then reconcile regional orientation/water and rebuild district and placement projections. No runtime adoption.
 
 ## Continuity
 
