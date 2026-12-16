@@ -1,0 +1,50 @@
+[
+  {
+    "scale": "homestead",
+    "lots": 1,
+    "fields": 2,
+    "fieldCells": 25,
+    "reserves": 402,
+    "core": 1
+  },
+  {
+    "scale": "hamlet",
+    "lots": 8,
+    "fields": 3,
+    "fieldCells": 39,
+    "reserves": 403,
+    "core": 5
+  },
+  {
+    "scale": "village",
+    "lots": 34,
+    "fields": 8,
+    "fieldCells": 88,
+    "reserves": 406,
+    "core": 12
+  },
+  {
+    "scale": "town",
+    "lots": 78,
+    "fields": 6,
+    "fieldCells": 69,
+    "reserves": 406,
+    "core": 42
+  },
+  {
+    "scale": "city",
+    "lots": 160,
+    "fields": 4,
+    "fieldCells": 33,
+    "reserves": 406,
+    "core": 95
+  },
+  {
+    "scale": "capital",
+    "lots": 233,
+    "fields": 4,
+    "fieldCells": 39,
+    "reserves": 406,
+    "core": 150
+  }
+]
