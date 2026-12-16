@@ -774,6 +774,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await button.count() !== 1) throw new Error('No unique supplier discovery action');
                     await click(button);
                 }
+                // The final permitted supplier interaction may open Craft.
+                // Return to Journal before checking the resulting commission,
+                // including when discovery consumed the entire action budget.
+                await view('Journal');
                 await action(gloves(), /^Accept · Grip for the Resin Crews$/);
                 await assertAcceptedGloves();
             });

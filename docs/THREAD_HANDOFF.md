@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+A0 diagnosis on exact ed98ed3: Check 49716486353, R1 49716486360, Pages 49716483960 PASS; R2 49716486437 FAIL in DEV1 assisted and T2a natural manufacturing (job 153149350129), plus historical ordinary Barkboar loss. Trace shows six legitimate supplier searches, approach, then Browse wares on eighth iteration opens Craft. Loop exhausts before returning to Journal; final commission selector runs against Craft. Successful ordinary supplier trace returns to Journal and accepts. Corrective successor explicitly returns to Journal after loop; no extra discovery attempts, state injection, balance or assertion changes. Exact successor CI pending.
+
 Design-only activity checkpoints and tactics plan added, based on main 827ee3a. Exact Check 49712194490, R1 49712194447, Pages 49712192316 PASS; R2 49712194477 FAIL (DEV1 assisted manufacturing missing/ambiguous Accept · Grip for the Resin Crews card; Barkboar loss also logged as historical diagnostic). Cause not established. No runtime changes.
 
 Observe/Wander narrative action pass based on `06e1121`; exact parent Check 49710265330, R1 49710265376 and Pages 49710264047 PASS; R2 49710265372 in progress at inspection. Successor CI pending.
@@ -80,6 +82,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify A0 corrective successor exact Check/R1/R2, specifically assisted and natural supplier acceptance and downstream delivery/reopen. If coherent, A1 qualitative progress ring is next. No checkpoint runtime introduced in A0.
 
 A0 in ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md: inspect DEV1 failure trace and actual eligibility, fix only verified related regression or record explicit disposition. Then A1 on a subsequent bounded instruction. No new runtime work in design-only pass.
 
