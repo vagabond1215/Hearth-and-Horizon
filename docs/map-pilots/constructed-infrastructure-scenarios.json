@@ -1,0 +1,445 @@
+{
+  "kind": "development-infrastructure-scenarios",
+  "assumptions": "Illustrative costs, capacity, technology and site feasibility; no canonical assignments",
+  "candidates": [
+    {
+      "id": "pack",
+      "type": "pack-trail",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 20,
+        "length": 101.9803902718557,
+        "grade": 20
+      },
+      "modes": [
+        "foot",
+        "pack-animal",
+        "freight"
+      ],
+      "requires": [],
+      "capital": 100,
+      "capacity": 120,
+      "fixedAnnual": 30,
+      "unitCost": 5,
+      "access": "restricted",
+      "operatingMinutes": 15,
+      "payload": 1,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "steps",
+      "type": "steps",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 20,
+        "length": 101.9803902718557,
+        "grade": 20
+      },
+      "modes": [
+        "foot"
+      ],
+      "requires": [
+        "masonry"
+      ],
+      "capital": 180,
+      "capacity": 1000,
+      "fixedAnnual": 20,
+      "unitCost": 0.2,
+      "access": "restricted",
+      "operatingMinutes": 8,
+      "payload": 1,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "ladder",
+      "type": "ladder",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 0,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 0,
+        "rise": 20,
+        "length": 20,
+        "grade": null
+      },
+      "modes": [
+        "foot"
+      ],
+      "requires": [
+        "carpentry"
+      ],
+      "capital": 80,
+      "capacity": 100,
+      "fixedAnnual": 15,
+      "unitCost": 0.5,
+      "access": "restricted",
+      "operatingMinutes": 6,
+      "payload": 1,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "walkway",
+      "type": "walkway",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 25
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 5,
+        "length": 100.12492197250393,
+        "grade": 5
+      },
+      "modes": [
+        "foot"
+      ],
+      "requires": [
+        "carpentry"
+      ],
+      "capital": 250,
+      "capacity": 1000,
+      "fixedAnnual": 30,
+      "unitCost": 0.2,
+      "access": "restricted",
+      "operatingMinutes": 5,
+      "payload": 1,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "terrace",
+      "type": "terrace",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 20,
+        "length": 101.9803902718557,
+        "grade": 20
+      },
+      "modes": [],
+      "requires": [
+        "masonry"
+      ],
+      "capital": 500,
+      "capacity": 0,
+      "fixedAnnual": 40,
+      "unitCost": 0,
+      "access": "restricted",
+      "operatingMinutes": 0,
+      "payload": 0,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": true,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "wall",
+      "type": "retaining-wall",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 20,
+        "length": 101.9803902718557,
+        "grade": 20
+      },
+      "modes": [],
+      "requires": [
+        "masonry"
+      ],
+      "capital": 350,
+      "capacity": 0,
+      "fixedAnnual": 20,
+      "unitCost": 0,
+      "access": "restricted",
+      "operatingMinutes": 0,
+      "payload": 0,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": true,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "incline",
+      "type": "inclined-lift",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 100,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 100,
+        "rise": 20,
+        "length": 101.9803902718557,
+        "grade": 20
+      },
+      "modes": [
+        "freight"
+      ],
+      "requires": [
+        "winch",
+        "guideway"
+      ],
+      "capital": 2500,
+      "capacity": 1000,
+      "fixedAnnual": 180,
+      "unitCost": 1,
+      "access": "restricted",
+      "operatingMinutes": 4,
+      "payload": 10,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    },
+    {
+      "id": "vertical",
+      "type": "vertical-lift",
+      "from": {
+        "x": 0,
+        "y": 0,
+        "elevation": 20
+      },
+      "to": {
+        "x": 0,
+        "y": 0,
+        "elevation": 40
+      },
+      "geometry": {
+        "run": 0,
+        "rise": 20,
+        "length": 20,
+        "grade": null
+      },
+      "modes": [
+        "freight"
+      ],
+      "requires": [
+        "winch",
+        "lift-frame"
+      ],
+      "capital": 3500,
+      "capacity": 1200,
+      "fixedAnnual": 250,
+      "unitCost": 0.8,
+      "access": "restricted",
+      "operatingMinutes": 3,
+      "payload": 12,
+      "maintenanceDays": 0,
+      "terrainFeasible": true,
+      "geometryFeasible": true,
+      "landWork": false,
+      "legalEdge": false,
+      "status": "development-candidate"
+    }
+  ],
+  "scenarios": {
+    "outpost": {
+      "mode": "freight",
+      "selected": "pack",
+      "results": [
+        {
+          "id": "pack",
+          "blockers": [],
+          "delivered": 300,
+          "lifecycleCost": 1750,
+          "feasible": true,
+          "netBenefit": 1250
+        },
+        {
+          "id": "incline",
+          "blockers": [
+            "capital",
+            "technology",
+            "economic-return"
+          ],
+          "delivered": 300,
+          "lifecycleCost": 3700,
+          "feasible": false,
+          "netBenefit": -700
+        }
+      ],
+      "excluded": [
+        "steps",
+        "terrace",
+        "wall"
+      ],
+      "status": "scenario-only"
+    },
+    "quarry": {
+      "mode": "freight",
+      "selected": "incline",
+      "results": [
+        {
+          "id": "incline",
+          "blockers": [],
+          "delivered": 3500,
+          "lifecycleCost": 6900,
+          "feasible": true,
+          "netBenefit": 28100
+        },
+        {
+          "id": "pack",
+          "blockers": [
+            "throughput"
+          ],
+          "delivered": 600,
+          "lifecycleCost": 3250,
+          "feasible": false,
+          "netBenefit": 2750
+        }
+      ],
+      "excluded": [
+        "steps",
+        "terrace",
+        "wall"
+      ],
+      "status": "scenario-only"
+    },
+    "pedestrian": {
+      "mode": "foot",
+      "selected": "steps",
+      "results": [
+        {
+          "id": "steps",
+          "blockers": [],
+          "delivered": 1500,
+          "lifecycleCost": 580,
+          "feasible": true,
+          "netBenefit": 3920
+        },
+        {
+          "id": "pack",
+          "blockers": [
+            "throughput",
+            "economic-return"
+          ],
+          "delivered": 600,
+          "lifecycleCost": 3250,
+          "feasible": false,
+          "netBenefit": -1450
+        }
+      ],
+      "excluded": [
+        "terrace",
+        "wall",
+        "incline"
+      ],
+      "status": "scenario-only"
+    },
+    "unprofitable": {
+      "mode": "freight",
+      "selected": null,
+      "results": [
+        {
+          "id": "pack",
+          "blockers": [
+            "economic-return"
+          ],
+          "delivered": 300,
+          "lifecycleCost": 1750,
+          "feasible": false,
+          "netBenefit": -1450
+        },
+        {
+          "id": "incline",
+          "blockers": [
+            "capital",
+            "technology",
+            "economic-return"
+          ],
+          "delivered": 300,
+          "lifecycleCost": 3700,
+          "feasible": false,
+          "netBenefit": -3400
+        }
+      ],
+      "excluded": [
+        "steps",
+        "terrace",
+        "wall"
+      ],
+      "status": "scenario-only"
+    }
+  }
+}
