@@ -29,7 +29,7 @@ test('Scene follows actual locality, journey, wilderness, work and combat withou
     assert.match(html, /data-view="scene"[^>]*>Area<\/button>/);
     assert.match(html, /aria-label="Area"/);
     assert.match(html, /class="area-minimap"/);
-    assert.match(html, /data-view="world">World map<\/button>/);
+    assert.doesNotMatch(html, /data-view="world">World map<\/button>|>Known Places<\/button>|You are here · schematic/);
     assert.equal(count(html, /<svg class="minimap"/g), 0);
     assert.equal(model(state).scene.presentation.weather, null);
     assert.doesNotMatch(render(state, createUiState({ journalGuideTips: false })), /class="scene-guide"/);
@@ -159,7 +159,9 @@ test('Area narrative and recent actions precede controls, with the map above cha
     const html = renderGameScreen({ ...view, scene: { ...view.scene, recent: ['You look around the streets.'] } }, ui);
     assert.doesNotMatch(html, /area-awareness|Familiar routes|Familiar places|area-heading/);
     assert.match(html, /You find yourself in/);
-    assert.ok(html.indexOf('You look around the streets.') < html.indexOf('class="context-bar"'));
+    assert.ok(html.indexOf('You look around the streets.') < html.indexOf('class="area-command-column"'));
+    assert.match(html, /class="area-log-column"/);
+    assert.match(html, /class="area-command-column"/);
     assert.equal(count(html, /class="activity-feed-lines"/g), 1);
     assert.ok(html.indexOf('class="status-column"') < html.indexOf('class="area-minimap"'));
     assert.ok(html.indexOf('class="area-minimap"') < html.indexOf('class="panel status-panel"'));

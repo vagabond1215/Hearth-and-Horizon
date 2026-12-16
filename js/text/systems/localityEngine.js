@@ -152,7 +152,7 @@ function resolveLocalityLook(state, options = {}, elapsed = null) {
     const candidates = createExplorationCandidates(state, current)
         .filter(candidate => candidate.kind === 'poi' ? !hasSightedPoi(state, candidate.poi.id) : !hasSightedConnection(state, candidate.connection.id))
         .map(candidate => ({ ...candidate, weight: candidate.weight * (candidate.kind === 'poi' && immediate.has(candidate.poi.id) ? 6 : 1) }));
-    if (!candidates.length) return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to choose your next destination.', { targetType: null, targetId: null });
+    if (!candidates.length) return ok('locality.observed', 'Nothing else catches your attention here. Choose a place or route from the local list.', { targetType: null, targetId: null });
     const advance = elapsed ? null : advanceSimulationUntilInterrupt(state, DEFAULT_LOCALITY_LOOK_SECONDS, { worldTimeOptions: { source: 'localityEngine' } });
     if (advance?.data?.interrupted) return fail('locality.look-interrupted', 'Your attention is drawn elsewhere.', { interrupt: advance.data.interrupt, secondsAdvanced: advance.data.secondsAdvanced });
     const chosen = chooseWeighted(candidates, resolveExplorationRoll(state, nextExplorationSequence(state), options.rng));
@@ -184,7 +184,7 @@ function resolveLocalityLook(state, options = {}, elapsed = null) {
     }
 
     // Looking without a new observation does not move the player.
-    return ok('locality.observed', 'Nothing else catches your attention here. Open Known Places to return to a remembered location.', {
+    return ok('locality.observed', 'Nothing else catches your attention here. Choose a remembered place from the local list.', {
         targetType: null,
         targetId: null,
     });
@@ -214,7 +214,7 @@ function resolveLocalityExplore(state, options = {}, elapsed = null) {
     }
     const candidates = createExplorationCandidates(state, current);
     if (!target && !targetConnection && !candidates.length) {
-        return ok('locality.exploration-exhausted', 'You know your way around this district. Choose a place or route from Known Places.', {
+        return ok('locality.exploration-exhausted', 'You know your way around this district. Choose a place or route from the local list.', {
             outcome: 'exhausted', secondsAdvanced: 0,
         });
     }

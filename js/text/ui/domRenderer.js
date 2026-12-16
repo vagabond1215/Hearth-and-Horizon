@@ -42,8 +42,8 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
     const centralActivity = sceneActive && ['travel', 'activity'].includes(sceneMode);
     return `
         ${renderHeader(model, uiState, session)}
-        <main class="game-layout${centralMap ? ' scene-map-central' : centralActivity ? ' scene-focus-layout' : ''}">
-            ${centralMap || centralActivity ? '' : renderExplorationColumn(model, uiState.activeView)}
+        <main class="game-layout${sceneActive ? ' area-desktop-layout' : ''}${centralMap ? ' scene-map-central' : centralActivity ? ' scene-focus-layout' : ''}">
+            ${sceneActive || centralMap || centralActivity ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
                 ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
@@ -53,10 +53,10 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             </section>
 
             <aside class="status-column" aria-label="Character status">
-                ${sceneActive && ['settlement', 'venue'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, model.scene.title) : ''}
-                ${centralMap ? `<section class="panel area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map)}${renderMovementPad(model.movement)}</section>` : ''}
+                ${sceneActive && ['settlement', 'venue', 'activity'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, model.scene.title) : ''}
+                ${centralMap ? `<section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>` : ''}
                 ${renderCharacterStatus(model.character, uiState)}
-                ${centralActivity ? '' : renderActivityStatus(model.activity)}
+                ${sceneActive ? '' : renderActivityStatus(model.activity)}
                 ${sceneActive && sceneMode !== 'combat' ? renderPursuits(model.scene.presentation?.pursuits ?? []) : ''}
             </aside>
         </main>
@@ -163,7 +163,7 @@ export function renderCreatorIntro(state, uiState, session = {}) {
     `;
 }
 
-export function renderMinimap(map) {
+export function renderMinimap(map, compact = false) {
     if (!map) return '<div class="minimap-empty">No local map knowledge.</div>';
     const width = Math.max(1, map.width);
     const height = Math.max(1, map.height);
@@ -192,11 +192,11 @@ export function renderMinimap(map) {
 
     return `
         <div class="minimap-wrap">
-            <div class="map-caption"><strong>${escapeHtml(map.placeName)}</strong><span>${escapeHtml(map.currentLabel)}</span></div>
+            ${compact ? '' : `<div class="map-caption"><strong>${escapeHtml(map.placeName)}</strong><span>${escapeHtml(map.currentLabel)}</span></div>`}
             <svg class="minimap" viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Discovered local map of ${escapeAttr(map.placeName)}">
                 ${connections}${cells}
             </svg>
-            <div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Known</span><span>faint paths = not yet traveled</span></div>
+            ${compact ? '' : `<div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Known</span><span>faint paths = not yet traveled</span></div>`}
         </div>
     `;
 }
@@ -257,9 +257,9 @@ function renderSceneView(model, uiState = {}) {
         const journey = presentation.journey;
         focal = `<div class="scene-journey"><h2>${journey?.waiting ? 'Waiting to depart' : 'On the road'}</h2>
             <div class="scene-route"><span>${escapeHtml(journey?.from ?? scene.title)}</span><span aria-hidden="true">→</span><strong>${escapeHtml(journey?.to ?? model.activity?.detail ?? 'Destination')}</strong></div>
-            ${renderActivityStatus(model.activity)}</div>`;
+            </div>`;
     } else if (mode === 'activity') {
-        focal = renderActivityStatus(model.activity);
+        focal = surroundings;
     } else if (mode === 'venue' && venue) {
         focal = `<h2 class="scene-venue-name">${escapeHtml(venue.name)}</h2><p class="scene-description">${escapeHtml(venue.notes)}</p>`;
     } else if (mode === 'wilderness' && model.map) {
@@ -267,17 +267,17 @@ function renderSceneView(model, uiState = {}) {
     } else if (presentation.entrance) {
         focal += `<p class="scene-observation">You are at the entrance to ${escapeHtml(presentation.entrance.name)}.</p>`;
     }
-    const known = scene.nearby.filter(entry => entry.id !== venue?.id);
+    const local = model.information?.local;
+    const known = local?.mode === 'locality' ? [...local.destinations, ...local.points] : scene.nearby;
     const nearby = known.length
-        ? `<section class="scene-observations"><h2>${mode === 'wilderness' ? 'Nearby' : 'Known local places'}</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.atEntrance && entry.requiresEntry ? 'Entrance reached' : formatType(entry.type))}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')}</div></section>`
-        : '';
+        ? `<section class="scene-observations"><h2>Places</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.present ? 'Here now' : entry.navigationState === 'remembered' ? 'Remembered · retrace needed' : entry.navigationState === 'familiar' ? 'Familiar route' : 'Recently spotted')}</small>${calm && !entry.present ? informationActionButton(entry.action) : ''}</article>`).join('')}</div></section>`
+        : '<section class="scene-observations"><h2>Places</h2><p class="empty-note">No local places found yet.</p></section>';
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
-            <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
+            <div class="area-log-column"><div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
             <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
-            ${renderActivityFeed(scene.recent, true)}
-            ${renderContextActions(model.contextualActions)}
-            ${calm ? nearby : ''}
+            ${renderActivityFeed(scene.recent, true)}</div>
+            <div class="area-command-column"><h2>Actions</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${mode !== 'combat' ? nearby : ''}</div>
         </section>`;
 }
 
@@ -294,7 +294,7 @@ function renderAreaMinimap(local, title) {
         const uncertain = entry.navigationState === 'sighted';
         return `<g><title>${escapeHtml(entry.name)} · ${uncertain ? 'Currently reached' : 'Familiar route'}</title><line x1="80" y1="80" x2="${x}" y2="${y}" stroke="currentColor" opacity=".55" ${uncertain ? 'stroke-dasharray="3 3"' : ''}/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="2" fill="currentColor" opacity="${uncertain ? '.55' : '.85'}"/></g>`;
     }).join('');
-    return `<aside class="area-minimap" aria-label="Local minimap"><svg viewBox="0 0 160 160" role="img" aria-label="Schematic of known nearby routes"><title>Local surroundings of ${escapeHtml(title)}</title><circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" opacity=".15"/>${markers}<circle cx="80" cy="80" r="7" class="map-cell map-current"><title>You are here</title></circle></svg><small>You are here · schematic</small><button type="button" data-view="world">World map</button></aside>`;
+    return `<aside class="area-minimap" aria-label="Local minimap"><svg viewBox="0 0 160 160" role="img" aria-label="Schematic of known nearby routes"><title>Local surroundings of ${escapeHtml(title)}</title><circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" opacity=".15"/>${markers}<circle cx="80" cy="80" r="7" class="map-cell map-current"><title>You are here</title></circle></svg></aside>`;
 }
 
 function renderSceneCombat(combat) {

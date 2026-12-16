@@ -82,7 +82,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         const actual = await scene.getAttribute('data-scene-mode');
         if (actual !== expected) throw new Error('Scene expected ' + expected + '; got ' + actual);
         if (await page.locator('.context-bar').count() !== 1 || await scene.locator('.context-bar').count() !== 1) throw new Error('Scene does not have one contextual action bar');
-        const focal = { settlement: '.scene-description', venue: '.scene-venue-name', wilderness: '.scene-description', travel: '.scene-route', activity: '.scene-focal .activity-panel', combat: '.scene-combatant' }[expected];
+        const focal = { settlement: '.scene-description', venue: '.scene-venue-name', wilderness: '.scene-description', travel: '.scene-route', activity: '.area-command-column .activity-panel', combat: '.scene-combatant' }[expected];
         if (!(await scene.locator(focal).count())) throw new Error('Scene lacks expected focal element: ' + expected);
         if (expected === 'wilderness') {
             if (await page.locator('.status-column .area-field-minimap .minimap').count() !== 1 || await page.locator('.minimap').count() !== 1 || await page.getByLabel('Movement controls', { exact: true }).count() !== 1) throw new Error('Wilderness map or movement duplicated');

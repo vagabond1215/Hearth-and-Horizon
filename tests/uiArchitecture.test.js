@@ -88,9 +88,9 @@ test('DOM game shell retains discovery-safe map and movement controls in wildern
     const uiState = createUiState({ screen: 'game', activeView: 'scene' });
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState, { displayName: 'Local Player' });
 
-    assert.match(html, /Local Map/);
+    assert.match(html, /class="area-field-minimap" aria-label="Local minimap"/);
     assert.match(html, /<svg class="minimap"/);
-    assert.match(html, /1 places traced/);
+    assert.doesNotMatch(html, /1 places traced/);
     assert.match(html, /aria-label="Movement controls"/);
     assert.doesNotMatch(html, /G-10|A-M|1\/32 explored/);
 });

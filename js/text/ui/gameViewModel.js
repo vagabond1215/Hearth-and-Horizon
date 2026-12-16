@@ -215,7 +215,6 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             return [
                 ...dedupeActions(actions).slice(0, 4),
                 directAction('context:locality-poi-leave', 'Leave', 'locality.poi.leave', {}, 'travel'),
-                directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
             ];
         }
 
@@ -232,7 +231,6 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                 }),
                 ...(discovery.canLook ? [directAction('context:locality-look', 'Look Around', 'locality.look', {}, 'exploration')] : []),
                 ...(discovery.canExplore ? [directAction('context:locality-explore', 'Continue Exploring', 'locality.explore', {}, 'exploration')] : []),
-                directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
             ];
         }
 
@@ -241,7 +239,6 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             return dedupeActions([
                 ...denseTransportEntries.map(transportBoardAction),
                 ...(discovery.canExplore ? [directAction('context:locality-explore', 'Explore', 'locality.explore', {}, 'exploration')] : []),
-                directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'),
             ]);
         }
 
@@ -273,7 +270,7 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         // Keep every local scheduled departure in the contextual action budget.
         const bookingActions = (transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction);
         const rest = localityOpportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
-        return dedupeActions([...actions.slice(0, 5 - bookingActions.length), ...bookingActions, directAction('context:locality-list', 'Known Places', 'ui.view.open', { view: 'world' }, 'utility'), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
+        return dedupeActions([...actions.slice(0, 5 - bookingActions.length), ...bookingActions, ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
     }
 
     const points = nearby ?? getContextualPois(state).map(toNearbyRecord);

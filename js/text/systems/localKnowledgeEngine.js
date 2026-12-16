@@ -537,7 +537,19 @@ function isValidGuidanceTarget(targetType, targetId) {
 
 function describeUnknownPoi(poi) {
     switch (poi.type) {
-        case 'vendor': return 'a merchant or stall';
+        case 'vendor': {
+            const tags = new Set(poi.tags ?? []);
+            if (tags.has('weapons')) return 'a weapons merchant';
+            if (tags.has('armor')) return 'an armourer';
+            if (tags.has('mapVendor')) return 'a map seller';
+            if (tags.has('fishery')) return 'a fish merchant';
+            if (tags.has('food')) return 'a food vendor';
+            if (tags.has('provisions')) return 'a provisions merchant';
+            if (tags.has('produce')) return 'a produce merchant';
+            if (tags.has('items') || tags.has('standardVendor')) return 'a general goods merchant';
+            if (tags.has('regionalVendor')) return 'a trader in local goods';
+            return 'a merchant';
+        }
         case 'shop': return 'a shopfront';
         case 'guild': return 'a guild office';
         case 'quest':

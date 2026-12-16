@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+Desktop three-column Area pass based on `5a6cdb5`; exact parent R1/R2/Pages passed, Check failed one obsolete wilderness map heading/count assertion (corrected here). Successor CI and visual review pending.
+
 Narrative-first layout pass based on verified `e28bd8a`; successor exact CI pending. User confirmed minimap belongs above character data on right.
 
 Area awareness pass based on verified main `b14737f83ef175f6ed236a796cd861ca04677e8b`. New runtime successor adds read-only awareness projection and compact summary; exact successor CI not yet verified. Existing version contracts unchanged.
@@ -22,6 +24,8 @@ Benchmark:     3
 First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
+
+Desktop landscape Area: narrative majority left, commands and knowledge-filtered actionable Places central, minimap full rail width above character right. Remove Known Places and map shortcuts/caption; observable vendor tags replace generic merchant label. Keep Look Around (observation) and Explore (qualifying movement) distinct pending user decision. Header/timepiece awareness remains deferred. No save or simulation changes.
 
 Current user-directed unit: remove numerical awareness strip and redundant Area heading, integrate existing live action feed into main narrative before controls, relocate settlement and wilderness maps to right status pane. Keep World detail and movement guards. Header region/calendar and timepiece-aware exact clock concealment remain next, not implemented here; existing browser clock and location assertions must retain genuine evidence. No new persisted state.
 
