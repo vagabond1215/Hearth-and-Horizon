@@ -15,3 +15,6 @@ Original seeded 96x96 coastal-upland fixture (10 m sampling, illustrative dimens
 
 ## G2a infrastructure pilot
 Six provisional anchors, five weighted routes on dry land, one explicit bridge across river/flood margins. Bridge selection requires far-bank connectivity to northern map edge (initial test seed 6 exposed this requirement). Quay is inland approach, not actual port. Terrain routing uses four-neighbor sample graph, elevation/slope/woodland cost; not smoothed physical roads or game time. G2b profile-driven hydrology/drainage and shoreline access remain next. No canon/runtime changes.
+
+## G2b1 water topology and waterfront access
+Added explicit discrete water-to-sea connectivity, decreasing outlet-distance downstream links and validated provisional quay approach to coastal landing. Raised access is designated separately from ordinary roads; excluded ground remains excluded for building. This is topology, not physical drainage, depth, flood engineering or navigable maritime route. Additional terrain profiles and elevation-consistent drainage remain G2b2. See [procedural reference ledger](PROCEDURAL_GEOGRAPHY_REFERENCES.md) for all reference sessions and cross-scale design intent.

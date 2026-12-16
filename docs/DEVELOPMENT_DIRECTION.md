@@ -16,7 +16,7 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 ## Geography and settlement generation
 
-[Geography-first settlement generation and starting-world options](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md) establishes terrain and hydrology as the constraints for urban growth, with unbuilt land as a first-class feature and visual geometry separate from legal navigation and player knowledge. Generated starting-world mode is a proposal, not a shipped capability.
+[Geography-first settlement generation and starting-world options](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md) establishes terrain and hydrology as the constraints for urban growth, with unbuilt land as a first-class feature and visual geometry separate from legal navigation and player knowledge. Generated starting-world mode is a proposal, not a shipped capability. The [procedural geography reference ledger](PROCEDURAL_GEOGRAPHY_REFERENCES.md) preserves the region-to-room architecture and reference provenance.
 
 ## Product identity
 

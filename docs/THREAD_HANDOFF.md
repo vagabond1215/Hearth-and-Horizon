@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+G2b1 waterfront and reference closeout based on 1211ecf: Check 49891107619, R1 49891107553, Pages 49891105008 PASS; R2 49891107635 running at inspection. Captured all inspected Watabou session URLs, seeds, source review, UI/knowledge design, shared region-to-room spatial contract and deferred starting-world proposal in PROCEDURAL_GEOGRAPHY_REFERENCES.md. Added water-only outlet graph, designated raised access/pier to coastal landing; reference seed + 30 alternate seeds and deterministic repeat exercised in connector JS, Node test authored not locally run. No physical flow or additional terrain profile yet. No canon/runtime/save change. Restart prompt refreshed; older next-action entries superseded.
+
 G2a infrastructure pilot based on b814ed3: Check 49889834954, R1 49889834985, Pages 49889832558 PASS; R2 49889834900 running at inspection. Six provisional anchors, five weighted routes, explicit bridge with far-bank exit connectivity. Initial seed 6 disconnected approach fixed by selecting only north-edge-connected bridge landings. Reference plus 30 seeds and deterministic repeat exercised in connector JS; Node test authored, not locally run. SVG/JSON generated. G2b hydrology/profile and shoreline access pending; no canon/runtime/save change.
 
 G1 geography-first pilot based on ded5bf4: Check 49888287464, R1 49888287519, Pages 49888285956 PASS; R2 49888287257 running at inspection. User selected geography/topography before settlement growth, asked about player-generated starting city. Recorded design and recommended optional isolated generated frontier world vs default canonical arrival, not implemented/approved. Added deterministic 96x96 terrain fixture, elevation, provisional graded river/coast, slope/moisture/flood and conservative suitability, 3 SVG views. Seed 5905836 plus 30 additional seeds validated in connector JS and repeat determinism; Node suite authored not locally run. No real drainage solver, route/growth, canonical geography, runtime or save changes. See GEOGRAPHY_AND_STARTING_WORLD_PLAN.md.
@@ -107,39 +109,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-G2b profile-driven hydrology/drainage and explicit shoreline access; retain validated route constraints. Then G3 sparse corridor growth. No generated-world runtime yet.
-
-G2 terrain constraints and anchor/route pilot: profile-driven terrain, explicit hydrology connectivity and suitable settlement anchors/roads, no urban fill until route constraints validated. Generated starter mode remains design proposal, not runtime assignment.
-
-L1c: validate and correct district envelope geometry, construct explicit street centerlines and shared-boundary portals; preserve three canonical crossings. Then map canonical POIs and external exits. Watabou export not required.
-
-L1b: inspect actual Watabou export when supplied, verify district geometry and map existing POIs/canonical external exits to sectors without runtime change. Then persistent sector knowledge. Do not resume subordinate investigation ahead of the new spatial architecture.
-
-Verify C1b foundation exact Check/R1/R2. Then integrate one locality investigation with explicit parent-child ownership, offset accounting and persisted lifecycle; do not expose generic suspension to unsupported domain callers. Add browser evidence. Tactics remain deferred.
-
-Verify exact successor R1 registered decision scenario and R2. C1b remains gated on decision lifecycle evidence. No new runtime complexity in harness repair.
-
-Verify exact successor Check/R1/R2 including new decision scenario; fix observed failures before C1b. C1b requires a canonical known-target investigation and explicit child ownership/time accounting, not a cosmetic invented encounter.
-
-Verify C1a exact CI and add ordinary browser pause/continue/stop/save-reopen evidence; C1b actual benign investigation and suspend/resume child ownership remain next before tactics. No automatic consequential encounters yet.
-
-Verify B3 exact Check/R1/R2 and context/narrative restore tests. Reconcile B2 R2 if not superseded. Then C1 benign interactive decision checkpoint design/implementation using canonical locality intent and persisted token; no theft/combat tactics yet. Full cross-activity narrative history remains separate.
-
-Verify B2 exact Check/R1/R2, actual checkpoint clock and save/reopen, interrupt conservation, ordinary discovery and downstream manufacturing. Repair verified regressions before B3 authored context/narrative projection. Do not add interactive events or tactics yet.
-
-Verify B1 exact Check/R1/R2. Next B2 is incremental locality checkpoint execution using existing timed-task and interrupt owners; inspect persistence/version contract and exactly-once receipts before integrating. Do not implement tactics or consequential events in that unit.
-
-Reconcile exact A0/A1 R2 results and verify A1 Check/R1, progress screenshot, save/reopen and no early outcome. If coherent, B1 pure checkpoint planner and validation contract next. Do not introduce incremental world advancement until B2.
-
-Verify A0 corrective successor exact Check/R1/R2, specifically assisted and natural supplier acceptance and downstream delivery/reopen. If coherent, A1 qualitative progress ring is next. No checkpoint runtime introduced in A0.
-
-A0 in ACTIVITY_CHECKPOINTS_AND_TACTICS_PLAN.md: inspect DEV1 failure trace and actual eligibility, fix only verified related regression or record explicit disposition. Then A1 on a subsequent bounded instruction. No new runtime work in design-only pass.
-
-Verify Observe/Wander exact-head Check/R1/R2, including variable-duration save/reopen, interruption, and no visible countdown. Inspect desktop activity presentation. Expand authored contextual variants and other activity timing only after this locality pass is verified.
-
-Verify narrative layout successor exact-head Check/R1/R2 and viewport. Then implement region/calendar header and timepiece-gated time with read-only canonical clock test evidence, followed by outcome-specific narrative. The previous R2 harness gate has a successful workflow on inspected main; inspect detailed evidence before claiming independent human acceptance.
-
-Continue from current main. Refresh exact successor Check/R1/R2; inspect T2a natural glove manufacturing and final delivery/reopen. Fix only actual related regressions and record evidence. Once the remaining blocking ordinary journey passes, select the next bounded user-directed locality refinement: authored location discovery difficulty and access constraints, preserving independent Y/X and unknown-location hiding. Private entrances, map polish, human testing, save refusal feedback, seed/contract review remain separate follow-ups. No automatic phase promotion.
+G2b2: implement a profile-driven second terrain type (inland river valley or lake) and elevation-consistent drainage constraints, retaining explicit legal crossings and water access. Verify exact successor CI, validate generated topology and keep geometry development-only. Then G3 sparse road-oriented growth. Do not implement starter-world UI, caves, dungeons, interiors, or tactics yet.
 
 ## Continuity
 
@@ -147,4 +117,4 @@ Preserve AGENTS, [development direction](DEVELOPMENT_DIRECTION.md), [world polic
 
 ## Standard restart
 
-Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md and required authorities. Refresh actual main and exact CI; PR #415 is already merged. Resume the single next bounded action from the current handoff, not earlier conversation or stale branches. Validate, commit, update the rolling handoff, report actual evidence and blockers. No deferred recipe expansion, no repeated closed audits, no First Playable promotion without human acceptance and user approval.
+Continue Hearth & Horizon exclusively in `vagabond1215/ffxi-text-rpg`. Read AGENTS.md and required authorities in order, then docs/GEOGRAPHY_AND_STARTING_WORLD_PLAN.md, docs/PROCEDURAL_GEOGRAPHY_REFERENCES.md, docs/SETTLEMENT_SECTOR_PLAN.md and relevant pilot scripts/data. Refresh actual main, open PRs and exact CI. Current priority is geography-first G2b2, not historic R4, polygon-first L1c or C1b investigation. Follow the single next bounded action above; preserve canonical world, deterministic generation, legal topology, knowledge-safe UI and separate fictional time. Existing pilots are development artifacts, not runtime canon. Watabou is read-only reference, no GPL copying or dependency. Starting-city generation remains a proposal. Validate, commit, update handoff and pipeline, report exact evidence/blockers. No maturity promotion without human acceptance and explicit approval.

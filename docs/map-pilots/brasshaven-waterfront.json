@@ -1,0 +1,1422 @@
+{
+  "version": 1,
+  "kind": "development-waterfront-fixture",
+  "seed": 5905836,
+  "hydrology": {
+    "river": [
+      {
+        "cell": 2385,
+        "downstream": 2386,
+        "outletDistance": 5
+      },
+      {
+        "cell": 2386,
+        "downstream": 2387,
+        "outletDistance": 4
+      },
+      {
+        "cell": 2387,
+        "downstream": 2388,
+        "outletDistance": 3
+      },
+      {
+        "cell": 2388,
+        "downstream": 2389,
+        "outletDistance": 2
+      },
+      {
+        "cell": 2389,
+        "downstream": 2390,
+        "outletDistance": 1
+      },
+      {
+        "cell": 2477,
+        "downstream": 2478,
+        "outletDistance": 9
+      },
+      {
+        "cell": 2478,
+        "downstream": 2479,
+        "outletDistance": 8
+      },
+      {
+        "cell": 2479,
+        "downstream": 2480,
+        "outletDistance": 7
+      },
+      {
+        "cell": 2480,
+        "downstream": 2481,
+        "outletDistance": 6
+      },
+      {
+        "cell": 2481,
+        "downstream": 2482,
+        "outletDistance": 5
+      },
+      {
+        "cell": 2482,
+        "downstream": 2483,
+        "outletDistance": 4
+      },
+      {
+        "cell": 2483,
+        "downstream": 2484,
+        "outletDistance": 3
+      },
+      {
+        "cell": 2484,
+        "downstream": 2485,
+        "outletDistance": 2
+      },
+      {
+        "cell": 2485,
+        "downstream": 2486,
+        "outletDistance": 1
+      },
+      {
+        "cell": 2570,
+        "downstream": 2571,
+        "outletDistance": 12
+      },
+      {
+        "cell": 2571,
+        "downstream": 2572,
+        "outletDistance": 11
+      },
+      {
+        "cell": 2572,
+        "downstream": 2573,
+        "outletDistance": 10
+      },
+      {
+        "cell": 2573,
+        "downstream": 2574,
+        "outletDistance": 9
+      },
+      {
+        "cell": 2574,
+        "downstream": 2575,
+        "outletDistance": 8
+      },
+      {
+        "cell": 2575,
+        "downstream": 2576,
+        "outletDistance": 7
+      },
+      {
+        "cell": 2576,
+        "downstream": 2577,
+        "outletDistance": 6
+      },
+      {
+        "cell": 2577,
+        "downstream": 2578,
+        "outletDistance": 5
+      },
+      {
+        "cell": 2578,
+        "downstream": 2579,
+        "outletDistance": 4
+      },
+      {
+        "cell": 2579,
+        "downstream": 2580,
+        "outletDistance": 3
+      },
+      {
+        "cell": 2580,
+        "downstream": 2581,
+        "outletDistance": 2
+      },
+      {
+        "cell": 2581,
+        "downstream": 2582,
+        "outletDistance": 1
+      },
+      {
+        "cell": 2663,
+        "downstream": 2664,
+        "outletDistance": 16
+      },
+      {
+        "cell": 2664,
+        "downstream": 2665,
+        "outletDistance": 15
+      },
+      {
+        "cell": 2665,
+        "downstream": 2666,
+        "outletDistance": 14
+      },
+      {
+        "cell": 2666,
+        "downstream": 2667,
+        "outletDistance": 13
+      },
+      {
+        "cell": 2667,
+        "downstream": 2668,
+        "outletDistance": 12
+      },
+      {
+        "cell": 2668,
+        "downstream": 2669,
+        "outletDistance": 11
+      },
+      {
+        "cell": 2669,
+        "downstream": 2670,
+        "outletDistance": 10
+      },
+      {
+        "cell": 2670,
+        "downstream": 2671,
+        "outletDistance": 9
+      },
+      {
+        "cell": 2671,
+        "downstream": 2672,
+        "outletDistance": 8
+      },
+      {
+        "cell": 2672,
+        "downstream": 2673,
+        "outletDistance": 7
+      },
+      {
+        "cell": 2673,
+        "downstream": 2577,
+        "outletDistance": 6
+      },
+      {
+        "cell": 2757,
+        "downstream": 2758,
+        "outletDistance": 19
+      },
+      {
+        "cell": 2758,
+        "downstream": 2759,
+        "outletDistance": 18
+      },
+      {
+        "cell": 2759,
+        "downstream": 2760,
+        "outletDistance": 17
+      },
+      {
+        "cell": 2760,
+        "downstream": 2761,
+        "outletDistance": 16
+      },
+      {
+        "cell": 2761,
+        "downstream": 2762,
+        "outletDistance": 15
+      },
+      {
+        "cell": 2762,
+        "downstream": 2763,
+        "outletDistance": 14
+      },
+      {
+        "cell": 2763,
+        "downstream": 2764,
+        "outletDistance": 13
+      },
+      {
+        "cell": 2764,
+        "downstream": 2765,
+        "outletDistance": 12
+      },
+      {
+        "cell": 2765,
+        "downstream": 2669,
+        "outletDistance": 11
+      },
+      {
+        "cell": 2851,
+        "downstream": 2852,
+        "outletDistance": 22
+      },
+      {
+        "cell": 2852,
+        "downstream": 2853,
+        "outletDistance": 21
+      },
+      {
+        "cell": 2853,
+        "downstream": 2854,
+        "outletDistance": 20
+      },
+      {
+        "cell": 2854,
+        "downstream": 2855,
+        "outletDistance": 19
+      },
+      {
+        "cell": 2855,
+        "downstream": 2856,
+        "outletDistance": 18
+      },
+      {
+        "cell": 2856,
+        "downstream": 2857,
+        "outletDistance": 17
+      },
+      {
+        "cell": 2857,
+        "downstream": 2761,
+        "outletDistance": 16
+      },
+      {
+        "cell": 2945,
+        "downstream": 2946,
+        "outletDistance": 25
+      },
+      {
+        "cell": 2946,
+        "downstream": 2947,
+        "outletDistance": 24
+      },
+      {
+        "cell": 2947,
+        "downstream": 2948,
+        "outletDistance": 23
+      },
+      {
+        "cell": 2948,
+        "downstream": 2949,
+        "outletDistance": 22
+      },
+      {
+        "cell": 2949,
+        "downstream": 2950,
+        "outletDistance": 21
+      },
+      {
+        "cell": 2950,
+        "downstream": 2951,
+        "outletDistance": 20
+      },
+      {
+        "cell": 2951,
+        "downstream": 2855,
+        "outletDistance": 19
+      },
+      {
+        "cell": 3039,
+        "downstream": 3040,
+        "outletDistance": 28
+      },
+      {
+        "cell": 3040,
+        "downstream": 3041,
+        "outletDistance": 27
+      },
+      {
+        "cell": 3041,
+        "downstream": 3042,
+        "outletDistance": 26
+      },
+      {
+        "cell": 3042,
+        "downstream": 3043,
+        "outletDistance": 25
+      },
+      {
+        "cell": 3043,
+        "downstream": 3044,
+        "outletDistance": 24
+      },
+      {
+        "cell": 3044,
+        "downstream": 2948,
+        "outletDistance": 23
+      },
+      {
+        "cell": 3072,
+        "downstream": 3168,
+        "outletDistance": 110
+      },
+      {
+        "cell": 3133,
+        "downstream": 3134,
+        "outletDistance": 31
+      },
+      {
+        "cell": 3134,
+        "downstream": 3135,
+        "outletDistance": 30
+      },
+      {
+        "cell": 3135,
+        "downstream": 3136,
+        "outletDistance": 29
+      },
+      {
+        "cell": 3136,
+        "downstream": 3137,
+        "outletDistance": 28
+      },
+      {
+        "cell": 3137,
+        "downstream": 3138,
+        "outletDistance": 27
+      },
+      {
+        "cell": 3138,
+        "downstream": 3042,
+        "outletDistance": 26
+      },
+      {
+        "cell": 3168,
+        "downstream": 3169,
+        "outletDistance": 109
+      },
+      {
+        "cell": 3169,
+        "downstream": 3170,
+        "outletDistance": 108
+      },
+      {
+        "cell": 3170,
+        "downstream": 3266,
+        "outletDistance": 107
+      },
+      {
+        "cell": 3227,
+        "downstream": 3228,
+        "outletDistance": 34
+      },
+      {
+        "cell": 3228,
+        "downstream": 3229,
+        "outletDistance": 33
+      },
+      {
+        "cell": 3229,
+        "downstream": 3230,
+        "outletDistance": 32
+      },
+      {
+        "cell": 3230,
+        "downstream": 3231,
+        "outletDistance": 31
+      },
+      {
+        "cell": 3231,
+        "downstream": 3232,
+        "outletDistance": 30
+      },
+      {
+        "cell": 3232,
+        "downstream": 3136,
+        "outletDistance": 29
+      },
+      {
+        "cell": 3264,
+        "downstream": 3265,
+        "outletDistance": 108
+      },
+      {
+        "cell": 3265,
+        "downstream": 3266,
+        "outletDistance": 107
+      },
+      {
+        "cell": 3266,
+        "downstream": 3267,
+        "outletDistance": 106
+      },
+      {
+        "cell": 3267,
+        "downstream": 3268,
+        "outletDistance": 105
+      },
+      {
+        "cell": 3268,
+        "downstream": 3364,
+        "outletDistance": 104
+      },
+      {
+        "cell": 3321,
+        "downstream": 3322,
+        "outletDistance": 37
+      },
+      {
+        "cell": 3322,
+        "downstream": 3323,
+        "outletDistance": 36
+      },
+      {
+        "cell": 3323,
+        "downstream": 3324,
+        "outletDistance": 35
+      },
+      {
+        "cell": 3324,
+        "downstream": 3325,
+        "outletDistance": 34
+      },
+      {
+        "cell": 3325,
+        "downstream": 3326,
+        "outletDistance": 33
+      },
+      {
+        "cell": 3326,
+        "downstream": 3230,
+        "outletDistance": 32
+      },
+      {
+        "cell": 3360,
+        "downstream": 3361,
+        "outletDistance": 107
+      },
+      {
+        "cell": 3361,
+        "downstream": 3362,
+        "outletDistance": 106
+      },
+      {
+        "cell": 3362,
+        "downstream": 3363,
+        "outletDistance": 105
+      },
+      {
+        "cell": 3363,
+        "downstream": 3364,
+        "outletDistance": 104
+      },
+      {
+        "cell": 3364,
+        "downstream": 3365,
+        "outletDistance": 103
+      },
+      {
+        "cell": 3365,
+        "downstream": 3366,
+        "outletDistance": 102
+      },
+      {
+        "cell": 3366,
+        "downstream": 3462,
+        "outletDistance": 101
+      },
+      {
+        "cell": 3416,
+        "downstream": 3417,
+        "outletDistance": 39
+      },
+      {
+        "cell": 3417,
+        "downstream": 3418,
+        "outletDistance": 38
+      },
+      {
+        "cell": 3418,
+        "downstream": 3419,
+        "outletDistance": 37
+      },
+      {
+        "cell": 3419,
+        "downstream": 3420,
+        "outletDistance": 36
+      },
+      {
+        "cell": 3420,
+        "downstream": 3421,
+        "outletDistance": 35
+      },
+      {
+        "cell": 3421,
+        "downstream": 3325,
+        "outletDistance": 34
+      },
+      {
+        "cell": 3458,
+        "downstream": 3459,
+        "outletDistance": 104
+      },
+      {
+        "cell": 3459,
+        "downstream": 3460,
+        "outletDistance": 103
+      },
+      {
+        "cell": 3460,
+        "downstream": 3461,
+        "outletDistance": 102
+      },
+      {
+        "cell": 3461,
+        "downstream": 3462,
+        "outletDistance": 101
+      },
+      {
+        "cell": 3462,
+        "downstream": 3463,
+        "outletDistance": 100
+      },
+      {
+        "cell": 3463,
+        "downstream": 3464,
+        "outletDistance": 99
+      },
+      {
+        "cell": 3464,
+        "downstream": 3465,
+        "outletDistance": 98
+      },
+      {
+        "cell": 3465,
+        "downstream": 3561,
+        "outletDistance": 97
+      },
+      {
+        "cell": 3510,
+        "downstream": 3511,
+        "outletDistance": 42
+      },
+      {
+        "cell": 3511,
+        "downstream": 3512,
+        "outletDistance": 41
+      },
+      {
+        "cell": 3512,
+        "downstream": 3513,
+        "outletDistance": 40
+      },
+      {
+        "cell": 3513,
+        "downstream": 3514,
+        "outletDistance": 39
+      },
+      {
+        "cell": 3514,
+        "downstream": 3515,
+        "outletDistance": 38
+      },
+      {
+        "cell": 3515,
+        "downstream": 3419,
+        "outletDistance": 37
+      },
+      {
+        "cell": 3557,
+        "downstream": 3558,
+        "outletDistance": 100
+      },
+      {
+        "cell": 3558,
+        "downstream": 3559,
+        "outletDistance": 99
+      },
+      {
+        "cell": 3559,
+        "downstream": 3560,
+        "outletDistance": 98
+      },
+      {
+        "cell": 3560,
+        "downstream": 3561,
+        "outletDistance": 97
+      },
+      {
+        "cell": 3561,
+        "downstream": 3562,
+        "outletDistance": 96
+      },
+      {
+        "cell": 3562,
+        "downstream": 3563,
+        "outletDistance": 95
+      },
+      {
+        "cell": 3563,
+        "downstream": 3564,
+        "outletDistance": 94
+      },
+      {
+        "cell": 3564,
+        "downstream": 3660,
+        "outletDistance": 93
+      },
+      {
+        "cell": 3604,
+        "downstream": 3605,
+        "outletDistance": 45
+      },
+      {
+        "cell": 3605,
+        "downstream": 3606,
+        "outletDistance": 44
+      },
+      {
+        "cell": 3606,
+        "downstream": 3607,
+        "outletDistance": 43
+      },
+      {
+        "cell": 3607,
+        "downstream": 3608,
+        "outletDistance": 42
+      },
+      {
+        "cell": 3608,
+        "downstream": 3609,
+        "outletDistance": 41
+      },
+      {
+        "cell": 3609,
+        "downstream": 3513,
+        "outletDistance": 40
+      },
+      {
+        "cell": 3655,
+        "downstream": 3656,
+        "outletDistance": 97
+      },
+      {
+        "cell": 3656,
+        "downstream": 3657,
+        "outletDistance": 96
+      },
+      {
+        "cell": 3657,
+        "downstream": 3658,
+        "outletDistance": 95
+      },
+      {
+        "cell": 3658,
+        "downstream": 3659,
+        "outletDistance": 94
+      },
+      {
+        "cell": 3659,
+        "downstream": 3660,
+        "outletDistance": 93
+      },
+      {
+        "cell": 3660,
+        "downstream": 3661,
+        "outletDistance": 92
+      },
+      {
+        "cell": 3661,
+        "downstream": 3662,
+        "outletDistance": 91
+      },
+      {
+        "cell": 3662,
+        "downstream": 3663,
+        "outletDistance": 90
+      },
+      {
+        "cell": 3663,
+        "downstream": 3759,
+        "outletDistance": 89
+      },
+      {
+        "cell": 3697,
+        "downstream": 3698,
+        "outletDistance": 49
+      },
+      {
+        "cell": 3698,
+        "downstream": 3699,
+        "outletDistance": 48
+      },
+      {
+        "cell": 3699,
+        "downstream": 3700,
+        "outletDistance": 47
+      },
+      {
+        "cell": 3700,
+        "downstream": 3701,
+        "outletDistance": 46
+      },
+      {
+        "cell": 3701,
+        "downstream": 3702,
+        "outletDistance": 45
+      },
+      {
+        "cell": 3702,
+        "downstream": 3703,
+        "outletDistance": 44
+      },
+      {
+        "cell": 3703,
+        "downstream": 3607,
+        "outletDistance": 43
+      },
+      {
+        "cell": 3753,
+        "downstream": 3754,
+        "outletDistance": 94
+      },
+      {
+        "cell": 3754,
+        "downstream": 3755,
+        "outletDistance": 93
+      },
+      {
+        "cell": 3755,
+        "downstream": 3756,
+        "outletDistance": 92
+      },
+      {
+        "cell": 3756,
+        "downstream": 3757,
+        "outletDistance": 91
+      },
+      {
+        "cell": 3757,
+        "downstream": 3758,
+        "outletDistance": 90
+      },
+      {
+        "cell": 3758,
+        "downstream": 3759,
+        "outletDistance": 89
+      },
+      {
+        "cell": 3759,
+        "downstream": 3760,
+        "outletDistance": 88
+      },
+      {
+        "cell": 3760,
+        "downstream": 3761,
+        "outletDistance": 87
+      },
+      {
+        "cell": 3761,
+        "downstream": 3762,
+        "outletDistance": 86
+      },
+      {
+        "cell": 3762,
+        "downstream": 3858,
+        "outletDistance": 85
+      },
+      {
+        "cell": 3790,
+        "downstream": 3791,
+        "outletDistance": 53
+      },
+      {
+        "cell": 3791,
+        "downstream": 3792,
+        "outletDistance": 52
+      },
+      {
+        "cell": 3792,
+        "downstream": 3793,
+        "outletDistance": 51
+      },
+      {
+        "cell": 3793,
+        "downstream": 3794,
+        "outletDistance": 50
+      },
+      {
+        "cell": 3794,
+        "downstream": 3795,
+        "outletDistance": 49
+      },
+      {
+        "cell": 3795,
+        "downstream": 3796,
+        "outletDistance": 48
+      },
+      {
+        "cell": 3796,
+        "downstream": 3797,
+        "outletDistance": 47
+      },
+      {
+        "cell": 3797,
+        "downstream": 3701,
+        "outletDistance": 46
+      },
+      {
+        "cell": 3852,
+        "downstream": 3853,
+        "outletDistance": 90
+      },
+      {
+        "cell": 3853,
+        "downstream": 3854,
+        "outletDistance": 89
+      },
+      {
+        "cell": 3854,
+        "downstream": 3855,
+        "outletDistance": 88
+      },
+      {
+        "cell": 3855,
+        "downstream": 3856,
+        "outletDistance": 87
+      },
+      {
+        "cell": 3856,
+        "downstream": 3857,
+        "outletDistance": 86
+      },
+      {
+        "cell": 3857,
+        "downstream": 3858,
+        "outletDistance": 85
+      },
+      {
+        "cell": 3858,
+        "downstream": 3859,
+        "outletDistance": 84
+      },
+      {
+        "cell": 3859,
+        "downstream": 3860,
+        "outletDistance": 83
+      },
+      {
+        "cell": 3860,
+        "downstream": 3861,
+        "outletDistance": 82
+      },
+      {
+        "cell": 3861,
+        "downstream": 3862,
+        "outletDistance": 81
+      },
+      {
+        "cell": 3862,
+        "downstream": 3863,
+        "outletDistance": 80
+      },
+      {
+        "cell": 3863,
+        "downstream": 3864,
+        "outletDistance": 79
+      },
+      {
+        "cell": 3864,
+        "downstream": 3960,
+        "outletDistance": 78
+      },
+      {
+        "cell": 3883,
+        "downstream": 3884,
+        "outletDistance": 57
+      },
+      {
+        "cell": 3884,
+        "downstream": 3885,
+        "outletDistance": 56
+      },
+      {
+        "cell": 3885,
+        "downstream": 3886,
+        "outletDistance": 55
+      },
+      {
+        "cell": 3886,
+        "downstream": 3887,
+        "outletDistance": 54
+      },
+      {
+        "cell": 3887,
+        "downstream": 3888,
+        "outletDistance": 53
+      },
+      {
+        "cell": 3888,
+        "downstream": 3889,
+        "outletDistance": 52
+      },
+      {
+        "cell": 3889,
+        "downstream": 3890,
+        "outletDistance": 51
+      },
+      {
+        "cell": 3890,
+        "downstream": 3891,
+        "outletDistance": 50
+      },
+      {
+        "cell": 3891,
+        "downstream": 3795,
+        "outletDistance": 49
+      },
+      {
+        "cell": 3951,
+        "downstream": 3952,
+        "outletDistance": 86
+      },
+      {
+        "cell": 3952,
+        "downstream": 3953,
+        "outletDistance": 85
+      },
+      {
+        "cell": 3953,
+        "downstream": 3954,
+        "outletDistance": 84
+      },
+      {
+        "cell": 3954,
+        "downstream": 3955,
+        "outletDistance": 83
+      },
+      {
+        "cell": 3955,
+        "downstream": 3956,
+        "outletDistance": 82
+      },
+      {
+        "cell": 3956,
+        "downstream": 3957,
+        "outletDistance": 81
+      },
+      {
+        "cell": 3957,
+        "downstream": 3958,
+        "outletDistance": 80
+      },
+      {
+        "cell": 3958,
+        "downstream": 3959,
+        "outletDistance": 79
+      },
+      {
+        "cell": 3959,
+        "downstream": 3960,
+        "outletDistance": 78
+      },
+      {
+        "cell": 3960,
+        "downstream": 3961,
+        "outletDistance": 77
+      },
+      {
+        "cell": 3961,
+        "downstream": 3962,
+        "outletDistance": 76
+      },
+      {
+        "cell": 3962,
+        "downstream": 3963,
+        "outletDistance": 75
+      },
+      {
+        "cell": 3963,
+        "downstream": 3964,
+        "outletDistance": 74
+      },
+      {
+        "cell": 3964,
+        "downstream": 3965,
+        "outletDistance": 73
+      },
+      {
+        "cell": 3965,
+        "downstream": 3966,
+        "outletDistance": 72
+      },
+      {
+        "cell": 3966,
+        "downstream": 3967,
+        "outletDistance": 71
+      },
+      {
+        "cell": 3967,
+        "downstream": 3968,
+        "outletDistance": 70
+      },
+      {
+        "cell": 3968,
+        "downstream": 3969,
+        "outletDistance": 69
+      },
+      {
+        "cell": 3969,
+        "downstream": 3970,
+        "outletDistance": 68
+      },
+      {
+        "cell": 3970,
+        "downstream": 3971,
+        "outletDistance": 67
+      },
+      {
+        "cell": 3971,
+        "downstream": 3972,
+        "outletDistance": 66
+      },
+      {
+        "cell": 3972,
+        "downstream": 3973,
+        "outletDistance": 65
+      },
+      {
+        "cell": 3973,
+        "downstream": 3974,
+        "outletDistance": 64
+      },
+      {
+        "cell": 3974,
+        "downstream": 3975,
+        "outletDistance": 63
+      },
+      {
+        "cell": 3975,
+        "downstream": 3976,
+        "outletDistance": 62
+      },
+      {
+        "cell": 3976,
+        "downstream": 3977,
+        "outletDistance": 61
+      },
+      {
+        "cell": 3977,
+        "downstream": 3978,
+        "outletDistance": 60
+      },
+      {
+        "cell": 3978,
+        "downstream": 3979,
+        "outletDistance": 59
+      },
+      {
+        "cell": 3979,
+        "downstream": 3980,
+        "outletDistance": 58
+      },
+      {
+        "cell": 3980,
+        "downstream": 3981,
+        "outletDistance": 57
+      },
+      {
+        "cell": 3981,
+        "downstream": 3982,
+        "outletDistance": 56
+      },
+      {
+        "cell": 3982,
+        "downstream": 3983,
+        "outletDistance": 55
+      },
+      {
+        "cell": 3983,
+        "downstream": 3984,
+        "outletDistance": 54
+      },
+      {
+        "cell": 3984,
+        "downstream": 3985,
+        "outletDistance": 53
+      },
+      {
+        "cell": 3985,
+        "downstream": 3889,
+        "outletDistance": 52
+      },
+      {
+        "cell": 4051,
+        "downstream": 4052,
+        "outletDistance": 83
+      },
+      {
+        "cell": 4052,
+        "downstream": 4053,
+        "outletDistance": 82
+      },
+      {
+        "cell": 4053,
+        "downstream": 4054,
+        "outletDistance": 81
+      },
+      {
+        "cell": 4054,
+        "downstream": 4055,
+        "outletDistance": 80
+      },
+      {
+        "cell": 4055,
+        "downstream": 4056,
+        "outletDistance": 79
+      },
+      {
+        "cell": 4056,
+        "downstream": 4057,
+        "outletDistance": 78
+      },
+      {
+        "cell": 4057,
+        "downstream": 4058,
+        "outletDistance": 77
+      },
+      {
+        "cell": 4058,
+        "downstream": 4059,
+        "outletDistance": 76
+      },
+      {
+        "cell": 4059,
+        "downstream": 4060,
+        "outletDistance": 75
+      },
+      {
+        "cell": 4060,
+        "downstream": 4061,
+        "outletDistance": 74
+      },
+      {
+        "cell": 4061,
+        "downstream": 4062,
+        "outletDistance": 73
+      },
+      {
+        "cell": 4062,
+        "downstream": 4063,
+        "outletDistance": 72
+      },
+      {
+        "cell": 4063,
+        "downstream": 4064,
+        "outletDistance": 71
+      },
+      {
+        "cell": 4064,
+        "downstream": 4065,
+        "outletDistance": 70
+      },
+      {
+        "cell": 4065,
+        "downstream": 4066,
+        "outletDistance": 69
+      },
+      {
+        "cell": 4066,
+        "downstream": 4067,
+        "outletDistance": 68
+      },
+      {
+        "cell": 4067,
+        "downstream": 4068,
+        "outletDistance": 67
+      },
+      {
+        "cell": 4068,
+        "downstream": 4069,
+        "outletDistance": 66
+      },
+      {
+        "cell": 4069,
+        "downstream": 4070,
+        "outletDistance": 65
+      },
+      {
+        "cell": 4070,
+        "downstream": 4071,
+        "outletDistance": 64
+      },
+      {
+        "cell": 4071,
+        "downstream": 4072,
+        "outletDistance": 63
+      },
+      {
+        "cell": 4072,
+        "downstream": 4073,
+        "outletDistance": 62
+      },
+      {
+        "cell": 4073,
+        "downstream": 4074,
+        "outletDistance": 61
+      },
+      {
+        "cell": 4074,
+        "downstream": 4075,
+        "outletDistance": 60
+      },
+      {
+        "cell": 4075,
+        "downstream": 4076,
+        "outletDistance": 59
+      },
+      {
+        "cell": 4076,
+        "downstream": 4077,
+        "outletDistance": 58
+      },
+      {
+        "cell": 4077,
+        "downstream": 4078,
+        "outletDistance": 57
+      },
+      {
+        "cell": 4078,
+        "downstream": 3982,
+        "outletDistance": 56
+      },
+      {
+        "cell": 4151,
+        "downstream": 4152,
+        "outletDistance": 80
+      },
+      {
+        "cell": 4152,
+        "downstream": 4153,
+        "outletDistance": 79
+      },
+      {
+        "cell": 4153,
+        "downstream": 4154,
+        "outletDistance": 78
+      },
+      {
+        "cell": 4154,
+        "downstream": 4155,
+        "outletDistance": 77
+      },
+      {
+        "cell": 4155,
+        "downstream": 4156,
+        "outletDistance": 76
+      },
+      {
+        "cell": 4156,
+        "downstream": 4157,
+        "outletDistance": 75
+      },
+      {
+        "cell": 4157,
+        "downstream": 4158,
+        "outletDistance": 74
+      },
+      {
+        "cell": 4158,
+        "downstream": 4159,
+        "outletDistance": 73
+      },
+      {
+        "cell": 4159,
+        "downstream": 4160,
+        "outletDistance": 72
+      },
+      {
+        "cell": 4160,
+        "downstream": 4161,
+        "outletDistance": 71
+      },
+      {
+        "cell": 4161,
+        "downstream": 4162,
+        "outletDistance": 70
+      },
+      {
+        "cell": 4162,
+        "downstream": 4163,
+        "outletDistance": 69
+      },
+      {
+        "cell": 4163,
+        "downstream": 4164,
+        "outletDistance": 68
+      },
+      {
+        "cell": 4164,
+        "downstream": 4165,
+        "outletDistance": 67
+      },
+      {
+        "cell": 4165,
+        "downstream": 4166,
+        "outletDistance": 66
+      },
+      {
+        "cell": 4166,
+        "downstream": 4167,
+        "outletDistance": 65
+      },
+      {
+        "cell": 4167,
+        "downstream": 4168,
+        "outletDistance": 64
+      },
+      {
+        "cell": 4168,
+        "downstream": 4169,
+        "outletDistance": 63
+      },
+      {
+        "cell": 4169,
+        "downstream": 4170,
+        "outletDistance": 62
+      },
+      {
+        "cell": 4170,
+        "downstream": 4171,
+        "outletDistance": 61
+      },
+      {
+        "cell": 4171,
+        "downstream": 4075,
+        "outletDistance": 60
+      },
+      {
+        "cell": 4258,
+        "downstream": 4162,
+        "outletDistance": 70
+      }
+    ],
+    "outlets": [
+      2389,
+      2485,
+      2581
+    ]
+  },
+  "waterfront": {
+    "id": "quay-access-01",
+    "approach": 5637,
+    "landing": 5642,
+    "steps": [
+      {
+        "from": 5637,
+        "to": 5638,
+        "kind": "raised-access"
+      },
+      {
+        "from": 5638,
+        "to": 5639,
+        "kind": "raised-access"
+      },
+      {
+        "from": 5639,
+        "to": 5640,
+        "kind": "raised-access"
+      },
+      {
+        "from": 5640,
+        "to": 5641,
+        "kind": "raised-access"
+      },
+      {
+        "from": 5641,
+        "to": 5642,
+        "kind": "pier"
+      }
+    ]
+  },
+  "infrastructureRef": "brasshaven-infrastructure.json"
+}
