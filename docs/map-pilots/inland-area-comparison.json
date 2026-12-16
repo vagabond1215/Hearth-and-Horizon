@@ -1,0 +1,76 @@
+[
+  {
+    "scale": "homestead",
+    "sectors": 12,
+    "areas": 5,
+    "cells": 395,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 3,
+      "agricultural": 1
+    }
+  },
+  {
+    "scale": "hamlet",
+    "sectors": 13,
+    "areas": 7,
+    "cells": 434,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 3,
+      "residential": 2,
+      "agricultural": 1
+    }
+  },
+  {
+    "scale": "village",
+    "sectors": 19,
+    "areas": 10,
+    "cells": 578,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 2,
+      "residential": 6,
+      "agricultural": 1
+    }
+  },
+  {
+    "scale": "town",
+    "sectors": 31,
+    "areas": 13,
+    "cells": 717,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 1,
+      "residential": 8,
+      "working-quarter": 2,
+      "agricultural": 1
+    }
+  },
+  {
+    "scale": "city",
+    "sectors": 58,
+    "areas": 14,
+    "cells": 916,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 1,
+      "residential": 7,
+      "working-quarter": 4,
+      "agricultural": 1
+    }
+  },
+  {
+    "scale": "capital",
+    "sectors": 81,
+    "areas": 18,
+    "cells": 1077,
+    "roles": {
+      "commercial-core": 1,
+      "regional-corridor": 2,
+      "residential": 12,
+      "agricultural": 2,
+      "working-quarter": 1
+    }
+  }
+]
