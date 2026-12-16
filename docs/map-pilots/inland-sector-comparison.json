@@ -1,0 +1,56 @@
+[
+  {
+    "scale": "homestead",
+    "neighborhoods": 2,
+    "sectors": 12,
+    "portals": 11,
+    "entrances": 3,
+    "exits": 2,
+    "routeSamples": 122
+  },
+  {
+    "scale": "hamlet",
+    "neighborhoods": 2,
+    "sectors": 13,
+    "portals": 12,
+    "entrances": 11,
+    "exits": 2,
+    "routeSamples": 126
+  },
+  {
+    "scale": "village",
+    "neighborhoods": 2,
+    "sectors": 19,
+    "portals": 18,
+    "entrances": 42,
+    "exits": 2,
+    "routeSamples": 153
+  },
+  {
+    "scale": "town",
+    "neighborhoods": 2,
+    "sectors": 31,
+    "portals": 30,
+    "entrances": 84,
+    "exits": 2,
+    "routeSamples": 218
+  },
+  {
+    "scale": "city",
+    "neighborhoods": 2,
+    "sectors": 58,
+    "portals": 57,
+    "entrances": 164,
+    "exits": 2,
+    "routeSamples": 362
+  },
+  {
+    "scale": "capital",
+    "neighborhoods": 2,
+    "sectors": 81,
+    "portals": 80,
+    "entrances": 237,
+    "exits": 2,
+    "routeSamples": 498
+  }
+]
