@@ -1,0 +1,405 @@
+[
+  {
+    "seed": 5905836,
+    "variant": "north-bank",
+    "anchors": [
+      {
+        "id": "brasshaven-market-ring",
+        "cell": 2445,
+        "elevation": 66.89,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-delvers-ward",
+        "cell": 1276,
+        "elevation": 72.88,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-iron-quay",
+        "cell": 2561,
+        "elevation": 28.14,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-foundry-hall",
+        "cell": 1957,
+        "elevation": 68.42,
+        "kind": "interior-threshold"
+      },
+      {
+        "id": "north-redstone-reach",
+        "cell": 262,
+        "elevation": 69.14,
+        "kind": "regional-approach"
+      },
+      {
+        "id": "deepvein-mine",
+        "cell": 691,
+        "elevation": 71.89,
+        "kind": "mine-threshold"
+      }
+    ],
+    "waterfront": {
+      "fromCell": 2561,
+      "waterCell": 3521,
+      "distanceMeters": 100,
+      "status": "river-landing-candidate-unvalidated",
+      "navigation": "not-established",
+      "legalEdge": false
+    },
+    "routes": [
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-delvers-ward",
+        "status": "development-candidate",
+        "points": [
+          [
+            45,
+            25
+          ],
+          [
+            33.35147186257614,
+            13.351471862576142
+          ],
+          [
+            33.28228138314851,
+            13.28751284127996
+          ],
+          [
+            33.20828602790325,
+            13.229179606750062
+          ],
+          [
+            33.129942002811426,
+            13.176831802775087
+          ],
+          [
+            33.04773232483974,
+            13.130792170973958
+          ],
+          [
+            32.96216384399039,
+            13.091344560986455
+          ],
+          [
+            32.87376411840222,
+            13.058732180445814
+          ],
+          [
+            32.78307816177937,
+            13.033156095522788
+          ],
+          [
+            32.690665083200564,
+            13.014773991285834
+          ],
+          [
+            32.597094640025695,
+            13.003699199520245
+          ],
+          [
+            32.502943725152285,
+            13
+          ],
+          [
+            28,
+            13
+          ]
+        ],
+        "length": 219.18685776999342,
+        "maxGrade": 5.215339224059974,
+        "warnings": []
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-iron-quay",
+        "status": "construction-or-relocation-needed"
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-foundry-hall",
+        "status": "development-candidate",
+        "points": [
+          [
+            45,
+            25
+          ],
+          [
+            37,
+            20
+          ]
+        ],
+        "length": 94.33981132056604,
+        "maxGrade": 2.0775958448072473,
+        "warnings": []
+      },
+      {
+        "from": "brasshaven-iron-quay",
+        "to": "north-redstone-reach",
+        "status": "development-candidate",
+        "points": [
+          [
+            65,
+            26
+          ],
+          [
+            64,
+            25
+          ],
+          [
+            64,
+            24
+          ],
+          [
+            59,
+            24
+          ],
+          [
+            73,
+            10
+          ],
+          [
+            70,
+            2
+          ]
+        ],
+        "length": 357.57207180913764,
+        "maxGrade": 19.990627941096786,
+        "warnings": [
+          "steeper-than-preferred",
+          "unrounded-turns"
+        ]
+      },
+      {
+        "from": "brasshaven-delvers-ward",
+        "to": "deepvein-mine",
+        "status": "development-candidate",
+        "points": [
+          [
+            28,
+            13
+          ],
+          [
+            19,
+            7
+          ]
+        ],
+        "length": 108.16653826391986,
+        "maxGrade": 2.773500981130928,
+        "warnings": []
+      }
+    ],
+    "southApproach": {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "destination": "south-redstone-reach",
+      "boundaryCell": 8973,
+      "status": "construction-or-relocation-needed"
+    },
+    "caravanStops": [
+      {
+        "id": "stop-brasshaven-iron-quay-caravan",
+        "coordinate": null
+      },
+      {
+        "id": "stop-brasshaven-iron-quay-eastbound",
+        "coordinate": null
+      }
+    ],
+    "canonical": false
+  },
+  {
+    "seed": 5905836,
+    "variant": "south-bank",
+    "anchors": [
+      {
+        "id": "brasshaven-market-ring",
+        "cell": 6285,
+        "elevation": 40.55,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-delvers-ward",
+        "cell": 7708,
+        "elevation": 67.61,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-iron-quay",
+        "cell": 5145,
+        "elevation": 30.5,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-foundry-hall",
+        "cell": 5797,
+        "elevation": 28.52,
+        "kind": "interior-threshold"
+      },
+      {
+        "id": "north-redstone-reach",
+        "cell": 262,
+        "elevation": 69.14,
+        "kind": "regional-approach"
+      },
+      {
+        "id": "deepvein-mine",
+        "cell": 7695,
+        "elevation": 69.81,
+        "kind": "mine-threshold"
+      }
+    ],
+    "waterfront": {
+      "fromCell": 5145,
+      "waterCell": 4185,
+      "distanceMeters": 100,
+      "status": "river-landing-candidate-unvalidated",
+      "navigation": "not-established",
+      "legalEdge": false
+    },
+    "routes": [
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-delvers-ward",
+        "status": "development-candidate",
+        "points": [
+          [
+            45,
+            65
+          ],
+          [
+            33,
+            73
+          ],
+          [
+            21,
+            74
+          ],
+          [
+            12,
+            74
+          ],
+          [
+            24,
+            80
+          ],
+          [
+            28,
+            80
+          ]
+        ],
+        "length": 528.8020754564708,
+        "maxGrade": 14.700000000004726,
+        "warnings": [
+          "steeper-than-preferred",
+          "unrounded-turns"
+        ]
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-iron-quay",
+        "status": "development-candidate",
+        "points": [
+          [
+            45,
+            65
+          ],
+          [
+            57,
+            53
+          ]
+        ],
+        "length": 169.70562748477167,
+        "maxGrade": 10.394469683405498,
+        "warnings": [
+          "steeper-than-preferred"
+        ]
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-foundry-hall",
+        "status": "construction-or-relocation-needed"
+      },
+      {
+        "from": "brasshaven-iron-quay",
+        "to": "north-redstone-reach",
+        "status": "construction-or-relocation-needed"
+      },
+      {
+        "from": "brasshaven-delvers-ward",
+        "to": "deepvein-mine",
+        "status": "development-candidate",
+        "points": [
+          [
+            28,
+            80
+          ],
+          [
+            15,
+            80
+          ]
+        ],
+        "length": 130.00000000000023,
+        "maxGrade": 2.5000000000034195,
+        "warnings": []
+      }
+    ],
+    "southApproach": {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "destination": "south-redstone-reach",
+      "boundaryCell": 8973,
+      "status": "development-candidate",
+      "points": [
+        [
+          45,
+          65
+        ],
+        [
+          33,
+          73
+        ],
+        [
+          21,
+          74
+        ],
+        [
+          31,
+          75
+        ],
+        [
+          43,
+          75
+        ],
+        [
+          44,
+          87
+        ],
+        [
+          45,
+          93
+        ]
+      ]
+    },
+    "caravanStops": [
+      {
+        "id": "stop-brasshaven-iron-quay-caravan",
+        "coordinate": null
+      },
+      {
+        "id": "stop-brasshaven-iron-quay-eastbound",
+        "coordinate": null
+      }
+    ],
+    "canonical": false
+  }
+]
