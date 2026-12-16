@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+Area awareness pass based on verified main `b14737f83ef175f6ed236a796cd861ca04677e8b`. New runtime successor adds read-only awareness projection and compact summary; exact successor CI not yet verified. Existing version contracts unchanged.
+
 2026-12-15. [PR #415](https://github.com/vagabond1215/ffxi-text-rpg/pull/415) successfully squash-merged into main at `cd0c77db99091290436d8a58f79e145401af054d`; verified actual main. Premerge evidence-bearing head `f04645833d5a90986ac71b87a2f555f32b22a7b6`, followed only by documentation. Post-merge repair checkpoint `af7b77d460a77dbd700a3c77fe0694ec2b07a9c7` verified ordinary locality and hare journeys; latest harness head `9064dd1c86074ae1b95066afaef0575d889b2a8b`. This is its documentation-only successor. All new locality work is now on main; resume there, not on the old branch. Resolve current main/exact CI on restart.
 
 ```text
@@ -19,11 +21,15 @@ First Playable NOT ACCEPTED. No phase promotion.
 
 ## Current assignment
 
+Area environmental awareness: local clock, immediate position, familiar district/POI counts and physically present scheduled service availability. No simulated weather, crowds, remote service access, or daylight assumptions added. Responsive narrative is deferred to a separate bounded unit.
+
 User-directed Area overview pass: rename player-facing Scene to Area (internal scene identifier retained), add current-area heading and compact read-only settlement schematic from existing local knowledge. World retains detailed maps. Responsive narrative/environment and broader contextual information are subsequent bounded work. No new state or discovery rules.
 
 R4d user-directed locality discovery, route memory, paced actions, narrative access and learned network integration. [Design contract R4b/R4c/R4d](PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md); [human observation ledger](R2_HUMAN_LOCALITY_OBSERVATION.md). Immediate next unit is post-integration ordinary locality/browser regression; no unrelated content expansion.
 
 ## Validation
+
+- Exact navigation correction `b14737f`: Check 49691160762, R1 49691160741, R2 49691160683 and Pages 49691159260 all completed successfully. Awareness successor includes focused assertions; tests and actual viewport review not run in connector session.
 
 - Exact Area commit `e94517c`: Pages 49688579696 PASS; Check 49688581306 1012/1013 (sole failure old Scene accessibility label in playerOpportunity.test.js); R1 49688581237 and R2 49688581635 FAIL at primary navigation waiting for old Scene button. New minimap unit assertions passed. This corrective successor updates test labels only, no runtime changes; exact successor validation pending.
 
@@ -57,7 +63,7 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 
 ## Next bounded action
 
-First verify Area test-label corrective successor exact-head Check and browser workflows, inspect the Area minimap on desktop and narrow viewport, and confirm World retains its detailed maps. Then refine contextual narrative and at-a-glance information from existing state only. The previous R2 harness gate has a successful workflow on inspected main; inspect detailed evidence before claiming independent human acceptance.
+Verify awareness successor exact-head Check and browser workflows; inspect desktop and narrow viewport Area layout. Then refine responsive narrative using existing observation and schedule authority only. The previous R2 harness gate has a successful workflow on inspected main; inspect detailed evidence before claiming independent human acceptance.
 
 Continue from current main. Refresh exact successor Check/R1/R2; inspect T2a natural glove manufacturing and final delivery/reopen. Fix only actual related regressions and record evidence. Once the remaining blocking ordinary journey passes, select the next bounded user-directed locality refinement: authored location discovery difficulty and access constraints, preserving independent Y/X and unknown-location hiding. Private entrances, map polish, human testing, save refusal feedback, seed/contract review remain separate follow-ups. No automatic phase promotion.
 

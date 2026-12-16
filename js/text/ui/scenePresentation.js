@@ -26,7 +26,7 @@ export function togglePursuitId(ids, entries, id) {
 }
 
 // Projection only. No clock, event, discovery, task, or health mutation.
-export function createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds }) {
+export function createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds, local }) {
     const time = getWorldTimeParts(state);
     const timeOfDay = time.hour < 5 ? 'Night' : time.hour < 8 ? 'Early morning'
         : time.hour < 12 ? 'Morning' : time.hour < 17 ? 'Afternoon' : time.hour < 21 ? 'Evening' : 'Night';
@@ -39,6 +39,7 @@ export function createScenePresentation(state, { navigationMode, nearby, activit
     const entries = new Map((opportunities?.entries ?? []).filter(isPursuitEntry).map(entry => [entry.id, entry]));
     return Object.freeze({
         mode, timeOfDay,
+        awareness: createAreaAwareness({ mode, time, venue, entrance, local }),
         // No weather simulation exists at this checkpoint. Do not invent one.
         weather: null,
         venue, entrance,
@@ -52,6 +53,30 @@ export function createScenePresentation(state, { navigationMode, nearby, activit
         chronicle,
         pursuits: Object.freeze(normalizePursuitIds(pinnedIds).map(id => entries.get(id)).filter(Boolean)),
     });
+}
+
+// Only the already-filtered locality projection and the current observation are used.
+export function createAreaAwareness({ mode, time, venue, entrance, local }) {
+    const rows = [];
+    const add = (label, value) => rows.push(Object.freeze({ label, value }));
+    add('Local time', `Day ${time.day} · ${String(time.hour).padStart(2, '0')}:${String(time.minute).padStart(2, '0')}`);
+    if (mode === 'settlement' || mode === 'venue') {
+        if (venue) add('At present', venue.name);
+        else if (entrance) add('At present', `Entrance to ${entrance.name}`);
+        else add('At present', 'Local streets');
+        if (local?.mode === 'locality') {
+            const routes = local.destinations.filter(entry => entry.navigationState === 'familiar').length;
+            const places = local.points.filter(entry => entry.navigationState === 'familiar').length;
+            add('Familiar routes', `${routes} district ${routes === 1 ? 'crossing' : 'crossings'}`);
+            add('Familiar places', String(places));
+        }
+        // Only physically present services are described as currently available.
+        // A known remote venue does not imply access or visible occupants.
+        if (venue?.availability?.scheduled) {
+            add('Service here', venue.availability.available ? 'Available now' : 'Unavailable now');
+        }
+    }
+    return Object.freeze(rows);
 }
 
 function projectCombat(battle, now) {

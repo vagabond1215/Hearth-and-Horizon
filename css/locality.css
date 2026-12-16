@@ -32,3 +32,8 @@
 .area-minimap small { font-size: .7rem; }
 .area-minimap button { font-size: .75rem; }
 @media (max-width: 540px) { .area-with-minimap { grid-template-columns: minmax(0, 1fr); } .area-minimap { grid-row: 1; width: 140px; justify-self: start; } }
+
+.area-awareness { display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr)); gap: .45rem .8rem; margin: .65rem 0; padding: .55rem 0; border-top: 1px solid rgba(128,128,128,.25); border-bottom: 1px solid rgba(128,128,128,.25); }
+.area-awareness div { min-width: 0; }
+.area-awareness dt { color: var(--muted); font-size: .72rem; }
+.area-awareness dd { margin: .15rem 0 0; font-size: .85rem; overflow-wrap: anywhere; }

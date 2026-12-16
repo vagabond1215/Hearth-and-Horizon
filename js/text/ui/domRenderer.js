@@ -276,6 +276,7 @@ function renderSceneView(model, uiState = {}) {
             <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
             <h2 class="area-heading">${escapeHtml(mode === 'travel' ? 'On the road' : scene.title)}</h2>
             <div class="scene-focal${localMap ? ' area-with-minimap' : ''}"><div class="area-narrative">${focal}</div>${localMap}</div>
+            ${calm && presentation.awareness?.length ? `<dl class="area-awareness" aria-label="Area awareness">${presentation.awareness.map(row => `<div><dt>${escapeHtml(row.label)}</dt><dd>${escapeHtml(row.value)}</dd></div>`).join('')}</dl>` : ''}
             ${renderContextActions(model.contextualActions)}
             ${calm ? nearby : ''}
             ${mode !== 'combat' && presentation.chronicle?.length ? `<section class="scene-chronicle"><h2>Recent experiences</h2>${renderChronicle(presentation.chronicle.slice(0, 3))}</section>` : ''}
