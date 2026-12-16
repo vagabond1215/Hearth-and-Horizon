@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+B1 pure checkpoint planner successor based on verified 405eab1: exact Check 49718452092, R1 49718452068, R2 49718451968, Pages 49718449363 all PASS. A0 original R2 49718152806 cancelled; successor exact R2 supersedes it. New planner produces immutable JSON-safe plans from caller-supplied duration/seed, deterministic independent count/offset streams, strict integer boundaries and final domain-resolution family, no outcomes or runtime callers. Focused tests authored; successor CI pending. No save schema, clock, task owner, gameplay or UI changes.
+
 A1 cosmetic qualitative radial progress successor based on 7b80ddf: exact Check 49718152735, R1 49718152605, Pages 49718150624 PASS; R2 49718152806 still running at inspection (not accepted). Proceeded with isolated presentation only, no gameplay timing/selection change. Existing fixed wall pacing drives estimate of elapsed selected fictional duration; capped at 99% while pending, no numerical display, existing interval updates SVG without DOM replacement. Existing modal completion gate preserved; visual updates skipped while modal open, no new pause-time accounting. Focused tests authored; successor CI/desktop visual review pending.
 
 A0 diagnosis on exact ed98ed3: Check 49716486353, R1 49716486360, Pages 49716483960 PASS; R2 49716486437 FAIL in DEV1 assisted and T2a natural manufacturing (job 153149350129), plus historical ordinary Barkboar loss. Trace shows six legitimate supplier searches, approach, then Browse wares on eighth iteration opens Craft. Loop exhausts before returning to Journal; final commission selector runs against Craft. Successful ordinary supplier trace returns to Journal and accepts. Corrective successor explicitly returns to Journal after loop; no extra discovery attempts, state injection, balance or assertion changes. Exact successor CI pending.
@@ -84,6 +86,8 @@ R4d user-directed locality discovery, route memory, paced actions, narrative acc
 - No maturity promotion; metallurgy/iron/steel/flux/hardware and linked valuation work deferred, not an active assignment.
 
 ## Next bounded action
+
+Verify B1 exact Check/R1/R2. Next B2 is incremental locality checkpoint execution using existing timed-task and interrupt owners; inspect persistence/version contract and exactly-once receipts before integrating. Do not implement tactics or consequential events in that unit.
 
 Reconcile exact A0/A1 R2 results and verify A1 Check/R1, progress screenshot, save/reopen and no early outcome. If coherent, B1 pure checkpoint planner and validation contract next. Do not introduce incremental world advancement until B2.
 

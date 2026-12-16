@@ -1,6 +1,6 @@
 # Activity checkpoints, tactics and character-directed execution
 
-Status: user-directed design plan, E0; not implemented. 2026-12-15.
+Status: staged design; A0/A1 verified on 405eab1, B1 pure planner authored with validation pending. B2+ not implemented. 2026-12-15.
 Baseline: main 827ee3a; Product 0.1.4-prealpha / Account 5 / State 23 / Data 96 / Benchmark 3. First Playable not accepted.
 
 ## 1. Purpose and boundaries
@@ -42,6 +42,10 @@ Proposed serializable record, not final schema:
 - Persist random duration, seed or draw decisions, selected narrative id and any committed checkpoint outcome. Never reroll from render, reconnect, reload, mode switch or retry. Use domain-separated deterministic streams for timing, candidate selection, memory, prose and combat where relevant. Do not alter existing independent Y encounter/X memory law. Time changes can indirectly change deterministic outcomes: explicitly test them.
 - Proposed states: preparing -> running -> awaitingDecision / suspended -> running -> completed / cancelled / failed. Terminal immutable; no recursive resume; a child encounter refers to one suspended parent. Bound nested activities initially to one parent + one child. Exactly one hands-on owner; background projects continue only as existing rules allow.
 - No new persisted field in cosmetic phase. Before persistence phase choose clean current schema, validate cross-refs, bump State/Data/Account only where relevant per version protocol; no silent save deletion or automatic compatibility promise. Explicitly document old-save disposition, preserve user saves, validate before loading.
+
+## B1 implemented contract
+
+Pure module activityCheckpointPlanner.js accepts a caller-selected fictional duration and seed, creates immutable JSON-safe checkpoint plans with stable IDs, bounded count (max 64), deterministic independent count/offset streams and strictly ordered positive integer offsets ending at duration. Locality policies Observe 1–2, Wander 2–4, Retrace 2–3; clamp count for very short durations. Intermediate ambient and final locality-resolution are event families only, not selected outcomes. Generic planner supports other families. Validator rejects malformed serialized structure; future B2 must validate activity-specific owner/receipt state separately. No new runtime callers or persistence yet.
 
 ## 5. Checkpoint execution
 
