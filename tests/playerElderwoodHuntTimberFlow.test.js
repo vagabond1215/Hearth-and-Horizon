@@ -92,6 +92,7 @@ test('Elderwood Hunt-Timber is one Pack-v2-owned hunt, forestry, production, civ
         'pack-shared-foundation',
         'pack-elderwood-opening',
         'pack-elderwood-ecology-breadth',
+        'pack-regional-ingredient-luxury-processing',
     ]);
     assert.ok(ELDERWOOD_HUNT_TIMBER_PACK.records.items.some((entry) => entry.id === 'item-elderwood-tanned-hide'));
     assert.ok(ELDERWOOD_HUNT_TIMBER_PACK.records.recipes.some((entry) => entry.id === 'craft-elderwood-trail-repair-bundle'));
