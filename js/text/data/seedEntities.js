@@ -332,3 +332,12 @@ export function createSeedEnemies() {
         }),
     ];
 }
+
+// Authored combat definitions for future isolated habitats. Never part of createSeedEnemies().
+export function createDeferredAdvancedEnemies() {
+    return [
+        createEnemy({id:'enemy-gloamwood-hollowcap-strider',coinValue:0,speciesId:'species-gloamwood-hollowcap-strider',name:"Hollowcap Strider",family:'hollowcap',ecosystem:'plantoid',zoneId:null,level:44,expValue:820,lootTableId:'gloamwoodHollowcapRecovery',baseAttributes:{"vit":4,"int":3,"agi":-1},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
+        createEnemy({id:'enemy-ironspine-frostmantle-drake',coinValue:0,speciesId:'species-ironspine-frostmantle-drake',name:"Frostmantle Drake",family:'drake',ecosystem:'reptile',zoneId:null,level:48,expValue:900,lootTableId:'ironspineFrostmantleRecovery',baseAttributes:{"str":4,"vit":3,"agi":4},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
+        createEnemy({id:'enemy-redstone-cindervein-sentinel',coinValue:0,speciesId:'species-redstone-cindervein-sentinel',name:"Cindervein Sentinel",family:'cindervein-sentinel',ecosystem:'construct',zoneId:null,level:56,expValue:1080,lootTableId:'redstoneCinderveinRecovery',baseAttributes:{"vit":6,"str":4,"agi":-3},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
+    ];
+}

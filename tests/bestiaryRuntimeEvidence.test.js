@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {listPlaces} from '../js/text/data/places.js';
 import {listCanonicalEcologyFamilies,listCanonicalSpecies,listCanonicalPopulations,listCanonicalGatheringSources} from '../js/text/data/ecologyRegistry.js';
-import {createSeedEnemies} from '../js/text/data/seedEntities.js';
+import {createSeedEnemies,createDeferredAdvancedEnemies} from '../js/text/data/seedEntities.js';
 import {listLootTables} from '../js/text/data/lootTables.js';
 import {listCanonicalItems} from '../js/text/data/canonicalItemRegistry.js';
 import {listProductionDefinitions} from '../js/text/data/productionCatalog.js';
@@ -30,5 +30,14 @@ test('canonical bestiary band and resource diagnostics report actual authored co
     assert.ok(item?.gathering.length&&item.recipeUses.length,id);
     assert.equal(item.recovery.length,0,id);
  }
+ const deferred=createDeferredAdvancedEnemies();
+ const deferredAudit=auditCreatureResources({...input,species:input.species.filter(s=>deferred.some(e=>e.speciesId===s.id)).map(s=>({...s,encounterTemplateId:deferred.find(e=>e.speciesId===s.id).id})),enemies:deferred});
+ assert.equal(deferredAudit.species.length,3);
+ for(const row of deferredAudit.species){
+    assert.ok(row.drops.length);
+    assert.ok(row.drops.every(d=>d.canonical&&d.sourceMatched&&d.recipeUses.length));
+    assert.ok(!input.enemies.some(e=>e.id===row.encounterTemplateId));
+ }
+ console.log('DEFERRED_ADVANCED_EVIDENCE '+JSON.stringify(deferredAudit.counts));
  console.log('BESTIARY_RUNTIME_EVIDENCE '+JSON.stringify({counts:creature.counts,regions:bands.map(r=>({region:r.region,species:r.species.length,families:r.families.length,exclusive:r.regionExclusiveSpecies.length,bands:r.bands.map(b=>b.templates.length)})),sources:input.sources.length,resourceTypes:[...new Set(input.sources.map(s=>s.type))].sort(),items:input.items.length,recipes:input.processes.length}));
 });

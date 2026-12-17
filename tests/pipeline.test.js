@@ -125,11 +125,11 @@ test('version manifest separates product package persistence data and scale-cont
             npcSchedules: '0.9.0',
             contentCatalogRegistry: '0.4.0',
             contentPackSchema: '0.2.0',
-            regionalContentPacks: '0.35.0',
+            regionalContentPacks: '0.36.0',
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
-            productionCatalog: '0.27.0',
-            productionItems: '0.22.0',
+            productionCatalog: '0.28.0',
+            productionItems: '0.23.0',
             capabilities: '0.5.0',
             abilityCatalog: '0.11.0',
             carriedInventory: '0.2.0',
@@ -184,16 +184,16 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
     assert.match(describeSystemVersions(), /contentCatalogRegistry: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentPackSchema: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.35\.0/);
+    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.36\.0/);
     assert.match(describeSystemVersions(), /contentPackValidation: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentScaleGate: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /productionCatalog: 0\.27\.0/);
+    assert.match(describeSystemVersions(), /productionCatalog: 0\.28\.0/);
     assert.match(describeSystemVersions(), /occupationalFieldToolProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /starterBronzeMartialProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /starterCasterOffhandProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /remainingBronzeStarterProductionCatalog: 0\.1\.0/);
     assert.match(describeSystemVersions(), /basicLeatherGarmentProductionCatalog: 0\.1\.0/);
-    assert.match(describeSystemVersions(), /productionItems: 0\.22\.0/);
+    assert.match(describeSystemVersions(), /productionItems: 0\.23\.0/);
     assert.match(describeSystemVersions(), /capabilities: 0\.5\.0/);
     assert.match(describeSystemVersions(), /abilityCatalog: 0\.11\.0/);
     assert.match(describeSystemVersions(), /npcSchedules: 0\.9\.0/);

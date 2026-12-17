@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 47;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 48;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -97,12 +97,14 @@ export const REDSTONE_ECOLOGY_PACK = regionalPack({
     id: 'pack-redstone-ecology-breadth', regionId: 'redstone-reach', steward: 'brasshaven-south', dependencies: ['pack-redstone-opening'],
     placeId: 'south-redstone-reach', ownsPlace: true,
     speciesIds: [
+        'species-redstone-cindervein-sentinel',
         'species-redstone-stonewisp',
         'species-redstone-ridge-ibex', 'species-redstone-glass-shell', 'species-redstone-crag-marmot',
         'species-redstone-sunscale-lizard', 'species-redstone-ironclaw-scorpion',
         'species-deepvein-glass-salamander', 'species-redstone-cliff-vulture',
     ],
     populationIds: [
+        'population-redstone-cindervein-sentinel',
         'population-redstone-stonewisp',
         'population-south-redstone-ridge-ibex', 'population-south-redstone-glass-shells',
         'population-north-redstone-crag-marmots', 'population-south-redstone-sunscale-lizards',
@@ -116,6 +118,7 @@ export const REDSTONE_ECOLOGY_PACK = regionalPack({
         'source-south-redstone-sun-crocus-terrace', 'source-north-redstone-fire-opal-pocket',
     ],
     itemIds: [
+        'item-redstone-cindervein-sentinel-fitting','item-redstone-cindervein-sentinel-core',
         'item-redstone-stonewisp-residue',
         'item-redstone-iron-ore', 'item-redstone-sunstone-grit', 'item-redstone-ibex-hide',
         'item-redstone-ridge-millet', 'item-redstone-rock-salt', 'item-redstone-sun-crocus-stigma',
@@ -274,7 +277,7 @@ export const IRONSPINE_ECOLOGY_PACK = createContentPack({
         species: listIronspineSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listIronspinePopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listIronspineGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: listIronspineResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })),
+        items: [...listIronspineResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-ironspine-frostmantle-drake-hide',catalogRef:true},{id:'item-ironspine-frostmantle-drake-claw',catalogRef:true}],
     },
 });
 
@@ -363,7 +366,7 @@ export const GLOAMWOOD_ECOLOGY_PACK = createContentPack({
         species: listGloamwoodSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listGloamwoodPopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listGloamwoodGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: listGloamwoodResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })),
+        items: [...listGloamwoodResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-gloamwood-hollowcap-strider-spore-pod',catalogRef:true},{id:'item-gloamwood-hollowcap-strider-mycelium',catalogRef:true}],
     },
 });
 

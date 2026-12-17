@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 58;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 59;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -694,6 +694,8 @@ export const IRONSPINE_HIGHLANDS_PACK = createContentPack({
             { id: 'schedule-ironspine-dain-rove', catalogRef: true },
         ],
         items: [
+            {id:'item-ironspine-frostmantle-leather',catalogRef:true},
+            {id:'item-ironspine-frostmantle-reinforcement',catalogRef:true},
             { id: 'item-ironspine-stonepine-kernels', catalogRef: true },
             { id: 'item-ironspine-snowhorn-stew', catalogRef: true },
             { id: 'item-ironspine-smoked-snowhorn', catalogRef: true },
@@ -709,6 +711,9 @@ export const IRONSPINE_HIGHLANDS_PACK = createContentPack({
             { id: 'item-ironspine-weather-mantle', catalogRef: true },
         ],
         recipes: [
+            {id:'process-ironspine-frostmantle-leather',catalogRef:true},
+            {id:'craft-ironspine-frostmantle-reinforcement',catalogRef:true},
+            {id:'craft-ironspine-reinforced-weather-mantle',catalogRef:true},
             { id: 'process-ironspine-stonepine-kernels', catalogRef: true },
             { id: 'cook-ironspine-snowhorn-stew', catalogRef: true },
             { id: 'process-ironspine-smoked-snowhorn', catalogRef: true },
@@ -1038,6 +1043,7 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'schedule-oldbough-hale-rowan', catalogRef: true },
         ],
         items: [
+            {id:'item-gloamwood-cured-fungal-binder',catalogRef:true},
             { id: 'item-gloamwood-bramble-binding', catalogRef: true },
             { id: 'item-gloamwood-rootbound-adhesive', catalogRef: true },
             { id: 'item-gloamwood-cooked-raincaps', catalogRef: true },
@@ -1052,6 +1058,8 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'item-gloamwood-field-dressing-roll', catalogRef: true },
         ],
         recipes: [
+            {id:'process-gloamwood-hollowcap-binder',catalogRef:true},
+            {id:'craft-gloamwood-fungal-repair-stakes',catalogRef:true},
             { id: 'process-gloamwood-bramble-binding', catalogRef: true },
             { id: 'process-gloamwood-rootbound-adhesive', catalogRef: true },
             { id: 'craft-gloamwood-bramble-repair-stakes', catalogRef: true },
@@ -1183,6 +1191,8 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
     metadata: { name: 'Redstone Forge-Road Pack', notes: 'Dense Redstone production and technique tranche connecting field minerals and Ridge Ibex recovery to forge work, wearable equipment, caravan repair, contracts, and executable combat training.' },
     records: {
         items: [
+            {id:'item-redstone-reconditioned-joint',catalogRef:true},
+            {id:'item-redstone-inspected-binding-core',catalogRef:true},
             { id:'item-redstone-stonewisp-powder', catalogRef:true },
             { id:'item-redstone-mineral-study-sample', catalogRef:true },
             { id: 'item-redstone-iron-bloom', catalogRef: true },
@@ -1194,6 +1204,9 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
             { id: 'item-redstone-caravan-shoe', catalogRef: true },
         ],
         recipes: [
+            {id:'process-redstone-cindervein-joint',catalogRef:true},
+            {id:'process-redstone-cindervein-binding-core',catalogRef:true},
+            {id:'craft-redstone-jointed-miners-brace',catalogRef:true},
             { id:'process-redstone-stonewisp-powder', catalogRef:true },
             { id:'craft-redstone-resonant-study-sample', catalogRef:true },
             { id:'craft-redstone-ordinary-study-sample', catalogRef:true },

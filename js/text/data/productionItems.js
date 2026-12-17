@@ -14,9 +14,11 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 23;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 24;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-redstone-reconditioned-joint':productionItem({id:'item-redstone-reconditioned-joint',name:"Reconditioned Joint",kind:ITEM_KINDS.MATERIAL,tags:["metal","fitting","component"],valueCoin:104,sourceId:'process-redstone-cindervein-joint',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-redstone-inspected-binding-core':productionItem({id:'item-redstone-inspected-binding-core',name:"Inspected Binding Core",kind:ITEM_KINDS.MATERIAL,tags:["core","research","construct"],valueCoin:82,sourceId:'process-redstone-cindervein-binding-core',action:'process',sinks:["trade"]}),
     'item-coppergrass-windfang-leather': productionItem({id:'item-coppergrass-windfang-leather',name:'Windfang Leather',kind:ITEM_KINDS.MATERIAL,tags:['leather','component','coppergrass'],valueCoin:35,sourceId:'process-coppergrass-windfang-leather',action:'process',sinks:['craftIngredient','trade']}),
     'item-coppergrass-field-tool-grip': productionItem({id:'item-coppergrass-field-tool-grip',name:'Field Tool Grip',kind:ITEM_KINDS.MATERIAL,tags:['grip','component','coppergrass'],valueCoin:50,sourceId:'craft-coppergrass-windfang-grip',action:'craft',sinks:['trade']}),
     'item-redstone-stonewisp-powder': productionItem({ id:'item-redstone-stonewisp-powder',name:'Resonant Mineral Powder',kind:ITEM_KINDS.MATERIAL,tags:['powder','research','reagent','redstone'],valueCoin:45,sourceId:'process-redstone-stonewisp-powder',action:'process',sinks:['craftIngredient','trade'] }),

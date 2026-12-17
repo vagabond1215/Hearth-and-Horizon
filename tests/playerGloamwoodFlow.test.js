@@ -46,9 +46,9 @@ test('Gloamwood ecology is old-growth, provenance-complete, and does not manufac
     assert.deepEqual(validateGloamwoodEcology(), []);
     assert.deepEqual(validateEcologyRegistry(), []);
     assert.deepEqual(validateResourceItemRegistry(), []);
-    assert.equal(listGloamwoodEcologyFamilies().length, 5);
-    assert.equal(listGloamwoodSpecies().length, 9);
-    assert.equal(listGloamwoodPopulations().length, 9);
+    assert.equal(listGloamwoodEcologyFamilies().length, 6);
+    assert.equal(listGloamwoodSpecies().length, 10);
+    assert.equal(listGloamwoodPopulations().length, 10);
     assert.equal(listGloamwoodGatheringSources().length, 7);
     assert.equal(listGloamwoodResourceItems().length, 9);
 
@@ -105,7 +105,7 @@ test('every new Gloamwood raw has production demand and the refuge exposes all r
     ];
     const demanded = new Set(processIds.flatMap((id) => getProductionDefinition(id).inputs.map((entry) => entry.itemId)));
     for (const id of rawIds) assert.ok(demanded.has(id), `${id} lacks Gloamwood production demand`);
-    assert.equal(listGloamwoodProductionItems().length, 12);
+    assert.equal(listGloamwoodProductionItems().length, 13);
 
     const tags = new Set([
         ...getWorkstationTagsForPoi(getPointOfInterest('poi-oldbough-workyard')),

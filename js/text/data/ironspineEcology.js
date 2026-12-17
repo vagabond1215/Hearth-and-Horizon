@@ -4,9 +4,12 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const IRONSPINE_ECOLOGY_VERSION = 1;
+export const IRONSPINE_ECOLOGY_VERSION = 2;
+
+const FAMILIES = Object.freeze({'family-drake':deepFreeze({id:'family-drake',name:'Drake',tags:['reptile','alpine','predator']})});
 
 const SPECIES = Object.freeze({
+    'species-ironspine-frostmantle-drake':species({id:'species-ironspine-frostmantle-drake',name:"Frostmantle Drake",familyId:'family-drake',ecosystem:'reptile',habitatTags:["remote-alpine-crag","snow-pocket"],behavior:behavior('territorial',["sight","sound"],'solitary',[]),encounterTemplateId:null}),
     'species-ironspine-snowhorn-ibex': species({
         id: 'species-ironspine-snowhorn-ibex',
         name: 'Ironspine Snowhorn Ibex',
@@ -64,6 +67,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    // Reserved habitat only. No quest or route grants this flag; no active encounter template.
+    'population-ironspine-frostmantle-drake':population({id:'population-ironspine-frostmantle-drake',speciesId:'species-ironspine-frostmantle-drake',placeId:'ironspine-high-meadow',biomeTags:["remote-alpine-crag","snow-pocket"],capacity:2,density:'sparse',rarity:'rare',respawn:regeneration(1,28800),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-ironspine-frostmantle-drake'}]}),
     'population-ironspine-snowhorn-ibex': population({
         id: 'population-ironspine-snowhorn-ibex',
         speciesId: 'species-ironspine-snowhorn-ibex',
@@ -222,15 +227,15 @@ export function getIronspineGatheringSource(id) { return SOURCES[String(id ?? ''
 export function listIronspineSpecies() { return Object.values(SPECIES); }
 export function listIronspinePopulations() { return Object.values(POPULATIONS); }
 export function listIronspineGatheringSources() { return Object.values(SOURCES); }
-export function listIronspineEcologyFamilies() { return []; }
-export function getIronspineEcologyFamily() { return null; }
+export function listIronspineEcologyFamilies() { return Object.values(FAMILIES); }
+export function getIronspineEcologyFamily(id) { return FAMILIES[id] ?? null; }
 
 export function validateIronspineEcology() {
     const issues = [];
 
     for (const entry of listIronspineSpecies()) {
         if (!validStableId(entry.id)) issues.push(`${entry.id} has invalid species id.`);
-        if (!getRegionalEcologyFamily(entry.familyId)) issues.push(`${entry.id} references unknown regional family ${entry.familyId}.`);
+        if (!getIronspineEcologyFamily(entry.familyId) && !getRegionalEcologyFamily(entry.familyId)) issues.push(`${entry.id} references unknown regional family ${entry.familyId}.`);
         if (!entry.name || !entry.ecosystem || !entry.habitatTags.length) issues.push(`${entry.id} requires name, ecosystem, and habitat tags.`);
         if (!entry.behavior?.aggression || !Array.isArray(entry.behavior.senses) || !entry.behavior.socialMode) issues.push(`${entry.id} has invalid behavior.`);
     }

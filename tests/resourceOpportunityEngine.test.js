@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createInitialState } from '../js/text/gameState.js';
-import { createSeedEnemies } from '../js/text/data/seedEntities.js';
+import { createSeedEnemies, createDeferredAdvancedEnemies } from '../js/text/data/seedEntities.js';
 import { getProductionDefinition, getProductionInputItem } from '../js/text/data/productionCatalog.js';
 import { getRegionalSpecies, getRegionalPopulation } from '../js/text/data/regionalEcologyExpansion.js';
 import { createEnemy } from '../js/text/entities/entityFactory.js';
@@ -391,6 +391,30 @@ test('Saltglass, Loomspider and Tideplate canonical body recovery uses authored 
         assert.ok(item,parts[i]);assert.equal(item.provenance[0].sourceId,enemy.id);
         assert.equal(item.provenance[0].type,'body');assert.equal(item.provenance[0].action,actions[i]);
         if(parts[i]==='meat'){assert.equal(item.consumption.mode,'processRequired');assert.equal(item.consumption.hazard,'pathogenRisk');}
+    }
+ }
+});
+
+test('unseeded advanced templates have deterministic canonical body and construct salvage recovery',()=>{
+ for(const [slug,name,place,level,capacity,type,actions,parts] of [["gloamwood-hollowcap-strider","Hollowcap Strider","gloamwood-deep",44,2,"body",["extract","extract"],["spore-pod","mycelium"]],["ironspine-frostmantle-drake","Frostmantle Drake","ironspine-high-meadow",48,2,"body",["skin","butcher"],["hide","claw"]],["redstone-cindervein-sentinel","Cindervein Sentinel","deepvein-mine",56,1,"salvage",["salvage","salvage"],["fitting","core"]]]){
+    const state=createInitialState();state.currentPlaceId=place;
+    const enemy=createDeferredAdvancedEnemies().find(e=>e.id==='enemy-'+slug);
+    const made=createDefeatedEnemyResourceOpportunity(state,enemy);
+    assert.equal(made.data.opportunity.type,type);
+    assert.deepEqual(made.data.opportunity.actions.map(a=>a.id).sort(),[...new Set(actions)].sort());
+    for(const action of new Set(actions)){
+        const started=startResourceRecovery(state,made.data.opportunity.id,action,{toolTags:['cutting','salvage'],rng:()=>0});
+        assert.equal(started.ok,true);
+        advanceWorldTime(state,started.data.task.durationSeconds);
+        const [result]=reconcileResourceRecoveries(state,{rng:()=>1});
+        assert.equal(result.items.length,actions.filter(a=>a===action).length);
+        assert.deepEqual(reconcileResourceRecoveries(state),[]);
+    }
+    for(let i=0;i<parts.length;i++){
+        const item=state.player.inventory.find(e=>e.id==='item-'+slug+'-'+parts[i]);
+        assert.ok(item,parts[i]);assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].type,type);assert.equal(item.provenance[0].action,actions[i]);
+        assert.equal(item.provenance[0].placeId,place);
     }
  }
 });

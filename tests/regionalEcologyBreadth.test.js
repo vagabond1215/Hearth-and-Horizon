@@ -406,3 +406,9 @@ test('mid-band production alternatives preserve ordinary sources and named food 
  assert.equal(raw.consumption.mode,'processRequired');
  assert.equal(getProductionDefinition('cook-delta-tideplate-portion').inputs[0].itemId,raw.id);
 });
+
+test('deferred advanced components have existing downstream products without removing ordinary production',()=>{
+ for(const [a,b] of [['craft-gloamwood-fungal-repair-stakes','craft-gloamwood-route-repair-stakes'],['craft-ironspine-reinforced-weather-mantle','craft-ironspine-weather-mantle'],['craft-redstone-jointed-miners-brace','craft-redstone-miners-brace']]){
+   assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
+ }
+});

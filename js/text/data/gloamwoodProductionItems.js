@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const GLOAMWOOD_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const GLOAMWOOD_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-gloamwood-cured-fungal-binder':item({id:'item-gloamwood-cured-fungal-binder',name:"Cured Fungal Binder",kind:ITEM_KINDS.MATERIAL,tags:["fungus","binder","component"],valueCoin:82,sourceId:'process-gloamwood-hollowcap-binder',action:'process',sinks:["craftIngredient","trade"]}),
     'item-gloamwood-bramble-binding': item({ id:'item-gloamwood-bramble-binding',name:'Bramble Binding',kind:ITEM_KINDS.MATERIAL,tags:['fiber','cordage','gloamwood'],valueCoin:35,sourceId:'process-gloamwood-bramble-binding',action:'process',sinks:['craftIngredient','trade'] }),
     'item-gloamwood-rootbound-adhesive': item({ id:'item-gloamwood-rootbound-adhesive',name:'Rootbound Adhesive',kind:ITEM_KINDS.MATERIAL,tags:['adhesive','repair','gloamwood'],valueCoin:41,sourceId:'process-gloamwood-rootbound-adhesive',action:'process',sinks:['craftIngredient','trade'] }),
     'item-gloamwood-cooked-raincaps': item({ id:'item-gloamwood-cooked-raincaps',name:'Hearth-Cooked Raincaps',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','fungus','gloamwood'],valueCoin:24,sourceId:'cook-gloamwood-raincap-skillet',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'The raincaps are thoroughly cooked and ready to eat.'},sinks:['consume','trade'] }),

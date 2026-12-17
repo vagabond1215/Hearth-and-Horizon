@@ -1,8 +1,14 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 10;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 11;
 
 const DEFINITIONS = Object.freeze({
+    'item-gloamwood-hollowcap-strider-spore-pod':hunted({id:'item-gloamwood-hollowcap-strider-spore-pod',name:"Hollowcap Spore Pod",tags:["material","fungus","spore","gloamwood"],valueCoin:41,sourceId:'enemy-gloamwood-hollowcap-strider',placeId:'gloamwood-deep',action:'extract',sinks:['processInput','trade']}),
+    'item-gloamwood-hollowcap-strider-mycelium':hunted({id:'item-gloamwood-hollowcap-strider-mycelium',name:"Hollowcap Mycelium",tags:["material","fungus","fiber","gloamwood"],valueCoin:35,sourceId:'enemy-gloamwood-hollowcap-strider',placeId:'gloamwood-deep',action:'extract',sinks:['processInput','trade']}),
+    'item-ironspine-frostmantle-drake-hide':hunted({id:'item-ironspine-frostmantle-drake-hide',name:"Frostmantle Scaled Hide",tags:["material","hide","scale","reptile","ironspine"],valueCoin:54,sourceId:'enemy-ironspine-frostmantle-drake',placeId:'ironspine-high-meadow',action:'skin',sinks:['processInput','trade']}),
+    'item-ironspine-frostmantle-drake-claw':hunted({id:'item-ironspine-frostmantle-drake-claw',name:"Frostmantle Claw",tags:["material","claw","bone","ironspine"],valueCoin:30,sourceId:'enemy-ironspine-frostmantle-drake',placeId:'ironspine-high-meadow',action:'butcher',sinks:['processInput','trade']}),
+    'item-redstone-cindervein-sentinel-fitting':hunted({id:'item-redstone-cindervein-sentinel-fitting',name:"Cindervein Fitting",tags:["material","metal","fitting","construct","redstone"],valueCoin:47,sourceId:'enemy-redstone-cindervein-sentinel',placeId:'deepvein-mine',action:'salvage',type:'salvage',sinks:['processInput','trade']}),
+    'item-redstone-cindervein-sentinel-core':hunted({id:'item-redstone-cindervein-sentinel-core',name:"Spent Cindervein Core",tags:["material","core","construct","redstone"],valueCoin:75,sourceId:'enemy-redstone-cindervein-sentinel',placeId:'deepvein-mine',action:'salvage',type:'salvage',sinks:['processInput','trade']}),
     'item-emberwash-saltglass-scorpion-carapace':hunted({id:'item-emberwash-saltglass-scorpion-carapace',name:"Saltglass Carapace",tags:["material","chitin","carapace","arachnid","emberwash"],valueCoin:25,sourceId:'enemy-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',action:'butcher',sinks:['processInput','trade']}),
     'item-emberwash-saltglass-scorpion-venom-gland':hunted({id:'item-emberwash-saltglass-scorpion-venom-gland',name:"Saltglass Venom Gland",tags:["material","venom","gland","arachnid","emberwash"],valueCoin:28,sourceId:'enemy-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',action:'extract',sinks:['processInput','trade']}),
     'item-deepvein-loomspider-silk-sac':hunted({id:'item-deepvein-loomspider-silk-sac',name:"Loomspider Silk Sac",tags:["material","silk","fiber","gland","arachnid","lower-deepvein"],valueCoin:31,sourceId:'enemy-deepvein-loomspider',placeId:'lower-deepvein-echoing-shelf',action:'extract',sinks:['processInput','trade']}),

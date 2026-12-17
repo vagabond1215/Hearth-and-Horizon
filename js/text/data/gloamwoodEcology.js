@@ -4,9 +4,10 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GLOAMWOOD_ECOLOGY_VERSION = 2;
+export const GLOAMWOOD_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
+    'family-hollowcap':family('family-hollowcap',"Hollowcap",["plantoid","isolated-deadfall","fungal-hollow"]),
     'family-rootbound-bramble': family('family-rootbound-bramble', 'Rootbound Bramble', ['plantoid','old-growth','territorial']),
     'family-rootback-newt': family('family-rootback-newt', 'Rootback Newt', ['amphibian','insectivore','old-growth','wet-forest']),
     'family-hollow-crow': family('family-hollow-crow', 'Hollow Crow', ['bird','omnivore','forest','scavenger']),
@@ -15,6 +16,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-gloamwood-hollowcap-strider':species({id:'species-gloamwood-hollowcap-strider',name:"Hollowcap Strider",familyId:'family-hollowcap',ecosystem:'plantoid',habitatTags:["isolated-deadfall","fungal-hollow"],behavior:behavior('territorial',["vibration"],'solitary',[]),encounterTemplateId:null}),
     'species-gloamwood-rootbound-bramble': species({ id:'species-gloamwood-rootbound-bramble', name:'Rootbound Bramble', familyId:'family-rootbound-bramble', ecosystem:'plantoid', habitatTags:['deep-forest','root-thicket'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-gloamwood-rootbound-bramble' }),
     'species-gloamwood-barkboar': species({
         id:'species-gloamwood-barkboar', name:'Gloam Barkboar', familyId:'family-barkboar', ecosystem:'beast',
@@ -51,6 +53,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    // Reserved habitat only. No quest or route grants this flag; no active encounter template.
+    'population-gloamwood-hollowcap-strider':population({id:'population-gloamwood-hollowcap-strider',speciesId:'species-gloamwood-hollowcap-strider',placeId:'gloamwood-deep',biomeTags:["isolated-deadfall","fungal-hollow"],capacity:2,density:'sparse',rarity:'rare',respawn:regeneration(1,21600),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-gloamwood-hollowcap-strider'}]}),
     'population-gloamwood-rootbound-brambles': population({ id:'population-gloamwood-rootbound-brambles',speciesId:'species-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',biomeTags:['deep-forest','root-thicket'],capacity:2,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400) }),
     'population-gloamwood-barkboars': population({ id:'population-gloamwood-barkboars',speciesId:'species-gloamwood-barkboar',placeId:'gloamwood-verge',biomeTags:['old-growth-verge','root-thicket'],capacity:5,density:'moderate',rarity:'common',respawn:regeneration(1,5400) }),
     'population-gloamwood-embercoat-foxes': population({ id:'population-gloamwood-embercoat-foxes',speciesId:'species-gloamwood-embercoat-fox',placeId:'gloamwood-verge',biomeTags:['old-growth','deadfall'],capacity:3,density:'low',rarity:'uncommon',respawn:regeneration(1,7200),appearanceConditions:[{type:'timeWindow',startHour:16,endHour:24}] }),

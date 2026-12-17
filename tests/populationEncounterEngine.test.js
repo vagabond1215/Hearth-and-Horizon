@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
+import { createDeferredAdvancedEnemies, createSeedEnemies } from '../js/text/data/seedEntities.js';
+import { getCanonicalSpecies, getCanonicalPopulation } from '../js/text/data/ecologyRegistry.js';
 import { getPlace } from '../js/text/data/places.js';
 import { createNewGameState } from '../js/text/gameState.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
@@ -155,5 +157,27 @@ test('four mid-band creatures are deliberate named hunts only, with no automatic
     assert.equal(state.activeBattle.rewards.coin,0);
     assert.equal(getPopulationAvailability(state,option.populationId).availableUnits,capacity-1);
     assert.equal(state.activeBattle.rewards.resourceOpportunities[0].type,slug.includes('cairnveil')?'spectralResidue':'body');
+ }
+});
+
+test('advanced reserved habitats never expose deferred enemies through current travel or hunts',()=>{
+ for(const [slug,name,placeId,level,capacity] of [["gloamwood-hollowcap-strider","Hollowcap Strider","gloamwood-deep",44,2,"body",["extract","extract"],["spore-pod","mycelium"]],["ironspine-frostmantle-drake","Frostmantle Drake","ironspine-high-meadow",48,2,"body",["skin","butcher"],["hide","claw"]],["redstone-cindervein-sentinel","Cindervein Sentinel","deepvein-mine",56,1,"salvage",["salvage","salvage"],["fitting","core"]]]){
+    const state=createNewGameState({nationId:'thornwall'});
+    const place=getPlace(placeId);
+    assert.equal(setPositionAndDiscover(state,place.id,place.coordinateSystem.start).ok,true);
+    const species=getCanonicalSpecies('species-'+slug);
+    const population=getCanonicalPopulation('population-'+slug);
+    assert.equal(species.encounterTemplateId,null);
+    assert.equal(population.capacity,capacity);
+    assert.equal(getPopulationAvailability(state,population.id).active,false);
+    assert.ok(!createSeedEnemies().some(e=>e.id==='enemy-'+slug));
+    assert.ok(!place.spawnRules.some(e=>e.enemyId==='enemy-'+slug));
+    assert.ok(!listPopulationEncounterOptions(state,{includeInactive:true,includeDepleted:true}).some(e=>e.speciesId===species.id));
+    assert.equal(startPopulationEncounter(state,name).ok,false);
+    assert.equal(state.activeBattle,null);
+    const template=createDeferredAdvancedEnemies().find(e=>e.id==='enemy-'+slug);
+    assert.equal(template.level,level);
+    assert.equal(template.coinValue,0);
+    assert.equal(template.identity.zoneId,null);
  }
 });

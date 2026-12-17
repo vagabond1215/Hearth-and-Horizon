@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const IRONSPINE_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const IRONSPINE_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-ironspine-frostmantle-leather':item({id:'item-ironspine-frostmantle-leather',name:"Frostmantle Leather",kind:ITEM_KINDS.MATERIAL,tags:["leather","scale","component"],valueCoin:68,sourceId:'process-ironspine-frostmantle-leather',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-ironspine-frostmantle-reinforcement':item({id:'item-ironspine-frostmantle-reinforcement',name:"Frostmantle Reinforcement",kind:ITEM_KINDS.MATERIAL,tags:["component","reinforcement"],valueCoin:106,sourceId:'craft-ironspine-frostmantle-reinforcement',action:'craft',sinks:["craftIngredient","trade"]}),
     'item-ironspine-stonepine-kernels': item({
         id: 'item-ironspine-stonepine-kernels', name: 'Roasted Stonepine Kernels', kind: ITEM_KINDS.CONSUMABLE,
         tags: ['food', 'nuts', 'roasted', 'trail-food', 'ironspine'], valueCoin: 18,

@@ -3,9 +3,10 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 10;
+export const REGIONAL_ECOLOGY_VERSION = 11;
 
 const FAMILIES = Object.freeze({
+    'family-cindervein-sentinel':family('family-cindervein-sentinel',"Cindervein Sentinel",["construct","sealed-mine-chamber","mineral-vein"]),
     'family-stonewisp': family('family-stonewisp','Stonewisp',['elemental','stone','resonant']),
     'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
     'family-barkboar': family('family-barkboar', 'Barkboar', ['beast', 'omnivore', 'forest']),
@@ -45,6 +46,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-redstone-cindervein-sentinel':species({id:'species-redstone-cindervein-sentinel',name:"Cindervein Sentinel",familyId:'family-cindervein-sentinel',ecosystem:'construct',habitatTags:["sealed-mine-chamber","mineral-vein"],behavior:behavior('territorial',["vibration"],'solitary',[]),encounterTemplateId:null}),
     'species-coppergrass-windfang': species({ id:'species-coppergrass-windfang',name:'Coppergrass Windfang',familyId:'family-steppe-wolf',ecosystem:'beast',habitatTags:['open-steppe','grass-hollow'],behavior:behavior('hostile',['sight','sound'],'pack',[]),encounterTemplateId:'enemy-coppergrass-windfang',deliberateHunt:true }),
     'species-redstone-stonewisp': species({ id:'species-redstone-stonewisp', name:'Stonewisp', familyId:'family-stonewisp', ecosystem:'elemental', habitatTags:['mineral-ridge','exposed-scree'], behavior:behavior('passive',['vibration'],'solitary',[]), encounterTemplateId:null }),
     'species-elderwood-amberwing': species({ id:'species-elderwood-amberwing', name:'Amberwing Giant Bee', familyId:'family-bee', ecosystem:'insect', habitatTags:['flowering-glade','woodland-edge'], behavior:behavior('territorial',['sight','vibration'],'swarm',[]), encounterTemplateId:'enemy-elderwood-amberwing' }),
@@ -197,6 +199,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    // Reserved habitat only. No quest or route grants this flag; no active encounter template.
+    'population-redstone-cindervein-sentinel':population({id:'population-redstone-cindervein-sentinel',speciesId:'species-redstone-cindervein-sentinel',placeId:'deepvein-mine',biomeTags:["sealed-mine-chamber","mineral-vein"],capacity:1,density:'sparse',rarity:'rare',respawn:regeneration(1,43200),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-redstone-cindervein-sentinel'}]}),
     'population-coppergrass-windfang': population({ id:'population-coppergrass-windfang',speciesId:'species-coppergrass-windfang',placeId:'coppergrass-steppe',biomeTags:['open-steppe','grass-hollow'],capacity:4,density:'low',rarity:'uncommon',respawn:regeneration(1,10800) }),
     'population-redstone-stonewisp': population({ id:'population-redstone-stonewisp', speciesId:'species-redstone-stonewisp', placeId:'south-redstone-reach', biomeTags:['mineral-ridge','exposed-scree'], capacity:2, density:'sparse', rarity:'rare', respawn:regeneration(1,21600) }),
     'population-elderwood-amberwing': population({ id:'population-elderwood-amberwing', speciesId:'species-elderwood-amberwing', placeId:'west-elderwood', biomeTags:['flowering-glade','woodland-edge'], capacity:4, density:'low', rarity:'uncommon', respawn:regeneration(1,7200) }),
