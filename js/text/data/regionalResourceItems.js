@@ -1,9 +1,11 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 8;
+export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 9;
 
 const DEFINITIONS = Object.freeze({
+    'item-redstone-sunscale-lizard':resource({id:'item-redstone-sunscale-lizard',name:"Fresh Sunscale Lizard",tags:["animal","reptile","food","redstone"],valueCoin:8,sourceId:'source-south-redstone-sunscale-handcatch',placeId:'south-redstone-reach',action:'gather',sourceType:'wildlifeCapture',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'This fictional local food species is prepared and thoroughly cooked before eating.'},sinks:['processInput','trade']}),
+    'item-starfen-reed-crab':resource({id:'item-starfen-reed-crab',name:"Fresh Reed Crab",tags:["animal","crustacean","food","starfen"],valueCoin:9,sourceId:'source-west-starfen-reed-crab-trap',placeId:'west-starfen',action:'trap',sourceType:'fishing',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'This fictional local food species is prepared and thoroughly cooked before eating.'},sinks:['processInput','trade']}),
     'item-redstone-stonewisp-residue': resource({
         id:'item-redstone-stonewisp-residue', name:'Resonant Earth Residue', tags:['elemental-residue','stone','research','redstone'], valueCoin:20,
         sourceId:'source-south-redstone-stonewisp-residue', placeId:'south-redstone-reach', action:'gather', sourceType:'elementalResidue',

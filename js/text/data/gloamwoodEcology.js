@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GLOAMWOOD_ECOLOGY_VERSION = 3;
+export const GLOAMWOOD_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-hollowcap':family('family-hollowcap',"Hollowcap",["plantoid","isolated-deadfall","fungal-hollow"]),
@@ -67,6 +67,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-gloamwood-moss-shell-handcatch':source({id:'source-gloamwood-moss-shell-handcatch',name:"Moss-Shell Land Snail Collection Ground",type:'wildlifeCapture',placeId:'gloamwood-deep',biomeTags:["moss-bank","wet-stone"],action:'gather',outputItemId:'item-gloamwood-moss-shell-snail',populationId:'population-gloamwood-moss-shell-snails',capacity:6,regeneration:regeneration(2,2700),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1}),
     'source-gloamwood-raincap-ring': source({ id:'source-gloamwood-raincap-ring',name:'Raincap Ring',type:'flora',placeId:'gloamwood-verge',biomeTags:['wet-hollow','old-stump'],action:'forage',outputItemId:'item-gloamwood-raincap',capacity:8,regeneration:regeneration(2,2700),requiredToolTags:[],proficiencyId:'foraging' }),
     'source-gloamwood-bitterbark-stand': source({ id:'source-gloamwood-bitterbark-stand',name:'Bitterbark Stand',type:'flora',placeId:'gloamwood-verge',biomeTags:['old-growth-verge','wet-slope'],action:'gather',outputItemId:'item-gloamwood-bitterbark',capacity:8,regeneration:regeneration(2,3600),requiredToolTags:['cutting'],proficiencyId:'gathering',minProficiency:1 }),
     'source-gloamwood-ironoak-deadfall': source({ id:'source-gloamwood-ironoak-deadfall',name:'Ironoak Deadfall',type:'flora',placeId:'gloamwood-deep',biomeTags:['deadfall-field','deep-forest'],action:'log',outputItemId:'item-gloamwood-ironoak-deadfall',capacity:6,regeneration:regeneration(1,7200),requiredToolTags:['cutting'],proficiencyId:'gathering',minProficiency:2 }),
@@ -125,7 +126,7 @@ function family(id,name,tags){return deepFreeze({id,name,tags:[...tags]});}
 function species({id,name,familyId,ecosystem,habitatTags,behavior:behaviorDefinition,encounterTemplateId}){return deepFreeze({id,name,familyId,ecosystem,habitatTags:[...habitatTags],behavior:behaviorDefinition,encounterTemplateId});}
 function behavior(aggression,senses,socialMode,linksWithFamilyIds){return deepFreeze({aggression,senses:[...senses],socialMode,linksWithFamilyIds:[...linksWithFamilyIds]});}
 function population({id,speciesId,placeId,biomeTags,capacity,density,rarity,respawn,appearanceConditions=[]}){return deepFreeze({id,speciesId,placeId,biomeTags:[...biomeTags],capacity,density,rarity,respawn,appearanceConditions:[...appearanceConditions],namedVariantHooks:[]});}
-function source({id,name,type,placeId,biomeTags,action,outputItemId,capacity,regeneration:regenerationDefinition,requiredToolTags,proficiencyId,minProficiency=0,appearanceConditions=[]}){return deepFreeze({id,name,type,placeId,biomeTags:[...biomeTags],action,outputItemId,capacity,regeneration:regenerationDefinition,requiredToolTags:[...requiredToolTags],proficiencyId,minProficiency,appearanceConditions:[...appearanceConditions]});}
+function source({id,name,type,placeId,biomeTags,action,outputItemId,capacity,regeneration:regenerationDefinition,requiredToolTags,proficiencyId,minProficiency=0,appearanceConditions=[],populationId=null}){return deepFreeze({id,name,type,placeId,biomeTags:[...biomeTags],action,outputItemId,...(populationId?{populationId}:{}),capacity,regeneration:regenerationDefinition,requiredToolTags:[...requiredToolTags],proficiencyId,minProficiency,appearanceConditions:[...appearanceConditions]});}
 function regeneration(amount,everySeconds){return deepFreeze({amount,everySeconds});}
 function validateConditions(conditions=[],id,issues){for(const condition of conditions??[]){if(!ECOLOGY_CONDITION_TYPES.includes(condition?.type)) issues.push(`${id} has unknown condition type ${condition?.type}.`);if(condition?.type==='timeWindow'&&(!Number.isFinite(condition.startHour)||!Number.isFinite(condition.endHour))) issues.push(`${id} has invalid timeWindow condition.`);}}
 function validStableId(value){return typeof value==='string'&&/^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value);}

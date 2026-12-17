@@ -8,6 +8,7 @@ import { validateCurrentGameStateStructure } from '../js/text/systems/currentGam
 import { getPopulationAvailability, getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
 import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
+import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 
@@ -138,4 +139,29 @@ test('ordinary elemental residue pool and material survive a valid current-schem
     assert.equal(item.provenance[0].exceptional,false);
     advanceWorldTime(loaded,21600);
     assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,1);
+});
+
+test('linked Sunscale population and capture quota persist together across current-schema reopen',()=>{
+ installAccount('Wildlife Registry');
+ const state=createNewGameState({nationId:'brasshaven',name:'Sunscale Forager'});
+ assert.equal(startTravel(state,'south-redstone-reach').ok,true);
+ assert.equal(advanceActiveActivityToCompletion(state).ok,true);
+ const hour=state.worldTime.totalSeconds%86400;
+ advanceWorldTime(state,(8*3600-hour+86400)%86400);
+ gainWorkProficiency(state,'gathering',1);
+ const source='source-south-redstone-sunscale-handcatch',pop='population-south-redstone-sunscale-lizards';
+ const work=startGatheringWork(state,source,{quantity:4});assert.equal(work.ok,true,JSON.stringify(work.data));
+ advanceWorldTime(state,work.data.task.durationSeconds);
+ assert.equal(reconcileGatheringWork(state)[0].ok,true);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,3);
+ assert.equal(getGatheringSourceAvailability(state,source).availableUnits,0);
+ const saved=structuredClone(state.ecology);
+ assert.equal(saveGame(state),true);
+ const loaded=loadCharacter('Sunscale Forager');assert.ok(loaded);
+ assert.deepEqual(loaded.ecology,saved);assert.deepEqual(reconcileGatheringWork(loaded),[]);
+ const raw=loaded.player.inventory.find(i=>i.id==='item-redstone-sunscale-lizard');
+ assert.equal(raw.quantity,4);assert.equal(raw.provenance[0].data.populationId,pop);
+ advanceWorldTime(loaded,2400);
+ assert.equal(getPopulationAvailability(loaded,pop).availableUnits,5);
+ assert.equal(getGatheringSourceAvailability(loaded,source).availableUnits,1);
 });

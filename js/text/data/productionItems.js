@@ -14,9 +14,15 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 25;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 26;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-redstone-cooked-sunscale':productionItem({id:'item-redstone-cooked-sunscale',name:"Cooked Sunscale Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","redstone"],valueCoin:12,sourceId:'cook-redstone-sunscale',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
+    'item-redstone-sunscale-skin':productionItem({id:'item-redstone-sunscale-skin',name:"Small Sunscale Skin",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","redstone"],valueCoin:3,sourceId:'cook-redstone-sunscale',action:'craft',sinks:["processInput","craftIngredient","trade"]}),
+    'item-redstone-sunscale-lining':productionItem({id:'item-redstone-sunscale-lining',name:"Sunscale Lining",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","redstone"],valueCoin:18,sourceId:'process-redstone-sunscale-lining',action:'process',sinks:["processInput","craftIngredient","trade"]}),
+    'item-starfen-cooked-reed-crab':productionItem({id:'item-starfen-cooked-reed-crab',name:"Cooked Reed Crab Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","starfen"],valueCoin:13,sourceId:'cook-starfen-reed-crab',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
+    'item-starfen-reed-crab-shell':productionItem({id:'item-starfen-reed-crab-shell',name:"Reed Crab Shell",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","starfen"],valueCoin:3,sourceId:'cook-starfen-reed-crab',action:'craft',sinks:["processInput","craftIngredient","trade"]}),
+    'item-starfen-reed-shell-marker':productionItem({id:'item-starfen-reed-shell-marker',name:"Reed Shell Marker",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","starfen"],valueCoin:8,sourceId:'process-starfen-reed-shell-marker',action:'process',sinks:["processInput","craftIngredient","trade"]}),
     'item-coppergrass-stormcrest-feather-bundle':productionItem({id:'item-coppergrass-stormcrest-feather-bundle',name:"Stormcrest Feather Bundle",kind:ITEM_KINDS.MATERIAL,tags:["feather","fiber","coppergrass"],valueCoin:124,sourceId:'process-coppergrass-stormcrest-feather-bundle',action:'process',sinks:["trade"]}),
     'item-coppergrass-talon-tool-fitting':productionItem({id:'item-coppergrass-talon-tool-fitting',name:"Talon Tool Fitting",kind:ITEM_KINDS.MATERIAL,tags:["tool-component","bone","coppergrass"],valueCoin:65,sourceId:'craft-coppergrass-talon-tool-fitting',action:'craft',sinks:["trade"]}),
     'item-starfen-studied-inscription-fragment':productionItem({id:'item-starfen-studied-inscription-fragment',name:"Studied Inscription Fragment",kind:ITEM_KINDS.MATERIAL,tags:["research","inscription","starfen"],valueCoin:105,sourceId:'process-starfen-oathbound-inscription',action:'process',sinks:["trade"]}),

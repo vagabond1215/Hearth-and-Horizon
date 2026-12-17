@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 12;
+export const REGIONAL_ECOLOGY_VERSION = 13;
 
 const FAMILIES = Object.freeze({
     'family-oathbound-armor':family('family-oathbound-armor',"Archive Oathbound",["construct","sealed-archive-vault","ruin"]),
@@ -374,6 +374,8 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-south-redstone-sunscale-handcatch':source({id:'source-south-redstone-sunscale-handcatch',name:"Sunscale Lizard Collection Ground",type:'wildlifeCapture',placeId:'south-redstone-reach',biomeTags:["dry-upland","sun-baked-scree"],action:'gather',outputItemId:'item-redstone-sunscale-lizard',populationId:'population-south-redstone-sunscale-lizards',capacity:4,regeneration:regeneration(1,2400),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1,appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
+    'source-west-starfen-reed-crab-trap':source({id:'source-west-starfen-reed-crab-trap',name:"Reed Crab Collection Ground",type:'fishing',placeId:'west-starfen',biomeTags:["mudflat","shallow-water"],action:'trap',outputItemId:'item-starfen-reed-crab',populationId:'population-west-starfen-reed-crabs',capacity:5,regeneration:regeneration(1,1800),requiredToolTags:["fishing"],proficiencyId:'fishing',minProficiency:1}),
     'source-south-redstone-stonewisp-residue': source({
         id:'source-south-redstone-stonewisp-residue', name:'Stonewisp Resonant Earth Trace', type:'elementalResidue', placeId:'south-redstone-reach',
         biomeTags:['mineral-ridge','exposed-scree'], action:'gather', outputItemId:'item-redstone-stonewisp-residue', capacity:2,
@@ -673,8 +675,8 @@ function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) {
     return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, speciesId, placeId, biomeTags: Object.freeze([...biomeTags]), capacity, density, rarity, respawn, appearanceConditions: freezeConditions(appearanceConditions), namedVariantHooks: Object.freeze([]) });
 }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regen, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
-    return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, name, type, placeId, biomeTags: Object.freeze([...biomeTags]), action, outputItemId, capacity, regeneration: regen, requiredToolTags: Object.freeze([...requiredToolTags]), proficiencyId, minProficiency, appearanceConditions: freezeConditions(appearanceConditions) });
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regen, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
+    return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, name, type, placeId, biomeTags: Object.freeze([...biomeTags]), action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regen, requiredToolTags: Object.freeze([...requiredToolTags]), proficiencyId, minProficiency, appearanceConditions: freezeConditions(appearanceConditions) });
 }
 function regeneration(units, everySeconds) { return Object.freeze({ units, everySeconds }); }
 function freezeConditions(conditions) { return Object.freeze(conditions.map((condition) => Object.freeze({ ...condition }))); }

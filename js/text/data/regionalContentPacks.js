@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 61;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 62;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -1065,6 +1065,8 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'schedule-oldbough-hale-rowan', catalogRef: true },
         ],
         items: [
+            {id:'item-gloamwood-cooked-moss-snail',catalogRef:true},
+            {id:'item-gloamwood-moss-snail-shell',catalogRef:true},
             {id:'item-gloamwood-cured-fungal-binder',catalogRef:true},
             { id: 'item-gloamwood-bramble-binding', catalogRef: true },
             { id: 'item-gloamwood-rootbound-adhesive', catalogRef: true },
@@ -1080,6 +1082,8 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'item-gloamwood-field-dressing-roll', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-gloamwood-moss-snails',catalogRef:true},
+            {id:'process-gloamwood-shell-sealant',catalogRef:true},
             {id:'process-gloamwood-hollowcap-binder',catalogRef:true},
             {id:'craft-gloamwood-fungal-repair-stakes',catalogRef:true},
             { id: 'process-gloamwood-bramble-binding', catalogRef: true },
@@ -1213,6 +1217,9 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
     metadata: { name: 'Redstone Forge-Road Pack', notes: 'Dense Redstone production and technique tranche connecting field minerals and Ridge Ibex recovery to forge work, wearable equipment, caravan repair, contracts, and executable combat training.' },
     records: {
         items: [
+            {id:'item-redstone-cooked-sunscale',catalogRef:true},
+            {id:'item-redstone-sunscale-skin',catalogRef:true},
+            {id:'item-redstone-sunscale-lining',catalogRef:true},
             {id:'item-redstone-reconditioned-joint',catalogRef:true},
             {id:'item-redstone-inspected-binding-core',catalogRef:true},
             { id:'item-redstone-stonewisp-powder', catalogRef:true },
@@ -1226,6 +1233,9 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
             { id: 'item-redstone-caravan-shoe', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-redstone-sunscale',catalogRef:true},
+            {id:'process-redstone-sunscale-lining',catalogRef:true},
+            {id:'craft-redstone-lined-miners-brace',catalogRef:true},
             {id:'process-redstone-cindervein-joint',catalogRef:true},
             {id:'process-redstone-cindervein-binding-core',catalogRef:true},
             {id:'craft-redstone-jointed-miners-brace',catalogRef:true},
@@ -1290,6 +1300,9 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
     metadata: { name: 'Starfen Marshcraft Pack', notes: 'Dense wetland production and community tranche connecting Starfen herbs, kelp, reed fiber, and recovered heron material to medicine, waterproof marshcraft, civic use, and regional field knowledge. Magic remains shared/universal.' },
     records: {
         items: [
+            {id:'item-starfen-cooked-reed-crab',catalogRef:true},
+            {id:'item-starfen-reed-crab-shell',catalogRef:true},
+            {id:'item-starfen-reed-shell-marker',catalogRef:true},
             {id:'item-starfen-studied-inscription-fragment',catalogRef:true},
             {id:'item-starfen-archive-seal-record',catalogRef:true},
             { id: 'item-starfen-miregel-sealant', catalogRef: true },
@@ -1309,6 +1322,9 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             { id: 'schedule-mistmere-tavi-meren', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-starfen-reed-crab',catalogRef:true},
+            {id:'process-starfen-reed-shell-marker',catalogRef:true},
+            {id:'craft-starfen-shell-survey-kit',catalogRef:true},
             {id:'process-starfen-oathbound-inscription',catalogRef:true},
             {id:'process-starfen-archive-seal-evidence',catalogRef:true},
             { id: 'process-starfen-miregel-sealant', catalogRef: true },

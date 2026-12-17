@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const GLOAMWOOD_RESOURCE_ITEM_CATALOG_VERSION = 2;
+export const GLOAMWOOD_RESOURCE_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-gloamwood-moss-shell-snail':resource({id:'item-gloamwood-moss-shell-snail',name:"Fresh Moss-Shell Land Snail",tags:["animal","mollusk","food","gloamwood"],valueCoin:5,sourceId:'source-gloamwood-moss-shell-handcatch',placeId:'gloamwood-deep',action:'gather',provenanceType:'wildlifeCapture',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'This fictional local food species is prepared and thoroughly cooked before eating.'},sinks:['processInput','trade']}),
     'item-gloamwood-bramble-fiber': resource({ id:'item-gloamwood-bramble-fiber',name:'Bramble Fiber',tags:['material','fiber','plantoid','gloamwood'],valueCoin:16,sourceId:'enemy-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',action:'extract',provenanceType:'body',sinks:['processInput','trade'] }),
     'item-gloamwood-rootbound-sap': resource({ id:'item-gloamwood-rootbound-sap',name:'Rootbound Sap',tags:['material','sap','plantoid','gloamwood'],valueCoin:19,sourceId:'enemy-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',action:'extract',provenanceType:'body',sinks:['processInput','trade'] }),
     'item-gloamwood-raincap': resource({

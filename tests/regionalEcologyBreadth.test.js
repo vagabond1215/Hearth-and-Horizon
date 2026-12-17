@@ -482,3 +482,32 @@ test('ordinary lizard capture is daylight-limited, depletes population and suppl
  assert.ok(state.player.inventory.some(i=>i.id==='item-emberwash-small-lizard-skin'));
  assert.deepEqual(getProductionDefinition('craft-emberwash-lizard-dustwrap').outputs,getProductionDefinition('craft-emberwash-dustwrap-repair-kit').outputs);
 });
+
+test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living stock and real provenance',()=>{
+ for(const [place,id,pop,cap,quantity,prof,tools,recipe,food,byproduct,byQuantity] of [
+ ['south-redstone-reach','source-south-redstone-sunscale-handcatch','population-south-redstone-sunscale-lizards',7,1,'gathering',[],'cook-redstone-sunscale','item-redstone-cooked-sunscale','item-redstone-sunscale-skin',1],
+ ['west-starfen','source-west-starfen-reed-crab-trap','population-west-starfen-reed-crabs',7,1,'fishing',['fishing'],'cook-starfen-reed-crab','item-starfen-cooked-reed-crab','item-starfen-reed-crab-shell',1],
+ ['gloamwood-deep','source-gloamwood-moss-shell-handcatch','population-gloamwood-moss-shell-snails',10,2,'gathering',[],'cook-gloamwood-moss-snails','item-gloamwood-cooked-moss-snail','item-gloamwood-moss-snail-shell',2]
+ ]){
+  const state=createNewGameState({startingPlaceId:place});
+  state.worldTime.totalSeconds=8*3600;
+  gainWorkProficiency(state,prof,1);
+  const work=startGatheringWork(state,id,{quantity,toolTags:tools});assert.equal(work.ok,true,JSON.stringify(work.data));
+  advanceWorldTime(state,work.data.task.durationSeconds);
+  assert.equal(reconcileGatheringWork(state,{toolTags:tools})[0].ok,true);
+  assert.deepEqual(reconcileGatheringWork(state),[]);
+  assert.equal(getPopulationAvailability(state,pop).availableUnits,cap-quantity);
+  assert.equal(state.activeBattle,null);
+  const source=getCanonicalGatheringSource(id),raw=state.player.inventory.find(i=>i.id===source.outputItemId);
+  assert.equal(raw.quantity,quantity);assert.equal(raw.consumption.mode,'processRequired');assert.equal(raw.provenance[0].data.populationId,pop);
+  gainWorkProficiency(state,'cooking',1);
+  const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+  advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+  assert.deepEqual(reconcileProductionWork(state),[]);
+  const cooked=state.player.inventory.find(i=>i.id===food);
+  assert.equal(cooked.quantity,1);assert.equal(cooked.consumption.mode,'direct');
+  assert.ok(cooked.provenance[0].data.inputSources.some(i=>i.provenance.some(p=>p.sourceId===id)));
+  assert.equal(state.player.inventory.find(i=>i.id===byproduct).quantity,byQuantity);
+ }
+ for(const [a,b] of [['craft-redstone-lined-miners-brace','craft-redstone-miners-brace'],['craft-starfen-shell-survey-kit','craft-starfen-marsh-survey-kit'],['process-gloamwood-shell-sealant','process-gloamwood-candle-resin-sealant']])assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
+});

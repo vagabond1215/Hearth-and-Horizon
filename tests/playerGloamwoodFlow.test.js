@@ -49,8 +49,8 @@ test('Gloamwood ecology is old-growth, provenance-complete, and does not manufac
     assert.equal(listGloamwoodEcologyFamilies().length, 6);
     assert.equal(listGloamwoodSpecies().length, 10);
     assert.equal(listGloamwoodPopulations().length, 10);
-    assert.equal(listGloamwoodGatheringSources().length, 7);
-    assert.equal(listGloamwoodResourceItems().length, 9);
+    assert.equal(listGloamwoodGatheringSources().length, 8);
+    assert.equal(listGloamwoodResourceItems().length, 10);
 
     for (const species of listGloamwoodSpecies()) {
         assert.ok(['passive', 'wary', 'territorial'].includes(species.behavior.aggression), species.id);
@@ -89,6 +89,8 @@ test('Gloamwood food safety uses practical preparation rules and prepared foods 
 test('every new Gloamwood raw has production demand and the refuge exposes all required stations', () => {
     const rawIds = listGloamwoodResourceItems().map((entry) => entry.id);
     const processIds = [
+        'cook-gloamwood-moss-snails',
+        'process-gloamwood-shell-sealant',
         'process-gloamwood-bramble-binding',
         'process-gloamwood-rootbound-adhesive',
         'craft-gloamwood-bramble-repair-stakes',
@@ -105,7 +107,7 @@ test('every new Gloamwood raw has production demand and the refuge exposes all r
     ];
     const demanded = new Set(processIds.flatMap((id) => getProductionDefinition(id).inputs.map((entry) => entry.itemId)));
     for (const id of rawIds) assert.ok(demanded.has(id), `${id} lacks Gloamwood production demand`);
-    assert.equal(listGloamwoodProductionItems().length, 13);
+    assert.equal(listGloamwoodProductionItems().length, 15);
 
     const tags = new Set([
         ...getWorkstationTagsForPoi(getPointOfInterest('poi-oldbough-workyard')),

@@ -25,7 +25,7 @@ test('canonical bestiary band and resource diagnostics report actual authored co
  const stonewisp=creature.species.find(row=>row.speciesId==='species-redstone-stonewisp');
  assert.equal(stonewisp.aggression,'passive');
  assert.equal(stonewisp.encounterTemplateId,null);
- for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue','item-emberwash-copperback-lizard','item-great-mere-blueclaw-crayfish','item-delta-saltflat-mud-crab']){
+ for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue','item-emberwash-copperback-lizard','item-great-mere-blueclaw-crayfish','item-delta-saltflat-mud-crab','item-redstone-sunscale-lizard','item-starfen-reed-crab','item-gloamwood-moss-shell-snail']){
     const item=biome.items.find(entry=>entry.itemId===id);
     assert.ok(item?.gathering.length&&item.recipeUses.length,id);
     assert.equal(item.recovery.length,0,id);

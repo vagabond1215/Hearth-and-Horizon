@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 50;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 51;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -112,12 +112,14 @@ export const REDSTONE_ECOLOGY_PACK = regionalPack({
         'population-north-redstone-cliff-vultures',
     ],
     sourceIds: [
+        'source-south-redstone-sunscale-handcatch',
         'source-south-redstone-stonewisp-residue',
         'source-south-redstone-iron-vein', 'source-south-redstone-sunstone-scree',
         'source-north-redstone-ridge-millet-stand', 'source-south-redstone-rock-salt-pan',
         'source-south-redstone-sun-crocus-terrace', 'source-north-redstone-fire-opal-pocket',
     ],
     itemIds: [
+        'item-redstone-sunscale-lizard',
         'item-redstone-cindervein-sentinel-fitting','item-redstone-cindervein-sentinel-core',
         'item-redstone-stonewisp-residue',
         'item-redstone-iron-ore', 'item-redstone-sunstone-grit', 'item-redstone-ibex-hide',
@@ -143,11 +145,13 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
         'population-sunken-archive-threadspiders',
     ],
     sourceIds: [
+        'source-west-starfen-reed-crab-trap',
         'source-west-starfen-bluekelp-pool', 'source-west-starfen-bogberry-brake',
         'source-east-starfen-reedgrain-shelf', 'source-west-starfen-fen-mussel-bed',
         'source-east-starfen-indigo-iris-patch', 'source-west-starfen-moonlotus-pool',
     ],
     itemIds: [
+        'item-starfen-reed-crab',
         'item-starfen-archive-oathbound-plate','item-starfen-archive-oathbound-seal',
         'item-starfen-miregel-gel', 'item-starfen-miregel-membrane', 'item-starfen-bluekelp', 'item-starfen-bogberry', 'item-starfen-heron-feather',
         'item-starfen-reedgrain', 'item-starfen-fen-mussel', 'item-starfen-indigo-iris-petal',
