@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const EMBERWASH_ECOLOGY_VERSION = 2;
+export const EMBERWASH_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
     'family-dust-hare': family('family-dust-hare', 'Dust Hare', ['beast', 'herbivore', 'arid']),
@@ -66,6 +66,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-emberwash-copperback-handcatch': source({id:'source-emberwash-copperback-handcatch',name:'Copperback Hand-Catch Ground',type:'wildlifeCapture',placeId:'emberwash-north-wash',biomeTags:['sun-rock','dry-wash'],action:'gather',outputItemId:'item-emberwash-copperback-lizard',populationId:'population-emberwash-copperback-lizards',capacity:4,regeneration:regeneration(1,3600),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1,appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
     'source-emberwash-emberpod-grove': source({ id: 'source-emberwash-emberpod-grove', name: 'Emberpod Grove', type: 'flora', placeId: 'emberwash-north-wash', biomeTags: ['wash-bank', 'thorn-scrub'], action: 'forage', outputItemId: 'item-emberwash-emberpod', capacity: 8, regeneration: regeneration(2, 3600), requiredToolTags: [], proficiencyId: 'foraging' }),
     'source-emberwash-cinder-pear-patch': source({ id: 'source-emberwash-cinder-pear-patch', name: 'Cinder Pear Patch', type: 'flora', placeId: 'emberwash-north-wash', biomeTags: ['sun-slope', 'wash-bank'], action: 'forage', outputItemId: 'item-emberwash-cinder-pear', capacity: 7, regeneration: regeneration(2, 3600), requiredToolTags: ['cutting'], proficiencyId: 'foraging', minProficiency: 1 }),
     'source-emberwash-desert-sage-slope': source({ id: 'source-emberwash-desert-sage-slope', name: 'Desert Sage Slope', type: 'flora', placeId: 'emberwash-north-wash', biomeTags: ['rocky-grass', 'dry-slope'], action: 'forage', outputItemId: 'item-emberwash-desert-sage', capacity: 8, regeneration: regeneration(2, 3600), requiredToolTags: [], proficiencyId: 'foraging' }),
@@ -124,7 +125,7 @@ function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] 
 function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) }); }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) { return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] }); }
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) { return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] }); }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }
 function regeneration(amount, everySeconds) { return deepFreeze({ amount, everySeconds }); }
 function validateConditions(conditions = [], id, issues) { for (const condition of conditions ?? []) { if (!ECOLOGY_CONDITION_TYPES.includes(condition?.type)) issues.push(`${id} has unknown condition type ${condition?.type}.`); if (condition?.type === 'timeWindow' && (!Number.isFinite(condition.startHour) || !Number.isFinite(condition.endHour))) issues.push(`${id} has invalid timeWindow condition.`); } }
 function validStableId(value) { return typeof value === 'string' && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value); }

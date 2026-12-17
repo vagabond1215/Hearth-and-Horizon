@@ -93,6 +93,11 @@ test('Emberwash food safety uses practical preparation rules and prepared foods 
 test('every new Emberwash raw has production demand and Cinderwell exposes required stations', () => {
     const rawIds = listEmberwashResourceItems().map((entry) => entry.id);
     const processIds = [
+        'cook-emberwash-copperback',
+        'cook-emberwash-ridge-lizard',
+        'process-emberwash-small-lizard-patch',
+        'process-emberwash-ridge-lizard-patches',
+        'craft-emberwash-lizard-dustwrap',
         'process-emberwash-emberpod-meal',
         'cook-emberwash-trail-cakes',
         'process-emberwash-dry-cinder-pear',

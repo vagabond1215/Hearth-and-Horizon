@@ -316,7 +316,7 @@ export const EMBERWASH_ECOLOGY_PACK = createContentPack({
     dependencies: ['pack-redstone-opening', 'pack-redstone-ecology-breadth'],
     metadata: {
         name: 'Emberwash Badlands Ecology',
-        notes: 'Northern arid-frontier ecology with eight passive, wary, or naturally territorial species, seven exact-provenance sources, and no manufactured hostile encounter templates.',
+        notes: 'Northern arid-frontier ecology with ordinary animal capture, optional named ridge-lizard and Saltglass hunts, and finite population-linked collection.',
     },
     records: {
         places: [
