@@ -1,0 +1,12 @@
+// Read-only audit of authored creature-resource links. No runtime availability claims.
+export function auditCreatureResources({families,species,populations,enemies,lootTables,items,processes}){
+ const map=rows=>new Map(rows.map(x=>[x.id,x])), fam=map(families), enemy=map(enemies), loot=map(lootTables), item=map(items);
+ const used=new Set(), rows=species.map(s=>{
+ const e=enemy.get(s.encounterTemplateId), table=loot.get(e?.lootTableId);if(table)used.add(table.id);
+ const drops=(table?.drops??[]).map(d=>{const i=item.get(d.id);return {itemId:d.id,canonical:!!i,provenance:(i?.provenance??[]).map(p=>({type:p.type,sourceId:p.sourceId,action:p.action})),sourceMatched:(i?.provenance??[]).some(p=>p.sourceId===s.encounterTemplateId),declaredSinks:(i?.sinks??[]).map(p=>p.type),recipeUses:processes.filter(p=>p.inputs?.some(x=>x.itemId===d.id)).map(p=>p.id)};});
+ const local=populations.filter(p=>p.speciesId===s.id).map(p=>({id:p.id,placeId:p.placeId,biomeTags:p.biomeTags??[]}));
+ const flags=[];if(!fam.has(s.familyId))flags.push('missing-family');if(!local.length)flags.push('no-population');if(!s.encounterTemplateId)flags.push('no-encounter-assigned');else if(!e)flags.push('missing-template');else if(!table)flags.push('no-recovery-table');if(drops.some(d=>!d.canonical))flags.push('noncanonical-drop-id');if(drops.some(d=>d.canonical&&!d.sourceMatched))flags.push('unmatched-source-id');if(drops.some(d=>!d.recipeUses.length))flags.push('no-recipe-use');
+ return {speciesId:s.id,familyId:s.familyId,ecosystem:s.ecosystem,aggression:s.behavior?.aggression??null,habitatTags:s.habitatTags??[],populations:local,encounterTemplateId:s.encounterTemplateId??null,lootTableId:table?.id??null,drops,flags};
+ });
+ return {species:rows,counts:{families:families.length,species:rows.length,populations:populations.length,encounterLinked:rows.filter(x=>x.encounterTemplateId&&enemy.has(x.encounterTemplateId)).length,tableLinked:rows.filter(x=>x.lootTableId).length,unassignedEncounter:rows.filter(x=>!x.encounterTemplateId).length,noncanonicalDropSpecies:rows.filter(x=>x.flags.includes('noncanonical-drop-id')).length},unlinkedTables:lootTables.filter(t=>!used.has(t.id)).map(t=>t.id),limitations:['Unassigned encounters may be intentional. No flags imply hostility or permission to kill.','Source-ID match is a diagnostic, not full provenance validity. No recipe use can be legitimate for trade or other sinks.','Does not prove actual encounter availability, noncombat recovery, or market supply.']};
+}
