@@ -282,6 +282,11 @@ export function createSeedEnemies() {
             aggro: { sight: true, sound: true, magic: false, lowHp: false },
         }),
         createEnemy({
+            id: 'enemy-gloamwood-rootbound-bramble', speciesId: 'species-gloamwood-rootbound-bramble', name: 'Rootbound Bramble', family: 'rootbound-bramble', ecosystem: 'plantoid',
+            zoneId: 'gloamwood-deep', level: 12, expValue: 230, lootTableId: 'gloamwoodRootbound', baseAttributes: { str: 2, vit: 4, agi: -2 },
+            aggro: { sight: false, sound: true, magic: false, lowHp: false },
+        }),
+        createEnemy({
             id: 'enemy-ironspine-froststep-lynx', speciesId: 'species-ironspine-froststep-lynx', name: 'Froststep Lynx', family: 'lynx', ecosystem: 'beast',
             zoneId: 'ironspine-high-meadow', level: 6, expValue: 135, lootTableId: 'ironspineFroststepLynx', baseAttributes: { dex: 2, agi: 3, vit: 0 },
             aggro: { sight: false, sound: true, magic: false, lowHp: false },
