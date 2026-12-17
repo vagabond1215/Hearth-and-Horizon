@@ -1,8 +1,38 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'wild-rabbit-hide': hunted({
+        id: 'wild-rabbit-hide', name: 'Wild Rabbit Hide', tags: ["material","hide","beast"], valueCoin: 8,
+        type: 'body', action: 'skin', sources: [{"sourceId":"enemy-brush-hare","placeId":"west-elderwood"}],
+        sinks: ['trade'],
+    }),
+    'goblin-scrap': hunted({
+        id: 'goblin-scrap', name: 'Goblin Scrap', tags: ["material","beastman"], valueCoin: 12,
+        type: 'carriedInventory', action: 'search', sources: [{"sourceId":"enemy-mossback-goblin","placeId":"west-elderwood"},{"sourceId":"enemy-ashcap-scavenger","placeId":"south-redstone-reach"},{"sourceId":"enemy-reedmask-acolyte","placeId":"west-starfen"}],
+        sinks: ['trade'],
+    }),
+    'orcish-scale': hunted({
+        id: 'orcish-scale', name: 'Orcish Scale', tags: ["material","beastman"], valueCoin: 18,
+        type: 'carriedInventory', action: 'search', sources: [{"sourceId":"enemy-redfang-raider","placeId":"redfang-camp"}],
+        sinks: ['trade'],
+    }),
+    'worm-segment': hunted({
+        id: 'worm-segment', name: 'Worm Segment', tags: ["material","vermiform"], valueCoin: 7,
+        type: 'body', action: 'extract', sources: [{"sourceId":"enemy-redstone-burrower","placeId":"south-redstone-reach"}],
+        sinks: ['trade'],
+    }),
+    'mandragora-sprout': hunted({
+        id: 'mandragora-sprout', name: 'Mandragora Sprout', tags: ["material","plantoid"], valueCoin: 7,
+        type: 'body', action: 'extract', sources: [{"sourceId":"enemy-starfen-rootling","placeId":"west-starfen"}],
+        sinks: ['trade'],
+    }),
+    'bat-wing': hunted({
+        id: 'bat-wing', name: 'Bat Wing', tags: ["material","beast"], valueCoin: 9,
+        type: 'body', action: 'extract', sources: [{"sourceId":"enemy-sootwing-bat","placeId":"deepvein-mine"},{"sourceId":"enemy-vaultwing-bat","placeId":"sunken-archive"}],
+        sinks: ['trade'],
+    }),
     'item-elderwood-barkboar-hide': hunted({
         id: 'item-elderwood-barkboar-hide', name: 'Barkboar Hide', tags: ['material', 'hide', 'beast', 'elderwood'], valueCoin: 16,
         sourceId: 'enemy-elderwood-barkboar', placeId: 'west-elderwood', action: 'skin',
@@ -29,7 +59,7 @@ export function listHuntingResourceItems() {
     return Object.values(DEFINITIONS).map((entry) => normalizeItem(entry));
 }
 
-function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks }) {
+function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks, type = 'body', sources = [{ sourceId, placeId }] }) {
     return Object.freeze({
         id,
         name,
@@ -38,15 +68,15 @@ function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks })
         maxStack: 99,
         valueCoin,
         tags: Object.freeze([...tags]),
-        provenance: Object.freeze([Object.freeze({
-            type: 'body', sourceId, placeId, action,
+        provenance: Object.freeze(sources.map(source => Object.freeze({
+            type, ...source, action,
             data: Object.freeze({ catalogVersion: HUNTING_RESOURCE_ITEM_CATALOG_VERSION }),
-        })]),
+        }))),
         sinks: Object.freeze(sinks.map((type) => Object.freeze({ type, data: Object.freeze({}) }))),
         metadata: Object.freeze({
             confidence: 'intentionalSimplification',
             source: 'Hearth & Horizon regional hunting breadth',
-            notes: 'Canonical material template; runtime body recovery replaces provenance with the actual defeated-creature opportunity.',
+            notes: 'Canonical material template; runtime recovery replaces provenance with the actual defeated-creature opportunity.',
         }),
     });
 }
