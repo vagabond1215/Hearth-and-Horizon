@@ -1,8 +1,14 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 3;
+export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 4;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-small-game-kit':item({id:'item-emberwash-small-game-kit',name:"Small-Game Capture Kit",kind:ITEM_KINDS.EQUIPMENT,tags:["equipment","tool","field","trapping"],valueCoin:38,sourceId:'craft-emberwash-small-game-kit',action:'craft',fieldTool:true,sinks:["equipment","trade"]}),
+    'item-emberwash-cooked-hare':item({id:'item-emberwash-cooked-hare',name:"Cooked Dust Hare Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","emberwash"],valueCoin:12,sourceId:'cook-emberwash-dust-hare',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
+    'item-emberwash-hare-pelt':item({id:'item-emberwash-hare-pelt',name:"Dust Hare Pelt",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","emberwash"],valueCoin:9,sourceId:'cook-emberwash-dust-hare',action:'craft',sinks:["processInput","craftIngredient","trade"]}),
+    'item-emberwash-cooked-quail':item({id:'item-emberwash-cooked-quail',name:"Cooked Quail Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","emberwash"],valueCoin:14,sourceId:'cook-emberwash-washrunner-quail',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
+    'item-emberwash-quail-feathers':item({id:'item-emberwash-quail-feathers',name:"Washrunner Feather Bundle",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","emberwash"],valueCoin:4,sourceId:'cook-emberwash-washrunner-quail',action:'craft',sinks:["processInput","craftIngredient","trade"]}),
+    'item-emberwash-hare-fur-patch':item({id:'item-emberwash-hare-fur-patch',name:"Hare Fur Patch",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","emberwash"],valueCoin:16,sourceId:'process-emberwash-hare-fur-patch',action:'process',sinks:["processInput","craftIngredient","trade"]}),
     'item-emberwash-cooked-lizard':item({id:'item-emberwash-cooked-lizard',name:'Cooked Copperback Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','reptile','emberwash'],valueCoin:12,sourceId:'cook-emberwash-copperback',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cleaned and cooked portion.'},sinks:['consume','trade']}),
     'item-emberwash-small-lizard-skin':item({id:'item-emberwash-small-lizard-skin',name:'Small Copperback Skin',kind:ITEM_KINDS.MATERIAL,tags:['hide','reptile','emberwash'],valueCoin:3,sourceId:'cook-emberwash-copperback',action:'craft',sinks:['processInput','trade']}),
     'item-emberwash-lizard-leather-patch':item({id:'item-emberwash-lizard-leather-patch',name:'Lizard Leather Patch',kind:ITEM_KINDS.MATERIAL,tags:['leather','repair','emberwash'],valueCoin:13,sourceId:'process-emberwash-small-lizard-patch',action:'process',sinks:['craftIngredient','trade']}),
@@ -94,7 +100,7 @@ export function validateEmberwashProductionItems() {
     return issues;
 }
 
-function item({ id, name, kind, tags, valueCoin, sourceId, action, consumption = null, sinks }) {
+function item({ id, name, kind, tags, valueCoin, sourceId, action, consumption = null, sinks, fieldTool = false }) {
     return Object.freeze({
         id,
         name,
@@ -112,10 +118,11 @@ function item({ id, name, kind, tags, valueCoin, sourceId, action, consumption =
             data: Object.freeze({ catalogVersion: EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION }),
         })]),
         sinks: Object.freeze(sinks.map((type) => Object.freeze({ type, data: Object.freeze({}) }))),
-        equipmentSlot: null,
-        allowedSlots: Object.freeze([]),
+        equipmentSlot: fieldTool ? 'mainHand' : null,
+        allowedSlots: Object.freeze(fieldTool ? ['mainHand'] : []),
+        ...(fieldTool ? {family:'tool',archetype:'fieldTool',subtype:'captureKit',stackable:false,maxStack:1} : {}),
         requirements: Object.freeze({ minLevel: 1, allowedJobs: [], allowedRaces: [] }),
-        flags: Object.freeze([]),
+        flags: Object.freeze(fieldTool ? ['equipmentOnly'] : []),
         modifiers: Object.freeze({}),
         metadata: Object.freeze({
             confidence: 'intentionalSimplification',

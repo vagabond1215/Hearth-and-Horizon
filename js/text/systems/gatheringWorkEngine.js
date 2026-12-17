@@ -63,7 +63,7 @@ export function startGatheringWork(state, sourceId, options = {}) {
     if (!check.ok) return failure(check.code, { sourceId, blockers: check.blockers }, check.blockers[0]);
     const definition = check.definition;
     const quantity = Math.max(1, Number.parseInt(options.quantity, 10) || 1);
-    const baseDuration = (BASE_GATHERING_SECONDS[definition.action] ?? 60) * quantity;
+    const baseDuration = (definition.type === 'wildlifeCapture' && definition.action === 'trap' ? 240 : (BASE_GATHERING_SECONDS[definition.action] ?? 60)) * quantity;
     const durationSeconds = workDurationForProficiency(baseDuration, check.proficiency);
     const work = startWorkTask(state, {
         kind: 'gathering',

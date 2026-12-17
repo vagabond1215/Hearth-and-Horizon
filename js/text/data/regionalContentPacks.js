@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 62;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 63;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -829,6 +829,7 @@ export const HEADWATER_VALE_PACK = createContentPack({
             { id: 'item-headwater-bridge-repair-kit', catalogRef: true },
         ],
         recipes: [
+            {id:'process-headwater-scute-toggle',catalogRef:true},
             {id:'process-headwater-reedstalker-leather',catalogRef:true},
             {id:'craft-headwater-riverproof-tool-cover',catalogRef:true},
             {id:'craft-headwater-resin-tool-cover',catalogRef:true},
@@ -903,6 +904,12 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'schedule-cinderwell-merek-sorn', catalogRef: true },
         ],
         items: [
+            {id:'item-emberwash-small-game-kit',catalogRef:true},
+            {id:'item-emberwash-cooked-hare',catalogRef:true},
+            {id:'item-emberwash-hare-pelt',catalogRef:true},
+            {id:'item-emberwash-cooked-quail',catalogRef:true},
+            {id:'item-emberwash-quail-feathers',catalogRef:true},
+            {id:'item-emberwash-hare-fur-patch',catalogRef:true},
             {id:'item-emberwash-cooked-lizard',catalogRef:true},
             {id:'item-emberwash-small-lizard-skin',catalogRef:true},
             {id:'item-emberwash-lizard-leather-patch',catalogRef:true},
@@ -920,6 +927,12 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'item-emberwash-cistern-patch-compound', catalogRef: true },
         ],
         recipes: [
+            {id:'craft-emberwash-small-game-kit',catalogRef:true},
+            {id:'cook-emberwash-dust-hare',catalogRef:true},
+            {id:'cook-emberwash-washrunner-quail',catalogRef:true},
+            {id:'process-emberwash-hare-fur-patch',catalogRef:true},
+            {id:'craft-emberwash-fur-dustwrap',catalogRef:true},
+            {id:'craft-emberwash-feather-dustwrap',catalogRef:true},
             {id:'cook-emberwash-copperback',catalogRef:true},
             {id:'cook-emberwash-ridge-lizard',catalogRef:true},
             {id:'process-emberwash-small-lizard-patch',catalogRef:true},
@@ -987,6 +1000,7 @@ export const LOWER_DEEPVEIN_PACK = createContentPack({
             { id: 'schedule-lantern-sump-borin-vale', catalogRef: true },
         ],
         items: [
+            {id:'item-lower-deepvein-pale-silk-cord',catalogRef:true},
             {id:'item-deepvein-loomsilk-thread',catalogRef:true},
             {id:'item-deepvein-cave-shell-plate',catalogRef:true},
             {id:'item-deepvein-carrying-panel',catalogRef:true},
@@ -1002,6 +1016,8 @@ export const LOWER_DEEPVEIN_PACK = createContentPack({
             { id: 'item-lower-deepvein-gallery-seep-packing', catalogRef: true },
         ],
         recipes: [
+            {id:'process-lower-deepvein-pale-silk-cord',catalogRef:true},
+            {id:'craft-deepvein-silk-carrying-panel',catalogRef:true},
             {id:'process-deepvein-loomsilk-thread',catalogRef:true},
             {id:'process-deepvein-cave-shell-plate',catalogRef:true},
             {id:'craft-deepvein-carrying-panel',catalogRef:true},

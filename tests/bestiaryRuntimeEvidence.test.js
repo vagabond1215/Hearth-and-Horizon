@@ -25,7 +25,7 @@ test('canonical bestiary band and resource diagnostics report actual authored co
  const stonewisp=creature.species.find(row=>row.speciesId==='species-redstone-stonewisp');
  assert.equal(stonewisp.aggression,'passive');
  assert.equal(stonewisp.encounterTemplateId,null);
- for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue','item-emberwash-copperback-lizard','item-great-mere-blueclaw-crayfish','item-delta-saltflat-mud-crab','item-redstone-sunscale-lizard','item-starfen-reed-crab','item-gloamwood-moss-shell-snail']){
+ for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue','item-emberwash-copperback-lizard','item-great-mere-blueclaw-crayfish','item-delta-saltflat-mud-crab','item-redstone-sunscale-lizard','item-starfen-reed-crab','item-gloamwood-moss-shell-snail','item-headwater-shed-turtle-scute','item-lower-deepvein-abandoned-silk','item-emberwash-dust-hare','item-emberwash-washrunner-quail']){
     const item=biome.items.find(entry=>entry.itemId===id);
     assert.ok(item?.gathering.length&&item.recipeUses.length,id);
     assert.equal(item.recovery.length,0,id);
@@ -40,5 +40,7 @@ test('canonical bestiary band and resource diagnostics report actual authored co
     assert.ok(!input.enemies.some(e=>e.id===row.encounterTemplateId));
  }
  console.log('DEFERRED_ADVANCED_EVIDENCE '+JSON.stringify(deferredAudit.counts));
+ const linked=input.sources.filter(s=>s.populationId);
+ console.log('WILDLIFE_HARVEST_EVIDENCE '+JSON.stringify({consumptive:linked.filter(s=>s.type!=='wildlifeShed').map(s=>({id:s.id,populationId:s.populationId,type:s.type})),detached:linked.filter(s=>s.type==='wildlifeShed').map(s=>({id:s.id,populationId:s.populationId,type:s.type}))}));
  console.log('BESTIARY_RUNTIME_EVIDENCE '+JSON.stringify({counts:creature.counts,regions:bands.map(r=>({region:r.region,species:r.species.length,families:r.families.length,exclusive:r.regionExclusiveSpecies.length,bands:r.bands.map(b=>b.templates.length)})),sources:input.sources.length,resourceTypes:[...new Set(input.sources.map(s=>s.type))].sort(),items:input.items.length,recipes:input.processes.length}));
 });

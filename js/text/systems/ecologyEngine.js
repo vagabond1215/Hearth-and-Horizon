@@ -108,7 +108,7 @@ export function harvestGatheringSource(state, sourceId, options = {}) {
     reconcilePoolRecord(state, record, definition.capacity, definition.regeneration);
     const amount = normalizeQuantity(options.quantity ?? 1);
     const population = definition.populationId ? getPopulationAvailability(state, definition.populationId) : null;
-    if (definition.populationId && (!population?.active || amount > population.availableUnits)) return failure('ecology.capture-population-unavailable', {sourceId, populationId:definition.populationId, requested:amount, available:population?.availableUnits ?? 0}, `${definition.name} has insufficient active wildlife.`);
+    if (definition.populationId && (!population || (definition.type !== 'wildlifeShed' && (!population.active || amount > population.availableUnits)))) return failure('ecology.capture-population-unavailable', {sourceId, populationId:definition.populationId, requested:amount, available:population?.availableUnits ?? 0}, `${definition.name} has insufficient active wildlife.`);
     if (amount > record.availableUnits) {
         return failure('ecology.source-depleted', { sourceId, requested: amount, available: record.availableUnits }, `${definition.name} has only ${record.availableUnits} recoverable units available.`);
     }
@@ -133,7 +133,7 @@ export function harvestGatheringSource(state, sourceId, options = {}) {
     if (!addResult.ok) return failure('ecology.storage-failed', { sourceId, itemId: item.id, reason: addResult.reason }, addResult.reason);
 
     // Both limits were checked above; only debit living wildlife after successful storage.
-    if (population) consumePopulationUnits(state, population.id, amount);
+    if (population && definition.type !== 'wildlifeShed') consumePopulationUnits(state, population.id, amount);
     record.availableUnits -= amount;
     record.lastUpdatedAtWorldSeconds = worldTimeSeconds;
     const event = emitSemanticEvent(state, 'ecology.resource-harvested', {
@@ -248,8 +248,8 @@ function gatheringSourceSnapshot(state, definition, record) {
         outputItemId: definition.outputItemId,
         capacity: definition.capacity,
         ...(definition.populationId ? {populationId:definition.populationId} : {}),
-        availableUnits: definition.populationId ? Math.min(record.availableUnits, population?.availableUnits ?? 0) : record.availableUnits,
-        active: conditionsMet(state, definition.appearanceConditions) && (!definition.populationId || Boolean(population?.active)),
+        availableUnits: definition.populationId && definition.type !== 'wildlifeShed' ? Math.min(record.availableUnits, population?.availableUnits ?? 0) : record.availableUnits,
+        active: conditionsMet(state, definition.appearanceConditions) && (!definition.populationId || (definition.type === 'wildlifeShed' ? Boolean(population) : Boolean(population?.active))),
         lastUpdatedAtWorldSeconds: record.lastUpdatedAtWorldSeconds,
     };
 }

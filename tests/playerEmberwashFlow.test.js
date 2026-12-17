@@ -49,8 +49,8 @@ test('Emberwash ecology is arid-frontier, provenance-complete, and does not manu
     assert.equal(listEmberwashEcologyFamilies().length, 4);
     assert.equal(listEmberwashSpecies().length, 10);
     assert.equal(listEmberwashPopulations().length, 10);
-    assert.equal(listEmberwashGatheringSources().length, 8);
-    assert.equal(listEmberwashResourceItems().length, 8);
+    assert.equal(listEmberwashGatheringSources().length, 10);
+    assert.equal(listEmberwashResourceItems().length, 10);
 
     for (const species of listEmberwashSpecies()) {
         assert.ok(['passive', 'wary', 'territorial'].includes(species.behavior.aggression), species.id);
@@ -93,6 +93,12 @@ test('Emberwash food safety uses practical preparation rules and prepared foods 
 test('every new Emberwash raw has production demand and Cinderwell exposes required stations', () => {
     const rawIds = listEmberwashResourceItems().map((entry) => entry.id);
     const processIds = [
+        'cook-emberwash-dust-hare',
+        'cook-emberwash-washrunner-quail',
+        'craft-emberwash-small-game-kit',
+        'process-emberwash-hare-fur-patch',
+        'craft-emberwash-fur-dustwrap',
+        'craft-emberwash-feather-dustwrap',
         'cook-emberwash-copperback',
         'cook-emberwash-ridge-lizard',
         'process-emberwash-small-lizard-patch',
@@ -111,7 +117,7 @@ test('every new Emberwash raw has production demand and Cinderwell exposes requi
     ];
     const demanded = new Set(processIds.flatMap((id) => getProductionDefinition(id).inputs.map((entry) => entry.itemId)));
     for (const id of rawIds) assert.ok(demanded.has(id), `${id} lacks Emberwash production demand`);
-    assert.equal(listEmberwashProductionItems().length, 15);
+    assert.equal(listEmberwashProductionItems().length, 21);
 
     const tags = new Set([
         ...getWorkstationTagsForPoi(getPointOfInterest('poi-cinderwell-cistern-workyard')),

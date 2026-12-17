@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const HEADWATER_ECOLOGY_VERSION = 2;
+export const HEADWATER_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
     'family-reedstalker': family('family-reedstalker','Reedstalker',['amphibian','riverbank','predator']),
@@ -80,6 +80,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-headwater-detached-turtle-scutes':source({id:'source-headwater-detached-turtle-scutes',name:'Detached Turtle Scute Bank',type:'wildlifeShed',placeId:'headwater-lower-vale',populationId:'population-headwater-moss-shell-turtles',biomeTags:["sun-warmed-bank","slow-pool"],action:'gather',outputItemId:'item-headwater-shed-turtle-scute',capacity:2,regeneration:regeneration(1,21600),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1}),
     'source-headwater-coldstream-trout-run': source({
         id: 'source-headwater-coldstream-trout-run', name: 'Coldstream Trout Run', type: 'fishing', placeId: 'headwater-lower-vale',
         biomeTags: ['cold-stream', 'gravel-run', 'deep-pool'], action: 'fish', outputItemId: 'item-headwater-coldstream-trout',
@@ -168,8 +169,8 @@ function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) {
     return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] });
 }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
-    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
+    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
 }
 function regeneration(amount, everySeconds) { return deepFreeze({ amount, everySeconds }); }
 function validateConditions(conditions = [], id, issues) {

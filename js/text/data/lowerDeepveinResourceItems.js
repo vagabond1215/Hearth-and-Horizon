@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const LOWER_DEEPVEIN_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const LOWER_DEEPVEIN_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-lower-deepvein-abandoned-silk':resource({id:'item-lower-deepvein-abandoned-silk',name:'Abandoned Pale Silk',tags:['animal-product','detached','silk'],valueCoin:8,sourceId:'source-lower-deepvein-abandoned-silk',placeId:'lower-deepvein-echoing-shelf',action:'gather',provenanceType:'wildlifeShed',consumption:{mode:'nonFood',hazard:'none',preparation:[],notes:'Naturally detached material, not recovered from a living animal or carcass.'},sinks:['processInput','trade']}),
     'item-lower-deepvein-lampcap': resource({
         id: 'item-lower-deepvein-lampcap', name: 'Lower Deepvein Lampcap',
         tags: ['flora', 'fungus', 'food', 'subterranean', 'lower-deepvein'], valueCoin: 12,

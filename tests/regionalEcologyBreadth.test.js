@@ -511,3 +511,56 @@ test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living
  }
  for(const [a,b] of [['craft-redstone-lined-miners-brace','craft-redstone-miners-brace'],['craft-starfen-shell-survey-kit','craft-starfen-marsh-survey-kit'],['process-gloamwood-shell-sealant','process-gloamwood-candle-resin-sealant']])assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
 });
+
+test('detached turtle scutes and abandoned silk retain species provenance without consuming wildlife',()=>{
+ for(const [place,id,pop,cap,quota,seconds,recipe,output] of [
+ ['headwater-lower-vale','source-headwater-detached-turtle-scutes','population-headwater-moss-shell-turtles',5,2,21600,'process-headwater-scute-toggle','item-headwater-antler-toggle-set'],
+ ['lower-deepvein-echoing-shelf','source-lower-deepvein-abandoned-silk','population-lower-deepvein-pale-threadspiders',5,3,10800,'process-lower-deepvein-pale-silk-cord','item-lower-deepvein-pale-silk-cord']
+ ]){
+    const state=createNewGameState({startingPlaceId:place});
+    state.worldTime.totalSeconds=0;
+    gainWorkProficiency(state,'gathering',1);
+    const work=startGatheringWork(state,id,{quantity:2});assert.equal(work.ok,true,JSON.stringify(work.data));
+    advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    assert.deepEqual(reconcileGatheringWork(state),[]);
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,cap);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,quota-2);
+    const raw=state.player.inventory.find(i=>i.id===getCanonicalGatheringSource(id).outputItemId);
+    assert.equal(raw.provenance[0].type,'wildlifeShed');assert.equal(raw.provenance[0].data.populationId,pop);
+    assert.equal(raw.consumption.mode,'nonFood');assert.equal(state.activeBattle,null);
+    gainWorkProficiency(state,'crafting',2);
+    const make=startProductionWork(state,recipe,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
+    advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+    assert.ok(state.player.inventory.find(i=>i.id===output).provenance[0].data.inputSources.some(i=>i.provenance.some(p=>p.type==='wildlifeShed')));
+    advanceWorldTime(state,seconds);assert.equal(getGatheringSourceAvailability(state,id).availableUnits,quota-1);
+ }
+});
+test('small-game capture requires crafted equipped kit, not fishing gear, and yields food and byproducts',()=>{
+ for(const [place,id,pop,cap,recipe,food,byproduct] of [
+ ['emberwash-saltpan-verge','source-emberwash-dust-hare-capture','population-emberwash-dust-hares',7,'cook-emberwash-dust-hare','item-emberwash-cooked-hare','item-emberwash-hare-pelt'],
+ ['emberwash-north-wash','source-emberwash-washrunner-quail-capture','population-emberwash-washrunner-quail',8,'cook-emberwash-washrunner-quail','item-emberwash-cooked-quail','item-emberwash-quail-feathers']
+ ]){
+    const state=createNewGameState({startingPlaceId:place});
+    state.worldTime.totalSeconds=8*3600;
+    gainWorkProficiency(state,'gathering',2);
+    assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
+    const kitRecipe=getProductionDefinition('craft-emberwash-small-game-kit');
+    for(const input of kitRecipe.inputs)add(state,getCanonicalResourceItem(input.itemId),input.quantity);
+    gainWorkProficiency(state,'crafting',1);
+    const make=startProductionWork(state,kitRecipe.id,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
+    advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+    assert.match(equipItem(state,'Small-Game Capture Kit'),/Equipped Small-Game Capture Kit/);
+    const work=startGatheringWork(state,id);assert.equal(work.ok,true,JSON.stringify(work.data));
+    assert.ok(work.data.task.durationSeconds>60);
+    advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    assert.deepEqual(reconcileGatheringWork(state),[]);
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,cap-1);
+    assert.equal(state.activeBattle,null);
+    const raw=state.player.inventory.find(i=>i.id===getCanonicalGatheringSource(id).outputItemId);
+    assert.equal(raw.provenance[0].type,'wildlifeCapture');assert.equal(raw.provenance[0].data.populationId,pop);
+    gainWorkProficiency(state,'cooking',2);
+    const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+    advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+    assert.ok(state.player.inventory.some(i=>i.id===food));assert.ok(state.player.inventory.some(i=>i.id===byproduct));
+ }
+});

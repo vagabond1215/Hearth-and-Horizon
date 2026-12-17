@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const LOWER_DEEPVEIN_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const LOWER_DEEPVEIN_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-lower-deepvein-pale-silk-cord':item({id:'item-lower-deepvein-pale-silk-cord',name:"Recovered Pale Silk Cord",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","lowerDeepvein"],valueCoin:20,sourceId:'process-lower-deepvein-pale-silk-cord',action:'process',sinks:["processInput","craftIngredient","trade"]}),
     'item-deepvein-loomsilk-thread':item({id:'item-deepvein-loomsilk-thread',name:"Loomsilk Thread",kind:ITEM_KINDS.MATERIAL,tags:["thread","fiber","component","lower-deepvein"],valueCoin:35,sourceId:'process-deepvein-loomsilk-thread',action:'process',sinks:["craftIngredient","trade"]}),
     'item-deepvein-cave-shell-plate':item({id:'item-deepvein-cave-shell-plate',name:"Cave Shell Plate",kind:ITEM_KINDS.MATERIAL,tags:["plate","component","lower-deepvein"],valueCoin:44,sourceId:'process-deepvein-cave-shell-plate',action:'process',sinks:["craftIngredient","trade"]}),
     'item-deepvein-carrying-panel':item({id:'item-deepvein-carrying-panel',name:"Reinforced Carrying Panel",kind:ITEM_KINDS.MATERIAL,tags:["panel","fieldcraft","lower-deepvein"],valueCoin:85,sourceId:'craft-deepvein-carrying-panel',action:'craft',sinks:["trade"]}),

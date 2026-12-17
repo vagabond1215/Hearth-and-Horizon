@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HEADWATER_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const HEADWATER_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-headwater-shed-turtle-scute':resource({id:'item-headwater-shed-turtle-scute',name:'Shed Moss-Shell Scute',tags:['animal-product','detached','scute'],valueCoin:9,sourceId:'source-headwater-detached-turtle-scutes',placeId:'headwater-lower-vale',action:'gather',provenanceType:'wildlifeShed',consumption:{mode:'nonFood',hazard:'none',preparation:[],notes:'Naturally detached material, not recovered from a living animal or carcass.'},sinks:['processInput','trade']}),
     'item-headwater-coldstream-trout': gathered({
         id: 'item-headwater-coldstream-trout', name: 'Coldstream Trout',
         tags: ['fish', 'food', 'freshwater', 'protein', 'headwater'], valueCoin: 13,

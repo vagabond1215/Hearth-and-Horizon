@@ -136,7 +136,7 @@ test('species encounter templates, populations, sources, and resource provenance
     for (const item of listCanonicalResourceItems()) {
         for (const provenance of item.provenance) {
             if (provenance.placeId) assert.ok(getPlace(provenance.placeId), `${item.id} references missing provenance place ${provenance.placeId}`);
-            if (['flora', 'mineral', 'fishing', 'wildlifeCapture'].includes(provenance.type)) {
+            if (['flora', 'mineral', 'fishing', 'wildlifeCapture', 'wildlifeShed'].includes(provenance.type)) {
                 const source = getCanonicalGatheringSource(provenance.sourceId);
                 assert.ok(source, `${item.id} references missing gathering source ${provenance.sourceId}`);
                 assert.equal(source.outputItemId, item.id);

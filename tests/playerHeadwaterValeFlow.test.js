@@ -105,11 +105,13 @@ test('Headwater lodge POIs expose the workstations used by its local production 
 
 test('every new Headwater raw has production demand and packs own the connected regional graph', () => {
     const rawIds = [
+        'item-headwater-shed-turtle-scute',
         'item-headwater-coldstream-trout', 'item-headwater-spring-cress', 'item-headwater-meadowsweet',
         'item-headwater-alder-bark', 'item-headwater-willow-withe', 'item-headwater-alder-timber',
         'item-headwater-red-deer-hide', 'item-headwater-red-deer-venison', 'item-headwater-red-deer-antler',
     ];
     const recipeIds = [
+        'process-headwater-scute-toggle',
         'process-headwater-dress-trout', 'cook-headwater-trout-cress-stew', 'process-headwater-alder-smoked-trout',
         'process-headwater-dry-meadowsweet', 'process-headwater-alder-tanned-leather', 'craft-headwater-antler-toggle-set',
         'process-headwater-alder-board', 'craft-headwater-willow-creel', 'process-headwater-smoked-venison',

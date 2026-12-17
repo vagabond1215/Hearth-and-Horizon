@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const EMBERWASH_ECOLOGY_VERSION = 3;
+export const EMBERWASH_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-dust-hare': family('family-dust-hare', 'Dust Hare', ['beast', 'herbivore', 'arid']),
@@ -66,6 +66,8 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-emberwash-dust-hare-capture':source({id:'source-emberwash-dust-hare-capture',name:'Dust Hare Capture Ground',type:'wildlifeCapture',placeId:'emberwash-saltpan-verge',populationId:'population-emberwash-dust-hares',biomeTags:['saltbrush','scrub-flat'],action:'trap',outputItemId:'item-emberwash-dust-hare',capacity:3,regeneration:regeneration(1,5400),requiredToolTags:['trapping'],proficiencyId:'gathering',minProficiency:2}),
+    'source-emberwash-washrunner-quail-capture':source({id:'source-emberwash-washrunner-quail-capture',name:'Washrunner Quail Capture Ground',type:'wildlifeCapture',placeId:'emberwash-north-wash',populationId:'population-emberwash-washrunner-quail',biomeTags:['rocky-grass','thorn-scrub'],action:'trap',outputItemId:'item-emberwash-washrunner-quail',capacity:4,regeneration:regeneration(1,3600),requiredToolTags:['trapping'],proficiencyId:'gathering',minProficiency:1}),
     'source-emberwash-copperback-handcatch': source({id:'source-emberwash-copperback-handcatch',name:'Copperback Hand-Catch Ground',type:'wildlifeCapture',placeId:'emberwash-north-wash',biomeTags:['sun-rock','dry-wash'],action:'gather',outputItemId:'item-emberwash-copperback-lizard',populationId:'population-emberwash-copperback-lizards',capacity:4,regeneration:regeneration(1,3600),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1,appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
     'source-emberwash-emberpod-grove': source({ id: 'source-emberwash-emberpod-grove', name: 'Emberpod Grove', type: 'flora', placeId: 'emberwash-north-wash', biomeTags: ['wash-bank', 'thorn-scrub'], action: 'forage', outputItemId: 'item-emberwash-emberpod', capacity: 8, regeneration: regeneration(2, 3600), requiredToolTags: [], proficiencyId: 'foraging' }),
     'source-emberwash-cinder-pear-patch': source({ id: 'source-emberwash-cinder-pear-patch', name: 'Cinder Pear Patch', type: 'flora', placeId: 'emberwash-north-wash', biomeTags: ['sun-slope', 'wash-bank'], action: 'forage', outputItemId: 'item-emberwash-cinder-pear', capacity: 7, regeneration: regeneration(2, 3600), requiredToolTags: ['cutting'], proficiencyId: 'foraging', minProficiency: 1 }),

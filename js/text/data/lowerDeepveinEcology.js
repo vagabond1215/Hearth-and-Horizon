@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 3;
+export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-threadfin-cavefish': family('family-threadfin-cavefish', 'Threadfin Cavefish', ['fish', 'subterranean', 'freshwater']),
@@ -63,6 +63,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-lower-deepvein-abandoned-silk':source({id:'source-lower-deepvein-abandoned-silk',name:'Abandoned Pale Threadspider Web',type:'wildlifeShed',placeId:'lower-deepvein-echoing-shelf',populationId:'population-lower-deepvein-pale-threadspiders',biomeTags:["dry-crevice","collapsed-working"],action:'gather',outputItemId:'item-lower-deepvein-abandoned-silk',capacity:3,regeneration:regeneration(1,10800),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1}),
     'source-lower-deepvein-lampcap-shelf': source({
         id: 'source-lower-deepvein-lampcap-shelf', name: 'Lampcap Shelf', type: 'flora', placeId: 'lower-deepvein-echoing-shelf',
         biomeTags: ['fungus-bank', 'cool-stone'], action: 'forage', outputItemId: 'item-lower-deepvein-lampcap', capacity: 7,
