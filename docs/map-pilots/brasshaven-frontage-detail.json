@@ -1,0 +1,3676 @@
+{
+  "kind": "development-brasshaven-frontage-detail",
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "canonical": false,
+  "junctions": [
+    {
+      "anchorId": "brasshaven-market-ring",
+      "cell": 3021,
+      "point": [
+        45,
+        31
+      ],
+      "routeIds": [
+        "brasshaven-market-ring->brasshaven-delvers-ward",
+        "brasshaven-market-ring->brasshaven-iron-quay",
+        "brasshaven-market-ring->brasshaven-foundry-hall"
+      ],
+      "status": "shared-centerline-junction-turning-unresolved",
+      "legalEdge": false
+    },
+    {
+      "anchorId": "brasshaven-delvers-ward",
+      "cell": 1756,
+      "point": [
+        28,
+        18
+      ],
+      "routeIds": [
+        "brasshaven-market-ring->brasshaven-delvers-ward",
+        "brasshaven-delvers-ward->deepvein-mine"
+      ],
+      "status": "shared-centerline-junction-turning-unresolved",
+      "legalEdge": false
+    },
+    {
+      "anchorId": "brasshaven-iron-quay",
+      "cell": 3425,
+      "point": [
+        65,
+        35
+      ],
+      "routeIds": [
+        "brasshaven-market-ring->brasshaven-iron-quay",
+        "brasshaven-iron-quay->north-redstone-reach"
+      ],
+      "status": "shared-centerline-junction-turning-unresolved",
+      "legalEdge": false
+    }
+  ],
+  "parcels": [
+    {
+      "id": "parcel-3015",
+      "cell": 3015,
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-market-ring:1,3",
+      "polygon": [
+        [
+          38.55,
+          30.55
+        ],
+        [
+          39.45,
+          30.55
+        ],
+        [
+          39.45,
+          31.45
+        ],
+        [
+          38.55,
+          31.45
+        ]
+      ],
+      "footprint": [
+        [
+          38.71,
+          31
+        ],
+        [
+          39.29,
+          31
+        ],
+        [
+          39.29,
+          31.34
+        ],
+        [
+          38.71,
+          31.34
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadPoint": [
+          39.352941,
+          29.588235
+        ],
+        "doorPoint": [
+          39,
+          31
+        ],
+        "points": [
+          [
+            39,
+            31
+          ],
+          [
+            39.352941,
+            29.588235
+          ]
+        ],
+        "lengthMeters": 14.55214,
+        "maxGrade": 8.901059,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2919
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3116",
+      "cell": 3116,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-market-ring:2,3",
+      "polygon": [
+        [
+          43.55,
+          31.55
+        ],
+        [
+          44.45,
+          31.55
+        ],
+        [
+          44.45,
+          32.45
+        ],
+        [
+          43.55,
+          32.45
+        ]
+      ],
+      "footprint": [
+        [
+          43.71,
+          32
+        ],
+        [
+          44.29,
+          32
+        ],
+        [
+          44.29,
+          32.34
+        ],
+        [
+          43.71,
+          32.34
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadPoint": [
+          44.294118,
+          30.823529
+        ],
+        "doorPoint": [
+          44,
+          32
+        ],
+        "points": [
+          [
+            44,
+            32
+          ],
+          [
+            44.294118,
+            30.823529
+          ]
+        ],
+        "lengthMeters": 12.126786,
+        "maxGrade": 5.869361,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3020
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2930",
+      "cell": 2930,
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-market-ring:3,2",
+      "polygon": [
+        [
+          49.55,
+          29.55
+        ],
+        [
+          50.45,
+          29.55
+        ],
+        [
+          50.45,
+          30.45
+        ],
+        [
+          49.55,
+          30.45
+        ]
+      ],
+      "footprint": [
+        [
+          49.71,
+          29.66
+        ],
+        [
+          50.29,
+          29.66
+        ],
+        [
+          50.29,
+          30
+        ],
+        [
+          49.71,
+          30
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          50,
+          31
+        ],
+        "doorPoint": [
+          50,
+          30
+        ],
+        "points": [
+          [
+            50,
+            30
+          ],
+          [
+            50,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.1,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3026
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2926",
+      "cell": 2926,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-market-ring:2,2",
+      "polygon": [
+        [
+          45.55,
+          29.55
+        ],
+        [
+          46.45,
+          29.55
+        ],
+        [
+          46.45,
+          30.45
+        ],
+        [
+          45.55,
+          30.45
+        ]
+      ],
+      "footprint": [
+        [
+          45.71,
+          29.66
+        ],
+        [
+          46.29,
+          29.66
+        ],
+        [
+          46.29,
+          30
+        ],
+        [
+          45.71,
+          30
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          46,
+          31
+        ],
+        "doorPoint": [
+          46,
+          30
+        ],
+        "points": [
+          [
+            46,
+            30
+          ],
+          [
+            46,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 6.8,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3022
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1666",
+      "cell": 1666,
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "kind": "threshold-forecourt",
+      "groupId": "brasshaven-delvers-ward:3,2",
+      "polygon": [
+        [
+          33.55,
+          16.55
+        ],
+        [
+          34.45,
+          16.55
+        ],
+        [
+          34.45,
+          17.45
+        ],
+        [
+          33.55,
+          17.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          33.875862,
+          18.489655
+        ],
+        "doorPoint": [
+          34,
+          17
+        ],
+        "points": [
+          [
+            34,
+            17
+          ],
+          [
+            33.875862,
+            18.489655
+          ]
+        ],
+        "lengthMeters": 14.948185,
+        "maxGrade": 16.459614,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1762,
+          1858
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1660",
+      "cell": 1660,
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-delvers-ward:2,2",
+      "polygon": [
+        [
+          27.55,
+          16.55
+        ],
+        [
+          28.45,
+          16.55
+        ],
+        [
+          28.45,
+          17.45
+        ],
+        [
+          27.55,
+          17.45
+        ]
+      ],
+      "footprint": [
+        [
+          27.71,
+          16.66
+        ],
+        [
+          28.29,
+          16.66
+        ],
+        [
+          28.29,
+          17
+        ],
+        [
+          27.71,
+          17
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          27.807692,
+          17.961538
+        ],
+        "doorPoint": [
+          28,
+          17
+        ],
+        "points": [
+          [
+            28,
+            17
+          ],
+          [
+            27.807692,
+            17.961538
+          ]
+        ],
+        "lengthMeters": 9.805803,
+        "maxGrade": 4.72338,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1756
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1888",
+      "cell": 1888,
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-iron-quay:3,2",
+      "polygon": [
+        [
+          63.55,
+          18.55
+        ],
+        [
+          64.45,
+          18.55
+        ],
+        [
+          64.45,
+          19.45
+        ],
+        [
+          63.55,
+          19.45
+        ]
+      ],
+      "footprint": [
+        [
+          63.66,
+          18.71
+        ],
+        [
+          64,
+          18.71
+        ],
+        [
+          64,
+          19.29
+        ],
+        [
+          63.66,
+          19.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          19
+        ],
+        "doorPoint": [
+          64,
+          19
+        ],
+        "points": [
+          [
+            64,
+            19
+          ],
+          [
+            65,
+            19
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.7,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1889
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3330",
+      "cell": 3330,
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "kind": "address-frontage",
+      "groupId": "brasshaven-iron-quay:2,2",
+      "polygon": [
+        [
+          65.55,
+          33.55
+        ],
+        [
+          66.45,
+          33.55
+        ],
+        [
+          66.45,
+          34.45
+        ],
+        [
+          65.55,
+          34.45
+        ]
+      ],
+      "footprint": [
+        [
+          66,
+          33.71
+        ],
+        [
+          66.34,
+          33.71
+        ],
+        [
+          66.34,
+          34.29
+        ],
+        [
+          66,
+          34.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          34
+        ],
+        "doorPoint": [
+          66,
+          34
+        ],
+        "points": [
+          [
+            66,
+            34
+          ],
+          [
+            65,
+            34
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 2.9,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3329
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3118",
+      "cell": 3118,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "kind": "market-open-space",
+      "groupId": null,
+      "polygon": [
+        [
+          45.55,
+          31.55
+        ],
+        [
+          46.45,
+          31.55
+        ],
+        [
+          46.45,
+          32.45
+        ],
+        [
+          45.55,
+          32.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          46,
+          31
+        ],
+        "doorPoint": [
+          46,
+          32
+        ],
+        "points": [
+          [
+            46,
+            32
+          ],
+          [
+            46,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.7,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3022
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1852",
+      "cell": 1852,
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "kind": "industrial-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          27.55,
+          18.55
+        ],
+        [
+          28.45,
+          18.55
+        ],
+        [
+          28.45,
+          19.45
+        ],
+        [
+          27.55,
+          19.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          28.082759,
+          18.006897
+        ],
+        "doorPoint": [
+          28,
+          19
+        ],
+        "points": [
+          [
+            28,
+            19
+          ],
+          [
+            28.082759,
+            18.006897
+          ]
+        ],
+        "lengthMeters": 9.965453,
+        "maxGrade": 13.66098,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1756
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3232",
+      "cell": 3232,
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "kind": "freight-staging-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          63.55,
+          32.55
+        ],
+        [
+          64.45,
+          32.55
+        ],
+        [
+          64.45,
+          33.45
+        ],
+        [
+          63.55,
+          33.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          33
+        ],
+        "doorPoint": [
+          64,
+          33
+        ],
+        "points": [
+          [
+            64,
+            33
+          ],
+          [
+            65,
+            33
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 3.3,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3233
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2927",
+      "cell": 2927,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          46.55,
+          29.55
+        ],
+        [
+          47.45,
+          29.55
+        ],
+        [
+          47.45,
+          30.45
+        ],
+        [
+          46.55,
+          30.45
+        ]
+      ],
+      "footprint": [
+        [
+          46.71,
+          29.66
+        ],
+        [
+          47.29,
+          29.66
+        ],
+        [
+          47.29,
+          30
+        ],
+        [
+          46.71,
+          30
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          47,
+          31
+        ],
+        "doorPoint": [
+          47,
+          30
+        ],
+        "points": [
+          [
+            47,
+            30
+          ],
+          [
+            47,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 6.4,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3023
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3115",
+      "cell": 3115,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          42.55,
+          31.55
+        ],
+        [
+          43.45,
+          31.55
+        ],
+        [
+          43.45,
+          32.45
+        ],
+        [
+          42.55,
+          32.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadPoint": [
+          43.352941,
+          30.588235
+        ],
+        "doorPoint": [
+          43,
+          32
+        ],
+        "points": [
+          [
+            43,
+            32
+          ],
+          [
+            43.352941,
+            30.588235
+          ]
+        ],
+        "lengthMeters": 14.55214,
+        "maxGrade": 6.330181,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3019
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2244",
+      "cell": 2244,
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          35.55,
+          22.55
+        ],
+        [
+          36.45,
+          22.55
+        ],
+        [
+          36.45,
+          23.45
+        ],
+        [
+          35.55,
+          23.45
+        ]
+      ],
+      "footprint": [
+        [
+          35.66,
+          22.71
+        ],
+        [
+          36,
+          22.71
+        ],
+        [
+          36,
+          23.29
+        ],
+        [
+          35.66,
+          23.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          37.176471,
+          23.705882
+        ],
+        "doorPoint": [
+          36,
+          23
+        ],
+        "points": [
+          [
+            36,
+            23
+          ],
+          [
+            37.176471,
+            23.705882
+          ]
+        ],
+        "lengthMeters": 13.719889,
+        "maxGrade": 12.519392,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2245,
+          2341
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2340",
+      "cell": 2340,
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          35.55,
+          23.55
+        ],
+        [
+          36.45,
+          23.55
+        ],
+        [
+          36.45,
+          24.45
+        ],
+        [
+          35.55,
+          24.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          37,
+          24
+        ],
+        "doorPoint": [
+          36,
+          24
+        ],
+        "points": [
+          [
+            36,
+            24
+          ],
+          [
+            37,
+            24
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 3,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2341
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2825",
+      "cell": 2825,
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          40.55,
+          28.55
+        ],
+        [
+          41.45,
+          28.55
+        ],
+        [
+          41.45,
+          29.45
+        ],
+        [
+          40.55,
+          29.45
+        ]
+      ],
+      "footprint": [
+        [
+          40.71,
+          29
+        ],
+        [
+          41.29,
+          29
+        ],
+        [
+          41.29,
+          29.34
+        ],
+        [
+          40.71,
+          29.34
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          41.743363,
+          28.150442
+        ],
+        "doorPoint": [
+          41,
+          29
+        ],
+        "points": [
+          [
+            41,
+            29
+          ],
+          [
+            41.743363,
+            28.150442
+          ]
+        ],
+        "lengthMeters": 11.288655,
+        "maxGrade": 4.872936,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2729,
+          2730,
+          2826
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2635",
+      "cell": 2635,
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          42.55,
+          26.55
+        ],
+        [
+          43.45,
+          26.55
+        ],
+        [
+          43.45,
+          27.45
+        ],
+        [
+          42.55,
+          27.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          41.884956,
+          28.274336
+        ],
+        "doorPoint": [
+          43,
+          27
+        ],
+        "points": [
+          [
+            43,
+            27
+          ],
+          [
+            41.884956,
+            28.274336
+          ]
+        ],
+        "lengthMeters": 16.932972,
+        "maxGrade": 5.456181,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2634,
+          2730,
+          2731
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2725",
+      "cell": 2725,
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          36.55,
+          27.55
+        ],
+        [
+          37.45,
+          27.55
+        ],
+        [
+          37.45,
+          28.45
+        ],
+        [
+          36.55,
+          28.45
+        ]
+      ],
+      "footprint": [
+        [
+          36.71,
+          27.66
+        ],
+        [
+          37.29,
+          27.66
+        ],
+        [
+          37.29,
+          28
+        ],
+        [
+          36.71,
+          28
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadPoint": [
+          37,
+          29
+        ],
+        "doorPoint": [
+          37,
+          28
+        ],
+        "points": [
+          [
+            37,
+            28
+          ],
+          [
+            37,
+            29
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 11.6,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2821
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2820",
+      "cell": 2820,
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          35.55,
+          28.55
+        ],
+        [
+          36.45,
+          28.55
+        ],
+        [
+          36.45,
+          29.45
+        ],
+        [
+          35.55,
+          29.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadPoint": [
+          37,
+          29
+        ],
+        "doorPoint": [
+          36,
+          29
+        ],
+        "points": [
+          [
+            36,
+            29
+          ],
+          [
+            37,
+            29
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 2.6,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2821
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2929",
+      "cell": 2929,
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          48.55,
+          29.55
+        ],
+        [
+          49.45,
+          29.55
+        ],
+        [
+          49.45,
+          30.45
+        ],
+        [
+          48.55,
+          30.45
+        ]
+      ],
+      "footprint": [
+        [
+          48.71,
+          29.66
+        ],
+        [
+          49.29,
+          29.66
+        ],
+        [
+          49.29,
+          30
+        ],
+        [
+          48.71,
+          30
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          49,
+          31
+        ],
+        "doorPoint": [
+          49,
+          30
+        ],
+        "points": [
+          [
+            49,
+            30
+          ],
+          [
+            49,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.5,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3025
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3121",
+      "cell": 3121,
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          48.55,
+          31.55
+        ],
+        [
+          49.45,
+          31.55
+        ],
+        [
+          49.45,
+          32.45
+        ],
+        [
+          48.55,
+          32.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          49,
+          31
+        ],
+        "doorPoint": [
+          49,
+          32
+        ],
+        "points": [
+          [
+            49,
+            32
+          ],
+          [
+            49,
+            31
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 4.4,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3025
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1661",
+      "cell": 1661,
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          28.55,
+          16.55
+        ],
+        [
+          29.45,
+          16.55
+        ],
+        [
+          29.45,
+          17.45
+        ],
+        [
+          28.55,
+          17.45
+        ]
+      ],
+      "footprint": [
+        [
+          28.71,
+          16.66
+        ],
+        [
+          29.29,
+          16.66
+        ],
+        [
+          29.29,
+          17
+        ],
+        [
+          28.71,
+          17
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          28.910345,
+          18.075862
+        ],
+        "doorPoint": [
+          29,
+          17
+        ],
+        "points": [
+          [
+            29,
+            17
+          ],
+          [
+            28.910345,
+            18.075862
+          ]
+        ],
+        "lengthMeters": 10.795912,
+        "maxGrade": 13.464193,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1757
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1851",
+      "cell": 1851,
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          26.55,
+          18.55
+        ],
+        [
+          27.45,
+          18.55
+        ],
+        [
+          27.45,
+          19.45
+        ],
+        [
+          26.55,
+          19.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          27.230769,
+          17.846154
+        ],
+        "doorPoint": [
+          27,
+          19
+        ],
+        "points": [
+          [
+            27,
+            19
+          ],
+          [
+            27.230769,
+            17.846154
+          ]
+        ],
+        "lengthMeters": 11.766966,
+        "maxGrade": 13.806577,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1755
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1167",
+      "cell": 1167,
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          14.55,
+          11.55
+        ],
+        [
+          15.45,
+          11.55
+        ],
+        [
+          15.45,
+          12.45
+        ],
+        [
+          14.55,
+          12.45
+        ]
+      ],
+      "footprint": [
+        [
+          14.71,
+          11.66
+        ],
+        [
+          15.29,
+          11.66
+        ],
+        [
+          15.29,
+          12
+        ],
+        [
+          14.71,
+          12
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          15,
+          13
+        ],
+        "doorPoint": [
+          15,
+          12
+        ],
+        "points": [
+          [
+            15,
+            12
+          ],
+          [
+            15,
+            13
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 0.4,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1263
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1262",
+      "cell": 1262,
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          13.55,
+          12.55
+        ],
+        [
+          14.45,
+          12.55
+        ],
+        [
+          14.45,
+          13.45
+        ],
+        [
+          13.55,
+          13.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          15,
+          13
+        ],
+        "doorPoint": [
+          14,
+          13
+        ],
+        "points": [
+          [
+            14,
+            13
+          ],
+          [
+            15,
+            13
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 1.2,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1263
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1460",
+      "cell": 1460,
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          19.55,
+          14.55
+        ],
+        [
+          20.45,
+          14.55
+        ],
+        [
+          20.45,
+          15.45
+        ],
+        [
+          19.55,
+          15.45
+        ]
+      ],
+      "footprint": [
+        [
+          19.71,
+          14.66
+        ],
+        [
+          20.29,
+          14.66
+        ],
+        [
+          20.29,
+          15
+        ],
+        [
+          19.71,
+          15
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          19.730769,
+          16.346154
+        ],
+        "doorPoint": [
+          20,
+          15
+        ],
+        "points": [
+          [
+            20,
+            15
+          ],
+          [
+            19.730769,
+            16.346154
+          ]
+        ],
+        "lengthMeters": 13.728131,
+        "maxGrade": 0.758819,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1556
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1461",
+      "cell": 1461,
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          20.55,
+          14.55
+        ],
+        [
+          21.45,
+          14.55
+        ],
+        [
+          21.45,
+          15.45
+        ],
+        [
+          20.55,
+          15.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-delvers-ward->deepvein-mine",
+        "roadPoint": [
+          20.692308,
+          16.538462
+        ],
+        "doorPoint": [
+          21,
+          15
+        ],
+        "points": [
+          [
+            21,
+            15
+          ],
+          [
+            20.692308,
+            16.538462
+          ]
+        ],
+        "lengthMeters": 15.689295,
+        "maxGrade": 1.176696,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1557,
+          1653
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1665",
+      "cell": 1665,
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          32.55,
+          16.55
+        ],
+        [
+          33.45,
+          16.55
+        ],
+        [
+          33.45,
+          17.45
+        ],
+        [
+          32.55,
+          17.45
+        ]
+      ],
+      "footprint": [
+        [
+          32.71,
+          16.66
+        ],
+        [
+          33.29,
+          16.66
+        ],
+        [
+          33.29,
+          17
+        ],
+        [
+          32.71,
+          17
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          32.882759,
+          18.406897
+        ],
+        "doorPoint": [
+          33,
+          17
+        ],
+        "points": [
+          [
+            33,
+            17
+          ],
+          [
+            32.882759,
+            18.406897
+          ]
+        ],
+        "lengthMeters": 14.117736,
+        "maxGrade": 15.089365,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1761
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1953",
+      "cell": 1953,
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          32.55,
+          19.55
+        ],
+        [
+          33.45,
+          19.55
+        ],
+        [
+          33.45,
+          20.45
+        ],
+        [
+          32.55,
+          20.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          33.131034,
+          18.427586
+        ],
+        "doorPoint": [
+          33,
+          20
+        ],
+        "points": [
+          [
+            33,
+            20
+          ],
+          [
+            33.131034,
+            18.427586
+          ]
+        ],
+        "lengthMeters": 15.778643,
+        "maxGrade": 22.895641,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1761,
+          1857
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1768",
+      "cell": 1768,
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          39.55,
+          17.55
+        ],
+        [
+          40.45,
+          17.55
+        ],
+        [
+          40.45,
+          18.45
+        ],
+        [
+          39.55,
+          18.45
+        ]
+      ],
+      "footprint": [
+        [
+          39.71,
+          17.66
+        ],
+        [
+          40.29,
+          17.66
+        ],
+        [
+          40.29,
+          18
+        ],
+        [
+          39.71,
+          18
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          39.917241,
+          18.993103
+        ],
+        "doorPoint": [
+          40,
+          18
+        ],
+        "points": [
+          [
+            40,
+            18
+          ],
+          [
+            39.917241,
+            18.993103
+          ]
+        ],
+        "lengthMeters": 9.965453,
+        "maxGrade": 20.387662,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1864
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1865",
+      "cell": 1865,
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          40.55,
+          18.55
+        ],
+        [
+          41.45,
+          18.55
+        ],
+        [
+          41.45,
+          19.45
+        ],
+        [
+          40.55,
+          19.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadPoint": [
+          40,
+          19
+        ],
+        "doorPoint": [
+          41,
+          19
+        ],
+        "points": [
+          [
+            41,
+            19
+          ],
+          [
+            40,
+            19
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.8,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1864
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3234",
+      "cell": 3234,
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          65.55,
+          32.55
+        ],
+        [
+          66.45,
+          32.55
+        ],
+        [
+          66.45,
+          33.45
+        ],
+        [
+          65.55,
+          33.45
+        ]
+      ],
+      "footprint": [
+        [
+          66,
+          32.71
+        ],
+        [
+          66.34,
+          32.71
+        ],
+        [
+          66.34,
+          33.29
+        ],
+        [
+          66,
+          33.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          33
+        ],
+        "doorPoint": [
+          66,
+          33
+        ],
+        "points": [
+          [
+            66,
+            33
+          ],
+          [
+            65,
+            33
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 2.9,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3233
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-3519",
+      "cell": 3519,
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          62.55,
+          35.55
+        ],
+        [
+          63.45,
+          35.55
+        ],
+        [
+          63.45,
+          36.45
+        ],
+        [
+          62.55,
+          36.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          63.8,
+          34.4
+        ],
+        "doorPoint": [
+          63,
+          36
+        ],
+        "points": [
+          [
+            63,
+            36
+          ],
+          [
+            63.8,
+            34.4
+          ]
+        ],
+        "lengthMeters": 17.888544,
+        "maxGrade": 0.894427,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3328,
+          3423,
+          3424
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-166",
+      "cell": 166,
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          69.55,
+          0.55
+        ],
+        [
+          70.45,
+          0.55
+        ],
+        [
+          70.45,
+          1.45
+        ],
+        [
+          69.55,
+          1.45
+        ]
+      ],
+      "footprint": [
+        [
+          69.71,
+          0.66
+        ],
+        [
+          70.29,
+          0.66
+        ],
+        [
+          70.29,
+          1
+        ],
+        [
+          69.71,
+          1
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          70,
+          2
+        ],
+        "doorPoint": [
+          70,
+          1
+        ],
+        "points": [
+          [
+            70,
+            1
+          ],
+          [
+            70,
+            2
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 1.7,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          262
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-261",
+      "cell": 261,
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          68.55,
+          1.55
+        ],
+        [
+          69.45,
+          1.55
+        ],
+        [
+          69.45,
+          2.45
+        ],
+        [
+          68.55,
+          2.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          70,
+          2
+        ],
+        "doorPoint": [
+          69,
+          2
+        ],
+        "points": [
+          [
+            69,
+            2
+          ],
+          [
+            70,
+            2
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 1.7,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          262
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-835",
+      "cell": 835,
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          66.55,
+          7.55
+        ],
+        [
+          67.45,
+          7.55
+        ],
+        [
+          67.45,
+          8.45
+        ],
+        [
+          66.55,
+          8.45
+        ]
+      ],
+      "footprint": [
+        [
+          66.66,
+          7.71
+        ],
+        [
+          67,
+          7.71
+        ],
+        [
+          67,
+          8.29
+        ],
+        [
+          66.66,
+          8.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          67.786885,
+          8.655738
+        ],
+        "doorPoint": [
+          67,
+          8
+        ],
+        "points": [
+          [
+            67,
+            8
+          ],
+          [
+            67.786885,
+            8.655738
+          ]
+        ],
+        "lengthMeters": 10.24295,
+        "maxGrade": 18.732012,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          836,
+          931,
+          932
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1028",
+      "cell": 1028,
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          67.55,
+          9.55
+        ],
+        [
+          68.45,
+          9.55
+        ],
+        [
+          68.45,
+          10.45
+        ],
+        [
+          67.55,
+          10.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          67.213115,
+          9.344262
+        ],
+        "doorPoint": [
+          68,
+          10
+        ],
+        "points": [
+          [
+            68,
+            10
+          ],
+          [
+            67.213115,
+            9.344262
+          ]
+        ],
+        "lengthMeters": 10.24295,
+        "maxGrade": 19.518913,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          931,
+          932,
+          1027
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1312",
+      "cell": 1312,
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          63.55,
+          12.55
+        ],
+        [
+          64.45,
+          12.55
+        ],
+        [
+          64.45,
+          13.45
+        ],
+        [
+          63.55,
+          13.45
+        ]
+      ],
+      "footprint": [
+        [
+          63.66,
+          12.71
+        ],
+        [
+          64,
+          12.71
+        ],
+        [
+          64,
+          13.29
+        ],
+        [
+          63.66,
+          13.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          13
+        ],
+        "doorPoint": [
+          64,
+          13
+        ],
+        "points": [
+          [
+            64,
+            13
+          ],
+          [
+            65,
+            13
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 6.6,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1313
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-1314",
+      "cell": 1314,
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          65.55,
+          12.55
+        ],
+        [
+          66.45,
+          12.55
+        ],
+        [
+          66.45,
+          13.45
+        ],
+        [
+          65.55,
+          13.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          13
+        ],
+        "doorPoint": [
+          66,
+          13
+        ],
+        "points": [
+          [
+            66,
+            13
+          ],
+          [
+            65,
+            13
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.9,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          1313
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2080",
+      "cell": 2080,
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          63.55,
+          20.55
+        ],
+        [
+          64.45,
+          20.55
+        ],
+        [
+          64.45,
+          21.45
+        ],
+        [
+          63.55,
+          21.45
+        ]
+      ],
+      "footprint": [
+        [
+          63.66,
+          20.71
+        ],
+        [
+          64,
+          20.71
+        ],
+        [
+          64,
+          21.29
+        ],
+        [
+          63.66,
+          21.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          21
+        ],
+        "doorPoint": [
+          64,
+          21
+        ],
+        "points": [
+          [
+            64,
+            21
+          ],
+          [
+            65,
+            21
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 5.5,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2081
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2082",
+      "cell": 2082,
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          65.55,
+          20.55
+        ],
+        [
+          66.45,
+          20.55
+        ],
+        [
+          66.45,
+          21.45
+        ],
+        [
+          65.55,
+          21.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          21
+        ],
+        "doorPoint": [
+          66,
+          21
+        ],
+        "points": [
+          [
+            66,
+            21
+          ],
+          [
+            65,
+            21
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 4.6,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2081
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2848",
+      "cell": 2848,
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          63.55,
+          28.55
+        ],
+        [
+          64.45,
+          28.55
+        ],
+        [
+          64.45,
+          29.45
+        ],
+        [
+          63.55,
+          29.45
+        ]
+      ],
+      "footprint": [
+        [
+          63.66,
+          28.71
+        ],
+        [
+          64,
+          28.71
+        ],
+        [
+          64,
+          29.29
+        ],
+        [
+          63.66,
+          29.29
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          29
+        ],
+        "doorPoint": [
+          64,
+          29
+        ],
+        "points": [
+          [
+            64,
+            29
+          ],
+          [
+            65,
+            29
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 4.2,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2849
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2850",
+      "cell": 2850,
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          65.55,
+          28.55
+        ],
+        [
+          66.45,
+          28.55
+        ],
+        [
+          66.45,
+          29.45
+        ],
+        [
+          65.55,
+          29.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-iron-quay->north-redstone-reach",
+        "roadPoint": [
+          65,
+          29
+        ],
+        "doorPoint": [
+          66,
+          29
+        ],
+        "points": [
+          [
+            66,
+            29
+          ],
+          [
+            65,
+            29
+          ]
+        ],
+        "lengthMeters": 10,
+        "maxGrade": 3.4,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          2849
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2937",
+      "cell": 2937,
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "kind": "unassigned-building-shell",
+      "groupId": null,
+      "polygon": [
+        [
+          56.55,
+          29.55
+        ],
+        [
+          57.45,
+          29.55
+        ],
+        [
+          57.45,
+          30.45
+        ],
+        [
+          56.55,
+          30.45
+        ]
+      ],
+      "footprint": [
+        [
+          56.71,
+          29.66
+        ],
+        [
+          57.29,
+          29.66
+        ],
+        [
+          57.29,
+          30
+        ],
+        [
+          56.71,
+          30
+        ]
+      ],
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          56.882159,
+          31.012058
+        ],
+        "doorPoint": [
+          57,
+          30
+        ],
+        "points": [
+          [
+            57,
+            30
+          ],
+          [
+            56.882159,
+            31.012058
+          ]
+        ],
+        "lengthMeters": 10.188954,
+        "maxGrade": 2.461461,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3033
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    },
+    {
+      "id": "parcel-2938",
+      "cell": 2938,
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "kind": "unassigned-yard",
+      "groupId": null,
+      "polygon": [
+        [
+          57.55,
+          29.55
+        ],
+        [
+          58.45,
+          29.55
+        ],
+        [
+          58.45,
+          30.45
+        ],
+        [
+          57.55,
+          30.45
+        ]
+      ],
+      "footprint": null,
+      "access": {
+        "routeId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadPoint": [
+          57.4,
+          31.2
+        ],
+        "doorPoint": [
+          58,
+          30
+        ],
+        "points": [
+          [
+            58,
+            30
+          ],
+          [
+            57.4,
+            31.2
+          ]
+        ],
+        "lengthMeters": 13.416408,
+        "maxGrade": 1.028591,
+        "widthMeters": 1,
+        "legalEdge": false,
+        "protectedCells": [
+          3033,
+          3034
+        ]
+      },
+      "legalEdge": false,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate"
+    }
+  ],
+  "groups": [
+    {
+      "id": "brasshaven-market-ring:1,3",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "poiIds": [
+        "poi-bastok-markets-rabid-wolf",
+        "poi-bastok-markets-olwyn",
+        "poi-bastok-markets-cleades"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 1,
+          "y": 3
+        },
+        "cell": 2919,
+        "sectorId": "sector-brasshaven-market-ring-2821",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-3015",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-market-ring:2,3",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "poiIds": [
+        "poi-bastok-markets-brunhilde",
+        "poi-bastok-markets-ciqala",
+        "poi-bastok-markets-peritrage",
+        "poi-bastok-markets-zhikkom"
+      ],
+      "facilityIds": [],
+      "shopNames": [
+        "Market Ring Armorer",
+        "Market Ring Toolworks"
+      ],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 3
+        },
+        "cell": 3020,
+        "sectorId": "sector-brasshaven-market-ring-3021",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-3116",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-market-ring:3,2",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-bastok-markets-carmelide",
+        "poi-bastok-markets-reinberta"
+      ],
+      "facilityIds": [
+        "facility-market-ring-fine-metal"
+      ],
+      "shopNames": [
+        "Market Ring General Goods"
+      ],
+      "guildNames": [
+        "Goldsmiths’ Guild"
+      ],
+      "originalApproach": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "cell": 3026,
+        "sectorId": "sector-brasshaven-market-ring-3025",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-2930",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-market-ring:2,2",
+      "placeId": "brasshaven-market-ring",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-bastok-markets-teerth",
+        "poi-bastok-markets-karine"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-market-ring",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "cell": 3021,
+        "sectorId": "sector-brasshaven-market-ring-3021",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-2926",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-delvers-ward:3,2",
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-bastok-mines-zeruhn-gate"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "cell": 1762,
+        "sectorId": "sector-brasshaven-delvers-ward-1761",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-1666",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-delvers-ward:2,2",
+      "placeId": "brasshaven-delvers-ward",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-bastok-mines-gate-guard"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-delvers-ward",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "cell": 1756,
+        "sectorId": "sector-brasshaven-delvers-ward-1756",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-1660",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-foundry-hall:2,2",
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-metalworks-cid",
+        "poi-metalworks-iron-eater",
+        "poi-metalworks-raibaht"
+      ],
+      "facilityIds": [
+        "facility-foundry-hall-metallurgy"
+      ],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "cell": null,
+        "sectorId": null,
+        "space": "interior-grid"
+      },
+      "parcelId": null,
+      "status": "interior-address-retained",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-foundry-hall:3,2",
+      "placeId": "brasshaven-foundry-hall",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-metalworks-cornelia"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-foundry-hall",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "cell": null,
+        "sectorId": null,
+        "space": "interior-grid"
+      },
+      "parcelId": null,
+      "status": "interior-address-retained",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-iron-quay:3,2",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-port-bastok-travel-counter"
+      ],
+      "facilityIds": [],
+      "shopNames": [],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 3,
+          "y": 2
+        },
+        "cell": 1889,
+        "sectorId": "sector-brasshaven-iron-quay-1313",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-1888",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "brasshaven-iron-quay:2,2",
+      "placeId": "brasshaven-iron-quay",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "poiIds": [
+        "poi-port-bastok-shops"
+      ],
+      "facilityIds": [],
+      "shopNames": [
+        "Iron Quay Chandlery"
+      ],
+      "guildNames": [],
+      "originalApproach": {
+        "placeId": "brasshaven-iron-quay",
+        "coordinate": {
+          "x": 2,
+          "y": 2
+        },
+        "cell": 3425,
+        "sectorId": "sector-brasshaven-iron-quay-3425",
+        "space": "outdoor-approach"
+      },
+      "parcelId": "parcel-3330",
+      "status": "screened-frontage-candidate",
+      "legalEdge": false
+    }
+  ],
+  "unresolved": [],
+  "roadReserveCells": [
+    262,
+    358,
+    454,
+    550,
+    645,
+    646,
+    740,
+    741,
+    742,
+    836,
+    837,
+    931,
+    932,
+    1026,
+    1027,
+    1121,
+    1122,
+    1123,
+    1217,
+    1218,
+    1263,
+    1264,
+    1313,
+    1359,
+    1360,
+    1361,
+    1409,
+    1456,
+    1457,
+    1458,
+    1505,
+    1553,
+    1554,
+    1555,
+    1556,
+    1557,
+    1558,
+    1601,
+    1651,
+    1652,
+    1653,
+    1654,
+    1655,
+    1656,
+    1657,
+    1658,
+    1659,
+    1697,
+    1752,
+    1753,
+    1754,
+    1755,
+    1756,
+    1757,
+    1758,
+    1759,
+    1760,
+    1761,
+    1762,
+    1763,
+    1764,
+    1765,
+    1793,
+    1855,
+    1856,
+    1857,
+    1858,
+    1859,
+    1860,
+    1861,
+    1862,
+    1863,
+    1864,
+    1889,
+    1959,
+    1960,
+    1985,
+    2054,
+    2055,
+    2056,
+    2081,
+    2149,
+    2150,
+    2151,
+    2177,
+    2245,
+    2246,
+    2273,
+    2341,
+    2342,
+    2369,
+    2437,
+    2438,
+    2439,
+    2465,
+    2534,
+    2535,
+    2536,
+    2561,
+    2631,
+    2632,
+    2633,
+    2634,
+    2657,
+    2728,
+    2729,
+    2730,
+    2731,
+    2753,
+    2821,
+    2822,
+    2823,
+    2824,
+    2826,
+    2827,
+    2828,
+    2849,
+    2918,
+    2919,
+    2920,
+    2921,
+    2922,
+    2923,
+    2924,
+    2925,
+    2945,
+    3018,
+    3019,
+    3020,
+    3021,
+    3022,
+    3023,
+    3024,
+    3025,
+    3026,
+    3027,
+    3028,
+    3029,
+    3030,
+    3031,
+    3032,
+    3033,
+    3034,
+    3035,
+    3041,
+    3129,
+    3130,
+    3131,
+    3132,
+    3133,
+    3137,
+    3227,
+    3228,
+    3229,
+    3230,
+    3231,
+    3233,
+    3325,
+    3326,
+    3327,
+    3328,
+    3329,
+    3423,
+    3424,
+    3425
+  ],
+  "infrastructureReserveCells": [
+    3021,
+    3117,
+    3213,
+    3308,
+    3309,
+    3404,
+    3405,
+    3425,
+    3500,
+    3501,
+    3521,
+    3596,
+    3597,
+    3617,
+    3692,
+    3693,
+    3713,
+    3788,
+    3789,
+    3809,
+    3884,
+    3885,
+    3905,
+    3980,
+    4001,
+    4076,
+    4097,
+    4172,
+    4193,
+    4268,
+    4289,
+    4364,
+    4460,
+    4556,
+    4652,
+    4748,
+    4844,
+    4940,
+    5036,
+    5132,
+    5228,
+    5324,
+    5420,
+    5516,
+    5612,
+    5708,
+    5804,
+    5900,
+    5995,
+    5996,
+    6091,
+    6092,
+    6187,
+    6188,
+    6283,
+    6378,
+    6379,
+    6474,
+    6475,
+    6570,
+    6571,
+    6666,
+    6761,
+    6762,
+    6857,
+    6858,
+    6953,
+    6954,
+    7049,
+    7145,
+    7241,
+    7337,
+    7433,
+    7529,
+    7625,
+    7626,
+    7721,
+    7722,
+    7723,
+    7818,
+    7819,
+    7820,
+    7915,
+    7916,
+    7917,
+    8012,
+    8013,
+    8107,
+    8108,
+    8109,
+    8202,
+    8203,
+    8204,
+    8297,
+    8298,
+    8299,
+    8392,
+    8393,
+    8394,
+    8487,
+    8488,
+    8489,
+    8583,
+    8584,
+    8679,
+    8680,
+    8681,
+    8682,
+    8777,
+    8778,
+    8779,
+    8874,
+    8875,
+    8876,
+    8877,
+    8972,
+    8973
+  ],
+  "accessReserveCells": [
+    262,
+    836,
+    931,
+    932,
+    1027,
+    1263,
+    1313,
+    1556,
+    1557,
+    1653,
+    1755,
+    1756,
+    1757,
+    1761,
+    1762,
+    1857,
+    1858,
+    1864,
+    1889,
+    2081,
+    2245,
+    2341,
+    2634,
+    2729,
+    2730,
+    2731,
+    2821,
+    2826,
+    2849,
+    2919,
+    3019,
+    3020,
+    3022,
+    3023,
+    3025,
+    3026,
+    3033,
+    3034,
+    3233,
+    3328,
+    3329,
+    3423,
+    3424
+  ],
+  "spatialReference": {
+    "kind": "development-brasshaven-spatial-projection",
+    "seed": 5905836,
+    "alignment": "broad-bench",
+    "sourceCommits": [
+      "ca296cd040c0b433444027bb6aada2f8e33b7f2b",
+      "432ce38c99ac22fd38ae8a72566497e45e06d6f1"
+    ]
+  }
+}
