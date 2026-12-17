@@ -1,0 +1,745 @@
+{
+  "status": "development-only",
+  "source": "53b5b2a",
+  "species": [
+    {
+      "id": "species-coppergrass-loess-ground-squirrel",
+      "name": "Coppergrass Loess Ground Squirrel",
+      "family": "family-ground-squirrel",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-waymeet-cairn-ground-squirrel",
+      "name": "Waymeet Cairn Ground Squirrel",
+      "family": "family-ground-squirrel",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-crownfields-hedgebank-ground-squirrel",
+      "name": "Crownfields Hedgebank Ground Squirrel",
+      "family": "family-ground-squirrel",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-coppergrass-seed-finch",
+      "name": "Coppergrass Seed Finch",
+      "family": "family-finch",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-crownfields-hedgerow-finch",
+      "name": "Crownfields Hedgerow Finch",
+      "family": "family-finch",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-east-elderwood-hazel-finch",
+      "name": "Elderwood Hazel Finch",
+      "family": "family-finch",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-slatewater-thistle-finch",
+      "name": "Slatewater Thistle Finch",
+      "family": "family-finch",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-redstone-stone-grouse",
+      "name": "Redstone Stone Grouse",
+      "family": "family-grouse",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-brush-hare",
+      "name": "Brush Hare",
+      "family": "family-hare",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-mossback-goblin",
+      "name": "Mossback Goblin",
+      "family": "family-goblin",
+      "candidateMaterials": "intelligent carried inventory; separate audit"
+    },
+    {
+      "id": "species-redfang-raider",
+      "name": "Redfang Raider",
+      "family": "family-redfang",
+      "candidateMaterials": "intelligent carried inventory; separate audit"
+    },
+    {
+      "id": "species-redstone-burrower",
+      "name": "Redstone Burrower",
+      "family": "family-burrower",
+      "candidateMaterials": "segment, secretion or cuticle if supported"
+    },
+    {
+      "id": "species-ashcap-scavenger",
+      "name": "Ashcap Scavenger",
+      "family": "family-goblin",
+      "candidateMaterials": "intelligent carried inventory; separate audit"
+    },
+    {
+      "id": "species-sootwing-bat",
+      "name": "Sootwing Bat",
+      "family": "family-bat",
+      "candidateMaterials": "wing membrane, roost guano"
+    },
+    {
+      "id": "species-starfen-rootling",
+      "name": "Starfen Rootling",
+      "family": "family-rootling",
+      "candidateMaterials": "root fiber, sap, propagules if supported"
+    },
+    {
+      "id": "species-reedmask-acolyte",
+      "name": "Reedmask Acolyte",
+      "family": "family-reedmask",
+      "candidateMaterials": "intelligent carried inventory; separate audit"
+    },
+    {
+      "id": "species-vaultwing-bat",
+      "name": "Vaultwing Bat",
+      "family": "family-bat",
+      "candidateMaterials": "wing membrane, roost guano"
+    },
+    {
+      "id": "species-moon-antler-hart",
+      "name": "Moon-Antler Hart",
+      "family": "family-hart",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-east-elderwood-crownwood-hart",
+      "name": "Crownwood Hart",
+      "family": "family-hart",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-thornwall-cellar-bat",
+      "name": "Thornwall Cellar Bat",
+      "family": "family-bat",
+      "candidateMaterials": "wing membrane, roost guano"
+    },
+    {
+      "id": "species-timbercross-bronze-dace",
+      "name": "Timbercross Bronze Dace",
+      "family": "family-river-dace",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-timbercross-river-teal",
+      "name": "Timbercross River Teal",
+      "family": "family-waterfowl",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-timbercross-bank-frog",
+      "name": "Timbercross Bank Frog",
+      "family": "family-frog",
+      "candidateMaterials": "specimen, edible meat or secretions only if supported"
+    },
+    {
+      "id": "species-thornwall-gaol-webspider",
+      "name": "Gaol Webspider",
+      "family": "family-spider",
+      "candidateMaterials": "silk for spiders, venom if supported, chitin at useful scale"
+    },
+    {
+      "id": "species-emberwash-ashhorn-ibex",
+      "name": "Ashhorn Ridge Ibex",
+      "family": "family-ridge-ibex",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-emberwash-copperback-lizard",
+      "name": "Copperback Sun Lizard",
+      "family": "family-lizard",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-emberwash-redtail-scorpion",
+      "name": "Redtail Scorpion",
+      "family": "family-scorpion",
+      "candidateMaterials": "silk for spiders, venom if supported, chitin at useful scale"
+    },
+    {
+      "id": "species-emberwash-saltwind-vulture",
+      "name": "Saltwind Vulture",
+      "family": "family-vulture",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-emberwash-dust-hare",
+      "name": "Emberwash Dust Hare",
+      "family": "family-dust-hare",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-emberwash-washrunner-quail",
+      "name": "Washrunner Quail",
+      "family": "family-washrunner-quail",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-emberwash-glasswing-beetle",
+      "name": "Glasswing Beetle",
+      "family": "family-glasswing-beetle",
+      "candidateMaterials": "carapace, chitin at useful scale"
+    },
+    {
+      "id": "species-emberwash-saltbrush-tortoise",
+      "name": "Saltbrush Tortoise",
+      "family": "family-saltbrush-tortoise",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-gloamwood-barkboar",
+      "name": "Gloam Barkboar",
+      "family": "family-barkboar",
+      "candidateMaterials": "hide, fat, bone, meat if safe, tusk or claw as applicable"
+    },
+    {
+      "id": "species-gloamwood-embercoat-fox",
+      "name": "Deep Embercoat Fox",
+      "family": "family-fox",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-gloamwood-moss-owl",
+      "name": "Gloam Moss Owl",
+      "family": "family-owl",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-gloamwood-rain-lantern-moth",
+      "name": "Rain Lantern Moth",
+      "family": "family-lantern-moth",
+      "candidateMaterials": "cocoon fiber if supported, wing specimen"
+    },
+    {
+      "id": "species-gloamwood-rootback-newt",
+      "name": "Rootback Newt",
+      "family": "family-rootback-newt",
+      "candidateMaterials": "specimen, edible meat or secretions only if supported"
+    },
+    {
+      "id": "species-gloamwood-hollow-crow",
+      "name": "Hollow Crow",
+      "family": "family-hollow-crow",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-gloamwood-moss-shell-snail",
+      "name": "Moss-Shell Land Snail",
+      "family": "family-land-snail",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-gloamwood-greywood-deer",
+      "name": "Greywood Deer",
+      "family": "family-greywood-deer",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-great-mere-silver-perch",
+      "name": "Great Mere Silver Perch",
+      "family": "family-lake-perch",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-great-mere-reed-pike",
+      "name": "Great Mere Reed Pike",
+      "family": "family-lake-pike",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-great-mere-blueclaw-crayfish",
+      "name": "Blueclaw Crayfish",
+      "family": "family-crayfish",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-great-mere-crown-grebe",
+      "name": "Crown Grebe",
+      "family": "family-grebe",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-great-mere-glasswing-dragonfly",
+      "name": "Glasswing Dragonfly",
+      "family": "family-dragonfly",
+      "candidateMaterials": "bulk edible insects if safe or specimen"
+    },
+    {
+      "id": "species-great-mere-basking-turtle",
+      "name": "Great Mere Basking Turtle",
+      "family": "family-turtle",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-great-mere-cloudwater-mussel",
+      "name": "Cloudwater Mussel",
+      "family": "family-mussel",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-headwater-red-deer",
+      "name": "Headwater Red Deer",
+      "family": "family-red-deer",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-headwater-coldstream-trout",
+      "name": "Coldstream Trout",
+      "family": "family-stream-trout",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-headwater-river-otter",
+      "name": "Headwater River Otter",
+      "family": "family-otter",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-headwater-embercoat-fox",
+      "name": "Vale Embercoat Fox",
+      "family": "family-fox",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-headwater-moss-owl",
+      "name": "Headwater Moss Owl",
+      "family": "family-owl",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-headwater-moss-shell-turtle",
+      "name": "Headwater Moss-Shell Turtle",
+      "family": "family-turtle",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-headwater-meadow-grouse",
+      "name": "Headwater Meadow Grouse",
+      "family": "family-grouse",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-headwater-meadow-bee",
+      "name": "Headwater Meadow Bee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-slatewater-thyme-bee",
+      "name": "Slatewater Thyme Bee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-ironspine-snow-hare",
+      "name": "Ironspine Snow Hare",
+      "family": "family-hare",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-ironspine-sorrel-bee",
+      "name": "Ironspine Sorrel Bee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-ironspine-snowhorn-ibex",
+      "name": "Ironspine Snowhorn Ibex",
+      "family": "family-ridge-ibex",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-ironspine-cliff-bear",
+      "name": "Ironspine Cliff Bear",
+      "family": "family-bear",
+      "candidateMaterials": "hide, fat, bone, meat if safe, tusk or claw as applicable"
+    },
+    {
+      "id": "species-ironspine-froststep-lynx",
+      "name": "Froststep Lynx",
+      "family": "family-lynx",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-ironspine-crag-marmot",
+      "name": "Ironspine Crag Marmot",
+      "family": "family-marmot",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-ironspine-whitecrest-eagle",
+      "name": "Whitecrest Eagle",
+      "family": "family-mountain-eagle",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-ironspine-snow-grouse",
+      "name": "Ironspine Snow Grouse",
+      "family": "family-grouse",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-lower-deepvein-sootwing-bat",
+      "name": "Lower Deepvein Sootwing Bat",
+      "family": "family-bat",
+      "candidateMaterials": "wing membrane, roost guano"
+    },
+    {
+      "id": "species-lower-deepvein-glass-salamander",
+      "name": "Lower Deepvein Glass Salamander",
+      "family": "family-salamander",
+      "candidateMaterials": "specimen, edible meat or secretions only if supported"
+    },
+    {
+      "id": "species-lower-deepvein-blind-sump-crab",
+      "name": "Blind Sump Crab",
+      "family": "family-crab",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-lower-deepvein-pale-threadspider",
+      "name": "Pale Threadspider",
+      "family": "family-spider",
+      "candidateMaterials": "silk for spiders, venom if supported, chitin at useful scale"
+    },
+    {
+      "id": "species-lower-deepvein-ashwing-lantern-moth",
+      "name": "Ashwing Lantern Moth",
+      "family": "family-lantern-moth",
+      "candidateMaterials": "cocoon fiber if supported, wing specimen"
+    },
+    {
+      "id": "species-lower-deepvein-threadfin",
+      "name": "Threadfin Cavefish",
+      "family": "family-threadfin-cavefish",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-lower-deepvein-salt-springtail",
+      "name": "Deepvein Salt Springtail",
+      "family": "family-salt-springtail",
+      "candidateMaterials": "bulk edible insects if safe or specimen"
+    },
+    {
+      "id": "species-lower-deepvein-slateback-isopod",
+      "name": "Slateback Cave Isopod",
+      "family": "family-slateback-cave-isopod",
+      "candidateMaterials": "carapace, chitin at useful scale"
+    },
+    {
+      "id": "species-elderwood-barkboar",
+      "name": "Elderwood Barkboar",
+      "family": "family-barkboar",
+      "candidateMaterials": "hide, fat, bone, meat if safe, tusk or claw as applicable"
+    },
+    {
+      "id": "species-elderwood-lantern-moth",
+      "name": "Lantern Moth",
+      "family": "family-lantern-moth",
+      "candidateMaterials": "cocoon fiber if supported, wing specimen"
+    },
+    {
+      "id": "species-redstone-ridge-ibex",
+      "name": "Redstone Ridge Ibex",
+      "family": "family-ridge-ibex",
+      "candidateMaterials": "hide, meat, bone, sinew, fat, antler or horn"
+    },
+    {
+      "id": "species-redstone-glass-shell",
+      "name": "Glass-Shell Crawler",
+      "family": "family-glass-shell",
+      "candidateMaterials": "carapace, chitin at useful scale"
+    },
+    {
+      "id": "species-starfen-mire-heron",
+      "name": "Mirecrest Heron",
+      "family": "family-mire-heron",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-starfen-reed-eel",
+      "name": "Reed Eel",
+      "family": "family-reed-eel",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-elderwood-embercoat-fox",
+      "name": "Embercoat Fox",
+      "family": "family-fox",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-timbercross-river-otter",
+      "name": "Timbercross River Otter",
+      "family": "family-otter",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-elderwood-moss-owl",
+      "name": "Moss Owl",
+      "family": "family-owl",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-elderwood-amber-bee",
+      "name": "Amber Bee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-timbercross-moss-shell-turtle",
+      "name": "Moss-Shell River Turtle",
+      "family": "family-turtle",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-redstone-crag-marmot",
+      "name": "Crag Marmot",
+      "family": "family-marmot",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-redstone-sunscale-lizard",
+      "name": "Sunscale Lizard",
+      "family": "family-lizard",
+      "candidateMaterials": "skin, scales or shell, meat if safe"
+    },
+    {
+      "id": "species-redstone-ironclaw-scorpion",
+      "name": "Ironclaw Scorpion",
+      "family": "family-scorpion",
+      "candidateMaterials": "silk for spiders, venom if supported, chitin at useful scale"
+    },
+    {
+      "id": "species-deepvein-glass-salamander",
+      "name": "Glass Salamander",
+      "family": "family-salamander",
+      "candidateMaterials": "specimen, edible meat or secretions only if supported"
+    },
+    {
+      "id": "species-redstone-cliff-vulture",
+      "name": "Cliff Vulture",
+      "family": "family-vulture",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-starfen-bellfrog",
+      "name": "Starfen Bellfrog",
+      "family": "family-frog",
+      "candidateMaterials": "specimen, edible meat or secretions only if supported"
+    },
+    {
+      "id": "species-starfen-reed-crab",
+      "name": "Reed Crab",
+      "family": "family-crab",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-starfen-fen-duck",
+      "name": "Fen Duck",
+      "family": "family-waterfowl",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-starfen-pearl-mussel",
+      "name": "Fen Pearl Mussel",
+      "family": "family-mussel",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-archive-threadspider",
+      "name": "Archive Threadspider",
+      "family": "family-spider",
+      "candidateMaterials": "silk for spiders, venom if supported, chitin at useful scale"
+    },
+    {
+      "id": "species-coppergrass-dun-courser",
+      "name": "Dun Courser",
+      "family": "family-courser",
+      "candidateMaterials": "managed products, authorized carcass recovery"
+    },
+    {
+      "id": "species-coppergrass-slateback-wolf",
+      "name": "Slateback Wolf",
+      "family": "family-steppe-wolf",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-coppergrass-tallcrest-bustard",
+      "name": "Tallcrest Bustard",
+      "family": "family-bustard",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-coppergrass-copperwing-locust",
+      "name": "Copperwing Locust",
+      "family": "family-locust",
+      "candidateMaterials": "bulk edible insects if safe or specimen"
+    },
+    {
+      "id": "species-coppergrass-stormglass-kite",
+      "name": "Stormglass Kite",
+      "family": "family-steppe-kite",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-slatewater-greyback-bear",
+      "name": "Greyback Bear",
+      "family": "family-bear",
+      "candidateMaterials": "hide, fat, bone, meat if safe, tusk or claw as applicable"
+    },
+    {
+      "id": "species-slatewater-scree-lynx",
+      "name": "Scree Lynx",
+      "family": "family-lynx",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-slatewater-russet-grouse",
+      "name": "Russet Grouse",
+      "family": "family-grouse",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-slatewater-ridge-eagle",
+      "name": "Slatewater Ridge Eagle",
+      "family": "family-mountain-eagle",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-crownfields-cattle",
+      "name": "Crownfield Cattle",
+      "family": "family-cattle",
+      "candidateMaterials": "managed products, authorized carcass recovery"
+    },
+    {
+      "id": "species-crownfields-whitefleece-sheep",
+      "name": "Whitefleece Sheep",
+      "family": "family-sheep",
+      "candidateMaterials": "managed products, authorized carcass recovery"
+    },
+    {
+      "id": "species-crownfields-redcomb-hen",
+      "name": "Redcomb Hen",
+      "family": "family-chicken",
+      "candidateMaterials": "managed products, authorized carcass recovery"
+    },
+    {
+      "id": "species-crownfields-hedgerow-rat",
+      "name": "Hedgerow Rat",
+      "family": "family-field-rat",
+      "candidateMaterials": "specimen, pest evidence"
+    },
+    {
+      "id": "species-crownfields-orchard-bee",
+      "name": "Orchard Honeybee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-delta-brackish-reed-eel",
+      "name": "Brackish Reed Eel",
+      "family": "family-reed-eel",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-delta-saltflat-mud-crab",
+      "name": "Saltflat Mud Crab",
+      "family": "family-crab",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-delta-grey-mire-heron",
+      "name": "Grey Delta Heron",
+      "family": "family-mire-heron",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-delta-saltmarsh-duck",
+      "name": "Saltmarsh Duck",
+      "family": "family-waterfowl",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-delta-tide-oyster",
+      "name": "Tideglass Oyster",
+      "family": "family-tide-oyster",
+      "candidateMaterials": "meat, shell, pearl only if supported"
+    },
+    {
+      "id": "species-delta-shoal-ray",
+      "name": "Pale Shoal Ray",
+      "family": "family-shoal-ray",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    },
+    {
+      "id": "species-delta-greyback-seal",
+      "name": "Greyback Seal",
+      "family": "family-coast-seal",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-delta-windward-gull",
+      "name": "Windward Gull",
+      "family": "family-coast-gull",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-waymeet-windscar-marmot",
+      "name": "Windscar Marmot",
+      "family": "family-marmot",
+      "candidateMaterials": "pelt, meat if suitable"
+    },
+    {
+      "id": "species-waymeet-grey-grouse",
+      "name": "South March Grey Grouse",
+      "family": "family-grouse",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-waymeet-redtail-fox",
+      "name": "March Redtail Fox",
+      "family": "family-fox",
+      "candidateMaterials": "pelt, teeth, claws or fat as applicable"
+    },
+    {
+      "id": "species-waymeet-cairn-eagle",
+      "name": "Cairnward Eagle",
+      "family": "family-mountain-eagle",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-waymeet-heather-bee",
+      "name": "Plateau Heather Bee",
+      "family": "family-bee",
+      "candidateMaterials": "hive honey/wax where produced, venom/chitin only if justified"
+    },
+    {
+      "id": "species-waymeet-moor-owl",
+      "name": "South March Moor Owl",
+      "family": "family-owl",
+      "candidateMaterials": "feathers, specimen, talons if appropriate"
+    },
+    {
+      "id": "species-waymeet-tarn-duck",
+      "name": "Windscar Tarn Duck",
+      "family": "family-waterfowl",
+      "candidateMaterials": "meat, feathers, down if present, nest eggs"
+    },
+    {
+      "id": "species-waymeet-moor-char",
+      "name": "South March Moor Char",
+      "family": "family-moor-char",
+      "candidateMaterials": "fish meat, bone, skin, oil or roe as applicable"
+    }
+  ],
+  "limitations": "Family-level candidates, not confirmed species anatomy or authorized recovery; managed and noncombat sources separate."
+}
