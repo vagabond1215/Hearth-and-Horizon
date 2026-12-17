@@ -1,6 +1,6 @@
 # Hearth & Horizon | Temporary bestiary expansion specification
 
-**Status:** Proposed content, not runtime canon. **Repository:** `vagabond1215/ffxi-text-rpg`. **Baseline:** `df578a1c327a102a33595da6c058ba7ed88d7790` (Miregel checkpoint). **Date:** 2026-12-16. This packet contains 16 new species plus two previously proposed, unimplemented species. Bramble and Miregel are existing authored chains and are not counted as new entries. All levels, attributes, values, probabilities and recipe quantities below are provisional authoring parameters, not balance results.
+**Status:** Active implementation queue; authored entries below are runtime catalog records, remaining entries are proposals. **Repository:** `vagabond1215/ffxi-text-rpg`. **Baseline:** `df578a1c327a102a33595da6c058ba7ed88d7790` (Miregel checkpoint). **Date:** 2026-12-16. This packet contains 16 new species plus two previously proposed, unimplemented species. Bramble and Miregel are existing authored chains and are not counted as new entries. All levels, attributes, values, probabilities and recipe quantities below are provisional authoring parameters, not balance results.
 
 ## 1. Scope and implementation conventions
 
@@ -19,8 +19,8 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 |---:|---|---|---:|---|---|
 | P1 | Amberwing Giant Bee | Elderwood | 8 | bee / mobile defender | Prior candidate |
 | P2 | Stonewisp | Redstone Reach | 24 | elemental / durable guardian | Prior candidate |
-| 1 | Hedgebank Burrowmaw | Crownfields | 4 | burrower / ambusher | New |
-| 2 | Slateback Ridge Crawler | Slatewater Foothills | 9 | glass-shell / armored | New |
+| 1 | Hedgebank Burrowmaw | Crownfields | 4 | burrower / ambusher | Authored in `057ed5b`; validation pending (natural encounter, production and economics not yet verified) |
+| 2 | Slateback Ridge Crawler | Slatewater Foothills | 9 | glass-shell / armored | Authored in `057ed5b`; validation pending (natural encounter, production and economics not yet verified) |
 | 3 | Coppergrass Windfang | Coppergrass Steppe | 14 | steppe-wolf / pack hunter | New |
 | 4 | Mereplate Crayback | Great Mere | 17 | crayfish / armored | New |
 | 5 | Coldstream Reedstalker | Headwater Vale | 19 | giant amphibian / ambusher | New |
@@ -37,6 +37,12 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 | 16 | Whiteout Colossus | Ironspine Highlands | 92 | frost construct / boss candidate | New |
 
 **Placement rule:** levels 41+ are reserved for protected/isolated encounter areas to be validated or authored in a separate geography packet. A listed existing place is a regional anchor, not permission to activate a dangerous spawn on its current public approach. Aquatic encounters need shoreline or boat access appropriate to the actual engine; do not assume swimming/diving combat is supported.
+
+## Implementation checkpoint (2026-12-16)
+
+- Burrowmaw and Ridge Crawler: 057ed5b authors both species, populations, seed encounters, zero coin, raw recovery, regional ownership, six recipes and four processed items. Existing families reused. Vibration metadata is not automatic aggro. Ordinary flax/resin and slate/pitch recipes provide alternative intermediate supply. Existing resin board and tanned hide are canonical inputs. Finished packing insert and tool case are trade materials only; no active equipment effects, dedicated buyer or commission claimed.
+- All other 16 entries (P1/P2 and #3–16) remain unimplemented. Next: validate this checkpoint and implement Amberwing with separate renewable hive authority and explicit venom extraction; Stonewisp follows with neutral residue authority.
+- Exact runtime Check 49980996877, R1 49980996903, R2 49980997126 in progress at inspection. Baseline 8230629 Check and R1 passed; R2 T2a missing Grip for the Resin Crews acceptance, retry requested but cancelled. Prior df578a1 all three passed. No local repository execution, census, band audit, recovery audit or focused tests run in this connector session.
 
 ## 3. Detailed records
 

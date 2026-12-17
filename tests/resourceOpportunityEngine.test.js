@@ -2,6 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createInitialState } from '../js/text/gameState.js';
+import { createSeedEnemies } from '../js/text/data/seedEntities.js';
+import { getProductionDefinition, getProductionInputItem } from '../js/text/data/productionCatalog.js';
+import { getRegionalSpecies, getRegionalPopulation } from '../js/text/data/regionalEcologyExpansion.js';
 import { createEnemy } from '../js/text/entities/entityFactory.js';
 import { listSemanticEvents } from '../js/text/systems/semanticEventEngine.js';
 import {
@@ -241,4 +244,49 @@ test('Miregel extraction retains canonical material sinks and cannot duplicate o
         assert.ok(item.sinks.some(s=>s.type==='processInput'));
     }
     assert.deepEqual(reconcileResourceRecoveries(state),[]);
+});
+
+test('Burrowmaw and Ridge Crawler seed recovery is canonical and exactly once', () => {
+    for (const [slug, place, action, level, capacity, raw, recipes] of [
+        ['crownfields-burrowmaw','crownfields','extract',4,5,['cuticle','soil-gel'],
+            ['process-crownfields-burrowmaw-pad','process-crownfields-flax-packing-pad','craft-crownfields-packing-insert']],
+        ['slatewater-ridge-crawler','slatewater-foothills','butcher',9,4,['carapace','abrasive-plate'],
+            ['process-slatewater-crawler-plate','process-slatewater-mineral-plate','craft-slatewater-tool-case']],
+    ]) {
+        const enemy = createSeedEnemies().find(entry => entry.id === 'enemy-' + slug);
+        assert.ok(enemy, slug);
+        assert.equal(enemy.level, level);
+        assert.equal(enemy.coinValue, 0);
+        assert.equal(getRegionalSpecies('species-' + slug).encounterTemplateId, enemy.id);
+        assert.equal(getRegionalPopulation('population-' + slug).capacity, capacity);
+        const state = createInitialState();
+        state.currentPlaceId = place;
+        const created = createDefeatedEnemyResourceOpportunity(state, enemy);
+        assert.equal(created.ok, true);
+        assert.deepEqual(created.data.opportunity.actions.map(entry => entry.id), [action]);
+        const started = startResourceRecovery(state, created.data.opportunity.id, action, {toolTags:['cutting'], rng:()=>0});
+        assert.equal(started.ok, true);
+        advanceWorldTime(state, started.data.task.durationSeconds);
+        const [completed] = reconcileResourceRecoveries(state, {rng:()=>1});
+        assert.equal(completed.items.length, 2);
+        const ids = raw.map(part => 'item-' + slug + '-' + part);
+        for (const id of ids) {
+            const item = state.player.inventory.find(entry => entry.id === id);
+            assert.ok(item, id);
+            assert.equal(item.provenance[0].type, 'body');
+            assert.equal(item.provenance[0].sourceId, enemy.id);
+            assert.equal(item.provenance[0].placeId, place);
+            assert.equal(item.provenance[0].action, action);
+            assert.ok(item.sinks.some(sink => sink.type === 'processInput'));
+        }
+        assert.deepEqual(reconcileResourceRecoveries(state), []);
+        const [hunted, ordinary, finished] = recipes.map(getProductionDefinition);
+        assert.deepEqual(hunted.inputs.map(entry => entry.itemId), ids);
+        assert.deepEqual(hunted.outputs, ordinary.outputs);
+        assert.ok(ordinary.inputs.every(entry => !ids.includes(entry.itemId)));
+        assert.ok(finished.inputs.some(entry => entry.itemId === hunted.outputs[0].itemId));
+        for (const recipe of [hunted, ordinary, finished]) {
+            for (const entry of [...recipe.inputs, ...recipe.outputs]) assert.ok(getProductionInputItem(entry.itemId), entry.itemId);
+        }
+    }
 });
