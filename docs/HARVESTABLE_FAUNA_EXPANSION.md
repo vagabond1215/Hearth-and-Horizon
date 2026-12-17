@@ -29,9 +29,9 @@ Copperback ordinary cap7 respawn2/3600, collection cap4 regen1/3600, daylight 7â
 
 | Habitat / existing candidate | Suggested ordinary route and sink | Larger variant decision |
 |---|---|---|
-| Redstone: Sunscale Lizard | Daytime capture, small skin and food, share ordinary product chain where sensible | Existing Copperback giant is enough initially; avoid duplicate |
-| Starfen: Reed Crab | Shallow reed-margin trap source, cooking/shell byproduct | Tideplate/Mereplate already represent large crustaceans |
-| Gloamwood: Moss-Shell Land Snail | Hand gather, cleaned/cooked food or shell processing; confirm safe species | No giant needed |
+| Redstone: Sunscale Lizard | Authored 9841dc3: daytime hand capture, cooked portion, skin lining for brace | No additional giant |
+| Starfen: Reed Crab | Authored 9841dc3: trap, cooked portion, shell marker for survey kit | No additional giant |
+| Gloamwood: Moss-Shell Land Snail | Authored 9841dc3: hand capture, fictional edible species, cooked portion, shells for sealant | No giant |
 | Headwater/Starfen: frogs/newts | Identify safe/appropriate food species or observation-only; no blanket edibility or extraction of poison | Reedstalker already represents larger amphibian |
 | Lower Deepvein: Glass Salamander | Observation-first, candidate shed or ecological role; no automatic food assumption | Defer giant |
 | Elderwood/Headwater/Great Mere: turtles | Observation or naturally shed scute if lore supports; long-lived nesting wildlife not default harvest | Defer giant |
@@ -41,3 +41,11 @@ Copperback ordinary cap7 respawn2/3600, collection cap4 regen1/3600, daylight 7â
 | Great Mere: ordinary fish/mussels and pearl bed | Review population linkage for remaining fish, separate pearl extraction from whole mussel harvesting; never cross-place link | Leviathan deferred, not a fishing output |
 
 Audit ALL existing less-intelligent species for capture, nonlethal, observation-only or optional combat status, including regional exclusivity and sustainable food/crafting uses. Review tool/command authority (fishing vs actual trapping, hand capture, timed work); author appropriate capture sources and actual production sinks first, then selective variants in uncovered gameplay bands. Expand diagnostic report to compare population-linked sources, ordinary vs combat yields, exact recipe/demand and remaining unserved biome/family groups. Preserve no forced hostility and no unrelated husbandry/intelligent inventory work.
+
+## Second ordinary-fauna packet (Data100)
+
+Baseline eeec3ff Check 50005650608 PASS 1102/1102, R1 50005650549 PASS, R2 50005650576 PASS. Census 144 creatures,506 canonical items,320 recipes/processes. No open PRs at startup.
+
+9841dc3 adds three existing-population capture sources, no new species or combat template. Sunscale: South Redstone cap7 respawn2/2400, collection cap4 regen1/2400, daylight7â€“19, gathering1, fresh8 Coin. Whole cooked -> portion12 + skin3; three skins + rock salt -> lining18; lining + tempered iron -> existing miner's brace. Reed Crab: West Starfen cap7 respawn2/1800, quota5 regen1/1800, fishing capability/proficiency1 trap, fresh9 Coin. Whole cooked -> portion13 + shell3; two shells -> marker8; marker + reed cord + waterproof wrap -> existing survey kit. Moss-Shell Snail: Gloamwood Deep cap10 respawn2/2700, quota6 regen2/2700, gathering1, fresh5 Coin; two whole -> cooked portion12 + two shells2 each, three shells + candle resin -> existing weather sealant. Fictional food species explicitly processRequired/pathogenRisk, no real-world identification advice. All ordinary paths and equipment outputs unchanged. No mandatory giant variants. Three raw/eight processed items/eight recipes; regional ecology13, resources9, Gloamwood ecology4/resources3/production4/items4, general production30/items26, ecology packs51/content packs62. Data100 unchanged. Nine total linked ordinary stocks. Timed capture/cooking/provenance and alternative output regressions plus legal-origin Sunscale save/reopen test committed. Actual hosted results pending; no claim of natural browser or downstream craft/market verification. Source place-scoped, ordinary generic fishing capability retained, no actual trap object.
+
+Next: review ordinary amphibians and turtles for observation-first or intentional renewable shed opportunities; do not assume edible or collect active nests. Review small-game Dust Hare and Washrunner Quail with tool/time/capture rules; add nonlethal authority if needed rather than debit living stocks for detached materials. Continue separate actual coverage diagnostics, no forced variants or level41+ activation.
