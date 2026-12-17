@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {listPlaces} from '../js/text/data/places.js';
+import {listCanonicalEcologyFamilies,listCanonicalSpecies,listCanonicalPopulations,listCanonicalGatheringSources} from '../js/text/data/ecologyRegistry.js';
+import {createSeedEnemies} from '../js/text/data/seedEntities.js';
+import {listLootTables} from '../js/text/data/lootTables.js';
+import {listCanonicalItems} from '../js/text/data/canonicalItemRegistry.js';
+import {listProductionDefinitions} from '../js/text/data/productionCatalog.js';
+import {listShopCatalogs} from '../js/text/data/shopCatalogs.js';
+import {listPointsOfInterest} from '../js/text/data/pointsOfInterest.js';
+import {listRoutes} from '../js/text/data/routeCatalog.js';
+import {auditBestiaryBands} from '../scripts/bestiaryBandEvidence.mjs';
+import {auditCreatureResources} from '../scripts/creatureResourceEvidence.mjs';
+import {auditResourceEvidence} from '../scripts/biomeResourceEvidence.mjs';
+
+test('canonical bestiary band and resource diagnostics report actual authored coverage',()=>{
+ const input={places:listPlaces(),families:listCanonicalEcologyFamilies(),species:listCanonicalSpecies(),populations:listCanonicalPopulations(),sources:listCanonicalGatheringSources(),enemies:createSeedEnemies(),lootTables:listLootTables(),items:listCanonicalItems(),processes:listProductionDefinitions(),shops:listShopCatalogs(),pois:listPointsOfInterest(),routes:listRoutes()};
+ const bands=auditBestiaryBands(input), creature=auditCreatureResources(input), biome=auditResourceEvidence(input);
+ for(const id of ['species-crownfields-burrowmaw','species-slatewater-ridge-crawler','species-elderwood-amberwing']){
+    const row=creature.species.find(entry=>entry.speciesId===id);
+    assert.ok(row?.drops.length,id);
+    assert.ok(row.drops.every(drop=>drop.canonical&&drop.sourceMatched&&drop.recipeUses.length),id);
+    assert.ok(bands.some(region=>region.bands.some(band=>band.templates.includes(row.encounterTemplateId))),id);
+ }
+ const stonewisp=creature.species.find(row=>row.speciesId==='species-redstone-stonewisp');
+ assert.equal(stonewisp.aggression,'passive');
+ assert.equal(stonewisp.encounterTemplateId,null);
+ for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue']){
+    const item=biome.items.find(entry=>entry.itemId===id);
+    assert.ok(item?.gathering.length&&item.recipeUses.length,id);
+    assert.equal(item.recovery.length,0,id);
+ }
+ console.log('BESTIARY_RUNTIME_EVIDENCE '+JSON.stringify({counts:creature.counts,regions:bands.map(r=>({region:r.region,species:r.species.length,families:r.families.length,exclusive:r.regionExclusiveSpecies.length,bands:r.bands.map(b=>b.templates.length)})),sources:input.sources.length,resourceTypes:[...new Set(input.sources.map(s=>s.type))].sort(),items:input.items.length,recipes:input.processes.length}));
+});

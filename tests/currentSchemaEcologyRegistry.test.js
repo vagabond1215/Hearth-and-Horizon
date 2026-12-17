@@ -8,6 +8,8 @@ import { validateCurrentGameStateStructure } from '../js/text/systems/currentGam
 import { getPopulationAvailability, getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
 import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
+import { startTravel } from '../js/text/systems/travelEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 
 class MemoryStorage {
     constructor() { this.values = new Map(); }
@@ -91,7 +93,9 @@ test('load rejects a malformed current ecology registry without repairing it', (
 
 test('renewable hive capacity, material provenance and exhausted work survive save and reopen', () => {
     installAccount('Hive Registry');
-    const state = createNewGameState({startingPlaceId:'west-elderwood',name:'Combkeeper'});
+    const state = createNewGameState({nationId:'thornwall',name:'Combkeeper'});
+    assert.equal(startTravel(state,'west-elderwood').ok,true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok,true);
     const id = 'source-west-elderwood-amberwing-surplus-comb';
     const started = startGatheringWork(state,id,{quantity:3});
     assert.equal(started.ok,true);
@@ -114,7 +118,9 @@ test('renewable hive capacity, material provenance and exhausted work survive sa
 
 test('ordinary elemental residue pool and material survive a valid current-schema save', () => {
     installAccount('Stonewisp Registry');
-    const state = createNewGameState({startingPlaceId:'south-redstone-reach',name:'Tracekeeper'});
+    const state = createNewGameState({nationId:'brasshaven',name:'Tracekeeper'});
+    assert.equal(startTravel(state,'south-redstone-reach').ok,true);
+    assert.equal(advanceActiveActivityToCompletion(state).ok,true);
     const id='source-south-redstone-stonewisp-residue';
     const work=startGatheringWork(state,id,{quantity:2});
     assert.equal(work.ok,true);

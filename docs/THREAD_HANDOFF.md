@@ -13,29 +13,29 @@ Data:          98
 Benchmark:     3
 ```
 
-2026-12-17: inspected and validated baseline 09e9134771131f39b7aa74f122c792186a2e02a7; runtime checkpoint 8d9a655e8fd3383ee9aabe3b8163f4373f4f1e3b. Data97 (new hive source/provenance enum), State23 and Account5 unchanged, product maturity unchanged. No open PRs at startup. This test/doc successor is not its own evidence SHA.
+2026-12-17: baseline 3f58dce77b5916af6794e5f89b764e13a61887e4; Stonewisp runtime checkpoint 12e5cb49f6436914f60c74fa6d1e222e8680790e. Data98 ordinary elemental residue; State23/Account5 unchanged. No open PRs. No maturity promotion.
 
 ## Current assignment — ACTIVE
 
-Bestiary queue in BESTIARY_EXPANSION_TEMPORARY.md. Burrowmaw and Ridge Crawler authored 057ed5b, Amberwing carcass 588937a and renewable comb 8d9a655. Next neutral Stonewisp then #3–16. Geography, intelligent inventories, husbandry and starter identity deferred.
+Bestiary queue: Burrowmaw/Ridge Crawler 057ed5b, Amberwing carcass 588937a and renewable comb 8d9a655, Stonewisp neutral residue 12e5cb4. Next #3 Coppergrass Windfang, then #4 Mereplate Crayback and #5 Coldstream Reedstalker. Remaining #3–16 unimplemented. No geography, intelligent inventories, husbandry or starter identity work authorized.
 
 ## Validation
 
-- df578a1 prior Bramble/Miregel Check/R1/R2 PASS.
-- 09e9134 exact Check 49982227993, R1 49982228009, R2 49982228148 all PASS; prior T2a missing Grip for the Resin Crews acceptance no longer reproduced; cause unconfirmed.
-- 8d9a655 Check 49985283801 repository audit PASS, 1075/1076 tests PASS including new renewable comb timed gathering, capacity, provenance and recovery regression. Sole failure stale Data96 assertion in tests/pipeline.test.js. Successor corrects manifest and three subsystem assertions; adds save/reopen and multi-output production tests. R1 49985283939 and R2 49985283836 running at inspection. Successor CI pending. Census not reached on failed Check; no standalone band/resource audit run. No E3 claim for new creatures, E4 human evidence absent.
+- 09e9134 Check 49982227993, R1 49982228009, R2 49982228148 all PASS. Census 128 creatures, 143 sources, 436 items, 269 recipes.
+- 3f58dce Check 49985687194 1077/1078 tests passed, honey/wax processing passed; invalid save fixture (place/position mismatch). R1 49985687180 PASS, R2 49985687187 running at startup.
+- 12e5cb4 Check 49986142483 audit PASS, 1078/1080 tests passed including Stonewisp recovery/production; two save fixtures rejected because wilderness startingCity did not match nation origin. No validator relaxation. Successor uses real travel from canonical origins and adds full-catalog band, creature and biome audit summary test. R1 49986142499, R2 49986142533 running at inspection. Successor CI pending; census not reached on failed Check; diagnostics authored but not yet executed at inspection.
 
 ## Completed this pass
 
-8d9a655: added explicit hive source/provenance type (not flora or body), canonical Amberwing Surplus Comb in west-elderwood, detached surplus only; capacity3 regen1/14400, timed gather existing work ownership; processed honey (food-safe after inspection) and wax through one shared comb pool, wax/resin alternate recipe to existing pitch, old recipe retained. Raw comb not directly edible. No attack or live nest disturbance required. No full colony simulation or spatial nest-defense mechanics claimed. Data97, regional ecology8/resource items7, production catalog25/items21, ecology pack41/content pack52; system manifest updated including earlier explicit carcass recovery and hunting items. Version contract test corrected and focused save/reopen plus actual production provenance added in successor (not yet executed).
+12e5cb4: Stonewisp family/species/population2, passive solitary vibration, south-redstone-reach mineral ridge/scree, no enemy template or loot, proposed level24 not combat. Explicit nonexceptional elementalResidue source2 regen1/21600, existing timed gather, 2 residue -> powder, powder+salt -> mineral study sample (ordinary grit+salt alternative). No active enchantment or commission. Data98, regional ecology9/resource items8, production catalog26/items22, ecology pack42/content pack53; manifest, profile, authority docs and exact test expectations updated. Tests for no combat activation, provenance, finite capacity, regeneration, powder output and ordinary recipe alternative passed. Save fixture correction and canonical coverage diagnostic in successor pending validation.
 
 ## Open blockers
 
-Verify exact successor CI; natural habitat-specific access and encounter behavior for prior creatures, actual workshop access/trade demand and browser evidence for new hive source remain unverified. Hive detached surplus is a place-scoped authored abstraction, not tied to dynamic colony health. No dedicated commission or equipment modifiers. Standalone coverage diagnostics not yet run. No repository checkout in connector session.
+Verify latest Check, census, browser journeys and audit summary. Natural habitat-level access, ordinary workshop access and actual demand still unverified; no dedicated buyer/commission or equipment effects. Detached comb and elemental residue pools are place-scoped independent of dynamic population health. No local checkout in connector session. Do not promote maturity or claim all coverage gaps closed.
 
 ## Next bounded action
 
-Refresh actual main and exact CI. Resolve any real failure or stale contract assertion. Implement neutral Stonewisp in Redstone with canonical family/species/population, no combat seed or defeat payout; explicit non-exceptional elemental residue source/provenance, finite renewable capacity and ordinary timed collection, functional powder recipe, test access/regeneration/save and no hostile activation. Proposed level24 remains noncombat planning label only. Then #3–16 in specification order. Do not restart geography or other deferred tracks.
+Refresh main and exact CI, resolve genuine failures. Implement Coppergrass Windfang (level14) only where existing encounter access supports a lawful off-road hunt without forced low-level travel aggression. If hostile tracking or safe location unsupported, author coherent nonactivated content and document blocker rather than inventing geography. Canonical pelt/fang recovery, leather/tool grip recipes with ordinary alternatives, focused tests and diagnostics. Then #4–16 in specification order. Preserve all earlier materials and provenance authority.
 
 ## Continuity
 
@@ -43,4 +43,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Continue Hearth & Horizon exclusively in vagabond1215/ffxi-text-rpg. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md, docs/DEVELOPMENT_DIRECTION.md, docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md, docs/ROADMAP.md, docs/VERSIONING_AND_RELEASE_ROADMAP.md, docs/BESTIARY_BIOME_PROGRESSION_AUDIT.md and docs/BESTIARY_EXPANSION_TEMPORARY.md in order. Refresh actual main, recent commits, open PRs and exact-commit CI. Active assignment bestiary expansion: verify latest Amberwing renewable hive checkpoint 8d9a655 and successor CI, then implement neutral Stonewisp residue and remaining specification in bounded order. Preserve canonical families/items, provenance, deterministic recovery, exactly-once rewards, renewable vs body vs salvage vs residue, ordinary alternatives and safe habitat access. Run focused/full validation, census and diagnostics as available. Commit to main, update temporary specification, pipeline and handoff. No unrelated geography, intelligent inventories, husbandry, starter identity or maturity promotion.
+Continue Hearth & Horizon exclusively in vagabond1215/ffxi-text-rpg. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md, docs/DEVELOPMENT_DIRECTION.md, docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md, docs/ROADMAP.md, docs/VERSIONING_AND_RELEASE_ROADMAP.md, docs/BESTIARY_BIOME_PROGRESSION_AUDIT.md and docs/BESTIARY_EXPANSION_TEMPORARY.md in order. Refresh actual main, recent commits, open PRs and exact-commit CI. Active assignment bestiary expansion: verify latest Stonewisp checkpoint 12e5cb4 and successor CI, then implement Coppergrass Windfang and remaining specification in bounded order. Preserve canonical families/items, provenance, deterministic recovery, exactly-once rewards, renewable vs body vs salvage vs residue, ordinary alternatives and safe habitat access. Run focused/full validation, census and diagnostics as available. Commit to main, update temporary specification, pipeline and handoff. No unrelated geography, intelligent inventories, husbandry, starter identity or maturity promotion.
