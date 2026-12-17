@@ -8,7 +8,7 @@ import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { getPopulationAvailability } from './ecologyEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 
-export const POPULATION_ENCOUNTER_VERSION = 1;
+export const POPULATION_ENCOUNTER_VERSION = 2;
 const TRACKABLE_AGGRESSIONS = Object.freeze(['passive', 'wary', 'territorial']);
 
 export function listPopulationEncounterOptions(state, options = {}) {
@@ -20,7 +20,7 @@ export function listPopulationEncounterOptions(state, options = {}) {
         .map((population) => {
             const species = getCanonicalSpecies(population.speciesId);
             if (!species?.encounterTemplateId) return null;
-            if (!TRACKABLE_AGGRESSIONS.includes(species.behavior?.aggression)) return null;
+            if (!isTrackable(species)) return null;
             const availability = getPopulationAvailability(state, population.id);
             if (!availability) return null;
             return Object.freeze({
@@ -60,7 +60,7 @@ export function startPopulationEncounter(state, query, options = {}) {
         return failure('population-encounter.not-found', { query: String(query ?? '') }, 'No trackable wildlife population here matches that query.');
     }
     const species = getCanonicalSpecies(population.speciesId);
-    if (!species?.encounterTemplateId || !TRACKABLE_AGGRESSIONS.includes(species.behavior?.aggression)) {
+    if (!species?.encounterTemplateId || !isTrackable(species)) {
         return failure('population-encounter.not-trackable', {
             populationId: population.id,
             speciesId: population.speciesId,
@@ -74,6 +74,7 @@ export function startPopulationEncounter(state, query, options = {}) {
         }, `${species.name} is not a local population in the current place.`);
     }
 
+    if (species.deliberateHunt && !normalize(query)) return failure('population-encounter.explicit-target-required', { populationId: population.id }, 'Name this dangerous hunt explicitly.');
     const availability = getPopulationAvailability(state, population.id);
     if (!availability?.active) {
         return failure('population-encounter.inactive', { populationId: population.id }, `${species.name} is not currently active here.`);
@@ -137,7 +138,7 @@ export function describePopulationEncounterOptions(state) {
                 : `${entry.availableUnits}/${entry.capacity} available`;
         lines.push(`- ${entry.name} [${entry.aggression}; ${entry.density}; ${entry.rarity}] — ${status} (${entry.populationId})`);
     }
-    lines.push('Use `hunt <name or population id>` to deliberately locate one. Hostile populations remain governed by ordinary aggro/encounter rules.');
+    lines.push('Use `hunt <name or population id>` to deliberately locate one. Hostile populations are not trackable unless explicitly authored for a deliberate hunt; name those targets explicitly.');
     return lines.join('\n');
 }
 
@@ -159,6 +160,10 @@ function resolvePopulationQuery(state, query) {
             || normalize(species.name) === normalized
             || normalize(species.name).includes(normalized);
     }) ?? null;
+}
+
+function isTrackable(species) {
+    return TRACKABLE_AGGRESSIONS.includes(species?.behavior?.aggression) || (species?.behavior?.aggression === 'hostile' && species.deliberateHunt === true);
 }
 
 function normalize(value) {

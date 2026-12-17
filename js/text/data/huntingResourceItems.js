@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 5;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 6;
 
 const DEFINITIONS = Object.freeze({
+    'item-coppergrass-windfang-pelt': hunted({id:'item-coppergrass-windfang-pelt',name:'Windfang Pelt',tags:['material','hide','fur','beast','coppergrass'],valueCoin:24,sourceId:'enemy-coppergrass-windfang',placeId:'coppergrass-steppe',action:'skin',sinks:['processInput','trade']}),
+    'item-coppergrass-windfang-fang': hunted({id:'item-coppergrass-windfang-fang',name:'Windfang Fang',tags:['material','bone','fang','beast','coppergrass'],valueCoin:11,sourceId:'enemy-coppergrass-windfang',placeId:'coppergrass-steppe',action:'butcher',sinks:['craftIngredient','trade']}),
     'item-elderwood-amberwing-chitin': hunted({ id:'item-elderwood-amberwing-chitin', name:'Amberwing Chitin', tags:['material','chitin','insect','elderwood'], valueCoin:13, sourceId:'enemy-elderwood-amberwing', placeId:'west-elderwood', action:'butcher', sinks:['processInput','trade'] }),
     'item-elderwood-amberwing-venom-gland': hunted({ id:'item-elderwood-amberwing-venom-gland', name:'Amberwing Venom Gland', tags:['material','venom','gland','insect','elderwood'], valueCoin:17, sourceId:'enemy-elderwood-amberwing', placeId:'west-elderwood', action:'extract', sinks:['processInput','trade'] }),
     'item-crownfields-burrowmaw-cuticle': hunted({ id:'item-crownfields-burrowmaw-cuticle', name:"Burrowmaw Cuticle", tags:["material","cuticle","vermiform","crownfields"], valueCoin:6, sourceId:'enemy-crownfields-burrowmaw', placeId:'crownfields', action:'extract', sinks:['processInput','trade'] }),

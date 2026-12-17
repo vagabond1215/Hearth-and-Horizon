@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 9;
+export const REGIONAL_ECOLOGY_VERSION = 10;
 
 const FAMILIES = Object.freeze({
     'family-stonewisp': family('family-stonewisp','Stonewisp',['elemental','stone','resonant']),
@@ -45,6 +45,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-coppergrass-windfang': species({ id:'species-coppergrass-windfang',name:'Coppergrass Windfang',familyId:'family-steppe-wolf',ecosystem:'beast',habitatTags:['open-steppe','grass-hollow'],behavior:behavior('hostile',['sight','sound'],'pack',[]),encounterTemplateId:'enemy-coppergrass-windfang',deliberateHunt:true }),
     'species-redstone-stonewisp': species({ id:'species-redstone-stonewisp', name:'Stonewisp', familyId:'family-stonewisp', ecosystem:'elemental', habitatTags:['mineral-ridge','exposed-scree'], behavior:behavior('passive',['vibration'],'solitary',[]), encounterTemplateId:null }),
     'species-elderwood-amberwing': species({ id:'species-elderwood-amberwing', name:'Amberwing Giant Bee', familyId:'family-bee', ecosystem:'insect', habitatTags:['flowering-glade','woodland-edge'], behavior:behavior('territorial',['sight','vibration'],'swarm',[]), encounterTemplateId:'enemy-elderwood-amberwing' }),
     'species-crownfields-burrowmaw': species({ id:'species-crownfields-burrowmaw', name:"Hedgebank Burrowmaw", familyId:'family-burrower', ecosystem:'vermiform', habitatTags:['hedgebank','field-margin'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-crownfields-burrowmaw' }),
@@ -196,6 +197,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-coppergrass-windfang': population({ id:'population-coppergrass-windfang',speciesId:'species-coppergrass-windfang',placeId:'coppergrass-steppe',biomeTags:['open-steppe','grass-hollow'],capacity:4,density:'low',rarity:'uncommon',respawn:regeneration(1,10800) }),
     'population-redstone-stonewisp': population({ id:'population-redstone-stonewisp', speciesId:'species-redstone-stonewisp', placeId:'south-redstone-reach', biomeTags:['mineral-ridge','exposed-scree'], capacity:2, density:'sparse', rarity:'rare', respawn:regeneration(1,21600) }),
     'population-elderwood-amberwing': population({ id:'population-elderwood-amberwing', speciesId:'species-elderwood-amberwing', placeId:'west-elderwood', biomeTags:['flowering-glade','woodland-edge'], capacity:4, density:'low', rarity:'uncommon', respawn:regeneration(1,7200) }),
     'population-crownfields-burrowmaw': population({ id:'population-crownfields-burrowmaw', speciesId:'species-crownfields-burrowmaw', placeId:'crownfields', biomeTags:['hedgebank','field-margin'], capacity:5, density:'moderate', rarity:'common', respawn:regeneration(2,3600) }),
@@ -578,6 +580,7 @@ export function validateRegionalEcologyExpansion() {
             issues.push(`${entry.id} requires behavior.`);
             continue;
         }
+        if (entry.deliberateHunt && (entry.behavior.aggression !== 'hostile' || !entry.encounterTemplateId)) issues.push(`${entry.id} deliberate hostile hunt requires hostile behavior and an encounter template.`);
         if (!String(entry.behavior.aggression ?? '').trim()) issues.push(`${entry.id} behavior requires aggression.`);
         if (!Array.isArray(entry.behavior.senses)) issues.push(`${entry.id} behavior senses must be an array.`);
         if (!String(entry.behavior.socialMode ?? '').trim()) issues.push(`${entry.id} behavior requires socialMode.`);
@@ -651,8 +654,8 @@ function nonNegativeInteger(value) {
 }
 
 function family(id, name, tags) { return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, name, tags: Object.freeze([...tags]) }); }
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: b, encounterTemplateId }) {
-    return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, name, familyId, ecosystem, habitatTags: Object.freeze([...habitatTags]), behavior: b, encounterTemplateId });
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: b, encounterTemplateId, deliberateHunt = false }) {
+    return Object.freeze({ id, version: REGIONAL_ECOLOGY_VERSION, name, familyId, ecosystem, habitatTags: Object.freeze([...habitatTags]), behavior: b, encounterTemplateId, ...(deliberateHunt ? { deliberateHunt: true } : {}) });
 }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
     return Object.freeze({ aggression, senses: Object.freeze([...senses]), socialMode, linksWithFamilyIds: Object.freeze([...linksWithFamilyIds]) });

@@ -1,4 +1,8 @@
 export const LOOT_TABLES = Object.freeze({
+    coppergrassWindfangRecovery: lootTable('coppergrassWindfangRecovery','Windfang Recoveries',[
+        drop('item-coppergrass-windfang-pelt','Windfang Pelt','material',0.80,{tags:['material','hide','fur','beast','coppergrass'],valueCoin:24}),
+        drop('item-coppergrass-windfang-fang','Windfang Fang','material',0.52,{tags:['material','bone','fang','beast','coppergrass'],valueCoin:11}),
+    ]),
     elderwoodAmberwingRecovery: lootTable('elderwoodAmberwingRecovery', 'Amberwing Giant Bee Recoveries', [
         drop('item-elderwood-amberwing-chitin', 'Amberwing Chitin', 'material', 0.72, { tags:['material','chitin','insect','elderwood'], valueCoin:13, recoveryAction:'butcher' }),
         drop('item-elderwood-amberwing-venom-gland', 'Amberwing Venom Gland', 'material', 0.42, { tags:['material','venom','gland','insect','elderwood'], valueCoin:17, recoveryAction:'extract' }),

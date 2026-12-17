@@ -203,6 +203,11 @@ export function createSeedNpcs() {
 export function createSeedEnemies() {
     return [
         createEnemy({
+            id:'enemy-coppergrass-windfang',coinValue:0,speciesId:'species-coppergrass-windfang',name:'Coppergrass Windfang',family:'steppe-wolf',ecosystem:'beast',
+            zoneId:'coppergrass-steppe',level:14,expValue:260,lootTableId:'coppergrassWindfangRecovery',baseAttributes:{str:2,dex:2,agi:3},
+            aggro:{sight:false,sound:false,magic:false,lowHp:false},
+        }),
+        createEnemy({
             id:'enemy-elderwood-amberwing', coinValue:0, speciesId:'species-elderwood-amberwing', name:'Amberwing Giant Bee', family:'bee', ecosystem:'insect',
             zoneId:'west-elderwood', level:8, expValue:165, lootTableId:'elderwoodAmberwingRecovery', baseAttributes:{ dex:2, agi:3, vit:-1 },
             aggro:{ sight:false, sound:false, magic:false, lowHp:false },

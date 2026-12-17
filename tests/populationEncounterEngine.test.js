@@ -92,3 +92,26 @@ test('malformed optional population source metadata is rejected by active-battle
     const issues = validateCurrentGameStateStructure(state);
     assert.ok(issues.some((issue) => issue.includes('sourcePopulationConsumed must be boolean')));
 });
+
+test('Windfang is an explicitly named hostile hunt, not a forced road spawn or default hunt',()=>{
+    const state=createNewGameState({nationId:'brasshaven'});
+    const place=getPlace('coppergrass-steppe');
+    assert.equal(place.spawnRules.length,0);
+    assert.equal(setPositionAndDiscover(state,place.id,place.coordinateSystem.start).ok,true);
+    const options=listPopulationEncounterOptions(state);
+    const windfang=options.find(entry=>entry.speciesId==='species-coppergrass-windfang');
+    assert.equal(windfang.aggression,'hostile');
+    assert.equal(windfang.availableUnits,4);
+    assert.equal(startPopulationEncounter(state,'').ok,false);
+    assert.equal(state.activeBattle,null);
+    const result=startPopulationEncounter(state,'Coppergrass Windfang',{rng:()=>0});
+    assert.equal(result.ok,true,result.display?.text);
+    assert.equal(state.activeBattle.sourcePopulationId,windfang.populationId);
+    assert.equal(getPopulationAvailability(state,windfang.populationId).availableUnits,4);
+    const enemy=state.activeBattle.combatants.find(entry=>entry.type==='enemy');
+    enemy.resources.hp=1;
+    assert.match(performPlayerAttack(state),/Battle: victory/);
+    assert.equal(state.activeBattle.rewards.coin,0);
+    assert.equal(getPopulationAvailability(state,windfang.populationId).availableUnits,3);
+    assert.equal(state.activeBattle.rewards.resourceOpportunities[0].type,'body');
+});

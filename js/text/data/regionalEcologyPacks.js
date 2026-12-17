@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 42;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 43;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -154,11 +154,13 @@ export const COPPERGRASS_ECOLOGY_PACK = regionalPack({
     dependencies: ['pack-redstone-opening', 'pack-starfen-opening'],
     placeId: 'coppergrass-steppe', ownsPlace: true,
     speciesIds: [
+        'species-coppergrass-windfang',
         'species-coppergrass-dun-courser', 'species-coppergrass-slateback-wolf',
         'species-coppergrass-tallcrest-bustard', 'species-coppergrass-copperwing-locust',
         'species-coppergrass-stormglass-kite',
     ],
     populationIds: [
+        'population-coppergrass-windfang',
         'population-coppergrass-dun-coursers', 'population-coppergrass-slateback-wolves',
         'population-coppergrass-tallcrest-bustards', 'population-coppergrass-copperwing-locusts',
         'population-coppergrass-stormglass-kites',
@@ -168,6 +170,7 @@ export const COPPERGRASS_ECOLOGY_PACK = regionalPack({
         'source-coppergrass-crimson-madder-bed', 'source-coppergrass-windglass-gravel',
     ],
     itemIds: [
+        'item-coppergrass-windfang-pelt', 'item-coppergrass-windfang-fang',
         'item-coppergrass-groundpea', 'item-coppergrass-prairie-flax',
         'item-coppergrass-crimson-madder', 'item-coppergrass-windglass-agate',
     ],

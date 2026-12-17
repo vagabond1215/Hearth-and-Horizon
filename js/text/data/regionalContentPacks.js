@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 53;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 54;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -435,6 +435,8 @@ export const REGIONAL_INGREDIENT_LUXURY_PACK = createContentPack({
     },
     records: {
         items: [
+            { id:'item-coppergrass-windfang-leather', catalogRef:true },
+            { id:'item-coppergrass-field-tool-grip', catalogRef:true },
             { id: 'item-crownfields-rye-flour', catalogRef: true },
             { id: 'item-crownfields-rye-loaf', catalogRef: true },
             { id: 'item-crownfields-pea-meal', catalogRef: true },
@@ -467,6 +469,9 @@ export const REGIONAL_INGREDIENT_LUXURY_PACK = createContentPack({
             { id: 'item-regional-dyers-sample-book', catalogRef: true },
         ],
         recipes: [
+            { id:'process-coppergrass-windfang-leather', catalogRef:true },
+            { id:'craft-coppergrass-windfang-grip', catalogRef:true },
+            { id:'craft-coppergrass-fiber-grip', catalogRef:true },
             { id: 'process-crownfields-rye-flour', catalogRef: true },
             { id: 'cook-crownfields-rye-loaf', catalogRef: true },
             { id: 'process-crownfields-pea-meal', catalogRef: true },

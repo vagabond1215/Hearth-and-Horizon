@@ -14,9 +14,11 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 22;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 23;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-coppergrass-windfang-leather': productionItem({id:'item-coppergrass-windfang-leather',name:'Windfang Leather',kind:ITEM_KINDS.MATERIAL,tags:['leather','component','coppergrass'],valueCoin:35,sourceId:'process-coppergrass-windfang-leather',action:'process',sinks:['craftIngredient','trade']}),
+    'item-coppergrass-field-tool-grip': productionItem({id:'item-coppergrass-field-tool-grip',name:'Field Tool Grip',kind:ITEM_KINDS.MATERIAL,tags:['grip','component','coppergrass'],valueCoin:50,sourceId:'craft-coppergrass-windfang-grip',action:'craft',sinks:['trade']}),
     'item-redstone-stonewisp-powder': productionItem({ id:'item-redstone-stonewisp-powder',name:'Resonant Mineral Powder',kind:ITEM_KINDS.MATERIAL,tags:['powder','research','reagent','redstone'],valueCoin:45,sourceId:'process-redstone-stonewisp-powder',action:'process',sinks:['craftIngredient','trade'] }),
     'item-redstone-mineral-study-sample': productionItem({ id:'item-redstone-mineral-study-sample',name:'Mineral Study Sample',kind:ITEM_KINDS.MATERIAL,tags:['research','mineral','sample','redstone'],valueCoin:52,sourceId:'craft-redstone-resonant-study-sample',action:'craft',sinks:['trade'] }),
     'item-elderwood-amberwing-honey': productionItem({ id:'item-elderwood-amberwing-honey',name:'Inspected Amberwing Honey',kind:ITEM_KINDS.CONSUMABLE,tags:['food','honey','elderwood'],valueCoin:9,sourceId:'process-elderwood-amberwing-comb',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Inspected and separated honey; safe to eat in the game.'},sinks:['consume','trade'] }),
