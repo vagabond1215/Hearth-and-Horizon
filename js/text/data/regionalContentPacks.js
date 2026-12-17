@@ -1198,6 +1198,7 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
     metadata: { name: 'Starfen Marshcraft Pack', notes: 'Dense wetland production and community tranche connecting Starfen herbs, kelp, reed fiber, and recovered heron material to medicine, waterproof marshcraft, civic use, and regional field knowledge. Magic remains shared/universal.' },
     records: {
         items: [
+            { id: 'item-starfen-miregel-sealant', catalogRef: true },
             { id: 'item-starfen-reed-cord', catalogRef: true },
             { id: 'item-starfen-bluekelp-extract', catalogRef: true },
             { id: 'item-starfen-marsh-poultice', catalogRef: true },
@@ -1214,6 +1215,8 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             { id: 'schedule-mistmere-tavi-meren', catalogRef: true },
         ],
         recipes: [
+            { id: 'process-starfen-miregel-sealant', catalogRef: true },
+            { id: 'craft-starfen-miregel-wrap', catalogRef: true },
             { id: 'process-starfen-reed-cord', catalogRef: true },
             { id: 'process-starfen-bluekelp-extract', catalogRef: true },
             { id: 'craft-starfen-marsh-poultice', catalogRef: true },
