@@ -45,7 +45,9 @@ test('all authored encounter cash values are explicit or zero by default, never 
         'enemy-ashcap-scavenger': 9,
         'enemy-reedmask-acolyte': 9,
     };
-    assert.equal(seeds.length, 17);
+    assert.ok(seeds.length >= 17);
+    assert.equal(new Set(seeds.map(seed => seed.id)).size, seeds.length);
+    for (const id of Object.keys(expected)) assert.ok(seeds.some(seed => seed.id === id), id);
     for (const seed of seeds) assert.equal(seed.coinValue, expected[seed.id] ?? 0, seed.id);
     assert.equal(seeds.reduce((sum, seed) => sum + seed.coinValue, 0), 42);
     assert.equal(createEnemy({ level: 60, family: 'goblin', ecosystem: 'raider' }).coinValue, 0);
