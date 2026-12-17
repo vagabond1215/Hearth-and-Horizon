@@ -14,9 +14,11 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 20;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 21;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-elderwood-amberwing-honey': productionItem({ id:'item-elderwood-amberwing-honey',name:'Inspected Amberwing Honey',kind:ITEM_KINDS.CONSUMABLE,tags:['food','honey','elderwood'],valueCoin:9,sourceId:'process-elderwood-amberwing-comb',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Inspected and separated honey; safe to eat in the game.'},sinks:['consume','trade'] }),
+    'item-elderwood-amberwing-wax': productionItem({ id:'item-elderwood-amberwing-wax',name:'Amberwing Beeswax',kind:ITEM_KINDS.MATERIAL,tags:['wax','sealant','component','elderwood'],valueCoin:8,sourceId:'process-elderwood-amberwing-comb',action:'process',sinks:['processInput','trade'] }),
     'item-elderwood-amberwing-laminate': productionItem({ id:'item-elderwood-amberwing-laminate', name:"Tool Laminate", kind:ITEM_KINDS.MATERIAL, tags:["material","laminate","component","elderwood"], valueCoin:48, sourceId:'process-elderwood-amberwing-laminate', action:'process', sinks:["craftIngredient","trade"] }),
     'item-elderwood-amberwing-sheath': productionItem({ id:'item-elderwood-amberwing-sheath', name:"Laminated Tool Sheath", kind:ITEM_KINDS.MATERIAL, tags:["material","tool-sheath","elderwood"], valueCoin:96, sourceId:'craft-elderwood-amberwing-sheath', action:'craft', sinks:["trade"] }),
     'item-elderwood-amberwing-reagent': productionItem({ id:'item-elderwood-amberwing-reagent', name:"Amberwing Research Sample", kind:ITEM_KINDS.MATERIAL, tags:["material","research","reagent","elderwood"], valueCoin:48, sourceId:'process-elderwood-amberwing-reagent', action:'process', sinks:["trade"] }),

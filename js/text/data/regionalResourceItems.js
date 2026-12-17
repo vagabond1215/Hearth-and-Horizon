@@ -1,9 +1,15 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 6;
+export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 7;
 
 const DEFINITIONS = Object.freeze({
+    'item-elderwood-amberwing-comb': resource({
+        id:'item-elderwood-amberwing-comb', name:'Amberwing Surplus Comb', tags:['hive','comb','animal-product','elderwood'], valueCoin:14,
+        sourceId:'source-west-elderwood-amberwing-surplus-comb', placeId:'west-elderwood', action:'gather', sourceType:'hive',
+        consumption:{mode:'processRequired',hazard:'none',preparation:['process'],notes:'Unsorted detached comb; separate and inspect it before food use.'},
+        sinks:['processInput','trade'],
+    }),
     'item-elderwood-amber-resin': resource({
         id: 'item-elderwood-amber-resin', name: 'Amber Resin', tags: ['flora', 'resin', 'binder', 'woodworking'], valueCoin: 11,
         sourceId: 'source-west-elderwood-amber-resin-grove', placeId: 'west-elderwood', action: 'forage',
@@ -200,7 +206,7 @@ export function listRegionalResourceItems() {
     return Object.values(DEFINITIONS).map((entry) => normalizeItem(entry));
 }
 
-function resource({ id, name, tags, valueCoin, sourceId, placeId, action, consumption = null, sinks }) {
+function resource({ id, name, tags, valueCoin, sourceId, placeId, action, sourceType = null, consumption = null, sinks }) {
     return Object.freeze({
         id,
         name,
@@ -211,7 +217,7 @@ function resource({ id, name, tags, valueCoin, sourceId, placeId, action, consum
         tags: Object.freeze([...tags]),
         consumption,
         provenance: Object.freeze([Object.freeze({
-            type: action === 'mine' || tags.includes('mineral') ? 'mineral' : action === 'fish' ? 'fishing' : 'flora',
+            type: sourceType ?? (action === 'mine' || tags.includes('mineral') ? 'mineral' : action === 'fish' ? 'fishing' : 'flora'),
             sourceId,
             placeId,
             action,

@@ -6,6 +6,7 @@ export const PROVENANCE_SOURCE_TYPES = Object.freeze([
     'flora',
     'mineral',
     'fishing',
+    'hive',
     'salvage',
     'crafting',
     'commerce',

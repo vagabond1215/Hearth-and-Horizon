@@ -9,11 +9,11 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    23
-Data:          96
+Data:          97
 Benchmark:     3
 ```
 
-2026-12-17: inspected baseline e720df694f4c37fa690940be208b251336be4f54; runtime checkpoint 588937a0a372bf26d367c6a6aa3047b2280c3e32. Product/package 0.1.4-prealpha; Account Save 5, Game State 23, Data 96, Benchmark 3. No schema change or maturity promotion. No open PRs at startup. This documentation/test successor is not the runtime evidence SHA.
+2026-12-17: inspected baseline e720df694f4c37fa690940be208b251336be4f54; runtime checkpoint 588937a0a372bf26d367c6a6aa3047b2280c3e32. Product/package 0.1.4-prealpha; Account Save 5, Game State 23, Data 97, Benchmark 3. No persisted shape change or maturity promotion. No open PRs at startup. This documentation/test successor is not the runtime evidence SHA.
 
 ## Current assignment — ACTIVE
 

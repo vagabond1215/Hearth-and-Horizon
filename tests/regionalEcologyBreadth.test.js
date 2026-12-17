@@ -28,6 +28,7 @@ import { startTravel } from '../js/text/systems/travelEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
+import { getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
 
 function add(state, item, quantity = 1) {
     const result = addItemToContainer(state.player.inventoryState, 'inventory', { ...item, quantity });
@@ -173,4 +174,40 @@ test('higher-tier Redstone iron source and process use persistent proficiency ra
     reconcileGatheringWork(state);
     const process = startProductionWork(state, 'process-redstone-iron-bloom', { stationTags: ['forge'] });
     assert.equal(process.ok, true);
+});
+
+test('Amberwing detached surplus comb uses a single renewable hive pool, timed gathering and explicit provenance', () => {
+    const state = createNewGameState();
+    const sourceId = 'source-west-elderwood-amberwing-surplus-comb';
+    const source = getCanonicalGatheringSource(sourceId);
+    assert.equal(source.type, 'hive');
+    assert.equal(source.capacity, 3);
+    assert.equal(startGatheringWork(state, sourceId).ok, false, 'no remote gathering');
+    state.currentPlaceId = 'west-elderwood';
+    assert.equal(getGatheringSourceAvailability(state, sourceId).availableUnits, 3);
+    const started = startGatheringWork(state, sourceId, {quantity:3});
+    assert.equal(started.ok, true);
+    advanceWorldTime(state, started.data.task.durationSeconds);
+    const [resolved] = reconcileGatheringWork(state);
+    assert.equal(resolved.ok, true);
+    assert.deepEqual(reconcileGatheringWork(state), []);
+    assert.equal(getGatheringSourceAvailability(state, sourceId).availableUnits, 0);
+    assert.equal(startGatheringWork(state, sourceId).ok, false);
+    const comb = state.player.inventory.find(item => item.id === source.outputItemId);
+    assert.equal(comb.quantity, 3);
+    assert.equal(comb.provenance[0].type, 'hive');
+    assert.equal(comb.provenance[0].sourceId, sourceId);
+    assert.equal(comb.provenance[0].placeId, 'west-elderwood');
+    assert.equal(comb.provenance[0].action, 'gather');
+    assert.ok(!state.player.inventory.some(item => /amberwing-(honey|wax)$/.test(item.id)));
+    advanceWorldTime(state, 14399);
+    assert.equal(getGatheringSourceAvailability(state, sourceId).availableUnits, 0);
+    advanceWorldTime(state, 1);
+    assert.equal(getGatheringSourceAvailability(state, sourceId).availableUnits, 1);
+    const separation = getProductionDefinition('process-elderwood-amberwing-comb');
+    assert.deepEqual(separation.inputs, [{itemId:source.outputItemId,quantity:1}]);
+    assert.deepEqual(separation.outputs.map(output=>output.itemId), ['item-elderwood-amberwing-honey','item-elderwood-amberwing-wax']);
+    const wax = getProductionDefinition('process-elderwood-wax-sealant');
+    assert.ok(wax.inputs.some(input=>input.itemId==='item-elderwood-amberwing-wax'));
+    assert.deepEqual(wax.outputs, getProductionDefinition('process-elderwood-resin-pitch').outputs);
 });

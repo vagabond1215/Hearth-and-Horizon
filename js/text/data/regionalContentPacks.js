@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 51;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 52;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -326,6 +326,8 @@ export const ELDERWOOD_HUNT_TIMBER_PACK = createContentPack({
     metadata: { name: 'Elderwood Hunt-Timber Pack', notes: 'Dense Elderwood hunt, forestry, tanning, road-repair, and field-technique tranche connecting Barkboar recovery and forest gathering to useful gear, civic work, and persistent relationships.' },
     records: {
         items: [
+            { id:'item-elderwood-amberwing-honey', catalogRef:true },
+            { id:'item-elderwood-amberwing-wax', catalogRef:true },
             { id:'item-elderwood-amberwing-laminate', catalogRef:true },
             { id:'item-elderwood-amberwing-sheath', catalogRef:true },
             { id:'item-elderwood-amberwing-reagent', catalogRef:true },
@@ -345,6 +347,8 @@ export const ELDERWOOD_HUNT_TIMBER_PACK = createContentPack({
         ],
         npcSchedules: [{ id: 'schedule-thornwall-oren-vale', catalogRef: true }],
         recipes: [
+            { id:'process-elderwood-amberwing-comb', catalogRef:true },
+            { id:'process-elderwood-wax-sealant', catalogRef:true },
             { id:'process-elderwood-amberwing-laminate', catalogRef:true },
             { id:'process-elderwood-fiber-laminate', catalogRef:true },
             { id:'craft-elderwood-amberwing-sheath', catalogRef:true },

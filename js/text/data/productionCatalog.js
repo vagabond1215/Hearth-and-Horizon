@@ -21,10 +21,12 @@ import { getStarfenDeltaProcessDefinition, listStarfenDeltaProcessDefinitions } 
 
 import { validateTradeWorkshopCatalog } from './tradeWorkshopCatalog.js';
 
-export const PRODUCTION_CATALOG_VERSION = 24;
+export const PRODUCTION_CATALOG_VERSION = 25;
 export const PRODUCTION_KINDS = Object.freeze(['processing', 'crafting', 'cooking', 'salvage']);
 
 const PRODUCTION_DEFINITIONS = Object.freeze({
+    'process-elderwood-amberwing-comb': processDefinition({ id:'process-elderwood-amberwing-comb', name:'Separate and Inspect Amberwing Comb', kind:'processing', durationSeconds:180, proficiencyId:'crafting', proficiencyGain:2, requiredStationTags:['workshop'], inputs:[{itemId:'item-elderwood-amberwing-comb',quantity:1}], outputs:[{itemId:'item-elderwood-amberwing-honey',quantity:1},{itemId:'item-elderwood-amberwing-wax',quantity:1}] }),
+    'process-elderwood-wax-sealant': processDefinition({ id:'process-elderwood-wax-sealant', name:'Prepare Wax-Bound Resin Pitch', kind:'processing', durationSeconds:180, proficiencyId:'crafting', proficiencyGain:2, requiredStationTags:['woodshop'], inputs:[{itemId:'item-elderwood-amberwing-wax',quantity:1},{itemId:'item-elderwood-amber-resin',quantity:1}], outputs:[{itemId:'item-elderwood-resin-pitch',quantity:1}] }),
     'process-elderwood-amberwing-laminate': processDefinition({ id:'process-elderwood-amberwing-laminate', name:"Bind Amberwing Laminate", kind:'processing', durationSeconds:240, proficiencyId:'crafting', minProficiency:2, proficiencyGain:2, requiredStationTags:['workshop'], inputs:[{"itemId":"item-elderwood-amberwing-chitin","quantity":2},{"itemId":"item-crownfields-flax-thread","quantity":1}], outputs:[{itemId:'item-elderwood-amberwing-laminate',quantity:1}] }),
     'process-elderwood-fiber-laminate': processDefinition({ id:'process-elderwood-fiber-laminate', name:"Bind Plant-Fiber Laminate", kind:'processing', durationSeconds:240, proficiencyId:'crafting', minProficiency:2, proficiencyGain:2, requiredStationTags:['workshop'], inputs:[{"itemId":"item-crownfields-flax-thread","quantity":2},{"itemId":"item-elderwood-amber-resin","quantity":1}], outputs:[{itemId:'item-elderwood-amberwing-laminate',quantity:1}] }),
     'craft-elderwood-amberwing-sheath': processDefinition({ id:'craft-elderwood-amberwing-sheath', name:"Fit Laminated Tool Sheath", kind:'crafting', durationSeconds:240, proficiencyId:'crafting', minProficiency:2, proficiencyGain:2, requiredStationTags:['workshop'], inputs:[{"itemId":"item-elderwood-amberwing-laminate","quantity":1},{"itemId":"item-elderwood-tanned-hide","quantity":1}], outputs:[{itemId:'item-elderwood-amberwing-sheath',quantity:1}] }),

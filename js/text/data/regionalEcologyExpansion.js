@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 7;
+export const REGIONAL_ECOLOGY_VERSION = 8;
 
 const FAMILIES = Object.freeze({
     'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
@@ -359,6 +359,11 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-west-elderwood-amberwing-surplus-comb': source({
+        id:'source-west-elderwood-amberwing-surplus-comb', name:'Amberwing Surplus Comb', type:'hive', placeId:'west-elderwood',
+        biomeTags:['woodland-edge','detached-surplus-comb'], action:'gather', outputItemId:'item-elderwood-amberwing-comb', capacity:3,
+        regeneration:regeneration(1,14400), requiredToolTags:[], proficiencyId:'gathering',
+    }),
     'source-west-elderwood-amber-resin-grove': source({
         id: 'source-west-elderwood-amber-resin-grove', name: 'Amber Resin Grove', type: 'flora', placeId: 'west-elderwood',
         biomeTags: ['old-growth', 'resinous-bark'], action: 'forage', outputItemId: 'item-elderwood-amber-resin', capacity: 5,
@@ -594,7 +599,7 @@ export function validateRegionalEcologyExpansion() {
         if (!RESOURCE_RECOVERY_ACTIONS.includes(entry.action)) issues.push(`${entry.id} references unknown action ${entry.action}.`);
         const item = getCanonicalResourceItem(entry.outputItemId);
         if (!item) issues.push(`${entry.id} references unknown output ${entry.outputItemId}.`);
-        else if (!item.provenance.some((p) => p.sourceId === entry.id && p.placeId === entry.placeId && p.action === entry.action)) issues.push(`${entry.id} output provenance does not match source.`);
+        else if (!item.provenance.some((p) => p.sourceId === entry.id && p.placeId === entry.placeId && p.action === entry.action && (entry.type !== 'hive' || p.type === 'hive'))) issues.push(`${entry.id} output provenance does not match source.`);
         if (!positive(entry.capacity) || !positive(entry.regeneration?.units) || !positive(entry.regeneration?.everySeconds)) issues.push(`${entry.id} has invalid capacity/regeneration.`);
         if (!Array.isArray(entry.requiredToolTags)) issues.push(`${entry.id} requiredToolTags must be an array.`);
         if (!String(entry.proficiencyId ?? '').trim()) issues.push(`${entry.id} requires proficiencyId.`);
