@@ -6,6 +6,7 @@ import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 export const REGIONAL_ECOLOGY_VERSION = 5;
 
 const FAMILIES = Object.freeze({
+    'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
     'family-barkboar': family('family-barkboar', 'Barkboar', ['beast', 'omnivore', 'forest']),
     'family-lantern-moth': family('family-lantern-moth', 'Lantern Moth', ['insect', 'nocturnal', 'forest']),
     'family-ridge-ibex': family('family-ridge-ibex', 'Ridge Ibex', ['beast', 'herbivore', 'upland']),
@@ -43,6 +44,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-starfen-miregel': species({ id:'species-starfen-miregel',name:'Miregel Ooze',familyId:'family-miregel',ecosystem:'amorphous',habitatTags:['reed-margin','mud-pool'],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-starfen-miregel' }),
     'species-elderwood-barkboar': species({
         id: 'species-elderwood-barkboar', name: 'Elderwood Barkboar', familyId: 'family-barkboar', ecosystem: 'beast',
         habitatTags: ['temperate-woodland', 'root-thicket'], behavior: behavior('territorial', ['sight', 'sound'], 'sounder', []),
@@ -189,6 +191,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-west-starfen-miregels': population({ id:'population-west-starfen-miregels',speciesId:'species-starfen-miregel',placeId:'west-starfen',biomeTags:['reed-margin','mud-pool'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800) }),
     'population-west-elderwood-barkboars': population({
         id: 'population-west-elderwood-barkboars', speciesId: 'species-elderwood-barkboar', placeId: 'west-elderwood',
         biomeTags: ['temperate-woodland', 'root-thicket'], capacity: 5, density: 'moderate', rarity: 'common', respawn: regeneration(1, 2400),
