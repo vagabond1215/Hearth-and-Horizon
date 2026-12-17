@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 38;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 39;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -166,15 +166,17 @@ export const COPPERGRASS_ECOLOGY_PACK = regionalPack({
 
 export const CROWNFIELDS_ECOLOGY_PACK = regionalPack({
     id: 'pack-crownfields-agricultural-ecology', regionId: 'crownfields', steward: 'thornwall-south-farms',
-    dependencies: ['pack-elderwood-opening', 'pack-elderwood-ecology-breadth'],
+    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-elderwood-ecology-breadth'],
     placeId: 'crownfields', ownsPlace: true,
     ownedFamilyIds: ['family-cattle', 'family-sheep', 'family-chicken', 'family-field-rat'],
     speciesIds: [
+        'species-crownfields-burrowmaw',
         'species-crownfields-cattle', 'species-crownfields-whitefleece-sheep',
         'species-crownfields-redcomb-hen', 'species-crownfields-hedgerow-rat',
         'species-crownfields-orchard-bee',
     ],
     populationIds: [
+        'population-crownfields-burrowmaw',
         'population-crownfields-cattle', 'population-crownfields-whitefleece-sheep',
         'population-crownfields-redcomb-hens', 'population-crownfields-hedgerow-rats',
         'population-crownfields-orchard-bees',
@@ -185,6 +187,7 @@ export const CROWNFIELDS_ECOLOGY_PACK = regionalPack({
         'source-crownfields-hay-meadow', 'source-crownfields-woad-bed',
     ],
     itemIds: [
+        'item-crownfields-burrowmaw-cuticle', 'item-crownfields-burrowmaw-soil-gel',
         'item-crownfields-crown-rye', 'item-crownfields-field-pea',
         'item-crownfields-flax-straw', 'item-crownfields-cider-apple',
         'item-crownfields-meadow-hay', 'item-crownfields-dyers-woad',
@@ -193,13 +196,16 @@ export const CROWNFIELDS_ECOLOGY_PACK = regionalPack({
 
 export const SLATEWATER_ECOLOGY_PACK = regionalPack({
     id: 'pack-slatewater-foothills-ecology', regionId: 'slatewater-foothills', steward: 'crown-forge-road',
-    dependencies: ['pack-elderwood-opening', 'pack-redstone-opening'],
+    dependencies: ['pack-elderwood-opening', 'pack-redstone-opening', 'pack-redstone-ecology-breadth'],
     placeId: 'slatewater-foothills', ownsPlace: true,
+    ownedFamilyIds: ['family-bear','family-lynx','family-grouse','family-mountain-eagle'],
     speciesIds: [
+        'species-slatewater-ridge-crawler',
         'species-slatewater-greyback-bear', 'species-slatewater-scree-lynx',
         'species-slatewater-russet-grouse', 'species-slatewater-ridge-eagle',
     ],
     populationIds: [
+        'population-slatewater-ridge-crawler',
         'population-slatewater-greyback-bears', 'population-slatewater-scree-lynxes',
         'population-slatewater-russet-grouse', 'population-slatewater-ridge-eagles',
     ],
@@ -209,6 +215,7 @@ export const SLATEWATER_ECOLOGY_PACK = regionalPack({
         'source-slatewater-silver-lichen-face', 'source-slatewater-blue-slate-shelf',
     ],
     itemIds: [
+        'item-slatewater-ridge-crawler-carapace', 'item-slatewater-ridge-crawler-abrasive-plate',
         'item-slatewater-serviceberry', 'item-slatewater-pitch-pine-resin',
         'item-slatewater-white-clay', 'item-slatewater-mountain-thyme',
         'item-slatewater-silver-lichen', 'item-slatewater-blue-slate',

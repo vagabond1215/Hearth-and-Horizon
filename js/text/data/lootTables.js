@@ -1,4 +1,12 @@
 export const LOOT_TABLES = Object.freeze({
+    crownfieldsBurrowmawRecovery: lootTable('crownfieldsBurrowmawRecovery', 'Hedgebank Burrowmaw Recoveries', [
+        drop('item-crownfields-burrowmaw-cuticle', "Burrowmaw Cuticle", 'material', 0.78, { tags:["material","cuticle","vermiform","crownfields"], valueCoin:6 }),
+        drop('item-crownfields-burrowmaw-soil-gel', "Burrowmaw Soil Gel", 'material', 0.5, { tags:["material","gel","vermiform","crownfields"], valueCoin:5 }),
+    ]),
+    slatewaterRidgeCrawlerRecovery: lootTable('slatewaterRidgeCrawlerRecovery', 'Slateback Ridge Crawler Recoveries', [
+        drop('item-slatewater-ridge-crawler-carapace', "Slateback Carapace", 'material', 0.78, { tags:["material","carapace","chitin","slatewater"], valueCoin:15 }),
+        drop('item-slatewater-ridge-crawler-abrasive-plate', "Slateback Abrasive Plate", 'material', 0.5, { tags:["material","abrasive","carapace","slatewater"], valueCoin:9 }),
+    ]),
     starterBeast: lootTable('starterBeast', 'Starter Beast Drops', [
         drop('wild-rabbit-hide', 'Wild Rabbit Hide', 'material', 0.65, { tags: ['material', 'hide', 'beast'], valueCoin: 8 }),
     ]),

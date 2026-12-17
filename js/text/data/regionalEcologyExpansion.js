@@ -1,9 +1,9 @@
-import { ECOLOGY_CONDITION_TYPES, ECOLOGY_DENSITIES, ECOLOGY_RARITIES, ECOLOGY_SOURCE_TYPES } from './ecologyCatalog.js';
+import { getEcologyFamily, ECOLOGY_CONDITION_TYPES, ECOLOGY_DENSITIES, ECOLOGY_RARITIES, ECOLOGY_SOURCE_TYPES } from './ecologyCatalog.js';
 import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 5;
+export const REGIONAL_ECOLOGY_VERSION = 6;
 
 const FAMILIES = Object.freeze({
     'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
@@ -44,6 +44,8 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-crownfields-burrowmaw': species({ id:'species-crownfields-burrowmaw', name:"Hedgebank Burrowmaw", familyId:'family-burrower', ecosystem:'vermiform', habitatTags:['hedgebank','field-margin'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-crownfields-burrowmaw' }),
+    'species-slatewater-ridge-crawler': species({ id:'species-slatewater-ridge-crawler', name:"Slateback Ridge Crawler", familyId:'family-glass-shell', ecosystem:'arthropod', habitatTags:['rocky-slope','scree'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-slatewater-ridge-crawler' }),
     'species-starfen-miregel': species({ id:'species-starfen-miregel',name:'Miregel Ooze',familyId:'family-miregel',ecosystem:'amorphous',habitatTags:['reed-margin','mud-pool'],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-starfen-miregel' }),
     'species-elderwood-barkboar': species({
         id: 'species-elderwood-barkboar', name: 'Elderwood Barkboar', familyId: 'family-barkboar', ecosystem: 'beast',
@@ -191,6 +193,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-crownfields-burrowmaw': population({ id:'population-crownfields-burrowmaw', speciesId:'species-crownfields-burrowmaw', placeId:'crownfields', biomeTags:['hedgebank','field-margin'], capacity:5, density:'moderate', rarity:'common', respawn:regeneration(2,3600) }),
+    'population-slatewater-ridge-crawler': population({ id:'population-slatewater-ridge-crawler', speciesId:'species-slatewater-ridge-crawler', placeId:'slatewater-foothills', biomeTags:['rocky-slope','scree'], capacity:4, density:'low', rarity:'uncommon', respawn:regeneration(1,7200) }),
     'population-west-starfen-miregels': population({ id:'population-west-starfen-miregels',speciesId:'species-starfen-miregel',placeId:'west-starfen',biomeTags:['reed-margin','mud-pool'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800) }),
     'population-west-elderwood-barkboars': population({
         id: 'population-west-elderwood-barkboars', speciesId: 'species-elderwood-barkboar', placeId: 'west-elderwood',
@@ -551,7 +555,7 @@ export function validateRegionalEcologyExpansion() {
 
     for (const entry of listRegionalSpecies()) {
         if (!validStableId(entry.id)) issues.push(`species ${entry.id} has invalid id.`);
-        if (!familyIds.has(entry.familyId)) issues.push(`${entry.id} references unknown regional family ${entry.familyId}.`);
+        if (!familyIds.has(entry.familyId) && !getEcologyFamily(entry.familyId)) issues.push(`${entry.id} references unknown regional family ${entry.familyId}.`);
         if (!String(entry.name ?? '').trim()) issues.push(`${entry.id} requires a name.`);
         if (!String(entry.ecosystem ?? '').trim()) issues.push(`${entry.id} requires an ecosystem.`);
         if (!Array.isArray(entry.habitatTags) || entry.habitatTags.length === 0) issues.push(`${entry.id} requires habitat tags.`);

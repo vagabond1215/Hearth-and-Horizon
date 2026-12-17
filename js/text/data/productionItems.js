@@ -14,9 +14,13 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 18;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 19;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-crownfields-burrowmaw-pad': productionItem({ id:'item-crownfields-burrowmaw-pad', name:"Bound Packing Pad", kind:ITEM_KINDS.MATERIAL, tags:["material","packing","component","crownfields"], valueCoin:13, sourceId:'process-crownfields-burrowmaw-pad', action:'process', sinks:["craftIngredient","trade"] }),
+    'item-crownfields-packing-insert': productionItem({ id:'item-crownfields-packing-insert', name:"Protective Packing Insert", kind:ITEM_KINDS.MATERIAL, tags:["material","packing","component","crownfields"], valueCoin:55, sourceId:'craft-crownfields-packing-insert', action:'craft', sinks:["trade"] }),
+    'item-slatewater-crawler-plate': productionItem({ id:'item-slatewater-crawler-plate', name:"Reinforcing Plate", kind:ITEM_KINDS.MATERIAL, tags:["material","reinforcement","component","slatewater"], valueCoin:27, sourceId:'process-slatewater-crawler-plate', action:'process', sinks:["craftIngredient","trade"] }),
+    'item-slatewater-tool-case': productionItem({ id:'item-slatewater-tool-case', name:"Reinforced Tool Case", kind:ITEM_KINDS.MATERIAL, tags:["material","tool-case","slatewater"], valueCoin:76, sourceId:'craft-slatewater-tool-case', action:'craft', sinks:["trade"] }),
     'item-starfen-miregel-sealant': productionItem({id:'item-starfen-miregel-sealant',name:'Miregel Sealant',kind:ITEM_KINDS.MATERIAL,tags:['gel','sealant','waterproof','starfen'],valueCoin:20,sourceId:'process-starfen-miregel-sealant',action:'process',sinks:['craftIngredient','trade']}),
     'item-redstone-copper-ingot': productionItem({ id: 'item-redstone-copper-ingot', name: 'Redstone Copper Ingot', kind: ITEM_KINDS.MATERIAL, tags: ['metal', 'copper', 'component', 'crafted'], valueCoin: getCommodityTradeQuote('item-redstone-copper-ingot').npcSaleCoin, sourceId: 'process-redstone-copper-ingot', action: 'process', sinks: ['craftIngredient', 'processInput', 'construction', 'trade'] }),
     'item-copper-trail-clasp': productionItem({ id: 'item-copper-trail-clasp', name: 'Copper Trail Clasp', kind: ITEM_KINDS.EQUIPMENT, tags: ['accessory', 'travel', 'crafted', 'metal'], valueCoin: getCommodityTradeQuote('item-copper-trail-clasp').npcSaleCoin, sourceId: 'craft-copper-trail-clasp', action: 'craft', sinks: ['equipment', 'construction', 'salvage', 'trade'], equipmentSlot: 'waist', allowedSlots: ['waist'], modifiers: { derived: { defense: 1 } } }),

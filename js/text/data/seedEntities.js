@@ -203,6 +203,16 @@ export function createSeedNpcs() {
 export function createSeedEnemies() {
     return [
         createEnemy({
+            id:'enemy-crownfields-burrowmaw', coinValue:0, speciesId:'species-crownfields-burrowmaw', name:"Hedgebank Burrowmaw", family:'burrower', ecosystem:'vermiform',
+            zoneId:'crownfields', level:4, expValue:75, lootTableId:'crownfieldsBurrowmawRecovery', baseAttributes:{ str: 1, vit: 1, agi: -1 },
+            aggro:{ sight:false, sound:false, magic:false, lowHp:false },
+        }),
+        createEnemy({
+            id:'enemy-slatewater-ridge-crawler', coinValue:0, speciesId:'species-slatewater-ridge-crawler', name:"Slateback Ridge Crawler", family:'glass-shell', ecosystem:'arthropod',
+            zoneId:'slatewater-foothills', level:9, expValue:175, lootTableId:'slatewaterRidgeCrawlerRecovery', baseAttributes:{ vit: 4, str: 1, agi: -2 },
+            aggro:{ sight:false, sound:false, magic:false, lowHp:false },
+        }),
+        createEnemy({
             id: 'enemy-training-dummy', name: 'Training Dummy', family: 'construct', level: 1, expValue: 0,
             baseAttributes: { vit: 2, agi: -3 },
         }),

@@ -1,8 +1,12 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 3;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 4;
 
 const DEFINITIONS = Object.freeze({
+    'item-crownfields-burrowmaw-cuticle': hunted({ id:'item-crownfields-burrowmaw-cuticle', name:"Burrowmaw Cuticle", tags:["material","cuticle","vermiform","crownfields"], valueCoin:6, sourceId:'enemy-crownfields-burrowmaw', placeId:'crownfields', action:'extract', sinks:['processInput','trade'] }),
+    'item-crownfields-burrowmaw-soil-gel': hunted({ id:'item-crownfields-burrowmaw-soil-gel', name:"Burrowmaw Soil Gel", tags:["material","gel","vermiform","crownfields"], valueCoin:5, sourceId:'enemy-crownfields-burrowmaw', placeId:'crownfields', action:'extract', sinks:['processInput','trade'] }),
+    'item-slatewater-ridge-crawler-carapace': hunted({ id:'item-slatewater-ridge-crawler-carapace', name:"Slateback Carapace", tags:["material","carapace","chitin","slatewater"], valueCoin:15, sourceId:'enemy-slatewater-ridge-crawler', placeId:'slatewater-foothills', action:'butcher', sinks:['processInput','trade'] }),
+    'item-slatewater-ridge-crawler-abrasive-plate': hunted({ id:'item-slatewater-ridge-crawler-abrasive-plate', name:"Slateback Abrasive Plate", tags:["material","abrasive","carapace","slatewater"], valueCoin:9, sourceId:'enemy-slatewater-ridge-crawler', placeId:'slatewater-foothills', action:'butcher', sinks:['processInput','trade'] }),
     'item-starfen-miregel-gel': hunted({ id:'item-starfen-miregel-gel',name:'Miregel Binding Gel',tags:['material','gel','amorphous','starfen'],valueCoin:9,sourceId:'enemy-starfen-miregel',placeId:'west-starfen',action:'extract',sinks:['processInput','trade'] }),
     'item-starfen-miregel-membrane': hunted({ id:'item-starfen-miregel-membrane',name:'Miregel Membrane',tags:['material','membrane','amorphous','starfen'],valueCoin:10,sourceId:'enemy-starfen-miregel',placeId:'west-starfen',action:'extract',sinks:['processInput','trade'] }),
     'wild-rabbit-hide': hunted({

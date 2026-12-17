@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 49;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 50;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -372,9 +372,11 @@ export const ELDERWOOD_HUNT_TIMBER_PACK = createContentPack({
 export const CROWNFIELDS_GRANGE_PACK = createContentPack({
     id: 'pack-crownfields-grange', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
     ownership: { scope: 'region', regionIds: ['crownfields'], steward: 'thornwall-south-farms' },
-    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-crownfields-agricultural-ecology'],
+    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-elderwood-hunt-timber', 'pack-crownfields-agricultural-ecology'],
     metadata: { name: 'Crownfields Grange Pack', notes: 'Agricultural service hamlet connecting managed field production to Thornwall through a produce market, growers guild, wagon transport, safe recovery, and animal-care logistics.' },
     records: {
+        items: [{ id:'item-crownfields-burrowmaw-pad', catalogRef:true }, { id:'item-crownfields-packing-insert', catalogRef:true }],
+        recipes: [{ id:'process-crownfields-burrowmaw-pad', catalogRef:true }, { id:'process-crownfields-flax-packing-pad', catalogRef:true }, { id:'craft-crownfields-packing-insert', catalogRef:true }],
         places: [{ id: 'crownfields-grange', catalogRef: true }],
         routes: [{ id: 'route-thornwall-crownfields-road', catalogRef: true }],
         transportServices: [{ id: 'service-crownfields-produce-wagon', catalogRef: true }],
@@ -491,9 +493,11 @@ export const REGIONAL_INGREDIENT_LUXURY_PACK = createContentPack({
 export const SLATEWATER_WAYLODGE_PACK = createContentPack({
     id: 'pack-slatewater-waylodge', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
     ownership: { scope: 'region', regionIds: ['slatewater-foothills'], steward: 'slatewater-field-guild' },
-    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-redstone-opening', 'pack-slatewater-foothills-ecology'],
+    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-elderwood-hunt-timber', 'pack-redstone-opening', 'pack-slatewater-foothills-ecology'],
     metadata: { name: 'Slatewater Waylodge & Road Scout Pack', notes: 'Neutral Crown-Forge road lodge connecting foothill fieldwork to safe recovery, trade, guild information, stabling, caravan service, a chained road-scout trust arc, and earned companion recruitment.' },
     records: {
+        items: [{ id:'item-slatewater-crawler-plate', catalogRef:true }, { id:'item-slatewater-tool-case', catalogRef:true }],
+        recipes: [{ id:'process-slatewater-crawler-plate', catalogRef:true }, { id:'process-slatewater-mineral-plate', catalogRef:true }, { id:'craft-slatewater-tool-case', catalogRef:true }],
         places: [{ id: 'slatewater-waylodge', catalogRef: true }],
         transportServices: [{ id: 'service-slatewater-foothill-caravan', catalogRef: true }],
         npcs: [
