@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 2;
+export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
     'family-threadfin-cavefish': family('family-threadfin-cavefish', 'Threadfin Cavefish', ['fish', 'subterranean', 'freshwater']),
@@ -75,7 +75,7 @@ const SOURCES = Object.freeze({
     }),
     'source-lower-deepvein-blind-crab-trap-bed': source({
         id: 'source-lower-deepvein-blind-crab-trap-bed', name: 'Sump Crab Trap Bed', type: 'fishing', placeId: 'lower-deepvein-echoing-shelf',
-        biomeTags: ['black-water-pool', 'stone-margin'], action: 'trap', outputItemId: 'item-lower-deepvein-blind-sump-crab', capacity: 7,
+        biomeTags: ['black-water-pool', 'stone-margin'], action: 'trap', outputItemId: 'item-lower-deepvein-blind-sump-crab', populationId:'population-lower-deepvein-blind-sump-crabs', capacity: 7,
         regeneration: regeneration(2, 3600), requiredToolTags: ['fishing'], proficiencyId: 'fishing', minProficiency: 1,
     }),
     'source-lower-deepvein-glowmoss-wall': source({
@@ -149,7 +149,7 @@ function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] 
 function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) }); }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) { return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] }); }
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) { return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] }); }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }
 function regeneration(amount, everySeconds) { return deepFreeze({ amount, everySeconds }); }
 function validateConditions(conditions = [], id, issues) { for (const condition of conditions ?? []) { if (!ECOLOGY_CONDITION_TYPES.includes(condition?.type)) issues.push(`${id} has unknown condition type ${condition?.type}.`); if (condition?.type === 'timeWindow' && (!Number.isFinite(condition.startHour) || !Number.isFinite(condition.endHour))) issues.push(`${id} has invalid timeWindow condition.`); } }
 function validStableId(value) { return typeof value === 'string' && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/.test(value); }

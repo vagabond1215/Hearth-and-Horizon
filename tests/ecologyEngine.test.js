@@ -211,3 +211,20 @@ test('linked capture cannot harvest from an exhausted population despite a full 
  assert.equal(getPopulationAvailability(state,pop).availableUnits,0);
  assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
 });
+
+test('shellfish and cave crab collection shares the authored living population limit',()=>{
+ for(const [place,id,pop,cap] of [['great-mere-westshore','source-great-mere-cloudwater-mussel-bed','population-great-mere-cloudwater-mussels',12],['starfen-brackish-coast','source-delta-tide-oyster-bed','population-delta-tide-oysters',14],['lower-deepvein-echoing-shelf','source-lower-deepvein-blind-crab-trap-bed','population-lower-deepvein-blind-sump-crabs',7]]){
+    const state=createNewGameState({startingPlaceId:place});
+    const before=getGatheringSourceAvailability(state,id).availableUnits;
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,cap);
+    const options={toolTags:['fishing'],proficiencies:{fishing:1}};
+    assert.equal(harvestGatheringSource(state,id,{...options,containerId:'missing-container'}).ok,false);
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,cap);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,before);
+    const harvest=harvestGatheringSource(state,id,options);
+    assert.equal(harvest.ok,true);
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,cap-1);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,before-1);
+    assert.equal(state.activeBattle,null);
+ }
+});

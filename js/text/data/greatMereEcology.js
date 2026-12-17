@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GREAT_MERE_ECOLOGY_VERSION = 4;
+export const GREAT_MERE_ECOLOGY_VERSION = 5;
 
 const FAMILIES = Object.freeze({
     'family-lake-serpent':family('family-lake-serpent','Lake Serpent',['aquatic-beast','deep-water']),
@@ -111,7 +111,7 @@ const SOURCES = Object.freeze({
     }),
     'source-great-mere-cloudwater-mussel-bed': source({
         id: 'source-great-mere-cloudwater-mussel-bed', name: 'Cloudwater Mussel Bed', type: 'fishing', placeId: 'great-mere-westshore',
-        biomeTags: ['clear-shallows', 'gravel-bed'], action: 'fish', outputItemId: 'item-great-mere-cloudwater-mussel', capacity: 10,
+        biomeTags: ['clear-shallows', 'gravel-bed'], action: 'fish', outputItemId: 'item-great-mere-cloudwater-mussel', populationId:'population-great-mere-cloudwater-mussels', capacity: 10,
         regeneration: regeneration(2, 3600), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-great-mere-lake-cress-bank': source({

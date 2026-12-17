@@ -4,7 +4,7 @@ import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getStarfenDeltaResourceItem } from './starfenDeltaResourceItems.js';
 
-export const STARFEN_DELTA_ECOLOGY_VERSION = 3;
+export const STARFEN_DELTA_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-tide-oyster': family('family-tide-oyster', 'Tide Oyster', ['mollusk', 'filter-feeder', 'brackish', 'coastal']),
@@ -108,7 +108,7 @@ const SOURCES = Object.freeze({
     }),
     'source-delta-tide-oyster-bed': source({
         id: 'source-delta-tide-oyster-bed', name: 'Tideglass Oyster Bed', type: 'fishing', placeId: 'starfen-brackish-coast',
-        biomeTags: ['brackish-shoal', 'shell-bed'], action: 'fish', outputItemId: 'item-delta-tide-oyster',
+        biomeTags: ['brackish-shoal', 'shell-bed'], action: 'fish', outputItemId: 'item-delta-tide-oyster', populationId:'population-delta-tide-oysters',
         capacity: 12, regeneration: regeneration(2, 3600), requiredToolTags: ['fishing'], proficiencyId: 'fishing', minProficiency: 1,
     }),
     'source-delta-coast-kelp-wrack': source({
