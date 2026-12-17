@@ -91,6 +91,11 @@ test('Great Mere has coherent freshwater flora fauna populations sources and res
             assert.equal(species.behavior.aggression, 'territorial');
             assert.equal(species.encounterTemplateId, 'enemy-great-mere-crayback');
             assert.equal(species.namedHuntOnly, true);
+        } else if (species.id === 'species-great-mere-siltglass-leviathan') {
+            assert.equal(species.behavior.aggression, 'territorial');
+            assert.equal(species.encounterTemplateId, null);
+            const population = listGreatMerePopulations().find(p => p.speciesId === species.id);
+            assert.ok(population.appearanceConditions.some(c => c.type === 'requiresFlag' && c.flagId === 'advanced-habitat-great-mere-siltglass-leviathan'));
         } else {
             assert.ok(['passive', 'wary'].includes(species.behavior.aggression), `${species.id} should remain ordinary wildlife`);
             assert.equal(species.encounterTemplateId, null);

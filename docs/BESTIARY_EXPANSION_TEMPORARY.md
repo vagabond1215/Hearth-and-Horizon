@@ -31,10 +31,10 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 | 10 | Hollowcap Strider | Gloamwood | 44 | animated fungus / attrition | Authored 79bee9f; activation gated |
 | 11 | Frostmantle Drake | Ironspine Highlands | 48 | drake / mobile predator | Authored 79bee9f; activation gated |
 | 12 | Cindervein Sentinel | Redstone Reach | 56 | construct / durable guardian | Authored 79bee9f; activation gated |
-| 13 | Stormcrest Roc | Coppergrass Steppe | 64 | giant raptor / mobile | New |
-| 14 | Siltglass Leviathan | Great Mere | 72 | lake serpent / boss candidate | New |
-| 15 | Archive Oathbound | Starfen ruins | 84 | animated armor / guardian | New |
-| 16 | Whiteout Colossus | Ironspine Highlands | 92 | frost construct / boss candidate | New |
+| 13 | Stormcrest Roc | Coppergrass Steppe | 64 | giant raptor / mobile | Authored f7c9553; activation gated |
+| 14 | Siltglass Leviathan | Great Mere | 72 | lake serpent / boss candidate | Authored f7c9553; activation gated |
+| 15 | Archive Oathbound | Starfen ruins | 84 | animated armor / guardian | Authored f7c9553; activation gated |
+| 16 | Whiteout Colossus | Ironspine Highlands | 92 | frost construct / boss candidate | Authored f7c9553; activation gated |
 
 **Placement rule:** levels 41+ are reserved for protected/isolated encounter areas to be validated or authored in a separate geography packet. A listed existing place is a regional anchor, not permission to activate a dangerous spawn on its current public approach. Aquatic encounters need shoreline or boat access appropriate to the actual engine; do not assume swimming/diving combat is supported.
 
@@ -65,6 +65,9 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 
 - 3424d33 Check 49997368145 PASS 1093/1093, including regional regeneration and Cairnveil trace replenishment, R1 49997368102 PASS, R2 49997368080 in progress at inspection.
 - 79bee9f advanced content: Hollowcap 44/820 XP, cap2/21600; Frostmantle 48/900 XP cap2/28800; Cindervein 56/1080 XP cap1/43200. Three new families/species, three reserved populations anchored to existing geography, requiresFlag advanced-habitat-<slug> with no grant, no active encounterTemplateId, no seed inclusion, no spawn rules or travel changes. Separate createDeferredAdvancedEnemies templates have zoneId null and zero coin/aggro. This is canonical content authored, not accessible encounters; existing low-danger Gloamwood trail, High Meadow trail and active Deepvein Mine cannot substitute for isolated fungal hollow, alpine crag or sealed chamber. Six recovery items, explicit extraction/skin/butcher and construct salvage; five processed materials, eight recipes, with downstream existing repair stakes, mantle and miner's brace alternatives, unchanged ordinary recipes. Fungal composite yields three stakes like existing bramble alternative, ordinary recipe yields two. Binding core trade-only. No cultivation, cold resistance or magical effects added. Data99/State23/Account5 unchanged, subsystem revisions advanced. Runtime Check 49999178832 repository audit PASS and tests in progress at inspection, R1 49999178869 and R2 49999178815 running. Successor corrects comparative stake test to use equal-yield bramble variant while asserting ordinary product still exists. Hosted exact results pending. #13–16 remain; maintain separate deferred vs live counts.
+
+- d25b911 Check 49999651978 PASS 1096/1096, R1 49999652217 PASS, R2 49999652047 PASS. Deferred diagnostics 3 species/families/populations, no missing drop IDs; live diagnostic 139 species,77 families,155 populations,28 linked. Census 483 items/306 recipes. Prior T2a failure did not reproduce; root cause not established.
+- f7c9553 completes remaining four candidates as deferred: Roc64 XP1260 cap1/43200, Leviathan72 XP1550 cap1/86400, Oathbound84 XP1800 cap1/86400, Colossus92 XP2100 cap1/129600. Four families/species/reserved populations, no active encounterTemplateId, ungranted requiresFlag, unseeded templates zoneId null, zero auto coin/aggro. Eight defeat materials, nine production items/recipes. Exact specified recovery probabilities retained; archive seal adjusted from 110 to zero Coin, no trade sink, record recipe zero Coin and quest/collectible designation only; no actual one-time quest implemented. No airborne/aquatic boss or frost effect, no shed or egg supply. Roc feather bundle and talon fitting, Leviathan scale/oil/assembly, Oathbound inscription and seal record, Whiteout binding and joint products are future specialist materials (trade/evidence, no dedicated equipment consumer/commission). Existing ordinary recipes unchanged. No geography changes. Runtime Check 50002808305, R1 50002808302, R2 50002808324 running at inspection; successor updates Great Mere wildlife invariant for deferred Leviathan. Data99 State23 Account5 unchanged; manifest aligned. All 18 authored, 11 integrated and 7 deferred; not all playable, not all biome/band gaps covered. Next verify exact CI/census and close authoring queue, then address live coverage gaps and functional economic sinks within existing geography. No premature high-level activation.
 
 ## 3. Detailed records
 
@@ -315,7 +318,7 @@ No defeat-based material table authorized. See separate residue pathway below.
 | Material slug / name | Action | Chance | Coin | Tags | Purpose |
 |---|---|---:|---:|---|---|
 | `plate` / Oathbound Inscribed Plate | salvage | 80% | 95 | metal,inscription,construct | ward research |
-| `seal` / Fractured Archive Seal | salvage | 35% | 110 | seal,construct | narrative research |
+| `seal` / Fractured Archive Seal | salvage | 35% | 0 (implemented; evidence only) | seal,construct | narrative research |
 
 **Production and demand:** Specialist workshop: 1 plate -> 1 Studied Inscription Fragment (105 Coin; 600s min7), archive research input; seal -> quest evidence via proposed one-time investigation, not a repeatable high-value cash reward.
 
