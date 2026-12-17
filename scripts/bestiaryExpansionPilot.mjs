@@ -1,0 +1,12 @@
+// First proposed bestiary expansion; development catalog only, no runtime grants.
+export const expansionCandidates=Object.freeze([
+ {id:'candidate-gloamwood-rootbound',name:'Rootbound Bramble',region:'Gloamwood',placeId:'gloamwood-deep',family:'animated-flora',level:12,behavior:'territorial',combatRole:'control',habitats:['deep-forest','root-thicket'],range:'regional',materials:[{name:'Bramble Fiber',method:'extract',purpose:'cordage and binding',basis:'functional'},{name:'Rootbound Sap',method:'extract',purpose:'adhesive research',basis:'functional'}]},
+ {id:'candidate-redstone-stonewisp',name:'Stonewisp',region:'Redstone Reach',placeId:'south-redstone-reach',family:'elemental',level:24,behavior:'neutral',combatRole:'durable',habitats:['rocky-upland','mineral-ridge'],range:'regional',materials:[{name:'Resonant Earth Residue',method:'environmental-residue',purpose:'enchanting research',basis:'narrative'}]},
+ {id:'candidate-starfen-miregel',name:'Miregel Ooze',region:'Starfen',placeId:'west-starfen',family:'amorphous',level:11,behavior:'territorial',combatRole:'attrition',habitats:['wetland','reedbed'],range:'regional',materials:[{name:'Miregel Binding Gel',method:'extract',purpose:'adhesives and alchemy',basis:'functional'},{name:'Miregel Membrane',method:'extract',purpose:'specimen and flexible material',basis:'logical'}]},
+ {id:'candidate-elderwood-amberwing',name:'Amberwing Giant Bee',region:'Elderwood',placeId:'west-elderwood',family:'giant-insect',level:8,behavior:'territorial',combatRole:'mobile',habitats:['temperate-woodland','flowering-glade'],range:'regional',materials:[{name:'Amberwing Wax',method:'hive-harvest',purpose:'candles and sealants',basis:'functional'},{name:'Amberwing Chitin',method:'extract',purpose:'composite material',basis:'logical'},{name:'Amberwing Venom Gland',method:'extract',purpose:'specialist alchemy',basis:'functional'}]}
+]);
+export function validateExpansionCandidates(candidates,placeIds){
+ const seen=new Set(),issues=[];
+ for(const c of candidates){if(seen.has(c.id))issues.push(c.id+' duplicate');seen.add(c.id);if(!placeIds.includes(c.placeId))issues.push(c.id+' unknown place');if(!Number.isInteger(c.level)||c.level<1||c.level>99||!c.habitats.length||!c.materials.length)issues.push(c.id+' invalid profile');for(const m of c.materials)if(!['logical','functional','narrative'].includes(m.basis)||!m.purpose||!m.method)issues.push(c.id+' invalid material');if(c.behavior==='neutral'&&c.materials.every(m=>m.method==='extract'))issues.push(c.id+' missing noncombat option');}
+ return issues;
+}
