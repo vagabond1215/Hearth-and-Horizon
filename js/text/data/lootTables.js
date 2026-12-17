@@ -17,6 +17,10 @@ export const LOOT_TABLES = Object.freeze({
     starterBat: lootTable('starterBat', 'Starter Bat Drops', [
         drop('bat-wing', 'Bat Wing', 'material', 0.55, { tags: ['material', 'beast'], valueCoin: 9 }),
     ]),
+    gloamwoodRootbound: lootTable('gloamwoodRootbound', 'Rootbound Bramble Recoveries', [
+        drop('item-gloamwood-bramble-fiber', 'Bramble Fiber', 'material', 0.85, { tags: ['material','fiber','plantoid','gloamwood'], valueCoin: 16 }),
+        drop('item-gloamwood-rootbound-sap', 'Rootbound Sap', 'material', 0.65, { tags: ['material','sap','plantoid','gloamwood'], valueCoin: 19 }),
+    ]),
     elderwoodBarkboar: lootTable('elderwoodBarkboar', 'Barkboar Recoveries', [
         drop('item-elderwood-barkboar-hide', 'Barkboar Hide', 'material', 0.78, { tags: ['material', 'hide', 'beast', 'elderwood'], valueCoin: 16 }),
     ]),
