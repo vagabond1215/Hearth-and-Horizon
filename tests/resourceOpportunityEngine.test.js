@@ -220,3 +220,25 @@ test('Rootbound Bramble extraction produces two canonical materials with actual 
     }
     assert.deepEqual(reconcileResourceRecoveries(state),[]);
 });
+
+test('Miregel extraction retains canonical material sinks and cannot duplicate outputs', () => {
+    const state = createInitialState();
+    state.currentPlaceId = 'west-starfen';
+    const enemy = createEnemy({id:'enemy-starfen-miregel',name:'Miregel Ooze',family:'miregel',ecosystem:'amorphous',level:11,lootTableId:'starfenMiregel'});
+    const created = createDefeatedEnemyResourceOpportunity(state,enemy);
+    assert.equal(created.ok,true);
+    assert.deepEqual(created.data.opportunity.actions.map(a=>a.id),['extract']);
+    const started = startResourceRecovery(state,created.data.opportunity.id,'extract',{toolTags:['cutting'],rng:()=>0});
+    assert.equal(started.ok,true);
+    advanceWorldTime(state,105);
+    const [completed] = reconcileResourceRecoveries(state);
+    assert.equal(completed.items.length,2);
+    for(const id of ['item-starfen-miregel-gel','item-starfen-miregel-membrane']){
+        const item=state.player.inventory.find(i=>i.id===id);
+        assert.ok(item,id);
+        assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].action,'extract');
+        assert.ok(item.sinks.some(s=>s.type==='processInput'));
+    }
+    assert.deepEqual(reconcileResourceRecoveries(state),[]);
+});
