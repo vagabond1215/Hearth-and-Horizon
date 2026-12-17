@@ -211,3 +211,26 @@ test('Amberwing detached surplus comb uses a single renewable hive pool, timed g
     assert.ok(wax.inputs.some(input=>input.itemId==='item-elderwood-amberwing-wax'));
     assert.deepEqual(wax.outputs, getProductionDefinition('process-elderwood-resin-pitch').outputs);
 });
+
+test('hive comb separation consumes one input and yields honey and wax exactly once with inherited provenance', () => {
+    const state = createNewGameState();
+    state.currentPlaceId = 'west-elderwood';
+    const sourceId = 'source-west-elderwood-amberwing-surplus-comb';
+    const gathering = startGatheringWork(state,sourceId);
+    assert.equal(gathering.ok,true);
+    advanceWorldTime(state,gathering.data.task.durationSeconds);
+    assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    const work = startProductionWork(state,'process-elderwood-amberwing-comb',{stationTags:['workshop']});
+    assert.equal(work.ok,true,JSON.stringify(work.data));
+    assert.ok(!state.player.inventory.some(item=>item.id==='item-elderwood-amberwing-comb'));
+    advanceWorldTime(state,work.data.task.durationSeconds);
+    assert.equal(reconcileProductionWork(state)[0].ok,true);
+    assert.deepEqual(reconcileProductionWork(state),[]);
+    for(const part of ['honey','wax']){
+        const item = state.player.inventory.find(entry=>entry.id==='item-elderwood-amberwing-'+part);
+        assert.equal(item.quantity,1);
+        assert.equal(item.provenance[0].type,'crafting');
+        assert.equal(item.provenance[0].data.inputSources[0].provenance[0].type,'hive');
+        assert.equal(item.provenance[0].data.inputSources[0].provenance[0].sourceId,sourceId);
+    }
+});

@@ -5,7 +5,9 @@ import { listCanonicalPopulations } from '../js/text/data/ecologyRegistry.js';
 import { createInitialState } from '../js/text/gameState.js';
 import { createAccountWithPassword, decodePayload, encodePayload, loadCharacter, saveGame } from '../js/text/save.js';
 import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
-import { getPopulationAvailability } from '../js/text/systems/ecologyEngine.js';
+import { getPopulationAvailability, getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
+import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
+import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 
 class MemoryStorage {
     constructor() { this.values = new Map(); }
@@ -85,4 +87,29 @@ test('load rejects a malformed current ecology registry without repairing it', (
     const unchanged = decodePayload(unchangedRegistry.accounts[0].characters[0].encodedState);
     assert.equal(unchanged.ecology.version, 99);
     assert.equal(Object.hasOwn(unchanged.ecology, 'gatheringSources'), false);
+});
+
+test('renewable hive capacity, material provenance and exhausted work survive save and reopen', () => {
+    installAccount('Hive Registry');
+    const state = createInitialState();
+    state.player.identity.name = 'Combkeeper';
+    state.currentPlaceId = 'west-elderwood';
+    const id = 'source-west-elderwood-amberwing-surplus-comb';
+    const started = startGatheringWork(state,id,{quantity:3});
+    assert.equal(started.ok,true);
+    advanceWorldTime(state,started.data.task.durationSeconds);
+    assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+    const record = structuredClone(state.ecology.gatheringSources[id]);
+    assert.equal(saveGame(state),true);
+    const loaded = loadCharacter('Combkeeper');
+    assert.ok(loaded);
+    assert.deepEqual(loaded.ecology.gatheringSources[id],record);
+    assert.deepEqual(reconcileGatheringWork(loaded),[]);
+    assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,0);
+    const comb = loaded.player.inventory.find(item=>item.id==='item-elderwood-amberwing-comb');
+    assert.equal(comb.quantity,3);
+    assert.equal(comb.provenance[0].type,'hive');
+    advanceWorldTime(loaded,14400);
+    assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,1);
 });
