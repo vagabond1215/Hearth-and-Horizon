@@ -89,6 +89,9 @@ test('Gloamwood food safety uses practical preparation rules and prepared foods 
 test('every new Gloamwood raw has production demand and the refuge exposes all required stations', () => {
     const rawIds = listGloamwoodResourceItems().map((entry) => entry.id);
     const processIds = [
+        'process-gloamwood-bramble-binding',
+        'process-gloamwood-rootbound-adhesive',
+        'craft-gloamwood-bramble-repair-stakes',
         'cook-gloamwood-raincap-skillet',
         'process-gloamwood-dry-raincaps',
         'process-gloamwood-bitterbark-tannin',
