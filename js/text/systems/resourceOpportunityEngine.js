@@ -335,7 +335,7 @@ function inferRecoveryAction(drop, ecosystem, family) {
     if (ecosystem === 'raider' || ecosystem === 'humanoid') return 'search';
     if ((drop.tags ?? []).includes('hide')) return 'skin';
     if ((drop.tags ?? []).includes('feather')) return 'pluck';
-    if (ecosystem === 'plantoid') return 'extract';
+    if (ecosystem === 'plantoid' || ecosystem === 'amorphous') return 'extract';
     if (ecosystem === 'vermiform') return 'extract';
     if ((drop.id ?? '').includes('wing')) return 'extract';
     return 'butcher';
