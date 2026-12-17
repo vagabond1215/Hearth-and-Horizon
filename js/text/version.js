@@ -145,7 +145,7 @@ export const SYSTEM_VERSIONS = Object.freeze({
     gameViewModels: '0.19.1',
     playerInformation: '0.3.3',
     playerExperience: '0.3.1',
-    playerOpportunities: '0.2.1',
+    playerOpportunities: '0.3.0',
     playerContinuity: '0.8.1',
     playerCampaignReadability: '0.3.0',
     playerDangerRecovery: '0.2.0',

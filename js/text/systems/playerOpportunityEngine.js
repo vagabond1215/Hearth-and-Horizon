@@ -21,7 +21,7 @@ import { checkProductionRequirements } from './productionEngine.js';
 import { findTravelRoute } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 
-export const PLAYER_OPPORTUNITY_VERSION = 3;
+export const PLAYER_OPPORTUNITY_VERSION = 4;
 export const OPPORTUNITY_STATUSES = Object.freeze({
     READY: 'ready',
     BLOCKED: 'blocked',
@@ -59,7 +59,7 @@ export function createPlayerOpportunityModel(state) {
             requirements: [requirement(`Be in ${getPlace(origin.startingPlaceId)?.name ?? origin.startingPlaceId}`, inStart)],
             action: experience.primaryAction,
         });
-        return freezeModel(origin, [entry], entry.id);
+        return freezeModel(origin, [entry, ...createWestStarfenFieldOpportunities(state)], entry.id);
     }
 
     const preparation = createPreparationOpportunity({ state, origin, starterItem, starterItemId, starterEquipped, starterCarried });
@@ -67,12 +67,46 @@ export function createPlayerOpportunityModel(state) {
     const training = createTrainingOpportunity({ state, origin, destination, inDestination });
     const exploration = createExplorationOpportunity({ state, origin, destination, destinationVisited, inDestination });
     const serviceOpportunity = createServiceOpportunity({ state, origin, service, serviceKnowledge, serviceInteracted, inStart });
-    const entries = [preparation, livelihood, training, exploration, serviceOpportunity].filter(Boolean);
+    const entries = [preparation, livelihood, training, exploration, serviceOpportunity, ...createWestStarfenFieldOpportunities(state)].filter(Boolean);
     const recommended = entries.find((entry) => entry.status === OPPORTUNITY_STATUSES.READY)
         ?? entries.find((entry) => entry.status === OPPORTUNITY_STATUSES.ACTIVE)
         ?? entries.find((entry) => entry.status === OPPORTUNITY_STATUSES.AVAILABLE)
         ?? null;
     return freezeModel(origin, entries, recommended?.id ?? null);
+}
+
+// A bounded local fieldwork surface for the Silverfin meal acquisition chain.
+// The gathering engine remains the authority for every eligibility check and reward.
+function createWestStarfenFieldOpportunities(state) {
+    if (state.currentPlaceId !== 'west-starfen') return [];
+    return ['source-west-starfen-silverfin-water', 'source-west-starfen-bluekelp-pool'].map((sourceId) => {
+        const source = getCanonicalGatheringSource(sourceId);
+        const item = getCanonicalResourceItem(source.outputItemId);
+        const work = listWorkRecords(state, { kind: 'gathering', status: WORK_STATUSES.ACTIVE })
+            .find((record) => record.data?.sourceId === sourceId);
+        const check = checkGatheringWorkRequirements(state, sourceId);
+        const units = check.availability?.availableUnits ?? 0;
+        return freezeOpportunity({
+            id: `fieldwork-${sourceId}`,
+            category: 'livelihood',
+            regionLabel: 'Starfen',
+            title: source.name,
+            summary: `${capitalize(source.action)} ${item?.name ?? source.name} here; ${units} recoverable units.`,
+            reason: 'Local gathering provides ordinary ingredients and materials for trade without requiring combat.',
+            progress: 'Finish one gathering task to obtain its ingredient and improve the relevant work proficiency.',
+            status: work ? OPPORTUNITY_STATUSES.ACTIVE : check.ok ? OPPORTUNITY_STATUSES.READY : OPPORTUNITY_STATUSES.BLOCKED,
+            blockers: work ? [] : check.blockers,
+            requirements: [
+                requirement('Reach West Starfen', true),
+                requirement('Source currently active', check.availability?.active),
+                requirement('At least one recoverable unit', units > 0),
+                requirement('Gathering requirements satisfied', work || check.ok),
+            ],
+            action: work
+                ? action(`finish-${work.id}`, `Finish · ${work.label}`, 'activity.advanceToCompletion')
+                : check.ok ? action(`gather-${sourceId}`, `${capitalize(source.action)} · ${source.name}`, 'gathering.start', { sourceId, quantity: 1 }) : null,
+        });
+    });
 }
 
 function createPreparationOpportunity({ state, origin, starterItem, starterItemId, starterEquipped, starterCarried }) {

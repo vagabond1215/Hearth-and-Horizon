@@ -13,7 +13,7 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected c5801f633006194002196c68498f279899cd1cdc; last fully green runtime d144609395bdfa9ebbd1060e3113f829dcd16aa2. Corrective tests and handoff share successor checkpoint; resolve actual main.
+2026-12-17: inspected 7960c849b54732c1a962dfe38685d0e1ff826361; persistence correction Check PASS. Local gathering UI and handoff share successor checkpoint; resolve actual main.
 
 ## Current assignment — ACTIVE
 
@@ -33,13 +33,19 @@ Eighth ordinary-fauna packet: inspected save.js current-schema account serializa
 
 Static natural acquisition audit: Mistmere newcomer field kit is Reed Sickle, Marrowleaf for the Ward pays24 Coin; Pelu Senn's Canal Ward Regional Goods (poi-waters-baehu-faehu) stocks Marsh Fishing Rod105 Coin, Tavi Meren culinary guild at Canal Ward provides kitchen. West Fen Causeway connects Reedport to West Starfen; Silverfin and Bluekelp share existing West Starfen place, Bluekelp requires cutting and gathering proficiency as authored. The player opportunity model currently exposes origin livelihood (Reedbed) and commitment-specific Marrowleaf, not generic local Silverfin/Bluekelp gathering actions. domApp supports gathering.start but only through actual player action surface; commandRouter has no ordinary fish/gather command. This is a concrete player-facing access gap, not proof of an economic impossibility; no natural browser run yet. Next bounded implementation should expose local Silverfin and Bluekelp through the existing Journal opportunity machinery, keep tool/time/stock requirements authoritative, and run an unassisted Mistmere journey funded by ordinary gathering/sales (not free grants or contextual tool overrides).
 
+
+
+## Ninth packet: local Silverfin and Bluekelp Journal access (Data101)
+
+7960c84 exact Check 50152485566 job154653560370 PASS 1115/1115, R1 50152485656 PASS, Pages 50152483404 PASS; R2 50152485590 pending at inspection. All eight-packet persistence assertions passed without weakening schema validation. Added two local-only West Starfen Journal livelihood cards, using checkGatheringWorkRequirements, ordinary gathering.start and activity.advanceToCompletion, one unit per task. Equipped tools, time, work conflicts and stock remain canonical; no remote access, grants, recipe/economy edits or save/data changes. E2 regression covers natural origin travel in engine, local visibility, carried/equipped rod distinction, mutually exclusive tool gates, ordinary start/finish and exact stock debit. Player opportunity internal version4/manifest0.3.0. Exact successor CI pending. Full fresh browser acquisition still unproven; next bounded unit is actual Mistmere journey including earning purchase money, buying and equipping rod, obtaining Silverfin and Bluekelp, cooking at culinary guild and save/reopen, no injection. Existing T2a combat issue separate if recurrent. Seven advanced gates unchanged.
+
 ## Open blockers
 
 New exact CI/census; natural browser fishing/route/market access and acquisition of capture equipment, safe Archive collection locality, actual market demand and recipe margins, pearl recovery direct consumptive abstraction rather than separate opening/sorting. No supported-save promise, E4 acceptance or maturity promotion.
 
 ## Next bounded action
 
-Next bounded unit: verify corrected persistence fixtures, then resolve the identified missing Silverfin/Bluekelp local gathering actions using existing Journal model and authoritative gathering requirements; implement a natural fresh-character Mistmere browser acquisition journey from ordinary tool purchase through travel, collection, cooking and save/reopen. Diagnose existing T2a combat failure separately if it recurs. Keep this bounded to one practical journey; record any access blockers rather than falsely claiming E3. Separate later Archive safe locality, capture-kit natural acquisition, actual market demand, pearl opening/sorting abstraction, and further family/biome coverage. All seven advanced activation gates remain unchanged.
+Next bounded unit: verify the local Journal access successor, then implement a natural fresh-character Mistmere browser acquisition journey from ordinary tool purchase through travel, collection, cooking and save/reopen. Diagnose existing T2a combat failure separately if it recurs. Keep this bounded to one practical journey; record any access blockers rather than falsely claiming E3. Separate later Archive safe locality, capture-kit natural acquisition, actual market demand, pearl opening/sorting abstraction, and further family/biome coverage. All seven advanced activation gates remain unchanged.
 
 ## Continuity
 
