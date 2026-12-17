@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const GLOAMWOOD_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const GLOAMWOOD_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-gloamwood-bramble-fiber': resource({ id:'item-gloamwood-bramble-fiber',name:'Bramble Fiber',tags:['material','fiber','plantoid','gloamwood'],valueCoin:16,sourceId:'enemy-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',action:'extract',provenanceType:'body',sinks:['processInput','trade'] }),
+    'item-gloamwood-rootbound-sap': resource({ id:'item-gloamwood-rootbound-sap',name:'Rootbound Sap',tags:['material','sap','plantoid','gloamwood'],valueCoin:19,sourceId:'enemy-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',action:'extract',provenanceType:'body',sinks:['processInput','trade'] }),
     'item-gloamwood-raincap': resource({
         id: 'item-gloamwood-raincap', name: 'Gloam Raincap', tags: ['flora','fungus','food','old-growth','gloamwood'], valueCoin: 11,
         sourceId: 'source-gloamwood-raincap-ring', placeId: 'gloamwood-verge', action: 'forage', provenanceType: 'flora',
