@@ -14,3 +14,8 @@ Watabou is inspiration only, not an import requirement. Read-only reference: htt
 
 ## Geography-first superseding plan
 See [Geography-first settlement generation](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md). G1–G5 precede L2–L6; L1a/b remain development-only reusable fixtures. Watabou is reference only. Generated starting-city mode is a proposal pending approval.
+
+
+## Resumed spatial priority (2026-12-17)
+
+User directs pause of further ecology expansion and continuation of UI/map/road update. Follow geography-first G5c3/G5c4 before L2–L6; existing L1 fixtures remain reusable but not accepted canon. Maintain knowledge-safe current location, Current Situation, horizontal actions above narrative, mutually exclusive Nearby/Area directories, Streets intermediate knowledge and canonical legal actions; no unknown POI disclosure, no duplicate map or movement controls, inspection costs no fictional time. No live layout change in this transition.

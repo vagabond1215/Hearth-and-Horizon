@@ -628,7 +628,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await quantity('Starfen Silverfin') !== 0) throw new Error('Fish granted before work completion');
                 await saveAndReopen();
                 await view('Journal');
-                if (!/livelihood · active/i.test(await fish.innerText())) throw new Error('Fishing activity not retained on reopen');
+                // The previous page was closed by saveAndReopen; acquire a locator from the current page.
+                if (!/livelihood · active/i.test(await field('Silverfin Shallows').innerText())) throw new Error('Fishing activity not retained on reopen');
                 if (await quantity('Starfen Silverfin') !== 0) throw new Error('Reopen granted premature fish');
                 await finishWork();
                 if (await quantity('Starfen Silverfin') !== 1) throw new Error('Expected exactly one natural catch');
