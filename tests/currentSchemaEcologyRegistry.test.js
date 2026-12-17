@@ -14,6 +14,8 @@ import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAd
 import { findTimedTask, reconcileTimedTasks } from '../js/text/systems/timedTaskEngine.js';
 import { findWorkRecord, cancelWorkTask } from '../js/text/systems/workTaskEngine.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
+import { getNation } from '../js/text/data/nations.js';
+import { getPlace } from '../js/text/data/places.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { startProductionWork, reconcileProductionWork } from '../js/text/systems/productionEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
@@ -175,6 +177,13 @@ test('linked Sunscale population and capture quota persist together across curre
 
 
 // Real account serialization and load, with deterministic engine fixtures rather than browser navigation.
+// startingPlaceId is a relocation fixture, not an alternative canonical origin.
+function createHarvestFixture(options) {
+    const state = createNewGameState(options);
+    state.player.identity.startingCity = getPlace(getNation(options.nationId).startingPlaceId).name;
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
+    return state;
+}
 function reopenHarvest(state) {
     const name = state.player.identity.name;
     const time = state.worldTime.totalSeconds;
@@ -215,7 +224,7 @@ test('all four detached material quotas persist independently of living wildlife
         const source = getCanonicalGatheringSource(id);
         const pop = getCanonicalPopulation(source.populationId);
         installAccount('Detached ' + id);
-        let state = createNewGameState({ name: 'Material Keeper', startingPlaceId: source.placeId, startWorldTimeSeconds: 8 * 3600 });
+        let state = createHarvestFixture({ name: 'Material Keeper', startingPlaceId: source.placeId, startWorldTimeSeconds: 8 * 3600 });
         gainWorkProficiency(state, 'gathering', 1);
         assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity);
         const work = startGatheringWork(state, id, { quantity: source.capacity });
@@ -258,7 +267,7 @@ test('all four detached material quotas persist independently of living wildlife
 
 test('crafted equipped capture kit and due-but-unresolved quail harvest reopen and resolve exactly once', () => {
     installAccount('Capture Kit Registry');
-    let state = createNewGameState({ nationId: 'brasshaven', name: 'Kit Keeper', startingPlaceId: 'emberwash-north-wash', startWorldTimeSeconds: 8 * 3600 });
+    let state = createHarvestFixture({ nationId: 'brasshaven', name: 'Kit Keeper', startingPlaceId: 'emberwash-north-wash', startWorldTimeSeconds: 8 * 3600 });
     const source = getCanonicalGatheringSource('source-emberwash-washrunner-quail-capture');
     const pop = getCanonicalPopulation(source.populationId);
     gainWorkProficiency(state, 'gathering', 1);
@@ -325,7 +334,7 @@ test('crafted equipped capture kit and due-but-unresolved quail harvest reopen a
 
 test('Silverfin fishing survives partial and terminal reopen; cancelled retry never debits stocks or creates rewards', () => {
     installAccount('Silverfin Registry');
-    let state = createNewGameState({ nationId: 'mistmere', name: 'Fish Keeper', startingPlaceId: 'west-starfen', startWorldTimeSeconds: 8 * 3600 });
+    let state = createHarvestFixture({ nationId: 'mistmere', name: 'Fish Keeper', startingPlaceId: 'west-starfen', startWorldTimeSeconds: 8 * 3600 });
     const source = getCanonicalGatheringSource('source-west-starfen-silverfin-water');
     const pop = getCanonicalPopulation(source.populationId);
     const toolContext = { toolTags: ['fishing'] };

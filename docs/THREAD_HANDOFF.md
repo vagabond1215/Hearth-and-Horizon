@@ -13,7 +13,7 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: validated parent d144609395bdfa9ebbd1060e3113f829dcd16aa2. Eighth packet tests and handoff share the next checkpoint; resolve actual main.
+2026-12-17: inspected c5801f633006194002196c68498f279899cd1cdc; last fully green runtime d144609395bdfa9ebbd1060e3113f829dcd16aa2. Corrective tests and handoff share successor checkpoint; resolve actual main.
 
 ## Current assignment — ACTIVE
 
@@ -23,11 +23,15 @@ Bestiary and ordinary harvestable fauna; HARVESTABLE_FAUNA_EXPANSION.md governs.
 
 d144609 exact baseline Check 50143835196 job154623016739 PASS 1112/1112, audit/census/benchmarks PASS; R1 50143835336 PASS, R2 50143835402 PASS, Pages 50143833921 PASS. Census145 creatures/541 canonical items/347 processes; diagnostics82 families/162 populations/29 encounter-linked/116 unassigned/159 sources, 24 consumptive and 4 detached, zero noncanonical drop species. Canonical independent fishing-source assertion PASS (zero). No open PRs.
 
-New exact-head Check/R1/R2 pending at commit; inspect actual main and run logs. No local executable checkout available. Engine-level save/reopen tests are not natural browser or independent human evidence.
+c5801f6 Check 50148228913 job154638546781: 1112/1115, all three new tests refused save due to fixture startingPlaceId setting player.identity.startingCity to wilderness instead of the nation's canonical city. No harvest persistence assertion beyond the refused save was reached; no runtime defect demonstrated. Corrective successor explicitly restores canonical origin in the test-only relocation fixture, asserts current schema before work, retains all work, equipment, pool, cancellation, provenance and exact timing assertions. R1 50148228878 PASS, Pages 50148226657 PASS. R2 50148228927 job154638547081 FAIL in T2a unassisted Thornwall trade post-save combat victory; advanced Barkboar diagnostic also failed its ordinary win (nonblocking); introductory hunt, R4, Brasshaven, DEV1 and wire lanes passed. No production runtime changes in c5801f6; cause of combat outcome not established, do not weaken combat tests. Exact successor CI pending. No local executable checkout available.
 
 ## Completed this pass
 
 Eighth ordinary-fauna packet: inspected save.js current-schema account serialization/revival, ecologyEngine paired/independent pool authority, gatheringWorkEngine final storage-before-debit and workTaskEngine/timedTaskEngine owner/release behavior. Existing Sunscale paired stock, hive and elemental-residue persistence tests retained. Extended tests/currentSchemaEcologyRegistry.test.js with three E2 regressions: all four detached sources (Headwater scutes, Lower Deepvein silk, Archive silk, Glasswing casings) partial save/reopen with exact task/work identity, blocked duplicate start, no premature rewards, full depletion without population loss, provenance, pre-boundary reopen and precise one-unit replenishment; actual Small-Game Capture Kit production from seeded fiber via cord recipes, equip (not merely carried), save/reopen, quail capture with completed timer but unresolved work saved/reopened, exactly-once storage/debit/proficiency, terminal release, independent regeneration boundaries; Silverfin partial reopen and cancelled retry persisted, no duplicate or cancelled rewards, paired stock regeneration and exact provenance. Real account saveGame/loadCharacter on MemoryStorage, seeded locations, contextual station tags and contextual fishing tool for Silverfin; quail uses actual equipped kit with no tool override. No runtime changes, version bumps, new content, migration or compatibility guarantee. Expected three additional tests (1115 total) pending exact CI.
+
+## Natural acquisition audit
+
+Static natural acquisition audit: Mistmere newcomer field kit is Reed Sickle, Marrowleaf for the Ward pays24 Coin; Pelu Senn's Canal Ward Regional Goods (poi-waters-baehu-faehu) stocks Marsh Fishing Rod105 Coin, Tavi Meren culinary guild at Canal Ward provides kitchen. West Fen Causeway connects Reedport to West Starfen; Silverfin and Bluekelp share existing West Starfen place, Bluekelp requires cutting and gathering proficiency as authored. The player opportunity model currently exposes origin livelihood (Reedbed) and commitment-specific Marrowleaf, not generic local Silverfin/Bluekelp gathering actions. domApp supports gathering.start but only through actual player action surface; commandRouter has no ordinary fish/gather command. This is a concrete player-facing access gap, not proof of an economic impossibility; no natural browser run yet. Next bounded implementation should expose local Silverfin and Bluekelp through the existing Journal opportunity machinery, keep tool/time/stock requirements authoritative, and run an unassisted Mistmere journey funded by ordinary gathering/sales (not free grants or contextual tool overrides).
 
 ## Open blockers
 
@@ -35,7 +39,7 @@ New exact CI/census; natural browser fishing/route/market access and acquisition
 
 ## Next bounded action
 
-Next bounded unit: after exact Check, fix any real persistence regression; then select and implement a natural fresh-character browser acquisition journey for ordinary harvest (prefer Mistmere Silverfin fishing from ordinary tool acquisition through travel, source discovery, collection, cooking and save/reopen). Inspect R2 harness, actual player UI/tool and station acquisition and source visibility, prove without injected state or contextual capability overrides. Keep this bounded to one practical journey; record any access blockers rather than falsely claiming E3. Separate later Archive safe locality, capture-kit natural acquisition, actual market demand, pearl opening/sorting abstraction, and further family/biome coverage. All seven advanced activation gates remain unchanged.
+Next bounded unit: verify corrected persistence fixtures, then resolve the identified missing Silverfin/Bluekelp local gathering actions using existing Journal model and authoritative gathering requirements; implement a natural fresh-character Mistmere browser acquisition journey from ordinary tool purchase through travel, collection, cooking and save/reopen. Diagnose existing T2a combat failure separately if it recurs. Keep this bounded to one practical journey; record any access blockers rather than falsely claiming E3. Separate later Archive safe locality, capture-kit natural acquisition, actual market demand, pearl opening/sorting abstraction, and further family/biome coverage. All seven advanced activation gates remain unchanged.
 
 ## Continuity
 
