@@ -993,6 +993,8 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'schedule-oldbough-hale-rowan', catalogRef: true },
         ],
         items: [
+            { id: 'item-gloamwood-bramble-binding', catalogRef: true },
+            { id: 'item-gloamwood-rootbound-adhesive', catalogRef: true },
             { id: 'item-gloamwood-cooked-raincaps', catalogRef: true },
             { id: 'item-gloamwood-dried-raincaps', catalogRef: true },
             { id: 'item-gloamwood-tannin-liquor', catalogRef: true },
@@ -1005,6 +1007,9 @@ export const GLOAMWOOD_PACK = createContentPack({
             { id: 'item-gloamwood-field-dressing-roll', catalogRef: true },
         ],
         recipes: [
+            { id: 'process-gloamwood-bramble-binding', catalogRef: true },
+            { id: 'process-gloamwood-rootbound-adhesive', catalogRef: true },
+            { id: 'craft-gloamwood-bramble-repair-stakes', catalogRef: true },
             { id: 'cook-gloamwood-raincap-skillet', catalogRef: true },
             { id: 'process-gloamwood-dry-raincaps', catalogRef: true },
             { id: 'process-gloamwood-bitterbark-tannin', catalogRef: true },
