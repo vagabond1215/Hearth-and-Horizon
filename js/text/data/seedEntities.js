@@ -282,6 +282,11 @@ export function createSeedEnemies() {
             aggro: { sight: true, sound: true, magic: false, lowHp: false },
         }),
         createEnemy({
+            id: 'enemy-starfen-miregel', speciesId: 'species-starfen-miregel', name: 'Miregel Ooze', family: 'miregel', ecosystem: 'amorphous',
+            zoneId: 'west-starfen', level: 11, expValue: 210, lootTableId: 'starfenMiregel', baseAttributes: { vit: 4, agi: -2 },
+            aggro: { sight: false, sound: true, magic: false, lowHp: false },
+        }),
+        createEnemy({
             id: 'enemy-gloamwood-rootbound-bramble', speciesId: 'species-gloamwood-rootbound-bramble', name: 'Rootbound Bramble', family: 'rootbound-bramble', ecosystem: 'plantoid',
             zoneId: 'gloamwood-deep', level: 12, expValue: 230, lootTableId: 'gloamwoodRootbound', baseAttributes: { str: 2, vit: 4, agi: -2 },
             aggro: { sight: false, sound: true, magic: false, lowHp: false },
