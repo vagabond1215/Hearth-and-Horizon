@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const GLOAMWOOD_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const GLOAMWOOD_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-gloamwood-bramble-binding': item({ id:'item-gloamwood-bramble-binding',name:'Bramble Binding',kind:ITEM_KINDS.MATERIAL,tags:['fiber','cordage','gloamwood'],valueCoin:35,sourceId:'process-gloamwood-bramble-binding',action:'process',sinks:['craftIngredient','trade'] }),
+    'item-gloamwood-rootbound-adhesive': item({ id:'item-gloamwood-rootbound-adhesive',name:'Rootbound Adhesive',kind:ITEM_KINDS.MATERIAL,tags:['adhesive','repair','gloamwood'],valueCoin:41,sourceId:'process-gloamwood-rootbound-adhesive',action:'process',sinks:['craftIngredient','trade'] }),
     'item-gloamwood-cooked-raincaps': item({ id:'item-gloamwood-cooked-raincaps',name:'Hearth-Cooked Raincaps',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','fungus','gloamwood'],valueCoin:24,sourceId:'cook-gloamwood-raincap-skillet',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'The raincaps are thoroughly cooked and ready to eat.'},sinks:['consume','trade'] }),
     'item-gloamwood-dried-raincaps': item({ id:'item-gloamwood-dried-raincaps',name:'Dried Gloam Raincaps',kind:ITEM_KINDS.CONSUMABLE,tags:['food','dried','fungus','travel','gloamwood'],valueCoin:22,sourceId:'process-gloamwood-dry-raincaps',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Properly dried raincaps are ready for trail use or later cooking.'},sinks:['consume','craftIngredient','trade'] }),
     'item-gloamwood-tannin-liquor': item({ id:'item-gloamwood-tannin-liquor',name:'Bitterbark Tannin Liquor',kind:ITEM_KINDS.MATERIAL,tags:['tannin','leatherworking','preservation','gloamwood'],valueCoin:25,sourceId:'process-gloamwood-bitterbark-tannin',action:'process',sinks:['processInput','craftIngredient','repair','trade'] }),
