@@ -17,6 +17,10 @@ export const LOOT_TABLES = Object.freeze({
     starterBat: lootTable('starterBat', 'Starter Bat Drops', [
         drop('bat-wing', 'Bat Wing', 'material', 0.55, { tags: ['material', 'beast'], valueCoin: 9 }),
     ]),
+    starfenMiregel: lootTable('starfenMiregel', 'Miregel Ooze Recoveries', [
+        drop('item-starfen-miregel-gel', 'Miregel Binding Gel', 'material', 0.85, { tags: ['material','gel','amorphous','starfen'], valueCoin: 9 }),
+        drop('item-starfen-miregel-membrane', 'Miregel Membrane', 'material', 0.65, { tags: ['material','membrane','amorphous','starfen'], valueCoin: 10 }),
+    ]),
     gloamwoodRootbound: lootTable('gloamwoodRootbound', 'Rootbound Bramble Recoveries', [
         drop('item-gloamwood-bramble-fiber', 'Bramble Fiber', 'material', 0.85, { tags: ['material','fiber','plantoid','gloamwood'], valueCoin: 16 }),
         drop('item-gloamwood-rootbound-sap', 'Rootbound Sap', 'material', 0.65, { tags: ['material','sap','plantoid','gloamwood'], valueCoin: 19 }),
