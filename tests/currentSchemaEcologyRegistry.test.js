@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { listCanonicalPopulations } from '../js/text/data/ecologyRegistry.js';
+import { getCanonicalGatheringSource, getCanonicalPopulation, listCanonicalPopulations } from '../js/text/data/ecologyRegistry.js';
 import { createInitialState, createNewGameState } from '../js/text/gameState.js';
 import { createAccountWithPassword, decodePayload, encodePayload, loadCharacter, saveGame } from '../js/text/save.js';
 import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
@@ -11,6 +11,13 @@ import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
+import { findTimedTask, reconcileTimedTasks } from '../js/text/systems/timedTaskEngine.js';
+import { findWorkRecord, cancelWorkTask } from '../js/text/systems/workTaskEngine.js';
+import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
+import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
+import { startProductionWork, reconcileProductionWork } from '../js/text/systems/productionEngine.js';
+import { equipItem } from '../js/text/systems/equipmentEngine.js';
+import { hasEquippedToolTag } from '../js/text/systems/equipmentToolEngine.js';
 
 class MemoryStorage {
     constructor() { this.values = new Map(); }
@@ -164,4 +171,194 @@ test('linked Sunscale population and capture quota persist together across curre
  advanceWorldTime(loaded,2400);
  assert.equal(getPopulationAvailability(loaded,pop).availableUnits,5);
  assert.equal(getGatheringSourceAvailability(loaded,source).availableUnits,1);
+});
+
+
+// Real account serialization and load, with deterministic engine fixtures rather than browser navigation.
+function reopenHarvest(state) {
+    const name = state.player.identity.name;
+    const time = state.worldTime.totalSeconds;
+    assert.equal(saveGame(state), true);
+    const loaded = loadCharacter(name);
+    assert.ok(loaded, name);
+    assert.equal(loaded.worldTime.totalSeconds, time);
+    assert.deepEqual(validateCurrentGameStateStructure(loaded, { requireMeta: true }), []);
+    return loaded;
+}
+
+function rawQuantity(state, itemId) {
+    return state.player.inventory.filter(i => i.id === itemId).reduce((total, i) => total + i.quantity, 0);
+}
+
+function assertHarvestProvenance(state, source, quantity) {
+    const raw = state.player.inventory.find(i => i.id === source.outputItemId);
+    assert.ok(raw);
+    assert.equal(rawQuantity(state, source.outputItemId), quantity);
+    const provenance = raw.provenance[0];
+    assert.equal(provenance.type, source.type);
+    assert.equal(provenance.sourceId, source.id);
+    assert.equal(provenance.placeId, source.placeId);
+    assert.equal(provenance.action, source.action);
+    assert.equal(provenance.data.populationId, source.populationId);
+    assert.equal(provenance.data.speciesId, getCanonicalPopulation(source.populationId).speciesId);
+    assert.equal(provenance.data.units, quantity);
+    return structuredClone(raw.provenance);
+}
+
+test('all four detached material quotas persist independently of living wildlife and replenish on the original fictional-time boundary', () => {
+    for (const id of [
+        'source-headwater-detached-turtle-scutes',
+        'source-lower-deepvein-abandoned-silk',
+        'source-sunken-archive-abandoned-silk',
+        'source-emberwash-glasswing-exuviae',
+    ]) {
+        const source = getCanonicalGatheringSource(id);
+        const pop = getCanonicalPopulation(source.populationId);
+        installAccount('Detached ' + id);
+        let state = createNewGameState({ name: 'Material Keeper', startingPlaceId: source.placeId, startWorldTimeSeconds: 8 * 3600 });
+        gainWorkProficiency(state, 'gathering', 1);
+        assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity);
+        const work = startGatheringWork(state, id, { quantity: source.capacity });
+        assert.equal(work.ok, true, JSON.stringify(work.data));
+        const half = Math.floor(work.data.task.durationSeconds / 2);
+        advanceWorldTime(state, half);
+        const activeTask = structuredClone(findTimedTask(state, work.data.task.id));
+        const activeWork = structuredClone(findWorkRecord(state, work.data.work.id));
+        state = reopenHarvest(state);
+        assert.deepEqual(findTimedTask(state, activeTask.id), activeTask);
+        assert.deepEqual(findWorkRecord(state, activeWork.id), activeWork);
+        assert.equal(rawQuantity(state, source.outputItemId), 0);
+        assert.equal(getGatheringSourceAvailability(state, id).availableUnits, source.capacity);
+        assert.deepEqual(reconcileGatheringWork(state), []);
+        assert.equal(startGatheringWork(state, id).ok, false, 'duplicate active gathering must be blocked');
+
+        advanceWorldTime(state, work.data.task.durationSeconds - half);
+        const completed = reconcileGatheringWork(state);
+        assert.equal(completed.length, 1);
+        assert.equal(completed[0].ok, true);
+        assert.equal(findWorkRecord(state, activeWork.id).status, 'completed');
+        assert.equal(findTimedTask(state, activeTask.id), null);
+        assert.equal(getGatheringSourceAvailability(state, id).availableUnits, 0);
+        assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity);
+        const provenance = assertHarvestProvenance(state, source, source.capacity);
+        const pool = structuredClone(state.ecology.gatheringSources[id]);
+        const interval = source.regeneration.everySeconds;
+        advanceWorldTime(state, interval - 1);
+        state = reopenHarvest(state);
+        assert.deepEqual(state.ecology.gatheringSources[id], pool);
+        assert.deepEqual(reconcileGatheringWork(state), []);
+        assert.equal(getGatheringSourceAvailability(state, id).availableUnits, 0);
+        assert.deepEqual(state.player.inventory.find(i => i.id === source.outputItemId).provenance, provenance);
+        advanceWorldTime(state, 1);
+        assert.equal(getGatheringSourceAvailability(state, id).availableUnits, 1);
+        assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity);
+        assert.equal(rawQuantity(state, source.outputItemId), source.capacity);
+    }
+});
+
+test('crafted equipped capture kit and due-but-unresolved quail harvest reopen and resolve exactly once', () => {
+    installAccount('Capture Kit Registry');
+    let state = createNewGameState({ nationId: 'brasshaven', name: 'Kit Keeper', startingPlaceId: 'emberwash-north-wash', startWorldTimeSeconds: 8 * 3600 });
+    const source = getCanonicalGatheringSource('source-emberwash-washrunner-quail-capture');
+    const pop = getCanonicalPopulation(source.populationId);
+    gainWorkProficiency(state, 'gathering', 1);
+    gainWorkProficiency(state, 'crafting', 1);
+    assert.equal(startGatheringWork(state, source.id).ok, false);
+    assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', { ...getCanonicalResourceItem('item-emberwash-cinderbrush-fiber'), quantity: 5 }).ok, true);
+    for (const recipe of ['process-emberwash-cinderbrush-cord', 'process-emberwash-cinderbrush-cord', 'craft-emberwash-small-game-kit']) {
+        const started = startProductionWork(state, recipe, { stationTags: ['workshop'] });
+        assert.equal(started.ok, true, JSON.stringify(started.data));
+        advanceWorldTime(state, started.data.task.durationSeconds);
+        assert.equal(reconcileProductionWork(state)[0].ok, true);
+    }
+    assert.equal(startGatheringWork(state, source.id).ok, false, 'carried kit is not an equipped capability');
+    assert.match(equipItem(state, 'Small-Game Capture Kit'), /Equipped Small-Game Capture Kit/);
+    assert.equal(hasEquippedToolTag(state.player, 'trapping'), true);
+    const equipped = structuredClone(state.player.equipment.mainHand);
+    state = reopenHarvest(state);
+    assert.equal(state.player.equipment.mainHand.id, 'item-emberwash-small-game-kit');
+    assert.deepEqual(state.player.equipment.mainHand.provenance, equipped.provenance);
+    assert.equal(hasEquippedToolTag(state.player, 'trapping'), true);
+    assert.equal(rawQuantity(state, equipped.id), 0);
+
+    const started = startGatheringWork(state, source.id, { quantity: source.capacity });
+    assert.equal(started.ok, true, JSON.stringify(started.data));
+    const workId = started.data.work.id, taskId = started.data.task.id;
+    advanceWorldTime(state, started.data.task.durationSeconds);
+    reconcileTimedTasks(state);
+    assert.equal(findTimedTask(state, taskId).status, 'completed');
+    assert.equal(findWorkRecord(state, workId).status, 'active');
+    state = reopenHarvest(state);
+    assert.equal(findWorkRecord(state, workId).taskId, taskId);
+    assert.equal(findTimedTask(state, taskId).status, 'completed');
+    assert.equal(hasEquippedToolTag(state.player, 'trapping'), true);
+    assert.equal(rawQuantity(state, source.outputItemId), 0);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, source.capacity);
+
+    const finished = reconcileGatheringWork(state);
+    assert.equal(finished.length, 1);
+    assert.equal(finished[0].ok, true);
+    assert.equal(findWorkRecord(state, workId).status, 'completed');
+    assert.equal(findTimedTask(state, taskId), null);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 0);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, pop.capacity - source.capacity);
+    const provenance = assertHarvestProvenance(state, source, source.capacity);
+    const ecology = structuredClone(state.ecology);
+    const progression = structuredClone(state.player.progression.workProficiencies);
+    state = reopenHarvest(state);
+    assert.deepEqual(state.ecology, ecology);
+    assert.deepEqual(reconcileGatheringWork(state), []);
+    assert.deepEqual(reconcileGatheringWork(state), []);
+    assert.deepEqual(state.player.progression.workProficiencies, progression);
+    assert.deepEqual(state.player.inventory.find(i => i.id === source.outputItemId).provenance, provenance);
+    assert.equal(rawQuantity(state, source.outputItemId), source.capacity);
+    assert.equal(findWorkRecord(state, workId).status, 'completed');
+    assert.equal(findTimedTask(state, taskId), null);
+    advanceWorldTime(state, 3599);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 0);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, 4);
+    advanceWorldTime(state, 1);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 1);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, 6);
+});
+
+test('Silverfin fishing survives partial and terminal reopen; cancelled retry never debits stocks or creates rewards', () => {
+    installAccount('Silverfin Registry');
+    let state = createNewGameState({ nationId: 'mistmere', name: 'Fish Keeper', startingPlaceId: 'west-starfen', startWorldTimeSeconds: 8 * 3600 });
+    const source = getCanonicalGatheringSource('source-west-starfen-silverfin-water');
+    const pop = getCanonicalPopulation(source.populationId);
+    const toolContext = { toolTags: ['fishing'] };
+    const started = startGatheringWork(state, source.id, { ...toolContext, quantity: 2 });
+    assert.equal(started.ok, true, JSON.stringify(started.data));
+    const elapsed = Math.floor(started.data.task.durationSeconds / 2);
+    advanceWorldTime(state, elapsed);
+    state = reopenHarvest(state);
+    assert.equal(findTimedTask(state, started.data.task.id).completesAtWorldSeconds, started.data.task.completesAtWorldSeconds);
+    assert.deepEqual(reconcileGatheringWork(state, toolContext), []);
+    assert.equal(rawQuantity(state, source.outputItemId), 0);
+    advanceWorldTime(state, started.data.task.durationSeconds - elapsed);
+    assert.equal(reconcileGatheringWork(state, toolContext)[0].ok, true);
+    const provenance = assertHarvestProvenance(state, source, 2);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, 8);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 8);
+    const retry = startGatheringWork(state, source.id, toolContext);
+    assert.equal(retry.ok, true, JSON.stringify(retry.data));
+    state = reopenHarvest(state);
+    assert.equal(cancelWorkTask(state, retry.data.work.id).ok, true);
+    state = reopenHarvest(state);
+    assert.equal(findWorkRecord(state, retry.data.work.id).status, 'cancelled');
+    assert.equal(findTimedTask(state, retry.data.task.id), null);
+    assert.deepEqual(reconcileGatheringWork(state, toolContext), []);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, 8);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 8);
+    assert.deepEqual(state.player.inventory.find(i => i.id === source.outputItemId).provenance, provenance);
+    assert.equal(rawQuantity(state, source.outputItemId), 2);
+    advanceWorldTime(state, 1799);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 8);
+    advanceWorldTime(state, 1);
+    assert.equal(getGatheringSourceAvailability(state, source.id).availableUnits, 10);
+    assert.equal(getPopulationAvailability(state, pop.id).availableUnits, 10);
+    assert.deepEqual(reconcileGatheringWork(state, toolContext), []);
+    assert.equal(rawQuantity(state, source.outputItemId), 2);
 });
