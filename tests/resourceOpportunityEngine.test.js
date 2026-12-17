@@ -197,3 +197,26 @@ test('canonical body recovery retains authored sinks and actual encounter proven
     assert.equal(item.provenance[0].sourceId,enemy.id);
     assert.equal(item.provenance[0].data.opportunityId,created.data.opportunity.id);
 });
+
+test('Rootbound Bramble extraction produces two canonical materials with actual recovery provenance', () => {
+    const state = createInitialState();
+    state.currentPlaceId = 'gloamwood-deep';
+    const enemy = createEnemy({id:'enemy-gloamwood-rootbound-bramble',name:'Rootbound Bramble',family:'rootbound-bramble',ecosystem:'plantoid',level:12,lootTableId:'gloamwoodRootbound'});
+    const created = createDefeatedEnemyResourceOpportunity(state, enemy);
+    assert.equal(created.ok,true);
+    assert.equal(created.data.opportunity.type,'body');
+    assert.deepEqual(created.data.opportunity.actions.map(a=>a.id),['extract']);
+    const started = startResourceRecovery(state,created.data.opportunity.id,'extract',{toolTags:['cutting'],rng:()=>0});
+    assert.equal(started.ok,true);
+    advanceWorldTime(state,105);
+    const [completed] = reconcileResourceRecoveries(state);
+    assert.equal(completed.items.length,2);
+    for(const id of ['item-gloamwood-bramble-fiber','item-gloamwood-rootbound-sap']){
+        const item=state.player.inventory.find(i=>i.id===id);
+        assert.ok(item,id);
+        assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].action,'extract');
+        assert.ok(item.sinks.some(s=>s.type==='processInput'));
+    }
+    assert.deepEqual(reconcileResourceRecoveries(state),[]);
+});
