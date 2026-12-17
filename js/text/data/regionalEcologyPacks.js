@@ -118,12 +118,12 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
     id: 'pack-starfen-ecology-breadth', regionId: 'starfen', steward: 'mistmere-west', dependencies: ['pack-starfen-opening'],
     placeId: 'west-starfen', ownsPlace: false,
     speciesIds: [
-        'species-starfen-mire-heron', 'species-starfen-reed-eel', 'species-starfen-bellfrog',
+        'species-starfen-miregel', 'species-starfen-mire-heron', 'species-starfen-reed-eel', 'species-starfen-bellfrog',
         'species-starfen-reed-crab', 'species-starfen-fen-duck', 'species-starfen-pearl-mussel',
         'species-archive-threadspider',
     ],
     populationIds: [
-        'population-west-starfen-mire-herons', 'population-west-starfen-reed-eels',
+        'population-west-starfen-miregels', 'population-west-starfen-mire-herons', 'population-west-starfen-reed-eels',
         'population-east-starfen-bellfrogs', 'population-west-starfen-reed-crabs',
         'population-east-starfen-fen-ducks', 'population-west-starfen-pearl-mussels',
         'population-sunken-archive-threadspiders',
@@ -134,7 +134,7 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
         'source-east-starfen-indigo-iris-patch', 'source-west-starfen-moonlotus-pool',
     ],
     itemIds: [
-        'item-starfen-bluekelp', 'item-starfen-bogberry', 'item-starfen-heron-feather',
+        'item-starfen-miregel-gel', 'item-starfen-miregel-membrane', 'item-starfen-bluekelp', 'item-starfen-bogberry', 'item-starfen-heron-feather',
         'item-starfen-reedgrain', 'item-starfen-fen-mussel', 'item-starfen-indigo-iris-petal',
         'item-starfen-moonlotus-blossom',
     ],
