@@ -1,0 +1,35 @@
+# Bestiary coverage and expansion audit
+Source baseline 53b5b2a. User requires all biomes, progression bands, reasonable family diversity, regional exclusivity and crafting/economic utility. Static review of 15 ecology modules: 123 species in 68 represented families, 119 non-humanoid species in 65 families. 16 seed-linked encounters, 12 non-humanoid (10 level 1–5, 2 level 6); four raiders; training dummy excluded. All authored combat levels <=6. Unassigned ecology is not automatically a combat gap. Full executable audit pending.
+ 
+## Coverage contract
+Internal planning bins 1–5,6–10,11–20,21–40,41–60,61–80,81–99; not player-facing level zones or mandatory high-level mobs in every village. Every major biome needs accessible early, intermediate and advanced opportunities across its wider envelope, including appropriately isolated habitats/dungeons; exceptions (safe farm, protected site) explicitly justified. At each supported band target multiple distinct families/behavior and combat profiles, not color variants; common, uncommon, rare/named, passive/territorial/predatory/guardian, solo/group where appropriate. Record actual level, difficulty, habitat, population, template, legal access, recovery, item and sink. Species exclusive to a region in current data are not necessarily endemic in lore. Preserve credible range overlap and distinct endemic species; never add encounter solely to fill a cell. Higher bands and actual balance need playtests.
+ 
+## Regional gap plan
+All rows lack verified intermediate/advanced combat coverage at baseline. Early linked encounters exist only in Elderwood, Redstone, Starfen, Headwater, Ironspine and associated mine/ruin locations. Other ecology is authored but not necessarily combat-accessible.
+| Region/biome | Early foundation | Intermediate candidates | Advanced candidates | Material rationale |
+|---|---|---|---|---|
+| Elderwood woodland | hare, boar, insects | giant bees, webspiders, dire predators | ancient forest guardians | wax, silk, pelts, sap |
+| Crownfields farm lowland | vermin, insects | burrow pests, livestock predators | rare isolated supernatural outbreak | hide, chitin; husbandry separate |
+| Slatewater foothills | grouse, fox | bear, armored crawler | ridge drake, stone guardian | hide, scales, stone |
+| Redstone dry upland | ibex, burrower | scorpion, armored crawler | mineral construct, earth elemental | venom, carapace, resonant residue |
+| Coppergrass steppe | small game, locust | wolves, giant grazers | storm beast, wind spirit | pelts, horn, elemental residue |
+| Starfen wetland | rootling, heron | mire ooze, giant amphibian | ancient mire guardian | gel, secretion, root fiber |
+| Great Mere lake | fish, crayfish | large shell beasts | deep lake serpent | shell, scales, oil |
+| Ironspine alpine | ibex, bear, lynx | frost predators, drakes | glacier constructs, frost spirits | fur, horn, elemental core |
+| Headwater river valley | deer, small fauna | river predators | isolated water guardian | leather, cartilage, essence |
+| Waymeet moor | grouse, hare analogues | bog beasts, dire hounds | storm manifestations | fur, bone, residue |
+| Gloamwood old growth | boar, fox, deer | animated roots, fungal beasts | ancient forest guardians | hide, fiber, spores |
+| Emberwash arid frontier | scorpion, lizard | giant scorpion, sand burrower | salt construct, fire spirit | venom, chitin, heat-resistant materials |
+| Lower Deepvein cave | bats, spiders, cavefish | ooze, crystal crawler | deep constructs, subterranean horrors | silk, gel, mineral core |
+| Starfen Delta coast | crab, eel, oyster | giant crustaceans | tidal elemental, sea serpent | shell, oil, scale |
+| Ruin microhabitat | bats, vermin | animated armor, undead | ancient guardian, spectral manifestation | salvage, binding objects |
+Reserved southern, archipelago, pelagic and deep-world biomes receive separate profiles when authored; no fictional runtime availability.
+ 
+## Material coverage
+docs/map-pilots/bestiary-material-coverage.json enumerates all 123 baseline species with family-level material candidates, excluding intelligent anatomy loot. A material must add logical, narrative or functional value. Confirm species anatomy/scale/edibility/permissions before authoring. Distinguish carcass, shed material, nest/hive, fishing, managed production, carried possessions, construct salvage, elemental residue. No arbitrary coin or universal cores. Avoid tiny organ inventory clutter and guaranteed rare drops. For future giant insects use silk, chitin, venom, honey/wax where biologically appropriate; ooze gel/membrane; drake scale/horn/membrane; elemental residue/crystal only if manifestation supports it; constructs fittings/core; animated flora sap/fiber; undead physical remains or binding residue. Sapient creatures use independent disposition and carried-inventory system.
+ 
+## Executable diagnostic
+node scripts/bestiaryBandAudit.mjs groups canonical population links by place region, habitat and actual seed encounter level, reports region-exclusive species, family counts, canonical drop IDs and recipe uses. It is not a legal travel or encounter availability proof. Synthetic diagnostic passed connector JS; full CLI not locally run.
+ 
+## Expansion order
+First bounded candidate pack: Gloamwood old-growth root creature, Redstone elemental, Starfen ooze, giant bee; supply links to existing craft economy where justified. Prototype before runtime adoption where save/registry validation is unavailable. Then activate existing wildlife in unserved regions, add mid/high difficulty archetypes and progressively extend all biome rows, ensuring cross-linked source/sink and actual player evidence. Intelligent encounter role/inventory prototype and husbandry remain separate. No maturity promotion.
