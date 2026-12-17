@@ -408,7 +408,9 @@ test('mid-band production alternatives preserve ordinary sources and named food 
 });
 
 test('deferred advanced components have existing downstream products without removing ordinary production',()=>{
- for(const [a,b] of [['craft-gloamwood-fungal-repair-stakes','craft-gloamwood-route-repair-stakes'],['craft-ironspine-reinforced-weather-mantle','craft-ironspine-weather-mantle'],['craft-redstone-jointed-miners-brace','craft-redstone-miners-brace']]){
+ assert.equal(getProductionDefinition('craft-gloamwood-route-repair-stakes').outputs[0].itemId,getProductionDefinition('craft-gloamwood-fungal-repair-stakes').outputs[0].itemId);
+ assert.equal(getProductionDefinition('craft-gloamwood-route-repair-stakes').outputs[0].quantity,2);
+ for(const [a,b] of [['craft-gloamwood-fungal-repair-stakes','craft-gloamwood-bramble-repair-stakes'],['craft-ironspine-reinforced-weather-mantle','craft-ironspine-weather-mantle'],['craft-redstone-jointed-miners-brace','craft-redstone-miners-brace']]){
    assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
  }
 });
