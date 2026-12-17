@@ -17,7 +17,7 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 
 | # | Name | Region | Level | Family / role | Stage |
 |---:|---|---|---:|---|---|
-| P1 | Amberwing Giant Bee | Elderwood | 8 | bee / mobile defender | Prior candidate |
+| P1 | Amberwing Giant Bee | Elderwood | 8 | bee / mobile defender | Partial: carcass and recipes authored 588937a; renewable hive pending |
 | P2 | Stonewisp | Redstone Reach | 24 | elemental / durable guardian | Prior candidate |
 | 1 | Hedgebank Burrowmaw | Crownfields | 4 | burrower / ambusher | Authored in `057ed5b`; validation pending (natural encounter, production and economics not yet verified) |
 | 2 | Slateback Ridge Crawler | Slatewater Foothills | 9 | glass-shell / armored | Authored in `057ed5b`; validation pending (natural encounter, production and economics not yet verified) |
@@ -41,8 +41,10 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 ## Implementation checkpoint (2026-12-16)
 
 - Burrowmaw and Ridge Crawler: 057ed5b authors both species, populations, seed encounters, zero coin, raw recovery, regional ownership, six recipes and four processed items. Existing families reused. Vibration metadata is not automatic aggro. Ordinary flax/resin and slate/pitch recipes provide alternative intermediate supply. Existing resin board and tanned hide are canonical inputs. Finished packing insert and tool case are trade materials only; no active equipment effects, dedicated buyer or commission claimed.
-- All other 16 entries (P1/P2 and #3–16) remain unimplemented. Next: validate this checkpoint and implement Amberwing with separate renewable hive authority and explicit venom extraction; Stonewisp follows with neutral residue authority.
+- Amberwing: 588937a adds species/family reuse, population, level8 encounter, explicit zero cash and separate authored butcher/extract actions (overrides legacy wing-name heuristic), two canonical raw items, four recipes and three trade items. Ordinary flax/resin alternative to laminate retained. Existing flax thread, tanned hide and cider vinegar reused; values adjusted for ingredient costs. No poison or equipment effects, dedicated commission, hive harvest, honey or wax implemented. Renewable hive authority is the next bounded unit; Stonewisp follows. P2 and #3–16 remain unimplemented.
 - Exact runtime Check 49980996877, R1 49980996903, R2 49980997126 in progress at inspection. Baseline 8230629 Check and R1 passed; R2 T2a missing Grip for the Resin Crews acceptance, retry requested but cancelled. Prior df578a1 all three passed. No local repository execution, census, band audit, recovery audit or focused tests run in this connector session.
+
+- Validation update: 057ed5b Check 49980996877 and R1 49980996903 PASS; R2 49980997126 cancelled. e720df6 Check 49981291108 failed at repository audit because handoff omitted required version labels; fixed in 588937a, R1 49981291235 PASS, R2 49981291070 in progress at inspection. 588937a Check 49981983977 queued, R1 49981984065 running, R2 49981984073 pending. Focused tests added but execution not confirmed. No local census/diagnostics run.
 
 ## 3. Detailed records
 

@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-**ACTIVE: Bestiary expansion**, per user work order; supersedes geography-first sequencing below. See [temporary specification](BESTIARY_EXPANSION_TEMPORARY.md) and [biome audit](BESTIARY_BIOME_PROGRESSION_AUDIT.md). Bramble/Miregel authored and prior checkpoint df578a1 Check/R1/R2 passed. Burrowmaw (4) and Ridge Crawler (9) authored at 057ed5b; exact Check 49980996877, R1 49980996903, R2 49980997126 pending at inspection. Next: reconcile CI, verify natural access, provenance, alternate production and actual trade; then Amberwing Giant Bee, Stonewisp, remaining #3–16 in order. Geography, intelligent inventories, husbandry and starter identity remain deferred. No maturity promotion.
+**ACTIVE: Bestiary expansion**, per user work order; supersedes geography-first sequencing below. See [temporary specification](BESTIARY_EXPANSION_TEMPORARY.md) and [biome audit](BESTIARY_BIOME_PROGRESSION_AUDIT.md). Bramble/Miregel authored and prior checkpoint df578a1 Check/R1/R2 passed. Burrowmaw (4) and Ridge Crawler (9) authored at 057ed5b; exact Check 49980996877, R1 49980996903, R2 49980997126 pending at inspection. Amberwing carcass/production partial authored 588937a, explicit body action support, hive authority still pending. 057ed5b Check/R1 passed, R2 cancelled; e720df6 Check audit failed on missing handoff version labels (restored 588937a). Next: inspect exact CI, finish renewable hive authority with safe access and separate provenance, then neutral Stonewisp; verify natural access, provenance, alternate production and actual trade. Remaining #3–16 in order. Geography, intelligent inventories, husbandry and starter identity remain deferred. No maturity promotion.
 
 ### Historical/deferred sequences
 
