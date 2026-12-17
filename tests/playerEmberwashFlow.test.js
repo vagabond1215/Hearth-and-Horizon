@@ -49,8 +49,8 @@ test('Emberwash ecology is arid-frontier, provenance-complete, and does not manu
     assert.equal(listEmberwashEcologyFamilies().length, 4);
     assert.equal(listEmberwashSpecies().length, 10);
     assert.equal(listEmberwashPopulations().length, 10);
-    assert.equal(listEmberwashGatheringSources().length, 10);
-    assert.equal(listEmberwashResourceItems().length, 10);
+    assert.equal(listEmberwashGatheringSources().length, 11);
+    assert.equal(listEmberwashResourceItems().length, 11);
 
     for (const species of listEmberwashSpecies()) {
         assert.ok(['passive', 'wary', 'territorial'].includes(species.behavior.aggression), species.id);
@@ -99,6 +99,8 @@ test('every new Emberwash raw has production demand and Cinderwell exposes requi
         'process-emberwash-hare-fur-patch',
         'craft-emberwash-fur-dustwrap',
         'craft-emberwash-feather-dustwrap',
+        'process-emberwash-glasswing-flakes',
+        'process-emberwash-glasswing-abrasion-plate',
         'cook-emberwash-copperback',
         'cook-emberwash-ridge-lizard',
         'process-emberwash-small-lizard-patch',
@@ -117,7 +119,7 @@ test('every new Emberwash raw has production demand and Cinderwell exposes requi
     ];
     const demanded = new Set(processIds.flatMap((id) => getProductionDefinition(id).inputs.map((entry) => entry.itemId)));
     for (const id of rawIds) assert.ok(demanded.has(id), `${id} lacks Emberwash production demand`);
-    assert.equal(listEmberwashProductionItems().length, 21);
+    assert.equal(listEmberwashProductionItems().length, 22);
 
     const tags = new Set([
         ...getWorkstationTagsForPoi(getPointOfInterest('poi-cinderwell-cistern-workyard')),

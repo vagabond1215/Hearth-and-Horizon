@@ -23,7 +23,7 @@ Bestiary and ordinary harvestable fauna; HARVESTABLE_FAUNA_EXPANSION.md governs.
 
 486aa99 exact baseline: Check 50124039743 PASS 1110/1110 (job154553701070, audit/census/benchmarks), R1 50124039635 PASS, R2 50124039804 PASS. Census 144 creatures/537 canonical items/343 processes. Runtime diagnostic 81 families/161 populations/29 encounter-linked/115 unassigned, 157 sources, 23 consumptive and 2 detached; no noncanonical drop species. Prior 8662598 runs superseded/cancelled. No open PRs.
 
-Runtime cb6e08c3f16c813ead17df2befb7b7f7a602aa7d Check 50127381538, R1 50127381586, R2 50127381645 in progress at inspection. No local executable checkout available; newly authored tests not yet confirmed. Nominal values provisional; actual market margins and demand not verified.
+Runtime cb6e08c3f16c813ead17df2befb7b7f7a602aa7d Check 50127381538 job154565205350: audit PASS, tests 1109/1111, two stale Emberwash fixture failures only (source count and explicit demand recipe list), both new/extended nonlethal regressions passed. Census/benchmarks skipped. This corrective successor updates the exact source/raw counts to11, processed count22 and includes both new recipes in the existing demand assertion; no runtime changes or weakened checks. Exact corrective-head CI pending. No local executable checkout available. Nominal values provisional; actual market margins and demand not verified.
 
 ## Completed this pass
 
