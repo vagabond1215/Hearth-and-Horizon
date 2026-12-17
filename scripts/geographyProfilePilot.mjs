@@ -9,13 +9,18 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function hash(seed,x,y){let v=(seed^Math.imul(x,374761393)^Math.imul(y,668265263))>>>0;v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295}
 function noise(seed,x,y){const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b,t=u*u*(3-2*u),s=v*v*(3-2*v);return (hash(seed,a,b)*(1-t)+hash(seed,a+1,b)*t)*(1-s)+(hash(seed,a,b+1)*(1-t)+hash(seed,a+1,b+1)*t)*s}
 function neighbors(i){const x=i%N,y=Math.floor(i/N);return [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<N&&b>=0&&b<N).map(([a,b])=>b*N+a)}
-function valleyCenter(seed,x){return 43+9*Math.sin(x/17)+(noise(seed,x/20,2)-.5)*7}
-function valleyElevation(seed,x,y){const r=Math.abs(y-valleyCenter(seed,x));return 18+(95-x)*.12+Math.min(1,r/24)**2*45+Math.min(1,r/15)*(noise(seed^91,x/13,y/13)-.5)*12}
-function inland(seed){
+const inlandAlignments=Object.freeze({
+ 'reference':Object.freeze({center:43,amplitude:9,roughness:7,halfWidth:24,relief:45}),
+ 'broad-bench':Object.freeze({center:48,amplitude:5,roughness:4,halfWidth:36,relief:38}),
+ 'southern-bend':Object.freeze({center:59,amplitude:7,roughness:4,halfWidth:32,relief:40}),
+});
+function valleyCenter(seed,x,p){return p.center+p.amplitude*Math.sin(x/17)+(noise(seed,x/20,2)-.5)*p.roughness}
+function valleyElevation(seed,x,y,p){const r=Math.abs(y-valleyCenter(seed,x,p));return 18+(95-x)*.12+Math.min(1,r/p.halfWidth)**2*p.relief+Math.min(1,r/15)*(noise(seed^91,x/13,y/13)-.5)*12}
+function inland(seed,p=inlandAlignments.reference){
     const cells=[];
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-        const r=Math.abs(y-valleyCenter(seed,x)),e=valleyElevation(seed,x,y);
-        const slope=Math.atan(Math.hypot(valleyElevation(seed,x+1,y)-valleyElevation(seed,x-1,y),valleyElevation(seed,x,y+1)-valleyElevation(seed,x,y-1))/(2*CELL))*180/Math.PI;
+        const r=Math.abs(y-valleyCenter(seed,x,p)),e=valleyElevation(seed,x,y,p);
+        const slope=Math.atan(Math.hypot(valleyElevation(seed,x+1,y,p)-valleyElevation(seed,x-1,y,p),valleyElevation(seed,x,y+1,p)-valleyElevation(seed,x,y-1,p))/(2*CELL))*180/Math.PI;
         const moisture=clamp(.25+.35*noise(seed^44,x/18,y/18)+.35*Math.exp(-r/6),0,1);
         const river=r<=1.7,flood=!river&&r<5.5,wetland=flood&&moisture>.62;
         const kind=river?'river':wetland?'wetland':slope>=30?'cliff':slope>=15?'hillside':e>=48?'upland':moisture<.45?'woodland':'lowland';
@@ -71,11 +76,13 @@ function inlandRoutes(cells){
     const roads=goals.map(([name,end])=>{if(!Number.isFinite(d[end]))throw Error('Disconnected goal');const path=[];for(let i=end;i!==core;i=prev[i])path.push(i);path.push(core);return {to:name,cells:path.reverse()}});
     return {anchors:[{id:'market',cell:core},...goals.map(([id,cell])=>({id,cell}))],bridge,roads};
 }
-export function generateProfilePilot(seed=5905836,profileId='inland-valley'){
+export function generateProfilePilot(seed=5905836,profileId='inland-valley',alignment='reference'){
     if(!Number.isSafeInteger(seed)||seed<0||seed>0xffffffff||!Object.hasOwn(profiles,profileId))throw Error('Invalid terrain profile or seed');
-    const profile=profiles[profileId],cells=profileId==='coastal-upland'?generateTerrainPilot(seed).cells:inland(seed);
+    if(!Object.hasOwn(inlandAlignments,alignment)||(profileId!=='inland-valley'&&alignment!=='reference'))throw Error('Invalid inland alignment');
+    const profile=profiles[profileId],cells=profileId==='coastal-upland'?generateTerrainPilot(seed).cells:inland(seed,inlandAlignments[alignment]);
     const river=hydrology(cells,profile);slopes(cells);
     const result={version:1,kind:'development-profile-fixture',seed,profileId,width:N,height:N,cellMeters:CELL,cells,river,network:profileId==='inland-valley'?inlandRoutes(cells):null};
+    if(alignment!=='reference')result.alignment=alignment;
     validateProfilePilot(result);return result;
 }
 export function validateProfilePilot(m){

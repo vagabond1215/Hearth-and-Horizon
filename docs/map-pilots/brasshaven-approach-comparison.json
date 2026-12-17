@@ -1,0 +1,1332 @@
+[
+  {
+    "kind": "development-regional-approach-candidate",
+    "seed": 5905836,
+    "alignment": "broad-bench",
+    "anchors": [
+      {
+        "id": "brasshaven-market-ring",
+        "cell": 3021,
+        "elevation": 36.41,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-delvers-ward",
+        "cell": 1756,
+        "elevation": 64.25,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-iron-quay",
+        "cell": 3425,
+        "elevation": 24.88,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-foundry-hall",
+        "cell": 2821,
+        "elevation": 41.95,
+        "kind": "interior-threshold"
+      },
+      {
+        "id": "north-redstone-reach",
+        "cell": 262,
+        "elevation": 62.14,
+        "kind": "regional-approach"
+      },
+      {
+        "id": "deepvein-mine",
+        "cell": 1263,
+        "elevation": 62.87,
+        "kind": "mine-threshold"
+      }
+    ],
+    "routes": [
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-delvers-ward",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            45,
+            31
+          ],
+          [
+            37,
+            24
+          ],
+          [
+            40,
+            19
+          ],
+          [
+            28,
+            18
+          ]
+        ],
+        "length": 285.03,
+        "maxGrade": 14.8,
+        "warnings": [
+          "steeper-than-preferred",
+          "unrounded-turns"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-iron-quay",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            45,
+            31
+          ],
+          [
+            56.71671842700025,
+            31
+          ],
+          [
+            56.809355689395176,
+            31.003581035917616
+          ],
+          [
+            56.90144005618352,
+            31.014302770640043
+          ],
+          [
+            56.992421931657084,
+            31.032101212638725
+          ],
+          [
+            57.081758300209344,
+            31.056870133813536
+          ],
+          [
+            57.16891596726606,
+            31.088461703503857
+          ],
+          [
+            57.253374741600204,
+            31.126687370800102
+          ],
+          [
+            65,
+            35
+          ]
+        ],
+        "length": 209.34,
+        "maxGrade": 6.72,
+        "warnings": [],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-foundry-hall",
+        "status": "development-candidate",
+        "roadClass": "local",
+        "points": [
+          [
+            45,
+            31
+          ],
+          [
+            37,
+            29
+          ]
+        ],
+        "length": 82.46,
+        "maxGrade": 7.57,
+        "warnings": [],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-iron-quay",
+        "to": "north-redstone-reach",
+        "status": "development-candidate",
+        "roadClass": "local",
+        "points": [
+          [
+            65,
+            35
+          ],
+          [
+            65,
+            12.289639948145064
+          ],
+          [
+            65.00535691388545,
+            12.197215028938505
+          ],
+          [
+            65.02135591422585,
+            12.106027890564592
+          ],
+          [
+            65.04778273785351,
+            12.017299737142649
+          ],
+          [
+            65.08428346922233,
+            11.932218841365419
+          ],
+          [
+            65.13036928014557,
+            11.851924630812837
+          ],
+          [
+            65.1854229763221,
+            11.777492428413481
+          ],
+          [
+            69.8145770236779,
+            6.222507571586519
+          ],
+          [
+            69.86963071985443,
+            6.148075369187165
+          ],
+          [
+            69.91571653077766,
+            6.067781158634583
+          ],
+          [
+            69.95221726214649,
+            5.982700262857352
+          ],
+          [
+            69.97864408577415,
+            5.893972109435411
+          ],
+          [
+            69.99464308611455,
+            5.802784971061498
+          ],
+          [
+            70,
+            5.710360051854935
+          ],
+          [
+            70,
+            2
+          ]
+        ],
+        "length": 347.63,
+        "maxGrade": 19.8,
+        "warnings": [
+          "steeper-than-preferred"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-delvers-ward",
+        "to": "deepvein-mine",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            28,
+            18
+          ],
+          [
+            18.356275127315985,
+            16.0712550254632
+          ],
+          [
+            18.270500780236034,
+            16.050796073266316
+          ],
+          [
+            18.186460404224118,
+            16.024093591326213
+          ],
+          [
+            18.10460780606691,
+            15.991291769472836
+          ],
+          [
+            18.025384978843377,
+            15.952567733155627
+          ],
+          [
+            17.949219715221282,
+            15.9081305869898
+          ],
+          [
+            17.876523297434016,
+            15.85822028561939
+          ],
+          [
+            17.80768827641155,
+            15.803106337994286
+          ],
+          [
+            17.74308635205795,
+            15.74308635205795
+          ],
+          [
+            15,
+            13
+          ]
+        ],
+        "length": 144.19,
+        "maxGrade": 5.09,
+        "warnings": [],
+        "legalEdge": false
+      }
+    ],
+    "southApproach": {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "destination": "south-redstone-reach",
+      "boundaryCell": 8973,
+      "status": "explicit-construction-candidate",
+      "direct": {
+        "status": "construction-or-relocation-needed",
+        "roadClass": "freight",
+        "points": null,
+        "length": null,
+        "maxGrade": null,
+        "warnings": []
+      },
+      "crossing": {
+        "type": "bridge-or-raised-causeway",
+        "northCell": 4364,
+        "southCell": 5708,
+        "spanCells": [
+          4460,
+          4556,
+          4652,
+          4748,
+          4844,
+          4940,
+          5036,
+          5132,
+          5228,
+          5324,
+          5420,
+          5516,
+          5612
+        ],
+        "spanMeters": 140,
+        "deckGrade": 0.84,
+        "deckRaiseMeters": 1.84,
+        "headClearance": 2,
+        "groundMargin": 2.24,
+        "northRamp": {
+          "groundCell": 4172,
+          "abutmentCell": 4364,
+          "lengthMeters": 20,
+          "grade": 1.2,
+          "deckHeight": 28.23,
+          "minimumGroundMargin": 0
+        },
+        "southRamp": {
+          "groundCell": 5900,
+          "abutmentCell": 5708,
+          "lengthMeters": 20,
+          "grade": 5.2,
+          "deckHeight": 27.06,
+          "minimumGroundMargin": 0
+        },
+        "screened": true,
+        "blockers": [],
+        "legalEdge": false,
+        "built": false,
+        "score": 598.9721576595654,
+        "northApproach": {
+          "status": "development-candidate",
+          "roadClass": "freight",
+          "points": [
+            [
+              45,
+              31
+            ],
+            [
+              44,
+              43
+            ]
+          ],
+          "length": 120.42,
+          "maxGrade": 9.69,
+          "warnings": [
+            "steeper-than-preferred"
+          ]
+        },
+        "southApproach": {
+          "status": "development-candidate",
+          "roadClass": "freight",
+          "points": [
+            [
+              44,
+              61
+            ],
+            [
+              41,
+              73
+            ],
+            [
+              41,
+              79
+            ],
+            [
+              45,
+              83
+            ],
+            [
+              39,
+              89
+            ],
+            [
+              45,
+              93
+            ]
+          ],
+          "length": 397.23,
+          "maxGrade": 14.99,
+          "warnings": [
+            "steeper-than-preferred",
+            "unrounded-turns"
+          ]
+        },
+        "status": "explicit-construction-candidate"
+      },
+      "legalEdge": false
+    },
+    "crossingScreen": {
+      "screened": 40,
+      "considered": 40,
+      "evaluated": [
+        {
+          "type": "bridge-or-raised-causeway",
+          "northCell": 4364,
+          "southCell": 5708,
+          "spanCells": [
+            4460,
+            4556,
+            4652,
+            4748,
+            4844,
+            4940,
+            5036,
+            5132,
+            5228,
+            5324,
+            5420,
+            5516,
+            5612
+          ],
+          "spanMeters": 140,
+          "deckGrade": 0.84,
+          "deckRaiseMeters": 1.84,
+          "headClearance": 2,
+          "groundMargin": 2.24,
+          "northRamp": {
+            "groundCell": 4172,
+            "abutmentCell": 4364,
+            "lengthMeters": 20,
+            "grade": 1.2,
+            "deckHeight": 28.23,
+            "minimumGroundMargin": 0
+          },
+          "southRamp": {
+            "groundCell": 5900,
+            "abutmentCell": 5708,
+            "lengthMeters": 20,
+            "grade": 5.2,
+            "deckHeight": 27.06,
+            "minimumGroundMargin": 0
+          },
+          "screened": true,
+          "blockers": [],
+          "legalEdge": false,
+          "built": false,
+          "score": 598.9721576595654,
+          "northApproach": {
+            "status": "development-candidate",
+            "roadClass": "freight",
+            "points": [
+              [
+                45,
+                31
+              ],
+              [
+                44,
+                43
+              ]
+            ],
+            "length": 120.42,
+            "maxGrade": 9.69,
+            "warnings": [
+              "steeper-than-preferred"
+            ]
+          },
+          "southApproach": {
+            "status": "development-candidate",
+            "roadClass": "freight",
+            "points": [
+              [
+                44,
+                61
+              ],
+              [
+                41,
+                73
+              ],
+              [
+                41,
+                79
+              ],
+              [
+                45,
+                83
+              ],
+              [
+                39,
+                89
+              ],
+              [
+                45,
+                93
+              ]
+            ],
+            "length": 397.23,
+            "maxGrade": 14.99,
+            "warnings": [
+              "steeper-than-preferred",
+              "unrounded-turns"
+            ]
+          },
+          "status": "explicit-construction-candidate"
+        }
+      ],
+      "rejected": []
+    },
+    "waterfront": {
+      "status": "roadhead-candidate-landing-unresolved",
+      "fromCell": 3425,
+      "bankCell": 3713,
+      "waterCell": 4289,
+      "approach": {
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            65,
+            35
+          ],
+          [
+            65,
+            38
+          ]
+        ],
+        "length": 30,
+        "maxGrade": 4.1,
+        "warnings": []
+      },
+      "shoreRunMeters": 60,
+      "bankAboveConditionedHead": 1.93,
+      "navigation": "not-established",
+      "floodClearance": "not-established",
+      "legalEdge": false,
+      "built": false
+    },
+    "land": {
+      "farmExcluded": 1751,
+      "farmUnknown": 7465,
+      "ranchExcluded": 1056,
+      "ranchUnknown": 8160,
+      "unassignedCells": 9209
+    },
+    "caravanStops": [
+      {
+        "id": "stop-brasshaven-iron-quay-caravan",
+        "coordinate": null
+      },
+      {
+        "id": "stop-brasshaven-iron-quay-eastbound",
+        "coordinate": null
+      }
+    ],
+    "canonical": false,
+    "terrainSummary": {
+      "width": 96,
+      "height": 96,
+      "cellMeters": 10,
+      "riverCells": 330,
+      "uplandCells": 3549,
+      "seaCells": 0
+    }
+  },
+  {
+    "kind": "development-regional-approach-candidate",
+    "seed": 5905836,
+    "alignment": "southern-bend",
+    "anchors": [
+      {
+        "id": "brasshaven-market-ring",
+        "cell": 4173,
+        "elevation": 43.11,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-delvers-ward",
+        "cell": 3196,
+        "elevation": 67.11,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-iron-quay",
+        "cell": 4289,
+        "elevation": 26.96,
+        "kind": "outdoor"
+      },
+      {
+        "id": "brasshaven-foundry-hall",
+        "cell": 3973,
+        "elevation": 53.14,
+        "kind": "interior-threshold"
+      },
+      {
+        "id": "north-redstone-reach",
+        "cell": 262,
+        "elevation": 64.14,
+        "kind": "regional-approach"
+      },
+      {
+        "id": "deepvein-mine",
+        "cell": 2511,
+        "elevation": 72.65,
+        "kind": "mine-threshold"
+      }
+    ],
+    "routes": [
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-delvers-ward",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            45,
+            43
+          ],
+          [
+            50,
+            34
+          ],
+          [
+            38,
+            33
+          ],
+          [
+            28,
+            33
+          ]
+        ],
+        "length": 323.37,
+        "maxGrade": 13.79,
+        "warnings": [
+          "steeper-than-preferred",
+          "unrounded-turns"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-iron-quay",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            45,
+            43
+          ],
+          [
+            56.92529070204174,
+            43
+          ],
+          [
+            56.999855631909334,
+            43.00231887748289
+          ],
+          [
+            57.07413238354879,
+            43.0092665479436
+          ],
+          [
+            65,
+            44
+          ]
+        ],
+        "length": 200.62,
+        "maxGrade": 9.9,
+        "warnings": [
+          "steeper-than-preferred"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-market-ring",
+        "to": "brasshaven-foundry-hall",
+        "status": "development-candidate",
+        "roadClass": "local",
+        "points": [
+          [
+            45,
+            43
+          ],
+          [
+            37,
+            41
+          ]
+        ],
+        "length": 82.46,
+        "maxGrade": 14.19,
+        "warnings": [
+          "steeper-than-preferred"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-iron-quay",
+        "to": "north-redstone-reach",
+        "status": "development-candidate",
+        "roadClass": "local",
+        "points": [
+          [
+            65,
+            44
+          ],
+          [
+            64,
+            32
+          ],
+          [
+            66,
+            25
+          ],
+          [
+            70,
+            21
+          ],
+          [
+            70,
+            2
+          ]
+        ],
+        "length": 439.79,
+        "maxGrade": 19.59,
+        "warnings": [
+          "steeper-than-preferred",
+          "unrounded-turns"
+        ],
+        "legalEdge": false
+      },
+      {
+        "from": "brasshaven-delvers-ward",
+        "to": "deepvein-mine",
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            28,
+            33
+          ],
+          [
+            20.322456699506287,
+            31.080614174876573
+          ],
+          [
+            20.233535626694,
+            31.054699513722845
+          ],
+          [
+            20.146878116282725,
+            31.022003906340185
+          ],
+          [
+            20.063000413953063,
+            30.982722130607694
+          ],
+          [
+            19.982402205206256,
+            30.937088200253115
+          ],
+          [
+            19.905563638582596,
+            30.88537397076043
+          ],
+          [
+            19.83294246526757,
+            30.827887519842402
+          ],
+          [
+            19.76497131212603,
+            30.76497131212603
+          ],
+          [
+            15,
+            26
+          ]
+        ],
+        "length": 153.01,
+        "maxGrade": 9.69,
+        "warnings": [
+          "steeper-than-preferred"
+        ],
+        "legalEdge": false
+      }
+    ],
+    "southApproach": {
+      "routeId": "route-brasshaven-south-redstone-road",
+      "stopId": "stop-brasshaven-market-south-road",
+      "coordinate": {
+        "x": 2,
+        "y": 4
+      },
+      "destination": "south-redstone-reach",
+      "boundaryCell": 8973,
+      "status": "explicit-construction-candidate",
+      "direct": {
+        "status": "construction-or-relocation-needed",
+        "roadClass": "freight",
+        "points": null,
+        "length": null,
+        "maxGrade": null,
+        "warnings": []
+      },
+      "crossing": {
+        "type": "bridge-or-raised-causeway",
+        "northCell": 5610,
+        "southCell": 6954,
+        "spanCells": [
+          5706,
+          5802,
+          5898,
+          5994,
+          6090,
+          6186,
+          6282,
+          6378,
+          6474,
+          6570,
+          6666,
+          6762,
+          6858
+        ],
+        "spanMeters": 140,
+        "deckGrade": 0.1,
+        "deckRaiseMeters": 1.69,
+        "headClearance": 2,
+        "groundMargin": 2.3,
+        "northRamp": {
+          "groundCell": 5418,
+          "abutmentCell": 5610,
+          "lengthMeters": 20,
+          "grade": 1.1,
+          "deckHeight": 28.32,
+          "minimumGroundMargin": 0
+        },
+        "southRamp": {
+          "groundCell": 7146,
+          "abutmentCell": 6954,
+          "lengthMeters": 20,
+          "grade": 0.15,
+          "deckHeight": 28.46,
+          "minimumGroundMargin": 0
+        },
+        "screened": true,
+        "blockers": [],
+        "legalEdge": false,
+        "built": false,
+        "score": 482.6704812579768,
+        "northApproach": {
+          "status": "development-candidate",
+          "roadClass": "freight",
+          "points": [
+            [
+              45,
+              43
+            ],
+            [
+              40.34411876095438,
+              53.242938725900366
+            ],
+            [
+              40.30760350813986,
+              53.332733836259
+            ],
+            [
+              40.2784550988841,
+              53.42518325902781
+            ],
+            [
+              40.25686373719529,
+              53.51968372798353
+            ],
+            [
+              40.24297031458828,
+              53.615618593077976
+            ],
+            [
+              40.236865490716035,
+              53.712361844304695
+            ],
+            [
+              40.23858910178229,
+              53.809282196642684
+            ],
+            [
+              40.2481299005958,
+              53.90574720942155
+            ],
+            [
+              40.265425629962365,
+              54.00112741322772
+            ],
+            [
+              40.29036342893575,
+              54.09480041742205
+            ],
+            [
+              40.3227805692765,
+              54.18615497146592
+            ],
+            [
+              40.36246551731318,
+              54.27459495355407
+            ],
+            [
+              40.40915931427671,
+              54.35954326052694
+            ],
+            [
+              40.46255726610084,
+              54.44044557367938
+            ],
+            [
+              40.522310931662176,
+              54.51677397589253
+            ],
+            [
+              40.58803039648565,
+              54.58803039648565
+            ],
+            [
+              42,
+              56
+            ]
+          ],
+          "length": 147.02,
+          "maxGrade": 14.46,
+          "warnings": [
+            "steeper-than-preferred"
+          ]
+        },
+        "southApproach": {
+          "status": "development-candidate",
+          "roadClass": "freight",
+          "points": [
+            [
+              42,
+              74
+            ],
+            [
+              39,
+              86
+            ],
+            [
+              36,
+              91
+            ],
+            [
+              45,
+              93
+            ]
+          ],
+          "length": 274.2,
+          "maxGrade": 14.75,
+          "warnings": [
+            "steeper-than-preferred",
+            "unrounded-turns"
+          ]
+        },
+        "status": "explicit-construction-candidate"
+      },
+      "legalEdge": false
+    },
+    "crossingScreen": {
+      "screened": 37,
+      "considered": 40,
+      "evaluated": [
+        {
+          "type": "bridge-or-raised-causeway",
+          "northCell": 5610,
+          "southCell": 6954,
+          "spanCells": [
+            5706,
+            5802,
+            5898,
+            5994,
+            6090,
+            6186,
+            6282,
+            6378,
+            6474,
+            6570,
+            6666,
+            6762,
+            6858
+          ],
+          "spanMeters": 140,
+          "deckGrade": 0.1,
+          "deckRaiseMeters": 1.69,
+          "headClearance": 2,
+          "groundMargin": 2.3,
+          "northRamp": {
+            "groundCell": 5418,
+            "abutmentCell": 5610,
+            "lengthMeters": 20,
+            "grade": 1.1,
+            "deckHeight": 28.32,
+            "minimumGroundMargin": 0
+          },
+          "southRamp": {
+            "groundCell": 7146,
+            "abutmentCell": 6954,
+            "lengthMeters": 20,
+            "grade": 0.15,
+            "deckHeight": 28.46,
+            "minimumGroundMargin": 0
+          },
+          "screened": true,
+          "blockers": [],
+          "legalEdge": false,
+          "built": false,
+          "score": 482.6704812579768,
+          "northApproach": {
+            "status": "development-candidate",
+            "roadClass": "freight",
+            "points": [
+              [
+                45,
+                43
+              ],
+              [
+                40.34411876095438,
+                53.242938725900366
+              ],
+              [
+                40.30760350813986,
+                53.332733836259
+              ],
+              [
+                40.2784550988841,
+                53.42518325902781
+              ],
+              [
+                40.25686373719529,
+                53.51968372798353
+              ],
+              [
+                40.24297031458828,
+                53.615618593077976
+              ],
+              [
+                40.236865490716035,
+                53.712361844304695
+              ],
+              [
+                40.23858910178229,
+                53.809282196642684
+              ],
+              [
+                40.2481299005958,
+                53.90574720942155
+              ],
+              [
+                40.265425629962365,
+                54.00112741322772
+              ],
+              [
+                40.29036342893575,
+                54.09480041742205
+              ],
+              [
+                40.3227805692765,
+                54.18615497146592
+              ],
+              [
+                40.36246551731318,
+                54.27459495355407
+              ],
+              [
+                40.40915931427671,
+                54.35954326052694
+              ],
+              [
+                40.46255726610084,
+                54.44044557367938
+              ],
+              [
+                40.522310931662176,
+                54.51677397589253
+              ],
+              [
+                40.58803039648565,
+                54.58803039648565
+              ],
+              [
+                42,
+                56
+              ]
+            ],
+            "length": 147.02,
+            "maxGrade": 14.46,
+            "warnings": [
+              "steeper-than-preferred"
+            ]
+          },
+          "southApproach": {
+            "status": "development-candidate",
+            "roadClass": "freight",
+            "points": [
+              [
+                42,
+                74
+              ],
+              [
+                39,
+                86
+              ],
+              [
+                36,
+                91
+              ],
+              [
+                45,
+                93
+              ]
+            ],
+            "length": 274.2,
+            "maxGrade": 14.75,
+            "warnings": [
+              "steeper-than-preferred",
+              "unrounded-turns"
+            ]
+          },
+          "status": "explicit-construction-candidate"
+        }
+      ],
+      "rejected": [
+        {
+          "type": "bridge-or-raised-causeway",
+          "northCell": 5884,
+          "southCell": 7228,
+          "spanCells": [
+            5980,
+            6076,
+            6172,
+            6268,
+            6364,
+            6460,
+            6556,
+            6652,
+            6748,
+            6844,
+            6940,
+            7036,
+            7132
+          ],
+          "spanMeters": 140,
+          "deckGrade": 0.04,
+          "deckRaiseMeters": 4.2,
+          "headClearance": 2,
+          "groundMargin": 4.48,
+          "northRamp": {
+            "groundCell": 5596,
+            "abutmentCell": 5884,
+            "lengthMeters": 30,
+            "grade": 8.97,
+            "deckHeight": 30.41,
+            "minimumGroundMargin": 0
+          },
+          "southRamp": {
+            "groundCell": 7516,
+            "abutmentCell": 7228,
+            "lengthMeters": 30,
+            "grade": 9.63,
+            "deckHeight": 30.47,
+            "minimumGroundMargin": 0
+          },
+          "screened": false,
+          "blockers": [
+            "outside-illustrative-raise-budget"
+          ],
+          "legalEdge": false,
+          "built": false,
+          "score": 635.4313619501853
+        },
+        {
+          "type": "bridge-or-raised-causeway",
+          "northCell": 5882,
+          "southCell": 7226,
+          "spanCells": [
+            5978,
+            6074,
+            6170,
+            6266,
+            6362,
+            6458,
+            6554,
+            6650,
+            6746,
+            6842,
+            6938,
+            7034,
+            7130
+          ],
+          "spanMeters": 140,
+          "deckGrade": 0.01,
+          "deckRaiseMeters": 4.38,
+          "headClearance": 2,
+          "groundMargin": 4.51,
+          "northRamp": {
+            "groundCell": 5594,
+            "abutmentCell": 5882,
+            "lengthMeters": 30,
+            "grade": 9.77,
+            "deckHeight": 30.69,
+            "minimumGroundMargin": 0
+          },
+          "southRamp": {
+            "groundCell": 7514,
+            "abutmentCell": 7226,
+            "lengthMeters": 30,
+            "grade": 10.57,
+            "deckHeight": 30.68,
+            "minimumGroundMargin": 0
+          },
+          "screened": false,
+          "blockers": [
+            "outside-illustrative-raise-budget"
+          ],
+          "legalEdge": false,
+          "built": false,
+          "score": 667.9487374764083
+        },
+        {
+          "type": "bridge-or-raised-causeway",
+          "northCell": 5784,
+          "southCell": 7128,
+          "spanCells": [
+            5880,
+            5976,
+            6072,
+            6168,
+            6264,
+            6360,
+            6456,
+            6552,
+            6648,
+            6744,
+            6840,
+            6936,
+            7032
+          ],
+          "spanMeters": 140,
+          "deckGrade": 0.51,
+          "deckRaiseMeters": 4.28,
+          "headClearance": 2.01,
+          "groundMargin": 4.51,
+          "northRamp": {
+            "groundCell": 5496,
+            "abutmentCell": 5784,
+            "lengthMeters": 30,
+            "grade": 8.1,
+            "deckHeight": 31.39,
+            "minimumGroundMargin": 0
+          },
+          "southRamp": {
+            "groundCell": 7416,
+            "abutmentCell": 7128,
+            "lengthMeters": 30,
+            "grade": 11,
+            "deckHeight": 30.67,
+            "minimumGroundMargin": 0
+          },
+          "screened": false,
+          "blockers": [
+            "outside-illustrative-raise-budget"
+          ],
+          "legalEdge": false,
+          "built": false,
+          "score": 699.196164931361
+        }
+      ]
+    },
+    "waterfront": {
+      "status": "roadhead-candidate-landing-unresolved",
+      "fromCell": 4289,
+      "bankCell": 4577,
+      "waterCell": 5153,
+      "approach": {
+        "status": "development-candidate",
+        "roadClass": "freight",
+        "points": [
+          [
+            65,
+            44
+          ],
+          [
+            65,
+            47
+          ]
+        ],
+        "length": 30,
+        "maxGrade": 10.3,
+        "warnings": [
+          "steeper-than-preferred"
+        ]
+      },
+      "shoreRunMeters": 60,
+      "bankAboveConditionedHead": 2.11,
+      "navigation": "not-established",
+      "floodClearance": "not-established",
+      "legalEdge": false,
+      "built": false
+    },
+    "land": {
+      "farmExcluded": 2316,
+      "farmUnknown": 6900,
+      "ranchExcluded": 1056,
+      "ranchUnknown": 8160,
+      "unassignedCells": 9209
+    },
+    "caravanStops": [
+      {
+        "id": "stop-brasshaven-iron-quay-caravan",
+        "coordinate": null
+      },
+      {
+        "id": "stop-brasshaven-iron-quay-eastbound",
+        "coordinate": null
+      }
+    ],
+    "canonical": false,
+    "terrainSummary": {
+      "width": 96,
+      "height": 96,
+      "cellMeters": 10,
+      "riverCells": 328,
+      "uplandCells": 4354,
+      "seaCells": 0
+    }
+  }
+]
