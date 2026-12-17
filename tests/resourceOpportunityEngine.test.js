@@ -290,3 +290,30 @@ test('Burrowmaw and Ridge Crawler seed recovery is canonical and exactly once', 
         }
     }
 });
+
+test('Amberwing carcass recovery separates chitin and gland without honey or wax', () => {
+    const enemy = createSeedEnemies().find(entry => entry.id === 'enemy-elderwood-amberwing');
+    assert.ok(enemy);
+    assert.equal(enemy.coinValue, 0);
+    assert.equal(enemy.level, 8);
+    const state = createInitialState();
+    state.currentPlaceId = 'west-elderwood';
+    const created = createDefeatedEnemyResourceOpportunity(state, enemy);
+    assert.equal(created.ok, true);
+    assert.deepEqual(created.data.opportunity.actions.map(entry => entry.id).sort(), ['butcher','extract']);
+    for (const [action, part] of [['butcher','chitin'],['extract','venom-gland']]) {
+        const started = startResourceRecovery(state, created.data.opportunity.id, action, {toolTags:['cutting'], rng:()=>0});
+        assert.equal(started.ok, true);
+        advanceWorldTime(state, started.data.task.durationSeconds);
+        const [completed] = reconcileResourceRecoveries(state, {rng:()=>1});
+        assert.equal(completed.items.length, 1);
+        const item = state.player.inventory.find(entry => entry.id === 'item-elderwood-amberwing-' + part);
+        assert.ok(item);
+        assert.equal(item.provenance[0].type, 'body');
+        assert.equal(item.provenance[0].sourceId, enemy.id);
+        assert.equal(item.provenance[0].action, action);
+        assert.deepEqual(reconcileResourceRecoveries(state), []);
+    }
+    assert.equal(created.data.opportunity.outputs.length, 2);
+    assert.ok(created.data.opportunity.outputs.every(entry => !/honey|wax|comb/.test(entry.itemId)));
+});

@@ -1,4 +1,8 @@
 export const LOOT_TABLES = Object.freeze({
+    elderwoodAmberwingRecovery: lootTable('elderwoodAmberwingRecovery', 'Amberwing Giant Bee Recoveries', [
+        drop('item-elderwood-amberwing-chitin', 'Amberwing Chitin', 'material', 0.72, { tags:['material','chitin','insect','elderwood'], valueCoin:13, recoveryAction:'butcher' }),
+        drop('item-elderwood-amberwing-venom-gland', 'Amberwing Venom Gland', 'material', 0.42, { tags:['material','venom','gland','insect','elderwood'], valueCoin:17, recoveryAction:'extract' }),
+    ]),
     crownfieldsBurrowmawRecovery: lootTable('crownfieldsBurrowmawRecovery', 'Hedgebank Burrowmaw Recoveries', [
         drop('item-crownfields-burrowmaw-cuticle', "Burrowmaw Cuticle", 'material', 0.78, { tags:["material","cuticle","vermiform","crownfields"], valueCoin:6 }),
         drop('item-crownfields-burrowmaw-soil-gel', "Burrowmaw Soil Gel", 'material', 0.5, { tags:["material","gel","vermiform","crownfields"], valueCoin:5 }),
@@ -81,5 +85,6 @@ function drop(id, name, kind, chance, options = {}) {
         quantity: options.quantity ?? 1,
         valueCoin: options.valueCoin ?? 0,
         tags: Object.freeze(options.tags ?? []),
+        ...(options.recoveryAction ? { recoveryAction: options.recoveryAction } : {}),
     });
 }

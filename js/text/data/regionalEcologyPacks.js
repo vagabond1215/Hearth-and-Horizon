@@ -60,17 +60,19 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 39;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 40;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
     placeId: 'west-elderwood', ownsPlace: false,
     speciesIds: [
+        'species-elderwood-amberwing',
         'species-elderwood-barkboar', 'species-elderwood-lantern-moth', 'species-elderwood-embercoat-fox',
         'species-timbercross-river-otter', 'species-elderwood-moss-owl', 'species-elderwood-amber-bee',
         'species-timbercross-moss-shell-turtle',
     ],
     populationIds: [
+        'population-elderwood-amberwing',
         'population-west-elderwood-barkboars', 'population-west-elderwood-lantern-moths',
         'population-east-elderwood-embercoat-foxes', 'population-timbercross-river-otters',
         'population-west-elderwood-moss-owls', 'population-east-elderwood-amber-bees',
@@ -82,6 +84,7 @@ export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
         'source-west-elderwood-ghost-orchid-hollow', 'source-west-elderwood-blackheart-windfall',
     ],
     itemIds: [
+        'item-elderwood-amberwing-chitin', 'item-elderwood-amberwing-venom-gland',
         'item-elderwood-amber-resin', 'item-elderwood-duskcap', 'item-elderwood-barkboar-hide',
         'item-elderwood-hazel-nut', 'item-elderwood-crabapple', 'item-elderwood-ghost-orchid',
         'item-elderwood-blackheart-heartwood',

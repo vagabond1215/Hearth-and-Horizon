@@ -333,6 +333,8 @@ function inferOpportunityType(ecosystem, family) {
 function inferRecoveryAction(drop, ecosystem, family) {
     if (family === 'construct' || ecosystem === 'construct') return 'salvage';
     if (ecosystem === 'raider' || ecosystem === 'humanoid') return 'search';
+    // Explicit body recovery overrides legacy name/tag heuristics, never salvage or carried inventory.
+    if (['skin','butcher','pluck','extract'].includes(drop.recoveryAction)) return drop.recoveryAction;
     if ((drop.tags ?? []).includes('hide')) return 'skin';
     if ((drop.tags ?? []).includes('feather')) return 'pluck';
     if (ecosystem === 'plantoid' || ecosystem === 'amorphous') return 'extract';

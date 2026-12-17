@@ -203,6 +203,11 @@ export function createSeedNpcs() {
 export function createSeedEnemies() {
     return [
         createEnemy({
+            id:'enemy-elderwood-amberwing', coinValue:0, speciesId:'species-elderwood-amberwing', name:'Amberwing Giant Bee', family:'bee', ecosystem:'insect',
+            zoneId:'west-elderwood', level:8, expValue:165, lootTableId:'elderwoodAmberwingRecovery', baseAttributes:{ dex:2, agi:3, vit:-1 },
+            aggro:{ sight:false, sound:false, magic:false, lowHp:false },
+        }),
+        createEnemy({
             id:'enemy-crownfields-burrowmaw', coinValue:0, speciesId:'species-crownfields-burrowmaw', name:"Hedgebank Burrowmaw", family:'burrower', ecosystem:'vermiform',
             zoneId:'crownfields', level:4, expValue:75, lootTableId:'crownfieldsBurrowmawRecovery', baseAttributes:{ str: 1, vit: 1, agi: -1 },
             aggro:{ sight:false, sound:false, magic:false, lowHp:false },

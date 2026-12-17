@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 50;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 51;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -322,10 +322,13 @@ export const ELDERWOOD_LEGACY_ECOLOGY_REPAIR_PACK = createContentPack({
 export const ELDERWOOD_HUNT_TIMBER_PACK = createContentPack({
     id: 'pack-elderwood-hunt-timber', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
     ownership: { scope: 'region', regionIds: ['elderwood'], steward: 'thornwall-hunt-timber' },
-    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-elderwood-ecology-breadth'],
+    dependencies: ['pack-shared-foundation', 'pack-elderwood-opening', 'pack-elderwood-ecology-breadth', 'pack-regional-ingredient-luxury-processing'],
     metadata: { name: 'Elderwood Hunt-Timber Pack', notes: 'Dense Elderwood hunt, forestry, tanning, road-repair, and field-technique tranche connecting Barkboar recovery and forest gathering to useful gear, civic work, and persistent relationships.' },
     records: {
         items: [
+            { id:'item-elderwood-amberwing-laminate', catalogRef:true },
+            { id:'item-elderwood-amberwing-sheath', catalogRef:true },
+            { id:'item-elderwood-amberwing-reagent', catalogRef:true },
             { id: 'item-elderwood-resin-board', catalogRef: true },
             { id: 'item-elderwood-hide-binding', catalogRef: true },
             { id: 'item-elderwood-tanned-hide', catalogRef: true },
@@ -342,6 +345,10 @@ export const ELDERWOOD_HUNT_TIMBER_PACK = createContentPack({
         ],
         npcSchedules: [{ id: 'schedule-thornwall-oren-vale', catalogRef: true }],
         recipes: [
+            { id:'process-elderwood-amberwing-laminate', catalogRef:true },
+            { id:'process-elderwood-fiber-laminate', catalogRef:true },
+            { id:'craft-elderwood-amberwing-sheath', catalogRef:true },
+            { id:'process-elderwood-amberwing-reagent', catalogRef:true },
             { id: 'craft-elderwood-resin-board', catalogRef: true },
             { id: 'craft-elderwood-hide-binding', catalogRef: true },
             { id: 'process-elderwood-tanned-hide', catalogRef: true },

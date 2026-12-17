@@ -14,9 +14,12 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 19;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 20;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-elderwood-amberwing-laminate': productionItem({ id:'item-elderwood-amberwing-laminate', name:"Tool Laminate", kind:ITEM_KINDS.MATERIAL, tags:["material","laminate","component","elderwood"], valueCoin:48, sourceId:'process-elderwood-amberwing-laminate', action:'process', sinks:["craftIngredient","trade"] }),
+    'item-elderwood-amberwing-sheath': productionItem({ id:'item-elderwood-amberwing-sheath', name:"Laminated Tool Sheath", kind:ITEM_KINDS.MATERIAL, tags:["material","tool-sheath","elderwood"], valueCoin:96, sourceId:'craft-elderwood-amberwing-sheath', action:'craft', sinks:["trade"] }),
+    'item-elderwood-amberwing-reagent': productionItem({ id:'item-elderwood-amberwing-reagent', name:"Amberwing Research Sample", kind:ITEM_KINDS.MATERIAL, tags:["material","research","reagent","elderwood"], valueCoin:48, sourceId:'process-elderwood-amberwing-reagent', action:'process', sinks:["trade"] }),
     'item-crownfields-burrowmaw-pad': productionItem({ id:'item-crownfields-burrowmaw-pad', name:"Bound Packing Pad", kind:ITEM_KINDS.MATERIAL, tags:["material","packing","component","crownfields"], valueCoin:13, sourceId:'process-crownfields-burrowmaw-pad', action:'process', sinks:["craftIngredient","trade"] }),
     'item-crownfields-packing-insert': productionItem({ id:'item-crownfields-packing-insert', name:"Protective Packing Insert", kind:ITEM_KINDS.MATERIAL, tags:["material","packing","component","crownfields"], valueCoin:55, sourceId:'craft-crownfields-packing-insert', action:'craft', sinks:["trade"] }),
     'item-slatewater-crawler-plate': productionItem({ id:'item-slatewater-crawler-plate', name:"Reinforcing Plate", kind:ITEM_KINDS.MATERIAL, tags:["material","reinforcement","component","slatewater"], valueCoin:27, sourceId:'process-slatewater-crawler-plate', action:'process', sinks:["craftIngredient","trade"] }),

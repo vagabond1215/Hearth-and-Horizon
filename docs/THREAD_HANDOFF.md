@@ -4,6 +4,15 @@
 
 ## Checkpoint
 
+```text
+Product:       0.1.4-prealpha
+Package:       0.1.4-prealpha
+Account Save:  5
+Game State:    23
+Data:          96
+Benchmark:     3
+```
+
 2026-12-16: inspected baseline 82306290e137b15310bfd656bca56091156841cc; runtime checkpoint 057ed5b84fe6e77c4a2e23bf7fdc3ef60387f62f. Product/package 0.1.4-prealpha; Account Save 5, Game State 23, Data 96, Benchmark 3. No schema change or maturity promotion. No open PRs at startup. This documentation/test successor is not the runtime evidence SHA.
 
 ## Current assignment — ACTIVE

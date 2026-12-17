@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 4;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 5;
 
 const DEFINITIONS = Object.freeze({
+    'item-elderwood-amberwing-chitin': hunted({ id:'item-elderwood-amberwing-chitin', name:'Amberwing Chitin', tags:['material','chitin','insect','elderwood'], valueCoin:13, sourceId:'enemy-elderwood-amberwing', placeId:'west-elderwood', action:'butcher', sinks:['processInput','trade'] }),
+    'item-elderwood-amberwing-venom-gland': hunted({ id:'item-elderwood-amberwing-venom-gland', name:'Amberwing Venom Gland', tags:['material','venom','gland','insect','elderwood'], valueCoin:17, sourceId:'enemy-elderwood-amberwing', placeId:'west-elderwood', action:'extract', sinks:['processInput','trade'] }),
     'item-crownfields-burrowmaw-cuticle': hunted({ id:'item-crownfields-burrowmaw-cuticle', name:"Burrowmaw Cuticle", tags:["material","cuticle","vermiform","crownfields"], valueCoin:6, sourceId:'enemy-crownfields-burrowmaw', placeId:'crownfields', action:'extract', sinks:['processInput','trade'] }),
     'item-crownfields-burrowmaw-soil-gel': hunted({ id:'item-crownfields-burrowmaw-soil-gel', name:"Burrowmaw Soil Gel", tags:["material","gel","vermiform","crownfields"], valueCoin:5, sourceId:'enemy-crownfields-burrowmaw', placeId:'crownfields', action:'extract', sinks:['processInput','trade'] }),
     'item-slatewater-ridge-crawler-carapace': hunted({ id:'item-slatewater-ridge-crawler-carapace', name:"Slateback Carapace", tags:["material","carapace","chitin","slatewater"], valueCoin:15, sourceId:'enemy-slatewater-ridge-crawler', placeId:'slatewater-foothills', action:'butcher', sinks:['processInput','trade'] }),
