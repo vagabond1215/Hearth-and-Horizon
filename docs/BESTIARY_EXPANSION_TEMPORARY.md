@@ -23,7 +23,7 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 | 2 | Slateback Ridge Crawler | Slatewater Foothills | 9 | glass-shell / armored | Authored in `057ed5b`; validation pending (natural encounter, production and economics not yet verified) |
 | 3 | Coppergrass Windfang | Coppergrass Steppe | 14 | steppe-wolf / pack hunter | Authored 51b3dea; explicit named hostile hunt, CI pending |
 | 4 | Mereplate Crayback | Great Mere | 17 | crayfish / armored | Authored fd5a70b; named westshore hunt, CI pending |
-| 5 | Coldstream Reedstalker | Headwater Vale | 19 | giant amphibian / ambusher | New |
+| 5 | Coldstream Reedstalker | Headwater Vale | 19 | giant amphibian / ambusher | Authored 656d055; named upper-vale hunt, CI pending |
 | 6 | Cairnveil Hound | Waymeet Marches | 28 | spectral beast / pursuer | New |
 | 7 | Saltglass Scorpion | Emberwash Badlands | 26 | scorpion / venomous | New |
 | 8 | Deepvein Loomspider | Lower Deepvein | 33 | spider / control | New |
@@ -55,6 +55,9 @@ The source audit counted 123 original species, 68 represented families, and 16 e
 
 - 7c65aea Check 49992077457 PASS 1083/1083, R1 49992077524 PASS, R2 49992077414 running at inspection. Windfang recovery passed; runtime diagnostics 130 species/72 families/146 populations/22 linked/108 unassigned/0 noncanonical drop species; Coppergrass now one level11–20 template. Census 446 items,277 recipes,145 sources.
 - Mereplate fd5a70b: reuses Great Mere family-crayfish, level17 XP300, territorial solitary, westshore capacity3 regen1/10800, no automatic aggro or spawn, namedHuntOnly excludes default hunt. Place scoped (no proven shallow-water coordinates); no swimming/boat combat or island population. Shell butcher82%/19 Coin, meat butcher76%/16 Coin, zero currency. Meat explicit processRequired/pathogenRisk; cooked portion and ordinary Blueclaw portion; shell laminate feeds alternate existing fish-creel recipe, original rush/net-line recipe unchanged. No active waterproof or equipment bonus. Great Mere ecology2/production catalog3/items2, hunting items7, ecology pack44/content pack55, populationEncounter3. Data98/State23 unchanged. Runtime Check 49994059900, R1 49994059901, R2 49994059899 pending at inspection. Successor updates exact Great Mere counts and ordinary wildlife invariant exception only for named Crayback, adds actual recovery/cooking/laminate tests. Next #5 Coldstream Reedstalker, #6–16 remain.
+
+- 1fffa78 Check 49994314916: 1084/1085 tests passed; Great Mere count/invariant corrections passed. Remaining failure expected two recovered units in a single stack, but distinct carcass provenance correctly preserves separate stacks. 656d055 corrects the test to sum all matching stacks and validate each provenance record; no inventory behavior change. R1 49994314958 PASS, R2 49994314885 in progress at startup.
+- Reedstalker 656d055: new family-reedstalker, territorial solitary amphibian, level19 XP340 zero currency, upper vale capacity3 regen1/10800, namedHuntOnly, no auto spawn/aggro or lower-vale encounter. Skin75%/22 Coin skin, membrane55%/14 Coin butcher; nonfood, no poison. Alder-bark tanning -> Reedstalker Leather -> Riverproof Tool Cover with membrane; hemp-cord/resin ordinary alternative. Final cover trade-only; no waterproof simulation, dedicated commission or repair consumer. Headwater ecology2/production catalog2/items2, hunting items8, ecology pack45/content pack56; manifest aligned, Data98 unchanged. Focused named encounter, body recovery and actual manufacturing tests added. Check 49995238512, R1 49995238565, R2 49995238574 pending at inspection. Next #6 Cairnveil Hound requires distinct spectral recovery authority; #6–16 remaining.
 
 ## 3. Detailed records
 
