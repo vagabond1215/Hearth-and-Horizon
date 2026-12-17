@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const WAYMEET_MARCHES_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const WAYMEET_MARCHES_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-waymeet-cairnveil-trace':resource({id:'item-waymeet-cairnveil-trace',name:'Faded Cairnveil Trace',tags:['spectral','residue','research','waymeet-marches'],valueCoin:18,sourceId:'source-waymeet-cairnveil-trace',placeId:'waymeet-south-marches',action:'gather',provenanceType:'spectralResidue',sinks:['processInput','trade']}),
+
     'item-waymeet-moor-char': resource({ id:'item-waymeet-moor-char', name:'South March Moor Char', tags:['fish','food','freshwater','protein','waymeet-marches'], valueCoin:17, sourceId:'source-waymeet-moor-char-burn', placeId:'waymeet-south-marches', action:'fish', provenanceType:'fishing', consumption:{ mode:'processRequired', hazard:'pathogenRisk', preparation:['clean','cook-or-smoke'], notes:'Fresh burn-caught char is cleaned and cooked or properly smoked before eating; raw fish is known to bring sickness.' }, sinks:['processInput','craftIngredient','trade'] }),
     'item-waymeet-heather-tips': resource({ id:'item-waymeet-heather-tips', name:'Windscar Heather Tips', tags:['flora','heather','aromatic','dye','waymeet-marches'], valueCoin:9, sourceId:'source-waymeet-heather-bank', placeId:'windscar-saddle', action:'forage', provenanceType:'flora', sinks:['processInput','craftIngredient','trade'] }),
     'item-waymeet-bog-myrtle': resource({ id:'item-waymeet-bog-myrtle', name:'South March Bog Myrtle', tags:['flora','aromatic','preservation','herb','waymeet-marches'], valueCoin:12, sourceId:'source-waymeet-bog-myrtle-hollow', placeId:'waymeet-south-marches', action:'forage', provenanceType:'flora', sinks:['processInput','craftIngredient','trade'] }),

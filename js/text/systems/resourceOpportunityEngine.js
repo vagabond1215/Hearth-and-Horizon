@@ -29,6 +29,7 @@ export const RESOURCE_RECOVERY_ACTION_DEFINITIONS = Object.freeze({
     butcher: actionDefinition('butcher', 120, ['cutting'], 'fieldDressing', 0, 0.1),
     pluck: actionDefinition('pluck', 75, [], 'fieldDressing', 0, 0.1),
     extract: actionDefinition('extract', 105, ['cutting'], 'fieldDressing', 0, 0.1),
+    gather: actionDefinition('gather', 120, [], 'gathering', 0, 0),
     salvage: actionDefinition('salvage', 120, ['salvage'], 'salvage', 0, 0.05),
 });
 
@@ -325,12 +326,14 @@ function resolveRecoveryOutputs(state, opportunity, action, fallbackRng, contain
 }
 
 function inferOpportunityType(ecosystem, family) {
+    if (ecosystem === 'spectral') return 'spectralResidue';
     if (family === 'construct' || ecosystem === 'construct') return 'salvage';
     if (ecosystem === 'raider' || ecosystem === 'humanoid') return 'carriedInventory';
     return 'body';
 }
 
 function inferRecoveryAction(drop, ecosystem, family) {
+    if (ecosystem === 'spectral') return 'gather';
     if (family === 'construct' || ecosystem === 'construct') return 'salvage';
     if (ecosystem === 'raider' || ecosystem === 'humanoid') return 'search';
     // Explicit body recovery overrides legacy name/tag heuristics, never salvage or carried inventory.
@@ -344,6 +347,7 @@ function inferRecoveryAction(drop, ecosystem, family) {
 }
 
 function provenanceTypeForOpportunity(type) {
+    if (type === 'spectralResidue') return 'spectralResidue';
     if (type === 'carriedInventory') return 'carriedInventory';
     if (type === 'salvage') return 'salvage';
     return 'body';

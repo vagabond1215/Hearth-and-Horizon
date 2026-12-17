@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 8;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 9;
 
 const DEFINITIONS = Object.freeze({
+    'item-waymeet-cairnveil-hound-veil-residue':hunted({id:'item-waymeet-cairnveil-hound-veil-residue',name:'Cairnveil Residue',tags:['material','spectral','residue','waymeet-marches'],valueCoin:30,sourceId:'enemy-waymeet-cairnveil-hound',placeId:'waymeet-south-marches',action:'gather',type:'spectralResidue',sinks:['processInput','trade']}),
+
     'item-headwater-reedstalker-skin': hunted({id:'item-headwater-reedstalker-skin',name:'Reedstalker Skin',tags:['material','hide','amphibian','headwater'],valueCoin:22,sourceId:'enemy-headwater-reedstalker',placeId:'headwater-upper-vale',action:'skin',sinks:['processInput','trade']}),
     'item-headwater-reedstalker-membrane': hunted({id:'item-headwater-reedstalker-membrane',name:'Reedstalker Membrane',tags:['material','membrane','amphibian','headwater'],valueCoin:14,sourceId:'enemy-headwater-reedstalker',placeId:'headwater-upper-vale',action:'butcher',sinks:['craftIngredient','trade']}),
     'item-great-mere-crayback-shell': hunted({id:'item-great-mere-crayback-shell',name:'Mereplate Shell',tags:['material','shell','carapace','crustacean','great-mere'],valueCoin:19,sourceId:'enemy-great-mere-crayback',placeId:'great-mere-westshore',action:'butcher',sinks:['processInput','trade']}),

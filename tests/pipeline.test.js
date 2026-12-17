@@ -21,7 +21,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
     assert.equal(VERSION.gameState, 23);
-    assert.equal(VERSION.data, 98);
+    assert.equal(VERSION.data, 99);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);
@@ -125,7 +125,7 @@ test('version manifest separates product package persistence data and scale-cont
             npcSchedules: '0.9.0',
             contentCatalogRegistry: '0.4.0',
             contentPackSchema: '0.2.0',
-            regionalContentPacks: '0.33.0',
+            regionalContentPacks: '0.34.0',
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
             productionCatalog: '0.27.0',
@@ -178,13 +178,13 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
     assert.match(describeVersion(), /Game State: 23/);
-    assert.match(describeVersion(), /Data: 98/);
+    assert.match(describeVersion(), /Data: 99/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
     assert.match(describeSystemVersions(), /contentCatalogRegistry: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentPackSchema: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.33\.0/);
+    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.34\.0/);
     assert.match(describeSystemVersions(), /contentPackValidation: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentScaleGate: 0\.2\.0/);
     assert.match(describeSystemVersions(), /productionCatalog: 0\.27\.0/);

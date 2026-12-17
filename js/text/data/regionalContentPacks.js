@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 56;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 57;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -847,8 +847,8 @@ export const WAYMEET_MARCHES_PACK=createContentPack({
  records:{places:[{id:'cairnward-relay',catalogRef:true}],routes:[{id:'route-headwater-cairnward-pack-road',catalogRef:true},{id:'route-cairnward-south-march-road',catalogRef:true}],
  npcs:[{id:'npc-cairnward-sella-ward',catalogRef:true},{id:'npc-cairnward-kellan-rusk',catalogRef:true},{id:'npc-cairnward-tam-berrow',catalogRef:true}],
  npcSchedules:[{id:'schedule-cairnward-sella-ward',catalogRef:true},{id:'schedule-cairnward-kellan-rusk',catalogRef:true}],
- items:['item-waymeet-cleaned-moor-char','item-waymeet-myrtle-roasted-char','item-waymeet-dried-whortleberry-ration','item-waymeet-dried-heather','item-waymeet-preserving-bundle','item-waymeet-sedge-pack-mat','item-waymeet-road-fascine-bundle','item-waymeet-dried-peat-fuel','item-waymeet-dressed-roadstone','item-waymeet-wheel-rut-repair-kit'].map(id=>({id,catalogRef:true})),
- recipes:['process-waymeet-clean-moor-char','cook-waymeet-myrtle-roasted-char','process-waymeet-dry-whortleberries','process-waymeet-dry-heather','craft-waymeet-preserving-bundle','craft-waymeet-sedge-pack-mat','craft-waymeet-road-fascine','process-waymeet-dry-peat-fuel','process-waymeet-dress-roadstone','craft-waymeet-wheel-rut-repair-kit'].map(id=>({id,catalogRef:true})),
+ items:['item-waymeet-veil-research-sample','item-waymeet-cleaned-moor-char','item-waymeet-myrtle-roasted-char','item-waymeet-dried-whortleberry-ration','item-waymeet-dried-heather','item-waymeet-preserving-bundle','item-waymeet-sedge-pack-mat','item-waymeet-road-fascine-bundle','item-waymeet-dried-peat-fuel','item-waymeet-dressed-roadstone','item-waymeet-wheel-rut-repair-kit'].map(id=>({id,catalogRef:true})),
+ recipes:['process-waymeet-veil-sample','process-waymeet-trace-sample','process-waymeet-clean-moor-char','cook-waymeet-myrtle-roasted-char','process-waymeet-dry-whortleberries','process-waymeet-dry-heather','craft-waymeet-preserving-bundle','craft-waymeet-sedge-pack-mat','craft-waymeet-road-fascine','process-waymeet-dry-peat-fuel','process-waymeet-dress-roadstone','craft-waymeet-wheel-rut-repair-kit'].map(id=>({id,catalogRef:true})),
  shops:[{id:'shop-cairnward-exchange',name:'Cairnward Relay Exchange',placeId:'cairnward-relay',keeperNpcId:'npc-cairnward-sella-ward',stockItemIds:['item-waymeet-myrtle-roasted-char','item-waymeet-dried-whortleberry-ration','item-waymeet-sedge-pack-mat','item-waymeet-dried-peat-fuel','item-waymeet-wheel-rut-repair-kit']}]}
 });
 

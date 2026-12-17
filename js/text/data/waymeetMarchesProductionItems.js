@@ -1,6 +1,8 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
-export const WAYMEET_MARCHES_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const WAYMEET_MARCHES_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 const DEFINITIONS=Object.freeze({
+ 'item-waymeet-veil-research-sample':item({id:'item-waymeet-veil-research-sample',name:'Veil Research Sample',kind:ITEM_KINDS.MATERIAL,tags:['research','spectral','waymeet-marches'],valueCoin:65,sourceId:'process-waymeet-veil-sample',action:'process',sinks:['trade']}),
+
  'item-waymeet-cleaned-moor-char':item({id:'item-waymeet-cleaned-moor-char',name:'Cleaned South March Moor Char',kind:ITEM_KINDS.MATERIAL,tags:['fish','food','cleaned','freshwater','waymeet-marches'],valueCoin:22,sourceId:'process-waymeet-clean-moor-char',action:'process',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook-or-smoke'],notes:'The char has been cleaned but is still raw; cook or properly smoke it before eating.'},sinks:['processInput','craftIngredient','trade']}),
  'item-waymeet-myrtle-roasted-char':item({id:'item-waymeet-myrtle-roasted-char',name:'Bog-Myrtle Roasted Moor Char',kind:ITEM_KINDS.CONSUMABLE,tags:['food','meal','cooked','fish','travel','waymeet-marches'],valueCoin:39,sourceId:'cook-waymeet-myrtle-roasted-char',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Cleaned char is thoroughly roasted with bog myrtle and is ready to eat.'},sinks:['consume','trade']}),
  'item-waymeet-dried-whortleberry-ration':item({id:'item-waymeet-dried-whortleberry-ration',name:'Dried Windscar Whortleberries',kind:ITEM_KINDS.CONSUMABLE,tags:['food','fruit','dried','travel','waymeet-marches'],valueCoin:24,sourceId:'process-waymeet-dry-whortleberries',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Clean ripe berries have been sorted and dried for direct road use.'},sinks:['consume','trade']}),

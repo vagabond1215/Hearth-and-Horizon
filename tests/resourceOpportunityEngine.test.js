@@ -353,3 +353,19 @@ test('Windfang pelt and fang recovery preserve body provenance and separate skin
         for(const entry of [...recipe.inputs,...recipe.outputs])assert.ok(getProductionInputItem(entry.itemId),entry.itemId);
     }
 });
+
+test('Cairnveil residue is neither a body nor construct salvage; stored roll is exactly once',()=>{
+ const state=createInitialState();state.currentPlaceId='waymeet-south-marches';
+ const enemy=createSeedEnemies().find(e=>e.id==='enemy-waymeet-cairnveil-hound');
+ const made=createDefeatedEnemyResourceOpportunity(state,enemy);
+ assert.equal(made.data.opportunity.type,'spectralResidue');
+ assert.deepEqual(made.data.opportunity.actions.map(a=>a.id),['gather']);
+ const started=startResourceRecovery(state,made.data.opportunity.id,'gather',{rng:()=>0});
+ assert.equal(started.ok,true);
+ advanceWorldTime(state,started.data.task.durationSeconds);
+ const [result]=reconcileResourceRecoveries(state,{rng:()=>1});
+ assert.equal(result.items.length,1);
+ assert.equal(result.items[0].provenance[0].type,'spectralResidue');
+ assert.equal(result.items[0].provenance[0].sourceId,enemy.id);
+ assert.deepEqual(reconcileResourceRecoveries(state),[]);
+});

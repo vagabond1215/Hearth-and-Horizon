@@ -1,4 +1,6 @@
 export const LOOT_TABLES = Object.freeze({
+    waymeetCairnveilRecovery:lootTable('waymeetCairnveilRecovery','Cairnveil Residue',[drop('item-waymeet-cairnveil-hound-veil-residue','Cairnveil Residue','material',0.65,{tags:['material','spectral','residue','waymeet-marches'],valueCoin:30,recoveryAction:'gather'})]),
+
     headwaterReedstalkerRecovery: lootTable('headwaterReedstalkerRecovery','Coldstream Reedstalker Recoveries',[
         drop('item-headwater-reedstalker-skin','Reedstalker Skin','material',0.75,{tags:['material','hide','amphibian','headwater'],valueCoin:22,recoveryAction:'skin'}),
         drop('item-headwater-reedstalker-membrane','Reedstalker Membrane','material',0.55,{tags:['material','membrane','amphibian','headwater'],valueCoin:14,recoveryAction:'butcher'}),
