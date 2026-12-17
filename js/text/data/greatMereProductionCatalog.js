@@ -1,6 +1,10 @@
-export const GREAT_MERE_PRODUCTION_CATALOG_VERSION = 2;
+export const GREAT_MERE_PRODUCTION_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'cook-great-mere-crayback-portion': process({id:'cook-great-mere-crayback-portion',name:'Cook Crayback Portion',kind:'cooking',durationSeconds:180,proficiencyId:'cooking',minProficiency:2,proficiencyGain:2,requiredStationTags:['kitchen'],inputs:[{itemId:'item-great-mere-crayback-meat',quantity:1}],outputs:[{itemId:'item-great-mere-crayback-portion',quantity:1}]}),
+    'cook-great-mere-blueclaw-portion': process({id:'cook-great-mere-blueclaw-portion',name:'Cook Blueclaw Portion',kind:'cooking',durationSeconds:180,proficiencyId:'cooking',minProficiency:2,proficiencyGain:2,requiredStationTags:['kitchen'],inputs:[{itemId:'item-great-mere-crayfish-tail-meat',quantity:1}],outputs:[{itemId:'item-great-mere-blueclaw-portion',quantity:1}]}),
+    'process-great-mere-crayback-laminate': process({id:'process-great-mere-crayback-laminate',name:'Bind Mereplate Shell Laminate',kind:'processing',durationSeconds:300,proficiencyId:'crafting',minProficiency:3,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{itemId:'item-great-mere-crayback-shell',quantity:2}],outputs:[{itemId:'item-great-mere-crayback-laminate',quantity:1}]}),
+    'craft-great-mere-laminate-creel': process({id:'craft-great-mere-laminate-creel',name:'Weave Shell-Reinforced Fish Creel',kind:'crafting',durationSeconds:300,proficiencyId:'crafting',minProficiency:3,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{itemId:'item-great-mere-crayback-laminate',quantity:1},{itemId:'item-great-mere-rush-cord',quantity:1}],outputs:[{itemId:'item-great-mere-fish-creel',quantity:1}]}),
     'process-great-mere-clean-perch': process({
         id: 'process-great-mere-clean-perch', name: 'Clean Great Mere Silver Perch', kind: 'processing',
         durationSeconds: 120, proficiencyId: 'cooking', proficiencyGain: 1, requiredStationTags: ['kitchen'],

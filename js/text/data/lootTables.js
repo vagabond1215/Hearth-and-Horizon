@@ -1,4 +1,8 @@
 export const LOOT_TABLES = Object.freeze({
+    greatMereCraybackRecovery: lootTable('greatMereCraybackRecovery','Mereplate Crayback Recoveries',[
+        drop('item-great-mere-crayback-shell','Mereplate Shell','material',0.82,{tags:['material','shell','carapace','crustacean','great-mere'],valueCoin:19,recoveryAction:'butcher'}),
+        drop('item-great-mere-crayback-meat','Fresh Crayback Meat','material',0.76,{tags:['material','meat','food','crustacean','great-mere'],valueCoin:16,recoveryAction:'butcher'}),
+    ]),
     coppergrassWindfangRecovery: lootTable('coppergrassWindfangRecovery','Windfang Recoveries',[
         drop('item-coppergrass-windfang-pelt','Windfang Pelt','material',0.80,{tags:['material','hide','fur','beast','coppergrass'],valueCoin:24}),
         drop('item-coppergrass-windfang-fang','Windfang Fang','material',0.52,{tags:['material','bone','fang','beast','coppergrass'],valueCoin:11}),

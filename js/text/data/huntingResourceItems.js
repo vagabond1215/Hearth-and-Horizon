@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 6;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 7;
 
 const DEFINITIONS = Object.freeze({
+    'item-great-mere-crayback-shell': hunted({id:'item-great-mere-crayback-shell',name:'Mereplate Shell',tags:['material','shell','carapace','crustacean','great-mere'],valueCoin:19,sourceId:'enemy-great-mere-crayback',placeId:'great-mere-westshore',action:'butcher',sinks:['processInput','trade']}),
+    'item-great-mere-crayback-meat': hunted({id:'item-great-mere-crayback-meat',name:'Fresh Crayback Meat',tags:['material','meat','food','crustacean','great-mere'],valueCoin:16,sourceId:'enemy-great-mere-crayback',placeId:'great-mere-westshore',action:'butcher',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook'],notes:'Raw freshwater crustacean meat requires thorough cooking.'},sinks:['processInput','trade']}),
     'item-coppergrass-windfang-pelt': hunted({id:'item-coppergrass-windfang-pelt',name:'Windfang Pelt',tags:['material','hide','fur','beast','coppergrass'],valueCoin:24,sourceId:'enemy-coppergrass-windfang',placeId:'coppergrass-steppe',action:'skin',sinks:['processInput','trade']}),
     'item-coppergrass-windfang-fang': hunted({id:'item-coppergrass-windfang-fang',name:'Windfang Fang',tags:['material','bone','fang','beast','coppergrass'],valueCoin:11,sourceId:'enemy-coppergrass-windfang',placeId:'coppergrass-steppe',action:'butcher',sinks:['craftIngredient','trade']}),
     'item-elderwood-amberwing-chitin': hunted({ id:'item-elderwood-amberwing-chitin', name:'Amberwing Chitin', tags:['material','chitin','insect','elderwood'], valueCoin:13, sourceId:'enemy-elderwood-amberwing', placeId:'west-elderwood', action:'butcher', sinks:['processInput','trade'] }),
@@ -69,7 +71,7 @@ export function listHuntingResourceItems() {
     return Object.values(DEFINITIONS).map((entry) => normalizeItem(entry));
 }
 
-function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks, type = 'body', sources = [{ sourceId, placeId }] }) {
+function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks, consumption = null, type = 'body', sources = [{ sourceId, placeId }] }) {
     return Object.freeze({
         id,
         name,
@@ -78,6 +80,7 @@ function hunted({ id, name, tags, valueCoin, sourceId, placeId, action, sinks, t
         maxStack: 99,
         valueCoin,
         tags: Object.freeze([...tags]),
+        ...(consumption ? { consumption } : {}),
         provenance: Object.freeze(sources.map(source => Object.freeze({
             type, ...source, action,
             data: Object.freeze({ catalogVersion: HUNTING_RESOURCE_ITEM_CATALOG_VERSION }),

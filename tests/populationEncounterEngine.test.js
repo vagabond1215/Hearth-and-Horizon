@@ -115,3 +115,25 @@ test('Windfang is an explicitly named hostile hunt, not a forced road spawn or d
     assert.equal(getPopulationAvailability(state,windfang.populationId).availableUnits,3);
     assert.equal(state.activeBattle.rewards.resourceOpportunities[0].type,'body');
 });
+
+test('Mereplate is a named optional shore hunt, not a default or island encounter',()=>{
+    const state=createNewGameState({nationId:'mistmere'});
+    const shore=getPlace('great-mere-westshore');
+    assert.equal(shore.spawnRules.length,0);
+    assert.equal(setPositionAndDiscover(state,shore.id,shore.coordinateSystem.start).ok,true);
+    assert.ok(listPopulationEncounterOptions(state).some(entry=>entry.speciesId==='species-great-mere-crayback'));
+    assert.equal(startPopulationEncounter(state,'').ok,false);
+    assert.equal(state.activeBattle,null);
+    const started=startPopulationEncounter(state,'Mereplate Crayback',{rng:()=>0});
+    assert.equal(started.ok,true,started.display?.text);
+    assert.equal(state.activeBattle.sourcePopulationId,'population-great-mere-crayback');
+    assert.equal(getPopulationAvailability(state,'population-great-mere-crayback').availableUnits,3);
+    state.activeBattle.combatants.find(entry=>entry.type==='enemy').resources.hp=1;
+    assert.match(performPlayerAttack(state),/Battle: victory/);
+    assert.equal(state.activeBattle.rewards.coin,0);
+    assert.equal(getPopulationAvailability(state,'population-great-mere-crayback').availableUnits,2);
+    const island=createNewGameState({nationId:'mistmere'});
+    const place=getPlace('reedcrown-isle');
+    assert.equal(setPositionAndDiscover(island,place.id,place.coordinateSystem.start).ok,true);
+    assert.equal(startPopulationEncounter(island,'Mereplate Crayback').ok,false);
+});

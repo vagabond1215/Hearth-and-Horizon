@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 43;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 44;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -252,7 +252,7 @@ export const GREAT_MERE_ECOLOGY_PACK = createContentPack({
         species: listGreatMereSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listGreatMerePopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listGreatMereGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: listGreatMereResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })),
+        items: [...listGreatMereResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-great-mere-crayback-shell',catalogRef:true},{id:'item-great-mere-crayback-meat',catalogRef:true}],
     },
 });
 

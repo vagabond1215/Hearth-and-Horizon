@@ -1,8 +1,11 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const GREAT_MERE_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const GREAT_MERE_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-great-mere-crayback-portion': item({id:'item-great-mere-crayback-portion',name:'Cooked Crayback Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','crustacean','great-mere'],valueCoin:20,sourceId:'cook-great-mere-crayback-portion',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cooked portion.'},sinks:['consume','trade']}),
+    'item-great-mere-blueclaw-portion': item({id:'item-great-mere-blueclaw-portion',name:'Cooked Blueclaw Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','crustacean','great-mere'],valueCoin:20,sourceId:'cook-great-mere-blueclaw-portion',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cooked ordinary freshwater crayfish.'},sinks:['consume','trade']}),
+    'item-great-mere-crayback-laminate': item({id:'item-great-mere-crayback-laminate',name:'Mereplate Shell Laminate',kind:ITEM_KINDS.MATERIAL,tags:['shell','laminate','component','great-mere'],valueCoin:42,sourceId:'process-great-mere-crayback-laminate',action:'process',consumption:{mode:'nonFood',hazard:'none',preparation:[]},sinks:['craftIngredient','trade']}),
     'item-great-mere-perch-fillet': item({
         id: 'item-great-mere-perch-fillet', name: 'Cleaned Silver Perch Fillet', kind: ITEM_KINDS.MATERIAL,
         tags: ['food', 'fish', 'fillet', 'ingredient', 'great-mere'], valueCoin: 18,

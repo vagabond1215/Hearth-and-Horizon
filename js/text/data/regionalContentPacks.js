@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 54;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 55;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -590,6 +590,9 @@ export const GREAT_MERE_MEREWATCH_PACK = createContentPack({
             { id: 'schedule-great-mere-jory-tamm', catalogRef: true },
         ],
         items: [
+            {id:'item-great-mere-crayback-portion',catalogRef:true},
+            {id:'item-great-mere-blueclaw-portion',catalogRef:true},
+            {id:'item-great-mere-crayback-laminate',catalogRef:true},
             { id: 'item-great-mere-perch-fillet', catalogRef: true },
             { id: 'item-great-mere-smoked-perch-ration', catalogRef: true },
             { id: 'item-great-mere-pike-fillet', catalogRef: true },
@@ -615,6 +618,10 @@ export const GREAT_MERE_MEREWATCH_PACK = createContentPack({
             { id: 'item-great-mere-fish-creel', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-great-mere-crayback-portion',catalogRef:true},
+            {id:'cook-great-mere-blueclaw-portion',catalogRef:true},
+            {id:'process-great-mere-crayback-laminate',catalogRef:true},
+            {id:'craft-great-mere-laminate-creel',catalogRef:true},
             { id: 'process-great-mere-clean-perch', catalogRef: true },
             { id: 'cook-great-mere-smoked-perch', catalogRef: true },
             { id: 'process-great-mere-dry-smoke-perch', catalogRef: true },

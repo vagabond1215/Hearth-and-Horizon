@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GREAT_MERE_ECOLOGY_VERSION = 1;
+export const GREAT_MERE_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-lake-perch': family('family-lake-perch', 'Lake Perch', ['fish', 'shoaling', 'freshwater']),
@@ -15,6 +15,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-great-mere-crayback': species({id:'species-great-mere-crayback',name:'Mereplate Crayback',familyId:'family-crayfish',ecosystem:'crustacean',habitatTags:['shallow-water','stony-shore'],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-great-mere-crayback',namedHuntOnly:true}),
     'species-great-mere-silver-perch': species({
         id: 'species-great-mere-silver-perch', name: 'Great Mere Silver Perch', familyId: 'family-lake-perch', ecosystem: 'fish',
         habitatTags: ['freshwater-lake', 'reed-margin', 'shoal-water'],
@@ -53,6 +54,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-great-mere-crayback': population({id:'population-great-mere-crayback',speciesId:'species-great-mere-crayback',placeId:'great-mere-westshore',biomeTags:['shallow-water','stony-shore'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800)}),
     'population-great-mere-silver-perch': population({
         id: 'population-great-mere-silver-perch', speciesId: 'species-great-mere-silver-perch', placeId: 'great-mere-westshore',
         biomeTags: ['reed-margin', 'shoal-water'], capacity: 12, density: 'high', rarity: 'common', respawn: regeneration(3, 1800),
@@ -192,8 +194,8 @@ function family(id, name, tags) {
     return deepFreeze({ id, name, tags: [...tags] });
 }
 
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition }) {
-    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId: null });
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId = null, namedHuntOnly = false }) {
+    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? { namedHuntOnly:true } : {}) });
 }
 
 function behavior(aggression, senses, socialMode, preyFamilyIds) {
