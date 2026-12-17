@@ -514,10 +514,12 @@ test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living
  for(const [a,b] of [['craft-redstone-lined-miners-brace','craft-redstone-miners-brace'],['craft-starfen-shell-survey-kit','craft-starfen-marsh-survey-kit'],['process-gloamwood-shell-sealant','process-gloamwood-candle-resin-sealant']])assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
 });
 
-test('detached turtle scutes and abandoned silk retain species provenance without consuming wildlife',()=>{
+test('detached scutes, abandoned silk and beetle casings retain species provenance without consuming wildlife',()=>{
  for(const [place,id,pop,cap,quota,seconds,recipe,output] of [
  ['headwater-lower-vale','source-headwater-detached-turtle-scutes','population-headwater-moss-shell-turtles',5,2,21600,'process-headwater-scute-toggle','item-headwater-scute-toggle-set'],
- ['lower-deepvein-echoing-shelf','source-lower-deepvein-abandoned-silk','population-lower-deepvein-pale-threadspiders',5,3,10800,'process-lower-deepvein-pale-silk-cord','item-lower-deepvein-pale-silk-cord']
+ ['lower-deepvein-echoing-shelf','source-lower-deepvein-abandoned-silk','population-lower-deepvein-pale-threadspiders',5,3,10800,'process-lower-deepvein-pale-silk-cord','item-lower-deepvein-pale-silk-cord'],
+ ['sunken-archive','source-sunken-archive-abandoned-silk','population-sunken-archive-threadspiders',4,2,14400,'process-starfen-archive-silk-binding','item-starfen-archive-silk-binding'],
+ ['emberwash-north-wash','source-emberwash-glasswing-exuviae','population-emberwash-glasswing-beetles',10,4,10800,'process-emberwash-glasswing-flakes','item-emberwash-glasswing-flakes']
  ]){
     const state=createNewGameState({startingPlaceId:place});
     state.worldTime.totalSeconds=0;
@@ -534,6 +536,18 @@ test('detached turtle scutes and abandoned silk retain species provenance withou
     const make=startProductionWork(state,recipe,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
     advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
     assert.ok(state.player.inventory.find(i=>i.id===output).provenance[0].data.inputSources.some(i=>i.provenance.some(p=>p.type==='wildlifeShed')));
+    if (id==='source-sunken-archive-abandoned-silk'||id==='source-emberwash-glasswing-exuviae'){
+        const downstream=id==='source-sunken-archive-abandoned-silk'?'craft-starfen-silk-waterproof-wrap':'process-emberwash-glasswing-abrasion-plate';
+        const def=getProductionDefinition(downstream);
+        gainWorkProficiency(state,'crafting',4);
+        for(const input of def.inputs){if(input.itemId!==output)add(state,getProductionItem(input.itemId)??getCanonicalResourceItem(input.itemId),input.quantity);}
+        const finish=startProductionWork(state,downstream,{stationTags:['workshop']});assert.equal(finish.ok,true,JSON.stringify(finish.data));
+        advanceWorldTime(state,finish.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+        const finished=state.player.inventory.find(i=>i.id===def.outputs[0].itemId);
+        assert.ok(finished);assert.ok(!state.player.inventory.some(i=>i.id===output));
+        assert.ok(finished.provenance[0].data.inputSources.some(i=>i.provenance.some(pr=>pr.data.inputSources?.some(s=>s.provenance.some(q=>q.type==='wildlifeShed'&&q.data.populationId===pop)))));
+        assert.equal(getPopulationAvailability(state,pop).availableUnits,cap);
+    }
     advanceWorldTime(state,seconds);assert.equal(getGatheringSourceAvailability(state,id).availableUnits,quota-1);
  }
 });
@@ -669,5 +683,21 @@ test('remaining independent fishing stock is explicit and duck feathers have exe
   const state=createNewGameState({startingPlaceId:place});state.worldTime.totalSeconds=23*3600;
   gainWorkProficiency(state,'gathering',2);
   assert.equal(startGatheringWork(state,id,{toolTags:['trapping']}).ok,false);
+ }
+});
+
+
+test('detached arthropod sources respect place and finite quota without adding combat targets',()=>{
+ for(const [place,id,pop,quota] of [['sunken-archive','source-sunken-archive-abandoned-silk','population-sunken-archive-threadspiders',2],['emberwash-north-wash','source-emberwash-glasswing-exuviae','population-emberwash-glasswing-beetles',4]]){
+  const wrong=createNewGameState({startingPlaceId:'west-starfen'});gainWorkProficiency(wrong,'gathering',1);
+  assert.equal(startGatheringWork(wrong,id).ok,false);
+  const state=createNewGameState({startingPlaceId:place});gainWorkProficiency(state,'gathering',1);
+  const population=getCanonicalPopulation(pop);assert.equal(getCanonicalSpecies(population.speciesId).encounterTemplateId,null);
+  const work=startGatheringWork(state,id,{quantity:quota});assert.equal(work.ok,true,JSON.stringify(work.data));
+  advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state)[0].ok,true);
+  assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+  assert.equal(startGatheringWork(state,id).ok,false);
+  assert.equal(getPopulationAvailability(state,pop).availableUnits,population.capacity);
+  assert.equal(state.activeBattle,null);
  }
 });

@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 66;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 67;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -911,6 +911,7 @@ export const EMBERWASH_PACK = createContentPack({
             {id:'item-emberwash-hare-pelt',catalogRef:true},
             {id:'item-emberwash-cooked-quail',catalogRef:true},
             {id:'item-emberwash-quail-feathers',catalogRef:true},
+            {id:'item-emberwash-glasswing-flakes',catalogRef:true},
             {id:'item-emberwash-hare-fur-patch',catalogRef:true},
             {id:'item-emberwash-cooked-lizard',catalogRef:true},
             {id:'item-emberwash-small-lizard-skin',catalogRef:true},
@@ -935,6 +936,8 @@ export const EMBERWASH_PACK = createContentPack({
             {id:'process-emberwash-hare-fur-patch',catalogRef:true},
             {id:'craft-emberwash-fur-dustwrap',catalogRef:true},
             {id:'craft-emberwash-feather-dustwrap',catalogRef:true},
+            {id:'process-emberwash-glasswing-flakes',catalogRef:true},
+            {id:'process-emberwash-glasswing-abrasion-plate',catalogRef:true},
             {id:'cook-emberwash-copperback',catalogRef:true},
             {id:'cook-emberwash-ridge-lizard',catalogRef:true},
             {id:'process-emberwash-small-lizard-patch',catalogRef:true},
@@ -1321,6 +1324,7 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             {id:'item-starfen-cooked-reed-eel',catalogRef:true},
             {id:'item-starfen-cooked-fen-duck',catalogRef:true},
             {id:'item-starfen-fen-duck-feathers',catalogRef:true},
+            {id:'item-starfen-archive-silk-binding',catalogRef:true},
             {id:'item-starfen-cooked-reed-crab',catalogRef:true},
             {id:'item-starfen-reed-crab-shell',catalogRef:true},
             {id:'item-starfen-reed-shell-marker',catalogRef:true},
@@ -1346,6 +1350,8 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             {id:'cook-starfen-freshwater-reed-eel',catalogRef:true},
             {id:'cook-starfen-fen-duck',catalogRef:true},
             {id:'craft-starfen-duck-feather-survey-kit',catalogRef:true},
+            {id:'process-starfen-archive-silk-binding',catalogRef:true},
+            {id:'craft-starfen-silk-waterproof-wrap',catalogRef:true},
             {id:'cook-starfen-reed-crab',catalogRef:true},
             {id:'process-starfen-reed-shell-marker',catalogRef:true},
             {id:'craft-starfen-shell-survey-kit',catalogRef:true},

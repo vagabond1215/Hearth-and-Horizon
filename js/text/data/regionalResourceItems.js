@@ -1,9 +1,10 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 11;
+export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 12;
 
 const DEFINITIONS = Object.freeze({
+    'item-starfen-archive-abandoned-silk':resource({id:'item-starfen-archive-abandoned-silk',name:'Abandoned Archive Silk',tags:['animal-product','silk','fiber','starfen'],valueCoin:7,sourceId:'source-sunken-archive-abandoned-silk',placeId:'sunken-archive',action:'gather',sourceType:'wildlifeShed',sinks:['processInput','trade']}),
     'item-starfen-fen-duck':resource({id:'item-starfen-fen-duck',name:'Fresh Fen Duck',tags:['animal','bird','food','starfen'],valueCoin:15,sourceId:'source-east-starfen-fen-duck-capture',placeId:'east-starfen',action:'trap',sourceType:'wildlifeCapture',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'Whole fresh game, not a living animal; dress and thoroughly cook before eating.'},sinks:['processInput','trade']}),
     'item-starfen-reed-eel':resource({id:'item-starfen-reed-eel',name:'Freshwater Reed Eel',tags:['fish','food','freshwater','starfen'],valueCoin:12,sourceId:'source-west-starfen-reed-eel-channel',placeId:'west-starfen',action:'fish',sourceType:'fishing',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'Fresh fictional food fish requires cleaning and thorough cooking.'},sinks:['processInput','trade']}),
     'item-redstone-sunscale-lizard':resource({id:'item-redstone-sunscale-lizard',name:"Fresh Sunscale Lizard",tags:["animal","reptile","food","redstone"],valueCoin:8,sourceId:'source-south-redstone-sunscale-handcatch',placeId:'south-redstone-reach',action:'gather',sourceType:'wildlifeCapture',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'This fictional local food species is prepared and thoroughly cooked before eating.'},sinks:['processInput','trade']}),

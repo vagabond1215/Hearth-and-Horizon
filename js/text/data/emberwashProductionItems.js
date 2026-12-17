@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 4;
+export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 5;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-glasswing-flakes':item({id:'item-emberwash-glasswing-flakes',name:'Clean Glasswing Chitin Flakes',kind:ITEM_KINDS.MATERIAL,tags:['animal-product','chitin','filler','component','emberwash'],valueCoin:10,sourceId:'process-emberwash-glasswing-flakes',action:'process',sinks:['craftIngredient','processInput','trade']}),
     'item-emberwash-small-game-kit':item({id:'item-emberwash-small-game-kit',name:"Small-Game Capture Kit",kind:ITEM_KINDS.EQUIPMENT,tags:["equipment","tool","field","trapping"],valueCoin:38,sourceId:'craft-emberwash-small-game-kit',action:'craft',fieldTool:true,sinks:["equipment","trade"]}),
     'item-emberwash-cooked-hare':item({id:'item-emberwash-cooked-hare',name:"Cooked Dust Hare Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","emberwash"],valueCoin:12,sourceId:'cook-emberwash-dust-hare',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
     'item-emberwash-hare-pelt':item({id:'item-emberwash-hare-pelt',name:"Dust Hare Pelt",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","emberwash"],valueCoin:9,sourceId:'cook-emberwash-dust-hare',action:'craft',sinks:["processInput","craftIngredient","trade"]}),

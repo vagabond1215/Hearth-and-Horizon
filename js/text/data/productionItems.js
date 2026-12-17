@@ -14,9 +14,10 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 28;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 29;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-starfen-archive-silk-binding':productionItem({id:'item-starfen-archive-silk-binding',name:'Archive Silk Binding',kind:ITEM_KINDS.MATERIAL,tags:['animal-product','silk','fiber','binding','component','starfen'],valueCoin:18,sourceId:'process-starfen-archive-silk-binding',action:'process',sinks:['craftIngredient','trade']}),
     'item-starfen-cooked-fen-duck':productionItem({id:'item-starfen-cooked-fen-duck',name:'Cooked Fen Duck Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','bird','starfen'],valueCoin:10,sourceId:'cook-starfen-fen-duck',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully dressed and cooked portion.'},sinks:['consume','trade']}),
     'item-starfen-fen-duck-feathers':productionItem({id:'item-starfen-fen-duck-feathers',name:'Fen Duck Feather Bundle',kind:ITEM_KINDS.MATERIAL,tags:['animal-product','feather','component','starfen'],valueCoin:4,sourceId:'cook-starfen-fen-duck',action:'craft',sinks:['craftIngredient','trade']}),
     'item-starfen-cooked-reed-eel':productionItem({id:'item-starfen-cooked-reed-eel',name:'Cooked Freshwater Reed Eel Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','fish','starfen'],valueCoin:9,sourceId:'cook-starfen-freshwater-reed-eel',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Cleaned and fully cooked portion.'},sinks:['consume','trade']}),
