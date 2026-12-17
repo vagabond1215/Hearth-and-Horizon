@@ -111,7 +111,7 @@ test('every new Headwater raw has production demand and packs own the connected 
         'item-headwater-red-deer-hide', 'item-headwater-red-deer-venison', 'item-headwater-red-deer-antler',
     ];
     const recipeIds = [
-        'process-headwater-scute-toggle',
+        'process-headwater-scute-toggle', 'craft-headwater-scute-willow-creel',
         'process-headwater-dress-trout', 'cook-headwater-trout-cress-stew', 'process-headwater-alder-smoked-trout',
         'process-headwater-dry-meadowsweet', 'process-headwater-alder-tanned-leather', 'craft-headwater-antler-toggle-set',
         'process-headwater-alder-board', 'craft-headwater-willow-creel', 'process-headwater-smoked-venison',

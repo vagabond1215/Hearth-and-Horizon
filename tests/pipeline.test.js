@@ -125,7 +125,7 @@ test('version manifest separates product package persistence data and scale-cont
             npcSchedules: '0.9.0',
             contentCatalogRegistry: '0.4.0',
             contentPackSchema: '0.2.0',
-            regionalContentPacks: '0.40.0',
+            regionalContentPacks: '0.41.0',
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
             productionCatalog: '0.30.0',
@@ -184,7 +184,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
     assert.match(describeSystemVersions(), /contentCatalogRegistry: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentPackSchema: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.40\.0/);
+    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.41\.0/);
     assert.match(describeSystemVersions(), /contentPackValidation: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentScaleGate: 0\.2\.0/);
     assert.match(describeSystemVersions(), /productionCatalog: 0\.30\.0/);

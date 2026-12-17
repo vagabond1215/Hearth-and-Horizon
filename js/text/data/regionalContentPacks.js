@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 63;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 64;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -815,6 +815,7 @@ export const HEADWATER_VALE_PACK = createContentPack({
             { id: 'schedule-headwater-torin-ash', catalogRef: true },
         ],
         items: [
+            {id:'item-headwater-scute-toggle-set',catalogRef:true},
             {id:'item-headwater-reedstalker-leather',catalogRef:true},
             {id:'item-headwater-riverproof-tool-cover',catalogRef:true},
             { id: 'item-headwater-dressed-trout', catalogRef: true },
@@ -830,6 +831,7 @@ export const HEADWATER_VALE_PACK = createContentPack({
         ],
         recipes: [
             {id:'process-headwater-scute-toggle',catalogRef:true},
+            {id:'craft-headwater-scute-willow-creel',catalogRef:true},
             {id:'process-headwater-reedstalker-leather',catalogRef:true},
             {id:'craft-headwater-riverproof-tool-cover',catalogRef:true},
             {id:'craft-headwater-resin-tool-cover',catalogRef:true},

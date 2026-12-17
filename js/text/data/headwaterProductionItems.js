@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const HEADWATER_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const HEADWATER_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-headwater-scute-toggle-set':item({id:'item-headwater-scute-toggle-set',name:'Shed Scute Toggle Set',kind:ITEM_KINDS.MATERIAL,tags:['scute','fastener','component','headwater'],valueCoin:23,sourceId:'process-headwater-scute-toggle',action:'process',sinks:['craftIngredient','trade']}),
     'item-headwater-reedstalker-leather': item({id:'item-headwater-reedstalker-leather',name:'Reedstalker Leather',kind:ITEM_KINDS.MATERIAL,tags:['leather','component','headwater'],valueCoin:34,sourceId:'process-headwater-reedstalker-leather',action:'process',sinks:['craftIngredient','trade']}),
     'item-headwater-riverproof-tool-cover': item({id:'item-headwater-riverproof-tool-cover',name:'Riverproof Tool Cover',kind:ITEM_KINDS.MATERIAL,tags:['cover','fieldcraft','headwater'],valueCoin:53,sourceId:'craft-headwater-riverproof-tool-cover',action:'craft',sinks:['trade']}),
     'item-headwater-dressed-trout': item({ id: 'item-headwater-dressed-trout', name: 'Cleaned Coldstream Trout', kind: ITEM_KINDS.MATERIAL, tags: ['fish','food','cleaned','freshwater','headwater'], valueCoin: 18, sourceId: 'process-headwater-dress-trout', action: 'process', consumption: { mode: 'processRequired', hazard: 'pathogenRisk', preparation: ['cook-or-smoke'], notes: 'The fish has been cleaned but is still raw; cook or properly smoke it before eating.' }, sinks: ['processInput','craftIngredient','trade'] }),

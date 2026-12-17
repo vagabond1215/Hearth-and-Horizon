@@ -514,7 +514,7 @@ test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living
 
 test('detached turtle scutes and abandoned silk retain species provenance without consuming wildlife',()=>{
  for(const [place,id,pop,cap,quota,seconds,recipe,output] of [
- ['headwater-lower-vale','source-headwater-detached-turtle-scutes','population-headwater-moss-shell-turtles',5,2,21600,'process-headwater-scute-toggle','item-headwater-antler-toggle-set'],
+ ['headwater-lower-vale','source-headwater-detached-turtle-scutes','population-headwater-moss-shell-turtles',5,2,21600,'process-headwater-scute-toggle','item-headwater-scute-toggle-set'],
  ['lower-deepvein-echoing-shelf','source-lower-deepvein-abandoned-silk','population-lower-deepvein-pale-threadspiders',5,3,10800,'process-lower-deepvein-pale-silk-cord','item-lower-deepvein-pale-silk-cord']
  ]){
     const state=createNewGameState({startingPlaceId:place});
@@ -545,8 +545,15 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
     gainWorkProficiency(state,'gathering',2);
     assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
     const kitRecipe=getProductionDefinition('craft-emberwash-small-game-kit');
-    for(const input of kitRecipe.inputs)add(state,getCanonicalResourceItem(input.itemId),input.quantity);
+    // Manufacture the cord rather than fabricate a raw-resource fixture for a processed item.
     gainWorkProficiency(state,'crafting',1);
+    add(state,getCanonicalResourceItem('item-emberwash-cinderbrush-fiber'),5);
+    for(let i=0;i<2;i++){
+        const cord=startProductionWork(state,'process-emberwash-cinderbrush-cord',{stationTags:['workshop']});
+        assert.equal(cord.ok,true,JSON.stringify(cord.data));
+        advanceWorldTime(state,cord.data.task.durationSeconds);
+        assert.equal(reconcileProductionWork(state)[0].ok,true);
+    }
     const make=startProductionWork(state,kitRecipe.id,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
     advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
     assert.match(equipItem(state,'Small-Game Capture Kit'),/Equipped Small-Game Capture Kit/);
