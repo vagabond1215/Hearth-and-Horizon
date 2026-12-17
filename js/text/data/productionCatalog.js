@@ -21,10 +21,12 @@ import { getStarfenDeltaProcessDefinition, listStarfenDeltaProcessDefinitions } 
 
 import { validateTradeWorkshopCatalog } from './tradeWorkshopCatalog.js';
 
-export const PRODUCTION_CATALOG_VERSION = 31;
+export const PRODUCTION_CATALOG_VERSION = 32;
 export const PRODUCTION_KINDS = Object.freeze(['processing', 'crafting', 'cooking', 'salvage']);
 
 const PRODUCTION_DEFINITIONS = Object.freeze({
+    'cook-starfen-fen-duck':processDefinition({id:'cook-starfen-fen-duck',name:'Dress and Cook Fen Duck',kind:'cooking',durationSeconds:240,minProficiency:1,requiredStationTags:['kitchen'],proficiencyId:'cooking',proficiencyGain:2,inputs:[{itemId:'item-starfen-fen-duck',quantity:1}],outputs:[{itemId:'item-starfen-cooked-fen-duck',quantity:2},{itemId:'item-starfen-fen-duck-feathers',quantity:1}]}),
+    'craft-starfen-duck-feather-survey-kit':processDefinition({id:'craft-starfen-duck-feather-survey-kit',name:'Assemble Duck-Feather Marsh Survey Kit',kind:'crafting',durationSeconds:300,minProficiency:3,requiredStationTags:['workshop'],proficiencyId:'crafting',proficiencyGain:3,inputs:[{itemId:'item-starfen-waterproof-wrap',quantity:1},{itemId:'item-starfen-reed-cord',quantity:1},{itemId:'item-starfen-fen-duck-feathers',quantity:1}],outputs:[{itemId:'item-starfen-marsh-survey-kit',quantity:1}]}),
     'cook-starfen-freshwater-reed-eel':processDefinition({id:'cook-starfen-freshwater-reed-eel',name:'Clean and Cook Freshwater Reed Eel',kind:'cooking',durationSeconds:240,minProficiency:1,requiredStationTags:['kitchen'],proficiencyId:'cooking',proficiencyGain:2,inputs:[{itemId:'item-starfen-reed-eel',quantity:1}],outputs:[{itemId:'item-starfen-cooked-reed-eel',quantity:2}]}),
     'cook-redstone-sunscale':processDefinition({id:'cook-redstone-sunscale',name:"Clean and Cook Sunscale Lizard",kind:'cooking',durationSeconds:180,minProficiency:1,requiredStationTags:['kitchen'],proficiencyId:'cooking',proficiencyGain:2,inputs:[{"itemId":"item-redstone-sunscale-lizard","quantity":1}],outputs:[{"itemId":"item-redstone-cooked-sunscale","quantity":1},{"itemId":"item-redstone-sunscale-skin","quantity":1}]}),
     'process-redstone-sunscale-lining':processDefinition({id:'process-redstone-sunscale-lining',name:"Cure Sunscale Lining",kind:'processing',durationSeconds:240,minProficiency:2,requiredStationTags:['workshop'],proficiencyId:'crafting',proficiencyGain:2,inputs:[{"itemId":"item-redstone-sunscale-skin","quantity":3},{"itemId":"item-redstone-rock-salt","quantity":1}],outputs:[{"itemId":"item-redstone-sunscale-lining","quantity":1}]}),

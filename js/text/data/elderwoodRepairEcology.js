@@ -11,7 +11,7 @@ import { getRegionalEcologyFamily, getRegionalSpecies } from './regionalEcologyE
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getElderwoodRepairResourceItem } from './elderwoodRepairResourceItems.js';
 
-export const ELDERWOOD_REPAIR_ECOLOGY_VERSION = 1;
+export const ELDERWOOD_REPAIR_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-river-dace': family('family-river-dace', 'River Dace', ['fish','freshwater','river','shoaling']),
@@ -137,7 +137,7 @@ const SOURCES = Object.freeze({
     }),
     'source-timbercross-bronze-dace-run': source({
         id: 'source-timbercross-bronze-dace-run', name: 'Bronze Dace Run', type: 'fishing', placeId: 'timbercross-landing',
-        biomeTags: ['navigable-river','gravel-run','woody-margin'], action: 'fish', outputItemId: 'item-timbercross-bronze-dace',
+        biomeTags: ['navigable-river','gravel-run','woody-margin'], action: 'fish', outputItemId: 'item-timbercross-bronze-dace', populationId: 'population-timbercross-bronze-dace',
         capacity: 12, regeneration: regen(3, 1800), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-thornwall-old-gaol-cistern-moss': source({
@@ -204,8 +204,8 @@ function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) {
     return freeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] });
 }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
-    return freeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
+    return freeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? { populationId } : {}), capacity, regeneration, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
 }
 function regen(units, everySeconds) { return freeze({ units, everySeconds }); }
 function freeze(value) {

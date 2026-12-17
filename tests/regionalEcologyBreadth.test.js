@@ -8,12 +8,14 @@ import {
     getCanonicalSpecies,
     getCanonicalPopulation,
     listCanonicalEcologyFamilies,
+    listCanonicalGatheringSources,
     listCanonicalPopulations,
     listCanonicalSpecies,
     validateEcologyRegistry,
 } from '../js/text/data/ecologyRegistry.js';
 import { getEquipmentCatalogEntry } from '../js/text/data/equipmentCatalog.js';
 import { getProductionDefinition, validateProductionCatalog } from '../js/text/data/productionCatalog.js';
+import { getProductionItem } from '../js/text/data/productionItems.js';
 import { getCanonicalResourceItem, listCanonicalResourceItems, validateResourceItemRegistry } from '../js/text/data/resourceItemRegistry.js';
 import { createSeedEnemies } from '../js/text/data/seedEntities.js';
 import { createNewGameState } from '../js/text/gameState.js';
@@ -538,7 +540,9 @@ test('detached turtle scutes and abandoned silk retain species provenance withou
 test('small-game capture requires crafted equipped kit, not fishing gear, and yields food and byproducts',()=>{
  for(const [place,id,pop,cap,recipe,food,byproduct] of [
  ['emberwash-saltpan-verge','source-emberwash-dust-hare-capture','population-emberwash-dust-hares',7,'cook-emberwash-dust-hare','item-emberwash-cooked-hare','item-emberwash-hare-pelt'],
- ['emberwash-north-wash','source-emberwash-washrunner-quail-capture','population-emberwash-washrunner-quail',8,'cook-emberwash-washrunner-quail','item-emberwash-cooked-quail','item-emberwash-quail-feathers']
+ ['emberwash-north-wash','source-emberwash-washrunner-quail-capture','population-emberwash-washrunner-quail',8,'cook-emberwash-washrunner-quail','item-emberwash-cooked-quail','item-emberwash-quail-feathers'],
+ ['windscar-saddle','source-waymeet-tarn-duck-capture','population-waymeet-tarn-ducks',7,'cook-waymeet-tarn-duck','item-waymeet-cooked-tarn-duck','item-waymeet-tarn-duck-feathers'],
+ ['east-starfen','source-east-starfen-fen-duck-capture','population-east-starfen-fen-ducks',6,'cook-starfen-fen-duck','item-starfen-cooked-fen-duck','item-starfen-fen-duck-feathers']
  ]){
     const state=createNewGameState({startingPlaceId:place});
     state.worldTime.totalSeconds=8*3600;
@@ -572,7 +576,7 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
  }
 });
 
-test('eight aquatic sources debit their exact local living stocks without combat',()=>{
+test('nine aquatic sources debit their exact local living stocks without combat',()=>{
  for(const [place,id,pop,capacity] of [
  ['headwater-lower-vale','source-headwater-coldstream-trout-run','population-headwater-coldstream-trout',12],
  ['great-mere-westshore','source-great-mere-silver-perch-shoal','population-great-mere-silver-perch',12],
@@ -581,7 +585,8 @@ test('eight aquatic sources debit their exact local living stocks without combat
  ['lower-deepvein-echoing-shelf','source-lower-deepvein-threadfin-pool','population-lower-deepvein-threadfin',10],
  ['waymeet-south-marches','source-waymeet-moor-char-burn','population-waymeet-moor-char',11],
  ['west-starfen','source-west-starfen-fen-mussel-bed','population-west-starfen-pearl-mussels',10],
- ['west-starfen','source-west-starfen-reed-eel-channel','population-west-starfen-reed-eels',9]
+ ['west-starfen','source-west-starfen-reed-eel-channel','population-west-starfen-reed-eels',9],
+ ['timbercross-landing','source-timbercross-bronze-dace-run','population-timbercross-bronze-dace',12]
  ]){
     const state=createNewGameState({startingPlaceId:place});
     state.worldTime.totalSeconds=8*3600;
@@ -640,4 +645,29 @@ test('Reed Pike respects daylight window and the lower living stock limit',()=>{
  state.worldTime.totalSeconds=24*3600+8*3600;
  assert.equal(getGatheringSourceAvailability(state,id).availableUnits,4);
  assert.equal(startGatheringWork(state,id,{quantity:5,toolTags:['fishing']}).ok,false);
+});
+
+
+test('remaining independent fishing stock is explicit and duck feathers have executable ordinary sinks',()=>{
+ const independent=listCanonicalGatheringSources().filter(s=>s.type==='fishing'&&!s.populationId).map(s=>s.id).sort();
+ assert.deepEqual(independent,['source-west-starfen-silverfin-water']);
+ for(const [place,recipe,feather,output] of [
+ ['windscar-saddle','craft-waymeet-feather-padded-pack-mat','item-waymeet-tarn-duck-feathers','item-waymeet-sedge-pack-mat'],
+ ['east-starfen','craft-starfen-duck-feather-survey-kit','item-starfen-fen-duck-feathers','item-starfen-marsh-survey-kit']
+ ]){
+  const state=createNewGameState({startingPlaceId:place});
+  gainWorkProficiency(state,'crafting',3);
+  const definition=getProductionDefinition(recipe);
+  assert.ok(definition.inputs.some(i=>i.itemId===feather));
+  for(const input of definition.inputs){add(state,getProductionItem(input.itemId)??getCanonicalResourceItem(input.itemId),input.quantity);}
+  const work=startProductionWork(state,recipe,{stationTags:['workshop']});assert.equal(work.ok,true,JSON.stringify(work.data));
+  advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+  assert.ok(state.player.inventory.some(i=>i.id===output));
+  assert.ok(!state.player.inventory.some(i=>i.id===feather));
+ }
+ for(const [place,id] of [['windscar-saddle','source-waymeet-tarn-duck-capture'],['east-starfen','source-east-starfen-fen-duck-capture']]){
+  const state=createNewGameState({startingPlaceId:place});state.worldTime.totalSeconds=23*3600;
+  gainWorkProficiency(state,'gathering',2);
+  assert.equal(startGatheringWork(state,id,{toolTags:['trapping']}).ok,false);
+ }
 });

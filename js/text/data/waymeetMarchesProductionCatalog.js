@@ -1,5 +1,7 @@
-export const WAYMEET_MARCHES_PRODUCTION_CATALOG_VERSION = 2;
+export const WAYMEET_MARCHES_PRODUCTION_CATALOG_VERSION = 3;
 const DEFINITIONS=Object.freeze({
+ 'cook-waymeet-tarn-duck':process({id:'cook-waymeet-tarn-duck',name:'Dress and Cook Windscar Tarn Duck',kind:'cooking',durationSeconds:240,proficiencyId:'cooking',minProficiency:2,proficiencyGain:2,requiredStationTags:['kitchen'],inputs:[{itemId:'item-waymeet-tarn-duck',quantity:1}],outputs:[{itemId:'item-waymeet-cooked-tarn-duck',quantity:2},{itemId:'item-waymeet-tarn-duck-feathers',quantity:1}]}),
+ 'craft-waymeet-feather-padded-pack-mat':process({id:'craft-waymeet-feather-padded-pack-mat',name:'Weave Feather-Padded Sedge Pack Mat',kind:'crafting',durationSeconds:300,proficiencyId:'crafting',minProficiency:2,proficiencyGain:2,requiredStationTags:['workshop'],inputs:[{itemId:'item-waymeet-sedge-reed',quantity:1},{itemId:'item-waymeet-tarn-duck-feathers',quantity:2}],outputs:[{itemId:'item-waymeet-sedge-pack-mat',quantity:1}]}),
  'process-waymeet-veil-sample':process({id:'process-waymeet-veil-sample',name:'Prepare Veil Research Sample',kind:'processing',durationSeconds:360,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{itemId:'item-waymeet-cairnveil-hound-veil-residue',quantity:2}],outputs:[{itemId:'item-waymeet-veil-research-sample',quantity:1}]}),
  'process-waymeet-trace-sample':process({id:'process-waymeet-trace-sample',name:'Prepare Observed Veil Research Sample',kind:'processing',durationSeconds:360,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{itemId:'item-waymeet-cairnveil-trace',quantity:3}],outputs:[{itemId:'item-waymeet-veil-research-sample',quantity:1}]}),
 

@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getWaymeetMarchesResourceItem } from './waymeetMarchesResourceItems.js';
-export const WAYMEET_MARCHES_ECOLOGY_VERSION=3;
+export const WAYMEET_MARCHES_ECOLOGY_VERSION=4;
 const FAMILIES=Object.freeze({
  'family-cairnveil-hound':family('family-cairnveil-hound','Cairnveil Hound',['spectral','moorland','non-sapient']),
 'family-moor-char':family('family-moor-char','Moor Char',['fish','freshwater','cold-burn','upland'])});
@@ -32,6 +32,7 @@ const POPULATIONS=Object.freeze({
  'population-waymeet-moor-char':population({id:'population-waymeet-moor-char',speciesId:'species-waymeet-moor-char',placeId:'waymeet-south-marches',biomeTags:['cold-burn','peat-dark-pool'],capacity:11,density:'high',rarity:'common',respawn:regen(3,1800)}),
 });
 const SOURCES=Object.freeze({
+ 'source-waymeet-tarn-duck-capture':source({id:'source-waymeet-tarn-duck-capture',name:'Windscar Tarn Duck Capture Ground',type:'wildlifeCapture',placeId:'windscar-saddle',populationId:'population-waymeet-tarn-ducks',biomeTags:['shallow-tarn','sedge-bed'],action:'trap',outputItemId:'item-waymeet-tarn-duck',capacity:3,regeneration:regen(1,5400),requiredToolTags:['trapping'],proficiencyId:'gathering',minProficiency:2,appearanceConditions:[{type:'timeWindow',startHour:5,endHour:19}]}),
  'source-waymeet-cairnveil-trace':source({id:'source-waymeet-cairnveil-trace',name:'Faded Cairnveil Trace',type:'spectralResidue',placeId:'waymeet-south-marches',biomeTags:['moorland','remote-cairn'],action:'gather',outputItemId:'item-waymeet-cairnveil-trace',capacity:2,regeneration:regen(1,21600),requiredToolTags:[],proficiencyId:'gathering'}),
 
  'source-waymeet-moor-char-burn':source({id:'source-waymeet-moor-char-burn',name:'South March Moor Char Burn',type:'fishing',placeId:'waymeet-south-marches',biomeTags:['cold-burn','gravel-run','peat-dark-pool'],action:'fish',outputItemId:'item-waymeet-moor-char',populationId:'population-waymeet-moor-char',capacity:11,regeneration:regen(3,1800),requiredToolTags:['fishing'],proficiencyId:'fishing'}),

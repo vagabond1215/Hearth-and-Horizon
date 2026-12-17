@@ -1,8 +1,9 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const WAYMEET_MARCHES_RESOURCE_ITEM_CATALOG_VERSION = 2;
+export const WAYMEET_MARCHES_RESOURCE_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-waymeet-tarn-duck':resource({id:'item-waymeet-tarn-duck',name:'Fresh Windscar Tarn Duck',tags:['animal','bird','food','waymeet-marches'],valueCoin:16,sourceId:'source-waymeet-tarn-duck-capture',placeId:'windscar-saddle',action:'trap',provenanceType:'wildlifeCapture',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['clean','cook'],notes:'Whole fresh game, not a living animal; dress and thoroughly cook before eating.'},sinks:['processInput','trade']}),
     'item-waymeet-cairnveil-trace':resource({id:'item-waymeet-cairnveil-trace',name:'Faded Cairnveil Trace',tags:['spectral','residue','research','waymeet-marches'],valueCoin:18,sourceId:'source-waymeet-cairnveil-trace',placeId:'waymeet-south-marches',action:'gather',provenanceType:'spectralResidue',sinks:['processInput','trade']}),
 
     'item-waymeet-moor-char': resource({ id:'item-waymeet-moor-char', name:'South March Moor Char', tags:['fish','food','freshwater','protein','waymeet-marches'], valueCoin:17, sourceId:'source-waymeet-moor-char-burn', placeId:'waymeet-south-marches', action:'fish', provenanceType:'fishing', consumption:{ mode:'processRequired', hazard:'pathogenRisk', preparation:['clean','cook-or-smoke'], notes:'Fresh burn-caught char is cleaned and cooked or properly smoked before eating; raw fish is known to bring sickness.' }, sinks:['processInput','craftIngredient','trade'] }),

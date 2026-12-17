@@ -1,6 +1,8 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
-export const WAYMEET_MARCHES_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const WAYMEET_MARCHES_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 const DEFINITIONS=Object.freeze({
+ 'item-waymeet-cooked-tarn-duck':item({id:'item-waymeet-cooked-tarn-duck',name:'Cooked Tarn Duck Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','bird','waymeet-marches'],valueCoin:10,sourceId:'cook-waymeet-tarn-duck',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully dressed and cooked portion.'},sinks:['consume','trade']}),
+ 'item-waymeet-tarn-duck-feathers':item({id:'item-waymeet-tarn-duck-feathers',name:'Tarn Duck Feather Bundle',kind:ITEM_KINDS.MATERIAL,tags:['animal-product','feather','component','waymeet-marches'],valueCoin:5,sourceId:'cook-waymeet-tarn-duck',action:'craft',sinks:['craftIngredient','trade']}),
  'item-waymeet-veil-research-sample':item({id:'item-waymeet-veil-research-sample',name:'Veil Research Sample',kind:ITEM_KINDS.MATERIAL,tags:['research','spectral','waymeet-marches'],valueCoin:65,sourceId:'process-waymeet-veil-sample',action:'process',sinks:['trade']}),
 
  'item-waymeet-cleaned-moor-char':item({id:'item-waymeet-cleaned-moor-char',name:'Cleaned South March Moor Char',kind:ITEM_KINDS.MATERIAL,tags:['fish','food','cleaned','freshwater','waymeet-marches'],valueCoin:22,sourceId:'process-waymeet-clean-moor-char',action:'process',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook-or-smoke'],notes:'The char has been cleaned but is still raw; cook or properly smoke it before eating.'},sinks:['processInput','craftIngredient','trade']}),

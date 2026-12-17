@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 14;
+export const REGIONAL_ECOLOGY_VERSION = 15;
 
 const FAMILIES = Object.freeze({
     'family-oathbound-armor':family('family-oathbound-armor',"Archive Oathbound",["construct","sealed-archive-vault","ruin"]),
@@ -374,6 +374,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-east-starfen-fen-duck-capture':source({id:'source-east-starfen-fen-duck-capture',name:'Fen Duck Capture Ground',type:'wildlifeCapture',placeId:'east-starfen',populationId:'population-east-starfen-fen-ducks',biomeTags:['grass-island','shallow-water'],action:'trap',outputItemId:'item-starfen-fen-duck',capacity:3,regeneration:regeneration(1,5400),requiredToolTags:['trapping'],proficiencyId:'gathering',minProficiency:1}),
     'source-west-starfen-reed-eel-channel':source({id:'source-west-starfen-reed-eel-channel',name:'Freshwater Reed Eel Channel',type:'fishing',placeId:'west-starfen',biomeTags:['wetland','reed-channel'],action:'fish',outputItemId:'item-starfen-reed-eel',populationId:'population-west-starfen-reed-eels',capacity:7,regeneration:regeneration(2,1800),requiredToolTags:['fishing'],proficiencyId:'fishing',minProficiency:1}),
     'source-south-redstone-sunscale-handcatch':source({id:'source-south-redstone-sunscale-handcatch',name:"Sunscale Lizard Collection Ground",type:'wildlifeCapture',placeId:'south-redstone-reach',biomeTags:["dry-upland","sun-baked-scree"],action:'gather',outputItemId:'item-redstone-sunscale-lizard',populationId:'population-south-redstone-sunscale-lizards',capacity:4,regeneration:regeneration(1,2400),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1,appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
     'source-west-starfen-reed-crab-trap':source({id:'source-west-starfen-reed-crab-trap',name:"Reed Crab Collection Ground",type:'fishing',placeId:'west-starfen',biomeTags:["mudflat","shallow-water"],action:'trap',outputItemId:'item-starfen-reed-crab',populationId:'population-west-starfen-reed-crabs',capacity:5,regeneration:regeneration(1,1800),requiredToolTags:["fishing"],proficiencyId:'fishing',minProficiency:1}),
