@@ -317,3 +317,39 @@ test('Amberwing carcass recovery separates chitin and gland without honey or wax
     assert.equal(created.data.opportunity.outputs.length, 2);
     assert.ok(created.data.opportunity.outputs.every(entry => !/honey|wax|comb/.test(entry.itemId)));
 });
+
+test('Windfang pelt and fang recovery preserve body provenance and separate skin and butcher',()=>{
+    const enemy=createSeedEnemies().find(entry=>entry.id==='enemy-coppergrass-windfang');
+    assert.equal(enemy.level,14);
+    assert.equal(enemy.coinValue,0);
+    const state=createInitialState();
+    state.currentPlaceId='coppergrass-steppe';
+    const opportunity=createDefeatedEnemyResourceOpportunity(state,enemy);
+    assert.equal(opportunity.ok,true);
+    assert.deepEqual(opportunity.data.opportunity.actions.map(entry=>entry.id).sort(),['butcher','skin']);
+    for(const [action,part] of [['skin','pelt'],['butcher','fang']]){
+        const started=startResourceRecovery(state,opportunity.data.opportunity.id,action,{toolTags:['cutting'],rng:()=>0});
+        assert.equal(started.ok,true);
+        advanceWorldTime(state,started.data.task.durationSeconds);
+        const [completed]=reconcileResourceRecoveries(state,{rng:()=>1});
+        assert.equal(completed.items.length,1);
+        const item=state.player.inventory.find(entry=>entry.id==='item-coppergrass-windfang-'+part);
+        assert.ok(item);
+        assert.equal(item.provenance[0].type,'body');
+        assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].placeId,'coppergrass-steppe');
+        assert.equal(item.provenance[0].action,action);
+        assert.deepEqual(reconcileResourceRecoveries(state),[]);
+    }
+    const leather=getProductionDefinition('process-coppergrass-windfang-leather');
+    const grip=getProductionDefinition('craft-coppergrass-windfang-grip');
+    const alternative=getProductionDefinition('craft-coppergrass-fiber-grip');
+    assert.ok(leather.inputs.some(entry=>entry.itemId==='item-coppergrass-windfang-pelt'));
+    assert.ok(grip.inputs.some(entry=>entry.itemId==='item-coppergrass-windfang-fang'));
+    assert.ok(grip.inputs.some(entry=>entry.itemId===leather.outputs[0].itemId));
+    assert.deepEqual(grip.outputs,alternative.outputs);
+    assert.ok(alternative.inputs.every(entry=>!entry.itemId.includes('windfang')));
+    for(const recipe of [leather,grip,alternative]){
+        for(const entry of [...recipe.inputs,...recipe.outputs])assert.ok(getProductionInputItem(entry.itemId),entry.itemId);
+    }
+});
