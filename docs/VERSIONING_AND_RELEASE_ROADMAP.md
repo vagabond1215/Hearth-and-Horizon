@@ -21,3 +21,6 @@ A bounded implementation requires focused tests, applicable census/benchmarks, f
 
 ## Historical record
 The former four-part MAJOR.PHASE.TRACK.REVISION scheme and all implementation decisions through 0.9.500.2 are preserved verbatim in the [previous versioning roadmap](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/VERSIONING_AND_RELEASE_ROADMAP.md), [previous phase plan](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/PHASE_0_9_IMPLEMENTATION_PLAN.md), [previous roadmap](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/ROADMAP.md) and git history. The completed engineering work remains valid at its recorded evidence level. No new product phase was earned by the reset.
+
+
+Data100 adds wildlifeCapture source/provenance and optional canonical population linkage for consumptive ordinary capture. Existing ecology map shape and Account5/State23 unchanged; source quota and population independently replenish, successful storage precedes both debits. Existing fishing provenance remains valid. No maturity promotion.
