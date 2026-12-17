@@ -1,3 +1,4 @@
+import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
 import { getLootTable } from '../data/lootTables.js';
 import { addItemToContainer } from './inventoryEngine.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
@@ -304,13 +305,10 @@ function resolveRecoveryOutputs(state, opportunity, action, fallbackRng, contain
         const stored = action.outputRolls.find((entry) => entry.outputIndex === outputIndex);
         const roll = stored ? stored.roll : normalizeRoll(fallbackRng());
         if (roll >= output.chance) continue;
+        const canonical = getCanonicalItem(output.itemId);
         const item = {
-            id: output.itemId,
-            name: output.name,
-            kind: output.kind,
+            ...(canonical ?? { id: output.itemId, name: output.name, kind: output.kind, valueCoin: output.valueCoin, tags: [...output.tags], sinks: [{ type: 'trade' }] }),
             quantity: output.quantity,
-            valueCoin: output.valueCoin,
-            tags: [...output.tags],
             provenance: [{
                 type: provenanceTypeForOpportunity(opportunity.type),
                 sourceId: opportunity.sourceEnemyId,
@@ -318,7 +316,6 @@ function resolveRecoveryOutputs(state, opportunity, action, fallbackRng, contain
                 action: action.id,
                 data: { opportunityId: opportunity.id, condition: opportunity.condition },
             }],
-            sinks: [{ type: 'trade' }],
         };
         const result = addItemToContainer(inventoryState, containerId, item);
         if (result.ok) items.push(result.item);
