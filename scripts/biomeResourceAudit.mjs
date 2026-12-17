@@ -1,0 +1,11 @@
+import { listPlaces } from '../js/text/data/places.js';
+import { listCanonicalGatheringSources,listCanonicalPopulations,listCanonicalSpecies } from '../js/text/data/ecologyRegistry.js';
+import { listCanonicalItems } from '../js/text/data/canonicalItemRegistry.js';
+import { listProductionDefinitions } from '../js/text/data/productionCatalog.js';
+import { listLootTables } from '../js/text/data/lootTables.js';
+import { listShopCatalogs } from '../js/text/data/shopCatalogs.js';
+import { listPointsOfInterest } from '../js/text/data/pointsOfInterest.js';
+import { listRoutes } from '../js/text/data/routeCatalog.js';
+import { auditResourceEvidence } from './biomeResourceEvidence.mjs';
+const report=auditResourceEvidence({places:listPlaces(),sources:listCanonicalGatheringSources(),populations:listCanonicalPopulations(),species:listCanonicalSpecies(),items:listCanonicalItems(),processes:listProductionDefinitions(),lootTables:listLootTables(),shops:listShopCatalogs(),pois:listPointsOfInterest(),routes:listRoutes()});
+process.stdout.write(JSON.stringify(report,null,2)+'\n');
