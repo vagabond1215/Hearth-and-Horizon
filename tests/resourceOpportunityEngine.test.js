@@ -179,3 +179,21 @@ test('missing resource-opportunity registry initializes lazily without changing 
     assert.equal(state.resourceOpportunities.version, 1);
     assert.equal(state.version, versionBefore);
 });
+
+test('canonical body recovery retains authored sinks and actual encounter provenance', () => {
+    const state = createInitialState();
+    state.currentPlaceId = 'west-elderwood';
+    const enemy = createEnemy({id:'enemy-elderwood-barkboar',name:'Barkboar',family:'barkboar',ecosystem:'beast',lootTableId:'elderwoodBarkboar'});
+    const created = createDefeatedEnemyResourceOpportunity(state, enemy);
+    const started = startResourceRecovery(state, created.data.opportunity.id, 'skin', {toolTags:['cutting'],rng:()=>0});
+    assert.equal(started.ok,true);
+    advanceWorldTime(state,90);
+    const [completed] = reconcileResourceRecoveries(state);
+    assert.equal(completed.items.length,1);
+    const item = state.player.inventory.find(i=>i.id==='item-elderwood-barkboar-hide');
+    assert.ok(item);
+    assert.ok(item.sinks.some(s=>s.type==='processInput'));
+    assert.ok(item.sinks.some(s=>s.type==='repair'));
+    assert.equal(item.provenance[0].sourceId,enemy.id);
+    assert.equal(item.provenance[0].data.opportunityId,created.data.opportunity.id);
+});
