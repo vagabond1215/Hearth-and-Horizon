@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 2;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-starfen-miregel-gel': hunted({ id:'item-starfen-miregel-gel',name:'Miregel Binding Gel',tags:['material','gel','amorphous','starfen'],valueCoin:9,sourceId:'enemy-starfen-miregel',placeId:'west-starfen',action:'extract',sinks:['processInput','trade'] }),
+    'item-starfen-miregel-membrane': hunted({ id:'item-starfen-miregel-membrane',name:'Miregel Membrane',tags:['material','membrane','amorphous','starfen'],valueCoin:10,sourceId:'enemy-starfen-miregel',placeId:'west-starfen',action:'extract',sinks:['processInput','trade'] }),
     'wild-rabbit-hide': hunted({
         id: 'wild-rabbit-hide', name: 'Wild Rabbit Hide', tags: ["material","hide","beast"], valueCoin: 8,
         type: 'body', action: 'skin', sources: [{"sourceId":"enemy-brush-hare","placeId":"west-elderwood"}],
