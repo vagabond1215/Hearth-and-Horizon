@@ -6,7 +6,7 @@ export const ECOLOGY_CATALOG_VERSION = 1;
 
 export const ECOLOGY_DENSITIES = Object.freeze(['sparse', 'low', 'moderate', 'high']);
 export const ECOLOGY_RARITIES = Object.freeze(['common', 'uncommon', 'rare', 'named']);
-export const ECOLOGY_SOURCE_TYPES = Object.freeze(['flora', 'mineral', 'fishing', 'hive', 'elementalResidue', 'spectralResidue']);
+export const ECOLOGY_SOURCE_TYPES = Object.freeze(['flora', 'mineral', 'fishing', 'wildlifeCapture', 'hive', 'elementalResidue', 'spectralResidue']);
 export const ECOLOGY_CONDITION_TYPES = Object.freeze(['timeWindow', 'dayModulo', 'requiresFlag']);
 
 const FAMILY_DEFINITIONS = Object.freeze({

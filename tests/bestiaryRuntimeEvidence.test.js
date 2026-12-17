@@ -16,7 +16,7 @@ import {auditResourceEvidence} from '../scripts/biomeResourceEvidence.mjs';
 test('canonical bestiary band and resource diagnostics report actual authored coverage',()=>{
  const input={places:listPlaces(),families:listCanonicalEcologyFamilies(),species:listCanonicalSpecies(),populations:listCanonicalPopulations(),sources:listCanonicalGatheringSources(),enemies:createSeedEnemies(),lootTables:listLootTables(),items:listCanonicalItems(),processes:listProductionDefinitions(),shops:listShopCatalogs(),pois:listPointsOfInterest(),routes:listRoutes()};
  const bands=auditBestiaryBands(input), creature=auditCreatureResources(input), biome=auditResourceEvidence(input);
- for(const id of ['species-crownfields-burrowmaw','species-slatewater-ridge-crawler','species-elderwood-amberwing','species-coppergrass-windfang','species-great-mere-crayback','species-headwater-reedstalker','species-waymeet-cairnveil-hound','species-emberwash-saltglass-scorpion','species-deepvein-loomspider','species-delta-tideplate-crab']){
+ for(const id of ['species-crownfields-burrowmaw','species-slatewater-ridge-crawler','species-elderwood-amberwing','species-coppergrass-windfang','species-great-mere-crayback','species-headwater-reedstalker','species-waymeet-cairnveil-hound','species-emberwash-saltglass-scorpion','species-deepvein-loomspider','species-delta-tideplate-crab','species-emberwash-copperback-giant']){
     const row=creature.species.find(entry=>entry.speciesId===id);
     assert.ok(row?.drops.length,id);
     assert.ok(row.drops.every(drop=>drop.canonical&&drop.sourceMatched&&drop.recipeUses.length),id);
@@ -25,7 +25,7 @@ test('canonical bestiary band and resource diagnostics report actual authored co
  const stonewisp=creature.species.find(row=>row.speciesId==='species-redstone-stonewisp');
  assert.equal(stonewisp.aggression,'passive');
  assert.equal(stonewisp.encounterTemplateId,null);
- for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue']){
+ for(const id of ['item-elderwood-amberwing-comb','item-redstone-stonewisp-residue','item-emberwash-copperback-lizard','item-great-mere-blueclaw-crayfish','item-delta-saltflat-mud-crab']){
     const item=biome.items.find(entry=>entry.itemId===id);
     assert.ok(item?.gathering.length&&item.recipeUses.length,id);
     assert.equal(item.recovery.length,0,id);

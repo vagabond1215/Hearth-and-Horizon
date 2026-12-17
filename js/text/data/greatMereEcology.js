@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GREAT_MERE_ECOLOGY_VERSION = 3;
+export const GREAT_MERE_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-lake-serpent':family('family-lake-serpent','Lake Serpent',['aquatic-beast','deep-water']),
@@ -106,7 +106,7 @@ const SOURCES = Object.freeze({
     }),
     'source-great-mere-blueclaw-trap-bed': source({
         id: 'source-great-mere-blueclaw-trap-bed', name: 'Blueclaw Trap Bed', type: 'fishing', placeId: 'great-mere-westshore',
-        biomeTags: ['rocky-shallows', 'reed-margin'], action: 'trap', outputItemId: 'item-great-mere-blueclaw-crayfish', capacity: 8,
+        biomeTags: ['rocky-shallows', 'reed-margin'], action: 'trap', outputItemId: 'item-great-mere-blueclaw-crayfish', populationId:'population-great-mere-blueclaw-crayfish', capacity: 8,
         regeneration: regeneration(2, 2400), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-great-mere-cloudwater-mussel-bed': source({
@@ -209,8 +209,8 @@ function population({ id, speciesId, placeId, biomeTags, capacity, density, rari
     return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions] });
 }
 
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
-    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
+    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
 }
 
 function regeneration(amount, everySeconds) {

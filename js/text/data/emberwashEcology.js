@@ -14,6 +14,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-emberwash-copperback-giant':species({id:'species-emberwash-copperback-giant',name:'Copperback Ridge Lizard',familyId:'family-lizard',ecosystem:'reptile',habitatTags:['rocky-wash','sun-rock'],behavior:behavior('territorial',['vibration','sight'],'solitary',[]),encounterTemplateId:'enemy-emberwash-copperback-giant',namedHuntOnly:true}),
     'species-emberwash-saltglass-scorpion':species({id:'species-emberwash-saltglass-scorpion',name:"Saltglass Scorpion",familyId:'family-scorpion',ecosystem:'arachnid',habitatTags:["saltpan-edge","rocky-burrow"],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-emberwash-saltglass-scorpion',namedHuntOnly:true}),
 
     'species-emberwash-ashhorn-ibex': species({
@@ -51,6 +52,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-emberwash-copperback-giant':population({id:'population-emberwash-copperback-giant',speciesId:'species-emberwash-copperback-giant',placeId:'emberwash-north-wash',biomeTags:['rocky-wash','sun-rock'],capacity:3,density:'low',rarity:'uncommon',respawn:regeneration(1,7200),appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
     'population-emberwash-saltglass-scorpion':population({id:'population-emberwash-saltglass-scorpion',speciesId:'species-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',biomeTags:["saltpan-edge","rocky-burrow"],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400)}),
 
     'population-emberwash-ashhorn-ibex': population({ id: 'population-emberwash-ashhorn-ibex', speciesId: 'species-emberwash-ashhorn-ibex', placeId: 'emberwash-north-wash', biomeTags: ['rocky-grass', 'wash-rim'], capacity: 5, density: 'moderate', rarity: 'common', respawn: regeneration(1, 7200) }),

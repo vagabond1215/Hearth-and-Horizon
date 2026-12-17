@@ -181,3 +181,22 @@ test('advanced reserved habitats never expose deferred enemies through current t
     assert.equal(template.identity.zoneId,null);
  }
 });
+
+test('larger Copperback is optional and separate from ordinary hand-catch wildlife',()=>{
+ const state=createNewGameState({nationId:'brasshaven'});
+ const place=getPlace('emberwash-north-wash');
+ assert.equal(setPositionAndDiscover(state,place.id,place.coordinateSystem.start).ok,true);
+ state.worldTime.totalSeconds=8*3600;
+ assert.ok(!place.spawnRules.some(e=>e.enemyId==='enemy-emberwash-copperback-giant'));
+ const options=listPopulationEncounterOptions(state);
+ assert.ok(options.some(e=>e.speciesId==='species-emberwash-copperback-giant'));
+ assert.ok(!options.some(e=>e.speciesId==='species-emberwash-copperback-lizard'));
+ assert.equal(startPopulationEncounter(state,'Copperback Sun Lizard').ok,false);
+ assert.equal(startPopulationEncounter(state,'').ok,false);
+ assert.equal(startPopulationEncounter(state,'Copperback Ridge Lizard',{rng:()=>0}).ok,true);
+ state.activeBattle.combatants.find(e=>e.type==='enemy').resources.hp=1;
+ assert.match(performPlayerAttack(state),/Battle: victory/);
+ assert.equal(state.activeBattle.rewards.coin,0);
+ assert.equal(getPopulationAvailability(state,'population-emberwash-copperback-giant').availableUnits,2);
+ assert.equal(getPopulationAvailability(state,'population-emberwash-copperback-lizards').availableUnits,7);
+});

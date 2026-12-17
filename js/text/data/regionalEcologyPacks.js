@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 49;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 50;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -327,7 +327,7 @@ export const EMBERWASH_ECOLOGY_PACK = createContentPack({
         species: listEmberwashSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listEmberwashPopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listEmberwashGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: [...listEmberwashResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-emberwash-saltglass-scorpion-carapace',catalogRef:true},{id:'item-emberwash-saltglass-scorpion-venom-gland',catalogRef:true}],
+        items: [...listEmberwashResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-emberwash-ridge-lizard-hide',catalogRef:true},{id:'item-emberwash-ridge-lizard-meat',catalogRef:true}, {id:'item-emberwash-saltglass-scorpion-carapace',catalogRef:true},{id:'item-emberwash-saltglass-scorpion-venom-gland',catalogRef:true}],
     },
 });
 

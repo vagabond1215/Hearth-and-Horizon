@@ -107,6 +107,8 @@ export function harvestGatheringSource(state, sourceId, options = {}) {
     const record = ensureGatheringSourceRecord(state, definition);
     reconcilePoolRecord(state, record, definition.capacity, definition.regeneration);
     const amount = normalizeQuantity(options.quantity ?? 1);
+    const population = definition.populationId ? getPopulationAvailability(state, definition.populationId) : null;
+    if (definition.populationId && (!population?.active || amount > population.availableUnits)) return failure('ecology.capture-population-unavailable', {sourceId, populationId:definition.populationId, requested:amount, available:population?.availableUnits ?? 0}, `${definition.name} has insufficient active wildlife.`);
     if (amount > record.availableUnits) {
         return failure('ecology.source-depleted', { sourceId, requested: amount, available: record.availableUnits }, `${definition.name} has only ${record.availableUnits} recoverable units available.`);
     }
@@ -122,7 +124,7 @@ export function harvestGatheringSource(state, sourceId, options = {}) {
             sourceId: definition.id,
             placeId: definition.placeId,
             action: definition.action,
-            data: { worldTimeSeconds, units: amount },
+            data: { worldTimeSeconds, units: amount, ...(population ? {populationId:population.id,speciesId:population.speciesId} : {}) },
         }],
     };
     const inventoryState = state.player?.inventoryState ?? state.inventoryState;
@@ -130,6 +132,8 @@ export function harvestGatheringSource(state, sourceId, options = {}) {
     const addResult = addItemToContainer(inventoryState, options.containerId ?? 'inventory', item, options.inventoryContext ?? {});
     if (!addResult.ok) return failure('ecology.storage-failed', { sourceId, itemId: item.id, reason: addResult.reason }, addResult.reason);
 
+    // Both limits were checked above; only debit living wildlife after successful storage.
+    if (population) consumePopulationUnits(state, population.id, amount);
     record.availableUnits -= amount;
     record.lastUpdatedAtWorldSeconds = worldTimeSeconds;
     const event = emitSemanticEvent(state, 'ecology.resource-harvested', {
@@ -234,6 +238,7 @@ function populationSnapshot(state, definition, record) {
 }
 
 function gatheringSourceSnapshot(state, definition, record) {
+    const population = definition.populationId ? getPopulationAvailability(state, definition.populationId) : null;
     return {
         id: definition.id,
         name: definition.name,
@@ -242,8 +247,9 @@ function gatheringSourceSnapshot(state, definition, record) {
         action: definition.action,
         outputItemId: definition.outputItemId,
         capacity: definition.capacity,
-        availableUnits: record.availableUnits,
-        active: conditionsMet(state, definition.appearanceConditions),
+        ...(definition.populationId ? {populationId:definition.populationId} : {}),
+        availableUnits: definition.populationId ? Math.min(record.availableUnits, population?.availableUnits ?? 0) : record.availableUnits,
+        active: conditionsMet(state, definition.appearanceConditions) && (!definition.populationId || Boolean(population?.active)),
         lastUpdatedAtWorldSeconds: record.lastUpdatedAtWorldSeconds,
     };
 }

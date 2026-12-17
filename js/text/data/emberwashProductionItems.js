@@ -1,8 +1,11 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-cooked-lizard':item({id:'item-emberwash-cooked-lizard',name:'Cooked Copperback Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','reptile','emberwash'],valueCoin:12,sourceId:'cook-emberwash-copperback',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cleaned and cooked portion.'},sinks:['consume','trade']}),
+    'item-emberwash-small-lizard-skin':item({id:'item-emberwash-small-lizard-skin',name:'Small Copperback Skin',kind:ITEM_KINDS.MATERIAL,tags:['hide','reptile','emberwash'],valueCoin:3,sourceId:'cook-emberwash-copperback',action:'craft',sinks:['processInput','trade']}),
+    'item-emberwash-lizard-leather-patch':item({id:'item-emberwash-lizard-leather-patch',name:'Lizard Leather Patch',kind:ITEM_KINDS.MATERIAL,tags:['leather','repair','emberwash'],valueCoin:13,sourceId:'process-emberwash-small-lizard-patch',action:'process',sinks:['craftIngredient','trade']}),
     'item-emberwash-abrasion-plate':item({id:'item-emberwash-abrasion-plate',name:"Abrasion Plate",kind:ITEM_KINDS.MATERIAL,tags:["plate","component","emberwash"],valueCoin:55,sourceId:'process-emberwash-abrasion-plate',action:'process',sinks:["craftIngredient","trade"]}),
     'item-emberwash-saltglass-reagent':item({id:'item-emberwash-saltglass-reagent',name:"Saltglass Reagent",kind:ITEM_KINDS.MATERIAL,tags:["reagent","research","emberwash"],valueCoin:38,sourceId:'process-emberwash-saltglass-reagent',action:'process',sinks:["trade"]}),
 

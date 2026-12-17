@@ -204,6 +204,11 @@ export function validateEcologyRegistry() {
             if (label === 'population' || label === 'source') {
                 const rule = label === 'population' ? record.respawn : record.regeneration;
                 const units = rule?.units ?? rule?.amount;
+                if (label === 'source' && (record.populationId || record.type === 'wildlifeCapture')) {
+                    const population = getCanonicalPopulation(record.populationId);
+                    const species = population && getCanonicalSpecies(population.speciesId);
+                    if (!population || population.placeId !== record.placeId || !species || species.encounterTemplateId || !['passive','wary','territorial'].includes(species.behavior.aggression) || !['gather','trap','fish'].includes(record.action) || !['wildlifeCapture','fishing'].includes(record.type) || record.capacity > population.capacity) issues.push(`${record.id} has invalid noncombat capture population authority.`);
+                }
                 if (!Number.isInteger(units) || units <= 0 || !Number.isInteger(rule?.everySeconds) || rule.everySeconds <= 0 || (rule.units != null && rule.amount != null && rule.units !== rule.amount)) issues.push(`${record.id} has invalid regeneration rule.`);
             }
         }

@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 60;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 61;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -903,6 +903,9 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'schedule-cinderwell-merek-sorn', catalogRef: true },
         ],
         items: [
+            {id:'item-emberwash-cooked-lizard',catalogRef:true},
+            {id:'item-emberwash-small-lizard-skin',catalogRef:true},
+            {id:'item-emberwash-lizard-leather-patch',catalogRef:true},
             {id:'item-emberwash-abrasion-plate',catalogRef:true},
             {id:'item-emberwash-saltglass-reagent',catalogRef:true},
             { id: 'item-emberwash-emberpod-meal', catalogRef: true },
@@ -917,6 +920,11 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'item-emberwash-cistern-patch-compound', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-emberwash-copperback',catalogRef:true},
+            {id:'cook-emberwash-ridge-lizard',catalogRef:true},
+            {id:'process-emberwash-small-lizard-patch',catalogRef:true},
+            {id:'process-emberwash-ridge-lizard-patches',catalogRef:true},
+            {id:'craft-emberwash-lizard-dustwrap',catalogRef:true},
             {id:'process-emberwash-abrasion-plate',catalogRef:true},
             {id:'process-emberwash-mineral-abrasion-plate',catalogRef:true},
             {id:'process-emberwash-saltglass-reagent',catalogRef:true},

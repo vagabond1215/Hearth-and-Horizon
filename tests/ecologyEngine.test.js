@@ -196,3 +196,18 @@ test('regional amount-based regeneration remains finite and restores all new mid
     assert.deepEqual(validateEcologyState(state.ecology),[]);
  }
 });
+
+test('linked capture cannot harvest from an exhausted population despite a full collection quota',()=>{
+ const state=createNewGameState({startingPlaceId:'great-mere-westshore'});
+ const id='source-great-mere-blueclaw-trap-bed',pop='population-great-mere-blueclaw-crayfish';
+ assert.equal(consumePopulationUnits(state,pop,9).ok,true);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+ assert.equal(harvestGatheringSource(state,id,{toolTags:['fishing']}).ok,false);
+ assert.equal(state.ecology.gatheringSources[id].availableUnits,8);
+ advanceWorldTime(state,2400);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,2);
+ const caught=harvestGatheringSource(state,id,{toolTags:['fishing'],quantity:2});
+ assert.equal(caught.ok,true);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,0);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+});

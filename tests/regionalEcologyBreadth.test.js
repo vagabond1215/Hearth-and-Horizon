@@ -428,3 +428,57 @@ test('final advanced material chains retain distinct canonical sources and nonca
  assert.equal(getProductionDefinition('craft-coppergrass-talon-tool-fitting').inputs[1].itemId,'item-elderwood-hardwood');
  assert.equal(getProductionDefinition('craft-ironspine-colossus-joint-assembly').inputs[0].quantity,2);
 });
+
+test('ordinary crayfish and crab trapping consumes local wildlife without starting combat',()=>{
+ for(const [place,id,pop,cap] of [['great-mere-westshore','source-great-mere-blueclaw-trap-bed','population-great-mere-blueclaw-crayfish',9],['starfen-brackish-coast','source-delta-mud-crab-flat','population-delta-saltflat-mud-crabs',10]]){
+  const state=createNewGameState({startingPlaceId:place});
+  gainWorkProficiency(state,'fishing',1);
+  const work=startGatheringWork(state,id,{quantity:2,toolTags:['fishing']});
+  assert.equal(work.ok,true,JSON.stringify(work.data));
+  assert.equal(getPopulationAvailability(state,pop).availableUnits,cap);
+  advanceWorldTime(state,work.data.task.durationSeconds);
+  assert.equal(reconcileGatheringWork(state,{toolTags:['fishing']})[0].ok,true);
+  assert.deepEqual(reconcileGatheringWork(state),[]);
+  assert.equal(getPopulationAvailability(state,pop).availableUnits,cap-2);
+  assert.equal(state.activeBattle,null);
+  const raw=state.player.inventory.find(i=>i.id===getCanonicalGatheringSource(id).outputItemId);
+  assert.equal(raw.provenance[0].data.populationId,pop);
+  assert.equal(raw.provenance[0].type,'fishing');
+ }
+});
+test('ordinary lizard capture is daylight-limited, depletes population and supplies cooked food and repair inputs',()=>{
+ const state=createNewGameState({startingPlaceId:'emberwash-north-wash'});
+ state.worldTime.totalSeconds=0;
+ const id='source-emberwash-copperback-handcatch',pop='population-emberwash-copperback-lizards';
+ gainWorkProficiency(state,'gathering',1);
+ assert.equal(startGatheringWork(state,id).ok,false);
+ advanceWorldTime(state,8*3600);
+ const work=startGatheringWork(state,id,{quantity:4});
+ assert.equal(work.ok,true,JSON.stringify(work.data));
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,7);
+ advanceWorldTime(state,work.data.task.durationSeconds);
+ assert.equal(reconcileGatheringWork(state)[0].ok,true);
+ assert.deepEqual(reconcileGatheringWork(state),[]);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,3);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+ assert.equal(startGatheringWork(state,id).ok,false);
+ assert.equal(state.activeBattle,null);
+ const raw=state.player.inventory.find(i=>i.id==='item-emberwash-copperback-lizard');
+ assert.equal(raw.quantity,4);assert.equal(raw.consumption.mode,'processRequired');
+ assert.equal(raw.provenance[0].type,'wildlifeCapture');
+ assert.equal(raw.provenance[0].data.populationId,pop);
+ assert.equal(raw.provenance[0].data.speciesId,'species-emberwash-copperback-lizard');
+ advanceWorldTime(state,3600);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,1);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,5);
+ gainWorkProficiency(state,'cooking',1);
+ const cook=startProductionWork(state,'cook-emberwash-copperback',{stationTags:['kitchen']});
+ assert.equal(cook.ok,true,JSON.stringify(cook.data));
+ advanceWorldTime(state,cook.data.task.durationSeconds);
+ assert.equal(reconcileProductionWork(state)[0].ok,true);
+ const portion=state.player.inventory.find(i=>i.id==='item-emberwash-cooked-lizard');
+ assert.equal(portion.consumption.mode,'direct');
+ assert.equal(portion.provenance[0].data.inputSources[0].provenance[0].type,'wildlifeCapture');
+ assert.ok(state.player.inventory.some(i=>i.id==='item-emberwash-small-lizard-skin'));
+ assert.deepEqual(getProductionDefinition('craft-emberwash-lizard-dustwrap').outputs,getProductionDefinition('craft-emberwash-dustwrap-repair-kit').outputs);
+});

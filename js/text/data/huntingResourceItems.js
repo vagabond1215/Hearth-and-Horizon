@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 12;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 13;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-ridge-lizard-hide':hunted({id:'item-emberwash-ridge-lizard-hide',name:'Ridge Lizard Hide',tags:['material','hide','reptile','emberwash'],valueCoin:18,sourceId:'enemy-emberwash-copperback-giant',placeId:'emberwash-north-wash',action:'skin',sinks:['processInput','trade']}),
+    'item-emberwash-ridge-lizard-meat':hunted({id:'item-emberwash-ridge-lizard-meat',name:'Fresh Ridge Lizard Meat',tags:['material','food','meat','reptile','emberwash'],valueCoin:15,sourceId:'enemy-emberwash-copperback-giant',placeId:'emberwash-north-wash',action:'butcher',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook'],notes:'Raw reptile meat requires thorough cooking.'},sinks:['processInput','trade']}),
     'item-coppergrass-stormcrest-roc-flight-feather':hunted({id:'item-coppergrass-stormcrest-roc-flight-feather',name:"Stormcrest Flight Feather",tags:["material","feather","bird","coppergrass"],valueCoin:57,sourceId:'enemy-coppergrass-stormcrest-roc',placeId:'coppergrass-steppe',action:'pluck',sinks:['processInput','trade']}),
     'item-coppergrass-stormcrest-roc-talon':hunted({id:'item-coppergrass-stormcrest-roc-talon',name:"Stormcrest Talon",tags:["material","claw","bone","coppergrass"],valueCoin:48,sourceId:'enemy-coppergrass-stormcrest-roc',placeId:'coppergrass-steppe',action:'butcher',sinks:['processInput','trade']}),
     'item-great-mere-siltglass-leviathan-scale':hunted({id:'item-great-mere-siltglass-leviathan-scale',name:"Siltglass Scale",tags:["material","scale","aquatic","great-mere"],valueCoin:83,sourceId:'enemy-great-mere-siltglass-leviathan',placeId:'reedcrown-isle',action:'butcher',sinks:['processInput','trade']}),

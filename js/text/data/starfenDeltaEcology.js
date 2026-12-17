@@ -4,7 +4,7 @@ import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getStarfenDeltaResourceItem } from './starfenDeltaResourceItems.js';
 
-export const STARFEN_DELTA_ECOLOGY_VERSION = 2;
+export const STARFEN_DELTA_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
     'family-tide-oyster': family('family-tide-oyster', 'Tide Oyster', ['mollusk', 'filter-feeder', 'brackish', 'coastal']),
@@ -103,7 +103,7 @@ const SOURCES = Object.freeze({
     }),
     'source-delta-mud-crab-flat': source({
         id: 'source-delta-mud-crab-flat', name: 'Saltflat Mud Crab Ground', type: 'fishing', placeId: 'starfen-brackish-coast',
-        biomeTags: ['tidal-flat', 'saltmarsh-creek'], action: 'trap', outputItemId: 'item-delta-saltflat-mud-crab',
+        biomeTags: ['tidal-flat', 'saltmarsh-creek'], action: 'trap', outputItemId: 'item-delta-saltflat-mud-crab', populationId:'population-delta-saltflat-mud-crabs',
         capacity: 10, regeneration: regeneration(2, 2400), requiredToolTags: ['fishing'], proficiencyId: 'fishing', minProficiency: 1,
     }),
     'source-delta-tide-oyster-bed': source({
@@ -189,8 +189,8 @@ function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) {
     return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] });
 }
-function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
-    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
+function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
+    return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, ...(populationId ? {populationId} : {}), capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] });
 }
 function regeneration(amount, everySeconds) { return deepFreeze({ amount, everySeconds }); }
 function validateConditions(conditions = [], id, issues) {
