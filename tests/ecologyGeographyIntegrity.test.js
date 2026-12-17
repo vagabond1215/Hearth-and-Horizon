@@ -25,7 +25,8 @@ import {
     listRoutes,
     validateRouteCatalog,
 } from '../js/text/data/routeCatalog.js';
-import { createSeedEnemies } from '../js/text/data/seedEntities.js';
+import { createSeedEnemies, createDeferredAdvancedEnemies } from '../js/text/data/seedEntities.js';
+import { getLootTable } from '../js/text/data/lootTables.js';
 import {
     isNavigableCoordinate,
     isTopologyPlace,
@@ -100,6 +101,15 @@ test('canonical route stop coordinates are usable and legacy zone edges do not d
 
 test('species encounter templates, populations, sources, and resource provenance resolve end to end', () => {
     const enemyIds = new Set(createSeedEnemies().map((enemy) => enemy.id));
+    const deferred = new Map(createDeferredAdvancedEnemies().map(enemy => [enemy.id, enemy]));
+    for (const enemy of deferred.values()) {
+        assert.ok(!enemyIds.has(enemy.id), `${enemy.id} must remain outside live seeds`);
+        assert.equal(enemy.identity.zoneId, null);
+        assert.equal(getCanonicalSpecies(enemy.speciesId)?.encounterTemplateId, null);
+        const populations = listCanonicalPopulations().filter(p => p.speciesId === enemy.speciesId);
+        assert.ok(populations.length);
+        assert.ok(populations.every(p => p.appearanceConditions.some(c => c.type === 'requiresFlag' && c.flagId === `advanced-habitat-${enemy.speciesId.slice(8)}`)));
+    }
 
     for (const species of listCanonicalSpecies()) {
         assert.equal(getCanonicalSpecies(species.id)?.id, species.id);
@@ -133,7 +143,14 @@ test('species encounter templates, populations, sources, and resource provenance
                 assert.equal(source.placeId, provenance.placeId);
                 assert.equal(source.action, provenance.action);
             }
-            if (provenance.type === 'body') {
+            const reservedEnemy = deferred.get(provenance.sourceId);
+            if (reservedEnemy) {
+                assert.equal(provenance.type, reservedEnemy.identity.ecosystem === 'construct' ? 'salvage' : 'body');
+                const drop = getLootTable(reservedEnemy.lootTableId)?.drops.find(d => d.id === item.id);
+                assert.ok(drop, `${item.id} must occur in its deferred source recovery table`);
+                assert.equal(drop.recoveryAction, provenance.action);
+                assert.ok(listCanonicalPopulations().some(p => p.speciesId === reservedEnemy.speciesId && p.placeId === provenance.placeId));
+            } else if (provenance.type === 'body') {
                 assert.ok(enemyIds.has(provenance.sourceId), `${item.id} references missing body source ${provenance.sourceId}`);
             }
         }
