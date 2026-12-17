@@ -7,6 +7,7 @@ import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 export const GLOAMWOOD_ECOLOGY_VERSION = 1;
 
 const FAMILIES = Object.freeze({
+    'family-rootbound-bramble': family('family-rootbound-bramble', 'Rootbound Bramble', ['plantoid','old-growth','territorial']),
     'family-rootback-newt': family('family-rootback-newt', 'Rootback Newt', ['amphibian','insectivore','old-growth','wet-forest']),
     'family-hollow-crow': family('family-hollow-crow', 'Hollow Crow', ['bird','omnivore','forest','scavenger']),
     'family-land-snail': family('family-land-snail', 'Land Snail', ['mollusk','detritivore','forest','damp']),
@@ -14,6 +15,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-gloamwood-rootbound-bramble': species({ id:'species-gloamwood-rootbound-bramble', name:'Rootbound Bramble', familyId:'family-rootbound-bramble', ecosystem:'plantoid', habitatTags:['deep-forest','root-thicket'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:null }),
     'species-gloamwood-barkboar': species({
         id:'species-gloamwood-barkboar', name:'Gloam Barkboar', familyId:'family-barkboar', ecosystem:'beast',
         habitatTags:['old-growth-verge','root-thicket','wet-hollow'], behavior:behavior('territorial',['sight','sound'],'sounder',[]), encounterTemplateId:null,
@@ -49,6 +51,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-gloamwood-rootbound-brambles': population({ id:'population-gloamwood-rootbound-brambles',speciesId:'species-gloamwood-rootbound-bramble',placeId:'gloamwood-deep',biomeTags:['deep-forest','root-thicket'],capacity:2,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400) }),
     'population-gloamwood-barkboars': population({ id:'population-gloamwood-barkboars',speciesId:'species-gloamwood-barkboar',placeId:'gloamwood-verge',biomeTags:['old-growth-verge','root-thicket'],capacity:5,density:'moderate',rarity:'common',respawn:regeneration(1,5400) }),
     'population-gloamwood-embercoat-foxes': population({ id:'population-gloamwood-embercoat-foxes',speciesId:'species-gloamwood-embercoat-fox',placeId:'gloamwood-verge',biomeTags:['old-growth','deadfall'],capacity:3,density:'low',rarity:'uncommon',respawn:regeneration(1,7200),appearanceConditions:[{type:'timeWindow',startHour:16,endHour:24}] }),
     'population-gloamwood-rain-lantern-moths': population({ id:'population-gloamwood-rain-lantern-moths',speciesId:'species-gloamwood-rain-lantern-moth',placeId:'gloamwood-verge',biomeTags:['wet-canopy','moss-glade'],capacity:9,density:'high',rarity:'common',respawn:regeneration(2,2700),appearanceConditions:[{type:'timeWindow',startHour:18,endHour:24}] }),
