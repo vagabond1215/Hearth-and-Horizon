@@ -1,6 +1,6 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const GREAT_MERE_RESOURCE_ITEM_CATALOG_VERSION = 1;
+export const GREAT_MERE_RESOURCE_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
     'item-great-mere-silver-perch': resource({
@@ -63,7 +63,7 @@ const DEFINITIONS = Object.freeze({
         id: 'item-great-mere-cloudwater-pearl', name: 'Cloudwater Pearl',
         tags: ['freshwater', 'pearl', 'jewelry', 'ornament', 'luxury', 'great-mere'], valueCoin: 68,
         sourceId: 'source-great-mere-cloudwater-pearl-bed', placeId: 'reedcrown-isle', action: 'fish',
-        consumption: { mode: 'nonFood', hazard: 'none', preparation: [], notes: 'Decorative freshwater pearl; not food.' },
+        consumption: { mode: 'nonFood', hazard: 'none', preparation: [], notes: 'Decorative freshwater pearl recovered by consumptive selection of a pearl-bearing mussel from the separate island stock; not food. Recovery abstracts opening the animal; no additional whole mussel or meat output.' },
         sinks: ['processInput', 'craftIngredient', 'trade', 'decorative', 'collectible'],
     }),
 });

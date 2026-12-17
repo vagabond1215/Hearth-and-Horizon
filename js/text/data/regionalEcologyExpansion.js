@@ -3,7 +3,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 13;
+export const REGIONAL_ECOLOGY_VERSION = 14;
 
 const FAMILIES = Object.freeze({
     'family-oathbound-armor':family('family-oathbound-armor',"Archive Oathbound",["construct","sealed-archive-vault","ruin"]),
@@ -374,6 +374,7 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-west-starfen-reed-eel-channel':source({id:'source-west-starfen-reed-eel-channel',name:'Freshwater Reed Eel Channel',type:'fishing',placeId:'west-starfen',biomeTags:['wetland','reed-channel'],action:'fish',outputItemId:'item-starfen-reed-eel',populationId:'population-west-starfen-reed-eels',capacity:7,regeneration:regeneration(2,1800),requiredToolTags:['fishing'],proficiencyId:'fishing',minProficiency:1}),
     'source-south-redstone-sunscale-handcatch':source({id:'source-south-redstone-sunscale-handcatch',name:"Sunscale Lizard Collection Ground",type:'wildlifeCapture',placeId:'south-redstone-reach',biomeTags:["dry-upland","sun-baked-scree"],action:'gather',outputItemId:'item-redstone-sunscale-lizard',populationId:'population-south-redstone-sunscale-lizards',capacity:4,regeneration:regeneration(1,2400),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1,appearanceConditions:[{type:'timeWindow',startHour:7,endHour:19}]}),
     'source-west-starfen-reed-crab-trap':source({id:'source-west-starfen-reed-crab-trap',name:"Reed Crab Collection Ground",type:'fishing',placeId:'west-starfen',biomeTags:["mudflat","shallow-water"],action:'trap',outputItemId:'item-starfen-reed-crab',populationId:'population-west-starfen-reed-crabs',capacity:5,regeneration:regeneration(1,1800),requiredToolTags:["fishing"],proficiencyId:'fishing',minProficiency:1}),
     'source-south-redstone-stonewisp-residue': source({
@@ -466,7 +467,7 @@ const SOURCES = Object.freeze({
     }),
     'source-west-starfen-fen-mussel-bed': source({
         id: 'source-west-starfen-fen-mussel-bed', name: 'Fen Mussel Bed', type: 'fishing', placeId: 'west-starfen',
-        biomeTags: ['shallow-water', 'mudflat'], action: 'fish', outputItemId: 'item-starfen-fen-mussel', capacity: 10,
+        biomeTags: ['shallow-water', 'mudflat'], action: 'fish', outputItemId: 'item-starfen-fen-mussel', populationId:'population-west-starfen-pearl-mussels', capacity: 10,
         regeneration: regeneration(2, 1800), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-east-starfen-indigo-iris-patch': source({

@@ -72,7 +72,7 @@ test('Great Mere has coherent freshwater flora fauna populations sources and res
 
     assert.equal(listGreatMereEcologyFamilies().length, 6);
     assert.equal(listGreatMereSpecies().length, 9);
-    assert.equal(listGreatMerePopulations().length, 9);
+    assert.equal(listGreatMerePopulations().length, 10);
     assert.equal(listGreatMereGatheringSources().length, 9);
     assert.equal(listGreatMereResourceItems().length, 9);
 

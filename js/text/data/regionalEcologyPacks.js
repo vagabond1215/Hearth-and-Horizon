@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 52;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 53;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -147,14 +147,14 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
     sourceIds: [
         'source-west-starfen-reed-crab-trap',
         'source-west-starfen-bluekelp-pool', 'source-west-starfen-bogberry-brake',
-        'source-east-starfen-reedgrain-shelf', 'source-west-starfen-fen-mussel-bed',
+        'source-east-starfen-reedgrain-shelf', 'source-west-starfen-fen-mussel-bed', 'source-west-starfen-reed-eel-channel',
         'source-east-starfen-indigo-iris-patch', 'source-west-starfen-moonlotus-pool',
     ],
     itemIds: [
         'item-starfen-reed-crab',
         'item-starfen-archive-oathbound-plate','item-starfen-archive-oathbound-seal',
         'item-starfen-miregel-gel', 'item-starfen-miregel-membrane', 'item-starfen-bluekelp', 'item-starfen-bogberry', 'item-starfen-heron-feather',
-        'item-starfen-reedgrain', 'item-starfen-fen-mussel', 'item-starfen-indigo-iris-petal',
+        'item-starfen-reedgrain', 'item-starfen-fen-mussel', 'item-starfen-reed-eel', 'item-starfen-indigo-iris-petal',
         'item-starfen-moonlotus-blossom',
     ],
 });

@@ -14,9 +14,10 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 26;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 27;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-starfen-cooked-reed-eel':productionItem({id:'item-starfen-cooked-reed-eel',name:'Cooked Freshwater Reed Eel Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','fish','starfen'],valueCoin:9,sourceId:'cook-starfen-freshwater-reed-eel',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Cleaned and fully cooked portion.'},sinks:['consume','trade']}),
     'item-redstone-cooked-sunscale':productionItem({id:'item-redstone-cooked-sunscale',name:"Cooked Sunscale Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","redstone"],valueCoin:12,sourceId:'cook-redstone-sunscale',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully prepared and cooked portion.'},sinks:["consume","trade"]}),
     'item-redstone-sunscale-skin':productionItem({id:'item-redstone-sunscale-skin',name:"Small Sunscale Skin",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","redstone"],valueCoin:3,sourceId:'cook-redstone-sunscale',action:'craft',sinks:["processInput","craftIngredient","trade"]}),
     'item-redstone-sunscale-lining':productionItem({id:'item-redstone-sunscale-lining',name:"Sunscale Lining",kind:ITEM_KINDS.MATERIAL,tags:["animal-product","component","redstone"],valueCoin:18,sourceId:'process-redstone-sunscale-lining',action:'process',sinks:["processInput","craftIngredient","trade"]}),

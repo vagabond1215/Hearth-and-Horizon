@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 4;
+export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 5;
 
 const FAMILIES = Object.freeze({
     'family-threadfin-cavefish': family('family-threadfin-cavefish', 'Threadfin Cavefish', ['fish', 'subterranean', 'freshwater']),
@@ -71,7 +71,7 @@ const SOURCES = Object.freeze({
     }),
     'source-lower-deepvein-threadfin-pool': source({
         id: 'source-lower-deepvein-threadfin-pool', name: 'Blackpool Threadfin Shoal', type: 'fishing', placeId: 'lower-deepvein-echoing-shelf',
-        biomeTags: ['black-water-pool', 'spring-fed-sump'], action: 'fish', outputItemId: 'item-lower-deepvein-threadfin', capacity: 10,
+        biomeTags: ['black-water-pool', 'spring-fed-sump'], action: 'fish', outputItemId: 'item-lower-deepvein-threadfin', populationId:'population-lower-deepvein-threadfin', capacity: 10,
         regeneration: regeneration(2, 3000), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-lower-deepvein-blind-crab-trap-bed': source({

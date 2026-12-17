@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const HEADWATER_ECOLOGY_VERSION = 3;
+export const HEADWATER_ECOLOGY_VERSION = 4;
 
 const FAMILIES = Object.freeze({
     'family-reedstalker': family('family-reedstalker','Reedstalker',['amphibian','riverbank','predator']),
@@ -83,7 +83,7 @@ const SOURCES = Object.freeze({
     'source-headwater-detached-turtle-scutes':source({id:'source-headwater-detached-turtle-scutes',name:'Detached Turtle Scute Bank',type:'wildlifeShed',placeId:'headwater-lower-vale',populationId:'population-headwater-moss-shell-turtles',biomeTags:["sun-warmed-bank","slow-pool"],action:'gather',outputItemId:'item-headwater-shed-turtle-scute',capacity:2,regeneration:regeneration(1,21600),requiredToolTags:[],proficiencyId:'gathering',minProficiency:1}),
     'source-headwater-coldstream-trout-run': source({
         id: 'source-headwater-coldstream-trout-run', name: 'Coldstream Trout Run', type: 'fishing', placeId: 'headwater-lower-vale',
-        biomeTags: ['cold-stream', 'gravel-run', 'deep-pool'], action: 'fish', outputItemId: 'item-headwater-coldstream-trout',
+        biomeTags: ['cold-stream', 'gravel-run', 'deep-pool'], action: 'fish', outputItemId: 'item-headwater-coldstream-trout', populationId:'population-headwater-coldstream-trout',
         capacity: 12, regeneration: regeneration(3, 1800), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-headwater-spring-cress-bank': source({

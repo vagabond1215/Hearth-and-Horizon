@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 64;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 65;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -1318,6 +1318,7 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
     metadata: { name: 'Starfen Marshcraft Pack', notes: 'Dense wetland production and community tranche connecting Starfen herbs, kelp, reed fiber, and recovered heron material to medicine, waterproof marshcraft, civic use, and regional field knowledge. Magic remains shared/universal.' },
     records: {
         items: [
+            {id:'item-starfen-cooked-reed-eel',catalogRef:true},
             {id:'item-starfen-cooked-reed-crab',catalogRef:true},
             {id:'item-starfen-reed-crab-shell',catalogRef:true},
             {id:'item-starfen-reed-shell-marker',catalogRef:true},
@@ -1340,6 +1341,7 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             { id: 'schedule-mistmere-tavi-meren', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-starfen-freshwater-reed-eel',catalogRef:true},
             {id:'cook-starfen-reed-crab',catalogRef:true},
             {id:'process-starfen-reed-shell-marker',catalogRef:true},
             {id:'craft-starfen-shell-survey-kit',catalogRef:true},

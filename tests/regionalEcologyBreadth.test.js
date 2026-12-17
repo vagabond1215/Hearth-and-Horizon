@@ -571,3 +571,73 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
     assert.ok(state.player.inventory.some(i=>i.id===food));assert.ok(state.player.inventory.some(i=>i.id===byproduct));
  }
 });
+
+test('eight aquatic sources debit their exact local living stocks without combat',()=>{
+ for(const [place,id,pop,capacity] of [
+ ['headwater-lower-vale','source-headwater-coldstream-trout-run','population-headwater-coldstream-trout',12],
+ ['great-mere-westshore','source-great-mere-silver-perch-shoal','population-great-mere-silver-perch',12],
+ ['great-mere-westshore','source-great-mere-reed-pike-dropoff','population-great-mere-reed-pike',4],
+ ['starfen-lower-delta','source-delta-brackish-eel-channel','population-delta-brackish-reed-eels',12],
+ ['lower-deepvein-echoing-shelf','source-lower-deepvein-threadfin-pool','population-lower-deepvein-threadfin',10],
+ ['waymeet-south-marches','source-waymeet-moor-char-burn','population-waymeet-moor-char',11],
+ ['west-starfen','source-west-starfen-fen-mussel-bed','population-west-starfen-pearl-mussels',10],
+ ['west-starfen','source-west-starfen-reed-eel-channel','population-west-starfen-reed-eels',9]
+ ]){
+    const state=createNewGameState({startingPlaceId:place});
+    state.worldTime.totalSeconds=8*3600;
+    gainWorkProficiency(state,'fishing',3);
+    const source=getCanonicalGatheringSource(id);
+    assert.equal(source.populationId,pop);
+    assert.equal(getCanonicalPopulation(pop).placeId,place);
+    assert.equal(startGatheringWork(state,id).ok,false);
+    const work=startGatheringWork(state,id,{quantity:2,toolTags:['fishing']});assert.equal(work.ok,true,JSON.stringify(work.data));
+    advanceWorldTime(state,work.data.task.durationSeconds);
+    assert.equal(reconcileGatheringWork(state,{toolTags:['fishing']})[0].ok,true);
+    assert.deepEqual(reconcileGatheringWork(state),[]);
+    assert.equal(getPopulationAvailability(state,pop).availableUnits,capacity-2);
+    const raw=state.player.inventory.find(i=>i.id===source.outputItemId);
+    assert.equal(raw.quantity,2);assert.equal(raw.provenance[0].type,'fishing');assert.equal(raw.provenance[0].data.populationId,pop);
+    assert.equal(state.activeBattle,null);
+    if(id==='source-west-starfen-reed-eel-channel'){
+       gainWorkProficiency(state,'cooking',1);
+       const cook=startProductionWork(state,'cook-starfen-freshwater-reed-eel',{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+       advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+       const food=state.player.inventory.find(i=>i.id==='item-starfen-cooked-reed-eel');
+       assert.equal(food.quantity,2);assert.equal(food.consumption.mode,'direct');
+       assert.equal(food.provenance[0].data.inputSources[0].provenance[0].data.populationId,pop);
+    }
+ }
+});
+test('Reedcrown pearl extraction consumes only island mussels and is limited by slow living-stock regeneration',()=>{
+ const state=createNewGameState({startingPlaceId:'reedcrown-isle'});
+ const id='source-great-mere-cloudwater-pearl-bed',pop='population-reedcrown-pearl-mussels',shore='population-great-mere-cloudwater-mussels';
+ gainWorkProficiency(state,'fishing',3);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,3);
+ assert.equal(getPopulationAvailability(state,shore).availableUnits,12);
+ const work=startGatheringWork(state,id,{quantity:2,toolTags:['fishing']});assert.equal(work.ok,true,JSON.stringify(work.data));
+ advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state,{toolTags:['fishing']})[0].ok,true);
+ assert.deepEqual(reconcileGatheringWork(state),[]);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,1);
+ assert.equal(getPopulationAvailability(state,shore).availableUnits,12);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+ const pearl=state.player.inventory.find(i=>i.id==='item-great-mere-cloudwater-pearl');
+ assert.equal(pearl.quantity,2);assert.equal(pearl.provenance[0].data.populationId,pop);
+ assert.ok(!state.player.inventory.some(i=>i.id==='item-great-mere-cloudwater-mussel'));
+ advanceWorldTime(state,21600);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,1);
+ const second=startGatheringWork(state,id,{toolTags:['fishing']});assert.equal(second.ok,true);
+ advanceWorldTime(state,second.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state,{toolTags:['fishing']})[0].ok,true);
+ assert.equal(getPopulationAvailability(state,pop).availableUnits,0);
+ assert.equal(getPopulationAvailability(state,shore).availableUnits,12);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+});
+test('Reed Pike respects daylight window and the lower living stock limit',()=>{
+ const state=createNewGameState({startingPlaceId:'great-mere-westshore'});
+ const id='source-great-mere-reed-pike-dropoff';
+ gainWorkProficiency(state,'fishing',3);
+ state.worldTime.totalSeconds=12*3600;
+ assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
+ state.worldTime.totalSeconds=24*3600+8*3600;
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,4);
+ assert.equal(startGatheringWork(state,id,{quantity:5,toolTags:['fishing']}).ok,false);
+});

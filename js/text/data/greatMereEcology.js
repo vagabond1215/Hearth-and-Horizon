@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GREAT_MERE_ECOLOGY_VERSION = 5;
+export const GREAT_MERE_ECOLOGY_VERSION = 6;
 
 const FAMILIES = Object.freeze({
     'family-lake-serpent':family('family-lake-serpent','Lake Serpent',['aquatic-beast','deep-water']),
@@ -56,6 +56,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    // Separate local pearl-bearing mussel stock; recovery consumes the animal.
+    'population-reedcrown-pearl-mussels':population({id:'population-reedcrown-pearl-mussels',speciesId:'species-great-mere-cloudwater-mussel',placeId:'reedcrown-isle',biomeTags:['clear-shallows','gravel-bed'],capacity:3,density:'low',rarity:'rare',respawn:regeneration(1,43200)}),
     'population-great-mere-siltglass-leviathan':population({id:'population-great-mere-siltglass-leviathan',speciesId:'species-great-mere-siltglass-leviathan',placeId:'reedcrown-isle',biomeTags:["remote-deep-channel","lake-shoal"],capacity:1,density:'sparse',rarity:'named',respawn:regeneration(1,86400),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-great-mere-siltglass-leviathan'}]}),
     'population-great-mere-crayback': population({id:'population-great-mere-crayback',speciesId:'species-great-mere-crayback',placeId:'great-mere-westshore',biomeTags:['shallow-water','stony-shore'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800)}),
     'population-great-mere-silver-perch': population({
@@ -95,12 +97,12 @@ const POPULATIONS = Object.freeze({
 const SOURCES = Object.freeze({
     'source-great-mere-silver-perch-shoal': source({
         id: 'source-great-mere-silver-perch-shoal', name: 'Silver Perch Shoal', type: 'fishing', placeId: 'great-mere-westshore',
-        biomeTags: ['shoal-water', 'reed-margin'], action: 'fish', outputItemId: 'item-great-mere-silver-perch', capacity: 12,
+        biomeTags: ['shoal-water', 'reed-margin'], action: 'fish', outputItemId: 'item-great-mere-silver-perch', populationId:'population-great-mere-silver-perch', capacity: 12,
         regeneration: regeneration(3, 1800), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-great-mere-reed-pike-dropoff': source({
         id: 'source-great-mere-reed-pike-dropoff', name: 'Reed Pike Dropoff', type: 'fishing', placeId: 'great-mere-westshore',
-        biomeTags: ['reed-edge', 'dropoff'], action: 'fish', outputItemId: 'item-great-mere-reed-pike', capacity: 5,
+        biomeTags: ['reed-edge', 'dropoff'], action: 'fish', outputItemId: 'item-great-mere-reed-pike', populationId:'population-great-mere-reed-pike', capacity: 4,
         regeneration: regeneration(1, 3600), requiredToolTags: ['fishing'], proficiencyId: 'fishing', minProficiency: 2,
         appearanceConditions: [{ type: 'timeWindow', startHour: 5, endHour: 10 }],
     }),
@@ -136,7 +138,7 @@ const SOURCES = Object.freeze({
     }),
     'source-great-mere-cloudwater-pearl-bed': source({
         id: 'source-great-mere-cloudwater-pearl-bed', name: 'Cloudwater Pearl Bed', type: 'fishing', placeId: 'reedcrown-isle',
-        biomeTags: ['clear-shallows', 'gravel-bed'], action: 'fish', outputItemId: 'item-great-mere-cloudwater-pearl', capacity: 2,
+        biomeTags: ['clear-shallows', 'gravel-bed'], action: 'fish', outputItemId: 'item-great-mere-cloudwater-pearl', populationId:'population-reedcrown-pearl-mussels', capacity: 2,
         regeneration: regeneration(1, 21600), requiredToolTags: ['fishing'], proficiencyId: 'fishing', minProficiency: 3,
     }),
 });

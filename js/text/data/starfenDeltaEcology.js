@@ -4,7 +4,7 @@ import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getStarfenDeltaResourceItem } from './starfenDeltaResourceItems.js';
 
-export const STARFEN_DELTA_ECOLOGY_VERSION = 4;
+export const STARFEN_DELTA_ECOLOGY_VERSION = 5;
 
 const FAMILIES = Object.freeze({
     'family-tide-oyster': family('family-tide-oyster', 'Tide Oyster', ['mollusk', 'filter-feeder', 'brackish', 'coastal']),
@@ -98,7 +98,7 @@ const POPULATIONS = Object.freeze({
 const SOURCES = Object.freeze({
     'source-delta-brackish-eel-channel': source({
         id: 'source-delta-brackish-eel-channel', name: 'Brackish Eel Channel', type: 'fishing', placeId: 'starfen-lower-delta',
-        biomeTags: ['brackish-channel', 'reed-edge'], action: 'fish', outputItemId: 'item-delta-brackish-reed-eel',
+        biomeTags: ['brackish-channel', 'reed-edge'], action: 'fish', outputItemId: 'item-delta-brackish-reed-eel', populationId:'population-delta-brackish-reed-eels',
         capacity: 12, regeneration: regeneration(3, 1800), requiredToolTags: ['fishing'], proficiencyId: 'fishing',
     }),
     'source-delta-mud-crab-flat': source({
