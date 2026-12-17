@@ -113,9 +113,17 @@ export function generateBrasshavenApproachCandidate(seed=5905836,alignment='broa
  const {network:ignored,...terrain}=t;
  return {kind:'development-regional-approach-candidate',seed,alignment,terrain,anchors,routes,southApproach,crossingScreen:{screened:crossingOptions.filter(v=>v.screened).length,considered:crossingOptions.length,evaluated,rejected:crossingOptions.filter(v=>!v.screened).slice(0,3)},waterfront:landing(t,river,quay),land,caravanStops:[{id:'stop-brasshaven-iron-quay-caravan',coordinate:null},{id:'stop-brasshaven-iron-quay-eastbound',coordinate:null}],canonical:false};
 }
+// Stable development artifact precision (10 m samples: 1e-6 cell = 0.01 mm).
+// Geometry is screened before export; do not round the road solver itself.
+function normalizeExport(value){
+ if(typeof value==='number')return Number(value.toFixed(6));
+ if(Array.isArray(value))return value.map(normalizeExport);
+ if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,normalizeExport(v)]));
+ return value;
+}
 export function summarizeApproach(m){
  const {terrain,...summary}=m;
- return {...summary,terrainSummary:{width:terrain.width,height:terrain.height,cellMeters:terrain.cellMeters,riverCells:terrain.river.length,uplandCells:terrain.cells.filter(c=>c.kind==='upland').length,seaCells:terrain.cells.filter(c=>c.kind==='sea').length}};
+ return normalizeExport({...summary,terrainSummary:{width:terrain.width,height:terrain.height,cellMeters:terrain.cellMeters,riverCells:terrain.river.length,uplandCells:terrain.cells.filter(c=>c.kind==='upland').length,seaCells:terrain.cells.filter(c=>c.kind==='sea').length}});
 }
 export function renderApproachComparison(models){
  const palette={river:'#6492ad',wetland:'#8ea890',cliff:'#77786d',hillside:'#b8a485',upland:'#a6a77d',woodland:'#93a47e',lowland:'#d3c9a3'};
@@ -123,7 +131,7 @@ export function renderApproachComparison(models){
  const parts=models.map((m,i)=>{
   const t=m.terrain,p=([x,y])=>[20+(x+.5)*5,60+(y+.5)*5],point=cell=>p(xy(t,cell));
   const grid=[];for(let y=0;y<t.height;y++){let x=0;while(x<t.width){const c=t.cells[y*t.width+x],fill=c.flood&&c.kind!=='river'?'#a4b6a8':palette[c.kind]??'#ddd';let z=x+1;while(z<t.width){const d=t.cells[y*t.width+z],f=d.flood&&d.kind!=='river'?'#a4b6a8':palette[d.kind]??'#ddd';if(f!==fill)break;z++;}grid.push('<rect x="'+(20+x*5)+'" y="'+(60+y*5)+'" width="'+((z-x)*5+.1)+'" height="5.1" fill="'+fill+'"/>');x=z;}}
-  const line=(points,color,dash='')=>points&&points.length>1?'<polyline points="'+points.map(v=>p(v).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>':'';
+  const line=(points,color,dash='')=>points&&points.length>1?'<polyline points="'+points.map(v=>p(v).map(n=>n.toFixed(4)).join(',')).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>':'';
   const roads=m.routes.map(r=>line(r.points,'#57472f')).join('');
   const c=m.southApproach.crossing;
   const south=c?line(c.northApproach.points,'#57472f')+line(c.southApproach.points,'#57472f')+line([xy(t,c.northRamp.groundCell),xy(t,c.northCell),xy(t,c.southCell),xy(t,c.southRamp.groundCell)],'#a33e2e','5 3'):line(m.southApproach.direct.points,'#57472f');
