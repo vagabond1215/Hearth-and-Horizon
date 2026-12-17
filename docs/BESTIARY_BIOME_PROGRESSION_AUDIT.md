@@ -46,3 +46,6 @@ User explicitly requires ordinary noncombat fauna, including crayfish, crabs and
 
 
 9841dc3 ordinary harvestable fauna follow-through: three existing noncombat species gain population-linked consumptive sources in South Redstone, West Starfen and Gloamwood Deep. Nine linked stocks authored, three new raw and eight processed items, eight recipes with alternate existing brace/survey-kit/sealant consumers. No new combat templates or biome-band coverage claims. eeec3ff verified 1102/1102 plus R1/R2 PASS, census 144 creatures/506 items/320 recipes; new exact CI pending. Distinguish edible fictional fauna, nonlethal opportunities and observation-only ecology; no universal giant duplication.
+
+
+Data101 fdf4d73/fe87a3e: new diagnostic WILDLIFE_HARVEST_EVIDENCE reports 11 consumptive population-linked sources and two population-associated detached sources; no new creature or live encounter template. Headwater turtle scutes and Lower Deepvein abandoned silk collected without wildlife debit; Dust Hare and Washrunner Quail timed capture uses crafted equipped trapping kit. Bellfrog, Rootback Newt and Glass Salamander remain observation-only. Check 1105/1106, detached regression PASS, small-game fixture corrected to manufacture cord at successor, latest exact CI pending. No claim biome/band gaps closed or market demand verified.

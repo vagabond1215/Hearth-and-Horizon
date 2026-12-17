@@ -24,3 +24,6 @@ The former four-part MAJOR.PHASE.TRACK.REVISION scheme and all implementation de
 
 
 Data100 adds wildlifeCapture source/provenance and optional canonical population linkage for consumptive ordinary capture. Existing ecology map shape and Account5/State23 unchanged; source quota and population independently replenish, successful storage precedes both debits. Existing fishing provenance remains valid. No maturity promotion.
+
+
+Data101 adds wildlifeShed canonical source/provenance and separate nonlethal detached material quotas with population association, plus tool-gated timed ordinary terrestrial trapping. Existing persistence maps unchanged (State23/Account5), no retroactive stock reconstruction or full deployed trap simulation.
