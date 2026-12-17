@@ -14,9 +14,11 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 21;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 22;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-redstone-stonewisp-powder': productionItem({ id:'item-redstone-stonewisp-powder',name:'Resonant Mineral Powder',kind:ITEM_KINDS.MATERIAL,tags:['powder','research','reagent','redstone'],valueCoin:45,sourceId:'process-redstone-stonewisp-powder',action:'process',sinks:['craftIngredient','trade'] }),
+    'item-redstone-mineral-study-sample': productionItem({ id:'item-redstone-mineral-study-sample',name:'Mineral Study Sample',kind:ITEM_KINDS.MATERIAL,tags:['research','mineral','sample','redstone'],valueCoin:52,sourceId:'craft-redstone-resonant-study-sample',action:'craft',sinks:['trade'] }),
     'item-elderwood-amberwing-honey': productionItem({ id:'item-elderwood-amberwing-honey',name:'Inspected Amberwing Honey',kind:ITEM_KINDS.CONSUMABLE,tags:['food','honey','elderwood'],valueCoin:9,sourceId:'process-elderwood-amberwing-comb',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Inspected and separated honey; safe to eat in the game.'},sinks:['consume','trade'] }),
     'item-elderwood-amberwing-wax': productionItem({ id:'item-elderwood-amberwing-wax',name:'Amberwing Beeswax',kind:ITEM_KINDS.MATERIAL,tags:['wax','sealant','component','elderwood'],valueCoin:8,sourceId:'process-elderwood-amberwing-comb',action:'process',sinks:['processInput','trade'] }),
     'item-elderwood-amberwing-laminate': productionItem({ id:'item-elderwood-amberwing-laminate', name:"Tool Laminate", kind:ITEM_KINDS.MATERIAL, tags:["material","laminate","component","elderwood"], valueCoin:48, sourceId:'process-elderwood-amberwing-laminate', action:'process', sinks:["craftIngredient","trade"] }),

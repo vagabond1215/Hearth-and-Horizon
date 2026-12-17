@@ -1,9 +1,14 @@
 import { getCommodityTradeQuote } from './commodityTradeCatalog.js';
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 7;
+export const REGIONAL_RESOURCE_ITEM_CATALOG_VERSION = 8;
 
 const DEFINITIONS = Object.freeze({
+    'item-redstone-stonewisp-residue': resource({
+        id:'item-redstone-stonewisp-residue', name:'Resonant Earth Residue', tags:['elemental-residue','stone','research','redstone'], valueCoin:20,
+        sourceId:'source-south-redstone-stonewisp-residue', placeId:'south-redstone-reach', action:'gather', sourceType:'elementalResidue',
+        sinks:['processInput','trade'],
+    }),
     'item-elderwood-amberwing-comb': resource({
         id:'item-elderwood-amberwing-comb', name:'Amberwing Surplus Comb', tags:['hive','comb','animal-product','elderwood'], valueCoin:14,
         sourceId:'source-west-elderwood-amberwing-surplus-comb', placeId:'west-elderwood', action:'gather', sourceType:'hive',

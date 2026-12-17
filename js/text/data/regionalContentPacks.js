@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 52;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 53;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -1146,6 +1146,8 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
     metadata: { name: 'Redstone Forge-Road Pack', notes: 'Dense Redstone production and technique tranche connecting field minerals and Ridge Ibex recovery to forge work, wearable equipment, caravan repair, contracts, and executable combat training.' },
     records: {
         items: [
+            { id:'item-redstone-stonewisp-powder', catalogRef:true },
+            { id:'item-redstone-mineral-study-sample', catalogRef:true },
             { id: 'item-redstone-iron-bloom', catalogRef: true },
             { id: 'item-redstone-forge-flux', catalogRef: true },
             { id: 'item-redstone-tempered-iron-bar', catalogRef: true },
@@ -1155,6 +1157,9 @@ export const REDSTONE_FORGE_ROAD_PACK = createContentPack({
             { id: 'item-redstone-caravan-shoe', catalogRef: true },
         ],
         recipes: [
+            { id:'process-redstone-stonewisp-powder', catalogRef:true },
+            { id:'craft-redstone-resonant-study-sample', catalogRef:true },
+            { id:'craft-redstone-ordinary-study-sample', catalogRef:true },
             { id: 'process-redstone-iron-bloom', catalogRef: true },
             { id: 'process-redstone-forge-flux', catalogRef: true },
             { id: 'process-redstone-tempered-iron', catalogRef: true },

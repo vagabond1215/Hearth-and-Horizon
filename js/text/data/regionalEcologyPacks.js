@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 41;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 42;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -97,22 +97,26 @@ export const REDSTONE_ECOLOGY_PACK = regionalPack({
     id: 'pack-redstone-ecology-breadth', regionId: 'redstone-reach', steward: 'brasshaven-south', dependencies: ['pack-redstone-opening'],
     placeId: 'south-redstone-reach', ownsPlace: true,
     speciesIds: [
+        'species-redstone-stonewisp',
         'species-redstone-ridge-ibex', 'species-redstone-glass-shell', 'species-redstone-crag-marmot',
         'species-redstone-sunscale-lizard', 'species-redstone-ironclaw-scorpion',
         'species-deepvein-glass-salamander', 'species-redstone-cliff-vulture',
     ],
     populationIds: [
+        'population-redstone-stonewisp',
         'population-south-redstone-ridge-ibex', 'population-south-redstone-glass-shells',
         'population-north-redstone-crag-marmots', 'population-south-redstone-sunscale-lizards',
         'population-south-redstone-ironclaw-scorpions', 'population-deepvein-glass-salamanders',
         'population-north-redstone-cliff-vultures',
     ],
     sourceIds: [
+        'source-south-redstone-stonewisp-residue',
         'source-south-redstone-iron-vein', 'source-south-redstone-sunstone-scree',
         'source-north-redstone-ridge-millet-stand', 'source-south-redstone-rock-salt-pan',
         'source-south-redstone-sun-crocus-terrace', 'source-north-redstone-fire-opal-pocket',
     ],
     itemIds: [
+        'item-redstone-stonewisp-residue',
         'item-redstone-iron-ore', 'item-redstone-sunstone-grit', 'item-redstone-ibex-hide',
         'item-redstone-ridge-millet', 'item-redstone-rock-salt', 'item-redstone-sun-crocus-stigma',
         'item-redstone-fire-opal',

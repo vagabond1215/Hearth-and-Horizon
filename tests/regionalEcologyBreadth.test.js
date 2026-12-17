@@ -5,6 +5,8 @@ import assert from 'node:assert/strict';
 import { listRegionalContentPacks } from '../js/text/data/regionalContentPacks.js';
 import {
     getCanonicalGatheringSource,
+    getCanonicalSpecies,
+    getCanonicalPopulation,
     listCanonicalEcologyFamilies,
     listCanonicalPopulations,
     listCanonicalSpecies,
@@ -28,7 +30,8 @@ import { startTravel } from '../js/text/systems/travelEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { gainWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
-import { getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
+import { getGatheringSourceAvailability, getPopulationAvailability } from '../js/text/systems/ecologyEngine.js';
+import { listPopulationEncounterOptions } from '../js/text/systems/populationEncounterEngine.js';
 
 function add(state, item, quantity = 1) {
     const result = addItemToContainer(state.player.inventoryState, 'inventory', { ...item, quantity });
@@ -233,4 +236,49 @@ test('hive comb separation consumes one input and yields honey and wax exactly o
         assert.equal(item.provenance[0].data.inputSources[0].provenance[0].type,'hive');
         assert.equal(item.provenance[0].data.inputSources[0].provenance[0].sourceId,sourceId);
     }
+});
+
+test('Stonewisp is passive noncombat ecology and leaves finite ordinary elemental residue', () => {
+    const state=createNewGameState({startingPlaceId:'south-redstone-reach'});
+    const species=getCanonicalSpecies('species-redstone-stonewisp');
+    const pop=getCanonicalPopulation('population-redstone-stonewisp');
+    assert.equal(species.behavior.aggression,'passive');
+    assert.equal(species.encounterTemplateId,null);
+    assert.equal(pop.capacity,2);
+    assert.ok(!createSeedEnemies().some(enemy=>enemy.speciesId===species.id));
+    assert.ok(!listPopulationEncounterOptions(state).some(entry=>entry.speciesId===species.id));
+    const id='source-south-redstone-stonewisp-residue';
+    const source=getCanonicalGatheringSource(id);
+    assert.equal(source.type,'elementalResidue');
+    assert.equal(startGatheringWork(createNewGameState({startingPlaceId:'west-elderwood'}),id).ok,false);
+    const work=startGatheringWork(state,id,{quantity:2});
+    assert.equal(work.ok,true);
+    advanceWorldTime(state,work.data.task.durationSeconds);
+    assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    assert.deepEqual(reconcileGatheringWork(state),[]);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+    assert.equal(getPopulationAvailability(state,pop.id).availableUnits,2);
+    const residue=state.player.inventory.find(item=>item.id===source.outputItemId);
+    assert.equal(residue.quantity,2);
+    assert.equal(residue.provenance[0].type,'elementalResidue');
+    assert.equal(residue.provenance[0].exceptional,false);
+    assert.equal(residue.provenance[0].sourceId,id);
+    assert.equal(startGatheringWork(state,id).ok,false);
+    advanceWorldTime(state,21599);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+    advanceWorldTime(state,1);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,1);
+    gainWorkProficiency(state,'crafting',4);
+    const powder=startProductionWork(state,'process-redstone-stonewisp-powder',{stationTags:['workshop']});
+    assert.equal(powder.ok,true,JSON.stringify(powder.data));
+    advanceWorldTime(state,powder.data.task.durationSeconds);
+    assert.equal(reconcileProductionWork(state)[0].ok,true);
+    assert.deepEqual(reconcileProductionWork(state),[]);
+    const output=state.player.inventory.find(item=>item.id==='item-redstone-stonewisp-powder');
+    assert.equal(output.quantity,1);
+    assert.equal(output.provenance[0].data.inputSources[0].provenance[0].type,'elementalResidue');
+    const alternative=getProductionDefinition('craft-redstone-ordinary-study-sample');
+    const resonant=getProductionDefinition('craft-redstone-resonant-study-sample');
+    assert.deepEqual(alternative.outputs,resonant.outputs);
+    assert.ok(alternative.inputs.every(input=>!input.itemId.includes('stonewisp')));
 });

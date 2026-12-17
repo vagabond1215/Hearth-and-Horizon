@@ -3,9 +3,10 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 8;
+export const REGIONAL_ECOLOGY_VERSION = 9;
 
 const FAMILIES = Object.freeze({
+    'family-stonewisp': family('family-stonewisp','Stonewisp',['elemental','stone','resonant']),
     'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
     'family-barkboar': family('family-barkboar', 'Barkboar', ['beast', 'omnivore', 'forest']),
     'family-lantern-moth': family('family-lantern-moth', 'Lantern Moth', ['insect', 'nocturnal', 'forest']),
@@ -44,6 +45,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-redstone-stonewisp': species({ id:'species-redstone-stonewisp', name:'Stonewisp', familyId:'family-stonewisp', ecosystem:'elemental', habitatTags:['mineral-ridge','exposed-scree'], behavior:behavior('passive',['vibration'],'solitary',[]), encounterTemplateId:null }),
     'species-elderwood-amberwing': species({ id:'species-elderwood-amberwing', name:'Amberwing Giant Bee', familyId:'family-bee', ecosystem:'insect', habitatTags:['flowering-glade','woodland-edge'], behavior:behavior('territorial',['sight','vibration'],'swarm',[]), encounterTemplateId:'enemy-elderwood-amberwing' }),
     'species-crownfields-burrowmaw': species({ id:'species-crownfields-burrowmaw', name:"Hedgebank Burrowmaw", familyId:'family-burrower', ecosystem:'vermiform', habitatTags:['hedgebank','field-margin'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-crownfields-burrowmaw' }),
     'species-slatewater-ridge-crawler': species({ id:'species-slatewater-ridge-crawler', name:"Slateback Ridge Crawler", familyId:'family-glass-shell', ecosystem:'arthropod', habitatTags:['rocky-slope','scree'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-slatewater-ridge-crawler' }),
@@ -194,6 +196,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-redstone-stonewisp': population({ id:'population-redstone-stonewisp', speciesId:'species-redstone-stonewisp', placeId:'south-redstone-reach', biomeTags:['mineral-ridge','exposed-scree'], capacity:2, density:'sparse', rarity:'rare', respawn:regeneration(1,21600) }),
     'population-elderwood-amberwing': population({ id:'population-elderwood-amberwing', speciesId:'species-elderwood-amberwing', placeId:'west-elderwood', biomeTags:['flowering-glade','woodland-edge'], capacity:4, density:'low', rarity:'uncommon', respawn:regeneration(1,7200) }),
     'population-crownfields-burrowmaw': population({ id:'population-crownfields-burrowmaw', speciesId:'species-crownfields-burrowmaw', placeId:'crownfields', biomeTags:['hedgebank','field-margin'], capacity:5, density:'moderate', rarity:'common', respawn:regeneration(2,3600) }),
     'population-slatewater-ridge-crawler': population({ id:'population-slatewater-ridge-crawler', speciesId:'species-slatewater-ridge-crawler', placeId:'slatewater-foothills', biomeTags:['rocky-slope','scree'], capacity:4, density:'low', rarity:'uncommon', respawn:regeneration(1,7200) }),
@@ -359,6 +362,11 @@ const POPULATIONS = Object.freeze({
 });
 
 const SOURCES = Object.freeze({
+    'source-south-redstone-stonewisp-residue': source({
+        id:'source-south-redstone-stonewisp-residue', name:'Stonewisp Resonant Earth Trace', type:'elementalResidue', placeId:'south-redstone-reach',
+        biomeTags:['mineral-ridge','exposed-scree'], action:'gather', outputItemId:'item-redstone-stonewisp-residue', capacity:2,
+        regeneration:regeneration(1,21600), requiredToolTags:[], proficiencyId:'gathering',
+    }),
     'source-west-elderwood-amberwing-surplus-comb': source({
         id:'source-west-elderwood-amberwing-surplus-comb', name:'Amberwing Surplus Comb', type:'hive', placeId:'west-elderwood',
         biomeTags:['woodland-edge','detached-surplus-comb'], action:'gather', outputItemId:'item-elderwood-amberwing-comb', capacity:3,
@@ -599,7 +607,7 @@ export function validateRegionalEcologyExpansion() {
         if (!RESOURCE_RECOVERY_ACTIONS.includes(entry.action)) issues.push(`${entry.id} references unknown action ${entry.action}.`);
         const item = getCanonicalResourceItem(entry.outputItemId);
         if (!item) issues.push(`${entry.id} references unknown output ${entry.outputItemId}.`);
-        else if (!item.provenance.some((p) => p.sourceId === entry.id && p.placeId === entry.placeId && p.action === entry.action && (entry.type !== 'hive' || p.type === 'hive'))) issues.push(`${entry.id} output provenance does not match source.`);
+        else if (!item.provenance.some((p) => p.sourceId === entry.id && p.placeId === entry.placeId && p.action === entry.action && (!['hive','elementalResidue'].includes(entry.type) || p.type === entry.type))) issues.push(`${entry.id} output provenance does not match source.`);
         if (!positive(entry.capacity) || !positive(entry.regeneration?.units) || !positive(entry.regeneration?.everySeconds)) issues.push(`${entry.id} has invalid capacity/regeneration.`);
         if (!Array.isArray(entry.requiredToolTags)) issues.push(`${entry.id} requiredToolTags must be an array.`);
         if (!String(entry.proficiencyId ?? '').trim()) issues.push(`${entry.id} requires proficiencyId.`);

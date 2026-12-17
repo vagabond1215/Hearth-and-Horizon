@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { listCanonicalPopulations } from '../js/text/data/ecologyRegistry.js';
-import { createInitialState } from '../js/text/gameState.js';
+import { createInitialState, createNewGameState } from '../js/text/gameState.js';
 import { createAccountWithPassword, decodePayload, encodePayload, loadCharacter, saveGame } from '../js/text/save.js';
 import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
 import { getPopulationAvailability, getGatheringSourceAvailability } from '../js/text/systems/ecologyEngine.js';
@@ -91,9 +91,7 @@ test('load rejects a malformed current ecology registry without repairing it', (
 
 test('renewable hive capacity, material provenance and exhausted work survive save and reopen', () => {
     installAccount('Hive Registry');
-    const state = createInitialState();
-    state.player.identity.name = 'Combkeeper';
-    state.currentPlaceId = 'west-elderwood';
+    const state = createNewGameState({startingPlaceId:'west-elderwood',name:'Combkeeper'});
     const id = 'source-west-elderwood-amberwing-surplus-comb';
     const started = startGatheringWork(state,id,{quantity:3});
     assert.equal(started.ok,true);
@@ -111,5 +109,27 @@ test('renewable hive capacity, material provenance and exhausted work survive sa
     assert.equal(comb.quantity,3);
     assert.equal(comb.provenance[0].type,'hive');
     advanceWorldTime(loaded,14400);
+    assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,1);
+});
+
+test('ordinary elemental residue pool and material survive a valid current-schema save', () => {
+    installAccount('Stonewisp Registry');
+    const state = createNewGameState({startingPlaceId:'south-redstone-reach',name:'Tracekeeper'});
+    const id='source-south-redstone-stonewisp-residue';
+    const work=startGatheringWork(state,id,{quantity:2});
+    assert.equal(work.ok,true);
+    advanceWorldTime(state,work.data.task.durationSeconds);
+    assert.equal(reconcileGatheringWork(state)[0].ok,true);
+    assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
+    assert.equal(saveGame(state),true);
+    const loaded=loadCharacter('Tracekeeper');
+    assert.ok(loaded);
+    assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,0);
+    assert.deepEqual(reconcileGatheringWork(loaded),[]);
+    const item=loaded.player.inventory.find(entry=>entry.id==='item-redstone-stonewisp-residue');
+    assert.equal(item.quantity,2);
+    assert.equal(item.provenance[0].type,'elementalResidue');
+    assert.equal(item.provenance[0].exceptional,false);
+    advanceWorldTime(loaded,21600);
     assert.equal(getGatheringSourceAvailability(loaded,id).availableUnits,1);
 });
