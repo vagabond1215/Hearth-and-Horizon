@@ -12,3 +12,20 @@ test('biome audit separates species presence, sources, recipes, trade and recove
  assert.deepEqual(report.regions[0].routes,['road']);
  assert.deepEqual(report,auditResourceEvidence(input));
 });
+
+import { listPlaces } from '../js/text/data/places.js';
+import { listCanonicalGatheringSources,listCanonicalPopulations,listCanonicalSpecies } from '../js/text/data/ecologyRegistry.js';
+import { listCanonicalItems } from '../js/text/data/canonicalItemRegistry.js';
+import { listProductionDefinitions } from '../js/text/data/productionCatalog.js';
+import { listLootTables } from '../js/text/data/lootTables.js';
+import { listShopCatalogs } from '../js/text/data/shopCatalogs.js';
+import { listPointsOfInterest } from '../js/text/data/pointsOfInterest.js';
+import { listRoutes } from '../js/text/data/routeCatalog.js';
+test('canonical registry audit inventories actual source and process evidence',()=>{
+ const report=auditResourceEvidence({places:listPlaces(),sources:listCanonicalGatheringSources(),populations:listCanonicalPopulations(),species:listCanonicalSpecies(),items:listCanonicalItems(),processes:listProductionDefinitions(),lootTables:listLootTables(),shops:listShopCatalogs(),pois:listPointsOfInterest(),routes:listRoutes()});
+ const rye=report.items.find(i=>i.itemId==='item-crownfields-crown-rye');
+ assert.ok(rye.gathering.includes('source-crownfields-crown-rye-strip'));
+ assert.ok(rye.recipeUses.includes('process-crownfields-rye-flour'));
+ assert.ok(report.regions.some(r=>r.populations.some(p=>p.id==='population-crownfields-whitefleece-sheep')));
+ assert.ok(report.items.find(i=>i.itemId==='item-redstone-iron-ore').gathering.length>0);
+});
