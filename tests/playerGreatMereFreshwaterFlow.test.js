@@ -71,8 +71,8 @@ test('Great Mere has coherent freshwater flora fauna populations sources and res
     assert.deepEqual(validateResourceItemRegistry(), []);
 
     assert.equal(listGreatMereEcologyFamilies().length, 5);
-    assert.equal(listGreatMereSpecies().length, 7);
-    assert.equal(listGreatMerePopulations().length, 7);
+    assert.equal(listGreatMereSpecies().length, 8);
+    assert.equal(listGreatMerePopulations().length, 8);
     assert.equal(listGreatMereGatheringSources().length, 9);
     assert.equal(listGreatMereResourceItems().length, 9);
 
@@ -87,8 +87,14 @@ test('Great Mere has coherent freshwater flora fauna populations sources and res
     assert.ok(islandSources.some((entry) => entry.id === 'source-great-mere-cloudwater-pearl-bed'));
 
     for (const species of listGreatMereSpecies()) {
-        assert.ok(['passive', 'wary'].includes(species.behavior.aggression), `${species.id} should remain ordinary wildlife`);
-        assert.equal(species.encounterTemplateId, null);
+        if (species.id === 'species-great-mere-crayback') {
+            assert.equal(species.behavior.aggression, 'territorial');
+            assert.equal(species.encounterTemplateId, 'enemy-great-mere-crayback');
+            assert.equal(species.namedHuntOnly, true);
+        } else {
+            assert.ok(['passive', 'wary'].includes(species.behavior.aggression), `${species.id} should remain ordinary wildlife`);
+            assert.equal(species.encounterTemplateId, null);
+        }
     }
 
     for (const source of listGreatMereGatheringSources()) {
@@ -201,6 +207,6 @@ test('Great Mere packs own the lake ecology and Merewatch service-production gra
     assert.ok(ecology.dependencies.includes('pack-starfen-ecology-breadth'));
     assert.ok(ecology.dependencies.includes('pack-elderwood-ecology-breadth'));
     assert.ok(merewatch.dependencies.includes(ecology.id));
-    assert.equal(merewatch.records.recipes.length, 23);
-    assert.equal(merewatch.records.items.length, 23);
+    assert.equal(merewatch.records.recipes.length, 27);
+    assert.equal(merewatch.records.items.length, 26);
 });

@@ -282,3 +282,58 @@ test('Stonewisp is passive noncombat ecology and leaves finite ordinary elementa
     assert.deepEqual(alternative.outputs,resonant.outputs);
     assert.ok(alternative.inputs.every(input=>!input.itemId.includes('stonewisp')));
 });
+
+test('Mereplate body recovery supplies safe cooked portions and shell laminate for an existing creel',()=>{
+    const state=createNewGameState({startingPlaceId:'great-mere-westshore',nationId:'mistmere'});
+    add(state,getEquipmentCatalogEntry('field-knife'));
+    assert.match(equipItem(state,'Field Knife'),/Equipped Field Knife/);
+    const enemy=createSeedEnemies().find(entry=>entry.id==='enemy-great-mere-crayback');
+    assert.equal(enemy.level,17);
+    assert.equal(enemy.coinValue,0);
+    for(let i=0;i<2;i++){
+        const opportunity=createDefeatedEnemyResourceOpportunity(state,enemy);
+        assert.equal(opportunity.ok,true);
+        assert.deepEqual(opportunity.data.opportunity.actions.map(entry=>entry.id),['butcher']);
+        const started=startCharacterResourceRecovery(state,opportunity.data.opportunity.id,'butcher',{rng:()=>0});
+        assert.equal(started.ok,true);
+        advanceWorldTime(state,started.data.task.durationSeconds);
+        const [result]=reconcileCharacterResourceRecoveries(state);
+        assert.equal(result.items.length,2);
+        assert.deepEqual(reconcileCharacterResourceRecoveries(state),[]);
+    }
+    for(const part of ['shell','meat']){
+        const item=state.player.inventory.find(entry=>entry.id==='item-great-mere-crayback-'+part);
+        assert.equal(item.quantity,2);
+        assert.equal(item.provenance[0].type,'body');
+        assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].placeId,'great-mere-westshore');
+        assert.equal(item.provenance[0].action,'butcher');
+    }
+    const raw=state.player.inventory.find(entry=>entry.id==='item-great-mere-crayback-meat');
+    assert.equal(raw.consumption.mode,'processRequired');
+    assert.equal(raw.consumption.hazard,'pathogenRisk');
+    assert.ok(!raw.sinks.some(sink=>sink.type==='consume'));
+    gainWorkProficiency(state,'cooking',2);
+    gainWorkProficiency(state,'crafting',3);
+    const run=(id,station)=>{
+        const work=startProductionWork(state,id,{stationTags:[station]});
+        assert.equal(work.ok,true,JSON.stringify(work.data));
+        advanceWorldTime(state,work.data.task.durationSeconds);
+        assert.equal(reconcileProductionWork(state)[0].ok,true);
+        assert.deepEqual(reconcileProductionWork(state),[]);
+    };
+    run('cook-great-mere-crayback-portion','kitchen');
+    const cooked=state.player.inventory.find(entry=>entry.id==='item-great-mere-crayback-portion');
+    assert.equal(cooked.consumption.mode,'direct');
+    assert.equal(cooked.consumption.hazard,'none');
+    assert.equal(cooked.provenance[0].data.inputSources[0].provenance[0].type,'body');
+    run('process-great-mere-crayback-laminate','workshop');
+    const cord=getProductionDefinition('craft-great-mere-laminate-creel').inputs[1].itemId;
+    // A production item, not a raw resource, can be supplied by the ordinary existing recipe.
+    const cordRecipe=getProductionDefinition('craft-great-mere-laminate-creel');
+    assert.equal(cord, 'item-great-mere-rush-cord');
+    assert.deepEqual(cordRecipe.outputs,getProductionDefinition('craft-great-mere-fish-creel').outputs);
+    assert.ok(state.player.inventory.some(entry=>entry.id==='item-great-mere-crayback-laminate'));
+    const ordinary=getProductionDefinition('cook-great-mere-blueclaw-portion');
+    assert.equal(ordinary.inputs[0].itemId,'item-great-mere-crayfish-tail-meat');
+});
