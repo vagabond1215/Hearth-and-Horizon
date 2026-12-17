@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 1;
+export const LOWER_DEEPVEIN_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-threadfin-cavefish': family('family-threadfin-cavefish', 'Threadfin Cavefish', ['fish', 'subterranean', 'freshwater']),
@@ -13,6 +13,8 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-deepvein-loomspider':species({id:'species-deepvein-loomspider',name:"Deepvein Loomspider",familyId:'family-spider',ecosystem:'arachnid',habitatTags:["cavern-ledge","web-gallery"],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-deepvein-loomspider',namedHuntOnly:true}),
+
     'species-lower-deepvein-sootwing-bat': species({
         id: 'species-lower-deepvein-sootwing-bat', name: 'Lower Deepvein Sootwing Bat', familyId: 'family-bat', ecosystem: 'beast',
         habitatTags: ['timbered-gallery', 'high-cave', 'darkness'], behavior: behavior('territorial', ['sound'], 'colony', []), encounterTemplateId: null,
@@ -48,6 +50,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-deepvein-loomspider':population({id:'population-deepvein-loomspider',speciesId:'species-deepvein-loomspider',placeId:'lower-deepvein-echoing-shelf',biomeTags:["cavern-ledge","web-gallery"],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400)}),
+
     'population-lower-deepvein-sootwing-bats': population({ id: 'population-lower-deepvein-sootwing-bats', speciesId: 'species-lower-deepvein-sootwing-bat', placeId: 'deepvein-lower-decline', biomeTags: ['timbered-gallery', 'high-cave'], capacity: 6, density: 'moderate', rarity: 'common', respawn: regeneration(1, 5400) }),
     'population-lower-deepvein-glass-salamanders': population({ id: 'population-lower-deepvein-glass-salamanders', speciesId: 'species-lower-deepvein-glass-salamander', placeId: 'deepvein-lower-decline', biomeTags: ['seep-wall', 'cool-stone'], capacity: 7, density: 'moderate', rarity: 'common', respawn: regeneration(2, 3600) }),
     'population-lower-deepvein-ashwing-moths': population({ id: 'population-lower-deepvein-ashwing-moths', speciesId: 'species-lower-deepvein-ashwing-lantern-moth', placeId: 'deepvein-lower-decline', biomeTags: ['lampcap-bank', 'glowmoss-wall'], capacity: 10, density: 'high', rarity: 'common', respawn: regeneration(2, 2700) }),
@@ -142,7 +146,7 @@ export function validateLowerDeepveinEcology() {
 }
 
 function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] }); }
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId }); }
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) }); }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) { return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] }); }
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) { return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] }); }
 function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }

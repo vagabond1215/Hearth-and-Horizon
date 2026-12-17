@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 57;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 58;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -884,6 +884,8 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'schedule-cinderwell-merek-sorn', catalogRef: true },
         ],
         items: [
+            {id:'item-emberwash-abrasion-plate',catalogRef:true},
+            {id:'item-emberwash-saltglass-reagent',catalogRef:true},
             { id: 'item-emberwash-emberpod-meal', catalogRef: true },
             { id: 'item-emberwash-trail-cakes', catalogRef: true },
             { id: 'item-emberwash-dried-cinder-pear', catalogRef: true },
@@ -896,6 +898,10 @@ export const EMBERWASH_PACK = createContentPack({
             { id: 'item-emberwash-cistern-patch-compound', catalogRef: true },
         ],
         recipes: [
+            {id:'process-emberwash-abrasion-plate',catalogRef:true},
+            {id:'process-emberwash-mineral-abrasion-plate',catalogRef:true},
+            {id:'process-emberwash-saltglass-reagent',catalogRef:true},
+            {id:'craft-emberwash-plated-dustwrap',catalogRef:true},
             { id: 'process-emberwash-emberpod-meal', catalogRef: true },
             { id: 'cook-emberwash-trail-cakes', catalogRef: true },
             { id: 'process-emberwash-dry-cinder-pear', catalogRef: true },
@@ -954,6 +960,9 @@ export const LOWER_DEEPVEIN_PACK = createContentPack({
             { id: 'schedule-lantern-sump-borin-vale', catalogRef: true },
         ],
         items: [
+            {id:'item-deepvein-loomsilk-thread',catalogRef:true},
+            {id:'item-deepvein-cave-shell-plate',catalogRef:true},
+            {id:'item-deepvein-carrying-panel',catalogRef:true},
             { id: 'item-lower-deepvein-cooked-lampcaps', catalogRef: true },
             { id: 'item-lower-deepvein-threadfin-fillet', catalogRef: true },
             { id: 'item-lower-deepvein-salt-baked-threadfin', catalogRef: true },
@@ -966,6 +975,10 @@ export const LOWER_DEEPVEIN_PACK = createContentPack({
             { id: 'item-lower-deepvein-gallery-seep-packing', catalogRef: true },
         ],
         recipes: [
+            {id:'process-deepvein-loomsilk-thread',catalogRef:true},
+            {id:'process-deepvein-cave-shell-plate',catalogRef:true},
+            {id:'craft-deepvein-carrying-panel',catalogRef:true},
+            {id:'craft-deepvein-ordinary-carrying-panel',catalogRef:true},
             { id: 'cook-lower-deepvein-lampcaps', catalogRef: true },
             { id: 'process-lower-deepvein-clean-threadfin', catalogRef: true },
             { id: 'cook-lower-deepvein-salt-baked-threadfin', catalogRef: true },
@@ -1103,6 +1116,9 @@ export const STARFEN_DELTA_PACK = createContentPack({
             { id: 'schedule-tideglass-orin-cade', catalogRef: true },
         ],
         items: [
+            {id:'item-delta-tideplate-portion',catalogRef:true},
+            {id:'item-delta-tideplate-laminate',catalogRef:true},
+            {id:'item-delta-marine-repair-panel',catalogRef:true},
             { id: 'item-delta-cleaned-eel', catalogRef: true },
             { id: 'item-delta-smoked-eel', catalogRef: true },
             { id: 'item-delta-boiled-mud-crab', catalogRef: true },
@@ -1116,6 +1132,10 @@ export const STARFEN_DELTA_PACK = createContentPack({
             { id: 'item-delta-pickled-samphire', catalogRef: true },
         ],
         recipes: [
+            {id:'cook-delta-tideplate-portion',catalogRef:true},
+            {id:'process-delta-tideplate-laminate',catalogRef:true},
+            {id:'craft-delta-marine-repair-panel',catalogRef:true},
+            {id:'craft-delta-ordinary-repair-panel',catalogRef:true},
             { id: 'process-delta-clean-eel', catalogRef: true },
             { id: 'process-delta-smoke-eel', catalogRef: true },
             { id: 'cook-delta-boiled-mud-crab', catalogRef: true },

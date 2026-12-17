@@ -1,8 +1,12 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const LOWER_DEEPVEIN_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const LOWER_DEEPVEIN_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-deepvein-loomsilk-thread':item({id:'item-deepvein-loomsilk-thread',name:"Loomsilk Thread",kind:ITEM_KINDS.MATERIAL,tags:["thread","fiber","component","lower-deepvein"],valueCoin:35,sourceId:'process-deepvein-loomsilk-thread',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-deepvein-cave-shell-plate':item({id:'item-deepvein-cave-shell-plate',name:"Cave Shell Plate",kind:ITEM_KINDS.MATERIAL,tags:["plate","component","lower-deepvein"],valueCoin:44,sourceId:'process-deepvein-cave-shell-plate',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-deepvein-carrying-panel':item({id:'item-deepvein-carrying-panel',name:"Reinforced Carrying Panel",kind:ITEM_KINDS.MATERIAL,tags:["panel","fieldcraft","lower-deepvein"],valueCoin:85,sourceId:'craft-deepvein-carrying-panel',action:'craft',sinks:["trade"]}),
+
     'item-lower-deepvein-cooked-lampcaps': item({
         id: 'item-lower-deepvein-cooked-lampcaps', name: 'Cooked Lower Deepvein Lampcaps', kind: ITEM_KINDS.CONSUMABLE,
         tags: ['food', 'fungus', 'cooked', 'subterranean', 'lower-deepvein'], valueCoin: 26,

@@ -1,6 +1,11 @@
-export const EMBERWASH_PRODUCTION_CATALOG_VERSION = 1;
+export const EMBERWASH_PRODUCTION_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'process-emberwash-abrasion-plate':process({id:'process-emberwash-abrasion-plate',name:"Bind Saltglass Abrasion Plate",kind:'processing',durationSeconds:360,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-emberwash-saltglass-scorpion-carapace","quantity":2}],outputs:[{itemId:'item-emberwash-abrasion-plate',quantity:1}]}),
+    'process-emberwash-mineral-abrasion-plate':process({id:'process-emberwash-mineral-abrasion-plate',name:"Bind Mineral Abrasion Plate",kind:'processing',durationSeconds:360,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-emberwash-gypsum-nodule","quantity":3},{"itemId":"item-emberwash-cinderbrush-fiber","quantity":2}],outputs:[{itemId:'item-emberwash-abrasion-plate',quantity:1}]}),
+    'process-emberwash-saltglass-reagent':process({id:'process-emberwash-saltglass-reagent',name:"Prepare Saltglass Research Sample",kind:'processing',durationSeconds:300,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-emberwash-saltglass-scorpion-venom-gland","quantity":1},{"itemId":"item-crownfields-cider-vinegar","quantity":1}],outputs:[{itemId:'item-emberwash-saltglass-reagent',quantity:1}]}),
+    'craft-emberwash-plated-dustwrap':process({id:'craft-emberwash-plated-dustwrap',name:"Assemble Plated Dustwrap Repair Kit",kind:'crafting',durationSeconds:300,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-emberwash-abrasion-plate","quantity":1},{"itemId":"item-emberwash-cinderbrush-cord","quantity":1},{"itemId":"item-crownfields-linen-cloth","quantity":1}],outputs:[{itemId:'item-emberwash-dustwrap-repair-kit',quantity:1}]}),
+
     'process-emberwash-emberpod-meal': process({
         id: 'process-emberwash-emberpod-meal', name: 'Grind Emberpod Meal', kind: 'processing', durationSeconds: 180,
         proficiencyId: 'cooking', proficiencyGain: 1, requiredStationTags: ['kitchen'],

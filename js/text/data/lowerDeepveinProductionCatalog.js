@@ -1,6 +1,11 @@
-export const LOWER_DEEPVEIN_PRODUCTION_CATALOG_VERSION = 1;
+export const LOWER_DEEPVEIN_PRODUCTION_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'process-deepvein-loomsilk-thread':process({id:'process-deepvein-loomsilk-thread',name:"Prepare Loomsilk Thread",kind:'processing',durationSeconds:300,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-deepvein-loomspider-silk-sac","quantity":1}],outputs:[{itemId:'item-deepvein-loomsilk-thread',quantity:1}]}),
+    'process-deepvein-cave-shell-plate':process({id:'process-deepvein-cave-shell-plate',name:"Bind Cave Shell Plate",kind:'processing',durationSeconds:360,proficiencyId:'crafting',minProficiency:4,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-deepvein-loomspider-chitin","quantity":2}],outputs:[{itemId:'item-deepvein-cave-shell-plate',quantity:1}]}),
+    'craft-deepvein-carrying-panel':process({id:'craft-deepvein-carrying-panel',name:"Assemble Reinforced Carrying Panel",kind:'crafting',durationSeconds:420,proficiencyId:'crafting',minProficiency:5,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-deepvein-loomsilk-thread","quantity":1},{"itemId":"item-deepvein-cave-shell-plate","quantity":1}],outputs:[{itemId:'item-deepvein-carrying-panel',quantity:1}]}),
+    'craft-deepvein-ordinary-carrying-panel':process({id:'craft-deepvein-ordinary-carrying-panel',name:"Assemble Cord and Clay Carrying Panel",kind:'crafting',durationSeconds:420,proficiencyId:'crafting',minProficiency:5,proficiencyGain:3,requiredStationTags:['workshop'],inputs:[{"itemId":"item-lower-deepvein-glowmoss-wick-cord","quantity":3},{"itemId":"item-lower-deepvein-sump-clay","quantity":4}],outputs:[{itemId:'item-deepvein-carrying-panel',quantity:1}]}),
+
     'cook-lower-deepvein-lampcaps': process({
         id: 'cook-lower-deepvein-lampcaps', name: 'Cook Lower Deepvein Lampcaps', kind: 'cooking', durationSeconds: 210,
         proficiencyId: 'cooking', proficiencyGain: 2, requiredStationTags: ['kitchen'],

@@ -202,6 +202,9 @@ export function createSeedNpcs() {
 
 export function createSeedEnemies() {
     return [
+        createEnemy({id:'enemy-emberwash-saltglass-scorpion',coinValue:0,speciesId:'species-emberwash-saltglass-scorpion',name:"Saltglass Scorpion",family:'scorpion',ecosystem:'arachnid',zoneId:'emberwash-saltpan-verge',level:26,expValue:455,lootTableId:'emberwashSaltglassRecovery',baseAttributes:{"vit":3,"dex":3,"str":2},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
+        createEnemy({id:'enemy-deepvein-loomspider',coinValue:0,speciesId:'species-deepvein-loomspider',name:"Deepvein Loomspider",family:'spider',ecosystem:'arachnid',zoneId:'lower-deepvein-echoing-shelf',level:33,expValue:580,lootTableId:'deepveinLoomspiderRecovery',baseAttributes:{"dex":4,"agi":3,"int":1},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
+        createEnemy({id:'enemy-delta-tideplate-crab',coinValue:0,speciesId:'species-delta-tideplate-crab',name:"Tideplate Crab",family:'crab',ecosystem:'crustacean',zoneId:'starfen-brackish-coast',level:36,expValue:640,lootTableId:'deltaTideplateRecovery',baseAttributes:{"vit":5,"str":3,"agi":-2},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
         createEnemy({id:'enemy-waymeet-cairnveil-hound',coinValue:0,speciesId:'species-waymeet-cairnveil-hound',name:'Cairnveil Hound',family:'cairnveil-hound',ecosystem:'spectral',zoneId:'waymeet-south-marches',level:28,expValue:490,lootTableId:'waymeetCairnveilRecovery',baseAttributes:{agi:4,int:2,dex:2},aggro:{sight:false,sound:false,magic:false,lowHp:false}}),
         createEnemy({
             id:'enemy-headwater-reedstalker',coinValue:0,speciesId:'species-headwater-reedstalker',name:'Coldstream Reedstalker',family:'reedstalker',ecosystem:'amphibian',

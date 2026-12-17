@@ -47,14 +47,14 @@ test('Lower Deepvein ecology is provenance-complete and does not manufacture hos
     assert.deepEqual(validateEcologyRegistry(), []);
     assert.deepEqual(validateResourceItemRegistry(), []);
     assert.equal(listLowerDeepveinEcologyFamilies().length, 3);
-    assert.equal(listLowerDeepveinSpecies().length, 8);
-    assert.equal(listLowerDeepveinPopulations().length, 8);
+    assert.equal(listLowerDeepveinSpecies().length, 9);
+    assert.equal(listLowerDeepveinPopulations().length, 9);
     assert.equal(listLowerDeepveinGatheringSources().length, 7);
     assert.equal(listLowerDeepveinResourceItems().length, 7);
 
     for (const species of listLowerDeepveinSpecies()) {
         assert.ok(['passive', 'wary', 'territorial'].includes(species.behavior.aggression), species.id);
-        assert.equal(species.encounterTemplateId, null, species.id);
+        if(species.id==='species-deepvein-loomspider') { assert.equal(species.encounterTemplateId,'enemy-deepvein-loomspider'); assert.equal(species.namedHuntOnly,true); } else assert.equal(species.encounterTemplateId,null,species.id);
     }
     for (const population of listLowerDeepveinPopulations()) assert.ok(getCanonicalPopulation(population.id), population.id);
     for (const source of listLowerDeepveinGatheringSources()) {
@@ -119,7 +119,7 @@ test('every Lower Deepvein raw has production demand and Lantern Sump exposes ki
     ];
     const demanded = new Set(processIds.flatMap((id) => getProductionDefinition(id).inputs.map((entry) => entry.itemId)));
     for (const id of rawIds) assert.ok(demanded.has(id), `${id} lacks Lower Deepvein production demand`);
-    assert.equal(listLowerDeepveinProductionItems().length, 10);
+    assert.equal(listLowerDeepveinProductionItems().length, 13);
 
     const tags = new Set([
         ...getWorkstationTagsForPoi(getPointOfInterest('poi-lantern-sump-lampworks')),

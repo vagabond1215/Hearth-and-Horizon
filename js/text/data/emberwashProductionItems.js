@@ -1,8 +1,11 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const EMBERWASH_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-abrasion-plate':item({id:'item-emberwash-abrasion-plate',name:"Abrasion Plate",kind:ITEM_KINDS.MATERIAL,tags:["plate","component","emberwash"],valueCoin:55,sourceId:'process-emberwash-abrasion-plate',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-emberwash-saltglass-reagent':item({id:'item-emberwash-saltglass-reagent',name:"Saltglass Reagent",kind:ITEM_KINDS.MATERIAL,tags:["reagent","research","emberwash"],valueCoin:38,sourceId:'process-emberwash-saltglass-reagent',action:'process',sinks:["trade"]}),
+
     'item-emberwash-emberpod-meal': item({
         id: 'item-emberwash-emberpod-meal', name: 'Ground Emberpod Meal', kind: ITEM_KINDS.MATERIAL,
         tags: ['food', 'meal', 'grain-substitute', 'emberwash'], valueCoin: 18,

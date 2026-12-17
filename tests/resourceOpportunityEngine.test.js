@@ -369,3 +369,28 @@ test('Cairnveil residue is neither a body nor construct salvage; stored roll is 
  assert.equal(result.items[0].provenance[0].sourceId,enemy.id);
  assert.deepEqual(reconcileResourceRecoveries(state),[]);
 });
+
+test('Saltglass, Loomspider and Tideplate canonical body recovery uses authored actions and stored rolls',()=>{
+ for(const [slug,name,place,level,capacity,actions,parts] of [["emberwash-saltglass-scorpion","Saltglass Scorpion","emberwash-saltpan-verge",26,3,["butcher","extract"],["carapace","venom-gland"]],["deepvein-loomspider","Deepvein Loomspider","lower-deepvein-echoing-shelf",33,3,["extract","butcher"],["silk-sac","chitin"]],["delta-tideplate-crab","Tideplate Crab","starfen-brackish-coast",36,3,["butcher","butcher"],["shell","meat"]]]){
+    const state=createInitialState();state.currentPlaceId=place;
+    const enemy=createSeedEnemies().find(e=>e.id==='enemy-'+slug);
+    assert.equal(enemy.level,level);assert.equal(enemy.coinValue,0);
+    const made=createDefeatedEnemyResourceOpportunity(state,enemy);
+    assert.equal(made.data.opportunity.type,'body');
+    assert.deepEqual(made.data.opportunity.actions.map(a=>a.id).sort(),[...new Set(actions)].sort());
+    for(const action of new Set(actions)){
+        const started=startResourceRecovery(state,made.data.opportunity.id,action,{toolTags:['cutting'],rng:()=>0});
+        assert.equal(started.ok,true);
+        advanceWorldTime(state,started.data.task.durationSeconds);
+        const [result]=reconcileResourceRecoveries(state,{rng:()=>1});
+        assert.equal(result.items.length,actions.filter(a=>a===action).length);
+        assert.deepEqual(reconcileResourceRecoveries(state),[]);
+    }
+    for(let i=0;i<parts.length;i++){
+        const item=state.player.inventory.find(e=>e.id==='item-'+slug+'-'+parts[i]);
+        assert.ok(item,parts[i]);assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].type,'body');assert.equal(item.provenance[0].action,actions[i]);
+        if(parts[i]==='meat'){assert.equal(item.consumption.mode,'processRequired');assert.equal(item.consumption.hazard,'pathogenRisk');}
+    }
+ }
+});

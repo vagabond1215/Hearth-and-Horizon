@@ -1,8 +1,15 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 9;
+export const HUNTING_RESOURCE_ITEM_CATALOG_VERSION = 10;
 
 const DEFINITIONS = Object.freeze({
+    'item-emberwash-saltglass-scorpion-carapace':hunted({id:'item-emberwash-saltglass-scorpion-carapace',name:"Saltglass Carapace",tags:["material","chitin","carapace","arachnid","emberwash"],valueCoin:25,sourceId:'enemy-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',action:'butcher',sinks:['processInput','trade']}),
+    'item-emberwash-saltglass-scorpion-venom-gland':hunted({id:'item-emberwash-saltglass-scorpion-venom-gland',name:"Saltglass Venom Gland",tags:["material","venom","gland","arachnid","emberwash"],valueCoin:28,sourceId:'enemy-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',action:'extract',sinks:['processInput','trade']}),
+    'item-deepvein-loomspider-silk-sac':hunted({id:'item-deepvein-loomspider-silk-sac',name:"Loomspider Silk Sac",tags:["material","silk","fiber","gland","arachnid","lower-deepvein"],valueCoin:31,sourceId:'enemy-deepvein-loomspider',placeId:'lower-deepvein-echoing-shelf',action:'extract',sinks:['processInput','trade']}),
+    'item-deepvein-loomspider-chitin':hunted({id:'item-deepvein-loomspider-chitin',name:"Loomspider Chitin",tags:["material","chitin","carapace","arachnid","lower-deepvein"],valueCoin:20,sourceId:'enemy-deepvein-loomspider',placeId:'lower-deepvein-echoing-shelf',action:'butcher',sinks:['processInput','trade']}),
+    'item-delta-tideplate-crab-shell':hunted({id:'item-delta-tideplate-crab-shell',name:"Tideplate Shell",tags:["material","shell","carapace","crustacean","starfen-delta"],valueCoin:32,sourceId:'enemy-delta-tideplate-crab',placeId:'starfen-brackish-coast',action:'butcher',sinks:['processInput','trade']}),
+    'item-delta-tideplate-crab-meat':hunted({id:'item-delta-tideplate-crab-meat',name:"Fresh Tideplate Crab Meat",tags:["material","meat","food","crustacean","starfen-delta"],valueCoin:22,sourceId:'enemy-delta-tideplate-crab',placeId:'starfen-brackish-coast',action:'butcher',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook'],notes:'Raw coastal crustacean meat must be cooked thoroughly.'},sinks:['processInput','trade']}),
+
     'item-waymeet-cairnveil-hound-veil-residue':hunted({id:'item-waymeet-cairnveil-hound-veil-residue',name:'Cairnveil Residue',tags:['material','spectral','residue','waymeet-marches'],valueCoin:30,sourceId:'enemy-waymeet-cairnveil-hound',placeId:'waymeet-south-marches',action:'gather',type:'spectralResidue',sinks:['processInput','trade']}),
 
     'item-headwater-reedstalker-skin': hunted({id:'item-headwater-reedstalker-skin',name:'Reedstalker Skin',tags:['material','hide','amphibian','headwater'],valueCoin:22,sourceId:'enemy-headwater-reedstalker',placeId:'headwater-upper-vale',action:'skin',sinks:['processInput','trade']}),

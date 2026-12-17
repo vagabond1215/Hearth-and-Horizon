@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const EMBERWASH_ECOLOGY_VERSION = 1;
+export const EMBERWASH_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-dust-hare': family('family-dust-hare', 'Dust Hare', ['beast', 'herbivore', 'arid']),
@@ -14,6 +14,8 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-emberwash-saltglass-scorpion':species({id:'species-emberwash-saltglass-scorpion',name:"Saltglass Scorpion",familyId:'family-scorpion',ecosystem:'arachnid',habitatTags:["saltpan-edge","rocky-burrow"],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-emberwash-saltglass-scorpion',namedHuntOnly:true}),
+
     'species-emberwash-ashhorn-ibex': species({
         id: 'species-emberwash-ashhorn-ibex', name: 'Ashhorn Ridge Ibex', familyId: 'family-ridge-ibex', ecosystem: 'beast',
         habitatTags: ['rocky-grass', 'wash-rim', 'badland-slope'], behavior: behavior('wary', ['sight', 'sound'], 'herd', []), encounterTemplateId: null,
@@ -49,6 +51,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-emberwash-saltglass-scorpion':population({id:'population-emberwash-saltglass-scorpion',speciesId:'species-emberwash-saltglass-scorpion',placeId:'emberwash-saltpan-verge',biomeTags:["saltpan-edge","rocky-burrow"],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400)}),
+
     'population-emberwash-ashhorn-ibex': population({ id: 'population-emberwash-ashhorn-ibex', speciesId: 'species-emberwash-ashhorn-ibex', placeId: 'emberwash-north-wash', biomeTags: ['rocky-grass', 'wash-rim'], capacity: 5, density: 'moderate', rarity: 'common', respawn: regeneration(1, 7200) }),
     'population-emberwash-copperback-lizards': population({ id: 'population-emberwash-copperback-lizards', speciesId: 'species-emberwash-copperback-lizard', placeId: 'emberwash-north-wash', biomeTags: ['sun-rock', 'dry-wash'], capacity: 7, density: 'moderate', rarity: 'common', respawn: regeneration(2, 3600), appearanceConditions: [{ type: 'timeWindow', startHour: 7, endHour: 19 }] }),
     'population-emberwash-washrunner-quail': population({ id: 'population-emberwash-washrunner-quail', speciesId: 'species-emberwash-washrunner-quail', placeId: 'emberwash-north-wash', biomeTags: ['rocky-grass', 'thorn-scrub'], capacity: 8, density: 'moderate', rarity: 'common', respawn: regeneration(2, 3600), appearanceConditions: [{ type: 'timeWindow', startHour: 5, endHour: 18 }] }),
@@ -115,7 +119,7 @@ export function validateEmberwashEcology() {
 }
 
 function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] }); }
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId }); }
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) { return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) }); }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) { return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] }); }
 function population({ id, speciesId, placeId, biomeTags, capacity, density, rarity, respawn, appearanceConditions = [] }) { return deepFreeze({ id, speciesId, placeId, biomeTags: [...biomeTags], capacity, density, rarity, respawn, appearanceConditions: [...appearanceConditions], namedVariantHooks: [] }); }
 function source({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) { return deepFreeze({ id, name, type, placeId, biomeTags: [...biomeTags], action, outputItemId, capacity, regeneration: regenerationDefinition, requiredToolTags: [...requiredToolTags], proficiencyId, minProficiency, appearanceConditions: [...appearanceConditions] }); }

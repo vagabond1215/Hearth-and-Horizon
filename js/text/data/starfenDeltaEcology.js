@@ -4,7 +4,7 @@ import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getStarfenDeltaResourceItem } from './starfenDeltaResourceItems.js';
 
-export const STARFEN_DELTA_ECOLOGY_VERSION = 1;
+export const STARFEN_DELTA_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-tide-oyster': family('family-tide-oyster', 'Tide Oyster', ['mollusk', 'filter-feeder', 'brackish', 'coastal']),
@@ -14,6 +14,8 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-delta-tideplate-crab':species({id:'species-delta-tideplate-crab',name:"Tideplate Crab",familyId:'family-crab',ecosystem:'crustacean',habitatTags:["tidal-flat","rock-pool"],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-delta-tideplate-crab',namedHuntOnly:true}),
+
     'species-delta-brackish-reed-eel': species({
         id: 'species-delta-brackish-reed-eel', name: 'Brackish Reed Eel', familyId: 'family-reed-eel', ecosystem: 'fish',
         habitatTags: ['brackish-channel', 'reed-edge', 'mud-bank'],
@@ -57,6 +59,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-delta-tideplate-crab':population({id:'population-delta-tideplate-crab',speciesId:'species-delta-tideplate-crab',placeId:'starfen-brackish-coast',biomeTags:["tidal-flat","rock-pool"],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,14400)}),
+
     'population-delta-brackish-reed-eels': population({
         id: 'population-delta-brackish-reed-eels', speciesId: 'species-delta-brackish-reed-eel', placeId: 'starfen-lower-delta',
         biomeTags: ['brackish-channel', 'reed-edge'], capacity: 12, density: 'high', rarity: 'common', respawn: regeneration(3, 1800),
@@ -176,8 +180,8 @@ export function validateStarfenDeltaEcology() {
     return issues;
 }
 function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] }); }
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId }) {
-    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId });
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) {
+    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) });
 }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
     return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] });

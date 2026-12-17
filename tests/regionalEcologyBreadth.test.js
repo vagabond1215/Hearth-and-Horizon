@@ -380,3 +380,29 @@ test('Reedstalker separate body actions feed leather and cover production with o
     assert.deepEqual(ordinary.outputs,getProductionDefinition('craft-headwater-riverproof-tool-cover').outputs);
     assert.ok(ordinary.inputs.every(input=>!input.itemId.includes('reedstalker')));
 });
+
+test('Cairnveil traces are a finite noncombat route to the same research output',()=>{
+ const state=createNewGameState({startingPlaceId:'waymeet-south-marches'});
+ const sourceId='source-waymeet-cairnveil-trace';
+ const source=getCanonicalGatheringSource(sourceId);
+ assert.equal(source.type,'spectralResidue');assert.equal(source.capacity,2);
+ const work=startGatheringWork(state,sourceId,{quantity:2});assert.equal(work.ok,true);
+ advanceWorldTime(state,work.data.task.durationSeconds);
+ assert.equal(reconcileGatheringWork(state)[0].ok,true);assert.deepEqual(reconcileGatheringWork(state),[]);
+ const trace=state.player.inventory.find(e=>e.id===source.outputItemId);
+ assert.equal(trace.quantity,2);assert.equal(trace.provenance[0].type,'spectralResidue');
+ assert.equal(trace.provenance[0].sourceId,sourceId);
+ assert.equal(getGatheringSourceAvailability(state,sourceId).availableUnits,0);
+ advanceWorldTime(state,21600);
+ assert.equal(getGatheringSourceAvailability(state,sourceId).availableUnits,1);
+ assert.deepEqual(getProductionDefinition('process-waymeet-veil-sample').outputs,getProductionDefinition('process-waymeet-trace-sample').outputs);
+});
+test('mid-band production alternatives preserve ordinary sources and named food safety',()=>{
+ for(const [a,b] of [['process-emberwash-abrasion-plate','process-emberwash-mineral-abrasion-plate'],['craft-deepvein-carrying-panel','craft-deepvein-ordinary-carrying-panel'],['craft-delta-marine-repair-panel','craft-delta-ordinary-repair-panel']]){
+   assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
+ }
+ assert.deepEqual(getProductionDefinition('craft-emberwash-plated-dustwrap').outputs,getProductionDefinition('craft-emberwash-dustwrap-repair-kit').outputs);
+ const raw=getCanonicalResourceItem('item-delta-tideplate-crab-meat');
+ assert.equal(raw.consumption.mode,'processRequired');
+ assert.equal(getProductionDefinition('cook-delta-tideplate-portion').inputs[0].itemId,raw.id);
+});

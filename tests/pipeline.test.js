@@ -113,7 +113,7 @@ test('version manifest separates product package persistence data and scale-cont
             workProficiencies: '0.2.0',
             dayCycle: '0.2.0',
             dayCyclePersistence: '0.1.0',
-            resourceOpportunities: '0.3.0',
+            resourceOpportunities: '0.4.0',
             abilityEngine: '0.7.0',
             transport: '0.4.2',
             liveTick: '0.2.1',
@@ -125,7 +125,7 @@ test('version manifest separates product package persistence data and scale-cont
             npcSchedules: '0.9.0',
             contentCatalogRegistry: '0.4.0',
             contentPackSchema: '0.2.0',
-            regionalContentPacks: '0.34.0',
+            regionalContentPacks: '0.35.0',
             contentPackValidation: '0.4.0',
             contentScaleGate: '0.2.0',
             productionCatalog: '0.27.0',
@@ -184,7 +184,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Compatibility: pre-release-current-schema/);
     assert.match(describeSystemVersions(), /contentCatalogRegistry: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentPackSchema: 0\.2\.0/);
-    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.34\.0/);
+    assert.match(describeSystemVersions(), /regionalContentPacks: 0\.35\.0/);
     assert.match(describeSystemVersions(), /contentPackValidation: 0\.4\.0/);
     assert.match(describeSystemVersions(), /contentScaleGate: 0\.2\.0/);
     assert.match(describeSystemVersions(), /productionCatalog: 0\.27\.0/);

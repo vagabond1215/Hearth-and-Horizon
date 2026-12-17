@@ -58,14 +58,14 @@ test('delta ecology is brackish/coastal, provenance-complete, and does not force
     assert.deepEqual(validateResourceItemRegistry(), []);
 
     assert.equal(listStarfenDeltaEcologyFamilies().length, 4);
-    assert.equal(listStarfenDeltaSpecies().length, 8);
-    assert.equal(listStarfenDeltaPopulations().length, 8);
+    assert.equal(listStarfenDeltaSpecies().length, 9);
+    assert.equal(listStarfenDeltaPopulations().length, 9);
     assert.equal(listStarfenDeltaGatheringSources().length, 7);
     assert.equal(listStarfenDeltaResourceItems().length, 7);
 
     for (const species of listStarfenDeltaSpecies()) {
         assert.ok(['passive', 'wary', 'territorial'].includes(species.behavior.aggression), species.id);
-        assert.equal(species.encounterTemplateId, null, `${species.id} should remain ordinary ecology in this tranche`);
+        if(species.id==='species-delta-tideplate-crab') { assert.equal(species.encounterTemplateId,'enemy-delta-tideplate-crab'); assert.equal(species.namedHuntOnly,true); } else assert.equal(species.encounterTemplateId,null,species.id);
     }
     for (const population of listStarfenDeltaPopulations()) {
         assert.ok(getCanonicalPopulation(population.id), population.id);
@@ -119,7 +119,7 @@ test('every new delta raw is connected to production demand and oyster shucking 
         { itemId: 'item-delta-oyster-shell', quantity: 2 },
     ]);
     assert.ok(getProductionDefinition('process-delta-shell-lime').inputs.some((entry) => entry.itemId === 'item-delta-oyster-shell'));
-    assert.equal(listStarfenDeltaProductionItems().length, 11);
+    assert.equal(listStarfenDeltaProductionItems().length, 14);
 });
 
 test('Tideglass exposes the kitchen/workshop support used by its production graph and its schedules/packs validate', () => {

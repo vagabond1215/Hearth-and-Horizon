@@ -1,8 +1,12 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const STARFEN_DELTA_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const STARFEN_DELTA_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-delta-tideplate-portion':item({id:'item-delta-tideplate-portion',name:"Cooked Tideplate Portion",kind:ITEM_KINDS.CONSUMABLE,tags:["food","cooked","crustacean","starfen-delta"],valueCoin:26,sourceId:'cook-delta-tideplate-portion',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cooked portion.'},sinks:["consume","trade"]}),
+    'item-delta-tideplate-laminate':item({id:'item-delta-tideplate-laminate',name:"Tideplate Laminate",kind:ITEM_KINDS.MATERIAL,tags:["laminate","shell","component","starfen-delta"],valueCoin:70,sourceId:'process-delta-tideplate-laminate',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-delta-marine-repair-panel':item({id:'item-delta-marine-repair-panel',name:"Marine Repair Panel",kind:ITEM_KINDS.MATERIAL,tags:["panel","marine","repair","starfen-delta"],valueCoin:95,sourceId:'craft-delta-marine-repair-panel',action:'craft',sinks:["trade"]}),
+
     'item-delta-cleaned-eel': item({ id:'item-delta-cleaned-eel',name:'Cleaned Brackish Eel',kind:ITEM_KINDS.MATERIAL,tags:['fish','food','cleaned','brackish','delta'],valueCoin:21,sourceId:'process-delta-clean-eel',action:'process',consumption:{mode:'processRequired',hazard:'pathogenRisk',preparation:['cook-or-smoke'],notes:'The eel has been cleaned but is still raw; cook or properly smoke it before eating.'},sinks:['processInput','craftIngredient','trade'] }),
     'item-delta-smoked-eel': item({ id:'item-delta-smoked-eel',name:'Willow-Smoked Brackish Eel',kind:ITEM_KINDS.CONSUMABLE,tags:['food','preserved','smoked','fish','travel','delta'],valueCoin:38,sourceId:'process-delta-smoke-eel',action:'process',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Cleaned eel is thoroughly smoked over marsh willow and is ready to eat or carry.'},sinks:['consume','trade'] }),
     'item-delta-boiled-mud-crab': item({ id:'item-delta-boiled-mud-crab',name:'Boiled Saltflat Mud Crab',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','shellfish','crab','delta'],valueCoin:32,sourceId:'cook-delta-boiled-mud-crab',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'The crab is thoroughly boiled and ready to eat.'},sinks:['consume','trade'] }),

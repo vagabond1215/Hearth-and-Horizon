@@ -137,3 +137,23 @@ test('Mereplate is a named optional shore hunt, not a default or island encounte
     assert.equal(setPositionAndDiscover(island,place.id,place.coordinateSystem.start).ok,true);
     assert.equal(startPopulationEncounter(island,'Mereplate Crayback').ok,false);
 });
+
+test('four mid-band creatures are deliberate named hunts only, with no automatic travel spawn',()=>{
+ for(const [slug,name,placeId,level,capacity] of [["waymeet-cairnveil-hound","Cairnveil Hound","waymeet-south-marches",28,2],["emberwash-saltglass-scorpion","Saltglass Scorpion","emberwash-saltpan-verge",26,3],["deepvein-loomspider","Deepvein Loomspider","lower-deepvein-echoing-shelf",33,3],["delta-tideplate-crab","Tideplate Crab","starfen-brackish-coast",36,3]]){
+    const state=createNewGameState({nationId:'thornwall'});
+    const place=getPlace(placeId);
+    assert.equal(place.spawnRules.length,0);
+    assert.equal(setPositionAndDiscover(state,place.id,place.coordinateSystem.start).ok,true);
+    const option=listPopulationEncounterOptions(state).find(e=>e.speciesId==='species-'+slug);
+    assert.ok(option,slug);assert.equal(option.availableUnits,capacity);
+    assert.equal(startPopulationEncounter(state,'').ok,false);
+    assert.equal(state.activeBattle,null);
+    assert.equal(startPopulationEncounter(state,name,{rng:()=>0}).ok,true);
+    assert.equal(state.activeBattle.sourcePopulationId,option.populationId);
+    state.activeBattle.combatants.find(e=>e.type==='enemy').resources.hp=1;
+    assert.match(performPlayerAttack(state),/Battle: victory/);
+    assert.equal(state.activeBattle.rewards.coin,0);
+    assert.equal(getPopulationAvailability(state,option.populationId).availableUnits,capacity-1);
+    assert.equal(state.activeBattle.rewards.resourceOpportunities[0].type,slug.includes('cairnveil')?'spectralResidue':'body');
+ }
+});
