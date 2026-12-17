@@ -414,3 +414,17 @@ test('deferred advanced components have existing downstream products without rem
    assert.deepEqual(getProductionDefinition(a).outputs,getProductionDefinition(b).outputs);
  }
 });
+
+test('final advanced material chains retain distinct canonical sources and noncash archive evidence',()=>{
+ const scale=getProductionDefinition('process-great-mere-siltglass-scale-panel');
+ const oil=getProductionDefinition('process-great-mere-siltglass-oil');
+ const assembly=getProductionDefinition('craft-great-mere-sealed-scale-assembly');
+ assert.deepEqual(assembly.inputs.map(e=>e.itemId),[scale.outputs[0].itemId,oil.outputs[0].itemId]);
+ const seal=getCanonicalResourceItem('item-starfen-archive-oathbound-seal');
+ assert.equal(seal.valueCoin,0);
+ assert.ok(!seal.sinks.some(s=>s.type==='trade'));
+ const record=getProductionDefinition('process-starfen-archive-seal-evidence');
+ assert.equal(record.inputs[0].itemId,seal.id);
+ assert.equal(getProductionDefinition('craft-coppergrass-talon-tool-fitting').inputs[1].itemId,'item-elderwood-hardwood');
+ assert.equal(getProductionDefinition('craft-ironspine-colossus-joint-assembly').inputs[0].quantity,2);
+});

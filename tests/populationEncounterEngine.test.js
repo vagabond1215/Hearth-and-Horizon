@@ -161,7 +161,7 @@ test('four mid-band creatures are deliberate named hunts only, with no automatic
 });
 
 test('advanced reserved habitats never expose deferred enemies through current travel or hunts',()=>{
- for(const [slug,name,placeId,level,capacity] of [["gloamwood-hollowcap-strider","Hollowcap Strider","gloamwood-deep",44,2,"body",["extract","extract"],["spore-pod","mycelium"]],["ironspine-frostmantle-drake","Frostmantle Drake","ironspine-high-meadow",48,2,"body",["skin","butcher"],["hide","claw"]],["redstone-cindervein-sentinel","Cindervein Sentinel","deepvein-mine",56,1,"salvage",["salvage","salvage"],["fitting","core"]]]){
+ for(const [slug,name,placeId,level,capacity] of [["gloamwood-hollowcap-strider","Hollowcap Strider","gloamwood-deep",44,2,"body",["extract","extract"],["spore-pod","mycelium"]],["ironspine-frostmantle-drake","Frostmantle Drake","ironspine-high-meadow",48,2,"body",["skin","butcher"],["hide","claw"]],["redstone-cindervein-sentinel","Cindervein Sentinel","deepvein-mine",56,1,"salvage",["salvage","salvage"],["fitting","core"]],["coppergrass-stormcrest-roc","Stormcrest Roc","coppergrass-steppe",64,1,"body",["pluck","butcher"],["flight-feather","talon"]],["great-mere-siltglass-leviathan","Siltglass Leviathan","reedcrown-isle",72,1,"body",["butcher","butcher"],["scale","oil"]],["starfen-archive-oathbound","Archive Oathbound","sunken-archive",84,1,"salvage",["salvage","salvage"],["plate","seal"]],["ironspine-whiteout-colossus","Whiteout Colossus","ironspine-high-meadow",92,1,"salvage",["salvage","salvage"],["binding-stone","joint"]]]){
     const state=createNewGameState({nationId:'thornwall'});
     const place=getPlace(placeId);
     assert.equal(setPositionAndDiscover(state,place.id,place.coordinateSystem.start).ok,true);

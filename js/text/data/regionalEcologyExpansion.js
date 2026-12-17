@@ -3,9 +3,11 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getCanonicalResourceItem } from './resourceItemRegistry.js';
 
-export const REGIONAL_ECOLOGY_VERSION = 11;
+export const REGIONAL_ECOLOGY_VERSION = 12;
 
 const FAMILIES = Object.freeze({
+    'family-oathbound-armor':family('family-oathbound-armor',"Archive Oathbound",["construct","sealed-archive-vault","ruin"]),
+    'family-roc':family('family-roc',"Stormcrest Roc",["bird","remote-escarpment","upland-nest"]),
     'family-cindervein-sentinel':family('family-cindervein-sentinel',"Cindervein Sentinel",["construct","sealed-mine-chamber","mineral-vein"]),
     'family-stonewisp': family('family-stonewisp','Stonewisp',['elemental','stone','resonant']),
     'family-miregel': family('family-miregel', 'Miregel', ['amorphous','wetland','detritivore']),
@@ -46,6 +48,8 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-starfen-archive-oathbound':species({id:'species-starfen-archive-oathbound',name:"Archive Oathbound",familyId:'family-oathbound-armor',ecosystem:'construct',habitatTags:["sealed-archive-vault","ruin"],behavior:behavior('territorial',["sound","vibration"],'solitary',[]),encounterTemplateId:null}),
+    'species-coppergrass-stormcrest-roc':species({id:'species-coppergrass-stormcrest-roc',name:"Stormcrest Roc",familyId:'family-roc',ecosystem:'bird',habitatTags:["remote-escarpment","upland-nest"],behavior:behavior('territorial',["sight"],'solitary',[]),encounterTemplateId:null}),
     'species-redstone-cindervein-sentinel':species({id:'species-redstone-cindervein-sentinel',name:"Cindervein Sentinel",familyId:'family-cindervein-sentinel',ecosystem:'construct',habitatTags:["sealed-mine-chamber","mineral-vein"],behavior:behavior('territorial',["vibration"],'solitary',[]),encounterTemplateId:null}),
     'species-coppergrass-windfang': species({ id:'species-coppergrass-windfang',name:'Coppergrass Windfang',familyId:'family-steppe-wolf',ecosystem:'beast',habitatTags:['open-steppe','grass-hollow'],behavior:behavior('hostile',['sight','sound'],'pack',[]),encounterTemplateId:'enemy-coppergrass-windfang',deliberateHunt:true }),
     'species-redstone-stonewisp': species({ id:'species-redstone-stonewisp', name:'Stonewisp', familyId:'family-stonewisp', ecosystem:'elemental', habitatTags:['mineral-ridge','exposed-scree'], behavior:behavior('passive',['vibration'],'solitary',[]), encounterTemplateId:null }),
@@ -199,6 +203,8 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-starfen-archive-oathbound':population({id:'population-starfen-archive-oathbound',speciesId:'species-starfen-archive-oathbound',placeId:'sunken-archive',biomeTags:["sealed-archive-vault","ruin"],capacity:1,density:'sparse',rarity:'named',respawn:regeneration(1,86400),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-starfen-archive-oathbound'}]}),
+    'population-coppergrass-stormcrest-roc':population({id:'population-coppergrass-stormcrest-roc',speciesId:'species-coppergrass-stormcrest-roc',placeId:'coppergrass-steppe',biomeTags:["remote-escarpment","upland-nest"],capacity:1,density:'sparse',rarity:'rare',respawn:regeneration(1,43200),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-coppergrass-stormcrest-roc'}]}),
     // Reserved habitat only. No quest or route grants this flag; no active encounter template.
     'population-redstone-cindervein-sentinel':population({id:'population-redstone-cindervein-sentinel',speciesId:'species-redstone-cindervein-sentinel',placeId:'deepvein-mine',biomeTags:["sealed-mine-chamber","mineral-vein"],capacity:1,density:'sparse',rarity:'rare',respawn:regeneration(1,43200),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-redstone-cindervein-sentinel'}]}),
     'population-coppergrass-windfang': population({ id:'population-coppergrass-windfang',speciesId:'species-coppergrass-windfang',placeId:'coppergrass-steppe',biomeTags:['open-steppe','grass-hollow'],capacity:4,density:'low',rarity:'uncommon',respawn:regeneration(1,10800) }),

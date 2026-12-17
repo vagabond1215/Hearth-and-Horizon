@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 59;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 60;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -435,6 +435,8 @@ export const REGIONAL_INGREDIENT_LUXURY_PACK = createContentPack({
     },
     records: {
         items: [
+            {id:'item-coppergrass-stormcrest-feather-bundle',catalogRef:true},
+            {id:'item-coppergrass-talon-tool-fitting',catalogRef:true},
             { id:'item-coppergrass-windfang-leather', catalogRef:true },
             { id:'item-coppergrass-field-tool-grip', catalogRef:true },
             { id: 'item-crownfields-rye-flour', catalogRef: true },
@@ -469,6 +471,8 @@ export const REGIONAL_INGREDIENT_LUXURY_PACK = createContentPack({
             { id: 'item-regional-dyers-sample-book', catalogRef: true },
         ],
         recipes: [
+            {id:'process-coppergrass-stormcrest-feather-bundle',catalogRef:true},
+            {id:'craft-coppergrass-talon-tool-fitting',catalogRef:true},
             { id:'process-coppergrass-windfang-leather', catalogRef:true },
             { id:'craft-coppergrass-windfang-grip', catalogRef:true },
             { id:'craft-coppergrass-fiber-grip', catalogRef:true },
@@ -590,6 +594,9 @@ export const GREAT_MERE_MEREWATCH_PACK = createContentPack({
             { id: 'schedule-great-mere-jory-tamm', catalogRef: true },
         ],
         items: [
+            {id:'item-great-mere-siltglass-scale-panel',catalogRef:true},
+            {id:'item-great-mere-refined-siltglass-oil',catalogRef:true},
+            {id:'item-great-mere-sealed-scale-assembly',catalogRef:true},
             {id:'item-great-mere-crayback-portion',catalogRef:true},
             {id:'item-great-mere-blueclaw-portion',catalogRef:true},
             {id:'item-great-mere-crayback-laminate',catalogRef:true},
@@ -618,6 +625,9 @@ export const GREAT_MERE_MEREWATCH_PACK = createContentPack({
             { id: 'item-great-mere-fish-creel', catalogRef: true },
         ],
         recipes: [
+            {id:'process-great-mere-siltglass-scale-panel',catalogRef:true},
+            {id:'process-great-mere-siltglass-oil',catalogRef:true},
+            {id:'craft-great-mere-sealed-scale-assembly',catalogRef:true},
             {id:'cook-great-mere-crayback-portion',catalogRef:true},
             {id:'cook-great-mere-blueclaw-portion',catalogRef:true},
             {id:'process-great-mere-crayback-laminate',catalogRef:true},
@@ -694,6 +704,8 @@ export const IRONSPINE_HIGHLANDS_PACK = createContentPack({
             { id: 'schedule-ironspine-dain-rove', catalogRef: true },
         ],
         items: [
+            {id:'item-ironspine-stabilized-binding-sample',catalogRef:true},
+            {id:'item-ironspine-colossus-joint-assembly',catalogRef:true},
             {id:'item-ironspine-frostmantle-leather',catalogRef:true},
             {id:'item-ironspine-frostmantle-reinforcement',catalogRef:true},
             { id: 'item-ironspine-stonepine-kernels', catalogRef: true },
@@ -711,6 +723,8 @@ export const IRONSPINE_HIGHLANDS_PACK = createContentPack({
             { id: 'item-ironspine-weather-mantle', catalogRef: true },
         ],
         recipes: [
+            {id:'process-ironspine-whiteout-binding-sample',catalogRef:true},
+            {id:'craft-ironspine-colossus-joint-assembly',catalogRef:true},
             {id:'process-ironspine-frostmantle-leather',catalogRef:true},
             {id:'craft-ironspine-frostmantle-reinforcement',catalogRef:true},
             {id:'craft-ironspine-reinforced-weather-mantle',catalogRef:true},
@@ -1268,6 +1282,8 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
     metadata: { name: 'Starfen Marshcraft Pack', notes: 'Dense wetland production and community tranche connecting Starfen herbs, kelp, reed fiber, and recovered heron material to medicine, waterproof marshcraft, civic use, and regional field knowledge. Magic remains shared/universal.' },
     records: {
         items: [
+            {id:'item-starfen-studied-inscription-fragment',catalogRef:true},
+            {id:'item-starfen-archive-seal-record',catalogRef:true},
             { id: 'item-starfen-miregel-sealant', catalogRef: true },
             { id: 'item-starfen-reed-cord', catalogRef: true },
             { id: 'item-starfen-bluekelp-extract', catalogRef: true },
@@ -1285,6 +1301,8 @@ export const STARFEN_MARSHCRAFT_PACK = createContentPack({
             { id: 'schedule-mistmere-tavi-meren', catalogRef: true },
         ],
         recipes: [
+            {id:'process-starfen-oathbound-inscription',catalogRef:true},
+            {id:'process-starfen-archive-seal-evidence',catalogRef:true},
             { id: 'process-starfen-miregel-sealant', catalogRef: true },
             { id: 'craft-starfen-miregel-wrap', catalogRef: true },
             { id: 'process-starfen-reed-cord', catalogRef: true },

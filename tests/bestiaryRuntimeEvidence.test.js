@@ -33,7 +33,7 @@ test('canonical bestiary band and resource diagnostics report actual authored co
  const deferred=createDeferredAdvancedEnemies();
  const deferredSpecies=input.species.filter(s=>deferred.some(e=>e.speciesId===s.id)).map(s=>({...s,encounterTemplateId:deferred.find(e=>e.speciesId===s.id).id}));
  const deferredAudit=auditCreatureResources({...input,species:deferredSpecies,families:input.families.filter(f=>deferredSpecies.some(s=>s.familyId===f.id)),populations:input.populations.filter(p=>deferredSpecies.some(s=>s.id===p.speciesId)),enemies:deferred});
- assert.equal(deferredAudit.species.length,3);
+ assert.equal(deferredAudit.species.length,7);
  for(const row of deferredAudit.species){
     assert.ok(row.drops.length);
     assert.ok(row.drops.every(d=>d.canonical&&d.sourceMatched&&d.recipeUses.length));

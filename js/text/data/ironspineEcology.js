@@ -4,11 +4,12 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const IRONSPINE_ECOLOGY_VERSION = 2;
+export const IRONSPINE_ECOLOGY_VERSION = 3;
 
-const FAMILIES = Object.freeze({'family-drake':deepFreeze({id:'family-drake',name:'Drake',tags:['reptile','alpine','predator']})});
+const FAMILIES = Object.freeze({'family-whiteout-construct':deepFreeze({id:'family-whiteout-construct',name:'Whiteout Construct',tags:['construct','alpine','guardian']}),'family-drake':deepFreeze({id:'family-drake',name:'Drake',tags:['reptile','alpine','predator']})});
 
 const SPECIES = Object.freeze({
+    'species-ironspine-whiteout-colossus':species({id:'species-ironspine-whiteout-colossus',name:"Whiteout Colossus",familyId:'family-whiteout-construct',ecosystem:'construct',habitatTags:["remote-glacial-basin","ice-bound-ridge"],behavior:behavior('territorial',["vibration"],'solitary',[]),encounterTemplateId:null}),
     'species-ironspine-frostmantle-drake':species({id:'species-ironspine-frostmantle-drake',name:"Frostmantle Drake",familyId:'family-drake',ecosystem:'reptile',habitatTags:["remote-alpine-crag","snow-pocket"],behavior:behavior('territorial',["sight","sound"],'solitary',[]),encounterTemplateId:null}),
     'species-ironspine-snowhorn-ibex': species({
         id: 'species-ironspine-snowhorn-ibex',
@@ -67,6 +68,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-ironspine-whiteout-colossus':population({id:'population-ironspine-whiteout-colossus',speciesId:'species-ironspine-whiteout-colossus',placeId:'ironspine-high-meadow',biomeTags:["remote-glacial-basin","ice-bound-ridge"],capacity:1,density:'sparse',rarity:'named',respawn:regeneration(1,129600),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-ironspine-whiteout-colossus'}]}),
     // Reserved habitat only. No quest or route grants this flag; no active encounter template.
     'population-ironspine-frostmantle-drake':population({id:'population-ironspine-frostmantle-drake',speciesId:'species-ironspine-frostmantle-drake',placeId:'ironspine-high-meadow',biomeTags:["remote-alpine-crag","snow-pocket"],capacity:2,density:'sparse',rarity:'rare',respawn:regeneration(1,28800),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-ironspine-frostmantle-drake'}]}),
     'population-ironspine-snowhorn-ibex': population({

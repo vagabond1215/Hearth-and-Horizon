@@ -70,9 +70,9 @@ test('Great Mere has coherent freshwater flora fauna populations sources and res
     assert.deepEqual(validateEcologyRegistry(), []);
     assert.deepEqual(validateResourceItemRegistry(), []);
 
-    assert.equal(listGreatMereEcologyFamilies().length, 5);
-    assert.equal(listGreatMereSpecies().length, 8);
-    assert.equal(listGreatMerePopulations().length, 8);
+    assert.equal(listGreatMereEcologyFamilies().length, 6);
+    assert.equal(listGreatMereSpecies().length, 9);
+    assert.equal(listGreatMerePopulations().length, 9);
     assert.equal(listGreatMereGatheringSources().length, 9);
     assert.equal(listGreatMereResourceItems().length, 9);
 
@@ -207,6 +207,6 @@ test('Great Mere packs own the lake ecology and Merewatch service-production gra
     assert.ok(ecology.dependencies.includes('pack-starfen-ecology-breadth'));
     assert.ok(ecology.dependencies.includes('pack-elderwood-ecology-breadth'));
     assert.ok(merewatch.dependencies.includes(ecology.id));
-    assert.equal(merewatch.records.recipes.length, 27);
-    assert.equal(merewatch.records.items.length, 26);
+    assert.equal(merewatch.records.recipes.length, 30);
+    assert.equal(merewatch.records.items.length, 29);
 });

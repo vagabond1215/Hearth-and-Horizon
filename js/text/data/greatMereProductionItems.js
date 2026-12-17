@@ -1,8 +1,11 @@
 import { ITEM_KINDS, normalizeItem } from './itemSchema.js';
 
-export const GREAT_MERE_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const GREAT_MERE_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-great-mere-siltglass-scale-panel':item({id:'item-great-mere-siltglass-scale-panel',name:"Siltglass Scale Panel",kind:ITEM_KINDS.MATERIAL,tags:["scale","panel","component","great-mere"],valueCoin:180,sourceId:'process-great-mere-siltglass-scale-panel',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-great-mere-refined-siltglass-oil':item({id:'item-great-mere-refined-siltglass-oil',name:"Refined Siltglass Oil",kind:ITEM_KINDS.MATERIAL,tags:["oil","sealant","component","great-mere"],valueCoin:72,sourceId:'process-great-mere-siltglass-oil',action:'process',sinks:["craftIngredient","trade"]}),
+    'item-great-mere-sealed-scale-assembly':item({id:'item-great-mere-sealed-scale-assembly',name:"Sealed Scale Assembly",kind:ITEM_KINDS.MATERIAL,tags:["panel","marine","component","great-mere"],valueCoin:265,sourceId:'craft-great-mere-sealed-scale-assembly',action:'craft',sinks:["trade"]}),
     'item-great-mere-crayback-portion': item({id:'item-great-mere-crayback-portion',name:'Cooked Crayback Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','crustacean','great-mere'],valueCoin:20,sourceId:'cook-great-mere-crayback-portion',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cooked portion.'},sinks:['consume','trade']}),
     'item-great-mere-blueclaw-portion': item({id:'item-great-mere-blueclaw-portion',name:'Cooked Blueclaw Portion',kind:ITEM_KINDS.CONSUMABLE,tags:['food','cooked','crustacean','great-mere'],valueCoin:20,sourceId:'cook-great-mere-blueclaw-portion',action:'craft',consumption:{mode:'direct',hazard:'none',preparation:[],notes:'Fully cooked ordinary freshwater crayfish.'},sinks:['consume','trade']}),
     'item-great-mere-crayback-laminate': item({id:'item-great-mere-crayback-laminate',name:'Mereplate Shell Laminate',kind:ITEM_KINDS.MATERIAL,tags:['shell','laminate','component','great-mere'],valueCoin:42,sourceId:'process-great-mere-crayback-laminate',action:'process',consumption:{mode:'nonFood',hazard:'none',preparation:[]},sinks:['craftIngredient','trade']}),

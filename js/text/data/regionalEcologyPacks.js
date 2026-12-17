@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 48;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 49;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -130,11 +130,13 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
     id: 'pack-starfen-ecology-breadth', regionId: 'starfen', steward: 'mistmere-west', dependencies: ['pack-starfen-opening'],
     placeId: 'west-starfen', ownsPlace: false,
     speciesIds: [
+        'species-starfen-archive-oathbound',
         'species-starfen-miregel', 'species-starfen-mire-heron', 'species-starfen-reed-eel', 'species-starfen-bellfrog',
         'species-starfen-reed-crab', 'species-starfen-fen-duck', 'species-starfen-pearl-mussel',
         'species-archive-threadspider',
     ],
     populationIds: [
+        'population-starfen-archive-oathbound',
         'population-west-starfen-miregels', 'population-west-starfen-mire-herons', 'population-west-starfen-reed-eels',
         'population-east-starfen-bellfrogs', 'population-west-starfen-reed-crabs',
         'population-east-starfen-fen-ducks', 'population-west-starfen-pearl-mussels',
@@ -146,6 +148,7 @@ export const STARFEN_ECOLOGY_PACK = regionalPack({
         'source-east-starfen-indigo-iris-patch', 'source-west-starfen-moonlotus-pool',
     ],
     itemIds: [
+        'item-starfen-archive-oathbound-plate','item-starfen-archive-oathbound-seal',
         'item-starfen-miregel-gel', 'item-starfen-miregel-membrane', 'item-starfen-bluekelp', 'item-starfen-bogberry', 'item-starfen-heron-feather',
         'item-starfen-reedgrain', 'item-starfen-fen-mussel', 'item-starfen-indigo-iris-petal',
         'item-starfen-moonlotus-blossom',
@@ -157,12 +160,14 @@ export const COPPERGRASS_ECOLOGY_PACK = regionalPack({
     dependencies: ['pack-redstone-opening', 'pack-starfen-opening'],
     placeId: 'coppergrass-steppe', ownsPlace: true,
     speciesIds: [
+        'species-coppergrass-stormcrest-roc',
         'species-coppergrass-windfang',
         'species-coppergrass-dun-courser', 'species-coppergrass-slateback-wolf',
         'species-coppergrass-tallcrest-bustard', 'species-coppergrass-copperwing-locust',
         'species-coppergrass-stormglass-kite',
     ],
     populationIds: [
+        'population-coppergrass-stormcrest-roc',
         'population-coppergrass-windfang',
         'population-coppergrass-dun-coursers', 'population-coppergrass-slateback-wolves',
         'population-coppergrass-tallcrest-bustards', 'population-coppergrass-copperwing-locusts',
@@ -173,6 +178,7 @@ export const COPPERGRASS_ECOLOGY_PACK = regionalPack({
         'source-coppergrass-crimson-madder-bed', 'source-coppergrass-windglass-gravel',
     ],
     itemIds: [
+        'item-coppergrass-stormcrest-roc-flight-feather','item-coppergrass-stormcrest-roc-talon',
         'item-coppergrass-windfang-pelt', 'item-coppergrass-windfang-fang',
         'item-coppergrass-groundpea', 'item-coppergrass-prairie-flax',
         'item-coppergrass-crimson-madder', 'item-coppergrass-windglass-agate',
@@ -255,7 +261,7 @@ export const GREAT_MERE_ECOLOGY_PACK = createContentPack({
         species: listGreatMereSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listGreatMerePopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listGreatMereGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: [...listGreatMereResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-great-mere-crayback-shell',catalogRef:true},{id:'item-great-mere-crayback-meat',catalogRef:true}],
+        items: [...listGreatMereResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-great-mere-siltglass-leviathan-scale',catalogRef:true},{id:'item-great-mere-siltglass-leviathan-oil',catalogRef:true}, {id:'item-great-mere-crayback-shell',catalogRef:true},{id:'item-great-mere-crayback-meat',catalogRef:true}],
     },
 });
 
@@ -277,7 +283,7 @@ export const IRONSPINE_ECOLOGY_PACK = createContentPack({
         species: listIronspineSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listIronspinePopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listIronspineGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: [...listIronspineResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-ironspine-frostmantle-drake-hide',catalogRef:true},{id:'item-ironspine-frostmantle-drake-claw',catalogRef:true}],
+        items: [...listIronspineResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-ironspine-whiteout-colossus-binding-stone',catalogRef:true},{id:'item-ironspine-whiteout-colossus-joint',catalogRef:true}, {id:'item-ironspine-frostmantle-drake-hide',catalogRef:true},{id:'item-ironspine-frostmantle-drake-claw',catalogRef:true}],
     },
 });
 

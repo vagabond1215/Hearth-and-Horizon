@@ -14,9 +14,13 @@ import { getWaymeetMarchesProductionItem, listWaymeetMarchesProductionItems } fr
 import { getMaterialFoundationProductionItem, listMaterialFoundationProductionItems } from './materialFoundationProductionItems.js';
 import { getStarfenDeltaProductionItem, listStarfenDeltaProductionItems } from './starfenDeltaProductionItems.js';
 
-export const PRODUCTION_ITEM_CATALOG_VERSION = 24;
+export const PRODUCTION_ITEM_CATALOG_VERSION = 25;
 
 const PRODUCTION_ITEM_DEFINITIONS = Object.freeze({
+    'item-coppergrass-stormcrest-feather-bundle':productionItem({id:'item-coppergrass-stormcrest-feather-bundle',name:"Stormcrest Feather Bundle",kind:ITEM_KINDS.MATERIAL,tags:["feather","fiber","coppergrass"],valueCoin:124,sourceId:'process-coppergrass-stormcrest-feather-bundle',action:'process',sinks:["trade"]}),
+    'item-coppergrass-talon-tool-fitting':productionItem({id:'item-coppergrass-talon-tool-fitting',name:"Talon Tool Fitting",kind:ITEM_KINDS.MATERIAL,tags:["tool-component","bone","coppergrass"],valueCoin:65,sourceId:'craft-coppergrass-talon-tool-fitting',action:'craft',sinks:["trade"]}),
+    'item-starfen-studied-inscription-fragment':productionItem({id:'item-starfen-studied-inscription-fragment',name:"Studied Inscription Fragment",kind:ITEM_KINDS.MATERIAL,tags:["research","inscription","starfen"],valueCoin:105,sourceId:'process-starfen-oathbound-inscription',action:'process',sinks:["trade"]}),
+    'item-starfen-archive-seal-record':productionItem({id:'item-starfen-archive-seal-record',name:"Archive Seal Record",kind:ITEM_KINDS.MATERIAL,tags:["research","evidence","starfen"],valueCoin:0,sourceId:'process-starfen-archive-seal-evidence',action:'process',sinks:["quest","collectible"]}),
     'item-redstone-reconditioned-joint':productionItem({id:'item-redstone-reconditioned-joint',name:"Reconditioned Joint",kind:ITEM_KINDS.MATERIAL,tags:["metal","fitting","component"],valueCoin:104,sourceId:'process-redstone-cindervein-joint',action:'process',sinks:["craftIngredient","trade"]}),
     'item-redstone-inspected-binding-core':productionItem({id:'item-redstone-inspected-binding-core',name:"Inspected Binding Core",kind:ITEM_KINDS.MATERIAL,tags:["core","research","construct"],valueCoin:82,sourceId:'process-redstone-cindervein-binding-core',action:'process',sinks:["trade"]}),
     'item-coppergrass-windfang-leather': productionItem({id:'item-coppergrass-windfang-leather',name:'Windfang Leather',kind:ITEM_KINDS.MATERIAL,tags:['leather','component','coppergrass'],valueCoin:35,sourceId:'process-coppergrass-windfang-leather',action:'process',sinks:['craftIngredient','trade']}),

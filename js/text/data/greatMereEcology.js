@@ -4,9 +4,10 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GREAT_MERE_ECOLOGY_VERSION = 2;
+export const GREAT_MERE_ECOLOGY_VERSION = 3;
 
 const FAMILIES = Object.freeze({
+    'family-lake-serpent':family('family-lake-serpent','Lake Serpent',['aquatic-beast','deep-water']),
     'family-lake-perch': family('family-lake-perch', 'Lake Perch', ['fish', 'shoaling', 'freshwater']),
     'family-lake-pike': family('family-lake-pike', 'Lake Pike', ['fish', 'predator', 'freshwater']),
     'family-crayfish': family('family-crayfish', 'Crayfish', ['crustacean', 'omnivore', 'freshwater']),
@@ -15,6 +16,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
+    'species-great-mere-siltglass-leviathan':species({id:'species-great-mere-siltglass-leviathan',name:"Siltglass Leviathan",familyId:'family-lake-serpent',ecosystem:'aquatic-beast',habitatTags:["remote-deep-channel","lake-shoal"],behavior:behavior('territorial',["vibration"],'solitary',[]),encounterTemplateId:null}),
     'species-great-mere-crayback': species({id:'species-great-mere-crayback',name:'Mereplate Crayback',familyId:'family-crayfish',ecosystem:'crustacean',habitatTags:['shallow-water','stony-shore'],behavior:behavior('territorial',['vibration'],'solitary',[]),encounterTemplateId:'enemy-great-mere-crayback',namedHuntOnly:true}),
     'species-great-mere-silver-perch': species({
         id: 'species-great-mere-silver-perch', name: 'Great Mere Silver Perch', familyId: 'family-lake-perch', ecosystem: 'fish',
@@ -54,6 +56,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-great-mere-siltglass-leviathan':population({id:'population-great-mere-siltglass-leviathan',speciesId:'species-great-mere-siltglass-leviathan',placeId:'reedcrown-isle',biomeTags:["remote-deep-channel","lake-shoal"],capacity:1,density:'sparse',rarity:'named',respawn:regeneration(1,86400),appearanceConditions:[{type:'requiresFlag',flagId:'advanced-habitat-great-mere-siltglass-leviathan'}]}),
     'population-great-mere-crayback': population({id:'population-great-mere-crayback',speciesId:'species-great-mere-crayback',placeId:'great-mere-westshore',biomeTags:['shallow-water','stony-shore'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800)}),
     'population-great-mere-silver-perch': population({
         id: 'population-great-mere-silver-perch', speciesId: 'species-great-mere-silver-perch', placeId: 'great-mere-westshore',

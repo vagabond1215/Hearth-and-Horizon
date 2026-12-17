@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const IRONSPINE_PRODUCTION_ITEM_CATALOG_VERSION = 2;
+export const IRONSPINE_PRODUCTION_ITEM_CATALOG_VERSION = 3;
 
 const DEFINITIONS = Object.freeze({
+    'item-ironspine-stabilized-binding-sample':item({id:'item-ironspine-stabilized-binding-sample',name:"Stabilized Binding Sample",kind:ITEM_KINDS.MATERIAL,tags:["research","core","ironspine"],valueCoin:145,sourceId:'process-ironspine-whiteout-binding-sample',action:'process',sinks:["trade"]}),
+    'item-ironspine-colossus-joint-assembly':item({id:'item-ironspine-colossus-joint-assembly',name:"Colossus Joint Assembly",kind:ITEM_KINDS.MATERIAL,tags:["metal","engineering","component","ironspine"],valueCoin:195,sourceId:'craft-ironspine-colossus-joint-assembly',action:'craft',sinks:["trade"]}),
     'item-ironspine-frostmantle-leather':item({id:'item-ironspine-frostmantle-leather',name:"Frostmantle Leather",kind:ITEM_KINDS.MATERIAL,tags:["leather","scale","component"],valueCoin:68,sourceId:'process-ironspine-frostmantle-leather',action:'process',sinks:["craftIngredient","trade"]}),
     'item-ironspine-frostmantle-reinforcement':item({id:'item-ironspine-frostmantle-reinforcement',name:"Frostmantle Reinforcement",kind:ITEM_KINDS.MATERIAL,tags:["component","reinforcement"],valueCoin:106,sourceId:'craft-ironspine-frostmantle-reinforcement',action:'craft',sinks:["craftIngredient","trade"]}),
     'item-ironspine-stonepine-kernels': item({
