@@ -38,7 +38,7 @@ import { listElderwoodRepairProcessDefinitions } from './elderwoodRepairProducti
 import { listElderwoodRepairProductionItems } from './elderwoodRepairProductionItems.js';
 import { REGIONAL_ECOLOGY_PACKS } from './regionalEcologyPacks.js';
 
-export const REGIONAL_CONTENT_PACK_DATA_VERSION = 67;
+export const REGIONAL_CONTENT_PACK_DATA_VERSION = 68;
 
 export const SHARED_FOUNDATION_PACK = createContentPack({
     id: 'pack-shared-foundation', dataVersion: REGIONAL_CONTENT_PACK_DATA_VERSION,
@@ -1295,8 +1295,9 @@ export const STARFEN_PACK = createContentPack({
         places: [{ id: 'mistmere-canal-ward', catalogRef: true }, { id: 'mistmere-reedport', catalogRef: true }, { id: 'west-starfen', catalogRef: true }],
         routes: [{ id: 'route-mistmere-west-starfen-causeway', catalogRef: true }, { id: 'route-mistmere-west-starfen-waterway', catalogRef: true }],
         transportServices: [{ id: 'service-mistmere-west-ferry', catalogRef: true }],
-        species: [{ id: 'species-starfen-rootling', catalogRef: true }, { id: 'species-reedmask-acolyte', catalogRef: true }],
-        populations: [{ id: 'population-west-starfen-rootlings', catalogRef: true }, { id: 'population-west-starfen-reedmasks', catalogRef: true }],
+        ecologyFamilies: [{ id: 'family-silverfin', catalogRef: true }],
+        species: [{ id: 'species-starfen-rootling', catalogRef: true }, { id: 'species-reedmask-acolyte', catalogRef: true }, { id: 'species-starfen-silverfin', catalogRef: true }],
+        populations: [{ id: 'population-west-starfen-rootlings', catalogRef: true }, { id: 'population-west-starfen-reedmasks', catalogRef: true }, { id: 'population-west-starfen-silverfin', catalogRef: true }],
         gatheringSources: [{ id: 'source-west-starfen-reedbed', catalogRef: true }, { id: 'source-west-starfen-marrowleaf-bed', catalogRef: true }, { id: 'source-west-starfen-silverfin-water', catalogRef: true }],
         items: [
             { id: 'item-starfen-reed-fiber', catalogRef: true }, { id: 'item-starfen-marrowleaf', catalogRef: true }, { id: 'item-starfen-silverfin', catalogRef: true },

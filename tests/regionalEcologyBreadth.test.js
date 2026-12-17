@@ -590,7 +590,7 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
  }
 });
 
-test('nine aquatic sources debit their exact local living stocks without combat',()=>{
+test('ten aquatic sources debit their exact local living stocks without combat',()=>{
  for(const [place,id,pop,capacity] of [
  ['headwater-lower-vale','source-headwater-coldstream-trout-run','population-headwater-coldstream-trout',12],
  ['great-mere-westshore','source-great-mere-silver-perch-shoal','population-great-mere-silver-perch',12],
@@ -600,7 +600,8 @@ test('nine aquatic sources debit their exact local living stocks without combat'
  ['waymeet-south-marches','source-waymeet-moor-char-burn','population-waymeet-moor-char',11],
  ['west-starfen','source-west-starfen-fen-mussel-bed','population-west-starfen-pearl-mussels',10],
  ['west-starfen','source-west-starfen-reed-eel-channel','population-west-starfen-reed-eels',9],
- ['timbercross-landing','source-timbercross-bronze-dace-run','population-timbercross-bronze-dace',12]
+ ['timbercross-landing','source-timbercross-bronze-dace-run','population-timbercross-bronze-dace',12],
+ ['west-starfen','source-west-starfen-silverfin-water','population-west-starfen-silverfin',10]
  ]){
     const state=createNewGameState({startingPlaceId:place});
     state.worldTime.totalSeconds=8*3600;
@@ -662,9 +663,9 @@ test('Reed Pike respects daylight window and the lower living stock limit',()=>{
 });
 
 
-test('remaining independent fishing stock is explicit and duck feathers have executable ordinary sinks',()=>{
+test('all canonical fishing sources are population-linked and duck feathers have executable ordinary sinks',()=>{
  const independent=listCanonicalGatheringSources().filter(s=>s.type==='fishing'&&!s.populationId).map(s=>s.id).sort();
- assert.deepEqual(independent,['source-west-starfen-silverfin-water']);
+ assert.deepEqual(independent,[]);
  for(const [place,recipe,feather,output] of [
  ['windscar-saddle','craft-waymeet-feather-padded-pack-mat','item-waymeet-tarn-duck-feathers','item-waymeet-sedge-pack-mat'],
  ['east-starfen','craft-starfen-duck-feather-survey-kit','item-starfen-fen-duck-feathers','item-starfen-marsh-survey-kit']
@@ -700,4 +701,34 @@ test('detached arthropod sources respect place and finite quota without adding c
   assert.equal(getPopulationAvailability(state,pop).availableUnits,population.capacity);
   assert.equal(state.activeBattle,null);
  }
+});
+
+
+test('Silverfin preserves its local fishery and both existing meal chains, without debiting neighboring stocks',()=>{
+ const id='source-west-starfen-silverfin-water',pop='population-west-starfen-silverfin',eel='population-west-starfen-reed-eels',mussel='population-west-starfen-pearl-mussels';
+ const state=createNewGameState({startingPlaceId:'west-starfen'});state.worldTime.totalSeconds=4*3600;
+ const source=getCanonicalGatheringSource(id),population=getCanonicalPopulation(pop),species=getCanonicalSpecies(population.speciesId);
+ assert.equal(source.populationId,pop);assert.equal(source.outputItemId,'item-starfen-silverfin');assert.equal(source.capacity,10);
+ assert.equal(species.familyId,'family-silverfin');assert.equal(species.ecosystem,'fish');assert.equal(species.encounterTemplateId,null);
+ assert.equal(getGatheringSourceAvailability(state,id).active,false);
+ assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
+ advanceWorldTime(state,3600);assert.equal(getGatheringSourceAvailability(state,id).active,true);
+ assert.equal(startGatheringWork(state,id).ok,false);
+ const beforeEel=getPopulationAvailability(state,eel).availableUnits,beforeMussel=getPopulationAvailability(state,mussel).availableUnits;
+ const work=startGatheringWork(state,id,{quantity:2,toolTags:['fishing']});assert.equal(work.ok,true,JSON.stringify(work.data));
+ advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state,{toolTags:['fishing']})[0].ok,true);assert.deepEqual(reconcileGatheringWork(state),[]);
+ assert.equal(getGatheringSourceAvailability(state,id).availableUnits,8);assert.equal(getPopulationAvailability(state,pop).availableUnits,8);
+ const raw=state.player.inventory.find(i=>i.id===source.outputItemId);assert.equal(raw.quantity,2);assert.equal(raw.valueCoin,11);assert.equal(raw.consumption.mode,'processRequired');assert.equal(raw.consumption.hazard,'pathogenRisk');assert.equal(raw.provenance[0].data.speciesId,species.id);
+ assert.equal(startGatheringWork(state,id,{quantity:9,toolTags:['fishing']}).ok,false);
+ for(const [recipe,ingredient,output] of [['cook-silverfin-sweetroot-stew','item-elderwood-sweetroot','item-silverfin-sweetroot-stew'],['cook-starfen-bluekelp-broth','item-starfen-bluekelp','item-starfen-bluekelp-broth']]){
+  add(state,getCanonicalResourceItem(ingredient),1);
+  const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+  advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
+  const meal=state.player.inventory.find(i=>i.id===output);assert.equal(meal.quantity,2);assert.equal(meal.consumption.mode,'direct');
+  assert.ok(meal.provenance[0].data.inputSources.some(s=>s.provenance.some(pr=>pr.type==='fishing'&&pr.data.populationId===pop&&pr.data.speciesId===species.id)));
+ }
+ assert.ok(!state.player.inventory.some(i=>i.id===source.outputItemId));assert.equal(state.activeBattle,null);
+ assert.equal(getPopulationAvailability(state,eel).availableUnits,beforeEel);assert.equal(getPopulationAvailability(state,mussel).availableUnits,beforeMussel);
+ advanceWorldTime(state,1800);assert.equal(getGatheringSourceAvailability(state,id).availableUnits,10);assert.equal(getPopulationAvailability(state,pop).availableUnits,10);
+ state.worldTime.totalSeconds=21*3600;assert.equal(getGatheringSourceAvailability(state,id).active,false);assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
 });

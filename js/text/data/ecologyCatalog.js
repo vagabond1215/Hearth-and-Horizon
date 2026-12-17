@@ -2,7 +2,7 @@ import { getPlace } from './places.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 import { getResourceItem } from './resourceItems.js';
 
-export const ECOLOGY_CATALOG_VERSION = 1;
+export const ECOLOGY_CATALOG_VERSION = 2;
 
 export const ECOLOGY_DENSITIES = Object.freeze(['sparse', 'low', 'moderate', 'high']);
 export const ECOLOGY_RARITIES = Object.freeze(['common', 'uncommon', 'rare', 'named']);
@@ -10,6 +10,7 @@ export const ECOLOGY_SOURCE_TYPES = Object.freeze(['flora', 'mineral', 'fishing'
 export const ECOLOGY_CONDITION_TYPES = Object.freeze(['timeWindow', 'dayModulo', 'requiresFlag']);
 
 const FAMILY_DEFINITIONS = Object.freeze({
+    'family-silverfin': family('family-silverfin', 'Silverfin', ['fish', 'freshwater', 'shoaling', 'wetland']),
     'family-construct': family('family-construct', 'Construct', ['artificial', 'salvage']),
     'family-hare': family('family-hare', 'Hare', ['beast', 'herbivore']),
     'family-goblin': family('family-goblin', 'Goblin Kin', ['humanoid', 'raider']),
@@ -22,6 +23,11 @@ const FAMILY_DEFINITIONS = Object.freeze({
 });
 
 const SPECIES_DEFINITIONS = Object.freeze({
+    'species-starfen-silverfin': species({
+        id: 'species-starfen-silverfin', name: 'Starfen Silverfin', familyId: 'family-silverfin', ecosystem: 'fish',
+        habitatTags: ['wetland', 'shallow-water', 'reed-margin'],
+        behavior: behavior('passive', ['vibration'], 'shoal', []), encounterTemplateId: null,
+    }),
     'species-brush-hare': species({
         id: 'species-brush-hare',
         name: 'Brush Hare',
@@ -115,6 +121,12 @@ const SPECIES_DEFINITIONS = Object.freeze({
 });
 
 const POPULATION_DEFINITIONS = Object.freeze({
+    'population-west-starfen-silverfin': population({
+        id: 'population-west-starfen-silverfin', speciesId: 'species-starfen-silverfin', placeId: 'west-starfen',
+        biomeTags: ['shallow-water', 'wetland'], capacity: 10, density: 'high', rarity: 'common',
+        respawn: regeneration(2, 1800),
+        appearanceConditions: [{ type: 'timeWindow', startHour: 5, endHour: 21 }],
+    }),
     'population-west-elderwood-brush-hare': population({
         id: 'population-west-elderwood-brush-hare',
         speciesId: 'species-brush-hare',
@@ -294,6 +306,7 @@ const GATHERING_SOURCE_DEFINITIONS = Object.freeze({
         biomeTags: ['shallow-water', 'wetland'],
         action: 'fish',
         outputItemId: 'item-starfen-silverfin',
+        populationId: 'population-west-starfen-silverfin',
         capacity: 10,
         regeneration: regeneration(2, 1800),
         requiredToolTags: ['fishing'],
@@ -426,7 +439,7 @@ function population({ id, speciesId, placeId, biomeTags, capacity, density, rari
     });
 }
 
-function gatheringSource({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationRule, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [] }) {
+function gatheringSource({ id, name, type, placeId, biomeTags, action, outputItemId, capacity, regeneration: regenerationRule, requiredToolTags, proficiencyId, minProficiency = 0, appearanceConditions = [], populationId = null }) {
     return Object.freeze({
         id,
         version: ECOLOGY_CATALOG_VERSION,
@@ -436,6 +449,7 @@ function gatheringSource({ id, name, type, placeId, biomeTags, action, outputIte
         biomeTags: Object.freeze([...biomeTags]),
         action,
         outputItemId,
+        ...(populationId ? { populationId } : {}),
         capacity,
         regeneration: regenerationRule,
         requiredToolTags: Object.freeze([...requiredToolTags]),
