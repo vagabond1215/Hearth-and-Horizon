@@ -4,7 +4,7 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const GLOAMWOOD_ECOLOGY_VERSION = 1;
+export const GLOAMWOOD_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
     'family-rootbound-bramble': family('family-rootbound-bramble', 'Rootbound Bramble', ['plantoid','old-growth','territorial']),
@@ -15,7 +15,7 @@ const FAMILIES = Object.freeze({
 });
 
 const SPECIES = Object.freeze({
-    'species-gloamwood-rootbound-bramble': species({ id:'species-gloamwood-rootbound-bramble', name:'Rootbound Bramble', familyId:'family-rootbound-bramble', ecosystem:'plantoid', habitatTags:['deep-forest','root-thicket'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:null }),
+    'species-gloamwood-rootbound-bramble': species({ id:'species-gloamwood-rootbound-bramble', name:'Rootbound Bramble', familyId:'family-rootbound-bramble', ecosystem:'plantoid', habitatTags:['deep-forest','root-thicket'], behavior:behavior('territorial',['vibration'],'solitary',[]), encounterTemplateId:'enemy-gloamwood-rootbound-bramble' }),
     'species-gloamwood-barkboar': species({
         id:'species-gloamwood-barkboar', name:'Gloam Barkboar', familyId:'family-barkboar', ecosystem:'beast',
         habitatTags:['old-growth-verge','root-thicket','wet-hollow'], behavior:behavior('territorial',['sight','sound'],'sounder',[]), encounterTemplateId:null,
