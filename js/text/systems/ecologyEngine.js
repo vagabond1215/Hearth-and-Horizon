@@ -210,7 +210,11 @@ function reconcilePoolRecord(state, record, capacity, rule) {
     const elapsed = Math.max(0, now - record.lastUpdatedAtWorldSeconds);
     const cycles = Math.floor(elapsed / rule.everySeconds);
     if (cycles <= 0) return record;
-    record.availableUnits = Math.min(capacity, record.availableUnits + cycles * rule.units);
+    // Foundation and expansion catalogs use units; older regional modules use amount.
+    // Both represent the same positive whole-unit regeneration contract.
+    const units = rule.units ?? rule.amount;
+    if (!Number.isInteger(units) || units <= 0 || (rule.units != null && rule.amount != null && rule.units !== rule.amount)) throw new Error('Invalid ecology regeneration quantity.');
+    record.availableUnits = Math.min(capacity, record.availableUnits + cycles * units);
     record.lastUpdatedAtWorldSeconds = record.availableUnits >= capacity ? now : record.lastUpdatedAtWorldSeconds + cycles * rule.everySeconds;
     return record;
 }

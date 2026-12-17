@@ -201,6 +201,11 @@ export function validateEcologyRegistry() {
         for (const record of records) {
             if (ids.has(record.id)) issues.push(`Duplicate canonical ${label} id ${record.id}.`);
             ids.add(record.id);
+            if (label === 'population' || label === 'source') {
+                const rule = label === 'population' ? record.respawn : record.regeneration;
+                const units = rule?.units ?? rule?.amount;
+                if (!Number.isInteger(units) || units <= 0 || !Number.isInteger(rule?.everySeconds) || rule.everySeconds <= 0 || (rule.units != null && rule.amount != null && rule.units !== rule.amount)) issues.push(`${record.id} has invalid regeneration rule.`);
+            }
         }
     }
     return issues;

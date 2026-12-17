@@ -174,3 +174,25 @@ test('ecology state validation rejects runtime references to unknown definitions
     const issues = validateEcologyState(ecology);
     assert.ok(issues.some((issue) => issue.includes('unknown definition')));
 });
+
+test('regional amount-based regeneration remains finite and restores all new mid-band populations',()=>{
+ for(const [id,capacity,seconds] of [
+    ['population-great-mere-crayback',3,10800],
+    ['population-headwater-reedstalker',3,10800],
+    ['population-waymeet-cairnveil-hound',2,21600],
+    ['population-emberwash-saltglass-scorpion',3,14400],
+    ['population-deepvein-loomspider',3,14400],
+    ['population-delta-tideplate-crab',3,14400],
+ ]){
+    const state=createNewGameState();
+    assert.equal(getPopulationAvailability(state,id).availableUnits,capacity,id);
+    assert.equal(consumePopulationUnits(state,id,capacity).ok,true,id);
+    advanceWorldTime(state,seconds-1);
+    assert.equal(getPopulationAvailability(state,id).availableUnits,0,id);
+    advanceWorldTime(state,1);
+    assert.equal(getPopulationAvailability(state,id).availableUnits,1,id);
+    advanceWorldTime(state,seconds*capacity);
+    assert.equal(getPopulationAvailability(state,id).availableUnits,capacity,id);
+    assert.deepEqual(validateEcologyState(state.ecology),[]);
+ }
+});
