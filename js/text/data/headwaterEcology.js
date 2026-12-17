@@ -4,14 +4,16 @@ import { getPlace } from './places.js';
 import { getRegionalEcologyFamily } from './regionalEcologyExpansion.js';
 import { RESOURCE_RECOVERY_ACTIONS } from './resourceProvenance.js';
 
-export const HEADWATER_ECOLOGY_VERSION = 1;
+export const HEADWATER_ECOLOGY_VERSION = 2;
 
 const FAMILIES = Object.freeze({
+    'family-reedstalker': family('family-reedstalker','Reedstalker',['amphibian','riverbank','predator']),
     'family-red-deer': family('family-red-deer', 'Red Deer', ['beast', 'herbivore', 'forest', 'meadow']),
     'family-stream-trout': family('family-stream-trout', 'Stream Trout', ['fish', 'freshwater', 'cold-stream']),
 });
 
 const SPECIES = Object.freeze({
+    'species-headwater-reedstalker': species({id:'species-headwater-reedstalker',name:'Coldstream Reedstalker',familyId:'family-reedstalker',ecosystem:'amphibian',habitatTags:['stream-bank','reed-margin'],behavior:behavior('territorial',['sight','vibration'],'solitary',[]),encounterTemplateId:'enemy-headwater-reedstalker',namedHuntOnly:true}),
     'species-headwater-red-deer': species({
         id: 'species-headwater-red-deer', name: 'Headwater Red Deer', familyId: 'family-red-deer', ecosystem: 'beast',
         habitatTags: ['cool-river-valley', 'upland-meadow', 'forest-edge'],
@@ -46,6 +48,7 @@ const SPECIES = Object.freeze({
 });
 
 const POPULATIONS = Object.freeze({
+    'population-headwater-reedstalker': population({id:'population-headwater-reedstalker',speciesId:'species-headwater-reedstalker',placeId:'headwater-upper-vale',biomeTags:['stream-bank','reed-margin'],capacity:3,density:'sparse',rarity:'uncommon',respawn:regeneration(1,10800)}),
     'population-headwater-red-deer': population({
         id: 'population-headwater-red-deer', speciesId: 'species-headwater-red-deer', placeId: 'headwater-upper-vale',
         biomeTags: ['upland-meadow', 'forest-edge'], capacity: 7, density: 'moderate', rarity: 'common',
@@ -156,8 +159,8 @@ export function validateHeadwaterEcology() {
     return issues;
 }
 function family(id, name, tags) { return deepFreeze({ id, name, tags: [...tags] }); }
-function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId }) {
-    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId });
+function species({ id, name, familyId, ecosystem, habitatTags, behavior: behaviorDefinition, encounterTemplateId, namedHuntOnly = false }) {
+    return deepFreeze({ id, name, familyId, ecosystem, habitatTags: [...habitatTags], behavior: behaviorDefinition, encounterTemplateId, ...(namedHuntOnly ? {namedHuntOnly:true} : {}) });
 }
 function behavior(aggression, senses, socialMode, linksWithFamilyIds) {
     return deepFreeze({ aggression, senses: [...senses], socialMode, linksWithFamilyIds: [...linksWithFamilyIds] });

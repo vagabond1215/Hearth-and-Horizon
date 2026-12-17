@@ -1,8 +1,10 @@
 import { ITEM_KINDS, normalizeItem, validateItemConsumption } from './itemSchema.js';
 
-export const HEADWATER_PRODUCTION_ITEM_CATALOG_VERSION = 1;
+export const HEADWATER_PRODUCTION_ITEM_CATALOG_VERSION = 2;
 
 const DEFINITIONS = Object.freeze({
+    'item-headwater-reedstalker-leather': item({id:'item-headwater-reedstalker-leather',name:'Reedstalker Leather',kind:ITEM_KINDS.MATERIAL,tags:['leather','component','headwater'],valueCoin:34,sourceId:'process-headwater-reedstalker-leather',action:'process',sinks:['craftIngredient','trade']}),
+    'item-headwater-riverproof-tool-cover': item({id:'item-headwater-riverproof-tool-cover',name:'Riverproof Tool Cover',kind:ITEM_KINDS.MATERIAL,tags:['cover','fieldcraft','headwater'],valueCoin:53,sourceId:'craft-headwater-riverproof-tool-cover',action:'craft',sinks:['trade']}),
     'item-headwater-dressed-trout': item({ id: 'item-headwater-dressed-trout', name: 'Cleaned Coldstream Trout', kind: ITEM_KINDS.MATERIAL, tags: ['fish','food','cleaned','freshwater','headwater'], valueCoin: 18, sourceId: 'process-headwater-dress-trout', action: 'process', consumption: { mode: 'processRequired', hazard: 'pathogenRisk', preparation: ['cook-or-smoke'], notes: 'The fish has been cleaned but is still raw; cook or properly smoke it before eating.' }, sinks: ['processInput','craftIngredient','trade'] }),
     'item-headwater-trout-cress-stew': item({ id: 'item-headwater-trout-cress-stew', name: 'Headwater Trout-Cress Stew', kind: ITEM_KINDS.CONSUMABLE, tags: ['food','meal','cooked','fish','headwater'], valueCoin: 34, sourceId: 'cook-headwater-trout-cress-stew', action: 'craft', consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'The trout is thoroughly cooked with spring cress and is ready to eat.' }, sinks: ['consume','trade'] }),
     'item-headwater-alder-smoked-trout': item({ id: 'item-headwater-alder-smoked-trout', name: 'Alder-Smoked Coldstream Trout', kind: ITEM_KINDS.CONSUMABLE, tags: ['food','preserved','smoked','fish','travel','headwater'], valueCoin: 31, sourceId: 'process-headwater-alder-smoked-trout', action: 'process', consumption: { mode: 'direct', hazard: 'none', preparation: [], notes: 'Cleaned trout is properly smoked over split alder and prepared for eating or carrying on the road.' }, sinks: ['consume','trade'] }),

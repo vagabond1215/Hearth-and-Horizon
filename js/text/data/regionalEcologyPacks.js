@@ -60,7 +60,7 @@ import { listStarfenDeltaResourceItems } from './starfenDeltaResourceItems.js';
 import { listWaymeetMarchesEcologyFamilies,listWaymeetMarchesGatheringSources,listWaymeetMarchesPopulations,listWaymeetMarchesSpecies } from './waymeetMarchesEcology.js';
 import { listWaymeetMarchesResourceItems } from './waymeetMarchesResourceItems.js';
 
-export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 44;
+export const REGIONAL_ECOLOGY_PACK_DATA_VERSION = 45;
 
 export const ELDERWOOD_ECOLOGY_PACK = regionalPack({
     id: 'pack-elderwood-ecology-breadth', regionId: 'elderwood', steward: 'thornwall-west', dependencies: ['pack-elderwood-opening'],
@@ -296,7 +296,7 @@ export const HEADWATER_VALE_ECOLOGY_PACK = createContentPack({
         species: listHeadwaterSpecies().map((entry) => ({ id: entry.id, catalogRef: true })),
         populations: listHeadwaterPopulations().map((entry) => ({ id: entry.id, catalogRef: true })),
         gatheringSources: listHeadwaterGatheringSources().map((entry) => ({ id: entry.id, catalogRef: true })),
-        items: listHeadwaterResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })),
+        items: [...listHeadwaterResourceItems().map((entry) => ({ id: entry.id, catalogRef: true })), {id:'item-headwater-reedstalker-skin',catalogRef:true},{id:'item-headwater-reedstalker-membrane',catalogRef:true}],
     },
 });
 

@@ -125,3 +125,22 @@ test('every new Headwater raw has production demand and packs own the connected 
     assert.ok(valePack.dependencies.includes(ecologyPack.id));
     assert.ok(valePack.records.routes.some((entry) => entry.id === 'route-headwater-upper-trail'));
 });
+
+test('Reedstalker requires named upper-vale hunt, not default travel or lower-vale encounter',()=>{
+    const state=stateAt('headwater-upper-vale');
+    assert.equal(getPlace(state.currentPlaceId).spawnRules.length,0);
+    assert.ok(listPopulationEncounterOptions(state).some(entry=>entry.speciesId==='species-headwater-reedstalker'));
+    const lower=stateAt('headwater-lower-vale');
+    assert.equal(startPopulationEncounter(lower,'Coldstream Reedstalker').ok,false);
+    const defaultHunt=stateAt('headwater-upper-vale');
+    const automatic=startPopulationEncounter(defaultHunt,'',{rng:()=>0});
+    if(automatic.ok) assert.notEqual(defaultHunt.activeBattle.sourcePopulationId,'population-headwater-reedstalker');
+    const started=startPopulationEncounter(state,'Coldstream Reedstalker',{rng:()=>0});
+    assert.equal(started.ok,true,started.display?.text);
+    assert.equal(getPopulationAvailability(state,'population-headwater-reedstalker').availableUnits,3);
+    state.activeBattle.combatants.find(entry=>entry.type==='enemy').resources.hp=1;
+    assert.match(performPlayerAttack(state),/Battle: victory/);
+    assert.equal(state.activeBattle.rewards.coin,0);
+    assert.equal(getPopulationAvailability(state,'population-headwater-reedstalker').availableUnits,2);
+    assert.equal(state.activeBattle.rewards.resourceOpportunities[0].type,'body');
+});

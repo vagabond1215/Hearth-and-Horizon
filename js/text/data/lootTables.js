@@ -1,4 +1,8 @@
 export const LOOT_TABLES = Object.freeze({
+    headwaterReedstalkerRecovery: lootTable('headwaterReedstalkerRecovery','Coldstream Reedstalker Recoveries',[
+        drop('item-headwater-reedstalker-skin','Reedstalker Skin','material',0.75,{tags:['material','hide','amphibian','headwater'],valueCoin:22,recoveryAction:'skin'}),
+        drop('item-headwater-reedstalker-membrane','Reedstalker Membrane','material',0.55,{tags:['material','membrane','amphibian','headwater'],valueCoin:14,recoveryAction:'butcher'}),
+    ]),
     greatMereCraybackRecovery: lootTable('greatMereCraybackRecovery','Mereplate Crayback Recoveries',[
         drop('item-great-mere-crayback-shell','Mereplate Shell','material',0.82,{tags:['material','shell','carapace','crustacean','great-mere'],valueCoin:19,recoveryAction:'butcher'}),
         drop('item-great-mere-crayback-meat','Fresh Crayback Meat','material',0.76,{tags:['material','meat','food','crustacean','great-mere'],valueCoin:16,recoveryAction:'butcher'}),

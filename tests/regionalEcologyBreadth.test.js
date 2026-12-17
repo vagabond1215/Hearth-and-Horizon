@@ -302,12 +302,14 @@ test('Mereplate body recovery supplies safe cooked portions and shell laminate f
         assert.deepEqual(reconcileCharacterResourceRecoveries(state),[]);
     }
     for(const part of ['shell','meat']){
-        const item=state.player.inventory.find(entry=>entry.id==='item-great-mere-crayback-'+part);
-        assert.equal(item.quantity,2);
-        assert.equal(item.provenance[0].type,'body');
-        assert.equal(item.provenance[0].sourceId,enemy.id);
-        assert.equal(item.provenance[0].placeId,'great-mere-westshore');
-        assert.equal(item.provenance[0].action,'butcher');
+        const items=state.player.inventory.filter(entry=>entry.id==='item-great-mere-crayback-'+part);
+        assert.equal(items.reduce((sum,item)=>sum+item.quantity,0),2);
+        for(const item of items){
+            assert.equal(item.provenance[0].type,'body');
+            assert.equal(item.provenance[0].sourceId,enemy.id);
+            assert.equal(item.provenance[0].placeId,'great-mere-westshore');
+            assert.equal(item.provenance[0].action,'butcher');
+        }
     }
     const raw=state.player.inventory.find(entry=>entry.id==='item-great-mere-crayback-meat');
     assert.equal(raw.consumption.mode,'processRequired');
@@ -336,4 +338,45 @@ test('Mereplate body recovery supplies safe cooked portions and shell laminate f
     assert.ok(state.player.inventory.some(entry=>entry.id==='item-great-mere-crayback-laminate'));
     const ordinary=getProductionDefinition('cook-great-mere-blueclaw-portion');
     assert.equal(ordinary.inputs[0].itemId,'item-great-mere-crayfish-tail-meat');
+});
+
+test('Reedstalker separate body actions feed leather and cover production with ordinary alternative',()=>{
+    const state=createNewGameState({startingPlaceId:'headwater-upper-vale'});
+    add(state,getEquipmentCatalogEntry('field-knife'));
+    assert.match(equipItem(state,'Field Knife'),/Equipped Field Knife/);
+    const enemy=createSeedEnemies().find(entry=>entry.id==='enemy-headwater-reedstalker');
+    assert.equal(enemy.level,19);
+    assert.equal(enemy.coinValue,0);
+    const opportunity=createDefeatedEnemyResourceOpportunity(state,enemy);
+    assert.equal(opportunity.ok,true);
+    assert.deepEqual(opportunity.data.opportunity.actions.map(entry=>entry.id).sort(),['butcher','skin']);
+    for(const [action,part] of [['skin','skin'],['butcher','membrane']]){
+        const work=startCharacterResourceRecovery(state,opportunity.data.opportunity.id,action,{rng:()=>0});
+        assert.equal(work.ok,true);
+        advanceWorldTime(state,work.data.task.durationSeconds);
+        assert.equal(reconcileCharacterResourceRecoveries(state)[0].items.length,1);
+        assert.deepEqual(reconcileCharacterResourceRecoveries(state),[]);
+        const item=state.player.inventory.find(entry=>entry.id==='item-headwater-reedstalker-'+part);
+        assert.equal(item.provenance[0].type,'body');
+        assert.equal(item.provenance[0].sourceId,enemy.id);
+        assert.equal(item.provenance[0].placeId,'headwater-upper-vale');
+        assert.equal(item.provenance[0].action,action);
+        assert.equal(item.consumption.mode,'nonFood');
+    }
+    add(state,getCanonicalResourceItem('item-headwater-alder-bark'));
+    gainWorkProficiency(state,'crafting',3);
+    for(const [id,station] of [['process-headwater-reedstalker-leather','tannery'],['craft-headwater-riverproof-tool-cover','workshop']]){
+        const work=startProductionWork(state,id,{stationTags:[station]});
+        assert.equal(work.ok,true,JSON.stringify(work.data));
+        advanceWorldTime(state,work.data.task.durationSeconds);
+        assert.equal(reconcileProductionWork(state)[0].ok,true);
+        assert.deepEqual(reconcileProductionWork(state),[]);
+    }
+    const cover=state.player.inventory.find(entry=>entry.id==='item-headwater-riverproof-tool-cover');
+    assert.equal(cover.quantity,1);
+    assert.equal(cover.provenance[0].type,'crafting');
+    assert.ok(cover.provenance[0].data.inputSources.some(input=>input.provenance.some(p=>p.sourceId===enemy.id)));
+    const ordinary=getProductionDefinition('craft-headwater-resin-tool-cover');
+    assert.deepEqual(ordinary.outputs,getProductionDefinition('craft-headwater-riverproof-tool-cover').outputs);
+    assert.ok(ordinary.inputs.every(input=>!input.itemId.includes('reedstalker')));
 });

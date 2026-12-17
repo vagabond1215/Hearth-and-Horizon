@@ -203,6 +203,11 @@ export function createSeedNpcs() {
 export function createSeedEnemies() {
     return [
         createEnemy({
+            id:'enemy-headwater-reedstalker',coinValue:0,speciesId:'species-headwater-reedstalker',name:'Coldstream Reedstalker',family:'reedstalker',ecosystem:'amphibian',
+            zoneId:'headwater-upper-vale',level:19,expValue:340,lootTableId:'headwaterReedstalkerRecovery',baseAttributes:{str:2,dex:3,agi:2},
+            aggro:{sight:false,sound:false,magic:false,lowHp:false},
+        }),
+        createEnemy({
             id:'enemy-great-mere-crayback',coinValue:0,speciesId:'species-great-mere-crayback',name:'Mereplate Crayback',family:'crayfish',ecosystem:'crustacean',
             zoneId:'great-mere-westshore',level:17,expValue:300,lootTableId:'greatMereCraybackRecovery',baseAttributes:{vit:4,str:2,agi:-2},
             aggro:{sight:false,sound:false,magic:false,lowHp:false},

@@ -16,7 +16,7 @@ import {auditResourceEvidence} from '../scripts/biomeResourceEvidence.mjs';
 test('canonical bestiary band and resource diagnostics report actual authored coverage',()=>{
  const input={places:listPlaces(),families:listCanonicalEcologyFamilies(),species:listCanonicalSpecies(),populations:listCanonicalPopulations(),sources:listCanonicalGatheringSources(),enemies:createSeedEnemies(),lootTables:listLootTables(),items:listCanonicalItems(),processes:listProductionDefinitions(),shops:listShopCatalogs(),pois:listPointsOfInterest(),routes:listRoutes()};
  const bands=auditBestiaryBands(input), creature=auditCreatureResources(input), biome=auditResourceEvidence(input);
- for(const id of ['species-crownfields-burrowmaw','species-slatewater-ridge-crawler','species-elderwood-amberwing','species-coppergrass-windfang','species-great-mere-crayback']){
+ for(const id of ['species-crownfields-burrowmaw','species-slatewater-ridge-crawler','species-elderwood-amberwing','species-coppergrass-windfang','species-great-mere-crayback','species-headwater-reedstalker']){
     const row=creature.species.find(entry=>entry.speciesId===id);
     assert.ok(row?.drops.length,id);
     assert.ok(row.drops.every(drop=>drop.canonical&&drop.sourceMatched&&drop.recipeUses.length),id);
