@@ -1,0 +1,130 @@
+{
+  "status": "proposed-unexecuted",
+  "units": "metres",
+  "fixtures": [
+    {
+      "id": "duplicate-collinear",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          20,
+          0
+        ]
+      ],
+      "expected": "stable mapping and explicit degeneracy; no invalid triangles"
+    },
+    {
+      "id": "bounded-cells",
+      "bounds": [
+        0,
+        0,
+        100,
+        100
+      ],
+      "sites": [
+        [
+          25,
+          50
+        ],
+        [
+          75,
+          50
+        ]
+      ],
+      "expected": "total area 10000 square metres, no interior overlap"
+    },
+    {
+      "id": "broad-phase",
+      "boxes": [
+        [
+          0,
+          0,
+          10,
+          10
+        ],
+        [
+          20,
+          20,
+          30,
+          30
+        ]
+      ],
+      "query": [
+        5,
+        5,
+        15,
+        15
+      ],
+      "expected": "first candidate only; exact polygon check separate"
+    },
+    {
+      "id": "invalid-ring",
+      "ring": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "expected": "reject self intersection"
+    },
+    {
+      "id": "tile-seam",
+      "sharedCoordinate": [
+        100,
+        50
+      ],
+      "seed": 42,
+      "expected": "same field value on both tiles; protected anchors unchanged"
+    },
+    {
+      "id": "drainage-chain",
+      "receivers": [
+        1,
+        2,
+        2
+      ],
+      "localArea": [
+        100,
+        100,
+        100
+      ],
+      "expected": "outlet area 300 if all nodes contribute; outlet self receiver terminates"
+    },
+    {
+      "id": "constant-field",
+      "values": [
+        5,
+        5,
+        5
+      ],
+      "expected": "finite documented normalization fallback"
+    }
+  ]
+}
