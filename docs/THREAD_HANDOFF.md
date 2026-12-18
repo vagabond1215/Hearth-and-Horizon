@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.2b continued: dd5ad24 refines collinear cuts, rejects duplicate/out-of-bounds proposals, adds deterministic bounded chords between primary vertices within districts. f481d746 adds Broad Bench integration assertions to existing spatial test. No generated preview or measured accepted proposal count yet. Exact a737e92 workflows all cancelled; successor 9bfc7ea all five running at retrieval, no open PRs. New tests not locally executed; CI pending. Overlaps remain unresolved, no physical turning clearance, no runtime grants. Candidate generation may return zero; acceptance requires actual useful geometry and preview, not just preservation assertions.
+L4g.2b preview generator scripts/previewSettlementRoadNetwork.mjs committed af794df0ebd9289bb6d4ee4cd0a0b092ff2d7424. Run node scripts/previewSettlementRoadNetwork.mjs from checkout to emit JSON/SVG under docs/research/temporary-artifacts and counts. NOT executed; local clone failed DNS resolution, connector has no shell. f481d746 workflows cancelled; dd06a39 all five running at retrieval (Check 50242907198). No open PRs. No measured geometry or preview yet. Do not advance to blocks until useful circulation and validation evidence obtained.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.2b continuation: retrieve exact Check for f481d746 or identical-code successor; diagnose failures, measure accepted proposals and overlaps, generate development SVG/JSON preview and refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.2b continuation: retrieve exact Check for latest identical-code successor; execute node scripts/previewSettlementRoadNetwork.mjs in capable checkout, retain generated SVG/JSON and measure accepted proposals/overlaps; refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.2b continuation: retrieve exact Check for f481d746 or identical-code successor; diagnose failures, measure accepted proposals and overlaps, generate development SVG/JSON preview and refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.2b continuation: retrieve exact Check for latest identical-code successor; execute node scripts/previewSettlementRoadNetwork.mjs in capable checkout, retain generated SVG/JSON and measure accepted proposals/overlaps; refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
