@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 30c9a7559782340b15941b3bf3bbaf2a7bb71ef4; all six workflows PASS.
+2026-12-17: inspected 48cfd5fec9d1f7b596cb4b17bfb219f22f4c7d68; L2b2 successor pending.
 
 ## Current assignment — ACTIVE
 
-L2b1 stable address registry.
+L2b2 occupation evidence.
 
 ## Validation
 
-L2b1 stable Brasshaven address registry added, derived solely from canonical locality/grid definitions. 91 address references, 75 outdoor/16 interior, all sectorId null until reviewed physical mapping. No generated cell IDs, names, access rights or new persistence. Two tests authored for coverage and POI resolution; successor CI pending. Exact 30c9a75 all six workflows PASS: Check 50199525567, R1 50199525399, R2 50199525498, Mistmere 50199525564, Spatial Preview 50199525305, Pages 50199522891. No open PRs. No local executable checkout or human screenshot review.
+L2b2 additive optional POI occupationEvidence persisted on existing localKnowledge entry; absence means unknown, no reconstruction or default grant. Actual recordPoiInteraction caller supplies service evidence for vendor/shop/guild/storage only; getKnownPoiOccupation reads independent of name. Existing presentation labels intentionally unchanged until directory integration; NPC occupation evidence not implemented. Validator rejects malformed evidence; real save/load regression authored. System versions localKnowledge 0.2.0/discoveryPersistence 0.3.0; Game State 23 unchanged because optional evidence extends existing entry without invalidating existing saves. Exact 48cfd5f Check 50204499400, Spatial Preview 50204499438, Pages 50204497658 PASS; other journeys pending at inspection. No local execution.
 
 ## Completed this pass
 
-Canonical address registry and two regression tests.
+Optional occupation evidence, interaction caller, validation and save/load test.
 
 ## Open blockers
 
-Successor CI, reviewed sector mapping and occupation/street persistence pending.
+Successor CI, NPC evidence, presentation integration and reviewed sector mapping pending.
 
 ## Next bounded action
 
-Next L2b2: verify exact successor CI; implement explicit occupation evidence on existing POI knowledge with schema/version and save/load tests, using actual observation/interaction callers. Street/sector persistence requires reviewed mapping; do not invent physical sectors or delay independent occupation work. Ecology deferred.
+Next L2b3: verify successor Check and journeys, integrate evidence-filtered directory labels without breaking ordinary discovery actions; review stable sector mapping before street persistence. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next L2b2: verify exact successor CI; implement explicit occupation evidence on existing POI knowledge with schema/version and save/load tests, using actual observation/interaction callers. Street/sector persistence requires reviewed mapping; do not invent physical sectors or delay independent occupation work. Ecology deferred.
+Read AGENTS and current authorities. Next L2b3: verify successor Check and journeys, integrate evidence-filtered directory labels without breaking ordinary discovery actions; review stable sector mapping before street persistence. Ecology deferred.

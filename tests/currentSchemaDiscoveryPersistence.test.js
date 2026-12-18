@@ -15,6 +15,8 @@ import {
     addTemporaryGuidance,
     identifyNpc,
     recordPoiExposure,
+    recordPoiInteraction,
+    getKnownPoiOccupation,
 } from '../js/text/systems/localKnowledgeEngine.js';
 import { getPoiScheduleStatus } from '../js/text/systems/npcScheduleEngine.js';
 import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
@@ -125,4 +127,24 @@ test('load rejects a current save carrying malformed local knowledge without rew
     const unchangedRegistry = decodePayload(globalThis.localStorage.getItem(key));
     const unchanged = decodePayload(unchangedRegistry.accounts[0].characters[0].encodedState);
     assert.equal(unchanged.localKnowledge.currentAnchor.id, 'poi-missing');
+});
+
+test('occupation evidence is independent of identity and survives real save/load', () => {
+    installStorage();
+    assert.equal(createAccountWithPassword('Occupation Account', 'pwd', { persistentLogin: true }).ok, true);
+    const state = createInitialState();
+    state.player.identity.name = 'Tradelearner';
+    const poi = getPoisForPlace('brasshaven-market-ring').find(p => p.type === 'vendor');
+    assert.ok(poi);
+    recordPoiExposure(state, poi, { points: 1 });
+    assert.equal(getKnownPoiOccupation(state, poi), null);
+    recordPoiInteraction(state, poi, { learnedName: false });
+    assert.ok(getKnownPoiOccupation(state, poi));
+    assert.equal(state.localKnowledge.pois[poi.id].learnedName, false);
+    assert.equal(saveGame(state), true);
+    const loaded = loadCharacter('Tradelearner');
+    assert.ok(loaded);
+    assert.deepEqual(loaded.localKnowledge.pois[poi.id].occupationEvidence, state.localKnowledge.pois[poi.id].occupationEvidence);
+    loaded.localKnowledge.pois[poi.id].occupationEvidence.source = 'guessed';
+    assert.ok(validateCurrentGameStateStructure(loaded).some(i => i.includes('occupationEvidence')));
 });

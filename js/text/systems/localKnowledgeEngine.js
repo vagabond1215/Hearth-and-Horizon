@@ -160,8 +160,25 @@ export function recordPoiInteraction(state, poiOrId, options = {}) {
         points: options.points ?? 1,
         learnedName: options.learnedName !== false,
     });
+    recordPoiOccupationEvidence(state, poi);
     entry.interactionCount = (Number.isInteger(entry.interactionCount) && entry.interactionCount >= 0 ? entry.interactionCount : 0) + 1;
     return entry;
+}
+
+// Occupation evidence is independent of name and route familiarity.
+// Only an actual service interaction currently supplies this evidence.
+export function recordPoiOccupationEvidence(state, poiOrId) {
+    const poi = resolvePoi(poiOrId);
+    if (!poi || !['vendor','shop','guild','storage'].includes(poi.type)) return null;
+    const entry = referencePoi(state, poi);
+    entry.occupationEvidence ??= { source: 'service-interaction', learnedAtWorldSeconds: currentWorldSeconds(state) };
+    return entry.occupationEvidence;
+}
+
+export function getKnownPoiOccupation(state, poiOrId) {
+    const poi = resolvePoi(poiOrId);
+    if (!poi || !getPoiKnowledge(state, poi.id)?.occupationEvidence) return null;
+    return describeUnknownPoi(poi);
 }
 
 export function hasInteractedWithPoi(state, poiId) {
@@ -400,6 +417,14 @@ export function validateLocalKnowledgeState(localKnowledge, options = {}) {
         if (!poi) issues.push(`${path} references unknown POI.`);
         issues.push(...validateKnowledgeEntry(entry, path, 'poiId', poiId));
         if (poi && entry?.placeId !== poi.placeId) issues.push(`${path}.placeId must match ${poi.placeId}.`);
+        if (entry?.occupationEvidence !== undefined) {
+            const evidence = entry.occupationEvidence;
+            if (!isObject(evidence) || evidence.source !== 'service-interaction'
+                || !Number.isInteger(evidence.learnedAtWorldSeconds) || evidence.learnedAtWorldSeconds < 0
+                || !['vendor','shop','guild','storage'].includes(poi?.type)) {
+                issues.push(path + '.occupationEvidence is invalid.');
+            }
+        }
         if (!Number.isInteger(entry?.interactionCount) || entry.interactionCount < 0) issues.push(`${path}.interactionCount must be a non-negative integer.`);
         if (typeof entry?.learnedName !== 'boolean') issues.push(`${path}.learnedName must be boolean.`);
     }

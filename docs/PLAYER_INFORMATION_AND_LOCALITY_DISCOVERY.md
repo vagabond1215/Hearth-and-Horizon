@@ -819,3 +819,10 @@ Acceptance: show examples of low Y/high X and high Y/low X; verify discovery and
 L2a canonical address projection implemented in spatialKnowledgeProjection.js and consumed by live grid minimapModel.js. Uses existing atlas visits and actual current position; filters invalid numeric addresses; does not expose internal address keys in minimap presentation. No new persistent owner or schema change. Topology/level behavior unchanged. Two regression tests authored; hosted successor pending. Stable address references are not sector IDs: sector registry, street and occupation knowledge remain future work requiring reviewed mapping. Prior 547b489 Check, Spatial Preview Browser (desktop/mobile), R1, Mistmere and Pages PASS; R2 pending at inspection. Screenshot human review unavailable.
 
 Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.
+
+
+## L2b2 occupation evidence
+
+L2b2 additive optional POI occupationEvidence persisted on existing localKnowledge entry; absence means unknown, no reconstruction or default grant. Actual recordPoiInteraction caller supplies service evidence for vendor/shop/guild/storage only; getKnownPoiOccupation reads independent of name. Existing presentation labels intentionally unchanged until directory integration; NPC occupation evidence not implemented. Validator rejects malformed evidence; real save/load regression authored. System versions localKnowledge 0.2.0/discoveryPersistence 0.3.0; Game State 23 unchanged because optional evidence extends existing entry without invalidating existing saves. Exact 48cfd5f Check 50204499400, Spatial Preview 50204499438, Pages 50204497658 PASS; other journeys pending at inspection. No local execution.
+
+Next L2b3: verify successor Check and journeys, integrate evidence-filtered directory labels without breaking ordinary discovery actions; review stable sector mapping before street persistence. Ecology deferred.
