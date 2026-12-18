@@ -63,3 +63,17 @@ test('spatial projection is deterministic and exported geometry matches the chec
  assert.deepEqual(JSON.parse(read('brasshaven-spatial-projection.json')),summary);
  assert.equal(read('brasshaven-spatial-projection.svg'),renderSpatial(m)+'\n');
 });
+
+test('metric road candidates preserve Broad Bench source geometry and canonical projection',async()=>{
+ const {projectRoadNetwork,proposeSecondaryRoads,metricPoint}=await import('../scripts/settlementRoadNetwork.mjs');
+ const before=JSON.stringify(summarizeSpatial(m));
+ const proposals=proposeSecondaryRoads(m),network=projectRoadNetwork(m,proposals);
+ assert.deepEqual(proposals,proposeSecondaryRoads(m));
+ assert.equal(network.rejected.length,0);
+ assert.equal(network.canonical,false);
+ assert.ok(network.segments.every(s=>s.legalEdge===false));
+ assert.deepEqual(network.sourceRoutes.slice(0,m.routes.length).map(r=>r.points),m.routes.map(r=>r.points.map(p=>metricPoint(network.frame,p))));
+ assert.equal(JSON.stringify(summarizeSpatial(m)),before);
+ assert.equal(m.grid.length,91);assert.equal(m.pois.length,19);assert.equal(m.portals.length,5);
+ assert.ok(proposals.length<=6);
+});
