@@ -1,0 +1,70 @@
+{
+  "status": "proposed-unexecuted",
+  "frame": {
+    "originMeters": [
+      0,
+      0
+    ],
+    "cellMeters": 10,
+    "width": 96,
+    "height": 96,
+    "axis": "x-east-y-south"
+  },
+  "fixtures": [
+    {
+      "kind": "center",
+      "input": [
+        0,
+        0
+      ],
+      "expected": [
+        5,
+        5
+      ]
+    },
+    {
+      "kind": "corner",
+      "input": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "kind": "center",
+      "input": [
+        95,
+        95
+      ],
+      "expected": [
+        955,
+        955
+      ]
+    },
+    {
+      "kind": "corner",
+      "input": [
+        96,
+        96
+      ],
+      "expected": [
+        960,
+        960
+      ]
+    },
+    {
+      "kind": "center",
+      "input": [
+        2.5,
+        4
+      ],
+      "expected": [
+        30,
+        45
+      ]
+    }
+  ]
+}
