@@ -307,7 +307,7 @@ export function renderSettlementAddressMap(map, title, directory) {
             ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="5"><title>You are here</title></circle>`
             : `<rect class="map-cell" x="${x-4}" y="${y-4}" width="8" height="8"><title>Remembered location</title></rect>`;
     }).join('');
-    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap"><div class="immediate-location"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(location)}</small></div>${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}<small>Known locations only · schematic, not roads</small></aside>`;
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}"><div class="immediate-location"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(location)}</small></div>${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}<small>Known locations only · schematic, not roads</small></aside>`;
 }
 
 function renderSceneCombat(combat) {

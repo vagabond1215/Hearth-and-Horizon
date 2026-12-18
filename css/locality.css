@@ -78,3 +78,6 @@
 
 .settlement-address-map .immediate-location { display: grid; gap: .2rem; margin-bottom: .4rem; overflow-wrap: anywhere; }
 .settlement-address-map svg { max-height: 190px; }
+
+/* A single known address should not consume a full map panel. */
+.settlement-address-map[data-address-count="1"] svg { max-height: 88px; }

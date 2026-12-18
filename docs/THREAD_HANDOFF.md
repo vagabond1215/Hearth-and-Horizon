@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 25f298abfc051dd086a270d99c3059f2e3384e5a; Check failed stale map assertions.
+2026-12-17: inspected 3b18137c5ca1e323afaf405048541485e1ed6ad5; successor CI pending.
 
-## Current assignment — ACTIVE
+## Current assignment — BLOCKED ON REVIEW AFTER CI
 
-L4e address map regression alignment.
+L4f screenshot-based map refinement and physical review gate.
 
 ## Validation
 
-L4e exact 25f298a Check 50217506397 FAIL three adaptiveScene assertions still targeting old exact class and radial route label. Updated assertions to new address map class, projected marker count, one current marker, no route labels/lines/buttons, retained World detail and map above status, plus Current Situation action ordering. Spatial 50217506387 and Pages 50217505464 PASS; R1/R2/Mistmere pending at inspection. No runtime change. Successor pending.
+L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spatial artifact 17190954565 (run 50217506387 PASS). Inspected desktop adaptive scene and mobile directory screenshots, spatial acquainted desktop screenshot. R1 report zero horizontal overflow desktop1440/mobile390 and no diagnostics. Fresh map single marker consumes 190px; reduced single-address map max-height to 88px via projected count, no knowledge changes. 3b18137 successor Check 50217750717 and R1 50217750753 pending at inspection. Human review still required before physical geometry adoption.
 
 ## Completed this pass
 
-Adaptive scene assertions aligned to knowledge-safe address schematic.
+Retrieved and inspected browser artifacts; compact single-address map; human review checklist at docs/map-pilots/BRASSHAVEN_REVIEW_CHECKLIST.md.
 
 ## Open blockers
 
-Successor CI, human map review and stable sector mapping.
+Exact successor CI and explicit human physical map approval.
 
 ## Next bounded action
 
-Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.
+Next: verify exact successor workflows, then human review of Brasshaven physical geometry using review checklist. No canonical sector IDs or Streets runtime until approval. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.
+Read AGENTS and current authorities. Next: verify exact successor workflows, then human review of Brasshaven physical geometry using review checklist. No canonical sector IDs or Streets runtime until approval. Ecology deferred.

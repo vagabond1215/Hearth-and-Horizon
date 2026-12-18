@@ -112,3 +112,10 @@ Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness
 L4e exact 25f298a Check 50217506397 FAIL three adaptiveScene assertions still targeting old exact class and radial route label. Updated assertions to new address map class, projected marker count, one current marker, no route labels/lines/buttons, retained World detail and map above status, plus Current Situation action ordering. Spatial 50217506387 and Pages 50217505464 PASS; R1/R2/Mistmere pending at inspection. No runtime change. Successor pending.
 
 Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.
+
+
+## L4f screenshot review and physical gate
+
+L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spatial artifact 17190954565 (run 50217506387 PASS). Inspected desktop adaptive scene and mobile directory screenshots, spatial acquainted desktop screenshot. R1 report zero horizontal overflow desktop1440/mobile390 and no diagnostics. Fresh map single marker consumes 190px; reduced single-address map max-height to 88px via projected count, no knowledge changes. 3b18137 successor Check 50217750717 and R1 50217750753 pending at inspection. Human review still required before physical geometry adoption.
+
+Next: verify exact successor workflows, then human review of Brasshaven physical geometry using review checklist. No canonical sector IDs or Streets runtime until approval. Ecology deferred.

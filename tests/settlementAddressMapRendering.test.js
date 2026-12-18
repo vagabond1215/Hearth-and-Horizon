@@ -5,6 +5,7 @@ test('settlement address schematic shows only projected cells and known current 
  const map={mode:'grid',width:2,height:1,cells:[{x:0,y:0,current:true},{x:1,y:0,current:false}],connections:[{from:{x:0,y:0},to:{x:1,y:0}}]};
  const html=renderSettlementAddressMap(map,'Market <Ring>',{nearby:[{label:'Unknown <merchant>',present:true}]});
  assert.match(html,/Market &lt;Ring&gt;/);
+ assert.match(html,/data-address-count="2"/);
  assert.match(html,/Unknown &lt;merchant&gt;/);
  assert.equal((html.match(/class="map-cell/g)||[]).length,2);
  assert.equal((html.match(/map-current/g)||[]).length,1);
