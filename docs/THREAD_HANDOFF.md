@@ -25,10 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.1d: pinned Symbios Tensor source excerpts and Procedural City Terrain README/manifest inspected; report docs/research/repository-audits/L4G_1D_SETTLEMENT_GENERATION.md. Original constrained graph plus optional directional field recommended; no dependency clearance. EXT-17 source search empty and root license lookup 404; conceptual only. Exact inspected main 1f10eb9: R1 50232321989 and Spatial 50232321963 PASS; Check 50232321935, R2 50232321933, Mistmere 50232321945 in progress. No execution or runtime changes.
-
-
-L4g.1c: external research security protocol, 19-candidate register, audit/extraction template, consolidation contracts and bounded implementation queue committed in EXTERNAL_REPOSITORY_AUDIT_PLAN.md (43db8fa). Existing historical reference ledger preserved. Execution pipeline updated. No external code executed or installed, no runtime changes.
+L4g.1e targeted static audit: docs/research/repository-audits/L4G_1E_TERRAIN_DRAINAGE.md. Terrain3D MIT and Mapgen4 Apache 2.0 root licenses verified; stable metric fields, mesh adapter and separate drainage proposal recorded. No dependency clearance or execution. Prior L4g.1d report retained in Git. Execution pipeline refreshed. Inspected main 5cad5f969188becd49e2fcdad3cef5e3c6deac3f: Check 50232554269, Spatial 50232554297, R2 50232554280, R1 50232554273, Mistmere 50232554257 all PASS. No open PRs returned. Earlier 1f10eb9 Check passed, R2/Mistmere cancelled, superseded by 5cad5f9 evidence.
 
 ## L4g evidence and navigation constraints
 
@@ -42,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.1e pinned read-only Terrain3D and Mapgen4 audit; extract terrain tiles, fields, mesh and drainage contracts, record security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.1f pinned read-only Recast core, Recast Navigation JS and navcat audit; compare backend-neutral mesh, clearance, explicit transitions, lifecycle and security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -54,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.1e pinned read-only Terrain3D and Mapgen4 audit; extract terrain tiles, fields, mesh and drainage contracts, record security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.1f pinned read-only Recast core, Recast Navigation JS and navcat audit; compare backend-neutral mesh, clearance, explicit transitions, lifecycle and security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
