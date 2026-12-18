@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 4703bf8370117e5ccdb5ac9dd8a22afb5b6c7520; spatial PASS, other workflows pending.
+2026-12-17: inspected 3c3651b21aeffe5356ddd0e90754c25c52204130; R2 failed stale activity selector.
 
 ## Current assignment — ACTIVE
 
-L4b navigation consolidation.
+L4c journey selector correction.
 
 ## Validation
 
-L4b settlement navigation list now retains only existing calm, non-present actionable choices, labeled Known navigation choices; passive POI knowledge belongs to Nearby/Area directory. No empty duplicate Places section in settlement, wilderness unchanged, canonical information action dispatch unchanged. R1 asserts no Places heading and every navigation row has existing action. Exact 05f25c6 R1 50206223494 PASS including directory toggles; exact 4703bf8 Spatial 50206553402 PASS, Check/R1/R2/Mistmere/Pages pending at inspection. Successor pending, no local visual review.
+L4c exact 3c3651b Check 50206760740, R1 50206760808, Spatial 50206760806, Mistmere 50206760763, Pages 50206759802 PASS. R2 50206760738 job 154841187197 FAIL repeated Scene lacks expected focal element: activity. Inspected shared browserJourney assertScene: activity selector still scoped to area-command-column after L4a moved activity panel to current-situation. Corrected selector only; retained focal presence, single activity panel, no inactive movement and ordinary journey assertions. No runtime changes. Successor CI pending; no local execution.
 
 ## Completed this pass
 
-Filtered actionable navigation list and R1 assertions.
+Updated activity focal selector in shared journey harness.
 
 ## Open blockers
 
-Successor CI, visual review, immediate location and reviewed sector mapping.
+Successor R2 validation, visual review, immediate location and reviewed sector mapping.
 
 ## Next bounded action
 
-Next: verify exact successor Check and R1 and gameplay journeys; add immediate location readout using current locality/anchor knowledge and a non-geographic known-address minimap only if clearly labeled. Physical sector mapping remains unapproved; ecology deferred.
+Next: verify exact successor Check and R2 (all journey lanes), correct further failures if any, then implement immediate location readout and knowledge-safe schematic minimap. Physical sector mapping unapproved; ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify exact successor Check and R1 and gameplay journeys; add immediate location readout using current locality/anchor knowledge and a non-geographic known-address minimap only if clearly labeled. Physical sector mapping remains unapproved; ecology deferred.
+Read AGENTS and current authorities. Next: verify exact successor Check and R2 (all journey lanes), correct further failures if any, then implement immediate location readout and knowledge-safe schematic minimap. Physical sector mapping unapproved; ecology deferred.

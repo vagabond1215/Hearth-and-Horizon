@@ -91,3 +91,10 @@ Next: verify exact successor Check and R1, inspect desktop/mobile layout, then c
 L4b settlement navigation list now retains only existing calm, non-present actionable choices, labeled Known navigation choices; passive POI knowledge belongs to Nearby/Area directory. No empty duplicate Places section in settlement, wilderness unchanged, canonical information action dispatch unchanged. R1 asserts no Places heading and every navigation row has existing action. Exact 05f25c6 R1 50206223494 PASS including directory toggles; exact 4703bf8 Spatial 50206553402 PASS, Check/R1/R2/Mistmere/Pages pending at inspection. Successor pending, no local visual review.
 
 Next: verify exact successor Check and R1 and gameplay journeys; add immediate location readout using current locality/anchor knowledge and a non-geographic known-address minimap only if clearly labeled. Physical sector mapping remains unapproved; ecology deferred.
+
+
+## L4c journey selector correction
+
+L4c exact 3c3651b Check 50206760740, R1 50206760808, Spatial 50206760806, Mistmere 50206760763, Pages 50206759802 PASS. R2 50206760738 job 154841187197 FAIL repeated Scene lacks expected focal element: activity. Inspected shared browserJourney assertScene: activity selector still scoped to area-command-column after L4a moved activity panel to current-situation. Corrected selector only; retained focal presence, single activity panel, no inactive movement and ordinary journey assertions. No runtime changes. Successor CI pending; no local execution.
+
+Next: verify exact successor Check and R2 (all journey lanes), correct further failures if any, then implement immediate location readout and knowledge-safe schematic minimap. Physical sector mapping unapproved; ecology deferred.
