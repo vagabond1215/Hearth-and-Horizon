@@ -1,0 +1,77 @@
+{
+  "status": "proposed-unexecuted",
+  "units": "metres",
+  "fixtures": [
+    {
+      "id": "mandatory-link",
+      "nodes": [
+        {
+          "id": "a",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "xy": [
+            100,
+            0
+          ]
+        },
+        {
+          "id": "c",
+          "xy": [
+            200,
+            0
+          ]
+        }
+      ],
+      "requiredEdges": [
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "expected": "preserve required relationship even if sparse candidate graph omits it; report physical infeasibility separately"
+    },
+    {
+      "id": "water-barrier",
+      "nodes": [
+        {
+          "id": "a",
+          "xy": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "b",
+          "xy": [
+            100,
+            0
+          ]
+        }
+      ],
+      "waterStrip": {
+        "minX": 40,
+        "maxX": 60
+      },
+      "approvedCrossings": [],
+      "expected": "no land route across strip"
+    },
+    {
+      "id": "harbor-approach",
+      "allowedApproach": "water-east",
+      "expected": "reject land-side water arrival"
+    },
+    {
+      "id": "locked-anchor",
+      "anchor": [
+        10,
+        20
+      ],
+      "expected": "same stable ID and coordinates after candidate regeneration"
+    }
+  ]
+}
