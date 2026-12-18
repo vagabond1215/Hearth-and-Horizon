@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.1i targeted static research recorded in docs/research/repository-audits/L4G_1I_SUPPORTING_UTILITIES.md; seven pinned repositories, root licenses and targeted source excerpts inspected; original supporting-utility-fixtures.json unexecuted. No dependency clearance, installation, execution or runtime changes. Inspected main 593386073f0369a421e614b0a6c749df5a64e2c1: Check 50240387674, R1 50240387774, Spatial 50240387665, Mistmere 50240387746 PASS; R2 50240387679 running at retrieval. No open PRs returned. New documentation commits not CI verified.
+L4g.2a E0 native contracts and owner mapping recorded in docs/GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md (e707cce); metric-frame-fixtures.json retained (dc9c1f1), unexecuted. Inspected main bf53c781bc3d5eecf5729f5eb59cd627743a0a56: Check 50242183344, R1 50242183408, R2 50242183572, Mistmere 50242183443 running; Spatial 50242183399 pending at retrieval. No open PRs returned. No executable adapter or runtime changes; new docs CI not verified.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.2a consolidate native geographic contracts and adapters from recorded audits; compare existing native owners and preserve authored relationships. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.2b implement development-only metric road-network adapter and tests per GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md; preserve primary alignments and authored relationships, screen secondary proposals, report unresolved junctions. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.2a consolidate native geographic contracts and adapters from recorded audits; compare existing native owners and preserve authored relationships. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.2b implement development-only metric road-network adapter and tests per GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md; preserve primary alignments and authored relationships, screen secondary proposals, report unresolved junctions. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
