@@ -1,0 +1,39 @@
+name: Spatial Preview Browser
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spatial-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install isolated browser tooling
+        run: npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Knowledge preview desktop and mobile
+        run: node scripts/browserSpatialPreview.mjs
+      - name: Upload spatial preview evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spatial-preview
+          path: artifacts/browser-spatial-preview/
+          if-no-files-found: warn
+          retention-days: 14

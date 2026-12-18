@@ -13,29 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 48ecc0eaa5078ed76e30240aa3d7ca5c0edc0bea; all five workflows PASS. G5c4c preview shares successor checkpoint.
+2026-12-17: inspected 018760dd35854cbe15cb217b6697b0464e284423; all five workflows PASS. G5c4d browser harness successor pending.
 
 ## Current assignment — ACTIVE
 
-Geography-first UI/map/road update; G5c4c preview implemented, provisional only.
+G5c4d preview verification.
 
 ## Validation
 
-48ecc0e Check 50181845994 job154756508980 PASS 1128/1128; R1 50181846003, R2 50181845886, Mistmere 50181846103, Pages 50181844198 PASS. No open PRs.
-
-G5c4c isolated read-only browser preview in docs/map-pilots/brasshaven-knowledge-preview.html and brasshavenKnowledgePreview.mjs. Uses actual checked-in spatial/frontage JSON, explicit synthetic arrival/acquainted knowledge, separate district/sector/street/POI/identity/occupation/route allowlists; projected map and mutually exclusive Nearby/Area/Streets directories, Current Situation and inspection-only response. Street index lines explicitly not physical road or travel grants. No persistence, clock, live runtime imports or action dispatch. Address review marks tenancy, building scale and freight access unverified; Foundry interior retained. Connector JS verified arrival one sector/no POI, acquainted one merchant without identity, no routes; three Node tests authored. Browser visual/interaction review not executed; no local checkout. Preview is opt-in static HTML, not a live game feature. Exact successor CI pending.
+G5c4d: exact 018760d Check 50188113861 job154778092950 PASS 1131/1131; R1 50188113868, R2 50188113891, Mistmere 50188114028, Pages 50188112432 PASS. Inspection found local server .mjs MIME missing; corrected. Preview now reserves map aspect ratio and displays initialization errors. Added independent Spatial Preview Browser workflow with desktop 1280x900 and mobile 390x844 Chromium checks: actual HTTP module MIME, arrival/acquainted rendering, marker counts, directory exclusivity, identity withholding, inspection, storage isolation, horizontal overflow, profile reset, page errors; screenshot/report artifact. Authored but not executed locally; successor hosted evidence pending. Geometry adoption boundary: retain existing canonical grid addresses and directional links as sole movement authority; provisional sector IDs, parcel positions, street indices and geometry remain development-only until human map review and explicit stable mapping. No new persistent fields, legal edges or ecology.
 
 ## Completed this pass
 
-Knowledge projection, static preview, access review and three tests.
+MIME correction, preview error display, responsive map sizing, isolated browser workflow and adoption boundary.
 
 ## Open blockers
 
-Exact successor CI and browser visual review pending. Geometry, vehicle access, tenancy, bridge and shore not approved. No E4 or First Playable acceptance.
+Hosted browser execution and screenshot review pending; no local executable checkout. Vehicle access, geometry, tenancy, bridge and shore remain unapproved.
 
 ## Next bounded action
 
-Next bounded G5c4d: verify exact successor Check and browser preview manually or hosted browser harness, correct knowledge leaks/layout issues; review candidate map and decide geometry adoption boundary before L2 persistent knowledge. Keep vehicle turning, building scale, tenancy, bridge and shore unresolved; no live movement or ecology expansion.
+Next bounded action: inspect exact successor Spatial Preview Browser and Check results, fix actual failures, review screenshot evidence if accessible; if green, prepare L2 knowledge contract using canonical addresses and stable independently reviewed sector identifiers, without adopting provisional parcel geometry. Human map review remains required before geometry adoption.
 
 ## Deferred ecology
 
@@ -47,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS, handoff, pipeline and geography/sector authorities; verify exact main CI. Next bounded G5c4d: verify exact successor Check and browser preview manually or hosted browser harness, correct knowledge leaks/layout issues; review candidate map and decide geometry adoption boundary before L2 persistent knowledge. Keep vehicle turning, building scale, tenancy, bridge and shore unresolved; no live movement or ecology expansion.
+Read AGENTS and current authorities. Next bounded action: inspect exact successor Spatial Preview Browser and Check results, fix actual failures, review screenshot evidence if accessible; if green, prepare L2 knowledge contract using canonical addresses and stable independently reviewed sector identifiers, without adopting provisional parcel geometry. Human map review remains required before geometry adoption.
