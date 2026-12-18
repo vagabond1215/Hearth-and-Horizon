@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.1f targeted static audit: docs/research/repository-audits/L4G_1F_PHYSICAL_NAVIGATION.md. Pinned Recast zlib, JS wrapper MIT and navcat MIT root licenses verified; backend-neutral clearance, endpoint validation, complete-path normalization, explicit transitions and lifecycle proposed. No dependency clearance, execution or runtime changes. Inspected main 57b093c975c431febbf4955510a7893bb845c6b4: Check 50234926347 PASS; Mistmere 50234926330 and R2 50234926290 in progress; Spatial 50234926326 and R1 50234926342 pending at retrieval. Prior 5cad5f9 all five PASS (Check 50232554269, Spatial 50232554297, R2 50232554280, R1 50232554273, Mistmere 50232554257). No open PRs returned. Pipeline advanced.
+L4g.1g static audit recorded in docs/research/repository-audits/L4G_1G_POLYGON_PROCESSING.md. Earcut ISC and polygon-clipping MIT root notices verified; native validation contract and synthetic fixtures proposed, no execution. Noncanonical research artifact retention and design intent in docs/research/temporary-artifacts/README.md; polygon-fixtures.json analytically authored, unexecuted. Restart prompt in docs/research/NEW_THREAD_PROMPT.md. Inspected main 5adbb38e4fdae4852b6570c074a35712712d8bed: Check 50235253783, R1 50235253890, R2 50235253866, Mistmere 50235253830, Spatial 50235253859 all PASS. No open PRs returned. New documentation commits not yet CI verified. No runtime or schema changes.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.1g pinned read-only Earcut and polygon clipping audit; compare concavity, holes, area conservation, invalid rings and native geometry baseline. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.1h pinned read-only Azgaar and Watabou regional morphology audit; regional routing, settlement hierarchy and original morphology concepts only; no imported lore or GPL code. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.1g pinned read-only Earcut and polygon clipping audit; compare concavity, holes, area conservation, invalid rings and native geometry baseline. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.1h pinned read-only Azgaar and Watabou regional morphology audit; regional routing, settlement hierarchy and original morphology concepts only; no imported lore or GPL code. No external execution or installation. Physical navigation provisional; ecology deferred.
