@@ -3,3 +3,7 @@ Retain compact original fixtures, candidate design intent and provenance here un
 Design intent: Broad Bench provisional regional foundation, preserve 91 addresses, 19 POIs, five authored portal relationships and directional links, Market Ring (2,4), Foundry interior; improve secondary roads, market circuit, Delvers freight/workshops, Iron Quay loading/storage, varied parcels and unbuilt land. Unresolved bridge/shore remain reservations. Terrain fields separate from knowledge; geometry separate from physical reachability, legal movement and discovery. Native graph/grid remains baseline. Navcat first proposed experimental backend, Recast JS comparator, no dependency adoption. Ecology deferred.
 
 L4g.2a disposition: retain all original research fixtures as unexecuted proposals; promote relevant cases into executable tests in their implementation packets. Metric-frame-fixtures.json added for center/corner conversion. Architecture consolidated in ../../GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md. No artifacts promoted to runtime.
+
+## L4g.2b corridor evidence
+
+[R2 consolidation](l4g-2b-r2/README.md) retains the original LF baseline and one independently reviewed hardened geometry pair. R1 locally validated, R2 hosted validation pending at checkpoint. Verify SHA256SUMS with LF checkout on Windows. Corrected geometry is byte-identical to hardened. Duplicate runs, ZIPs and extended logs stay local. These development previews confer no movement or geometry approval.

@@ -77,3 +77,28 @@ test('metric road candidates preserve Broad Bench source geometry and canonical 
  assert.equal(m.grid.length,91);assert.equal(m.pois.length,19);assert.equal(m.portals.length,5);
  assert.ok(proposals.length<=6);
 });
+
+test('Broad Bench retains Market Ring and diagnoses both original Iron Quay chords',async()=>{
+ const {planSecondaryRoads,projectRoadNetwork}=await import('../scripts/settlementRoadNetwork.mjs');
+ const plan=planSecondaryRoads(m);
+ assert.deepEqual(plan,planSecondaryRoads(m));
+ const {network,proposals}=plan;
+ assert.deepEqual(proposals.map(p=>p.id),['secondary:brasshaven-market-ring:0']);
+ assert.equal(network.accepted[0].candidateMeters,50);
+ assert.ok(Math.abs(network.accepted[0].savingsMeters-138.76357)<0.00001);
+ const originals=[ [57.168916,31.088462],[57.081758,31.05687] ].map((start,i)=>({
+  id:'secondary:brasshaven-iron-quay:'+(i+1),districtId:'brasshaven-iron-quay',roadClass:'local',points:[start,[65,35]]
+ }));
+ const replay=projectRoadNetwork(m,[...proposals,...originals]);
+ assert.equal(replay.rejected.length,2);
+ for(const rejected of replay.rejected){
+  assert.deepEqual(rejected,network.rejected.find(r=>r.id===rejected.id));
+  assert.equal(rejected.reason,'redundant-corridor');
+  assert.ok(rejected.overlap.longestMeters>87);
+  assert.ok(rejected.savingsMeters>0&&rejected.savingsMeters<0.01);
+ }
+ assert.deepEqual(replay.segments,network.segments);
+ assert.equal(network.sourceRoutes.length,6);
+ assert.ok(network.nodes.every(n=>n.turningStatus==='unresolved'));
+ assert.ok(network.segments.every(s=>s.legalEdge===false));
+});

@@ -1,0 +1,30 @@
+✔ inland district and sector masks are exclusive connected dry spatial indices, with reserved and unknown land (23.0382ms)
+✔ street index connects the six anchors and only authored portal relationships cross district ownership (0.98ms)
+✔ canonical directional links, addresses, POIs, services and shared stop identity survive projection (0.9583ms)
+✔ spatial projection is deterministic and exported geometry matches the checked-in development assets (548.6256ms)
+✔ metric road candidates preserve Broad Bench source geometry and canonical projection (28.8108ms)
+✔ Broad Bench retains Market Ring and diagnoses both original Iron Quay chords (19.2424ms)
+✔ metric centers and corners differ by half a cell (4.1432ms)
+✔ T and X junctions split without granting movement (1.9277ms)
+✔ near misses and grade-separated crossings stay separate (0.2452ms)
+✔ overlap is unresolved (0.2025ms)
+✔ reserved or foreign district proposal rejected; primary unchanged (1.4574ms)
+✔ physical overlap merges split, reversed corridors and respects widths and levels (0.8459ms)
+✔ junction crossings and brief parallel approaches do not count as sustained overlap (1.2788ms)
+✔ shortest existing path sets both inclusive savings thresholds (2.5073ms)
+✔ negligible savings fail independently of corridor overlap (0.2886ms)
+✔ disconnected endpoints have no finite baseline and cannot qualify as shortcuts (0.222ms)
+✔ a later shortcut is evaluated against previously accepted streets (6.2447ms)
+✔ excessive sampled grade rejects an otherwise eligible district chord (2.0183ms)
+✔ sustained shallow strip overlap includes the angular limit in either direction (0.5318ms)
+✔ continuous overlap accumulates across splits on both polylines (0.1946ms)
+✔ short junction contact permits a useful departure without granting movement (1.403ms)
+✔ malformed and zero-length proposals leave the projection unchanged (0.7376ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1424.1366

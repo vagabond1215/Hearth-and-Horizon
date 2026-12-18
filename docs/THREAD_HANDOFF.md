@@ -13,19 +13,19 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected runtime main 74e9e2d00000e0634893ef4787df1dbbae521cc6; exact push CI retrieved.
+2026-12-18. Fetched origin/main a98c51cc63094ed52e1e2079595b25c0ecf58f26. No open PRs observed. Hosted Check 50243077486 passed on that base only. R2 uses this inspected parent on codex/l4g-2b-corridor-review. Resolve the consolidation SHA from Git. Local main and backup retain 0000bbd0 and afb19ef1. Contracts unchanged.
 
-## Current assignment — L4g SETTLEMENT REFINEMENT AND NAVIGATION RESEARCH
+## Current assignment — L4g.2b-R2 PENDING hosted validation
 
-Broad Bench provisional foundation approved; final geometry remains unapproved. L4g refinement authorized. Recast Navigation JS and navcat approved as experimental offline navigation candidates only.
+Independent archive review approved consolidation of the development-only correction. Broad Bench remains provisional. No approval for final geometry or physical navigation.
 
 ## Validation
 
-L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spatial artifact 17190954565 (run 50217506387 PASS). Inspected desktop adaptive scene and mobile directory screenshots, spatial acquainted desktop screenshot. R1 report zero horizontal overflow desktop1440/mobile390 and no diagnostics. Fresh map single marker consumes 190px; reduced single-address map max-height to 88px via projected count, no knowledge changes. Exact 74e9e2d: R1 50217914336, Spatial Preview 50217914074 and Mistmere 50217913945 PASS. Check 50217914051 job 154878115220 FAIL 1139/1140: adaptiveScene.test.js:149 expected one map cell, observed zero; source inspection alone does not establish cause. R2 50217913958 job 154878197812 FAIL; advanced Barkboar hunt not won and Thornwall QA supplier commitment Grip for the Resin Crews missing/ambiguous. Do not infer spatial causation. Pages deployment not established; public preview/root inaccessible through assistant web tool. No local execution or independent human approval.
+R1 locally validated on Windows LF with Node v24.14.1. Focused 22/22, full 1159/1159, lifecycle 2/2. R2 fresh preview matches both hardened hashes. See [consolidation and local reruns](research/temporary-artifacts/l4g-2b-r2/README.md). Hosted Check, R1 Browser Baseline, R2 Fresh Character Journey, Spatial Preview Browser and Mistmere Natural Fishing Journey are pending for the consolidation at checkpoint time.
 
 ## Completed this pass
 
-L4g.2b preview generator scripts/previewSettlementRoadNetwork.mjs committed af794df0ebd9289bb6d4ee4cd0a0b092ff2d7424. Run node scripts/previewSettlementRoadNetwork.mjs from checkout to emit JSON/SVG under docs/research/temporary-artifacts and counts. NOT executed; local clone failed DNS resolution, connector has no shell. f481d746 workflows cancelled; dd06a39 all five running at retrieval (Check 50242907198). No open PRs. No measured geometry or preview yet. Do not advance to blocks until useful circulation and validation evidence obtained.
+Consolidated reviewed corridor screening, regression tests, exclusive preview output and selected baseline and hardened evidence. Five primary alignments, 91 addresses, 19 POIs, five portal relationships, ten directional links and Market Ring retained. Both original Iron Quay chords rejected. No movement grants.
 
 ## L4g evidence and navigation constraints
 
@@ -35,11 +35,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical evidence retained. External audits pending; explicit human physical map approval remains required.
+Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Next: L4g.2b continuation: retrieve exact Check for latest identical-code successor; execute node scripts/previewSettlementRoadNetwork.mjs in capable checkout, retain generated SVG/JSON and measure accepted proposals/overlaps; refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Verify the five push workflows for the exact R2 consolidation SHA. Record pending or failing runs and stop for review. Iron Quay destination-driven circulation is the next planning packet only, subject to separate authorization. Do not begin L4g.2b-R3 or L4g.3.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.2b continuation: retrieve exact Check for latest identical-code successor; execute node scripts/previewSettlementRoadNetwork.mjs in capable checkout, retain generated SVG/JSON and measure accepted proposals/overlaps; refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Verify the five push workflows for the exact R2 consolidation SHA. Record pending or failing runs and stop for review. Iron Quay destination-driven circulation is the next planning packet only, subject to separate authorization. Do not begin L4g.2b-R3 or L4g.3.

@@ -1,0 +1,1636 @@
+{
+  "status": "development-only",
+  "canonical": false,
+  "alignment": "broad-bench",
+  "seed": 5905836,
+  "counts": {
+    "primaryRoutes": 5,
+    "secondaryRoutes": 3,
+    "nodes": 38,
+    "segments": 40,
+    "junctions": 5,
+    "overlaps": 0,
+    "rejected": 0
+  },
+  "proposals": [
+    {
+      "id": "secondary:brasshaven-market-ring:0",
+      "roadClass": "local",
+      "districtId": "brasshaven-market-ring",
+      "points": [
+        [
+          37,
+          24
+        ],
+        [
+          37,
+          29
+        ]
+      ]
+    },
+    {
+      "id": "secondary:brasshaven-iron-quay:1",
+      "roadClass": "local",
+      "districtId": "brasshaven-iron-quay",
+      "points": [
+        [
+          57.168916,
+          31.088462
+        ],
+        [
+          65,
+          35
+        ]
+      ]
+    },
+    {
+      "id": "secondary:brasshaven-iron-quay:2",
+      "roadClass": "local",
+      "districtId": "brasshaven-iron-quay",
+      "points": [
+        [
+          57.081758,
+          31.05687
+        ],
+        [
+          65,
+          35
+        ]
+      ]
+    }
+  ],
+  "network": {
+    "canonical": false,
+    "nodes": [
+      {
+        "id": "node-0",
+        "pointMeters": [
+          285,
+          185
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-0",
+          "segment-27"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-1",
+        "pointMeters": [
+          188.56275,
+          165.71255000000002
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-0",
+          "segment-1"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-2",
+        "pointMeters": [
+          187.70501,
+          165.50795999999997
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-1",
+          "segment-2"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-3",
+        "pointMeters": [
+          186.8646,
+          165.24094000000002
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-2",
+          "segment-3"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-4",
+        "pointMeters": [
+          186.04608,
+          164.91292
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-3",
+          "segment-4"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-5",
+        "pointMeters": [
+          185.25385,
+          164.52568
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-4",
+          "segment-5"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-6",
+        "pointMeters": [
+          184.4922,
+          164.08130999999997
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-5",
+          "segment-6"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-7",
+        "pointMeters": [
+          183.76522999999997,
+          163.5822
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-6",
+          "segment-7"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-8",
+        "pointMeters": [
+          183.07688,
+          163.03106
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-7",
+          "segment-8"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-9",
+        "pointMeters": [
+          182.43086000000002,
+          162.43086
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-8",
+          "segment-9"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-10",
+        "pointMeters": [
+          155,
+          135
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-9"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-11",
+        "pointMeters": [
+          655,
+          355
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-10",
+          "segment-36",
+          "segment-37",
+          "segment-38"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-12",
+        "pointMeters": [
+          655,
+          127.8964
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-10",
+          "segment-11"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-13",
+        "pointMeters": [
+          655.05357,
+          126.97215
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-11",
+          "segment-12"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-14",
+        "pointMeters": [
+          655.2135599999999,
+          126.06028
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-12",
+          "segment-13"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-15",
+        "pointMeters": [
+          655.4778299999999,
+          125.173
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-13",
+          "segment-14"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-16",
+        "pointMeters": [
+          655.84283,
+          124.32219
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-14",
+          "segment-15"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-17",
+        "pointMeters": [
+          656.30369,
+          123.51925
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-15",
+          "segment-16"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-18",
+        "pointMeters": [
+          656.85423,
+          122.77492000000001
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-16",
+          "segment-17"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-19",
+        "pointMeters": [
+          703.14577,
+          67.22508
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-17",
+          "segment-18"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-20",
+        "pointMeters": [
+          703.69631,
+          66.48075
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-18",
+          "segment-19"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-21",
+        "pointMeters": [
+          704.15717,
+          65.67781
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-19",
+          "segment-20"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-22",
+        "pointMeters": [
+          704.5221700000001,
+          64.827
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-20",
+          "segment-21"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-23",
+        "pointMeters": [
+          704.7864400000001,
+          63.939719999999994
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-21",
+          "segment-22"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-24",
+        "pointMeters": [
+          704.94643,
+          63.02785
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-22",
+          "segment-23"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-25",
+        "pointMeters": [
+          705,
+          62.1036
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-23",
+          "segment-24"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-26",
+        "pointMeters": [
+          705,
+          25
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-24"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-27",
+        "pointMeters": [
+          455,
+          315
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-25",
+          "segment-28",
+          "segment-29"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-28",
+        "pointMeters": [
+          375,
+          245
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-25",
+          "segment-26",
+          "segment-39"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-29",
+        "pointMeters": [
+          405,
+          195
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-26",
+          "segment-27"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-30",
+        "pointMeters": [
+          375,
+          295
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-28",
+          "segment-39"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-31",
+        "pointMeters": [
+          572.16718,
+          315
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-29",
+          "segment-30"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-32",
+        "pointMeters": [
+          573.09356,
+          315.03581
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-30",
+          "segment-31"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-33",
+        "pointMeters": [
+          574.0144,
+          315.14303
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-31",
+          "segment-32"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-34",
+        "pointMeters": [
+          574.92422,
+          315.32101
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-32",
+          "segment-33"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-35",
+        "pointMeters": [
+          575.81758,
+          315.5687
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-33",
+          "segment-34",
+          "segment-38"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-36",
+        "pointMeters": [
+          576.68916,
+          315.88462
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-34",
+          "segment-35",
+          "segment-37"
+        ],
+        "turningStatus": "unresolved"
+      },
+      {
+        "id": "node-37",
+        "pointMeters": [
+          577.5337499999999,
+          316.26687
+        ],
+        "level": "ground",
+        "incidentSegmentIds": [
+          "segment-35",
+          "segment-36"
+        ],
+        "turningStatus": "unresolved"
+      }
+    ],
+    "segments": [
+      {
+        "id": "segment-0",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-0",
+        "toNodeId": "node-1",
+        "centerlineMeters": [
+          [
+            285,
+            185
+          ],
+          [
+            188.56275,
+            165.71255000000002
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-1",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-1",
+        "toNodeId": "node-2",
+        "centerlineMeters": [
+          [
+            188.56275,
+            165.71255000000002
+          ],
+          [
+            187.70501,
+            165.50795999999997
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-2",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-2",
+        "toNodeId": "node-3",
+        "centerlineMeters": [
+          [
+            187.70501,
+            165.50795999999997
+          ],
+          [
+            186.8646,
+            165.24094000000002
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-3",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-3",
+        "toNodeId": "node-4",
+        "centerlineMeters": [
+          [
+            186.8646,
+            165.24094000000002
+          ],
+          [
+            186.04608,
+            164.91292
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-4",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-4",
+        "toNodeId": "node-5",
+        "centerlineMeters": [
+          [
+            186.04608,
+            164.91292
+          ],
+          [
+            185.25385,
+            164.52568
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-5",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-5",
+        "toNodeId": "node-6",
+        "centerlineMeters": [
+          [
+            185.25385,
+            164.52568
+          ],
+          [
+            184.4922,
+            164.08130999999997
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-6",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-6",
+        "toNodeId": "node-7",
+        "centerlineMeters": [
+          [
+            184.4922,
+            164.08130999999997
+          ],
+          [
+            183.76522999999997,
+            163.5822
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-7",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-7",
+        "toNodeId": "node-8",
+        "centerlineMeters": [
+          [
+            183.76522999999997,
+            163.5822
+          ],
+          [
+            183.07688,
+            163.03106
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-8",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-8",
+        "toNodeId": "node-9",
+        "centerlineMeters": [
+          [
+            183.07688,
+            163.03106
+          ],
+          [
+            182.43086000000002,
+            162.43086
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-9",
+        "sourceRouteId": "brasshaven-delvers-ward->deepvein-mine",
+        "fromNodeId": "node-9",
+        "toNodeId": "node-10",
+        "centerlineMeters": [
+          [
+            182.43086000000002,
+            162.43086
+          ],
+          [
+            155,
+            135
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-10",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-11",
+        "toNodeId": "node-12",
+        "centerlineMeters": [
+          [
+            655,
+            355
+          ],
+          [
+            655,
+            127.8964
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-11",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-12",
+        "toNodeId": "node-13",
+        "centerlineMeters": [
+          [
+            655,
+            127.8964
+          ],
+          [
+            655.05357,
+            126.97215
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-12",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-13",
+        "toNodeId": "node-14",
+        "centerlineMeters": [
+          [
+            655.05357,
+            126.97215
+          ],
+          [
+            655.2135599999999,
+            126.06028
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-13",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-14",
+        "toNodeId": "node-15",
+        "centerlineMeters": [
+          [
+            655.2135599999999,
+            126.06028
+          ],
+          [
+            655.4778299999999,
+            125.173
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-14",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-15",
+        "toNodeId": "node-16",
+        "centerlineMeters": [
+          [
+            655.4778299999999,
+            125.173
+          ],
+          [
+            655.84283,
+            124.32219
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-15",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-16",
+        "toNodeId": "node-17",
+        "centerlineMeters": [
+          [
+            655.84283,
+            124.32219
+          ],
+          [
+            656.30369,
+            123.51925
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-16",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-17",
+        "toNodeId": "node-18",
+        "centerlineMeters": [
+          [
+            656.30369,
+            123.51925
+          ],
+          [
+            656.85423,
+            122.77492000000001
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-17",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-18",
+        "toNodeId": "node-19",
+        "centerlineMeters": [
+          [
+            656.85423,
+            122.77492000000001
+          ],
+          [
+            703.14577,
+            67.22508
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-18",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-19",
+        "toNodeId": "node-20",
+        "centerlineMeters": [
+          [
+            703.14577,
+            67.22508
+          ],
+          [
+            703.69631,
+            66.48075
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-19",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-20",
+        "toNodeId": "node-21",
+        "centerlineMeters": [
+          [
+            703.69631,
+            66.48075
+          ],
+          [
+            704.15717,
+            65.67781
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-20",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-21",
+        "toNodeId": "node-22",
+        "centerlineMeters": [
+          [
+            704.15717,
+            65.67781
+          ],
+          [
+            704.5221700000001,
+            64.827
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-21",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-22",
+        "toNodeId": "node-23",
+        "centerlineMeters": [
+          [
+            704.5221700000001,
+            64.827
+          ],
+          [
+            704.7864400000001,
+            63.939719999999994
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-22",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-23",
+        "toNodeId": "node-24",
+        "centerlineMeters": [
+          [
+            704.7864400000001,
+            63.939719999999994
+          ],
+          [
+            704.94643,
+            63.02785
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-23",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-24",
+        "toNodeId": "node-25",
+        "centerlineMeters": [
+          [
+            704.94643,
+            63.02785
+          ],
+          [
+            705,
+            62.1036
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-24",
+        "sourceRouteId": "brasshaven-iron-quay->north-redstone-reach",
+        "fromNodeId": "node-25",
+        "toNodeId": "node-26",
+        "centerlineMeters": [
+          [
+            705,
+            62.1036
+          ],
+          [
+            705,
+            25
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-25",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "fromNodeId": "node-27",
+        "toNodeId": "node-28",
+        "centerlineMeters": [
+          [
+            455,
+            315
+          ],
+          [
+            375,
+            245
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-26",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "fromNodeId": "node-28",
+        "toNodeId": "node-29",
+        "centerlineMeters": [
+          [
+            375,
+            245
+          ],
+          [
+            405,
+            195
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-27",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "fromNodeId": "node-29",
+        "toNodeId": "node-0",
+        "centerlineMeters": [
+          [
+            405,
+            195
+          ],
+          [
+            285,
+            185
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-28",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "fromNodeId": "node-27",
+        "toNodeId": "node-30",
+        "centerlineMeters": [
+          [
+            455,
+            315
+          ],
+          [
+            375,
+            295
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "primary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-29",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-27",
+        "toNodeId": "node-31",
+        "centerlineMeters": [
+          [
+            455,
+            315
+          ],
+          [
+            572.16718,
+            315
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-30",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-31",
+        "toNodeId": "node-32",
+        "centerlineMeters": [
+          [
+            572.16718,
+            315
+          ],
+          [
+            573.09356,
+            315.03581
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-31",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-32",
+        "toNodeId": "node-33",
+        "centerlineMeters": [
+          [
+            573.09356,
+            315.03581
+          ],
+          [
+            574.0144,
+            315.14303
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-32",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-33",
+        "toNodeId": "node-34",
+        "centerlineMeters": [
+          [
+            574.0144,
+            315.14303
+          ],
+          [
+            574.92422,
+            315.32101
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-33",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-34",
+        "toNodeId": "node-35",
+        "centerlineMeters": [
+          [
+            574.92422,
+            315.32101
+          ],
+          [
+            575.81758,
+            315.5687
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-34",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-35",
+        "toNodeId": "node-36",
+        "centerlineMeters": [
+          [
+            575.81758,
+            315.5687
+          ],
+          [
+            576.68916,
+            315.88462
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-35",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-36",
+        "toNodeId": "node-37",
+        "centerlineMeters": [
+          [
+            576.68916,
+            315.88462
+          ],
+          [
+            577.5337499999999,
+            316.26687
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-36",
+        "sourceRouteId": "brasshaven-market-ring->brasshaven-iron-quay",
+        "fromNodeId": "node-37",
+        "toNodeId": "node-11",
+        "centerlineMeters": [
+          [
+            577.5337499999999,
+            316.26687
+          ],
+          [
+            655,
+            355
+          ]
+        ],
+        "physicalClass": "freight",
+        "hierarchyRole": "primary",
+        "widthMeters": 3,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-37",
+        "sourceRouteId": "secondary:brasshaven-iron-quay:1",
+        "fromNodeId": "node-36",
+        "toNodeId": "node-11",
+        "centerlineMeters": [
+          [
+            576.68916,
+            315.88462
+          ],
+          [
+            655,
+            355
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "secondary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-38",
+        "sourceRouteId": "secondary:brasshaven-iron-quay:2",
+        "fromNodeId": "node-35",
+        "toNodeId": "node-11",
+        "centerlineMeters": [
+          [
+            575.81758,
+            315.5687
+          ],
+          [
+            655,
+            355
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "secondary",
+        "widthMeters": 2,
+        "legalEdge": false
+      },
+      {
+        "id": "segment-39",
+        "sourceRouteId": "secondary:brasshaven-market-ring:0",
+        "fromNodeId": "node-28",
+        "toNodeId": "node-30",
+        "centerlineMeters": [
+          [
+            375,
+            245
+          ],
+          [
+            375,
+            295
+          ]
+        ],
+        "physicalClass": "local",
+        "hierarchyRole": "secondary",
+        "widthMeters": 2,
+        "legalEdge": false
+      }
+    ],
+    "diagnostics": [],
+    "status": "candidate",
+    "frame": {
+      "originMeters": [
+        0,
+        0
+      ],
+      "cellMeters": 10,
+      "width": 96,
+      "height": 96
+    },
+    "rejected": [],
+    "sourceRoutes": [
+      {
+        "id": "brasshaven-market-ring->brasshaven-delvers-ward",
+        "roadClass": "freight",
+        "level": "ground",
+        "points": [
+          [
+            455,
+            315
+          ],
+          [
+            375,
+            245
+          ],
+          [
+            405,
+            195
+          ],
+          [
+            285,
+            185
+          ]
+        ]
+      },
+      {
+        "id": "brasshaven-market-ring->brasshaven-iron-quay",
+        "roadClass": "freight",
+        "level": "ground",
+        "points": [
+          [
+            455,
+            315
+          ],
+          [
+            572.16718,
+            315
+          ],
+          [
+            573.09356,
+            315.03581
+          ],
+          [
+            574.0144,
+            315.14303
+          ],
+          [
+            574.92422,
+            315.32101
+          ],
+          [
+            575.81758,
+            315.5687
+          ],
+          [
+            576.68916,
+            315.88462
+          ],
+          [
+            577.5337499999999,
+            316.26687
+          ],
+          [
+            655,
+            355
+          ]
+        ]
+      },
+      {
+        "id": "brasshaven-market-ring->brasshaven-foundry-hall",
+        "roadClass": "local",
+        "level": "ground",
+        "points": [
+          [
+            455,
+            315
+          ],
+          [
+            375,
+            295
+          ]
+        ]
+      },
+      {
+        "id": "brasshaven-iron-quay->north-redstone-reach",
+        "roadClass": "local",
+        "level": "ground",
+        "points": [
+          [
+            655,
+            355
+          ],
+          [
+            655,
+            127.8964
+          ],
+          [
+            655.05357,
+            126.97215
+          ],
+          [
+            655.2135599999999,
+            126.06028
+          ],
+          [
+            655.4778299999999,
+            125.173
+          ],
+          [
+            655.84283,
+            124.32219
+          ],
+          [
+            656.30369,
+            123.51925
+          ],
+          [
+            656.85423,
+            122.77492000000001
+          ],
+          [
+            703.14577,
+            67.22508
+          ],
+          [
+            703.69631,
+            66.48075
+          ],
+          [
+            704.15717,
+            65.67781
+          ],
+          [
+            704.5221700000001,
+            64.827
+          ],
+          [
+            704.7864400000001,
+            63.939719999999994
+          ],
+          [
+            704.94643,
+            63.02785
+          ],
+          [
+            705,
+            62.1036
+          ],
+          [
+            705,
+            25
+          ]
+        ]
+      },
+      {
+        "id": "brasshaven-delvers-ward->deepvein-mine",
+        "roadClass": "freight",
+        "level": "ground",
+        "points": [
+          [
+            285,
+            185
+          ],
+          [
+            188.56275,
+            165.71255000000002
+          ],
+          [
+            187.70501,
+            165.50795999999997
+          ],
+          [
+            186.8646,
+            165.24094000000002
+          ],
+          [
+            186.04608,
+            164.91292
+          ],
+          [
+            185.25385,
+            164.52568
+          ],
+          [
+            184.4922,
+            164.08130999999997
+          ],
+          [
+            183.76522999999997,
+            163.5822
+          ],
+          [
+            183.07688,
+            163.03106
+          ],
+          [
+            182.43086000000002,
+            162.43086
+          ],
+          [
+            155,
+            135
+          ]
+        ]
+      },
+      {
+        "id": "secondary:brasshaven-market-ring:0",
+        "roadClass": "local",
+        "level": "ground",
+        "role": "secondary",
+        "points": [
+          [
+            375,
+            245
+          ],
+          [
+            375,
+            295
+          ]
+        ]
+      },
+      {
+        "id": "secondary:brasshaven-iron-quay:1",
+        "roadClass": "local",
+        "level": "ground",
+        "role": "secondary",
+        "points": [
+          [
+            576.68916,
+            315.88462
+          ],
+          [
+            655,
+            355
+          ]
+        ]
+      },
+      {
+        "id": "secondary:brasshaven-iron-quay:2",
+        "roadClass": "local",
+        "level": "ground",
+        "role": "secondary",
+        "points": [
+          [
+            575.81758,
+            315.5687
+          ],
+          [
+            655,
+            355
+          ]
+        ]
+      }
+    ],
+    "sourceCommits": [
+      "ca296cd040c0b433444027bb6aada2f8e33b7f2b",
+      "432ce38c99ac22fd38ae8a72566497e45e06d6f1"
+    ]
+  }
+}

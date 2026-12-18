@@ -56,13 +56,104 @@ export function buildRoadNetwork(routes){
  }
  return {canonical:false,nodes,segments,diagnostics,status:diagnostics.some(d=>d.kind==='overlap-unresolved')?'unresolved':'candidate'};
 }
+// Provisional development thresholds. Savings are relative to the previous
+// shortest path. The overlap limit excludes short shared junction approaches.
+export const shortcutDefaults=Object.freeze({
+ minSavingsMeters:10,minSavingsFraction:0.15,maxParallelDegrees:15,minOverlapMeters:10
+});
+
+// Clip a candidate against each finite road strip expanded by its own half
+// width. Merge intervals in arc length so split roads count only once.
+export function corridorOverlap(network,candidate,options={}){
+ const {maxParallelDegrees,minOverlapMeters}={...shortcutDefaults,...options};
+ if(!Number.isFinite(maxParallelDegrees)||maxParallelDegrees<0||maxParallelDegrees>=90||
+    !Number.isFinite(minOverlapMeters)||minOverlapMeters<=0)throw Error('Invalid corridor thresholds');
+ const cosine=Math.cos(maxParallelDegrees*Math.PI/180);
+ const intervals=[],width=roadClasses[candidate.roadClass].widthMeters;
+ const levels=new Map(network.nodes.map(n=>[n.id,n.level]));
+ let offset=0;
+ for(let i=1;i<candidate.points.length;i++){
+  const a=candidate.points[i-1],delta=sub(candidate.points[i],a);
+  const length=len(delta),u=delta.map(x=>x/length);
+  for(const s of network.segments){
+   if(levels.get(s.fromNodeId)!==candidate.level)continue;
+   const [b,c]=s.centerlineMeters,v=sub(c,b),span=len(v),axis=v.map(x=>x/span);
+   const along=dot(u,axis);
+   if(Math.abs(along)+1e-12<cosine||Math.abs(along)<1e-12)continue;
+   const w=sub(a,b),radius=(width+s.widthMeters)/2;
+   const start=-dot(w,axis)/along,end=start+span/along;
+   let lo=Math.max(0,Math.min(start,end)),hi=Math.min(length,Math.max(start,end));
+   const side=cross(axis,w),rate=cross(axis,u);
+   if(Math.abs(rate)<1e-12){
+    if(Math.abs(side)>=radius)continue;
+   }else{
+    const x=(-radius-side)/rate,y=(radius-side)/rate;
+    lo=Math.max(lo,Math.min(x,y));hi=Math.min(hi,Math.max(x,y));
+   }
+   if(hi-lo>EPS)intervals.push({start:offset+lo,end:offset+hi,route:s.sourceRouteId});
+  }
+  offset+=length;
+ }
+ let start=0,end=0,longestMeters=0;
+ for(const interval of intervals.sort((a,b)=>a.start-b.start)){
+  if(end===0||interval.start>end+EPS)start=interval.start;
+  end=Math.max(end,interval.end);
+  longestMeters=Math.max(longestMeters,end-start);
+ }
+ return {longestMeters,routeIds:[...new Set(intervals.map(i=>i.route))].sort(),redundant:longestMeters>=minOverlapMeters};
+}
+
+// Dijkstra on the small, undirected physical graph before inserting the chord.
+// Only existing vertices are eligible. A disconnected pair has no savings.
+function pathMeters(network,candidate){
+ const endpoint=p=>network.nodes.find(n=>n.level===candidate.level&&len(sub(n.pointMeters,p))<=EPS);
+ const from=endpoint(candidate.points[0]),to=endpoint(candidate.points.at(-1));
+ if(!from||!to)return null;
+ const remaining=new Set(network.nodes.map(n=>n.id)),dist=new Map([[from.id,0]]);
+ const adjacent=new Map(network.nodes.map(n=>[n.id,[]]));
+ for(const {fromNodeId:a,toNodeId:b,centerlineMeters:[p,q]} of network.segments){
+  const meters=len(sub(p,q));
+  adjacent.get(a).push([b,meters]);adjacent.get(b).push([a,meters]);
+ }
+ while(remaining.size){
+  let id,best=Infinity;
+  for(const key of remaining)if(dist.get(key)<best){id=key;best=dist.get(key);}
+  if(!id)return null;
+  if(id===to.id)return best;
+  remaining.delete(id);
+  for(const [next,cost] of adjacent.get(id)){
+   if(best+cost<(dist.get(next)??Infinity))dist.set(next,best+cost);
+  }
+ }
+ return null;
+}
+
+export function assessShortcut(network,candidate,options={}){
+ const policy={...shortcutDefaults,...options};
+ if(!Number.isFinite(policy.minSavingsMeters)||policy.minSavingsMeters<0||
+    !Number.isFinite(policy.minSavingsFraction)||policy.minSavingsFraction<0||policy.minSavingsFraction>1){
+  throw Error('Invalid savings thresholds');
+ }
+ const existingMeters=pathMeters(network,candidate);
+ const candidateMeters=candidate.points.slice(1).reduce((sum,p,i)=>sum+len(sub(p,candidate.points[i])),0);
+ const savingsMeters=existingMeters===null?null:existingMeters-candidateMeters;
+ const savingsFraction=existingMeters?savingsMeters/existingMeters:null;
+ const overlap=corridorOverlap(network,candidate,policy);
+ const reason=existingMeters===null?'disconnected-endpoints':
+  overlap.redundant?'redundant-corridor':
+  savingsMeters<policy.minSavingsMeters||savingsFraction<policy.minSavingsFraction?'insufficient-savings':null;
+ return {existingMeters,candidateMeters,savingsMeters,savingsFraction,overlap,reason};
+}
+
 // Secondary proposals are restricted to a single district. Conservative
 // expanded bounding boxes deliberately reject some feasible corridors.
-export function projectRoadNetwork(spatial,proposals=[]){
+function createProjection(spatial,options){
  const t=spatial.terrain,frame={originMeters:[0,0],cellMeters:t.cellMeters,width:t.width,height:t.height};
  const routes=spatial.routes.map(r=>({id:r.id,roadClass:r.roadClass,level:'ground',points:r.points.map(p=>metricPoint(frame,p))}));
  const rejected=[],owner=new Map(spatial.districts.flatMap(d=>d.cells.map(i=>[i,d.id]))),reserved=new Set(spatial.masks.reserved);
- for(const r of proposals){
+ let network=buildRoadNetwork(routes);
+ const accepted=[];
+ function consider(r){
   const profile=roadClasses[r.roadClass];let ok=!routes.some(v=>v.id===r.id)&&typeof r.id==='string'&&!!r.id&&Object.hasOwn(roadClasses,r.roadClass)&&Array.isArray(r.points)&&r.points.length>=2&&r.points.every(p=>point(p)&&p[0]>=0&&p[1]>=0&&p[0]<t.width&&p[1]<t.height)&&r.points.slice(1).every((p,i)=>len(sub(p,r.points[i]))>EPS);
   if(ok){
    const pad=.5+profile.widthMeters/(2*t.cellMeters);
@@ -75,15 +166,34 @@ export function projectRoadNetwork(spatial,proposals=[]){
    }
    if(ok)ok=!!inspectCorridor(t,r.points,{maxGrade:profile.maxGrade,widthMeters:profile.widthMeters,stepMeters:1});
   }
-  if(!ok){rejected.push({id:r.id,reason:'corridor-or-district-screen'});continue;}
-  routes.push({id:r.id,roadClass:r.roadClass,level:'ground',role:'secondary',points:r.points.map(p=>metricPoint(frame,p))});
+  if(!ok){rejected.push({id:r.id,reason:'corridor-or-district-screen'});return false;}
+  const candidate={id:r.id,roadClass:r.roadClass,level:'ground',role:'secondary',points:r.points.map(p=>metricPoint(frame,p))};
+  const assessment={centerlineMeters:candidate.points,...assessShortcut(network,candidate,options)};
+  if(assessment.reason){rejected.push({id:r.id,...assessment});return false;}
+  const trial=buildRoadNetwork([...routes,candidate]);
+  if(trial.diagnostics.some(d=>d.kind==='overlap-unresolved'&&d.routes.includes(r.id))){
+   rejected.push({id:r.id,...assessment,reason:'overlap-unresolved'});return false;
+  }
+  network=trial;
+  routes.push(candidate);
+  accepted.push({id:r.id,...assessment});
+  return true;
  }
- return {...buildRoadNetwork(routes),frame,rejected,sourceRoutes:routes,sourceCommits:spatial.sourceCommits};
+ const finish=()=>({...network,frame,accepted,rejected,sourceRoutes:routes,sourceCommits:spatial.sourceCommits});
+ return {consider,finish};
+}
+
+export function projectRoadNetwork(spatial,proposals=[],options={}){
+ const projection=createProjection(spatial,options);
+ for(const proposal of proposals)projection.consider(proposal);
+ return projection.finish();
 }
 
 // Bounded deterministic chord proposals between existing primary vertices.
 // These are optional circulation candidates, not new authored connections.
-export function proposeSecondaryRoads(spatial,{perDistrict=2,maxTrials=40}={}){
+export function planSecondaryRoads(spatial,{perDistrict=2,maxTrials=40,...options}={}){
+ const policy={...shortcutDefaults,...options};
+ const projection=createProjection(spatial,policy);
  const t=spatial.terrain,owner=new Map(spatial.districts.flatMap(d=>d.cells.map(i=>[i,d.id]))),out=[];
  const vertices=spatial.routes.flatMap(r=>r.points.map((p,i)=>({p,route:r.id,i})));
  for(const d of spatial.districts){
@@ -99,10 +209,13 @@ export function proposeSecondaryRoads(spatial,{perDistrict=2,maxTrials=40}={}){
   for(const [i,pair] of pairs.slice(0,maxTrials).entries()){
    if(accepted>=perDistrict)break;
    const proposal={id:'secondary:'+d.id+':'+i,roadClass:'local',districtId:d.id,points:[pair.a.p,pair.b.p]};
-   const trial=projectRoadNetwork(spatial,[...out,proposal]);
-   if(trial.rejected.length||trial.diagnostics.some(v=>v.kind==='overlap-unresolved'&&v.routes.includes(proposal.id)))continue;
+   if(!projection.consider(proposal))continue;
    out.push(proposal);accepted++;
   }
  }
- return out;
+ return {proposals:out,network:projection.finish(),policy};
+}
+
+export function proposeSecondaryRoads(spatial,options){
+ return planSecondaryRoads(spatial,options).proposals;
 }
