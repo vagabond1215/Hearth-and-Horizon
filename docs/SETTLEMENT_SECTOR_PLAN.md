@@ -63,3 +63,10 @@ Next L2b: verify exact successor CI; establish independently reviewed stable sec
 L2b1 stable Brasshaven address registry added, derived solely from canonical locality/grid definitions. 91 address references, 75 outdoor/16 interior, all sectorId null until reviewed physical mapping. No generated cell IDs, names, access rights or new persistence. Two tests authored for coverage and POI resolution; successor CI pending. Exact 30c9a75 all six workflows PASS: Check 50199525567, R1 50199525399, R2 50199525498, Mistmere 50199525564, Spatial Preview 50199525305, Pages 50199522891. No open PRs. No local executable checkout or human screenshot review.
 
 Next L2b2: verify exact successor CI; implement explicit occupation evidence on existing POI knowledge with schema/version and save/load tests, using actual observation/interaction callers. Street/sector persistence requires reviewed mapping; do not invent physical sectors or delay independent occupation work. Ecology deferred.
+
+
+## L2b4 directory projection
+
+L2b4 read-only localityDirectoryModel added to live game view model. Nearby is active/current anchored sighted POI only; Area includes remembered sighted POIs in current locality. Labels use learned POI name, explicit occupation evidence, or neutral unidentified point. No canonical IDs, tags, coordinates, actions or unknown counts in directory rows. Existing action labels/rendering unchanged; no new state or movement. Two regression tests authored, successor pending. Exact 6200d5d Check 50205268598, R1 50205268619, Spatial Preview 50205268583, Pages 50205267307 PASS; R2/Mistmere pending at inspection. No local execution.
+
+Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.

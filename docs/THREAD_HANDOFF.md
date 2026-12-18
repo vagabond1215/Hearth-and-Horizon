@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 5cce04d3a79a52c9baffc42f96aedd29176ab16a; Check failed one version assertion.
+2026-12-17: inspected 6200d5db702d9c4feea1fe34a14d28008e126b07; corrected Check PASS.
 
 ## Current assignment — ACTIVE
 
-L2b3 validation correction.
+L2b4 directory projection.
 
 ## Validation
 
-L2b3 maintenance: exact 5cce04d Check 50204743583 failed 1135 pass/1 fail, sole failure tests/pipeline.test.js version manifest expected old localKnowledge/discoveryPersistence system versions. Occupation save/load regression passed. Updated expected versions only, preserving assertion and runtime. R1 50204743597, Spatial Preview 50204743581, Pages 50204742608 PASS; R2/Mistmere pending at inspection. Successor CI pending. No presentation change in this correction.
+L2b4 read-only localityDirectoryModel added to live game view model. Nearby is active/current anchored sighted POI only; Area includes remembered sighted POIs in current locality. Labels use learned POI name, explicit occupation evidence, or neutral unidentified point. No canonical IDs, tags, coordinates, actions or unknown counts in directory rows. Existing action labels/rendering unchanged; no new state or movement. Two regression tests authored, successor pending. Exact 6200d5d Check 50205268598, R1 50205268619, Spatial Preview 50205268583, Pages 50205267307 PASS; R2/Mistmere pending at inspection. No local execution.
 
 ## Completed this pass
 
-Version assertion synchronized.
+Read-only directory model and live view-model integration, two regression tests.
 
 ## Open blockers
 
-Successor CI, directory integration and reviewed sector mapping pending.
+Successor CI, visible DOM controls, reviewed sector mapping pending.
 
 ## Next bounded action
 
-Next: verify exact successor Check, then implement evidence-filtered directory projection separate from actionable discovery labels; preserve current legal actions. Sector mapping and ecology remain deferred.
+Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify exact successor Check, then implement evidence-filtered directory projection separate from actionable discovery labels; preserve current legal actions. Sector mapping and ecology remain deferred.
+Read AGENTS and current authorities. Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.

@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createInitialState} from '../js/text/gameState.js';
+import {setPositionAndDiscover} from '../js/text/systems/atlasEngine.js';
+import {getPoisForPlace} from '../js/text/data/pointsOfInterest.js';
+import {recordPoiExposure,recordPoiInteraction,setCurrentLocalAnchor,learnPoiName} from '../js/text/systems/localKnowledgeEngine.js';
+import {createLocalityDirectoryModel} from '../js/text/ui/localityDirectoryModel.js';
+import {createGameViewModel} from '../js/text/ui/gameViewModel.js';
+import {createUiState} from '../js/text/ui/uiState.js';
+
+test('directory separates current anchor from remembered points and filters identity and occupation',()=>{
+ const state=createInitialState();
+ const place='brasshaven-market-ring';
+ setPositionAndDiscover(state,place,{x:2,y:2});
+ const [a,b]=getPoisForPlace(place).filter(p=>p.type==='vendor');
+ assert.ok(a&&b);
+ recordPoiExposure(state,a,{points:1});
+ recordPoiExposure(state,b,{points:1});
+ setCurrentLocalAnchor(state,{type:'poi',id:a.id,placeId:place});
+ const before=structuredClone(state.localKnowledge);
+ const first=createLocalityDirectoryModel(state);
+ assert.equal(first.nearby.length,1);
+ assert.equal(first.area.length,2);
+ assert.equal(first.nearby[0].label,'Unidentified point of interest');
+ assert.equal(first.nearby[0].occupation,null);
+ assert.ok(!JSON.stringify(first).includes(a.id));
+ assert.deepEqual(state.localKnowledge,before);
+ recordPoiInteraction(state,a,{learnedName:false});
+ assert.ok(createLocalityDirectoryModel(state).nearby[0].occupation);
+ assert.notEqual(createLocalityDirectoryModel(state).nearby[0].label,a.name);
+ learnPoiName(state,a);
+ assert.equal(createLocalityDirectoryModel(state).nearby[0].label,a.name);
+ const view=createGameViewModel(state,createUiState({screen:'game'}));
+ assert.deepEqual(view.localityDirectory,createLocalityDirectoryModel(state));
+});
+test('directory does not expose remembered points from another locality',()=>{
+ const state=createInitialState();
+ const place='brasshaven-market-ring';
+ recordPoiExposure(state,getPoisForPlace(place)[0],{points:1,learnedName:true});
+ setPositionAndDiscover(state,'west-elderwood',{x:4,y:4});
+ assert.deepEqual(createLocalityDirectoryModel(state),{nearby:[],area:[]});
+});

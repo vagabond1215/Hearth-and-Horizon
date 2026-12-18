@@ -1,3 +1,4 @@
+import { createLocalityDirectoryModel } from './localityDirectoryModel.js';
 import { DIRECTION_ARROWS, DIRECTION_ORDER, describeCoordinate } from '../data/coordinates.js';
 import { getCompanionDefinition } from '../data/companions.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
@@ -110,6 +111,7 @@ export function createGameViewModel(state, uiState = {}) {
         map: navigationMode === 'exploration' ? createMinimapModel(state) : null,
         movement: Object.freeze(navigationMode === 'exploration' ? createMovementActions(state) : []),
         contextualActions: Object.freeze(createContextualActions(state, nearby, opportunities, transportDesk)),
+        localityDirectory: createLocalityDirectoryModel(state),
         transportDesk,
         settlementServices,
         spellbook,
