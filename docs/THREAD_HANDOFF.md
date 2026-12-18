@@ -15,9 +15,9 @@ Benchmark:     3
 
 2026-12-17: inspected runtime main 74e9e2d00000e0634893ef4787df1dbbae521cc6; exact push CI retrieved.
 
-## Current assignment — BLOCKED ON FOCUSED CHECK RETEST AND HUMAN REVIEW
+## Current assignment — L4g SETTLEMENT REFINEMENT AND NAVIGATION RESEARCH
 
-L4f screenshot-based map refinement and physical review gate.
+Broad Bench provisional foundation approved; final geometry remains unapproved. L4g refinement authorized. Recast Navigation JS and navcat approved as experimental offline navigation candidates only.
 
 ## Validation
 
@@ -27,13 +27,19 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 Prior pass retrieved browser artifacts and compacted single-address map; this pass inspected exact CI logs and review assets/source paths. No runtime changes.
 
+## L4g evidence and navigation constraints
+
+6db7c3c Check 50227917539 failed at adaptiveScene:149 again; R1, Spatial Preview and Mistmere passed. Source inspection found settlement renderer discarded topology mode despite known cells. f7cbc1b permits grid/topology cells only, never connections; 58cca74 adds dedicated regression coverage. CI not yet confirmed. Brave live game and both knowledge profiles verified with user interaction/screenshots; Broad Bench provisionally approved in cf8ad9b.
+
+References: https://github.com/recastnavigation/recastnavigation and https://github.com/isaac-mason/recast-navigation-js. Evaluate navcat as pure JS alternative. Geometry adapter should emit metric triangles, explicit obstacle/entrance semantics and agent clearance parameters; compare reachability, route validity, repeatability, generation/query time and memory. Export debug SVG. Physical reachability is not movement permission or character knowledge. No dependency installation yet.
+
 ## Open blockers
 
 One Check regression requires focused reproduction; R2 failures retained for separate diagnosis; explicit human physical map approval remains required.
 
 ## Next bounded action
 
-Next: reproduce focused failure with node --test tests/adaptiveScene.test.js tests/settlementAddressMapRendering.test.js; review physical geometry via docs/map-pilots/BRASSHAVEN_REVIEW_CHECKLIST.md (npm run serve, http://127.0.0.1:4173/docs/map-pilots/brasshaven-knowledge-preview.html). Correct evidenced regression before canonical adoption. No canonical sector IDs or Streets runtime until approval. Ecology deferred.
+Next: verify exact CI for 58cca74 and implement reusable road hierarchy, district blocks, footprint scales and infrastructure reservations. After geometry refinement, compare offline Recast JS and navcat against grid/graph baselines; no runtime dependency or canonical sector IDs, Streets or physical movement until approval. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: reproduce focused failure with node --test tests/adaptiveScene.test.js tests/settlementAddressMapRendering.test.js; review physical geometry via docs/map-pilots/BRASSHAVEN_REVIEW_CHECKLIST.md (npm run serve, http://127.0.0.1:4173/docs/map-pilots/brasshaven-knowledge-preview.html). Correct evidenced regression before canonical adoption. No canonical sector IDs or Streets runtime until approval. Ecology deferred.
+Read AGENTS and current authorities. Next: verify exact CI for 58cca74 and implement reusable road hierarchy, district blocks, footprint scales and infrastructure reservations. After geometry refinement, compare offline Recast JS and navcat against grid/graph baselines; no runtime dependency or canonical sector IDs, Streets or physical movement until approval. Ecology deferred.
