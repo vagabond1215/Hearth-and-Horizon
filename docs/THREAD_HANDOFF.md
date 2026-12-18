@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 6200d5db702d9c4feea1fe34a14d28008e126b07; corrected Check PASS.
+2026-12-17: inspected 9e208a6a133c9e7712a98160d379cbf10f7e598a; Check PASS.
 
 ## Current assignment — ACTIVE
 
-L2b4 directory projection.
+L2b5 visible directory controls.
 
 ## Validation
 
-L2b4 read-only localityDirectoryModel added to live game view model. Nearby is active/current anchored sighted POI only; Area includes remembered sighted POIs in current locality. Labels use learned POI name, explicit occupation evidence, or neutral unidentified point. No canonical IDs, tags, coordinates, actions or unknown counts in directory rows. Existing action labels/rendering unchanged; no new state or movement. Two regression tests authored, successor pending. Exact 6200d5d Check 50205268598, R1 50205268619, Spatial Preview 50205268583, Pages 50205267307 PASS; R2/Mistmere pending at inspection. No local execution.
+L2b5 visible read-only directory in calm settlement scene, mutually exclusive Nearby/Area buttons, ephemeral UI scope, focus restoration, escaped labels and empty state. Existing Places/actions retained intentionally until Current Situation restructuring. No time, state or travel dispatch. Renderer regression authored; hosted successor pending. Exact 9e208a6 Check 50205532378, R1 50205532338, Spatial Preview 50205532316, Pages 50205531211 PASS; R2/Mistmere pending at inspection. No local browser or human visual review.
 
 ## Completed this pass
 
-Read-only directory model and live view-model integration, two regression tests.
+Live DOM directory controls, styles and rendering regression.
 
 ## Open blockers
 
-Successor CI, visible DOM controls, reviewed sector mapping pending.
+Successor CI, live browser toggle proof, reviewed sector mapping.
 
 ## Next bounded action
 
-Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.
+Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.
+Read AGENTS and current authorities. Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.

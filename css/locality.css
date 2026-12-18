@@ -64,3 +64,9 @@
 .locality-checkpoint-controls { display: grid; gap: .45rem; margin-top: .65rem; }
 .locality-checkpoint-controls p { margin: 0; }
 .locality-pause-note { margin-top: .55rem; font-size: .8rem; }
+
+.locality-directory { min-width: 0; margin-block: .75rem; }
+.locality-directory-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
+.locality-directory-tab[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
+.locality-directory ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+.locality-directory li { margin-block: .35rem; }

@@ -355,6 +355,13 @@ export function createDomApp({ host }) {
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
 
+        if (['nearby','area'].includes(button.dataset.localityDirectory)) {
+            uiState.localityDirectoryScope = button.dataset.localityDirectory;
+            render();
+            host.querySelector('[data-locality-directory][aria-pressed="true"]')?.focus();
+            return;
+        }
+
         if (button.dataset.localityPause) {
             dispatch('locality.checkpoint.pause', { taskId: button.dataset.localityPause });
             return;

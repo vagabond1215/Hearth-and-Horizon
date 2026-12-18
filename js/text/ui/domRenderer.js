@@ -240,6 +240,14 @@ function renderPrimaryView(model, viewId, uiState = {}) {
     return renderSceneView(model, uiState);
 }
 
+export function renderLocalityDirectory(directory, selected = 'nearby') {
+    const mode = selected === 'area' ? 'area' : 'nearby';
+    const rows = directory?.[mode] ?? [];
+    const controls = ['nearby','area'].map(key => `<button type="button" class="quiet-button locality-directory-tab" data-locality-directory="${key}" aria-pressed="${mode===key}">${key==='nearby'?'Nearby':'Area'}</button>`).join('');
+    const content = rows.length ? rows.map(row => `<li><strong>${escapeHtml(row.label)}</strong>${row.present?' <small>Here now</small>':''}</li>`).join('') : '<li class="empty-note">No known points in this view.</li>';
+    return `<section class="locality-directory" aria-label="Local directory"><h2>Directory</h2><div class="locality-directory-tabs" role="group" aria-label="Directory scope">${controls}</div><ul aria-label="${mode==='nearby'?'Nearby':'Area'} known points">${content}</ul></section>`;
+}
+
 function renderSceneView(model, uiState = {}) {
     const scene = model.scene;
     const presentation = scene.presentation ?? {};
@@ -277,7 +285,7 @@ function renderSceneView(model, uiState = {}) {
             <div class="area-log-column"><div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
             <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
             ${renderActivityFeed(scene.recent, true)}</div>
-            <div class="area-command-column"><h2>Actions</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${mode !== 'combat' ? nearby : ''}</div>
+            <div class="area-command-column"><h2>Actions</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${calm && local?.mode === 'locality' ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : ''}${mode !== 'combat' ? nearby : ''}</div>
         </section>`;
 }
 

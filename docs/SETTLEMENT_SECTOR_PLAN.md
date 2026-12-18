@@ -70,3 +70,10 @@ Next L2b2: verify exact successor CI; implement explicit occupation evidence on 
 L2b4 read-only localityDirectoryModel added to live game view model. Nearby is active/current anchored sighted POI only; Area includes remembered sighted POIs in current locality. Labels use learned POI name, explicit occupation evidence, or neutral unidentified point. No canonical IDs, tags, coordinates, actions or unknown counts in directory rows. Existing action labels/rendering unchanged; no new state or movement. Two regression tests authored, successor pending. Exact 6200d5d Check 50205268598, R1 50205268619, Spatial Preview 50205268583, Pages 50205267307 PASS; R2/Mistmere pending at inspection. No local execution.
 
 Next: verify successor CI, then wire mutually exclusive Nearby/Area controls into live DOM using read-only directory rows; retain existing actionable discovery separately until Current Situation restructuring. Streets waits for reviewed mapping. Ecology deferred.
+
+
+## L2b5 visible directory controls
+
+L2b5 visible read-only directory in calm settlement scene, mutually exclusive Nearby/Area buttons, ephemeral UI scope, focus restoration, escaped labels and empty state. Existing Places/actions retained intentionally until Current Situation restructuring. No time, state or travel dispatch. Renderer regression authored; hosted successor pending. Exact 9e208a6 Check 50205532378, R1 50205532338, Spatial Preview 50205532316, Pages 50205531211 PASS; R2/Mistmere pending at inspection. No local browser or human visual review.
+
+Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
