@@ -146,7 +146,7 @@ test('Area minimap shows only known addresses, with route detail retained in Wor
     const html = renderGameScreen({ ...view, information: { ...view.information, local } }, ui);
     const map = html.match(/<aside class="area-minimap settlement-address-map".*?<\/aside>/s)?.[0];
     assert.ok(map);
-    assert.equal(count(map, /class="map-cell/g), view.localityMap.cells.length);
+    assert.equal(count(map, /class="map-cell(?:\s[^"]*)?"/g), view.localityMap.cells.length);
     assert.equal(count(map, /map-current/g), 1);
     assert.doesNotMatch(map, /Familiar crossing fixture|Remembered crossing fixture|data-intent=|<line|<button/);
     assert.match(map, /schematic, not roads/);
