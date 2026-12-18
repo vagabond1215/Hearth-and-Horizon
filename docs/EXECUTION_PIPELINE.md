@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-**ACTIVE: Geography-first UI / map / road update (L2b5 visible directories)**. L2b5 visible read-only directory in calm settlement scene, mutually exclusive Nearby/Area buttons, ephemeral UI scope, focus restoration, escaped labels and empty state. Existing Places/actions retained intentionally until Current Situation restructuring. No time, state or travel dispatch. Renderer regression authored; hosted successor pending. Exact 9e208a6 Check 50205532378, R1 50205532338, Spatial Preview 50205532316, Pages 50205531211 PASS; R2/Mistmere pending at inspection. No local browser or human visual review. Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
+**ACTIVE: Geography-first UI / map / road update (L2b6 live directory browser proof)**. L2b6 R1 adaptive scene browser checkpoint now exercises actual directory scope switching at desktop and 390px viewport, exclusive selection/list, focus, unchanged displayed time and contextual actions, directory overflow and three screenshots. No gameplay or runtime changes. Exact ebf3cbf six workflows pending at inspection (Check 50206035654, R1 50206035716, R2 50206035645, Mistmere 50206035918, Spatial 50206035638, Pages 50206033576). Successor validation pending; no local browser execution. Next: inspect exact successor Check/R1 evidence, correct any failures, then implement Current Situation and horizontal contextual responses while preserving existing legal action dispatch. Streets awaits reviewed mapping. Ecology deferred.
 
 ### Historical/deferred sequences
 

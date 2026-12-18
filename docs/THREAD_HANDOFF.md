@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 9e208a6a133c9e7712a98160d379cbf10f7e598a; Check PASS.
+2026-12-17: inspected ebf3cbfc746035ad7a272c8a4f6b6c52ae85cc39; workflows pending.
 
 ## Current assignment — ACTIVE
 
-L2b5 visible directory controls.
+L2b6 live browser directory proof.
 
 ## Validation
 
-L2b5 visible read-only directory in calm settlement scene, mutually exclusive Nearby/Area buttons, ephemeral UI scope, focus restoration, escaped labels and empty state. Existing Places/actions retained intentionally until Current Situation restructuring. No time, state or travel dispatch. Renderer regression authored; hosted successor pending. Exact 9e208a6 Check 50205532378, R1 50205532338, Spatial Preview 50205532316, Pages 50205531211 PASS; R2/Mistmere pending at inspection. No local browser or human visual review.
+L2b6 R1 adaptive scene browser checkpoint now exercises actual directory scope switching at desktop and 390px viewport, exclusive selection/list, focus, unchanged displayed time and contextual actions, directory overflow and three screenshots. No gameplay or runtime changes. Exact ebf3cbf six workflows pending at inspection (Check 50206035654, R1 50206035716, R2 50206035645, Mistmere 50206035918, Spatial 50206035638, Pages 50206033576). Successor validation pending; no local browser execution.
 
 ## Completed this pass
 
-Live DOM directory controls, styles and rendering regression.
+R1 browser assertions and screenshots for live directory controls.
 
 ## Open blockers
 
-Successor CI, live browser toggle proof, reviewed sector mapping.
+Exact successor CI and human visual review; reviewed sector mapping.
 
 ## Next bounded action
 
-Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
+Next: inspect exact successor Check/R1 evidence, correct any failures, then implement Current Situation and horizontal contextual responses while preserving existing legal action dispatch. Streets awaits reviewed mapping. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
+Read AGENTS and current authorities. Next: inspect exact successor Check/R1 evidence, correct any failures, then implement Current Situation and horizontal contextual responses while preserving existing legal action dispatch. Streets awaits reviewed mapping. Ecology deferred.
