@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 547b4891d9125ee7e6c70078129fdbdef43f9f35; L2a successor pending.
+2026-12-17: inspected 30c9a7559782340b15941b3bf3bbaf2a7bb71ef4; all six workflows PASS.
 
 ## Current assignment — ACTIVE
 
-L2a canonical address projection.
+L2b1 stable address registry.
 
 ## Validation
 
-L2a canonical address projection implemented in spatialKnowledgeProjection.js and consumed by live grid minimapModel.js. Uses existing atlas visits and actual current position; filters invalid numeric addresses; does not expose internal address keys in minimap presentation. No new persistent owner or schema change. Topology/level behavior unchanged. Two regression tests authored; hosted successor pending. Stable address references are not sector IDs: sector registry, street and occupation knowledge remain future work requiring reviewed mapping. Prior 547b489 Check, Spatial Preview Browser (desktop/mobile), R1, Mistmere and Pages PASS; R2 pending at inspection. Screenshot human review unavailable.
+L2b1 stable Brasshaven address registry added, derived solely from canonical locality/grid definitions. 91 address references, 75 outdoor/16 interior, all sectorId null until reviewed physical mapping. No generated cell IDs, names, access rights or new persistence. Two tests authored for coverage and POI resolution; successor CI pending. Exact 30c9a75 all six workflows PASS: Check 50199525567, R1 50199525399, R2 50199525498, Mistmere 50199525564, Spatial Preview 50199525305, Pages 50199522891. No open PRs. No local executable checkout or human screenshot review.
 
 ## Completed this pass
 
-Live grid minimap consumes read-only canonical address projection; two regression tests.
+Canonical address registry and two regression tests.
 
 ## Open blockers
 
-Exact successor CI, human map review, stable sector registry and independent street/occupation facts pending. No local checkout.
+Successor CI, reviewed sector mapping and occupation/street persistence pending.
 
 ## Next bounded action
 
-Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.
+Next L2b2: verify exact successor CI; implement explicit occupation evidence on existing POI knowledge with schema/version and save/load tests, using actual observation/interaction callers. Street/sector persistence requires reviewed mapping; do not invent physical sectors or delay independent occupation work. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.
+Read AGENTS and current authorities. Next L2b2: verify exact successor CI; implement explicit occupation evidence on existing POI knowledge with schema/version and save/load tests, using actual observation/interaction callers. Street/sector persistence requires reviewed mapping; do not invent physical sectors or delay independent occupation work. Ecology deferred.
