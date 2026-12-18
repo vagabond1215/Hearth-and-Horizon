@@ -4,7 +4,7 @@
 
 ## Exact evidence
 
-[Check 49365145363](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145363), job151922656885: log confirms 985/985, zero fail; repository audit, census, benchmark and sample passed. [R1 49365145249](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145249) passed. [R2 49365145098](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49365145098), job151922909546: scripted journey, DEV1 assisted manufacturing, unassisted T2a trade, T2d copper/recycling and natural T2e wire passed; retained natural Thornwall Barkboar failure only. Wire sale log shows 3 -> 19 Coin. No evidence of new monetary regression. No local execution claimed, no E4.
+[Check 49365145363](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49365145363), job151922656885: log confirms 985/985, zero fail; repository audit, census, benchmark and sample passed. [R1 49365145249](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49365145249) passed. [R2 49365145098](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49365145098), job151922909546: scripted journey, DEV1 assisted manufacturing, unassisted T2a trade, T2d copper/recycling and natural T2e wire passed; retained natural Thornwall Barkboar failure only. Wire sale log shows 3 -> 19 Coin. No evidence of new monetary regression. No local execution claimed, no E4.
 
 ## Current money paths
 

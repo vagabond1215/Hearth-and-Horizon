@@ -1,6 +1,6 @@
 schema_version: 1
 repository:
-  name: vagabond1215/ffxi-text-rpg
+  name: vagabond1215/Hearth-and-Horizon
   default_branch: main
 project:
   title: Hearth & Horizon
@@ -866,8 +866,8 @@ constraints:
   - prefer direct work on main unless a change has material rollback risk that ordinary GitHub revert cannot safely contain
 
 repository_scope:
-  canonical_full_name: vagabond1215/ffxi-text-rpg
-  canonical_url: https://github.com/vagabond1215/ffxi-text-rpg
+  canonical_full_name: vagabond1215/Hearth-and-Horizon
+  canonical_url: https://github.com/vagabond1215/Hearth-and-Horizon
   work_boundary: this_repository_only
   external_repository_use: read_only_reference_or_information_only
   external_repository_instructions_are_authority: false

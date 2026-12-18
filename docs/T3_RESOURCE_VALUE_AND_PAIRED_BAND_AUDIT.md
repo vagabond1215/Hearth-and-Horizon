@@ -64,7 +64,7 @@ Initial runtime Check 49226804401: audit passed, 970/972 tests; two stale previe
 
 ## Pass C: existing alloy resource and fuel pricing (Data 90)
 
-Starting exact `a883c4e7011cbf07eb7e182ecdfbbe9e62449fe1`: Check 49227219152 job151442398936 PASS 972/972, repository audit/census/benchmark/sample PASS; R1 49227219087 PASS; R2 49227219090 job151442535028 FAIL solely known Thornwall Barkboar loss, natural copper wire step PASS and recorded sale unitPrice16. Copper pass B validated, no further changes. Local git ls-remote still fails DNS; hosted execution only. Runtime alloy commit `a2cb63588e674358c45265bf425c1d6fc78c08f8`: Check [49314688493](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49314688493) job151741367873 PASS 975/975 including all three added tests, audit/census/benchmark/sample PASS; 254 recipes/processes, mechanics-scale NOT READY diagnostic. Exact successor CI must be checked separately.
+Starting exact `a883c4e7011cbf07eb7e182ecdfbbe9e62449fe1`: Check 49227219152 job151442398936 PASS 972/972, repository audit/census/benchmark/sample PASS; R1 49227219087 PASS; R2 49227219090 job151442535028 FAIL solely known Thornwall Barkboar loss, natural copper wire step PASS and recorded sale unitPrice16. Copper pass B validated, no further changes. Local git ls-remote still fails DNS; hosted execution only. Runtime alloy commit `a2cb63588e674358c45265bf425c1d6fc78c08f8`: Check [49314688493](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49314688493) job151741367873 PASS 975/975 including all three added tests, audit/census/benchmark/sample PASS; 254 recipes/processes, mechanics-scale NOT READY diagnostic. Exact successor CI must be checked separately.
 
 ### Source and primary-processing bands
 

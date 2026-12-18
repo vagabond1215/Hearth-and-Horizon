@@ -1,6 +1,6 @@
 # Hearth & Horizon | Temporary bestiary expansion specification
 
-**Status:** Active implementation queue; authored entries below are runtime catalog records, remaining entries are proposals. **Repository:** `vagabond1215/ffxi-text-rpg`. **Baseline:** `df578a1c327a102a33595da6c058ba7ed88d7790` (Miregel checkpoint). **Date:** 2026-12-16. This packet contains 16 new species plus two previously proposed, unimplemented species. Bramble and Miregel are existing authored chains and are not counted as new entries. All levels, attributes, values, probabilities and recipe quantities below are provisional authoring parameters, not balance results.
+**Status:** Active implementation queue; authored entries below are runtime catalog records, remaining entries are proposals. **Repository:** `vagabond1215/Hearth-and-Horizon`. **Baseline:** `df578a1c327a102a33595da6c058ba7ed88d7790` (Miregel checkpoint). **Date:** 2026-12-16. This packet contains 16 new species plus two previously proposed, unimplemented species. Bramble and Miregel are existing authored chains and are not counted as new entries. All levels, attributes, values, probabilities and recipe quantities below are provisional authoring parameters, not balance results.
 
 ## 1. Scope and implementation conventions
 

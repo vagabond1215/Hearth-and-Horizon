@@ -1,6 +1,6 @@
 # Thread Handoff
 
-> Repository: `vagabond1215/ffxi-text-rpg` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
+> Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
 ## Checkpoint
 

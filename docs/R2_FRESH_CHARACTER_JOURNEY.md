@@ -1,6 +1,6 @@
 # R2 — Fresh-character journey and blocker ledger
 
-**Scope:** 0.1 Integrated Gameplay Prototype. Assess the actual first Brasshaven/Redstone route, not a feature-count milestone. No gameplay repair, schema change, content expansion or product promotion in R2. R1 is complete at exact runtime SHA `8c831b9bae03b3651d21702a9c33f51dcab873fd`; 937/937 engineering tests, all nine browser checks, Pages, no browser diagnostics, zero horizontal overflow at measured widths. [R1 report and screenshots](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49029706551/artifacts/16640865241).
+**Scope:** 0.1 Integrated Gameplay Prototype. Assess the actual first Brasshaven/Redstone route, not a feature-count milestone. No gameplay repair, schema change, content expansion or product promotion in R2. R1 is complete at exact runtime SHA `8c831b9bae03b3651d21702a9c33f51dcab873fd`; 937/937 engineering tests, all nine browser checks, Pages, no browser diagnostics, zero horizontal overflow at measured widths. [R1 report and screenshots](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49029706551/artifacts/16640865241).
 
 ## R2 detailed work
 

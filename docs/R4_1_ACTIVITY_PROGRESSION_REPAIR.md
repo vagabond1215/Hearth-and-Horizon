@@ -1,7 +1,7 @@
 # R2 / R4.1 — Observed timed activity progression repair
 
 ## Evidence before repair
-R2 base `c0ba7fd681ae186e20d7d2c1397625c67f300969`: Check 49034624729, R1 49034624671, Pages 49034624007 PASS. R2 49034624741 FAIL (field preparation); [artifact](https://github.com/vagabond1215/ffxi-text-rpg/actions/runs/49034624741/artifacts/16642985612). Only Journal clicked: harness treated unrelated Field Satchel preparation card as guide-met evidence. Test flaw, not failed starter kit.
+R2 base `c0ba7fd681ae186e20d7d2c1397625c67f300969`: Check 49034624729, R1 49034624671, Pages 49034624007 PASS. R2 49034624741 FAIL (field preparation); [artifact](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/49034624741/artifacts/16642985612). Only Journal clicked: harness treated unrelated Field Satchel preparation card as guide-met evidence. Test flaw, not failed starter kit.
 
 Partial guided human play on deployed page (Thornwall, Human Vanguard, Day 1 08:00; read-only browser extension inspected rendered UI, not storage or engine state). Discovery, approach, greeting, knife collection/equip, vest equip, Sweetroot for Southgate acceptance observed. Not an independent/uncoached E4 acceptance run. West Elderwood travel initiated: 30m remaining, only Stop Travel, time unchanged. Player command /wait 1800 arrived at 08:30. Forage Sweetroot Patch started with 90s duration, no finish action; Journal marked commitment blocked by its own work and recommended combat. /wait 90 reached 08:31:30, 0s remaining, activity still active, no material requirement satisfied. Guided play stopped. Do not assume the browser state is saved.
 

@@ -11,7 +11,7 @@ Data:          101
 Benchmark:     3
 ```
 
-Historical engineering checkpoint: `0.9.500.2` (Data 82), preserved at [ef12c769](https://github.com/vagabond1215/ffxi-text-rpg/tree/ef12c76903aab4837d36f44d50aa2270712b88e4). Earlier phase labels refer to engineering packets, not achieved product maturity.
+Historical engineering checkpoint: `0.9.500.2` (Data 82), preserved at [ef12c769](https://github.com/vagabond1215/Hearth-and-Horizon/tree/ef12c76903aab4837d36f44d50aa2270712b88e4). Earlier phase labels refer to engineering packets, not achieved product maturity.
 
 ## Product promise and milestone law
 
@@ -129,4 +129,4 @@ Publish only approved build with clear scope, support policy, compatibility, kno
 
 ## Deferred engineering queue and priority rules
 
-Crownfields Q2 (allocation and consequence), Waymeet inner marches, Coppergrass extensions, Drowned Vaults, richer locality dialogue/events, additional companions/abilities, combat LOS/flee/reactions/resonance, quality/durability/repair, husbandry, worker automation, romance and other depth remain preserved in [the historical pipeline](https://github.com/vagabond1215/ffxi-text-rpg/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/EXECUTION_PIPELINE.md). They are **not** current assignments. Bring a candidate forward only when an accepted phase explicitly needs it and evidence justifies the cost. Content census is diagnostic; historical mechanics/alpha targets are not promotion thresholds. No engine rewrite, schema bump, mass content pass or asset removal just for rebaseline.
+Crownfields Q2 (allocation and consequence), Waymeet inner marches, Coppergrass extensions, Drowned Vaults, richer locality dialogue/events, additional companions/abilities, combat LOS/flee/reactions/resonance, quality/durability/repair, husbandry, worker automation, romance and other depth remain preserved in [the historical pipeline](https://github.com/vagabond1215/Hearth-and-Horizon/blob/ef12c76903aab4837d36f44d50aa2270712b88e4/docs/EXECUTION_PIPELINE.md). They are **not** current assignments. Bring a candidate forward only when an accepted phase explicitly needs it and evidence justifies the cost. Content census is diagnostic; historical mechanics/alpha targets are not promotion thresholds. No engine rewrite, schema bump, mass content pass or asset removal just for rebaseline.
