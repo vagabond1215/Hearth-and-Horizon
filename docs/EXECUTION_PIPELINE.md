@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-**ACTIVE: Geography-first UI / map / road update (L4f physical review gate)**. L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spatial artifact 17190954565 (run 50217506387 PASS). Inspected desktop adaptive scene and mobile directory screenshots, spatial acquainted desktop screenshot. R1 report zero horizontal overflow desktop1440/mobile390 and no diagnostics. Fresh map single marker consumes 190px; reduced single-address map max-height to 88px via projected count, no knowledge changes. 3b18137 successor Check 50217750717 and R1 50217750753 pending at inspection. Human review still required before physical geometry adoption. Next: verify exact successor workflows, then human review of Brasshaven physical geometry using review checklist. No canonical sector IDs or Streets runtime until approval. Ecology deferred.
+**ACTIVE: L4g external research and settlement refinement.** Broad Bench provisional approval; minimap correction verified on f25d4e8 (all five retrieved workflows PASS). [External repository audit plan](EXTERNAL_REPOSITORY_AUDIT_PLAN.md) establishes security, candidate register, extraction and consolidation queue. L4g.1c infrastructure complete; next bounded L4g.1d static audit of Symbios Tensor and Procedural City Terrain. No external execution/dependency installation, physical navigation adoption, ecology or maturity promotion. See handoff for exact evidence.
 
 ### Historical/deferred sequences
 
