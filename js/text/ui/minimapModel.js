@@ -7,6 +7,7 @@ import {
     parseCoordinate,
 } from '../data/coordinates.js';
 import { getPlace } from '../data/places.js';
+import { projectKnownGridAddresses } from '../systems/spatialKnowledgeProjection.js';
 
 const DIRECTION_VECTORS = Object.freeze({
     northwest: Object.freeze({ x: -1, y: -1 }),
@@ -58,14 +59,8 @@ function createTopologyModel(state, place, currentKey, visitedKeys) {
 }
 
 function createGridModel(state, place, currentKey, visitedKeys) {
-    const cells = [...visitedKeys]
-        .map((key) => {
-            const parsed = parseCoordinate(key);
-            return parsed?.kind === 'numeric'
-                ? { x: parsed.x, y: parsed.y, current: key === currentKey }
-                : null;
-        })
-        .filter(Boolean);
+    const cells = projectKnownGridAddresses(state, place.id)
+        .map(({ x, y, current }) => ({ x, y, current }));
     const visible = fitVisibleGeometry(cells, []);
 
     return Object.freeze({

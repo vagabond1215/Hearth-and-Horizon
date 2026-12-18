@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 018760dd35854cbe15cb217b6697b0464e284423; all five workflows PASS. G5c4d browser harness successor pending.
+2026-12-17: inspected 547b4891d9125ee7e6c70078129fdbdef43f9f35; L2a successor pending.
 
 ## Current assignment — ACTIVE
 
-G5c4d preview verification.
+L2a canonical address projection.
 
 ## Validation
 
-G5c4d: exact 018760d Check 50188113861 job154778092950 PASS 1131/1131; R1 50188113868, R2 50188113891, Mistmere 50188114028, Pages 50188112432 PASS. Inspection found local server .mjs MIME missing; corrected. Preview now reserves map aspect ratio and displays initialization errors. Added independent Spatial Preview Browser workflow with desktop 1280x900 and mobile 390x844 Chromium checks: actual HTTP module MIME, arrival/acquainted rendering, marker counts, directory exclusivity, identity withholding, inspection, storage isolation, horizontal overflow, profile reset, page errors; screenshot/report artifact. Authored but not executed locally; successor hosted evidence pending. Geometry adoption boundary: retain existing canonical grid addresses and directional links as sole movement authority; provisional sector IDs, parcel positions, street indices and geometry remain development-only until human map review and explicit stable mapping. No new persistent fields, legal edges or ecology.
+L2a canonical address projection implemented in spatialKnowledgeProjection.js and consumed by live grid minimapModel.js. Uses existing atlas visits and actual current position; filters invalid numeric addresses; does not expose internal address keys in minimap presentation. No new persistent owner or schema change. Topology/level behavior unchanged. Two regression tests authored; hosted successor pending. Stable address references are not sector IDs: sector registry, street and occupation knowledge remain future work requiring reviewed mapping. Prior 547b489 Check, Spatial Preview Browser (desktop/mobile), R1, Mistmere and Pages PASS; R2 pending at inspection. Screenshot human review unavailable.
 
 ## Completed this pass
 
-MIME correction, preview error display, responsive map sizing, isolated browser workflow and adoption boundary.
+Live grid minimap consumes read-only canonical address projection; two regression tests.
 
 ## Open blockers
 
-Hosted browser execution and screenshot review pending; no local executable checkout. Vehicle access, geometry, tenancy, bridge and shore remain unapproved.
+Exact successor CI, human map review, stable sector registry and independent street/occupation facts pending. No local checkout.
 
 ## Next bounded action
 
-Next bounded action: inspect exact successor Spatial Preview Browser and Check results, fix actual failures, review screenshot evidence if accessible; if green, prepare L2 knowledge contract using canonical addresses and stable independently reviewed sector identifiers, without adopting provisional parcel geometry. Human map review remains required before geometry adoption.
+Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next bounded action: inspect exact successor Spatial Preview Browser and Check results, fix actual failures, review screenshot evidence if accessible; if green, prepare L2 knowledge contract using canonical addresses and stable independently reviewed sector identifiers, without adopting provisional parcel geometry. Human map review remains required before geometry adoption.
+Read AGENTS and current authorities. Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.

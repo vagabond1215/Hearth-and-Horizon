@@ -812,3 +812,10 @@ Roll only once on the newly credited day, using a separate deterministic memory-
 - UI exposes unknown (absent), encountered (visible/dim, retrace), and learned route (normal/direct) rather than numerical X/Y, counters, or “remembered” badges. A currently reached entrance can be used normally before mastery. NPC identity and hidden adjacency remain separately gated.
 
 Acceptance: show examples of low Y/high X and high Y/low X; verify discovery and learning RNG channels are independent, no mastery below M, mastery possible at M and at variable subsequent days, monotonic accelerating eligible X, hard-cap behavior if retained, no second roll/credit per target per day (including save/reopen), successful alternate discovery after failed retrace with no intended-target credit, no remote discovery or illegal entry, preservation of existing familiar knowledge, and ordinary-browser pacing. Do not claim runtime implementation or phase advancement on this design alone.
+
+
+## L2a canonical address knowledge projection
+
+L2a canonical address projection implemented in spatialKnowledgeProjection.js and consumed by live grid minimapModel.js. Uses existing atlas visits and actual current position; filters invalid numeric addresses; does not expose internal address keys in minimap presentation. No new persistent owner or schema change. Topology/level behavior unchanged. Two regression tests authored; hosted successor pending. Stable address references are not sector IDs: sector registry, street and occupation knowledge remain future work requiring reviewed mapping. Prior 547b489 Check, Spatial Preview Browser (desktop/mobile), R1, Mistmere and Pages PASS; R2 pending at inspection. Screenshot human review unavailable.
+
+Next L2b: verify exact successor CI; establish independently reviewed stable sector/address registry and explicit street/occupation evidence contract within existing localKnowledge, with deliberate versioning and save/load tests before live sector navigation. No generated geometry adoption or ecology expansion.
