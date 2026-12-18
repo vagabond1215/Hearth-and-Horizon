@@ -25,6 +25,9 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
+L4g.1d: pinned Symbios Tensor source excerpts and Procedural City Terrain README/manifest inspected; report docs/research/repository-audits/L4G_1D_SETTLEMENT_GENERATION.md. Original constrained graph plus optional directional field recommended; no dependency clearance. EXT-17 source search empty and root license lookup 404; conceptual only. Exact inspected main 1f10eb9: R1 50232321989 and Spatial 50232321963 PASS; Check 50232321935, R2 50232321933, Mistmere 50232321945 in progress. No execution or runtime changes.
+
+
 L4g.1c: external research security protocol, 19-candidate register, audit/extraction template, consolidation contracts and bounded implementation queue committed in EXTERNAL_REPOSITORY_AUDIT_PLAN.md (43db8fa). Existing historical reference ledger preserved. Execution pipeline updated. No external code executed or installed, no runtime changes.
 
 ## L4g evidence and navigation constraints
@@ -39,7 +42,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.1d read-only pinned source audit of Symbios Tensor and Procedural City Terrain, following EXTERNAL_REPOSITORY_AUDIT_PLAN.md. Compare native constrained graph with tensor-inspired street generation; record source paths, licensing/security unknowns and extraction decisions. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.1e pinned read-only Terrain3D and Mapgen4 audit; extract terrain tiles, fields, mesh and drainage contracts, record security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +54,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.1d read-only pinned source audit of Symbios Tensor and Procedural City Terrain, following EXTERNAL_REPOSITORY_AUDIT_PLAN.md. Compare native constrained graph with tensor-inspired street generation; record source paths, licensing/security unknowns and extraction decisions. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.1e pinned read-only Terrain3D and Mapgen4 audit; extract terrain tiles, fields, mesh and drainage contracts, record security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
