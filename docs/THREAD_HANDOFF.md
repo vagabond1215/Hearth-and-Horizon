@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.1e targeted static audit: docs/research/repository-audits/L4G_1E_TERRAIN_DRAINAGE.md. Terrain3D MIT and Mapgen4 Apache 2.0 root licenses verified; stable metric fields, mesh adapter and separate drainage proposal recorded. No dependency clearance or execution. Prior L4g.1d report retained in Git. Execution pipeline refreshed. Inspected main 5cad5f969188becd49e2fcdad3cef5e3c6deac3f: Check 50232554269, Spatial 50232554297, R2 50232554280, R1 50232554273, Mistmere 50232554257 all PASS. No open PRs returned. Earlier 1f10eb9 Check passed, R2/Mistmere cancelled, superseded by 5cad5f9 evidence.
+L4g.1f targeted static audit: docs/research/repository-audits/L4G_1F_PHYSICAL_NAVIGATION.md. Pinned Recast zlib, JS wrapper MIT and navcat MIT root licenses verified; backend-neutral clearance, endpoint validation, complete-path normalization, explicit transitions and lifecycle proposed. No dependency clearance, execution or runtime changes. Inspected main 57b093c975c431febbf4955510a7893bb845c6b4: Check 50234926347 PASS; Mistmere 50234926330 and R2 50234926290 in progress; Spatial 50234926326 and R1 50234926342 pending at retrieval. Prior 5cad5f9 all five PASS (Check 50232554269, Spatial 50232554297, R2 50232554280, R1 50232554273, Mistmere 50232554257). No open PRs returned. Pipeline advanced.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.1f pinned read-only Recast core, Recast Navigation JS and navcat audit; compare backend-neutral mesh, clearance, explicit transitions, lifecycle and security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.1g pinned read-only Earcut and polygon clipping audit; compare concavity, holes, area conservation, invalid rings and native geometry baseline. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.1f pinned read-only Recast core, Recast Navigation JS and navcat audit; compare backend-neutral mesh, clearance, explicit transitions, lifecycle and security/license unknowns. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.1g pinned read-only Earcut and polygon clipping audit; compare concavity, holes, area conservation, invalid rings and native geometry baseline. No external execution or installation. Physical navigation provisional; ecology deferred.
