@@ -53,7 +53,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             </section>
 
             <aside class="status-column" aria-label="Character status">
-                ${sceneActive && ['settlement', 'venue', 'activity'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderAreaMinimap(model.information.local, model.scene.title) : ''}
+                ${sceneActive && ['settlement', 'venue'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderSettlementAddressMap(model.localityMap, model.scene.title, model.localityDirectory) : ''}
                 ${centralMap ? `<section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>` : ''}
                 ${renderCharacterStatus(model.character, uiState)}
                 ${sceneActive ? '' : renderActivityStatus(model.activity)}
@@ -293,20 +293,21 @@ function renderSceneView(model, uiState = {}) {
         </section>`;
 }
 
-// Compact schematic: only directly navigable or physically reached entries.
-// Remembered identities without a reliable route remain in World, not on this map.
-function renderAreaMinimap(local, title) {
-    const entries = [...local.destinations, ...local.points]
-        .filter(entry => ['familiar', 'sighted'].includes(entry.navigationState))
-        .slice(0, 8);
-    const markers = entries.map((entry, index) => {
-        const angle = index * Math.PI * 2 / entries.length - Math.PI / 2;
-        const x = (80 + 54 * Math.cos(angle)).toFixed(2);
-        const y = (80 + 54 * Math.sin(angle)).toFixed(2);
-        const uncertain = entry.navigationState === 'sighted';
-        return `<g><title>${escapeHtml(entry.name)} · ${uncertain ? 'Currently reached' : 'Familiar route'}</title><line x1="80" y1="80" x2="${x}" y2="${y}" stroke="currentColor" opacity=".55" ${uncertain ? 'stroke-dasharray="3 3"' : ''}/><rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="2" fill="currentColor" opacity="${uncertain ? '.55' : '.85'}"/></g>`;
+// Settlement addresses are remembered locations, not a physical road survey.
+export function renderSettlementAddressMap(map, title, directory) {
+    const here = directory?.nearby?.find(row => row.present);
+    const location = here?.label ?? 'Local streets';
+    const cells = map?.mode === 'grid' ? map.cells ?? [] : [];
+    const width = Math.max(1, map?.width ?? 1);
+    const height = Math.max(1, map?.height ?? 1);
+    const markers = cells.map(cell => {
+        const x = 10 + (cell.x + .5) * 20;
+        const y = 10 + (cell.y + .5) * 20;
+        return cell.current
+            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="5"><title>You are here</title></circle>`
+            : `<rect class="map-cell" x="${x-4}" y="${y-4}" width="8" height="8"><title>Remembered location</title></rect>`;
     }).join('');
-    return `<aside class="area-minimap" aria-label="Local minimap"><svg viewBox="0 0 160 160" role="img" aria-label="Schematic of known nearby routes"><title>Local surroundings of ${escapeHtml(title)}</title><circle cx="80" cy="80" r="64" fill="none" stroke="currentColor" opacity=".15"/>${markers}<circle cx="80" cy="80" r="7" class="map-cell map-current"><title>You are here</title></circle></svg></aside>`;
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap"><div class="immediate-location"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(location)}</small></div>${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}<small>Known locations only · schematic, not roads</small></aside>`;
 }
 
 function renderSceneCombat(combat) {

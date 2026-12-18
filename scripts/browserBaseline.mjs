@@ -207,6 +207,11 @@ try {
             assert.equal(await situation.locator('.context-bar').evaluate(el => getComputedStyle(el).flexDirection), 'row');
             assert.equal(await situation.evaluate(el => Boolean(el.querySelector('.context-bar').compareDocumentPosition(el.querySelector('.scene-focal')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
             assert.equal(await page.locator('.minimap').count(), 0);
+            const addressMap = page.locator('.settlement-address-map');
+            await visible(addressMap);
+            assert.equal(await addressMap.locator('.map-current').count(),1);
+            assert.equal(await addressMap.locator('line, button').count(),0);
+            await visible(addressMap.locator('.immediate-location'));
             const directory = scene.getByRole('region', { name: 'Local directory' });
             await visible(directory);
             const nearbyTab = directory.getByRole('button', { name: 'Nearby', exact: true });

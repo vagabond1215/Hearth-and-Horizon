@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {renderSettlementAddressMap} from '../js/text/ui/domRenderer.js';
+test('settlement address schematic shows only projected cells and known current label',()=>{
+ const map={mode:'grid',width:2,height:1,cells:[{x:0,y:0,current:true},{x:1,y:0,current:false}],connections:[{from:{x:0,y:0},to:{x:1,y:0}}]};
+ const html=renderSettlementAddressMap(map,'Market <Ring>',{nearby:[{label:'Unknown <merchant>',present:true}]});
+ assert.match(html,/Market &lt;Ring&gt;/);
+ assert.match(html,/Unknown &lt;merchant&gt;/);
+ assert.equal((html.match(/class="map-cell/g)||[]).length,2);
+ assert.equal((html.match(/map-current/g)||[]).length,1);
+ assert.ok(!html.includes('<line'));
+ assert.ok(!html.includes('<button'));
+ assert.match(renderSettlementAddressMap(null,'Market',{}),/No local address map available/);
+});

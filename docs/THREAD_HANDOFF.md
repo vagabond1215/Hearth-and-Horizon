@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 3c3651b21aeffe5356ddd0e90754c25c52204130; R2 failed stale activity selector.
+2026-12-17: inspected 5f10300a349f04553f628a7cfc074631f7eabf6d; Check/R1 PASS, R2 pending.
 
 ## Current assignment — ACTIVE
 
-L4c journey selector correction.
+L4d immediate location and address schematic.
 
 ## Validation
 
-L4c exact 3c3651b Check 50206760740, R1 50206760808, Spatial 50206760806, Mistmere 50206760763, Pages 50206759802 PASS. R2 50206760738 job 154841187197 FAIL repeated Scene lacks expected focal element: activity. Inspected shared browserJourney assertScene: activity selector still scoped to area-command-column after L4a moved activity panel to current-situation. Corrected selector only; retained focal presence, single activity panel, no inactive movement and ordinary journey assertions. No runtime changes. Successor CI pending; no local execution.
+L4d replaces radial settlement schematic with read-only visited-address grid projection and immediate location label (known active POI or Local streets). Only calm settlement/venue; no map during activity/travel/combat. Separate localityMap leaves wilderness map/movement contract intact. No lines, actions, unknown addresses or provisional road geometry. Renderer test and R1 assertions authored. Exact 5f10300 Check 50217051398, R1 50217051417, Spatial 50217051437, Pages 50217049769 PASS; R2 50217051332 and Mistmere 50217051489 pending at inspection. Successor CI pending; no local browser or human visual review.
 
 ## Completed this pass
 
-Updated activity focal selector in shared journey harness.
+Live settlement address schematic, immediate location, rendering and browser assertions.
 
 ## Open blockers
 
-Successor R2 validation, visual review, immediate location and reviewed sector mapping.
+Successor CI, human visual review, reviewed sector mapping.
 
 ## Next bounded action
 
-Next: verify exact successor Check and R2 (all journey lanes), correct further failures if any, then implement immediate location readout and knowledge-safe schematic minimap. Physical sector mapping unapproved; ecology deferred.
+Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness and map screenshots, then establish reviewed stable sector mapping and Streets projection. Ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify exact successor Check and R2 (all journey lanes), correct further failures if any, then implement immediate location readout and knowledge-safe schematic minimap. Physical sector mapping unapproved; ecology deferred.
+Read AGENTS and current authorities. Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness and map screenshots, then establish reviewed stable sector mapping and Streets projection. Ecology deferred.

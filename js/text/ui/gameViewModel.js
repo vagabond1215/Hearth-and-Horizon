@@ -112,6 +112,7 @@ export function createGameViewModel(state, uiState = {}) {
         movement: Object.freeze(navigationMode === 'exploration' ? createMovementActions(state) : []),
         contextualActions: Object.freeze(createContextualActions(state, nearby, opportunities, transportDesk)),
         localityDirectory: createLocalityDirectoryModel(state),
+        localityMap: navigationMode === 'locality' ? createMinimapModel(state) : null,
         transportDesk,
         settlementServices,
         spellbook,

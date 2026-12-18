@@ -75,3 +75,6 @@
 .current-situation .context-bar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .current-situation .context-bar button { max-width: 100%; white-space: normal; }
 .current-situation .activity-panel { position: static; }
+
+.settlement-address-map .immediate-location { display: grid; gap: .2rem; margin-bottom: .4rem; overflow-wrap: anywhere; }
+.settlement-address-map svg { max-height: 190px; }
