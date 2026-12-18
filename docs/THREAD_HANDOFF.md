@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.1h static audit recorded in docs/research/repository-audits/L4G_1H_REGIONAL_MORPHOLOGY.md; Azgaar MIT and Watabou GPL-3.0 root licenses verified. Pinned Azgaar route and burg source retrieved after code search; Watabou conceptual reference only. Original regional-routing-fixtures.json retained, unexecuted. Inspected main 919949b5a8f9c9804ea71d08d92c3b2d0fc84d5b: Check 50237881942, R1 50237881996, Mistmere 50237882090, Spatial 50237881999 PASS; R2 50237882047 running at retrieval. No open PRs returned. New docs not CI verified. No runtime/schema changes.
+L4g.1i targeted static research recorded in docs/research/repository-audits/L4G_1I_SUPPORTING_UTILITIES.md; seven pinned repositories, root licenses and targeted source excerpts inspected; original supporting-utility-fixtures.json unexecuted. No dependency clearance, installation, execution or runtime changes. Inspected main 593386073f0369a421e614b0a6c749df5a64e2c1: Check 50240387674, R1 50240387774, Spatial 50240387665, Mistmere 50240387746 PASS; R2 50240387679 running at retrieval. No open PRs returned. New documentation commits not CI verified.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.1i pinned read-only supporting utilities audit: Delaunator, D3 Delaunay, RBush, Turf, FastNoiseLite; limited Landlab/WorldEngine review, RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.2a consolidate native geographic contracts and adapters from recorded audits; compare existing native owners and preserve authored relationships. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.1i pinned read-only supporting utilities audit: Delaunator, D3 Delaunay, RBush, Turf, FastNoiseLite; limited Landlab/WorldEngine review, RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.2a consolidate native geographic contracts and adapters from recorded audits; compare existing native owners and preserve authored relationships. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
