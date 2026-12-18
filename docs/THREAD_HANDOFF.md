@@ -25,21 +25,21 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-Prior pass retrieved browser artifacts and compacted single-address map; this pass inspected exact CI logs and review assets/source paths. No runtime changes.
+L4g.1c: external research security protocol, 19-candidate register, audit/extraction template, consolidation contracts and bounded implementation queue committed in EXTERNAL_REPOSITORY_AUDIT_PLAN.md (43db8fa). Existing historical reference ledger preserved. Execution pipeline updated. No external code executed or installed, no runtime changes.
 
 ## L4g evidence and navigation constraints
 
-6db7c3c Check 50227917539 failed at adaptiveScene:149 again; R1, Spatial Preview and Mistmere passed. Source inspection found settlement renderer discarded topology mode despite known cells. f7cbc1b permits grid/topology cells only, never connections; 58cca74 adds dedicated regression coverage. CI not yet confirmed. Brave live game and both knowledge profiles verified with user interaction/screenshots; Broad Bench provisionally approved in cf8ad9b.
+6db7c3c Check 50227917539 failed at adaptiveScene:149 again; R1, Spatial Preview and Mistmere passed. Source inspection found settlement renderer discarded topology mode despite known cells. f7cbc1b permits grid/topology cells only, never connections; 58cca74 adds dedicated regression coverage. Exact 58cca74 workflows cancelled; successor f25d4e8 with same runtime/test correction: Check 50228766648, R1 50228766714, R2 50228766626, Spatial Preview 50228766727, Mistmere 50228766651 all PASS. Minimap regression verified at hosted engineering level. Brave live game and both knowledge profiles verified with user interaction/screenshots; Broad Bench provisionally approved in cf8ad9b.
 
 References: https://github.com/recastnavigation/recastnavigation and https://github.com/isaac-mason/recast-navigation-js. Evaluate navcat as pure JS alternative. Geometry adapter should emit metric triangles, explicit obstacle/entrance semantics and agent clearance parameters; compare reachability, route validity, repeatability, generation/query time and memory. Export debug SVG. Physical reachability is not movement permission or character knowledge. No dependency installation yet.
 
 ## Open blockers
 
-One Check regression requires focused reproduction; R2 failures retained for separate diagnosis; explicit human physical map approval remains required.
+Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical evidence retained. External audits pending; explicit human physical map approval remains required.
 
 ## Next bounded action
 
-Next: verify exact CI for 58cca74 and implement reusable road hierarchy, district blocks, footprint scales and infrastructure reservations. After geometry refinement, compare offline Recast JS and navcat against grid/graph baselines; no runtime dependency or canonical sector IDs, Streets or physical movement until approval. Ecology deferred.
+Next: L4g.1d read-only pinned source audit of Symbios Tensor and Procedural City Terrain, following EXTERNAL_REPOSITORY_AUDIT_PLAN.md. Compare native constrained graph with tensor-inspired street generation; record source paths, licensing/security unknowns and extraction decisions. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify exact CI for 58cca74 and implement reusable road hierarchy, district blocks, footprint scales and infrastructure reservations. After geometry refinement, compare offline Recast JS and navcat against grid/graph baselines; no runtime dependency or canonical sector IDs, Streets or physical movement until approval. Ecology deferred.
+Read AGENTS and current authorities. Next: L4g.1d read-only pinned source audit of Symbios Tensor and Procedural City Terrain, following EXTERNAL_REPOSITORY_AUDIT_PLAN.md. Compare native constrained graph with tensor-inspired street generation; record source paths, licensing/security unknowns and extraction decisions. No external execution or installation. Physical navigation provisional; ecology deferred.
