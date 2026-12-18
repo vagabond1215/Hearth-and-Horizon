@@ -28,7 +28,7 @@ test('Scene follows actual locality, journey, wilderness, work and combat withou
     assert.equal(count(html, /class="context-bar"/g), 1);
     assert.match(html, /data-view="scene"[^>]*>Area<\/button>/);
     assert.match(html, /aria-label="Area"/);
-    assert.match(html, /class="area-minimap"/);
+    assert.match(html, /class="area-minimap settlement-address-map"/);
     assert.doesNotMatch(html, /data-view="world">World map<\/button>|>Known Places<\/button>|You are here · schematic/);
     assert.equal(count(html, /<svg class="minimap"/g), 0);
     assert.equal(model(state).scene.presentation.weather, null);
@@ -135,7 +135,7 @@ test('Disappeared pursuit references cannot prevent pinning a known pursuit', ()
     assert.deepEqual(togglePursuitId(ui.pinnedPursuitIds, view.opportunities.entries, known.id), [known.id]);
 });
 
-test('Area minimap omits remembered routes and keeps the detailed map in World', () => {
+test('Area minimap shows only known addresses, with route detail retained in World', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     const ui = createUiState();
     const view = model(state, ui);
@@ -144,25 +144,29 @@ test('Area minimap omits remembered routes and keeps the detailed map in World',
         { name: 'Remembered crossing fixture', navigationState: 'remembered' },
     ], points: [] };
     const html = renderGameScreen({ ...view, information: { ...view.information, local } }, ui);
-    const map = html.match(/<aside class="area-minimap".*?<\/aside>/s)?.[0];
+    const map = html.match(/<aside class="area-minimap settlement-address-map".*?<\/aside>/s)?.[0];
     assert.ok(map);
-    assert.match(map, /Familiar crossing fixture/);
-    assert.doesNotMatch(map, /Remembered crossing fixture|data-intent=/);
+    assert.equal(count(map, /class="map-cell/g), view.localityMap.cells.length);
+    assert.equal(count(map, /map-current/g), 1);
+    assert.doesNotMatch(map, /Familiar crossing fixture|Remembered crossing fixture|data-intent=|<line|<button/);
+    assert.match(map, /schematic, not roads/);
     assert.doesNotMatch(render(state), /class="opportunity-group locality-sketch"/);
     assert.match(render(state, createUiState({ activeView: 'world' })), /class="opportunity-group locality-sketch"/);
 });
 
-test('Area narrative and recent actions precede controls, with the map above character status', () => {
+test('Current Situation responses precede narrative, with the map above character status', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     const ui = createUiState({ outputLines: ['You look around the streets.'] });
     const view = model(state, ui);
     const html = renderGameScreen({ ...view, scene: { ...view.scene, recent: ['You look around the streets.'] } }, ui);
     assert.doesNotMatch(html, /area-awareness|Familiar routes|Familiar places|area-heading/);
     assert.match(html, /You find yourself in/);
+    assert.ok(html.indexOf('class="current-situation"') < html.indexOf('class="context-bar"'));
+    assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="scene-focal"'));
     assert.ok(html.indexOf('You look around the streets.') < html.indexOf('class="area-command-column"'));
     assert.match(html, /class="area-log-column"/);
     assert.match(html, /class="area-command-column"/);
     assert.equal(count(html, /class="activity-feed-lines"/g), 1);
-    assert.ok(html.indexOf('class="status-column"') < html.indexOf('class="area-minimap"'));
-    assert.ok(html.indexOf('class="area-minimap"') < html.indexOf('class="panel status-panel"'));
+    assert.ok(html.indexOf('class="status-column"') < html.indexOf('class="area-minimap settlement-address-map"'));
+    assert.ok(html.indexOf('class="area-minimap settlement-address-map"') < html.indexOf('class="panel status-panel"'));
 });

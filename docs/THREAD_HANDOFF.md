@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 5f10300a349f04553f628a7cfc074631f7eabf6d; Check/R1 PASS, R2 pending.
+2026-12-17: inspected 25f298abfc051dd086a270d99c3059f2e3384e5a; Check failed stale map assertions.
 
 ## Current assignment — ACTIVE
 
-L4d immediate location and address schematic.
+L4e address map regression alignment.
 
 ## Validation
 
-L4d replaces radial settlement schematic with read-only visited-address grid projection and immediate location label (known active POI or Local streets). Only calm settlement/venue; no map during activity/travel/combat. Separate localityMap leaves wilderness map/movement contract intact. No lines, actions, unknown addresses or provisional road geometry. Renderer test and R1 assertions authored. Exact 5f10300 Check 50217051398, R1 50217051417, Spatial 50217051437, Pages 50217049769 PASS; R2 50217051332 and Mistmere 50217051489 pending at inspection. Successor CI pending; no local browser or human visual review.
+L4e exact 25f298a Check 50217506397 FAIL three adaptiveScene assertions still targeting old exact class and radial route label. Updated assertions to new address map class, projected marker count, one current marker, no route labels/lines/buttons, retained World detail and map above status, plus Current Situation action ordering. Spatial 50217506387 and Pages 50217505464 PASS; R1/R2/Mistmere pending at inspection. No runtime change. Successor pending.
 
 ## Completed this pass
 
-Live settlement address schematic, immediate location, rendering and browser assertions.
+Adaptive scene assertions aligned to knowledge-safe address schematic.
 
 ## Open blockers
 
-Successor CI, human visual review, reviewed sector mapping.
+Successor CI, human map review and stable sector mapping.
 
 ## Next bounded action
 
-Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness and map screenshots, then establish reviewed stable sector mapping and Streets projection. Ecology deferred.
+Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness and map screenshots, then establish reviewed stable sector mapping and Streets projection. Ecology deferred.
+Read AGENTS and current authorities. Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.

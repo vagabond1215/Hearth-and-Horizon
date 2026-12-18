@@ -105,3 +105,10 @@ Next: verify exact successor Check and R2 (all journey lanes), correct further f
 L4d replaces radial settlement schematic with read-only visited-address grid projection and immediate location label (known active POI or Local streets). Only calm settlement/venue; no map during activity/travel/combat. Separate localityMap leaves wilderness map/movement contract intact. No lines, actions, unknown addresses or provisional road geometry. Renderer test and R1 assertions authored. Exact 5f10300 Check 50217051398, R1 50217051417, Spatial 50217051437, Pages 50217049769 PASS; R2 50217051332 and Mistmere 50217051489 pending at inspection. Successor CI pending; no local browser or human visual review.
 
 Next: verify successor Check/R1/R2/Mistmere, review address schematic usefulness and map screenshots, then establish reviewed stable sector mapping and Streets projection. Ecology deferred.
+
+
+## L4e address map regression alignment
+
+L4e exact 25f298a Check 50217506397 FAIL three adaptiveScene assertions still targeting old exact class and radial route label. Updated assertions to new address map class, projected marker count, one current marker, no route labels/lines/buttons, retained World detail and map above status, plus Current Situation action ordering. Spatial 50217506387 and Pages 50217505464 PASS; R1/R2/Mistmere pending at inspection. No runtime change. Successor pending.
+
+Next: inspect successor CI; review browser artifacts and prepare explicit human map-review checklist, with stable sector mapping held until approval. Do not adopt generated geometry or expand ecology.
