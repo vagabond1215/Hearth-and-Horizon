@@ -1,0 +1,27 @@
+# L4g.1e terrain and drainage static audit
+2026-12-18. Targeted static inspection only; no execution, installation or security clearance.
+
+## EXT-01 Terrain3D
+Pinned https://github.com/TokisanGames/Terrain3D/tree/ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7 . LICENSE.txt MIT verified. README and src/terrain_3d_data.h, terrain_3d_region.h, terrain_3d_mesher.h, terrain_3d_data.cpp excerpts inspected. C++ Godot GDExtension; release version not verified. No build, binary, workflow, submodule or transitive dependency review.
+- Terrain3DData distinguishes stable region_location from load-order-dependent region_id. Extract stable spatial keys independent of cache order; do not equate terrain tile IDs with canonical place IDs.
+- Terrain3DRegion separates height/control/color maps, vertex spacing and saved vs working flags. Extract typed field layers, explicit units and ownership; presentation colors cannot establish physical facts.
+- Terrain3DData::_save_export_image uses global height range or per-image fallback for raw16. Require shared datum, explicit scale/offset, byte order, nodata and quantization error metadata; reject missing metadata rather than guessing.
+- Terrain3DMesher exposes clipmap tile/edge/fill/trim types, LOD and cleanup. Architectural reference only: rendering LOD must not change physical topology. No mesh export implementation verified.
+- Terrain3DData::_clear, _set_region, _erase_region and validate_region_ptrs demonstrate ownership and secondary-index consistency. Use bounded cache only when measured need exists.
+Disposition: reference only, no Godot/C++ dependency.
+
+## EXT-03 Mapgen4
+Pinned https://github.com/redblobgames/mapgen4/tree/860a3ae1c3594abbbf6fc1536ea52500d555119b . Root Apache 2.0 and map.ts/mesh.ts file notices verified. package.json private 2.0.0 ESM, dependencies Delaunator ^5, simplex-noise ^4, flatqueue ^2, gl-matrix ^3, fast-2d-poisson-disk-sampling ^1, PRNG Git URL without manifest commit pin. Lockfile and transitive licenses not reviewed. No external code reused.
+- mesh.ts makeMesh: fetches precomputed binary point data, Delaunay/dual mesh, ghost boundary, side lengths and peak triangles. Extract explicit adjacency and boundary semantics; validate size, indices, finite coordinates, winding and edge pairing before accepting any mesh. No runtime fetch or binary import proposed.
+- map.ts calculateMountainDistance: randomized BFS approximate distance; not metric shortest distance. Use metric distance only where required, preserve authored peaks.
+- assignTriangleElevation: interpolates constraint raster, adds noise and mixes hill/mountain elevation in normalized range. Constraints are soft and may change coastlines. H&H hard locks authored anchors, water and reserves; no normalized height used as metres. Boundary interpolation requires independent endpoint tests.
+- assignRainfall: directional sorting and upwind humidity, orographic rain shadow. Conceptual climate reference only; ecology deferred, no rainfall runtime.
+- assignDownslope: priority exploration from deep ocean triangles, records parent sides and traversal order. Assumes reachable ocean seeds; H&H must support inland outlets, disconnected basins and explicit closed depressions. Stable ties and acyclic routing required.
+- assignFlow: reverse traversal accumulates moisture-derived flow and lowers downstream elevation when needed. Do not mutate authoritative elevation; report depression/spill or candidate engineering separately. Use area-weighted runoff if physical units needed; source flow is stylized, not calibrated discharge.
+Disposition: original algorithm research, no dependency adoption. Full security/license clearance pending.
+
+## Native consolidation contract proposal
+Existing regionalLandEconomyPilot assessLandUse uses slope, moisture, kind and flood; null soil/water/forage remains unknown. Preserve this behavior and existing screened road/settlement geometry. Broad Bench 960m square, 10m samples per audit plan; no resampling or regenerated terrain this pass.
+Proposed terrain adapter: revision, seed, generator version, CRS/local axes, originMeters, spacingMeters, sample convention (center vs vertex), extent, datum, dimensions, validity mask, elevationMeters, categorical water/hazard masks, optional derived slope and drainage. Unknown is distinct from dry/zero. Shared tile boundary samples must agree; no independent per-tile normalization. Continuous height interpolation documented, categorical exclusions conservative. Grade is rise/run, distinguish degrees and percent. Mesh output metric vertices, indexed triangles, explicit holes/exclusions and source revision; never grants movement. Candidate drainage separate from terrain and authored river graph. Keep raster baseline; triangulate only for downstream consumers. No new persisted schema yet.
+Fixtures: flat/ramp/negative coordinates, edge and corner interpolation, missing tile, narrow water strip, adjacent tiles with shared datum, quantization round trip, closed basin, multiple outlets, disconnected region, flat tie, acyclic flow and mass conservation, authored river conflict, triangle holes and orientation, same seed repeatability. Compare raster vs mesh on identical inputs, slope and boundary accuracy, memory/time, no hard-lock violations. No tests executed; all metrics pending.
+Next L4g.1f Recast core, JS bindings and navcat pinned static audit. No ecology, runtime, terrain replacement or physical navigation approval.
