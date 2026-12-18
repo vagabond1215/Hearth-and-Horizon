@@ -25,7 +25,7 @@ L4f retrieved actual 25f298a R1 artifact 17191927878 (run 50217506474 PASS), spa
 
 ## Completed this pass
 
-L4g.2b partial implementation: scripts/settlementRoadNetwork.mjs (80d7ac3) and tests/settlementRoadNetwork.test.js (a737e92c6e110ae4e615d466dc48bd7a33945162) added. Metric projection, deterministic segment splits, overlap diagnostics, conservative secondary proposal district/reserve screening. No runtime callers or schema changes. Inspected 50964f2: Check 50242438759 PASS; R1/R2/Mistmere running, Spatial pending. No open PRs. New tests not locally executed; exact CI must be retrieved. No Broad Bench integration fixture or generated secondary network yet. Conservative bounding boxes may reject feasible corridors; collinear endpoint-on-interior and overlap resolution require further work.
+L4g.2b continued: dd5ad24 refines collinear cuts, rejects duplicate/out-of-bounds proposals, adds deterministic bounded chords between primary vertices within districts. f481d746 adds Broad Bench integration assertions to existing spatial test. No generated preview or measured accepted proposal count yet. Exact a737e92 workflows all cancelled; successor 9bfc7ea all five running at retrieval, no open PRs. New tests not locally executed; CI pending. Overlaps remain unresolved, no physical turning clearance, no runtime grants. Candidate generation may return zero; acceptance requires actual useful geometry and preview, not just preservation assertions.
 
 ## L4g evidence and navigation constraints
 
@@ -39,7 +39,7 @@ Prior Check and R2 failures superseded by passing f25d4e8 workflows; historical 
 
 ## Next bounded action
 
-Next: L4g.2b continuation: retrieve exact Check for a737e92, fix adapter edge cases, add Broad Bench integration and deterministic secondary proposal generation; validate before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Next: L4g.2b continuation: retrieve exact Check for f481d746 or identical-code successor; diagnose failures, measure accepted proposals and overlaps, generate development SVG/JSON preview and refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
 
 ## Deferred ecology
 
@@ -51,4 +51,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: L4g.2b continuation: retrieve exact Check for a737e92, fix adapter edge cases, add Broad Bench integration and deterministic secondary proposal generation; validate before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
+Read AGENTS and current authorities. Next: L4g.2b continuation: retrieve exact Check for f481d746 or identical-code successor; diagnose failures, measure accepted proposals and overlaps, generate development SVG/JSON preview and refine useful circulation before advancing to blocks. RWorld deferred. No external execution or installation. Physical navigation provisional; ecology deferred.
