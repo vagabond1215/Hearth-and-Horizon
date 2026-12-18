@@ -26,7 +26,12 @@ export function buildRoadNetwork(routes){
   if(Math.abs(d)<=1e-12*len(u)*len(v)){
    if(Math.abs(cross(w,u))/len(u)<=EPS){
     const t=dot(w,u)/dot(u,u),s=dot(sub(b.b,a.a),u)/dot(u,u);
-    if(Math.min(1,Math.max(t,s))-Math.max(0,Math.min(t,s))>EPS/len(u))diagnostics.push({kind:'overlap-unresolved',routes:[a.r.id,b.r.id]});
+    if(a.r.level===b.r.level){
+     const lo=Math.max(0,Math.min(t,s)),hi=Math.min(1,Math.max(t,s));
+     if(hi-lo>EPS/len(u))diagnostics.push({kind:'overlap-unresolved',routes:[a.r.id,b.r.id]});
+     for(const f of [t,s])if(f>=0&&f<=1)a.cuts.push(f);
+     for(const q of [a.a,a.b]){const f=dot(sub(q,b.a),v)/dot(v,v);if(f>=0&&f<=1)b.cuts.push(f);}
+    }
    }continue;
   }
   const t=cross(w,v)/d,s=cross(w,u)/d;
@@ -58,7 +63,7 @@ export function projectRoadNetwork(spatial,proposals=[]){
  const routes=spatial.routes.map(r=>({id:r.id,roadClass:r.roadClass,level:'ground',points:r.points.map(p=>metricPoint(frame,p))}));
  const rejected=[],owner=new Map(spatial.districts.flatMap(d=>d.cells.map(i=>[i,d.id]))),reserved=new Set(spatial.masks.reserved);
  for(const r of proposals){
-  const profile=roadClasses[r.roadClass];let ok=Object.hasOwn(roadClasses,r.roadClass)&&Array.isArray(r.points)&&r.points.length>=2&&r.points.every(point)&&r.points.slice(1).every((p,i)=>len(sub(p,r.points[i]))>EPS);
+  const profile=roadClasses[r.roadClass];let ok=!routes.some(v=>v.id===r.id)&&typeof r.id==='string'&&!!r.id&&Object.hasOwn(roadClasses,r.roadClass)&&Array.isArray(r.points)&&r.points.length>=2&&r.points.every(p=>point(p)&&p[0]>=0&&p[1]>=0&&p[0]<t.width&&p[1]<t.height)&&r.points.slice(1).every((p,i)=>len(sub(p,r.points[i]))>EPS);
   if(ok){
    const pad=.5+profile.widthMeters/(2*t.cellMeters);
    for(let i=1;i<r.points.length&&ok;i++){
@@ -74,4 +79,30 @@ export function projectRoadNetwork(spatial,proposals=[]){
   routes.push({id:r.id,roadClass:r.roadClass,level:'ground',role:'secondary',points:r.points.map(p=>metricPoint(frame,p))});
  }
  return {...buildRoadNetwork(routes),frame,rejected,sourceRoutes:routes,sourceCommits:spatial.sourceCommits};
+}
+
+// Bounded deterministic chord proposals between existing primary vertices.
+// These are optional circulation candidates, not new authored connections.
+export function proposeSecondaryRoads(spatial,{perDistrict=2,maxTrials=40}={}){
+ const t=spatial.terrain,owner=new Map(spatial.districts.flatMap(d=>d.cells.map(i=>[i,d.id]))),out=[];
+ const vertices=spatial.routes.flatMap(r=>r.points.map((p,i)=>({p,route:r.id,i})));
+ for(const d of spatial.districts){
+  const local=vertices.filter(({p})=>owner.get(Math.round(p[1])*t.width+Math.round(p[0]))===d.id);
+  const pairs=[];
+  for(let i=0;i<local.length;i++)for(let j=i+1;j<local.length;j++){
+   const a=local[i],b=local[j],distance=len(sub(a.p,b.p))*t.cellMeters;
+   if(a.route===b.route||distance<25||distance>90)continue;
+   pairs.push({a,b,distance});
+  }
+  pairs.sort((a,b)=>a.distance-b.distance);
+  let accepted=0;
+  for(const [i,pair] of pairs.slice(0,maxTrials).entries()){
+   if(accepted>=perDistrict)break;
+   const proposal={id:'secondary:'+d.id+':'+i,roadClass:'local',districtId:d.id,points:[pair.a.p,pair.b.p]};
+   const trial=projectRoadNetwork(spatial,[...out,proposal]);
+   if(trial.rejected.length||trial.diagnostics.some(v=>v.kind==='overlap-unresolved'&&v.routes.includes(proposal.id)))continue;
+   out.push(proposal);accepted++;
+  }
+ }
+ return out;
 }
