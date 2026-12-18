@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 05f25c6d47c0bae048883bdeb56957c7f55e8984; Check PASS.
+2026-12-17: inspected 4703bf8370117e5ccdb5ac9dd8a22afb5b6c7520; spatial PASS, other workflows pending.
 
 ## Current assignment — ACTIVE
 
-L4a Current Situation layout.
+L4b navigation consolidation.
 
 ## Validation
 
-L4a Current Situation region now owns existing contextual action bar and activity status above narrative, horizontal wrapping CSS, right column renamed Local navigation; all existing action targets and directory controls retained. R1 asserts single bar, region, row direction and DOM ordering. Exact 05f25c6 Check 50206223211, Spatial 50206223185, Pages 50206221627 PASS; R1/R2/Mistmere pending at inspection. Successor CI pending, no local browser or human visual review.
+L4b settlement navigation list now retains only existing calm, non-present actionable choices, labeled Known navigation choices; passive POI knowledge belongs to Nearby/Area directory. No empty duplicate Places section in settlement, wilderness unchanged, canonical information action dispatch unchanged. R1 asserts no Places heading and every navigation row has existing action. Exact 05f25c6 R1 50206223494 PASS including directory toggles; exact 4703bf8 Spatial 50206553402 PASS, Check/R1/R2/Mistmere/Pages pending at inspection. Successor pending, no local visual review.
 
 ## Completed this pass
 
-Current Situation region, horizontal responses, R1 assertions.
+Filtered actionable navigation list and R1 assertions.
 
 ## Open blockers
 
-Successor CI, live visual review, duplicate destination presentation, reviewed sector mapping.
+Successor CI, visual review, immediate location and reviewed sector mapping.
 
 ## Next bounded action
 
-Next: verify exact successor Check and R1, inspect desktop/mobile layout, then consolidate redundant destination presentation without removing legal actions. Integrate immediate location and knowledge-safe minimap only with reviewed mapping. Ecology deferred.
+Next: verify exact successor Check and R1 and gameplay journeys; add immediate location readout using current locality/anchor knowledge and a non-geographic known-address minimap only if clearly labeled. Physical sector mapping remains unapproved; ecology deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next: verify exact successor Check and R1, inspect desktop/mobile layout, then consolidate redundant destination presentation without removing legal actions. Integrate immediate location and knowledge-safe minimap only with reviewed mapping. Ecology deferred.
+Read AGENTS and current authorities. Next: verify exact successor Check and R1 and gameplay journeys; add immediate location readout using current locality/anchor knowledge and a non-geographic known-address minimap only if clearly labeled. Physical sector mapping remains unapproved; ecology deferred.

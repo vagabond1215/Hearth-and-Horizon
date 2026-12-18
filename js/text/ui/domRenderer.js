@@ -276,10 +276,14 @@ function renderSceneView(model, uiState = {}) {
         focal += `<p class="scene-observation">You are at the entrance to ${escapeHtml(presentation.entrance.name)}.</p>`;
     }
     const local = model.information?.local;
-    const known = local?.mode === 'locality' ? [...local.destinations, ...local.points] : scene.nearby;
-    const nearby = known.length
-        ? `<section class="scene-observations"><h2>Places</h2><div class="scene-observation-list">${known.map(entry => `<article class="scene-observation-row"><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.present ? 'Here now' : entry.navigationState === 'remembered' ? 'Remembered · retrace needed' : entry.navigationState === 'familiar' ? 'Familiar route' : 'Recently spotted')}</small>${calm && !entry.present ? informationActionButton(entry.action) : ''}</article>`).join('')}</div></section>`
-        : '<section class="scene-observations"><h2>Places</h2><p class="empty-note">No local places found yet.</p></section>';
+    const settlement = local?.mode === 'locality';
+    const known = settlement ? [...local.destinations, ...local.points] : scene.nearby;
+    // The directory owns passive knowledge; the navigation list retains only
+    // existing actionable choices in settlements, never inventing new actions.
+    const choices = settlement ? known.filter(entry => calm && !entry.present && entry.action?.id) : known;
+    const nearby = choices.length
+        ? `<section class="scene-observations" aria-label="${settlement?'Known navigation choices':'Places'}"><h2>${settlement?'Known navigation choices':'Places'}</h2><div class="scene-observation-list">${choices.map(entry => `<article class="scene-observation-row"><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.present ? 'Here now' : entry.navigationState === 'remembered' ? 'Remembered · retrace needed' : entry.navigationState === 'familiar' ? 'Familiar route' : 'Recently spotted')}</small>${calm && !entry.present ? informationActionButton(entry.action) : ''}</article>`).join('')}</div></section>`
+        : settlement ? '' : '<section class="scene-observations"><h2>Places</h2><p class="empty-note">No local places found yet.</p></section>';
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
             <div class="area-log-column"><div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>

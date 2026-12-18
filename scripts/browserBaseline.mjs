@@ -213,6 +213,9 @@ try {
             const areaTab = directory.getByRole('button', { name: 'Area', exact: true });
             const beforeDirectoryTime = await page.locator('.time-status').innerText();
             const beforeDirectoryActions = await scene.locator('.context-bar').innerText();
+            assert.equal(await scene.getByRole('heading', {name:'Places',exact:true}).count(),0);
+            const navigationRows = scene.locator('.scene-observations .scene-observation-row');
+            for (const row of await navigationRows.all()) assert.equal(await row.locator('[data-information-action]').count(),1);
             assert.equal(await nearbyTab.getAttribute('aria-pressed'), 'true');
             await areaTab.click();
             assert.equal(await areaTab.getAttribute('aria-pressed'), 'true');
