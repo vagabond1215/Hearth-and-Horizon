@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-**ACTIVE: L4g external research and settlement refinement.** Broad Bench provisional approval; minimap correction verified on f25d4e8 (all five retrieved workflows PASS). [External repository audit plan](EXTERNAL_REPOSITORY_AUDIT_PLAN.md) establishes security, candidate register, extraction and consolidation queue. L4g.1c infrastructure complete; L4g.1d–L4g.1h targeted static audits recorded (security clearance pending); next bounded L4g.1i supporting geometry/noise utilities and limited hydrology/macro references. No external execution/dependency installation, physical navigation adoption, ecology or maturity promotion. See handoff for exact evidence.
+**ACTIVE: L4g external research and settlement refinement.** Broad Bench provisional approval; minimap correction verified on f25d4e8 (all five retrieved workflows PASS). [External repository audit plan](EXTERNAL_REPOSITORY_AUDIT_PLAN.md) establishes security, candidate register, extraction and consolidation queue. L4g.1c infrastructure complete; L4g.1d–L4g.1i targeted static audits recorded (security clearance pending); next bounded L4g.2a native geographic contracts and adapters. No external execution/dependency installation, physical navigation adoption, ecology or maturity promotion. See handoff for exact evidence.
 
 ### Historical/deferred sequences
 
