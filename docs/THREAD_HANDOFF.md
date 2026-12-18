@@ -13,27 +13,27 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-17: inspected 48cfd5fec9d1f7b596cb4b17bfb219f22f4c7d68; L2b2 successor pending.
+2026-12-17: inspected 5cce04d3a79a52c9baffc42f96aedd29176ab16a; Check failed one version assertion.
 
 ## Current assignment — ACTIVE
 
-L2b2 occupation evidence.
+L2b3 validation correction.
 
 ## Validation
 
-L2b2 additive optional POI occupationEvidence persisted on existing localKnowledge entry; absence means unknown, no reconstruction or default grant. Actual recordPoiInteraction caller supplies service evidence for vendor/shop/guild/storage only; getKnownPoiOccupation reads independent of name. Existing presentation labels intentionally unchanged until directory integration; NPC occupation evidence not implemented. Validator rejects malformed evidence; real save/load regression authored. System versions localKnowledge 0.2.0/discoveryPersistence 0.3.0; Game State 23 unchanged because optional evidence extends existing entry without invalidating existing saves. Exact 48cfd5f Check 50204499400, Spatial Preview 50204499438, Pages 50204497658 PASS; other journeys pending at inspection. No local execution.
+L2b3 maintenance: exact 5cce04d Check 50204743583 failed 1135 pass/1 fail, sole failure tests/pipeline.test.js version manifest expected old localKnowledge/discoveryPersistence system versions. Occupation save/load regression passed. Updated expected versions only, preserving assertion and runtime. R1 50204743597, Spatial Preview 50204743581, Pages 50204742608 PASS; R2/Mistmere pending at inspection. Successor CI pending. No presentation change in this correction.
 
 ## Completed this pass
 
-Optional occupation evidence, interaction caller, validation and save/load test.
+Version assertion synchronized.
 
 ## Open blockers
 
-Successor CI, NPC evidence, presentation integration and reviewed sector mapping pending.
+Successor CI, directory integration and reviewed sector mapping pending.
 
 ## Next bounded action
 
-Next L2b3: verify successor Check and journeys, integrate evidence-filtered directory labels without breaking ordinary discovery actions; review stable sector mapping before street persistence. Ecology deferred.
+Next: verify exact successor Check, then implement evidence-filtered directory projection separate from actionable discovery labels; preserve current legal actions. Sector mapping and ecology remain deferred.
 
 ## Deferred ecology
 
@@ -45,4 +45,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Next L2b3: verify successor Check and journeys, integrate evidence-filtered directory labels without breaking ordinary discovery actions; review stable sector mapping before street persistence. Ecology deferred.
+Read AGENTS and current authorities. Next: verify exact successor Check, then implement evidence-filtered directory projection separate from actionable discovery labels; preserve current legal actions. Sector mapping and ecology remain deferred.
