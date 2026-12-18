@@ -297,7 +297,8 @@ function renderSceneView(model, uiState = {}) {
 export function renderSettlementAddressMap(map, title, directory) {
     const here = directory?.nearby?.find(row => row.present);
     const location = here?.label ?? 'Local streets';
-    const cells = map?.mode === 'grid' ? map.cells ?? [] : [];
+    // Both grid and topology models expose visited/current cells; never render their connections here.
+    const cells = ['grid', 'topology'].includes(map?.mode) ? map.cells ?? [] : [];
     const width = Math.max(1, map?.width ?? 1);
     const height = Math.max(1, map?.height ?? 1);
     const markers = cells.map(cell => {
