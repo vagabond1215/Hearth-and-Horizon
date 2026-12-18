@@ -70,3 +70,8 @@
 .locality-directory-tab[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
 .locality-directory ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .locality-directory li { margin-block: .35rem; }
+
+.current-situation { min-width: 0; display: grid; gap: .65rem; }
+.current-situation .context-bar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.current-situation .context-bar button { max-width: 100%; white-space: normal; }
+.current-situation .activity-panel { position: static; }

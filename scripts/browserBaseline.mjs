@@ -201,6 +201,11 @@ try {
             assert.equal(await scene.getAttribute('data-scene-mode'), 'settlement');
             assert.equal(await page.locator('.context-bar').count(), 1);
             assert.equal(await scene.locator('.context-bar').count(), 1);
+            const situation = scene.getByRole('region', {name:'Current Situation'});
+            await visible(situation);
+            assert.equal(await situation.locator('.context-bar').count(), 1);
+            assert.equal(await situation.locator('.context-bar').evaluate(el => getComputedStyle(el).flexDirection), 'row');
+            assert.equal(await situation.evaluate(el => Boolean(el.querySelector('.context-bar').compareDocumentPosition(el.querySelector('.scene-focal')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
             assert.equal(await page.locator('.minimap').count(), 0);
             const directory = scene.getByRole('region', { name: 'Local directory' });
             await visible(directory);

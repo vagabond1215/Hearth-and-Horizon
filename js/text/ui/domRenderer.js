@@ -283,9 +283,9 @@ function renderSceneView(model, uiState = {}) {
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
             <div class="area-log-column"><div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
-            <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
+            <section class="current-situation" aria-label="Current Situation"><h2>Current Situation</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}<div class="scene-focal"><div class="area-narrative">${focal}</div></div></section>
             ${renderActivityFeed(scene.recent, true)}</div>
-            <div class="area-command-column"><h2>Actions</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${calm && local?.mode === 'locality' ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : ''}${mode !== 'combat' ? nearby : ''}</div>
+            <div class="area-command-column"><h2>Local navigation</h2>${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${calm && local?.mode === 'locality' ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : ''}${mode !== 'combat' ? nearby : ''}</div>
         </section>`;
 }
 

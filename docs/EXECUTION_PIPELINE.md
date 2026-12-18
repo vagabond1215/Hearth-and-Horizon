@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-**ACTIVE: Geography-first UI / map / road update (L2b6 live directory browser proof)**. L2b6 R1 adaptive scene browser checkpoint now exercises actual directory scope switching at desktop and 390px viewport, exclusive selection/list, focus, unchanged displayed time and contextual actions, directory overflow and three screenshots. No gameplay or runtime changes. Exact ebf3cbf six workflows pending at inspection (Check 50206035654, R1 50206035716, R2 50206035645, Mistmere 50206035918, Spatial 50206035638, Pages 50206033576). Successor validation pending; no local browser execution. Next: inspect exact successor Check/R1 evidence, correct any failures, then implement Current Situation and horizontal contextual responses while preserving existing legal action dispatch. Streets awaits reviewed mapping. Ecology deferred.
+**ACTIVE: Geography-first UI / map / road update (L4a Current Situation)**. L4a Current Situation region now owns existing contextual action bar and activity status above narrative, horizontal wrapping CSS, right column renamed Local navigation; all existing action targets and directory controls retained. R1 asserts single bar, region, row direction and DOM ordering. Exact 05f25c6 Check 50206223211, Spatial 50206223185, Pages 50206221627 PASS; R1/R2/Mistmere pending at inspection. Successor CI pending, no local browser or human visual review. Next: verify exact successor Check and R1, inspect desktop/mobile layout, then consolidate redundant destination presentation without removing legal actions. Integrate immediate location and knowledge-safe minimap only with reviewed mapping. Ecology deferred.
 
 ### Historical/deferred sequences
 

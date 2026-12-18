@@ -77,3 +77,10 @@ Next: verify successor CI, then wire mutually exclusive Nearby/Area controls int
 L2b5 visible read-only directory in calm settlement scene, mutually exclusive Nearby/Area buttons, ephemeral UI scope, focus restoration, escaped labels and empty state. Existing Places/actions retained intentionally until Current Situation restructuring. No time, state or travel dispatch. Renderer regression authored; hosted successor pending. Exact 9e208a6 Check 50205532378, R1 50205532338, Spatial Preview 50205532316, Pages 50205531211 PASS; R2/Mistmere pending at inspection. No local browser or human visual review.
 
 Next: verify successor CI and add live browser directory toggle assertions, then consolidate duplicate Places/Actions into Current Situation and horizontal contextual responses. Streets pending reviewed mapping. Ecology deferred.
+
+
+## L4a Current Situation layout
+
+L4a Current Situation region now owns existing contextual action bar and activity status above narrative, horizontal wrapping CSS, right column renamed Local navigation; all existing action targets and directory controls retained. R1 asserts single bar, region, row direction and DOM ordering. Exact 05f25c6 Check 50206223211, Spatial 50206223185, Pages 50206221627 PASS; R1/R2/Mistmere pending at inspection. Successor CI pending, no local browser or human visual review.
+
+Next: verify exact successor Check and R1, inspect desktop/mobile layout, then consolidate redundant destination presentation without removing legal actions. Integrate immediate location and knowledge-safe minimap only with reviewed mapping. Ecology deferred.
