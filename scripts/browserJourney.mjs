@@ -1,4 +1,58 @@
 // Scripted player journey only: progression uses ordinary rendered controls or public gameplay commands, never domain APIs.
+// Re-read the Journal and live context after every ordinary interaction.
+// Discovery can succeed on search eight. Approach, talk and shop have their own budget.
+export async function acceptSupplierCommitment({ journal, supplier, context, gloves, click }) {
+    const maxSearches = 8, maxContacts = 3;
+    let searches = 0, contacts = 0;
+    const attempted = new Set();
+    const fail = reason => {
+        throw new Error('Nessa Woodmere: ' + reason + ' (searches ' + searches + '/' + maxSearches + ', contacts ' + contacts + '/' + maxContacts + ')');
+    };
+    const button = (scope, name) => scope.getByRole('button', { name, exact: true });
+    for (;;) {
+        await journal();
+        const accept = button(gloves(), 'Accept · Grip for the Resin Crews');
+        const count = await accept.count();
+        if (count > 1) fail('ambiguous acceptance controls');
+        if (count === 1) {
+            if (!await accept.isEnabled()) fail('commitment unavailable: acceptance disabled');
+            await click(accept);
+            return;
+        }
+
+        const lead = supplier();
+        const known = await lead.filter({ hasText: 'Nessa Woodmere is a known local supplier' }).count();
+        let next;
+        for (const label of ['Approach Nessa Woodmere', 'Speak with Nessa Woodmere', 'Browse wares with Nessa Woodmere']) {
+            if (attempted.has(label)) continue;
+            // The same action may appear in both regions. Prefer the context copy.
+            for (const scope of [context(), lead]) {
+                const target = button(scope, label);
+                const matches = await target.count();
+                if (matches > 1) fail('contact failure: ambiguous ' + label);
+                if (matches && await target.isEnabled()) {
+                    next = target;
+                    attempted.add(label);
+                    break;
+                }
+            }
+            if (next) break;
+        }
+        if (next && contacts < maxContacts) {
+            contacts++;
+            await click(next);
+            continue;
+        }
+        if (known) fail('commitment unavailable after supplier contact');
+        if (contacts) fail('contact failure: no further supplier interaction');
+        if (searches >= maxSearches) fail('discovery exhausted');
+        const search = button(lead, 'Look for Nessa Woodmere');
+        if (await search.count() !== 1 || !await search.isEnabled()) fail('discovery unavailable: expected one enabled search');
+        searches++;
+        await click(search);
+    }
+}
+
 export const THORNWALL_STEPS = [
     'orientation', 'field preparation', 'accept commitment', 'outbound journey',
     'gather sweetroot', 'return journey', 'deliver commitment', 'save progress and reopen',
@@ -1026,18 +1080,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await travelTo(home, supplier);
             });
             await stage('supplier commitment', async () => {
-                for (let i = 0; i < 8; i++) {
-                    await view('Journal');
-                    if (await gloves().getByRole('button', { name: /^Accept · Grip for the Resin Crews$/ }).count() === 1) break;
-                    const button = supplier().locator('[data-opportunity-action]');
-                    if (await button.count() !== 1) throw new Error('No unique supplier discovery action');
-                    await click(button);
-                }
-                // The final permitted supplier interaction may open Craft.
-                // Return to Journal before checking the resulting commission,
-                // including when discovery consumed the entire action budget.
-                await view('Journal');
-                await action(gloves(), /^Accept · Grip for the Resin Crews$/);
+                await acceptSupplierCommitment({ journal: () => view('Journal'), supplier, context, gloves, click });
                 await assertAcceptedGloves();
             });
             await stage('post-combat save and reopen', async () => {

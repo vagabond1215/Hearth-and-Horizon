@@ -13,19 +13,17 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-18. Fetched origin/main a98c51cc63094ed52e1e2079595b25c0ecf58f26. No open PRs observed. Hosted Check 50243077486 passed on that base only. R2 uses this inspected parent on codex/l4g-2b-corridor-review. Resolve the consolidation SHA from Git. Local main and backup retain 0000bbd0 and afb19ef1. Contracts unchanged.
+2026-12-19. FJ-04 parent 69134a2faeb37c2548e3fe4e1d2624c7147e3881 adds only the [integration preflight](research/FJ_INTEGRATION_PREFLIGHT.md) to reviewed base 3d6e636d927c14341fc953f37235f9675f8df7e4. No open PRs observed. Runtime and contracts unchanged.
 
-## Current assignment — L4g.2b-R2 PENDING hosted validation
-
-Independent archive review approved consolidation of the development-only correction. Broad Bench remains provisional. No approval for final geometry or physical navigation.
+## Current assignment — FJ-04 integration COMPLETE locally, hosted verification pending
 
 ## Validation
 
-R1 locally validated on Windows LF with Node v24.14.1. Focused 22/22, full 1159/1159, lifecycle 2/2. R2 fresh preview matches both hardened hashes. See [consolidation and local reruns](research/temporary-artifacts/l4g-2b-r2/README.md). Hosted Check, R1 Browser Baseline, R2 Fresh Character Journey, Spatial Preview Browser and Mistmere Natural Fishing Journey are pending for the consolidation at checkpoint time.
+Both standalone sources and the retained diff matched the FJ-02 manifest. Patch applicability and working files verified. Node v24.14.1 focused syntax and supplier tests passed 6/6. See preflight for prior local runs, independent review and the base DEV1 failure. Documentation workflows do not validate the repair.
 
 ## Completed this pass
 
-Consolidated reviewed corridor screening, regression tests, exclusive preview output and selected baseline and hardened evidence. Five primary alignments, 91 addresses, 19 POIs, five portal relationships, ten directional links and Market Ring retained. Both original Iron Quay chords rejected. No movement grants.
+scripts/browserJourney.mjs rechecks Journal and live context after every search or contact. It allows eight searches and three separate target actions and checks for one enabled acceptance before proceeding. tests/browserSupplierCommitment.test.js covers last-search discovery, greeting, stalls, exhaustion and unavailable or ambiguous acceptance.
 
 ## L4g evidence and navigation constraints
 
@@ -35,11 +33,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Historical road consolidation 6fa0c94d passed all five workflows (see preflight). Pipeline status awaits FJ-06. Preserve the local R3a plan and 18 fixtures in the legacy review workspace and the migration recovery bundle and handoff. Hosting and relocation continuity remain unverified. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Verify the five push workflows for the exact R2 consolidation SHA. Record pending or failing runs and stop for review. Iron Quay destination-driven circulation is the next planning packet only, subject to separate authorization. Do not begin L4g.2b-R3 or L4g.3.
+Resolve the FJ-04 commit immediately after 69134a2f and inspect its five automatic push workflows and artifacts. Verify introductory natural hunt, commercial manufacturing and assisted DEV1 separately. Advanced Barkboar is nonblocking. Record exact results and reconcile this handoff and EXECUTION_PIPELINE.md in FJ-06. No manual dispatch or deployment.
 
 ## Deferred ecology
 
@@ -51,4 +49,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Verify the five push workflows for the exact R2 consolidation SHA. Record pending or failing runs and stop for review. Iron Quay destination-driven circulation is the next planning packet only, subject to separate authorization. Do not begin L4g.2b-R3 or L4g.3.
+Read AGENTS and current authorities. Resolve the FJ-04 commit immediately after 69134a2f and inspect its five automatic push workflows and artifacts. Verify introductory natural hunt, commercial manufacturing and assisted DEV1 separately. Advanced Barkboar is nonblocking. Record exact results and reconcile this handoff and EXECUTION_PIPELINE.md in FJ-06. No manual dispatch or deployment.
