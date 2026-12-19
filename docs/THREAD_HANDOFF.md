@@ -13,13 +13,13 @@ Data:          101
 Benchmark:     3
 ```
 
-2026-12-19. FJ-04 parent 69134a2faeb37c2548e3fe4e1d2624c7147e3881 adds only the [integration preflight](research/FJ_INTEGRATION_PREFLIGHT.md) to reviewed base 3d6e636d927c14341fc953f37235f9675f8df7e4. No open PRs observed. Runtime and contracts unchanged.
+2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — FJ-04 integration COMPLETE locally, hosted verification pending
+## Current assignment — FJ-06 engineering closeout COMPLETE; next bounded unit requires separate selection
 
 ## Validation
 
-Both standalone sources and the retained diff matched the FJ-02 manifest. Patch applicability and working files verified. Node v24.14.1 focused syntax and supplier tests passed 6/6. See preflight for prior local runs, independent review and the base DEV1 failure. Documentation workflows do not validate the repair.
+Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
 
@@ -33,11 +33,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Historical road consolidation 6fa0c94d passed all five workflows (see preflight). Pipeline status awaits FJ-06. Preserve the local R3a plan and 18 fixtures in the legacy review workspace and the migration recovery bundle and handoff. Hosting and relocation continuity remain unverified. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Historical road consolidation 6fa0c94d passed all five workflows (see preflight); pipeline reconciled at FJ-06. Preserve the local R3a plan and 18 fixtures in the legacy review workspace and the migration recovery bundle and handoff. Hosting and relocation continuity remain unverified. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Resolve the FJ-04 commit immediately after 69134a2f and inspect its five automatic push workflows and artifacts. Verify introductory natural hunt, commercial manufacturing and assisted DEV1 separately. Advanced Barkboar is nonblocking. Record exact results and reconcile this handoff and EXECUTION_PIPELINE.md in FJ-06. No manual dispatch or deployment.
+FJ-04/FJ-05/FJ-06 complete at engineering level. Next bounded unit is R3a source recovery and independent review for CP-02/R3b, only upon separate selection. Do not adopt provisional geometry, generate runtime movement permission, change ecology or promote First Playable. Preserve migration/Pages continuity questions for a separate authorized packet.
 
 ## Deferred ecology
 
@@ -49,4 +49,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Resolve the FJ-04 commit immediately after 69134a2f and inspect its five automatic push workflows and artifacts. Verify introductory natural hunt, commercial manufacturing and assisted DEV1 separately. Advanced Barkboar is nonblocking. Record exact results and reconcile this handoff and EXECUTION_PIPELINE.md in FJ-06. No manual dispatch or deployment.
+Read AGENTS and current authorities, refresh main/PRs/exact CI. FJ-06 engineering closeout is complete; do not rerun or reopen absent new evidence. On next user-selected geography unit recover the actual R3a plan and 18 synthetic fixtures before implementing CP-02/R3b; preserve provisional Broad Bench, canonical/knowledge boundaries, migration evidence, and deferred ecology. No automatic follow-on implementation.
