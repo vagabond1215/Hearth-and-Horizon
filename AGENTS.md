@@ -36,7 +36,7 @@ For implementation work, use these durable quality authorities when relevant to 
 - `docs/PERFORMANCE_BUDGET.md` — benchmark, responsiveness, and regression-baseline policy;
 - `docs/RESOURCE_LIFECYCLE.md` — ownership and cleanup rules for timers, tasks, listeners, UI resources, caches, and other long-lived runtime state.
 
-Repository evidence beats conversation memory. Do not claim tests, benchmarks, browser checks, heap/leak checks, census results, or other executable validation ran unless they actually ran in a capable environment. Use the least-powerful safe tool that can complete and validate the bounded request; documentation or connector evidence is not a substitute for a repository-capable execution surface when correctness depends on runtime commands.
+Repository evidence beats conversation memory. Do not claim tests, benchmarks, browser checks, heap/leak checks, census results, or other executable validation ran unless they actually ran in a capable environment. Ask before increased allowance use, effort escalation, consuming delegation, tool installation or extra checkouts. Prefer native Codex for coding and minimize total resources per verified success across retries within the hard session budget; documentation or connector evidence is not a substitute for a repository-capable execution surface when correctness depends on runtime commands.
 
 For content-heavy work, `npm run census` is the progression indicator for repository planning-scale categories. Content targets are diagnostic planning inputs, not a CI failure or maturity gate.
 

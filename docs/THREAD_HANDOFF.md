@@ -4,6 +4,8 @@
 
 ## Checkpoint
 
+2026-12-20 governance review COMPLETE. Inspected main f1e50bc962650a4277cb325181f85a1c0ec329a0, no open PRs. Local documentation successor changes AGENTS.md routing and this checkpoint only. Reviewed the diff and preserved the hard budget and existing assignment. GitHub push results for that parent succeeded (Check 50435001545, R1 50435001304, R2 50435001337, Spatial 50435001326, Mistmere 50435001323). No new local gameplay, benchmark, browser or human acceptance. No successor CI or publication. Existing blockers and next-selection requirement remain.
+
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
