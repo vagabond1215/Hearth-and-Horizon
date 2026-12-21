@@ -4,15 +4,9 @@
 
 ## Checkpoint
 
-2026-12-20 local main 53c3e952425797e66ee7dfdcc459a089f34e25b6, clean single checkout, two unpublished governance commits above origin/main 764d2ad3875619b83cd64100062483c2ad944dff. M0 SAFE_PARTIAL for local governance only. M1 reconciled the December 20 decision with the existing sequence rule. Repository contract audit and whitespace checks required before advancing.
+2026-12-20 (local). Package A **SAFE_PARTIAL**. Single clean checkout at the project root on entry, main 53c3e952425797e66ee7dfdcc459a089f34e25b6 including unpublished f3b6ffd7 and its governance merge. M1 15f9eae1743b5af625356d1f26e9f1ed7210e77e precedes this M2 documentation checkpoint. Resolve actual local and remote tips again before integration.
 
-### Earlier governance evidence
-
-2026-12-20 governance reconciliation, SAFE_PARTIAL. Local parent f3b6ffd7 and inspected main 764d2ad3875619b83cd64100062483c2ad944dff. No open PRs at inspection. Merged guidance permits only explicitly bounded sequences and preserves the existing assignment, session budget, evidence and phase gates. Five GitHub push runs succeeded on the remote parent (50657883774, 50657883822, 50657883950, 50657883792, 50657883945). Scope and whitespace checks cover this documentation change. No local runtime, human, browser or hosted merge acceptance. Next action remains separate selection. No phase or contract changes.
-
-### Prior governance evidence
-
-2026-12-20 governance review COMPLETE. Inspected main f1e50bc962650a4277cb325181f85a1c0ec329a0, no open PRs. Local documentation successor changes AGENTS.md routing and this checkpoint only. Reviewed the diff and preserved the hard budget and existing assignment. GitHub push results for that parent succeeded (Check 50435001545, R1 50435001304, R2 50435001337, Spatial 50435001326, Mistmere 50435001323). No new local gameplay, benchmark, browser or human acceptance. No successor CI or publication. Existing blockers and next-selection requirement remain.
+Live origin/main 764d2ad3875619b83cd64100062483c2ad944dff, no open PRs. Exact push successes Check 50657883792, R1 50657883822, R2 50657883774, Spatial 50657883950, Mistmere 50657883945. No hosted results for unpublished commits. Preserve r4d-independent-locality-memory at e10a3e1008c9ee03958bed91c8cc71ba82349554 (59 ahead, 282 behind remote main).
 
 ```text
 Product:       0.1.4-prealpha
@@ -25,13 +19,27 @@ Benchmark:     3
 
 2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — Package A M0 and M1 complete, M2 current-state reconciliation next. Stop after M2.
+## Current assignment — Modernization Package A (M0–M2) COMPLETE locally. Stop here. FJ-06 engineering closed.
 
 ## Validation
+
+M1 and M2 repository audit and whitespace checks passed. M2 on Node 24.14.1, npm run check exited 1 (1161/1164 passed, zero skipped). Brasshaven Approach, Detail and Spatial pilot tests compare raw SVG strings. All three generated outputs matched the exact 764d2ad3 Git blobs and differed from local files only by CRLF (core.autocrlf=true). No test or asset edits. Aggregate census and benchmarks skipped after tests. Separate census ran, mechanics scale still below target (diagnostic). No new browser, independent human or phase evidence.
+
+### Prior FJ-06 evidence
 
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+M0 verified repository identity, recovery and public hosting. M1 reconciled explicit ordered sequences under one session budget with per-unit validation and handoff. M2 corrected stale assignment, contract and evidence labels across README, profile, pipeline, quality gates, catalog and research restart. Profile counts reflect the local Data 101 census. No product or contract changes.
+
+### Preservation and integration
+
+- The retired workspace now lives under ignored .codex-local/legacy-review/. Read its README first. Under review/docs/ retain SETTLEMENT_DESTINATION_CIRCULATION_PLAN.md and research/temporary-artifacts/destination-circulation-fixtures.json (18 synthetic cases, canonical false, zero grants). Inventory SHA-256 matches for 40 review and 184 validation files plus 517 archived dependencies. Keep outside Git.
+- The private migration archive’s `legacy-retirement/README.md` supersedes the path instructions in MIGRATION-HANDOFF.md. Verified all-refs.bundle (hash and nine refs), historical pack and four local refs/recovery/legacy tips including 0000bbd0. Both R3a-source.diff copies match. Six-file patch based on 6fa0c94d fails git apply --check at the pipeline, handoff and research restart. Never overlay historical coordination text. Separate review required before adopting any source.
+- Same GitHub repository ID 1022365298. Pages run 50657882884 and deployment 8708608438 succeeded on 764d2ad3. New /Hearth-and-Horizon/ URL, three CSS links and js/main.js returned 200. Old /ffxi-text-rpg/ returned 404. Public Pages settings API returned 404. Private integrations, external bookmarks and browser save continuity unverified. Treat main publication as a deployment.
+
+### Prior supplier harness
 
 scripts/browserJourney.mjs rechecks Journal and live context after every search or contact. It allows eight searches and three separate target actions and checks for one enabled acceptance before proceeding. tests/browserSupplierCommitment.test.js covers last-search discovery, greeting, stalls, exhaustion and unavailable or ambiguous acceptance.
 
@@ -43,11 +51,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Historical road consolidation 6fa0c94d passed all five workflows (see preflight); pipeline reconciled at FJ-06. Preserve the local R3a plan and 18 fixtures in the legacy review workspace and the migration recovery bundle and handoff. Hosting and relocation continuity remain unverified. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Local governance commits await authorized integration and exact hosted checks. Resolve checkout line endings separately before relying on a green local aggregate. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Finish M2 and stop. FJ-04/FJ-05/FJ-06 complete at engineering level. Next bounded unit is R3a source recovery and independent review for CP-02/R3b, only upon separate selection. Do not adopt provisional geometry, generate runtime movement permission, change ecology or promote First Playable. Preserve migration/Pages continuity questions for a separate authorized packet.
+On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
 
 ## Deferred ecology
 
@@ -59,4 +67,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities, refresh main/PRs/exact CI. FJ-06 engineering closeout is complete; do not rerun or reopen absent new evidence. On next user-selected geography unit recover the actual R3a plan and 18 synthetic fixtures before implementing CP-02/R3b; preserve provisional Broad Bench, canonical/knowledge boundaries, migration evidence, and deferred ecology. No automatic follow-on implementation.
+Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Package A is closed locally. Await selection before further modernization, geography or Skydive preparation. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.

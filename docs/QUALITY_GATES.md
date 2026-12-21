@@ -42,6 +42,10 @@ Census execution is a CI contract; census **target completion is not**. A mechan
 
 ## Current baseline
 
+Use the [runtime manifest](../js/text/version.js) and [version protocol](VERSIONING_AND_RELEASE_ROADMAP.md) for current contracts. See the [handoff](THREAD_HANDOFF.md) for the tested revision.
+
+### Historical rebaseline
+
 ```text
 Product:       0.1.0-prealpha
 Package:       0.1.0-prealpha

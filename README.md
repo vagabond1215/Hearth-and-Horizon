@@ -46,7 +46,7 @@ Data 82 historical census: 55 places, 48 named NPCs, 37 shops/services, 123 crea
 | Authority | Purpose |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Repository protocol |
-| [PROJECT_PROFILE.yaml](PROJECT_PROFILE.yaml) | Machine-readable current state |
+| [PROJECT_PROFILE.yaml](PROJECT_PROFILE.yaml) | Repository profile and version contracts |
 | [Development Direction](docs/DEVELOPMENT_DIRECTION.md) | Product vision and laws |
 | [Architecture](docs/ARCHITECTURE.md) | Runtime/state ownership |
 | [Roadmap](docs/ROADMAP.md) | Detailed maturity phases and acceptance gates |
@@ -56,6 +56,10 @@ Data 82 historical census: 55 places, 48 named NPCs, 37 shops/services, 123 crea
 | [System Catalog](docs/SYSTEM_CATALOG.md) | Engineering capabilities |
 | [Quality Gates](docs/QUALITY_GATES.md) | Technical validation |
 
-R1 browser/runtime baseline complete (9/9); R2 gameplay assessment blocked; current unit **R4.1 — activity progression repair**, active. See [repair ledger](docs/R4_1_ACTIVITY_PROGRESSION_REPAIR.md). See [R1 evidence](docs/R1_BROWSER_RUNTIME_BASELINE.md) and [R2 plan](docs/R2_FRESH_CHARACTER_JOURNEY.md). Crownfields Q2 and other expansion work deferred. Historical project history remains accessible in [the pre-rebaseline repository](https://github.com/vagabond1215/Hearth-and-Horizon/tree/ef12c76903aab4837d36f44d50aa2270712b88e4) and permanent engineering records.
+FJ-06 engineering closeout is complete. No gameplay unit is selected. See the [handoff](docs/THREAD_HANDOFF.md) for current evidence and blockers.
 
-The latest pre-rebaseline main Check and Pages succeeded on September 15, 2026; Q1 recorded 936/936 tests. Rebaseline Check 49027345193 passed 937/937 tests. R1 Check 49029706498 and browser 49029706551 passed on the R1 freeze. Initial R2 probe failed due to a test flaw; live Thornwall journey revealed actual blockers. Repair exact-head evidence pending.
+### Historical engineering evidence
+
+R1 passed 9/9. Initial R2 blockers led to R4.1. See [repair ledger](docs/R4_1_ACTIVITY_PROGRESSION_REPAIR.md). See [R1 evidence](docs/R1_BROWSER_RUNTIME_BASELINE.md) and [R2 plan](docs/R2_FRESH_CHARACTER_JOURNEY.md). Crownfields Q2 and other expansion work deferred. Historical project history remains accessible in [the pre-rebaseline repository](https://github.com/vagabond1215/Hearth-and-Horizon/tree/ef12c76903aab4837d36f44d50aa2270712b88e4) and permanent engineering records.
+
+The latest pre-rebaseline main Check and Pages succeeded on September 15, 2026; Q1 recorded 936/936 tests. Rebaseline Check 49027345193 passed 937/937 tests. R1 Check 49029706498 and browser 49029706551 passed on the R1 freeze. Initial R2 probe failed due to a test flaw; live Thornwall journey revealed actual blockers. See the [pipeline](docs/EXECUTION_PIPELINE.md) for subsequent repairs and journey results.
