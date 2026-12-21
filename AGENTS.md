@@ -170,3 +170,13 @@ These are condensed reminders; the authoritative detail remains in the docs abov
 - High-volume content generation follows stable original-world IDs, content-pack architecture, provenance/source-sink rules, and validation. Do not mass-produce content on top of transitional legacy nomenclature.
 - Prefer bounded, coherent current-model refactors over compatibility scaffolding or unbounded rewrites; pre-alpha save breakage is acceptable when it materially improves the canonical design.
 - Follow the repository version protocol and player-evidence milestone gates; do not advance product maturity merely because engineering work was completed.
+
+## Authorized sequences
+
+An explicit order may authorize several bounded work orders. Verify their scope and stopping point against the execution pipeline before starting. Validate and update the handoff after each unit. Stop at the authorized boundary or earlier if session limits, prerequisites, validation or approval gates require it. A roadmap or a bare continuation request cannot extend the sequence. Phase promotion still requires fresh-profile browser evidence, independent human review and owner approval.
+
+## Pending modernization checkpoint
+
+Before further routine work, review [MODERNIZATION_PROMPT.md](MODERNIZATION_PROMPT.md). Prioritize modernization only when the current status permits it without damaging or interrupting the active process chain. Verify current state and classify SAFE_NOW, SAFE_PARTIAL or DEFERRED. If unsafe, preserve the existing authorized sequence and reach the nearest safe checkpoint, then reassess; do not bypass validation, recovery, integration, migration, publication or owner approval gates. This note does not authorize product implementation or turn inspection-only requests into edits. Remove or mark this checkpoint completed only after modernization is validated and reconciled.
+
+SAFE_PARTIAL. The [owner decision](docs/MODERNIZATION_OWNER_DECISION_20261220.md) is reflected above. Review remaining maturity evidence without selecting another work order. Choose among capable, authorized routes by total resources per verified result, including retries. Ask before any increase in allowance use or reasoning effort.

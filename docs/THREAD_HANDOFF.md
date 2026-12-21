@@ -4,6 +4,10 @@
 
 ## Checkpoint
 
+2026-12-20 governance reconciliation, SAFE_PARTIAL. Local parent f3b6ffd7 and inspected main 764d2ad3875619b83cd64100062483c2ad944dff. No open PRs at inspection. Merged guidance permits only explicitly bounded sequences and preserves the existing assignment, session budget, evidence and phase gates. Five GitHub push runs succeeded on the remote parent (50657883774, 50657883822, 50657883950, 50657883792, 50657883945). Scope and whitespace checks cover this documentation change. No local runtime, human, browser or hosted merge acceptance. Next action remains separate selection. No phase or contract changes.
+
+### Prior governance evidence
+
 2026-12-20 governance review COMPLETE. Inspected main f1e50bc962650a4277cb325181f85a1c0ec329a0, no open PRs. Local documentation successor changes AGENTS.md routing and this checkpoint only. Reviewed the diff and preserved the hard budget and existing assignment. GitHub push results for that parent succeeded (Check 50435001545, R1 50435001304, R2 50435001337, Spatial 50435001326, Mistmere 50435001323). No new local gameplay, benchmark, browser or human acceptance. No successor CI or publication. Existing blockers and next-selection requirement remain.
 
 ```text
