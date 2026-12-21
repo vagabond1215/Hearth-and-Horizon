@@ -4,6 +4,10 @@
 
 ## Checkpoint
 
+2026-12-20 local main 53c3e952425797e66ee7dfdcc459a089f34e25b6, clean single checkout, two unpublished governance commits above origin/main 764d2ad3875619b83cd64100062483c2ad944dff. M0 SAFE_PARTIAL for local governance only. M1 reconciled the December 20 decision with the existing sequence rule. Repository contract audit and whitespace checks required before advancing.
+
+### Earlier governance evidence
+
 2026-12-20 governance reconciliation, SAFE_PARTIAL. Local parent f3b6ffd7 and inspected main 764d2ad3875619b83cd64100062483c2ad944dff. No open PRs at inspection. Merged guidance permits only explicitly bounded sequences and preserves the existing assignment, session budget, evidence and phase gates. Five GitHub push runs succeeded on the remote parent (50657883774, 50657883822, 50657883950, 50657883792, 50657883945). Scope and whitespace checks cover this documentation change. No local runtime, human, browser or hosted merge acceptance. Next action remains separate selection. No phase or contract changes.
 
 ### Prior governance evidence
@@ -21,7 +25,7 @@ Benchmark:     3
 
 2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — FJ-06 engineering closeout COMPLETE; next bounded unit requires separate selection
+## Current assignment — Package A M0 and M1 complete, M2 current-state reconciliation next. Stop after M2.
 
 ## Validation
 
@@ -43,7 +47,7 @@ Historical road consolidation 6fa0c94d passed all five workflows (see preflight)
 
 ## Next bounded action
 
-FJ-04/FJ-05/FJ-06 complete at engineering level. Next bounded unit is R3a source recovery and independent review for CP-02/R3b, only upon separate selection. Do not adopt provisional geometry, generate runtime movement permission, change ecology or promote First Playable. Preserve migration/Pages continuity questions for a separate authorized packet.
+Finish M2 and stop. FJ-04/FJ-05/FJ-06 complete at engineering level. Next bounded unit is R3a source recovery and independent review for CP-02/R3b, only upon separate selection. Do not adopt provisional geometry, generate runtime movement permission, change ecology or promote First Playable. Preserve migration/Pages continuity questions for a separate authorized packet.
 
 ## Deferred ecology
 

@@ -65,7 +65,7 @@ Hearth & Horizon is not production-ready and old local saves are **not** a desig
 
 ## Scope preservation
 
-A user prompt is a bounded work order, not blanket authorization to execute the entire roadmap.
+A user prompt authorizes one bounded unit by default. For an explicitly ordered sequence, follow [Authorized sequences](#authorized-sequences).
 
 - Complete the requested unit and the directly necessary fixes, migrations, tests, documentation, and CI cleanup needed to leave that unit coherent.
 - `Next`, `Following`, roadmap, execution-pipeline, handoff, and milestone sections describe future sequencing; they do **not** authorize an agent to keep launching subsequent independent milestones without returning to the user.
@@ -173,7 +173,7 @@ These are condensed reminders; the authoritative detail remains in the docs abov
 
 ## Authorized sequences
 
-An explicit order may authorize several bounded work orders. Verify their scope and stopping point against the execution pipeline before starting. Validate and update the handoff after each unit. Stop at the authorized boundary or earlier if session limits, prerequisites, validation or approval gates require it. A roadmap or a bare continuation request cannot extend the sequence. Phase promotion still requires fresh-profile browser evidence, independent human review and owner approval.
+An explicit order may authorize several bounded work orders. Record the ordered units and final stopping point in the handoff and check dependencies against the execution pipeline. Validate each unit and update the handoff before advancing. The session clock runs across the entire sequence. Stop at the authorized boundary or earlier if session limits, prerequisites, validation or approval gates require it. A roadmap or a bare continuation request cannot extend the sequence. Phase promotion still requires fresh-profile browser evidence, independent human review and owner approval.
 
 ## Pending modernization checkpoint
 

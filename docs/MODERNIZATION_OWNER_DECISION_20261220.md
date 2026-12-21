@@ -2,7 +2,7 @@
 
 Repository: vagabond1215/Hearth-and-Horizon (https://github.com/vagabond1215/Hearth-and-Horizon) only.
 
-Status: Owner-confirmed direction; implementation pending safe entry and applicable validation.
+Status: Reconciled in Package A M1. [AGENTS.md](../AGENTS.md#authorized-sequences) governs execution. The original direction follows for provenance.
 
 ## Decision and reconciliation
 
