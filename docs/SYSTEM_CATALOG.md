@@ -28,6 +28,226 @@ Data:          101
 Benchmark:     3
 ```
 
+## Technical maturity inventory
+
+Package B M3 covers the production tree at 4615216c864df1dc6159ed2a83bba7d8537f17d7. The [manifest](../js/text/version.js) supplies stable SYSTEM_VERSIONS keys and engineering revisions. Each key identifies a representative subsystem within the named area. A revision describes that subsystem only. [Initial state](../js/text/gameState.js), [current schema](../js/text/systems/currentGameStateSchema.js) and [save](../js/text/save.js) distinguish stored fields from reconstructed projections. Paths show a real caller → dependency. UI controls and service consumers are named separately. Simulation, storage, UI and measurement infrastructure have no independent authored content catalog.
+
+**How to read the evidence.** Integrated means a production consumer uses the implementation. Instrumented means a separate measurement harness exists. The linked tests passed in B0 on Node 24.14.1. E1 covers a contract and E2 covers an integrated flow, including seeded or injected scenarios. These are conservative claims for the described behavior. A field in the save model alone does not establish a successful browser reopen.
+
+Prior E3 references are limited to the ordinary introductory hunt and unassisted T2a trade path recorded at e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, [R2 job 155608574877](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/50432315507/job/155608574877). The [workflow](../.github/workflows/fresh-character-journey.yml) separates DEV1 and T2d assisted runs, T2e natural wire and the diagnostic advanced challenge. The [browser harness](../scripts/browserBaseline.mjs) creates a fresh context. No new browser run, E4, E5, general balance or phase acceptance is claimed. Review targets below are proposed checks within the [roadmap](ROADMAP.md), without work authorization.
+
+[Character and world](#character-and-world) · [Materials and livelihoods](#materials-and-livelihoods) · [Community and home](#community-and-home) · [Application and operations](#application-and-operations)
+
+### Character and world
+
+#### Character progression — `progression` 0.8.1
+
+**Integrated** · E2 · [playerDangerRecoveryFlow](../tests/playerDangerRecoveryFlow.test.js)
+
+player.jobs and player.progression retain discipline XP. skillProgressionEngine owns skills against skillCaps.
+
+[rewardEngine](../js/text/systems/rewardEngine.js) → [progressionEngine](../js/text/systems/progressionEngine.js) with [expTables](../js/text/data/expTables.js). Victory awards XP. playerInformationEngine projects effective skills. Use still depends on gear and capability.
+
+**0.2 review.** A numeric gain may go unnoticed. Have a player explain an earned change after reopening and use it.
+
+#### Simulation and timed work — `activityAdvance` 0.7.0
+
+**Integrated** · E2 · [activeTaskPersistenceMatrix](../tests/activeTaskPersistenceMatrix.test.js)
+
+worldTime.totalSeconds supplies the clock. simulation holds controls and tasks retain deadlines. timedTaskEngine supplies task identity.
+
+[domApp](../js/text/ui/domApp.js) → [activityAdvanceEngine](../js/text/systems/activityAdvanceEngine.js). Finish advances to a work, travel or hands-on boundary via simulationInterruptEngine. The domain reconciles the result.
+
+**0.2 review.** Boundary coverage varies by activity. Pause mid-work, reopen and finish once without time drift or a retained task.
+
+#### Navigation and transport — `transport` 0.4.2
+
+**Integrated** · E2 · [transportEngine](../tests/transportEngine.test.js)
+
+currentPlaceId, position, atlas and travel retain location and journey state. places defines endpoints.
+
+[domApp](../js/text/ui/domApp.js) → [travelEngine](../js/text/systems/travelEngine.js) with [routeCatalog](../js/text/data/routeCatalog.js). Start travel or book through transportEngine. Time, carried load and fare constrain arrival. World reads known destinations.
+
+**0.2 review.** Pilot geometry grants no movement. Complete a disclosed round trip and recover from an unaffordable departure.
+
+#### Locality and discovery — `localityNavigation` 0.5.2
+
+**Integrated** · E2 · [currentSchemaDiscoveryPersistence](../tests/currentSchemaDiscoveryPersistence.test.js)
+
+localKnowledge, atlas and activePoiId retain observations and entry context. localKnowledgeEngine owns knowledge.
+
+[uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [localityEngine](../js/text/systems/localityEngine.js) with [pointsOfInterest](../js/text/data/pointsOfInterest.js). Search and entry feed gameViewModel and minimap. Availability depends on place and learned facts.
+
+**0.2 review.** Discovery, arrival and entry can be confused. Revisit a learned service after reload without exposing unknown addresses.
+
+#### Combat and defeat — `battleEngine` 0.14.0
+
+**Integrated** · E2, prior E3 introductory hunt · [playerDangerRecoveryFlow](../tests/playerDangerRecoveryFlow.test.js)
+
+activeBattle and combatSequence own encounters. activeBattlePersistence validates snapshots. seedEntities and equipped weapons constrain actions.
+
+[combatActionEngine](../js/text/systems/combatActionEngine.js) → [battleEngine](../js/text/systems/battleEngine.js). domApp starts encounters and attacks. combatTurnEngine advances readiness. Victory feeds rewards and defeat leads to recovery.
+
+**0.2 review.** The advanced loss is diagnostic. Explain a tactical choice, survive or retreat and resume a goal after a setback.
+
+### Materials and livelihoods
+
+#### Ecology and gathering — `ecologyState` 0.4.0
+
+**Integrated** · E2 · [ecologyEngine](../tests/ecologyEngine.test.js)
+
+ecology.populations and ecology.gatheringSources retain independent balances. resourceItemRegistry defines outputs.
+
+[gatheringWorkEngine](../js/text/systems/gatheringWorkEngine.js) → [ecologyEngine](../js/text/systems/ecologyEngine.js) with [ecologyRegistry](../js/text/data/ecologyRegistry.js). domApp starts gathering or a population encounter. Time replenishes stock. rewardEngine consumes population evidence.
+
+**0.3 review.** One hunt cannot establish sustainable supply. Observe depletion and timed renewal across a reload with existing sources only.
+
+#### Resource recovery — `resourceRecoveryWork` 0.4.0
+
+**Integrated** · E2, prior E3 introductory hunt · [playerDangerRecoveryFlow](../tests/playerDangerRecoveryFlow.test.js)
+
+resourceOpportunityEngine owns resourceOpportunities. Persist the task and its outcome with source identity.
+
+[domApp](../js/text/ui/domApp.js) → [resourceRecoveryWorkAdapter](../js/text/systems/resourceRecoveryWorkAdapter.js) with [resourceItemRegistry](../js/text/data/resourceItemRegistry.js). Body recovery checks tool tags, proficiency and activity conflicts. activityAdvanceEngine reconciles into physical material.
+
+**0.2 review.** Tool refusals risk a dead end. Acquire a valid tool normally, recover once and trace the material into storage after reopen.
+
+#### Inventory and load — `carriedInventory` 0.2.0
+
+**Integrated** · E2 · [t2bProductionLots](../tests/t2bProductionLots.test.js)
+
+player.inventoryState.containers owns stacks and lots. save rebuilds inventory aliases. itemSchema defines item shape.
+
+[shopEngine](../js/text/systems/shopEngine.js) → [inventoryEngine](../js/text/systems/inventoryEngine.js) with [inventoryContainers](../js/text/data/inventoryContainers.js). Trade adds or removes quantity. Production consumes lots and the equipment UI uses containers. carriedLoadEngine constrains travel.
+
+**0.2 review.** Capacity and reservations can strand output. Resolve a full bag and verify lot ancestry and quantity after reopening.
+
+#### Economy and trade — `shopTransactions` 0.7.0
+
+**Integrated** · E2, prior E3 trade · [t2aLeatherTrade](../tests/t2aLeatherTrade.test.js)
+
+player.wallet.coin and inventoryState retain balances and goods. currencyCatalog defines denominations.
+
+[domApp](../js/text/ui/domApp.js) → [shopEngine](../js/text/systems/shopEngine.js) with [shopCatalogs](../js/text/data/shopCatalogs.js). Buy and sell at the current shop. walletEngine and inventory checks guard transfers. The service board reads offers.
+
+**0.2 review.** A single sale cannot establish balance. Show affordable resupply after delivery and unchanged balances after a refused purchase.
+
+#### Production — `production` 0.4.0
+
+**Integrated** · E2, prior E3 trade, assisted copper · [t2dCopperRecycling](../tests/t2dCopperRecycling.test.js)
+
+work records, tasks and inventory preserve input lots, bound tools and outputs. tradeWorkshopCatalog describes operations.
+
+[domApp](../js/text/ui/domApp.js) → [productionEngine](../js/text/systems/productionEngine.js) with [productionCatalog](../js/text/data/productionCatalog.js). Start or claim via DOM. Facility, workstation and proficiency checks constrain work. activityAdvanceEngine reconciles output.
+
+**0.2 review.** Assisted recycling leaves acquisition open. Source materials through play, finish a timed job and use or sell its output once.
+
+### Community and home
+
+#### Commitments — `commitments` 0.11.0
+
+**Integrated** · E2 · [commitmentContinuity](../tests/commitmentContinuity.test.js)
+
+commitments retains acceptance, resolution and follow-up independently of Journal display.
+
+[uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [commitmentEngine](../js/text/systems/commitmentEngine.js) with [commitments](../js/text/data/commitments.js). Journal accept and resolve actions evaluate location, delivery provenance and eligibility. Rewards feed relationships.
+
+**0.2 review.** Supplier discovery can delay acceptance. Find a contact without hints, deliver, reopen and verify one reward and a visible next goal.
+
+#### Relationships — `relationships` 0.2.0
+
+**Integrated** · E2 · [commitmentContinuity](../tests/commitmentContinuity.test.js)
+
+relationships holds NPC-specific records. socialRequirementEngine evaluates thresholds.
+
+[commitmentEngine](../js/text/systems/commitmentEngine.js) → [relationshipEngine](../js/text/systems/relationshipEngine.js) with [socialRequirements](../js/text/data/socialRequirements.js). Commitment outcomes update standing. Follow-up and party eligibility consume it through Journal and recruitment actions.
+
+**0.3 review.** Threshold changes may be invisible. Revisit on a later day and identify which interaction changed and why.
+
+#### NPC schedules and presence — `npcSchedules` 0.9.0
+
+**Integrated** · E2 · [playerHouseholdCommunityFlow](../tests/playerHouseholdCommunityFlow.test.js)
+
+seedEntities plus party participation rebuild npcs via npcWorldProjection. Availability derives from worldTime.
+
+[localityEngine](../js/text/systems/localityEngine.js) → [npcScheduleEngine](../js/text/systems/npcScheduleEngine.js) with [npcSchedules](../js/text/data/npcSchedules.js). Local services, commitment checks and recruitment query authored windows against place and POI. No independent NPC clock.
+
+**0.2 review.** Closed services may strand a player. Recognize a closed contact, return during its window after reload and find one correct presence.
+
+#### Companions — `companions` 0.4.0
+
+**Integrated** · E2 · [partyCombatIntegration](../tests/partyCombatIntegration.test.js)
+
+party retains recruitment and participation. NPC projection derives from seeds and membership.
+
+[uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [partyEngine](../js/text/systems/partyEngine.js) with [companions](../js/text/data/companions.js). Recruit, join, leave and set approach through intents. Relationship and schedule checks precede participation. Combat consumes active allies.
+
+**0.3 review.** Roster integration leaves comprehension open. Recruit, travel, fight, dismiss and reload without duplicate allies or NPCs.
+
+#### Home infrastructure — `homeInfrastructure` 0.5.0
+
+**Integrated** · E2 · [playerHomeInfrastructureFlow](../tests/playerHomeInfrastructureFlow.test.js)
+
+projects retains contributions and labor. inventoryState holds container unlocks and placed furniture.
+
+[uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [homeInfrastructureEngine](../js/text/systems/homeInfrastructureEngine.js) with [homeInfrastructure](../js/text/data/homeInfrastructure.js). Journal starts a project and contributes carried materials. projectEngine and activityAdvanceEngine reconcile benefits for storage and work.
+
+**0.4 review.** No ordinary multi-day study. Build from gathered inputs and verify one lasting benefit on return from another place.
+
+#### Cultivation — `cultivation` 0.3.1
+
+**Integrated** · E2 · [playerCultivationStewardshipFlow](../tests/playerCultivationStewardshipFlow.test.js)
+
+cultivation holds the home plot. Work and tasks track effort. resourceProvenance constrains harvest.
+
+[uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [cultivationEngine](../js/text/systems/cultivationEngine.js) with [resourceItems](../js/text/data/resourceItems.js). Prepare, plant, tend and harvest depend on home access, inventory, Coin and fictional days. Produce feeds household commitments.
+
+**0.4 review.** Sweetroot demonstrates a narrow loop. Leave home, return after growth, harvest once and deliver produce across saves.
+
+### Application and operations
+
+#### Account and character persistence — `accountSaves` 0.7.1
+
+**Integrated** · E2 · [activeTaskPersistenceMatrix](../tests/activeTaskPersistenceMatrix.test.js)
+
+Account 5 and Game State 23 use localStorage. currentGameStateSchema and validation constrain loads. Derived projections rebuild.
+
+[domApp](../js/text/ui/domApp.js) → [save](../js/text/save.js). Profile selection and gameplay saves encode character state. Reload feeds the DOM and restores inventory links.
+
+**0.2 review.** Local credentials are reversible and old saves unsupported. Use disposable credentials, close and reopen, compare identity, time, tasks, items and commitments.
+
+#### Player interface — `domUi` 0.10.10
+
+**Integrated** · E1, prior E3 trade · [uiArchitecture](../tests/uiArchitecture.test.js)
+
+uiState owns transient selection. gameViewModel derives presentation from state and known content. Save authority stays in save.
+
+[domApp](../js/text/ui/domApp.js) → [gameViewModel](../js/text/ui/gameViewModel.js). main mounts domRoot. domRenderer presents actions. domApp routes events through uiIntentDispatcher or domain handlers.
+
+**0.2 review.** Script success leaves usability open. Complete the ordinary path by keyboard and on a narrow viewport with readable refusal feedback.
+
+#### Resource lifecycle — `lifecycleHarness` 0.13.0
+
+**Integrated** · E1 mount and E2 engine · [longSessionLifecycle](../tests/longSessionLifecycle.test.js)
+
+Root owns app and enhancement teardown. domApp owns listeners and movementTimer. Handles stay outside saves.
+
+[main](../js/main.js) → [domRoot](../js/text/ui/domRoot.js). Mount installs the DOM and onboarding. Unmount disposes enhancements and destroys the app. Domain owners release timed tasks.
+
+**0.3 review.** Engine retention checks omit browser heap trends. Repeat mounts, play and reopen cycles with one input response and no retained timers or growing task backlog.
+
+#### Performance — `performanceHarness` 0.3.0
+
+**Instrumented** · E1 · [benchmarkProtocol](../tests/benchmarkProtocol.test.js)
+
+Benchmark 3 owns workload setup and measurements. Samples are external evidence with no gameplay or save authority.
+
+[benchmark](../scripts/benchmark.js) → [benchmarkSuite](../scripts/benchmarkSuite.js). The command line exercises runtime workloads including ticks, routes and attacks. DOM responsiveness requires separate observation.
+
+**0.3 review.** No approved hard threshold. Compare repeated like-for-like samples and browser input latency during the representative session, documenting regressions.
+
+Additional checks cover [NPC projection rebuild](../tests/currentSchemaNpcWorldProjection.test.js), [DOM teardown](../tests/domRootLifecycle.test.js) and [wallet atomicity](../tests/combatCashAuthority.test.js). Apply the [resource lifecycle](RESOURCE_LIFECYCLE.md) and [performance budget](PERFORMANCE_BUDGET.md) when interpreting results.
+
 ## T2c composite woodwork and weatherproof gear
 
 Data 86: [T2c](T2C_ELDERWOOD_COMPOSITE.md) adds five occupational classifications and fixed capabilities while retaining recipe contracts and home sealing. Integrated tests, Check and assisted composite browser pass. COMPLETE at bounded engineering evidence level.
@@ -192,7 +412,7 @@ Waymeet Marches composes existing geography, route, ecology, resource, productio
 - 3 relay NPCs; 2 schedules; 4 service POIs;
 - `pack-waymeet-marches-ecology` and `pack-waymeet-marches-cairnward`;
 - raw production utilization **124/135**;
-- Historical note: this Waymeet Marches tranche predated later combat/persistence revisions. The current global baseline is Game State 21 / Data 82; this section retains the Data 57 regional composition evidence only.
+- Historical note: this Waymeet Marches tranche predated later combat/persistence revisions. The Game State 21 / Data 82 snapshot retained this Data 57 regional composition evidence.
 
 Measured current breadth: **55 places, 48 named NPCs, 37 service sites, 123 creatures, 143 sources, 410 items, 254 recipes/processes, 25 routes, 27 schedules, 43 packs, and 1,365 pack-owned records**.
 
@@ -295,7 +515,7 @@ Promoted aggregate versions include `productionCatalog 0.15.0`, `productionItems
 | Long-session lifecycle harness | integrated | Multi-day save/load/resource-retention coverage. |
 | Hosted Check | integrated | Repository Audit + Test + Census + Benchmark 3 + Sample on Node 24; Lower Deepvein implementation freeze Check #1577 and promoted Data 56 Check #1580 both passed 791/791 tests with Repository Audit, Census, Benchmark 3, and Benchmark Sample green. |
 
-## Content infrastructure and regional packs — current through Data 82
+## Content infrastructure and regional packs — historical snapshot through Data 82
 
 | System | Status | Notes |
 | --- | --- | --- |

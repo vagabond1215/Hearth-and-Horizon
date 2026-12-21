@@ -21,7 +21,7 @@ Benchmark:     3
 
 2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — Package B ordered B0 → M3 → M4. B0 complete, M3 next. Stop after M4. FJ-06 engineering closed.
+## Current assignment — Package B ordered B0 → M3 → M4. B0 and M3 complete, M4 next. Stop after M4. FJ-06 engineering closed.
 
 ## Validation
 
@@ -36,6 +36,8 @@ M1 and M2 repository audit and whitespace checks passed. M2 on Node 24.14.1, npm
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+M3 traced 20 system areas in [SYSTEM_CATALOG](SYSTEM_CATALOG.md#technical-maturity-inventory) at B0 4615216c. Verified 20 unique manifest keys and revisions, direct imports, content references and changed link paths. All 87 tests across 19 linked files passed with zero skips. Separate E1/E2, prior ordinary journeys and assisted scenarios.
 
 B0 verified live tips, four unpublished commits, review inventory, fixtures, bundle hash and complete history. Rechecked Pages and found no tracked links to the former Pages prefix. No publication or recovery changes.
 
@@ -61,7 +63,7 @@ Local governance commits await authorized integration and exact hosted checks. C
 
 ## Next bounded action
 
-Next, inventory source-backed maturity in SYSTEM_CATALOG, then reconcile ROADMAP and versions. On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
+Next, reconcile ROADMAP and versions. On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
 
 ## Deferred ecology
 
