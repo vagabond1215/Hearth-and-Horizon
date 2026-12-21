@@ -346,14 +346,16 @@ progression:
   historical_main_sha: ef12c76903aab4837d36f44d50aa2270712b88e4
   historical_engineering_fields_below_are_not_current_work_authorization: true
   current_phase: '0.1'
-  current_track: modernization-package-a
+  current_track: modernization-package-b
   current_track_status: complete-local-safe-partial
   completed_track: 0.9.400-economy-production-depth
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
-  latest_bounded_unit: FJ-06
-  latest_bounded_unit_status: engineering-closeout-complete
+  latest_bounded_unit: M4-roadmap-reconciliation
+  latest_bounded_unit_status: complete-local
+  last_journey_unit: FJ-06
+  last_journey_unit_status: engineering-closeout-complete
   historical_baseline: R1-reproducible-browser-runtime-baseline
   historical_baseline_status: complete-check-49029706498-937-of-937-browser-49029706551-9-of-9
   latest_data_bounded_unit: brasshaven-canonical-address-registry-48cfd5fe

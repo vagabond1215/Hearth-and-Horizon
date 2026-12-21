@@ -20,16 +20,9 @@ The semantic DOM/CSS shell is the active player interface. Canvas code remains b
 
 ## Current runtime baseline
 
-```text
-Product:       0.1.0-prealpha
-Package:       0.1.0-prealpha
-Account Save:  5
-Game State:    21
-Data:          82
-Benchmark:     3
-```
+The [runtime manifest](../js/text/version.js) and [version protocol](VERSIONING_AND_RELEASE_ROADMAP.md) define 0.1.4-prealpha, Account Save 5, Game State 23, Data 101 and Benchmark 3. See the [system inventory](SYSTEM_CATALOG.md#technical-maturity-inventory) for production paths and evidence. The following engineering sections retain the revisions and sequencing at their respective checkpoints.
 
-Data 82 is the current authored/mechanics-data checkpoint. Historical Product 0.9.500.2 closed Q1 Ironspine Watchpost Trust & Warden Companion Slice; Game State 21 remains unchanged. Q1 composes production provenance, relationship requirements, schedules, locality, and party continuity. Q2 is deferred; R1 is selected. Architectural evidence is not player acceptance.
+At Product 0.9.500.2, Game State 21 and Data 82, Q1 Ironspine Watchpost Trust & Warden Companion combined production provenance, relationship requirements, schedules, locality and party continuity. Q2 remains deferred.
 
 ## 0.9.400 production/item authority
 
@@ -1205,4 +1198,4 @@ Job                96600958329
 
 Presentation adapters, projections, content packs and catalog registries may make canonical state/content easier to organize and operate, but they must not become second gameplay authorities.
 
-Historical packet sequencing above is retained for provenance only. The current authored-data baseline is Data 82; the current runtime/persistence baseline is Product 0.9.500.2 / Game State 21. `0.9.200 Adventure Vertical Slices`, `0.9.300 Advanced Combat / Training`, and `0.9.400 Economy / Production Depth` are COMPLETE. `0.9.500 Quest / Social Depth` is ACTIVE: Q0 and Q1 are complete and Q2 Crownfields Grange Allocation Choice & Social Consequence is selected / not started. Current next-work authority lives in `docs/THREAD_HANDOFF.md`, `docs/EXECUTION_PIPELINE.md`, `docs/ROADMAP.md`, and `docs/PHASE_0_9_IMPLEMENTATION_PLAN.md`.
+Historical packet sequencing above is retained for provenance only. At the Data 82 checkpoint (Product 0.9.500.2 / Game State 21), the following tracks were recorded. `0.9.200 Adventure Vertical Slices`, `0.9.300 Advanced Combat / Training`, and `0.9.400 Economy / Production Depth` were complete. `0.9.500 Quest / Social Depth` closed Q0 and Q1. Crownfields Q2 was selected at that time and is now deferred. See the [pipeline](EXECUTION_PIPELINE.md) and [handoff](THREAD_HANDOFF.md) for current work.

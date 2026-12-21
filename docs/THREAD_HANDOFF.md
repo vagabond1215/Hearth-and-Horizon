@@ -21,9 +21,11 @@ Benchmark:     3
 
 2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — Package B ordered B0 → M3 → M4. B0 and M3 complete, M4 next. Stop after M4. FJ-06 engineering closed.
+## Current assignment — Package B COMPLETE locally (B0 → M3 → M4). Stop here. FJ-06 engineering closed.
 
 ## Validation
+
+M4 local candidate on 7f031741, before this evidence note, passed npm run check on Node 24.14.1 (1164/1164, zero skips, audit, census, benchmark and sample). Mechanics-scale targets remain unmet and diagnostic. Compared against 4174e86d, the evidence ladder, phase map and text from the First Playable contract onward are unchanged. Verified profile parsing, phase hold, source revisions, changed link paths and zero runtime, test or geometry diff. No exact hosted results for the seven unpublished commits. No new E3, E4 or E5 evidence.
 
 B0 reproduced three failures (10/13) with system core.autocrlf=true and no SVG attributes. Scoped text eol=lf to the three raw-string snapshots. Existing checkouts may need to refresh those three files from the index after verifying no edits. Verified LF and byte identity with HEAD. Focused 13/13 and npm run check PASS on 4174e86d plus attributes (1164/1164, zero skips, audit, census, benchmark and sample). No browser or human retest.
 
@@ -36,6 +38,8 @@ M1 and M2 repository audit and whitespace checks passed. M2 on Node 24.14.1, npm
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+M4 follows M3 7f031741969a8de720826623e083840abaaf02bb. Reconciled roadmap dependencies, architecture, profile and Data 101 protocol without changing contracts or phase criteria.
 
 M3 traced 20 system areas in [SYSTEM_CATALOG](SYSTEM_CATALOG.md#technical-maturity-inventory) at B0 4615216c. Verified 20 unique manifest keys and revisions, direct imports, content references and changed link paths. All 87 tests across 19 linked files passed with zero skips. Separate E1/E2, prior ordinary journeys and assisted scenarios.
 
@@ -59,11 +63,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Local governance commits await authorized integration and exact hosted checks. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Local governance and checkout policy commits await authorized integration and exact hosted checks. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Next, reconcile ROADMAP and versions. On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
+On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
 
 ## Deferred ecology
 
@@ -75,4 +79,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Resume only the remaining authorized Package B units. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
+Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Package B closed locally. Stop until a new bounded order. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
