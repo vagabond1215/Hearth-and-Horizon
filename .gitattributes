@@ -1,0 +1,4 @@
+# These renderer snapshots are compared byte for byte, including the final LF.
+/docs/map-pilots/brasshaven-approach-comparison.svg text eol=lf
+/docs/map-pilots/brasshaven-frontage-detail.svg text eol=lf
+/docs/map-pilots/brasshaven-spatial-projection.svg text eol=lf

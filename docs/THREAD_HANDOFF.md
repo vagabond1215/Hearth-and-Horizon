@@ -4,7 +4,9 @@
 
 ## Checkpoint
 
-2026-12-20 (local). Package A **SAFE_PARTIAL**. Single clean checkout at the project root on entry, main 53c3e952425797e66ee7dfdcc459a089f34e25b6 including unpublished f3b6ffd7 and its governance merge. M1 15f9eae1743b5af625356d1f26e9f1ed7210e77e precedes this M2 documentation checkpoint. Resolve actual local and remote tips again before integration.
+Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions.
+
+2026-12-21. Package B **SAFE_PARTIAL** for local work. Entered on clean main 4174e86dc3604f16c97966cbd15e3fb73e39b51a with four unpublished commits (f3b6ffd7, 53c3e952, 15f9eae1 and 4174e86d). One worktree. Package A complete locally.
 
 Live origin/main 764d2ad3875619b83cd64100062483c2ad944dff, no open PRs. Exact push successes Check 50657883792, R1 50657883822, R2 50657883774, Spatial 50657883950, Mistmere 50657883945. No hosted results for unpublished commits. Preserve r4d-independent-locality-memory at e10a3e1008c9ee03958bed91c8cc71ba82349554 (59 ahead, 282 behind remote main).
 
@@ -19,9 +21,13 @@ Benchmark:     3
 
 2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
 
-## Current assignment — Modernization Package A (M0–M2) COMPLETE locally. Stop here. FJ-06 engineering closed.
+## Current assignment — Package B ordered B0 → M3 → M4. B0 complete, M3 next. Stop after M4. FJ-06 engineering closed.
 
 ## Validation
+
+B0 reproduced three failures (10/13) with system core.autocrlf=true and no SVG attributes. Scoped text eol=lf to the three raw-string snapshots. Existing checkouts may need to refresh those three files from the index after verifying no edits. Verified LF and byte identity with HEAD. Focused 13/13 and npm run check PASS on 4174e86d plus attributes (1164/1164, zero skips, audit, census, benchmark and sample). No browser or human retest.
+
+### Package A history
 
 M1 and M2 repository audit and whitespace checks passed. M2 on Node 24.14.1, npm run check exited 1 (1161/1164 passed, zero skipped). Brasshaven Approach, Detail and Spatial pilot tests compare raw SVG strings. All three generated outputs matched the exact 764d2ad3 Git blobs and differed from local files only by CRLF (core.autocrlf=true). No test or asset edits. Aggregate census and benchmarks skipped after tests. Separate census ran, mechanics scale still below target (diagnostic). No new browser, independent human or phase evidence.
 
@@ -31,7 +37,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-M0 verified repository identity, recovery and public hosting. M1 reconciled explicit ordered sequences under one session budget with per-unit validation and handoff. M2 corrected stale assignment, contract and evidence labels across README, profile, pipeline, quality gates, catalog and research restart. Profile counts reflect the local Data 101 census. No product or contract changes.
+B0 verified live tips, four unpublished commits, review inventory, fixtures, bundle hash and complete history. Rechecked Pages and found no tracked links to the former Pages prefix. No publication or recovery changes.
 
 ### Preservation and integration
 
@@ -51,11 +57,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Local governance commits await authorized integration and exact hosted checks. Resolve checkout line endings separately before relying on a green local aggregate. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Local governance commits await authorized integration and exact hosted checks. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
+Next, inventory source-backed maturity in SYSTEM_CATALOG, then reconcile ROADMAP and versions. On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
 
 ## Deferred ecology
 
@@ -67,4 +73,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Package A is closed locally. Await selection before further modernization, geography or Skydive preparation. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
+Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Resume only the remaining authorized Package B units. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
