@@ -8,6 +8,14 @@ These repository-level gates supplement the current handoff, execution pipeline,
 
 Technical Check is necessary but not sufficient for phase advancement. Apply the evidence ladder, fresh-profile browser restrictions, blocker definitions and independent play criteria in [ROADMAP.md](ROADMAP.md). Historical packet gates below remain regression evidence, not current assignments.
 
+## Offline governance checks
+
+Run `npm run audit:repo` and `node --test tests/repositoryContractAudit.test.js`. The audit reads the repository's two-space profile scalars, current six-field text fences, named Markdown sections and the single-line run steps of the hosted test job. Keep historical versions under separate headings outside the current summaries. The [catalog](SYSTEM_CATALOG.md#technical-maturity-inventory) supplies the inventory. Each fourth-level heading uses a unique manifest key and revision. Keep its evidence level, test link and direct caller → dependency links with the entry. Changes to these formats or to the 20-area baseline require explicit review of the checks.
+
+Under Current assignment, pipeline and handoff share one `Assignment: track | unit | status` line. For active or blocked units use matching profile track and unit statuses and set current_normal_work to that unit. At local closeout use complete-local for the unit, complete-local-safe-partial for the track and awaiting-explicit-selection for normal work. Update the roadmap acceptance line and profile only with an authorized phase decision. Preserve the previous Check identity until an actual successor is known. Record newer pending runs separately when a job ID is unavailable.
+
+The audit checks recorded SHA, run, job and outcome formats and benchmark link consistency. It cannot establish GitHub success, browser behavior, human acceptance, truth of narrative claims or authorization. Review those directly. The [architecture guard](../tests/architectureDebtGuard.test.js) owns the task allowlist. A separate regression checks that the current lifecycle summary matches production.
+
 ## Before implementation
 
 - Refresh `main`, PR state, `docs/THREAD_HANDOFF.md`, and `docs/EXECUTION_PIPELINE.md`.

@@ -29,7 +29,37 @@ Benchmark 3 remains the current comparability contract. Benchmark 1/2 are histor
 
 Each workload receives an unreported separate-context warm-up equal to 10% of measured iterations.
 
-## Latest validated authored-content checkpoint
+## Benchmark 3 reference samples
+
+### Hosted Check
+
+Evidence: 764d2ad3875619b83cd64100062483c2ad944dff | Check 50657883792 | Job 156313845164 | Benchmark 3
+
+[Existing job](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/50657883792/job/156313845164), ubuntu-latest and Node 24 per workflow. Job identity and success were checked against GitHub. The owner supplied these three-sample results. They do not cover unpublished commits.
+
+| Workload | Median ms/op | Spread |
+|---|---:|---:|
+| Player profiles | 0.235413 | 4.11% |
+| Enemy profiles | 0.043686 | 5.21% |
+| Basic attacks | 0.002504 | 85.96% |
+| Tick dispatch | 0.000511 | 41.10% |
+| Direct route lookup | 0.008356 | 3.38% |
+
+### Local sample
+
+2026-12-22 on the clean original local revision f71039a0f7ee05d46ad2dfbc080c7b2fd6b3cb36 (before publication sanitization). Windows x64, Node 24.14.1. `npm run benchmark:sample`, Benchmark 3, three samples, 10% separate warm-up.
+
+| Workload | Median ms/op | Spread |
+|---|---:|---:|
+| Player profiles | 0.267173 | 3.90% |
+| Enemy profiles | 0.060594 | 39.84% |
+| Basic attacks | 0.002351 | 77.97% |
+| Tick dispatch | 0.000893 | 36.24% |
+| Direct route lookup | 0.009635 | 2.76% |
+
+Spread is (maximum − minimum) / median × 100%. High attack and tick variability warrants repeated measurements on comparable machines. These environments differ. Neither sample establishes a causal change, a responsiveness guarantee or a threshold.
+
+## Historical authored-content checkpoint
 
 ```text
 Runtime/content SHA: ee81069defe59a55979bc262ea595c3c9df42f40

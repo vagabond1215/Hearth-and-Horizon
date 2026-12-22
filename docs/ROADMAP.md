@@ -1,5 +1,7 @@
 # Hearth & Horizon — Product maturity roadmap
 
+Acceptance: 0.1 | first-playable | unaccepted
+
 **Adopted 2026-12-12. Current stage: 0.1 Integrated Gameplay Prototype (pre-alpha).** First Playable is not yet accepted. This is the sole forward product milestone authority; the execution pipeline selects bounded work, and the handoff reports actual evidence. Historical engineering packets remain intact and reusable.
 
 ```text

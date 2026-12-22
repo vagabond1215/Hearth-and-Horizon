@@ -47,11 +47,12 @@ This is deterministic state/lifecycle evidence, not a claim about process memory
 
 The generic timed-task authority exposes `releaseTimedTask(state, taskId)` for terminal tasks only. Releasing a terminal task removes the task record but never rewinds `nextSequence`; stable domain records/events may retain the old `taskId` as correlation.
 
-Current direct runtime task owners remain exactly:
+The eight direct timed-task owners are:
 
 - `abilityEngine.js`;
 - `campaignRecoveryEngine.js`;
 - `combatLoadoutEngine.js`;
+- `localityEngine.js`;
 - `projectEngine.js`;
 - `resourceOpportunityEngine.js`;
 - `transportEngine.js`;
@@ -61,9 +62,15 @@ Current direct runtime task owners remain exactly:
 
 The release point belongs to the domain that owns the durable consequence. A terminal task is released only after the owner has copied every required outcome and recorded the exactly-once transition.
 
-## Game State 21 task integrity
+## Game State 23 task integrity
 
-The current-schema boundary validates:
+[Current schema](../js/text/systems/currentGameStateSchema.js) delegates persisted tasks to [timedTaskEngine](../js/text/systems/timedTaskEngine.js). The original seven-owner list predates R4d. The eighth owner, [localityEngine](../js/text/systems/localityEngine.js), stores a single non-cancelled `locality.search` in that same registry. Validation checks the character channel, mode, timing and applicable checkpoint, pause and decision data. The input deadline controls readiness without advancing fictional time offline. The DOM reuses its movement interval.
+
+[Route memory regressions](../tests/routeMemory.test.js) exercise save/load through in-memory storage, retain task identity and duration, reject early resolution, and check release after completion or interruption. This is engine evidence. No new persistence family or migration was introduced by this reconciliation. State 23 requires encounter coin snapshots independently of task ownership.
+
+### Historical Game State 21 task integrity
+
+The State 21 boundary validated:
 
 - timed-task registry version, sequence, IDs, statuses, timing, data shape, duplicate IDs, and monotonic `nextSequence`;
 - active travel -> matching travel task;
@@ -229,8 +236,8 @@ For lifecycle-sensitive changes, inspect:
 The desired steady state is bounded, explicitly owned resource growth after warm-up.
 
 
-## R4d locality search pacing
+## Historical R4d locality search pacing
 
 One direct task owner is added: localityEngine owns the pending locality.search task in the existing timed-task registry, with a single exclusive character locality channel. It stores mode, originating locality, known target (if any), fictional duration, and a real-input eligibility deadline. The deadline is a pacing gate, not a simulation clock. No discovery draw, familiarity credit, fictional advance or anchor change occurs at start. At expiry the owner advances canonical time once using the existing interrupt-aware advancement; if an earlier interruption occurs it records cancellation and releases the search without discovery. On success it releases the terminal task and resolves one lawful local encounter, without advancing time again. Completed but unresolved locality tasks remain blocking. No manual Finish action; repeated exploration, competing gameplay and command shortcuts through the browser dispatcher are blocked while pending. UI navigation and ordinary explicit Save remain available.
 
-The DOM app reuses its existing 250ms interval for progress display and eligible completion; it does not add a search-specific timer, listener or background process. Unmount already disposes that interval. Progress updates do not replace the DOM until completion. Inactive views or a menu can delay resolution but cannot trigger additional rolls. A saved pending task resumes with its existing deadline when the character is reopened; unsaved actions have the same discard semantics as ordinary gameplay. No offline world advancement occurs. The provisional wall-input durations are 5s Look, 10s Explore/retrace; fictional costs remain 30/120s. The architecture guard explicitly registers the new task owner; focused tests exercise single resolution, early input refusal, real save/load, no Finish shortcut and interrupted release. Browser evidence must be recorded separately.
+The DOM app reuses its existing 250ms interval for progress display and eligible completion; it does not add a search-specific timer, listener or background process. Unmount already disposes that interval. Progress updates do not replace the DOM until completion. Inactive views or a menu can delay resolution but cannot trigger additional rolls. A saved pending task resumes with its existing deadline when the character is reopened; unsaved actions have the same discard semantics as ordinary gameplay. No offline world advancement occurs. At that checkpoint the provisional wall-input durations were 5s Look, 10s Explore/retrace; fictional costs remain 30/120s. The architecture guard explicitly registers the new task owner; focused tests exercise single resolution, early input refusal, real save/load, no Finish shortcut and interrupted release. Browser evidence must be recorded separately.
