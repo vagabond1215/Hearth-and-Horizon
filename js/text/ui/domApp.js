@@ -331,7 +331,14 @@ export function createDomApp({ host }) {
         return dispatch('command.route', { command: String(command ?? '').trim() });
     }
 
+    // The host is rebuilt on every render. Keep the original opener across
+    // Menu → Settings and Login → Password without retaining detached nodes.
+    let openerIntent = null;
+
     function render() {
+        const previousDialog = host.querySelector('[role="dialog"]');
+        const focused = document.activeElement;
+        const previousAction = previousDialog?.contains(focused) ? focused.dataset.menuAction : null;
         uiState.localitySearchNowMs = Date.now();
         refreshSession();
         const model = uiState.screen === 'game' ? createGameViewModel(state, uiState) : null;
@@ -341,7 +348,17 @@ export function createDomApp({ host }) {
         if (getPendingLocalitySearch(state) && uiState.screen === 'game') {
             for (const button of host.querySelectorAll('[data-context-action], [data-information-action], [data-opportunity-action], [data-service-action], [data-party-action], [data-move]')) button.disabled = true;
         }
-        if (uiState.screen === 'creator') {
+        if (uiState.modal) {
+            const dialog = host.querySelector('[role="dialog"]');
+            const retained = previousAction && Array.from(dialog.querySelectorAll('[data-menu-action]:enabled'))
+                .find(button => button.dataset.menuAction === previousAction);
+            (retained || dialog.querySelector('[data-modal-field]') || dialog.querySelector('.modal-close')).focus();
+        } else if (previousDialog) {
+            const opener = openerIntent && Array.from(host.querySelectorAll('button[data-intent]:enabled'))
+                .find(button => button.dataset.intent === openerIntent);
+            openerIntent = null;
+            (opener || host.querySelector('.menu-button, .landing-actions button:enabled, #creator-name'))?.focus();
+        } else if (uiState.screen === 'creator') {
             const nameInput = host.querySelector('#creator-name');
             if (nameInput && document.activeElement === host) nameInput.focus();
         }
@@ -352,6 +369,7 @@ export function createDomApp({ host }) {
     }
 
     function handleClick(event) {
+        if (uiState.modal && !event.target.closest('[role="dialog"]')) return;
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
 
@@ -469,13 +487,17 @@ export function createDomApp({ host }) {
         }
 
         if (button.dataset.intent) {
+            // Pointer activation need not focus the opener in every browser.
+            const opening = !uiState.modal;
             const result = dispatch(button.dataset.intent);
+            if (opening && uiState.modal) openerIntent = button.dataset.intent;
             if (button.dataset.intent === 'creator.begin' && result.ok) setActiveView(uiState, 'scene');
         }
     }
 
     function handleInput(event) {
         const target = event.target;
+        if (uiState.modal && !target.closest('[role="dialog"]')) return;
         if (!(target instanceof HTMLInputElement)) return;
         if (target.id === 'creator-name') {
             uiState.creator = setCreatorName(uiState.creator, target.value);
@@ -493,6 +515,7 @@ export function createDomApp({ host }) {
     function handleSubmit(event) {
         if (event.target.id !== 'omnibox-form') return;
         event.preventDefault();
+        if (uiState.modal) return;
         const input = host.querySelector('#omnibox-input');
         const value = input?.value?.trim();
         if (!value) return;
@@ -501,7 +524,25 @@ export function createDomApp({ host }) {
     }
 
     function handleKeyDown(event) {
-        if (uiState.screen !== 'game' || uiState.modal) return;
+        if (uiState.modal) {
+            if (event.isComposing) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                dispatch('ui.modal.close');
+            } else if (event.key === 'Tab') {
+                // Settings tools are appended after render by the onboarding observer.
+                const dialog = host.querySelector('[role="dialog"]');
+                const controls = dialog.querySelectorAll('button:enabled, input:enabled');
+                const first = controls[0];
+                const last = controls[controls.length - 1];
+                if (!dialog.contains(document.activeElement) || document.activeElement === (event.shiftKey ? first : last)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first).focus();
+                }
+            }
+            return;
+        }
+        if (uiState.screen !== 'game') return;
         const target = event.target;
         if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable) return;
         const direction = keyDirection(event.key);

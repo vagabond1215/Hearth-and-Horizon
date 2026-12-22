@@ -33,6 +33,7 @@ const report = {
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
 const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'locality decision pause and reopen', 'narrow viewport'])];
+if (!journey) steps.splice(steps.indexOf('journal sections'), 0, 'modal interaction');
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
 const checkpoint = async (name, fn) => {
@@ -44,6 +45,8 @@ const checkpoint = async (name, fn) => {
 };
 const shot = name => page.screenshot({ path: resolve(out, name + '.png'), fullPage: true, timeout: 10000 });
 const visible = async locator => { await locator.waitFor({ state: 'visible', timeout: 12000 }); };
+const assertFocused = async locator => assert.ok(await locator.evaluate(el => el === document.activeElement),
+    'Expected keyboard focus on ' + locator);
 const screen = name => page.locator('#app[data-screen="' + name + '"]');
 const metrics = async name => {
     report.viewports.push(await page.evaluate(label => ({
@@ -108,6 +111,7 @@ try {
     });
     await checkpoint('local profile', async () => {
         await page.getByRole('button', { name: 'Create Local Account', exact: true }).click();
+        await assertFocused(page.getByLabel('Account name', { exact: true }));
         await page.getByLabel('Account name', { exact: true }).fill(journey ? 'R2 Disposable' : 'R1 Disposable');
         await page.getByLabel('Passphrase', { exact: true }).fill('test-only-not-a-real-password');
         await page.getByRole('button', { name: 'Create Account', exact: true }).click();
@@ -152,6 +156,44 @@ try {
         }
     });
     if (!journey) {
+        await checkpoint('modal interaction', async () => {
+            const opener = page.getByRole('button', { name: 'Open menu' });
+            const dialog = page.getByRole('dialog', { name: 'Settings', exact: true });
+            const close = dialog.getByRole('button', { name: 'Close', exact: true });
+            const theme = dialog.getByRole('button', { name: /^Theme:/ });
+            const last = dialog.getByRole('button', { name: 'Clear all local data' });
+            const viewport = page.viewportSize();
+            for (const width of [1440, 390, 320]) {
+                await page.setViewportSize({ width, height: width === 1440 ? 900 : 844 });
+                for (const dismissal of ['Escape', 'Enter']) {
+                    await opener.press('Enter');
+                    await page.getByRole('button', { name: 'Settings', exact: true }).press('Enter');
+                    await visible(last);
+                    await assertFocused(close);
+                    await page.keyboard.press('Shift+Tab');
+                    await assertFocused(last);
+                    await page.keyboard.press('Tab');
+                    await assertFocused(close);
+                    await theme.press('Enter');
+                    await assertFocused(theme);
+                    // Probe the delegated boundary even if inert prevents user focus.
+                    assert.ok(await page.evaluate(() => {
+                        const form = document.querySelector('#omnibox-form');
+                        const input = form.querySelector('input');
+                        input.focus();
+                        if (document.activeElement === input) return false;
+                        input.value = '/wildlife';
+                        form.requestSubmit();
+                        document.querySelector('[data-view="character"]').click();
+                        return form.isConnected && !!document.querySelector('[data-view="scene"].selected');
+                    }), 'Background interaction escaped the dialog');
+                    await close.press(dismissal);
+                    assert.equal(await page.getByRole('dialog').count(), 0);
+                    await assertFocused(opener);
+                }
+            }
+            await page.setViewportSize(viewport);
+        });
         await checkpoint('journal sections', async () => {
             const nav = page.getByRole('navigation', { name: 'Game views' });
             await nav.getByRole('button', { name: 'Journal', exact: true }).click();

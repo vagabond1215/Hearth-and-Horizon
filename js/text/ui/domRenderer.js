@@ -32,6 +32,7 @@ export function renderDomApp({ state, uiState, session }) {
     else if (screen === 'creatorIntro') content = renderCreatorIntro(state, uiState, session);
     else content = renderMenuScreen(session, uiState);
 
+    if (uiState.modal) content = `<div inert>${content}</div>`;
     return `<div class="hh-app">${DEVELOPER_MODE ? '<div class="qa-mode-banner" role="status">DEV / QA MODE · isolated test saves · /dev help</div>' : ''}${content}${renderModal(session, uiState)}</div>`;
 }
 
@@ -923,30 +924,30 @@ function renderModal(session, uiState) {
 
     if (modal === 'createAccount') {
         body = `
-            <h2>Create Local Account</h2>
+            <h2 id="modal-title">Create Local Account</h2>
             <label>Account name<input data-modal-field="accountName" autocomplete="username" value="${escapeAttr(uiState.modalInputs?.accountName ?? '')}"></label>
             <label>Passphrase<input type="password" data-modal-field="password" autocomplete="new-password" value="${escapeAttr(uiState.modalInputs?.password ?? '')}"></label>
             <button type="button" class="primary-button" data-menu-action="confirmCreateAccount">Create Account</button>
         `;
     } else if (modal === 'login') {
         body = `
-            <h2>Choose Account</h2>
+            <h2 id="modal-title">Choose Account</h2>
             <div class="modal-action-list">${createMenuActionList(session, 'login').map(renderMenuAction).join('')}</div>
         `;
     } else if (modal === 'loginPassword') {
         body = `
-            <h2>Login</h2>
+            <h2 id="modal-title">Login</h2>
             <label>Passphrase<input type="password" data-modal-field="password" autocomplete="current-password" value="${escapeAttr(uiState.modalInputs?.password ?? '')}"></label>
             <button type="button" class="primary-button" data-menu-action="confirmLogin">Login</button>
         `;
     } else if (modal === 'settings') {
         body = `
-            <h2>Settings</h2>
+            <h2 id="modal-title">Settings</h2>
             <div class="modal-action-list">${createMenuActionList(session, 'settings', uiState.modalPage).map(renderMenuAction).join('')}</div>
         `;
     } else {
         body = `
-            <h2>Menu</h2>
+            <h2 id="modal-title">Menu</h2>
             <div class="modal-action-list">
                 <button type="button" data-command="save">Save</button>
                 ${createMenuActionList(session, 'mainMenu').map(renderMenuAction).join('')}
@@ -956,7 +957,7 @@ function renderModal(session, uiState) {
 
     return `
         <div class="modal-backdrop" role="presentation">
-            <section class="modal-card panel" role="dialog" aria-modal="true">
+            <section class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
                 <button type="button" class="modal-close" aria-label="Close" data-intent="ui.modal.close">×</button>
                 ${body}
             </section>

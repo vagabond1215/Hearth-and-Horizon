@@ -5,9 +5,30 @@ import { learnLocality, reachPoi } from './helpers/localKnowledgeTestSupport.js'
 import { createNewGameState } from '../js/text/gameState.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 import { createGuidedCreatorState } from '../js/text/systems/characterCreationModel.js';
-import { renderCreatorScreen, renderGameScreen } from '../js/text/ui/domRenderer.js';
+import { renderCreatorScreen, renderDomApp, renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createContextualActions, createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { createUiState } from '../js/text/ui/uiState.js';
+
+test('DOM dialogs are named siblings of the inert screen and keep account fields editable', () => {
+    const state = createNewGameState();
+    for (const [modal, title, field] of [
+        ['mainMenu', 'Menu'], ['settings', 'Settings'], ['login', 'Choose Account'],
+        ['createAccount', 'Create Local Account', 'accountName'], ['loginPassword', 'Login', 'password'],
+    ]) {
+        const screen = ['mainMenu', 'settings'].includes(modal) ? 'game' : 'menu';
+        const session = { loggedIn: screen === 'game', accounts: [] };
+        const uiState = createUiState({ screen, modal });
+        const html = renderDomApp({ state, uiState, session });
+        assert.ok(html.includes('<div inert>'));
+        assert.match(html, /<\/div>\s*<div class="modal-backdrop"/);
+        assert.ok(html.includes('role="dialog" aria-modal="true" aria-labelledby="modal-title"'));
+        assert.ok(html.includes(`<h2 id="modal-title">${title}</h2>`));
+        assert.ok(html.includes('data-intent="ui.modal.close"'));
+        if (field) assert.match(html, new RegExp(`<input[^>]*data-modal-field="${field}"`));
+        const closed = renderDomApp({ state, uiState: { ...uiState, modal: null }, session });
+        assert.doesNotMatch(closed, /<div inert>|role="dialog"/);
+    }
+});
 
 test('semantic game view model presents safe settlement locality status and context without parsing command prose', () => {
     const state = createNewGameState({ name: 'Lark' });
