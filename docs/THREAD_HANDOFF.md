@@ -6,7 +6,7 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-22. Clean local main and live origin/main matched the published revision below. No open PRs at inspection. Preserve the private archive and independent locality branch at its existing e10a3e1008c9ee03958bed91c8cc71ba82349554 tip.
+2026-12-22. Published baseline below. UI-01 started on clean main at d73e748cdca431f002d104abc6bb522e64cf4d96, one readiness-only checkpoint ahead. Local implementation 7204dd14c93bbe0d4bc95a0920dec4c8fc6ab50b follows that checkpoint. This evidence update changes documentation only. No open PRs at inspection. Preserve the private archive and independent locality branch at its existing e10a3e1008c9ee03958bed91c8cc71ba82349554 tip.
 
 Hosted evidence: 4a49f4acc5402b166e14de8f25b0a8c8c0f1d56a | Check 51013808555 | Job 157496452188 | success
 
@@ -27,11 +27,15 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A–C closed and published. UI readiness review complete (READY_PARTIAL). No active implementation assignment. Skydive remains inactive.
+Packages A–C closed and published. UI-01 COMPLETE locally. Await owner review and separate publication authorization. Hosted results above cover the published baseline only. No active implementation order. Skydive remains inactive.
 
 ## Validation
 
-Local scripted Chromium 141, QA off, fresh disposable Thornwall profile on the published revision. Captured 22 paired full pages at 1440×900 and 390×844, including Light and Dark, onboarding, all seven views, inventory, gear, directory and pursuit. Ordinary browserJourney basic hunt passed through travel, Sweetroot work, combat, material recovery and save/reopen. No page errors, console warnings/errors or document width overflow. This is browser evidence only. No genuine saves, human acceptance or screen reader validation. Earlier M5/M6 results remain in Git history and [Benchmark 3](PERFORMANCE_BUDGET.md).
+Local UI-01 evidence for the implementation tree above, tested before commit. Node 24.14.1, Windows, Chromium 141.0.7390.37. Focused tests 116/116 before, 117/117 after. Final npm run check passed audit, 1191/1191 tests (zero failures, skips, cancellations or todos), census, benchmark and sample. Mechanics-scale NOT READY remains diagnostic. Whitespace passed.
+
+Benchmark 3 local ms/op in player profile, enemy profile, basic attack, tick dispatch and direct route order. Single run 0.321723, 0.072002, 0.005106, 0.001520, 0.013216. Three-sample medians (spread) 0.355797 (126.70%), 0.063771 (151.75%), 0.003438 (103.02%), 0.001458 (59.68%), 0.015640 (24.91%). Browser validation overlapped this aggregate run. No threshold or causal inference.
+
+Scripted browser evidence with disposable profiles, QA off. Browser baseline 14/14 including locality checkpoint reopen. Ordinary browserJourney Thornwall basic hunt passed through Sweetroot work, travel, combat, material recovery and save/reopen. Public input isolated arrow editing and field movement east worked. No genuine saves touched. Retained 22 before/after view pairs at 1440×900 and 390×844 plus two Light Journal captures outside Git. No document overflow, console warnings/errors or page errors. Both palettes × seven views × 320/375/390/768/1024/1440 px passed navigation fit, keyboard focus and map ordering where present. This is local engineering evidence only.
 
 ### Prior FJ-06 evidence
 
@@ -39,7 +43,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-Checked publication and compared the DOM with [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md), [Journal](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) and [settlement](SETTLEMENT_SECTOR_PLAN.md) decisions. At 390 px, primary navigation needs 405 px within 376 px and clips World. Enter on Character selected it but focus fell to BODY. Selection is class-only. Status begins at y=805 on Area and y=1596 in Journal. Combat still displays player HP in the engagement. Local screenshots remain outside Git. No source changes.
+UI-01 refined shared CSS, the existing header and primary focus restoration. A wrapped 390 px navigation row now fits 374/374 px (previously 405/376). Enter and Space retain the current button with aria-current instead of falling to BODY. Narrow status starts at y=734 on Area after the map (previously 805) and y=143 in Journal (previously 1596). The status panel uses the existing character projection. Added adaptiveScene and browserBaseline regression checks. No gameplay or persistence change.
 
 ### Package B history
 
@@ -67,11 +71,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-A replacement visual identity has no identified approval. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside UI-01 are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, Settings Escape behavior, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Only on owner selection, refine the existing shell in css/style.css, css/locality.css, css/theme.css and js/text/ui/domRenderer.js plus primary focus restoration in domApp.js. Keep the seven views, map before status, one context bar, known facts and current intents. Verify keyboard focus and selection, both themes, narrow navigation and readable status with focused UI tests, browser:baseline, browser:thornwall:hunt and npm run check. Stop on contract drift. No new visual identity, recovery, geography, activation or phase changes.
+Owner review of local UI-01 and its screenshot comparisons. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02 or Skydive authorization.
 
 ## Deferred ecology
 
