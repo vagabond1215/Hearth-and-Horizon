@@ -6,11 +6,11 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-22. Published baseline below. UI-01 started on clean main at d73e748cdca431f002d104abc6bb522e64cf4d96, one readiness-only checkpoint ahead. Local implementation 7204dd14c93bbe0d4bc95a0920dec4c8fc6ab50b follows that checkpoint. This evidence update changes documentation only. No open PRs at inspection. Preserve the private archive and independent locality branch at its existing e10a3e1008c9ee03958bed91c8cc71ba82349554 tip.
+2026-12-22. UI-01 published. UI-02A began on clean, synchronized main at the hosted SHA below, no open PRs. Local UI-02A implementation fecc7516dfdb95f4fc79874fa19914bccc6768ea follows it. This successor updates evidence only. Preserve the private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 4a49f4acc5402b166e14de8f25b0a8c8c0f1d56a | Check 51013808555 | Job 157496452188 | success
+Hosted evidence: b8a99883f7d38d6ed93ea9d69c77c66f64f376e9 | Check 51123098835 | Job 157873670009 | success
 
-R1 51013808688, R2 51013808554 (job 157496452477), Spatial Preview 51013808656, Mistmere 51013808641 and Pages 51013804905 succeeded at that SHA. Deployment 8752546280 succeeded. Live HTML, three linked stylesheets and js/main.js matched Git. Assisted R2 stages remain separate from ordinary play.
+UI-01 R1 51123098958, R2 51123098838, Spatial Preview 51123098792, Mistmere 51123098897 and Pages 51123095142 all passed. Deployment 8766239252 succeeded. Prior hosted smoke confirmed nine served files, both themes, navigation, ordinary Thornwall recovery and reopening. This evidence excludes local UI-02A.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,15 +27,13 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A–C closed and published. UI-01 COMPLETE locally. Await owner review and separate publication authorization. Hosted results above cover the published baseline only. No active implementation order. Skydive remains inactive.
+Packages A–C and UI-01 published. UI-02A COMPLETE locally. Await owner review and separate publication authorization. No active implementation order. Skydive remains inactive.
 
 ## Validation
 
-Local UI-01 evidence for the implementation tree above, tested before commit. Node 24.14.1, Windows, Chromium 141.0.7390.37. Focused tests 116/116 before, 117/117 after. Final npm run check passed audit, 1191/1191 tests (zero failures, skips, cancellations or todos), census, benchmark and sample. Mechanics-scale NOT READY remains diagnostic. Whitespace passed.
+UI-02A implementation tree tested before commit on Node 24.14.1, Chromium 141.0.7390.37, Windows. Focused 139/139, browser baseline 15/15 and ordinary Thornwall basic hunt 18/18 including recovery and save/reopen. QA disabled, synthetic profiles only. npm run check passed repository audit, 1192/1192 tests (zero failures, skips, cancellations or todos), census, Benchmark 3 and three-sample benchmark. Mechanics-scale NOT READY remains diagnostic. No hosted UI-02A or human acceptance.
 
-Benchmark 3 local ms/op in player profile, enemy profile, basic attack, tick dispatch and direct route order. Single run 0.321723, 0.072002, 0.005106, 0.001520, 0.013216. Three-sample medians (spread) 0.355797 (126.70%), 0.063771 (151.75%), 0.003438 (103.02%), 0.001458 (59.68%), 0.015640 (24.91%). Browser validation overlapped this aggregate run. No threshold or causal inference.
-
-Scripted browser evidence with disposable profiles, QA off. Browser baseline 14/14 including locality checkpoint reopen. Ordinary browserJourney Thornwall basic hunt passed through Sweetroot work, travel, combat, material recovery and save/reopen. Public input isolated arrow editing and field movement east worked. No genuine saves touched. Retained 22 before/after view pairs at 1440×900 and 390×844 plus two Light Journal captures outside Git. No document overflow, console warnings/errors or page errors. Both palettes × seven views × 320/375/390/768/1024/1440 px passed navigation fit, keyboard focus and map ordering where present. This is local engineering evidence only.
+At 1440×900, 390×844 and 320×844 in Light and Dark, six previously failing checks now pass (entry focus, forward and reverse Tab, Escape, focus return and command isolation). Explicit Close and arrow isolation still pass. Tested account creation and login, repeated settings pages and theme changes, pointer isolation, cancellation at both clear-data confirmations and normal movement and /wildlife after dismissal. Supplementary DOM probes attempted background form submission and gameplay clicks. Three instrumented remounts retained one app observer, one interval and one listener per existing event. Screenshots and matrices are external.
 
 ### Prior FJ-06 evidence
 
@@ -43,7 +41,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-UI-01 refined shared CSS, the existing header and primary focus restoration. A wrapped 390 px navigation row now fits 374/374 px (previously 405/376). Enter and Space retain the current button with aria-current instead of falling to BODY. Narrow status starts at y=734 on Area after the map (previously 805) and y=143 in Journal (previously 1596). The status panel uses the existing character projection. Added adaptiveScene and browserBaseline regression checks. No gameplay or persistence change.
+UI-02A. domRenderer names each dialog and marks the underlying screen inert. domApp uses the existing handlers and close intent, resolves live controls after rendering and returns focus to the original opener or fallback. Added uiArchitecture and browserBaseline regressions. No gameplay, simulation, save, schema, dependency or visual redesign changes.
 
 ### Package B history
 
@@ -71,11 +69,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Deferred outside UI-01 are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, Settings Escape behavior, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside UI-02A are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner review of local UI-01 and its screenshot comparisons. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02 or Skydive authorization.
+Owner review of UI-02A implementation and external modal acceptance matrix. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B or Skydive authorization.
 
 ## Deferred ecology
 
