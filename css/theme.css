@@ -75,6 +75,31 @@ button:hover:not(:disabled) {
     background: var(--theme-hover);
 }
 
+.game-layout h2,
+.game-layout .panel-heading {
+    color: var(--accent-strong);
+    line-height: 1.3;
+}
+
+.primary-nav button.selected,
+.journal-section.selected,
+.view-section.selected,
+.locality-directory-tab[aria-pressed="true"] {
+    color: var(--accent-strong);
+    background: var(--theme-highlight-bg);
+    border-color: var(--accent);
+    box-shadow: inset 0 -2px var(--accent-strong);
+}
+
+.game-layout button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.primary-button:hover:not(:disabled) {
+    color: var(--text);
+}
+
 .primary-button {
     border-color: var(--theme-primary-border);
     background: var(--theme-primary-bg);

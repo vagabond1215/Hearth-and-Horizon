@@ -15,11 +15,11 @@
     text-transform: none;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 760px) {
     #app[data-navigation-mode="locality"] .game-layout,
     #app[data-navigation-mode="route"] .game-layout,
     #app[data-navigation-mode="combat"] .game-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -67,7 +67,6 @@
 
 .locality-directory { min-width: 0; margin-block: .75rem; }
 .locality-directory-tabs { display: flex; gap: .5rem; flex-wrap: wrap; }
-.locality-directory-tab[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; }
 .locality-directory ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .locality-directory li { margin-block: .35rem; }
 
@@ -81,3 +80,28 @@
 
 /* A single known address should not consume a full map panel. */
 .settlement-address-map[data-address-count="1"] svg { max-height: 88px; }
+
+@media (min-width: 761px) and (max-width: 1080px) {
+    /* Without an exploration column, reserve the second track for the status rail. */
+    #app .game-layout.area-desktop-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(195px, 225px);
+    }
+    #app:is([data-navigation-mode="locality"], [data-navigation-mode="route"], [data-navigation-mode="combat"]) .status-column,
+    .area-desktop-layout .status-column {
+        grid-column: 2;
+        grid-row: 1;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .status-panel .attribute-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+    .scene-view .locality-directory h2 { margin-block: 0 var(--space-sm); }
+    .scene-view .area-story-feed { padding-block: var(--space-sm) 0; }
+    .current-situation { gap: var(--space-sm); }
+    .current-situation .context-bar { margin: 0; padding: 0; }
+    .current-situation .scene-focal { margin: 0; }
+    .locality-directory { margin-block: var(--space-sm) 0; }
+    .locality-directory ul { margin-block: var(--space-sm) 0; }
+    .settlement-address-map[data-address-count="1"] svg { max-height: 4rem; }
+}

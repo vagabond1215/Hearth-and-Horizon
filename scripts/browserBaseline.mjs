@@ -357,7 +357,28 @@ try {
     });
     await checkpoint('narrow viewport', async () => {
         await page.setViewportSize({ width: 390, height: 844 });
-        await visible(page.getByRole('navigation', { name: 'Game views' }));
+        const nav = page.getByRole('navigation', { name: 'Game views' });
+        await visible(nav);
+        const labels = ['Area', 'Character', 'Spellbook', 'Journal', 'Codex', 'Craft', 'World'];
+        assert.deepEqual(await nav.getByRole('button').allTextContents(), labels);
+        for (const [index, label] of labels.entries()) {
+            const button = nav.getByRole('button', { name: label, exact: true });
+            await button.press(index % 2 ? 'Enter' : 'Space');
+            assert.equal(await nav.locator('[aria-current="page"]').innerText(), label);
+            assert.ok(await button.evaluate(el => el === document.activeElement
+                && el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), label + ' lost keyboard focus');
+            assert.ok(await nav.evaluate(row => {
+                const bounds = row.getBoundingClientRect();
+                return row.scrollWidth <= row.clientWidth && bounds.left >= 0 && bounds.right <= innerWidth
+                    && [...row.children].every(child => {
+                        const rect = child.getBoundingClientRect();
+                        // Flex tracks can round a fractional CSS pixel beyond the row.
+                        return rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth
+                            && rect.top >= 0 && rect.bottom <= innerHeight
+                            && child.scrollWidth <= child.clientWidth;
+                    });
+            }), label + ' selection clips narrow navigation');
+        }
         await page.getByRole('button', { name: 'Journal', exact: true }).click();
         await visible(page.locator('.primary-view'));
         await metrics('narrow');

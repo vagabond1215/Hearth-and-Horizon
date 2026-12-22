@@ -373,6 +373,7 @@ export function createDomApp({ host }) {
         if (button.dataset.view) {
             setActiveView(uiState, button.dataset.view);
             render();
+            host.querySelector('.primary-nav [aria-current="page"]')?.focus({ preventScroll: true });
             return;
         }
 

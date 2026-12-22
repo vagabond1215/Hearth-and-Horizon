@@ -210,7 +210,10 @@ function renderHeader(model, uiState, session) {
                 <span>${escapeHtml(model.header.region)} · ${escapeHtml(model.header.coordinate)}</span>
             </div>
             <nav class="primary-nav" aria-label="Game views">
-                ${PRIMARY_NAV.map(([id, label]) => `<button type="button" data-view="${id}" class="${(uiState.activeView ?? 'scene') === id ? 'selected' : ''}">${label}</button>`).join('')}
+                ${PRIMARY_NAV.map(([id, label]) => {
+                    const current = (uiState.activeView ?? 'scene') === id;
+                    return `<button type="button" data-view="${id}" class="${current ? 'selected' : ''}"${current ? ' aria-current="page"' : ''}>${label}</button>`;
+                }).join('')}
             </nav>
             <div class="time-status">
                 <strong>${escapeHtml(model.header.worldTime)}</strong>

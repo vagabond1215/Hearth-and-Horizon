@@ -21,6 +21,25 @@ const mode = state => model(state).scene.presentation.mode;
 const render = (state, ui = createUiState()) => renderGameScreen(model(state, ui), ui);
 const count = (html, regex) => [...html.matchAll(regex)].length;
 
+test('Game views expose one current page and preserve the character resource projection', () => {
+    const state = createNewGameState({ nationId: 'thornwall' });
+    const views = ['scene', 'character', 'spellbook', 'journal', 'codex', 'craft', 'world'];
+    for (const activeView of views) {
+        const ui = { ...createUiState(), activeView };
+        const view = model(state, ui);
+        const html = renderGameScreen(view, ui);
+        const nav = html.match(/<nav class="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+        assert.deepEqual([...nav.matchAll(/data-view="([^"]+)"/g)].map(match => match[1]), views);
+        assert.equal(count(nav, /aria-current="page"/g), 1);
+        assert.ok(nav.includes(`data-view="${activeView}" class="selected" aria-current="page"`));
+        const status = html.match(/<section class="panel status-panel">([\s\S]*?)<\/section>/)[1];
+        assert.equal(count(status, /class="resource-row /g), view.character.resources.length);
+        for (const { label, current, max } of view.character.resources) {
+            assert.ok(status.includes(`<span>${label}</span><strong>${current}/${max}</strong>`));
+        }
+    }
+});
+
 test('Scene follows actual locality, journey, wilderness, work and combat without duplicate controls', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     assert.equal(mode(state), 'settlement');
