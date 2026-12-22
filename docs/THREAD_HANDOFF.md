@@ -4,7 +4,7 @@
 
 ## Checkpoint
 
-Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions.
+Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. Resolve the publication tip from Git and verify it independently before publishing.
 
 2026-12-22. Package C **SAFE_PARTIAL** for local work. C0 verified one clean checkout at f71039a0f7ee05d46ad2dfbc080c7b2fd6b3cb36 with seven unpublished commits, the retained 40 review files including the plan and 18 synthetic cases, recovery refs, bundle hash and complete history. Packages A and B closed locally.
 
@@ -25,13 +25,13 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: modernization-package-c | M6 | active
+Assignment: modernization-package-c | M6 | complete-local
 
-C0 and M5 complete. M6 local closeout only. Stop before publication.
+Packages A–C closed locally. No active assignment. Publication and exact hosted validation require separate authorization.
 
 ## Validation
 
-M5 on f71039a0 plus local changes, Node 24.14.1. Audit and 54/54 focused tests passed with no skips across repositoryContractAudit, architectureDebtGuard, routeMemory, activeTaskPersistenceMatrix and benchmarkProtocol. Pending locality save/reopen and release are E2 with in-memory storage. M6 aggregate pending. See [Benchmark 3](PERFORMANCE_BUDGET.md) for separate local and hosted measurements. No new browser or human acceptance.
+M5 on f71039a0 plus local changes, Node 24.14.1. Audit and 54/54 focused tests passed with no skips across repositoryContractAudit, architectureDebtGuard, routeMemory, activeTaskPersistenceMatrix and benchmarkProtocol. Pending locality save/reopen and release are E2 with in-memory storage. M6 candidate on d74a82257a2f5309f91ef6914d9151eff76716e1 with the closeout documents, before this evidence note, passed npm run check (audit, 1190/1190 tests, zero skipped or cancelled, census, benchmark and three-sample benchmark). Mechanics-scale NOT READY remains diagnostic. Checked YAML, changed link paths, phase criteria and unchanged runtime, dependencies, workflows and architecture guard. Resolve the final local SHA from Git. No remote acceptance for the nine unpublished commits. See [Benchmark 3](PERFORMANCE_BUDGET.md) for separate local and hosted measurements. No new browser or human acceptance.
 
 ### Prior FJ-06 evidence
 
@@ -39,7 +39,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-M5 extended the offline audit, added regression fixtures, reconciled eight task owners and recorded separate benchmark samples. Removed a dangling Waymeet profile path while retaining the actual plan. No runtime change.
+M6 closed the local continuation note and reconciled the profile, roadmap, [adoption record](../MODERNIZATION_PROMPT.md#adoption-record) and [decisions and debt](EXECUTION_PIPELINE.md#decisions-and-debt). M5 d74a82257a2f5309f91ef6914d9151eff76716e1 extended the offline audit, added regression fixtures, reconciled eight task owners and recorded separate benchmark samples. Removed a dangling Waymeet profile path while retaining the actual plan. No runtime change.
 
 ### Package B history
 
@@ -53,7 +53,7 @@ B0 verified live tips, four unpublished commits, review inventory, fixtures, bun
 
 - The retired workspace now lives under ignored .codex-local/legacy-review/. Read its README first. Under review/docs/ retain SETTLEMENT_DESTINATION_CIRCULATION_PLAN.md and research/temporary-artifacts/destination-circulation-fixtures.json (18 synthetic cases, canonical false, zero grants). Inventory SHA-256 matches for 40 review and 184 validation files plus 517 archived dependencies. Keep outside Git.
 - The private migration archive’s `legacy-retirement/README.md` supersedes the path instructions in MIGRATION-HANDOFF.md. Verified all-refs.bundle (hash and nine refs), historical pack and four local refs/recovery/legacy tips including 0000bbd0. Both R3a-source.diff copies match. Six-file patch based on 6fa0c94d fails git apply --check at the pipeline, handoff and research restart. Never overlay historical coordination text. Separate review required before adopting any source.
-- Same GitHub repository ID 1022365298. Pages run 50657882884 and deployment 8708608438 succeeded on 764d2ad3. New /Hearth-and-Horizon/ URL, three CSS links and js/main.js returned 200. Old /ffxi-text-rpg/ returned 404. Public Pages settings API returned 404. Private integrations, external bookmarks and browser save continuity unverified. Treat main publication as a deployment.
+- Prior hosting evidence. Same GitHub repository ID 1022365298. Pages run 50657882884 and deployment 8708608438 succeeded on 764d2ad3. New /Hearth-and-Horizon/ URL, three CSS links and js/main.js returned 200. Old /ffxi-text-rpg/ returned 404. Public Pages settings API returned 404. Private integrations, external bookmarks and browser save continuity unverified. Treat main publication as a deployment.
 
 ### Prior supplier harness
 
@@ -71,7 +71,7 @@ Local governance and checkout policy commits await authorized integration and ex
 
 ## Next bounded action
 
-Finish M6 only. On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. Connector-only evidence review can inspect tracked maturity, roadmap, version and quality authorities at a named SHA. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
+On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. A connector may review existing remote evidence at a named SHA on separate selection. It cannot see the unpublished inventory or closeout. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
 
 ## Deferred ecology
 
@@ -83,4 +83,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS, MODERNIZATION_PROMPT and current authorities. Refresh both tips, PRs and exact checks. Complete only the remaining Package C units. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
+Read AGENTS and current authorities. Refresh both tips, PRs and exact checks. Local modernization is complete. Await a named order and do not resume the archived prompt. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.

@@ -175,8 +175,8 @@ These are condensed reminders; the authoritative detail remains in the docs abov
 
 An explicit order may authorize several bounded work orders. Record the ordered units and final stopping point in the handoff and check dependencies against the execution pipeline. Validate each unit and update the handoff before advancing. The session clock runs across the entire sequence. Stop at the authorized boundary or earlier if session limits, prerequisites, validation or approval gates require it. A roadmap or a bare continuation request cannot extend the sequence. Phase promotion still requires fresh-profile browser evidence, independent human review and owner approval.
 
-## Pending modernization checkpoint
+## Modernization closeout
 
-Before further routine work, review [MODERNIZATION_PROMPT.md](MODERNIZATION_PROMPT.md). Prioritize modernization only when the current status permits it without damaging or interrupting the active process chain. Verify current state and classify SAFE_NOW, SAFE_PARTIAL or DEFERRED. If unsafe, preserve the existing authorized sequence and reach the nearest safe checkpoint, then reassess; do not bypass validation, recovery, integration, migration, publication or owner approval gates. This note does not authorize product implementation or turn inspection-only requests into edits. Remove or mark this checkpoint completed only after modernization is validated and reconciled.
+Packages A–C are complete locally. The [adoption record](MODERNIZATION_PROMPT.md) is historical. Use the [handoff](docs/THREAD_HANDOFF.md) and [pipeline](docs/EXECUTION_PIPELINE.md) for selection. This closeout gives no permission to publish, integrate recovery material or advance a phase.
 
-SAFE_PARTIAL. The [owner decision](docs/MODERNIZATION_OWNER_DECISION_20261220.md) is reflected above. Review remaining maturity evidence without selecting another work order. Choose among capable, authorized routes by total resources per verified result, including retries. Ask before any increase in allowance use or reasoning effort.
+Choose among capable, authorized routes by total resources per verified result, including retries. Ask before increasing allowance use, reasoning effort or delegation.

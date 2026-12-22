@@ -1,6 +1,23 @@
 # Repository modernization work order — Hearth-and-Horizon
 
-Status: PENDING / conditional priority. This prompt is a governance assignment, not product implementation or release authorization.
+**Closed locally on 2026-12-22 (M0–M6).** SAFE_PARTIAL describes the publication boundary. The original order below is retained for provenance and has no standing priority. No automatic follow-on work. See [decisions and debt](docs/EXECUTION_PIPELINE.md#decisions-and-debt) and the [handoff](docs/THREAD_HANDOFF.md).
+
+## Adoption record
+
+The Template conventions adopted here are those specified by this repository's modernization order and [owner decision](docs/MODERNIZATION_OWNER_DECISION_20261220.md). No external Template revision is pinned or certified. No external project state was imported.
+
+| Convention | Local application and limits |
+|---|---|
+| One owner per fact | AGENTS governs execution, the profile exposes machine-readable fields, the pipeline owns selection and decisions, and the handoff records evidence. The roadmap owns acceptance. |
+| Maturity by evidence | The System Catalog links stable manifest keys to consumers, saved state, tests, gaps and acceptance targets. Keep the local E0–E5 ladder and separate assisted scenarios. A separate maturity registry would duplicate these records. |
+| Versions and lifecycle | Retain the accepted 0.1–1.0 SemVer progression and independent schema, data and benchmark revisions. The historical 0.9 series stays historical. No retroactive tags or compatibility pledge. |
+| Work authorization | Explicit sequences share the existing session limit and per-unit validation. Direct local main remains the pre-alpha default. Protected release review and deployment automation remain deferred until stabilization and publication decisions. |
+| Validation and resource use | Keep the dependency-free Node audit inside the existing Check sequence. Reuse the lifecycle guard and Benchmark 3. No new CI suite, generic policy parser or hard performance budget without demonstrated need and repeatable measurements. |
+| Omitted operational modules | The current game uses local browser storage. Hosted account operations and service incident tooling lack a production service to operate. Supported-save migration tooling awaits a compatibility decision. Release rehearsal and rollback remain roadmap gates. |
+
+Reusable lesson for a separately authorized standards review: distinguish checkout normalization from artifact changes, and test current summaries separately from historical records. No propagation is authorized.
+
+## Archived work order
 
 ## Scope and safe-entry gate
 

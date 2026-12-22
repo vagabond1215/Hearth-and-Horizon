@@ -13,11 +13,27 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: modernization-package-c | M6 | active
+Assignment: modernization-package-c | M6 | complete-local
 
-Packages A and B closed locally. C0 verified continuity. M5 validation complete. M6 local closeout only. Stop before publication.
+Packages A–C closed locally. No active work order. Publication and hosted validation remain held. [Adoption record](../MODERNIZATION_PROMPT.md#adoption-record) · [Current evidence](THREAD_HANDOFF.md).
 
 **FJ-06 engineering closeout COMPLETE; geography next only on separate selection.** Exact integrated FJ-04 SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7 passed hosted Check 50432315547, R1 50432315567, R2 50432315507, Spatial Preview 50432315510, Mistmere 50432315518. R2 job 155608574877: introductory natural hunt, DEV1 assisted manufacturing (not E3), ordinary trade and other required stages PASS; advanced Barkboar challenge diagnostic and nonblocking. Independent human validation and First Playable acceptance remain outstanding. [Preflight record](research/FJ_INTEGRATION_PREFLIGHT.md) preserves prior boundary failure and review. Historical [L4g.2b-R2 consolidation](research/temporary-artifacts/l4g-2b-r2/README.md) SHA 6fa0c94ddb9b77a985b85e64327559d88b63f201 passed five hosted workflows: Check 50247620699, R1 50247620637, R2 50247620619, Spatial Preview 50247620646, Mistmere 50247620654. Broad Bench remains provisional; minimap fix on f25d4e8 previously passed all five workflows. L4g.1c–1i static external audits and L4g.2a native geographic contracts retained; no third-party adoption or security clearance. R3a destination plan/18 fixtures exist in retained local work but are not established in inspected remote main. Next potential bounded unit: recover/review R3a sources, then CP-02/R3b destination-driven circulation evaluator, only on separate authorization. No physical navigation adoption, runtime movement grants, ecology or maturity promotion. See handoff.
+
+### Decisions and debt
+
+This table owns outstanding cross-system decisions. The [system inventory](SYSTEM_CATALOG.md#technical-maturity-inventory) retains subsystem debt and tests. The [roadmap](ROADMAP.md) owns phase gates. Each row requires separate selection or approval.
+
+| Area | Disposition | Evidence or decision needed |
+|---|---|---|
+| Publication and hosting | HOLD | Owner must approve publication and address external references to the former Pages URL, integration settings, save continuity and rollback. Recheck live tips and each unpublished commit. After separate authorization verify the published SHA, five workflows, deployment and assets. |
+| Recovery integration | PRESERVE | Retain the local review workspace, bundle, recovery refs and independent locality branch. Review the actual R3a design and 18 fixtures on their recorded base. Resolve coordination conflicts independently before any integration. |
+| Geography | PROVISIONAL | Broad Bench, turning clearance and Iron Quay circulation require physical map review. CP-02/R3b need their own order after source review. Geometry grants neither travel nor knowledge. |
+| Ecology activation | DEFERRED | Keep the seven activation gates intact. Require a separately selected provenance, supply, consumption and ordinary journey review before expansion. |
+| Production authentication | UNRESOLVED | Browser-local reversible credentials are for disposable prototype profiles only. Decide whether to remove the password premise or commission a reviewed authentication design before production use. |
+| Supported saves | DEFERRED TO BETA REVIEW | Current schema only. Define compatibility boundary, recovery behavior and migration fixtures before making a support promise. |
+| First Playable | UNACCEPTED | One continuous ordinary fresh-profile journey, independent uncoached evidence, blocker disposition and explicit owner approval remain required. FJ-06 engineering stays closed. |
+| Performance and retention | OPEN EVIDENCE GAP | Repeat like-for-like samples and assess long-session DOM resource retention and responsiveness. Do not infer a hard limit from noisy attack or tick samples. |
+| Waymeet documentation | REFERENCE GAP | Only the [zone plan](ZONE_PLAN_WAYMEET_MARCHES.md) is tracked. Reassess the need for a separate profile when regional work is selected. The historical plan grants no current authority. |
 
 ### Historical/deferred sequences
 
