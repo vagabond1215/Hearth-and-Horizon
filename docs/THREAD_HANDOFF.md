@@ -4,13 +4,13 @@
 
 ## Checkpoint
 
-Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. Resolve the publication tip from Git and verify it independently before publishing.
+Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-22. Package C **SAFE_PARTIAL** for local work. C0 verified one clean checkout at f71039a0f7ee05d46ad2dfbc080c7b2fd6b3cb36 with seven unpublished commits, the retained 40 review files including the plan and 18 synthetic cases, recovery refs, bundle hash and complete history. Packages A and B closed locally.
+2026-12-22. Clean local main and live origin/main matched the published revision below. No open PRs at inspection. Preserve the private archive and independent locality branch at its existing e10a3e1008c9ee03958bed91c8cc71ba82349554 tip.
 
-Hosted evidence: 764d2ad3875619b83cd64100062483c2ad944dff | Check 50657883792 | Job 156313845164 | success
+Hosted evidence: 4a49f4acc5402b166e14de8f25b0a8c8c0f1d56a | Check 51013808555 | Job 157496452188 | success
 
-Verified origin/main above, no open PRs. Other exact push successes R1 50657883822, R2 50657883774, Spatial 50657883950, Mistmere 50657883945. No hosted results for unpublished commits. Preserve r4d-independent-locality-memory at e10a3e1008c9ee03958bed91c8cc71ba82349554 (59 ahead, 282 behind remote main).
+R1 51013808688, R2 51013808554 (job 157496452477), Spatial Preview 51013808656, Mistmere 51013808641 and Pages 51013804905 succeeded at that SHA. Deployment 8752546280 succeeded. Live HTML, three linked stylesheets and js/main.js matched Git. Assisted R2 stages remain separate from ordinary play.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,11 +27,11 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A–C closed locally. No active assignment. Publication and exact hosted validation require separate authorization.
+Packages A–C closed and published. UI readiness review complete (READY_PARTIAL). No active implementation assignment. Skydive remains inactive.
 
 ## Validation
 
-M5 on f71039a0 plus local changes, Node 24.14.1. Audit and 54/54 focused tests passed with no skips across repositoryContractAudit, architectureDebtGuard, routeMemory, activeTaskPersistenceMatrix and benchmarkProtocol. Pending locality save/reopen and release are E2 with in-memory storage. M6 candidate on d74a82257a2f5309f91ef6914d9151eff76716e1 with the closeout documents, before this evidence note, passed npm run check (audit, 1190/1190 tests, zero skipped or cancelled, census, benchmark and three-sample benchmark). Mechanics-scale NOT READY remains diagnostic. Checked YAML, changed link paths, phase criteria and unchanged runtime, dependencies, workflows and architecture guard. Resolve the final local SHA from Git. No remote acceptance for the nine unpublished commits. See [Benchmark 3](PERFORMANCE_BUDGET.md) for separate local and hosted measurements. No new browser or human acceptance.
+Local scripted Chromium 141, QA off, fresh disposable Thornwall profile on the published revision. Captured 22 paired full pages at 1440×900 and 390×844, including Light and Dark, onboarding, all seven views, inventory, gear, directory and pursuit. Ordinary browserJourney basic hunt passed through travel, Sweetroot work, combat, material recovery and save/reopen. No page errors, console warnings/errors or document width overflow. This is browser evidence only. No genuine saves, human acceptance or screen reader validation. Earlier M5/M6 results remain in Git history and [Benchmark 3](PERFORMANCE_BUDGET.md).
 
 ### Prior FJ-06 evidence
 
@@ -39,7 +39,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-M6 closed the local continuation note and reconciled the profile, roadmap, [adoption record](../MODERNIZATION_PROMPT.md#adoption-record) and [decisions and debt](EXECUTION_PIPELINE.md#decisions-and-debt). M5 d74a82257a2f5309f91ef6914d9151eff76716e1 extended the offline audit, added regression fixtures, reconciled eight task owners and recorded separate benchmark samples. Removed a dangling Waymeet profile path while retaining the actual plan. No runtime change.
+Checked publication and compared the DOM with [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md), [Journal](JOURNAL_AND_CONTINUOUS_COMBAT_DIRECTION.md) and [settlement](SETTLEMENT_SECTOR_PLAN.md) decisions. At 390 px, primary navigation needs 405 px within 376 px and clips World. Enter on Character selected it but focus fell to BODY. Selection is class-only. Status begins at y=805 on Area and y=1596 in Journal. Combat still displays player HP in the engagement. Local screenshots remain outside Git. No source changes.
 
 ### Package B history
 
@@ -67,11 +67,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Local governance and checkout policy commits await authorized integration and exact hosted checks. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+A replacement visual identity has no identified approval. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-On separate authorization, compare unpublished main with live origin/main and review Pages impact before any publication. Stop on unexpected divergence. A connector may review existing remote evidence at a named SHA on separate selection. It cannot see the unpublished inventory or closeout. Reconcile local changes before any remote edits. R3a recovery and CP-02/R3b remain separate local work.
+Only on owner selection, refine the existing shell in css/style.css, css/locality.css, css/theme.css and js/text/ui/domRenderer.js plus primary focus restoration in domApp.js. Keep the seven views, map before status, one context bar, known facts and current intents. Verify keyboard focus and selection, both themes, narrow navigation and readable status with focused UI tests, browser:baseline, browser:thornwall:hunt and npm run check. Stop on contract drift. No new visual identity, recovery, geography, activation or phase changes.
 
 ## Deferred ecology
 
