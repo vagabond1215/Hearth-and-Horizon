@@ -109,6 +109,10 @@ test('DOM game shell retains discovery-safe map and movement controls in wildern
     const uiState = createUiState({ screen: 'game', activeView: 'scene' });
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState, { displayName: 'Local Player' });
 
+    const [workspace, rail] = html.split('<aside class="status-column"');
+    assert.match(workspace, /data-scene-mode="wilderness".*class="scene-map-layout".*class="area-field-minimap".*class="movement-pad"/s);
+    assert.match(rail, /class="panel status-panel"/);
+    assert.doesNotMatch(rail, /minimap|data-move|locality-directory|context-bar|scene-observations/);
     assert.match(html, /class="area-field-minimap" aria-label="Local minimap"/);
     assert.match(html, /<svg class="minimap"/);
     assert.doesNotMatch(html, /1 places traced/);

@@ -1425,9 +1425,8 @@ p {
 .scene-focal { margin-top: 0.4rem; min-width: 0; }
 .scene-view .context-bar { margin-top: 0.75rem; padding: 0.35rem 0; }
 .scene-view .activity-panel { position: static; margin-top: 0.4rem; }
-.scene-field-map { margin-bottom: 0.55rem; }
-.scene-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem; }
-.scene-map-layout .minimap { width: 100%; max-height: 280px; }
+.scene-map-layout { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: var(--space-md); }
+.scene-map-layout .minimap { width: 100%; max-height: 200px; }
 .scene-map-layout .movement-pad { margin: 0; }
 .scene-route { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.4rem; font-size: 0.85rem; }
 .scene-observations, .scene-chronicle { border-top: 1px solid var(--border-soft); margin-top: 0.7rem; padding-top: 0.55rem; }

@@ -173,7 +173,7 @@ test('Area minimap shows only known addresses, with route detail retained in Wor
     assert.match(render(state, createUiState({ activeView: 'world' })), /class="opportunity-group locality-sketch"/);
 });
 
-test('Current Situation responses precede narrative, with the map above character status', () => {
+test('Current Situation responses precede narrative, with navigation integrated into Area', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     const ui = createUiState({ outputLines: ['You look around the streets.'] });
     const view = model(state, ui);
@@ -182,10 +182,12 @@ test('Current Situation responses precede narrative, with the map above characte
     assert.match(html, /You find yourself in/);
     assert.ok(html.indexOf('class="current-situation"') < html.indexOf('class="context-bar"'));
     assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="scene-focal"'));
-    assert.ok(html.indexOf('You look around the streets.') < html.indexOf('class="area-command-column"'));
-    assert.match(html, /class="area-log-column"/);
-    assert.match(html, /class="area-command-column"/);
+    const workspace = html.slice(html.indexOf('<section class="scene-column"'), html.indexOf('<aside class="status-column"'));
+    const rail = html.slice(html.indexOf('<aside class="status-column"'), html.indexOf('</main>'));
+    assert.doesNotMatch(html, /area-log-column|area-command-column|class="map-column"/);
     assert.equal(count(html, /class="activity-feed-lines"/g), 1);
-    assert.ok(html.indexOf('class="status-column"') < html.indexOf('class="area-minimap settlement-address-map"'));
-    assert.ok(html.indexOf('class="area-minimap settlement-address-map"') < html.indexOf('class="panel status-panel"'));
+    assert.match(workspace, /class="current-situation".*class="scene-map-layout".*class="locality-directory".*You look around the streets\./s);
+    assert.equal(count(workspace, /class="area-minimap settlement-address-map"/g), 1);
+    assert.match(rail, /class="panel status-panel"/);
+    assert.doesNotMatch(rail, /minimap|movement-pad|locality-directory|context-bar|scene-observations|pursuit-panel/);
 });

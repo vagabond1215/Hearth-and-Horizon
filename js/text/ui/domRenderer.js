@@ -44,7 +44,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
     return `
         ${renderHeader(model, uiState, session)}
         <main class="game-layout${sceneActive ? ' area-desktop-layout' : ''}${centralMap ? ' scene-map-central' : centralActivity ? ' scene-focus-layout' : ''}">
-            ${sceneActive || centralMap || centralActivity ? '' : renderExplorationColumn(model, uiState.activeView)}
+            ${sceneActive ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
                 ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
@@ -54,11 +54,8 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             </section>
 
             <aside class="status-column" aria-label="Character status">
-                ${sceneActive && ['settlement', 'venue'].includes(sceneMode) && model.information?.local?.mode === 'locality' ? renderSettlementAddressMap(model.localityMap, model.scene.title, model.localityDirectory) : ''}
-                ${centralMap ? `<section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>` : ''}
                 ${renderCharacterStatus(model.character, uiState)}
                 ${sceneActive ? '' : renderActivityStatus(model.activity)}
-                ${sceneActive && sceneMode !== 'combat' ? renderPursuits(model.scene.presentation?.pursuits ?? []) : ''}
             </aside>
         </main>
         ${renderOmnibox(model.information?.search?.query ?? '')}
@@ -288,12 +285,25 @@ function renderSceneView(model, uiState = {}) {
     const nearby = choices.length
         ? `<section class="scene-observations" aria-label="${settlement?'Known navigation choices':'Places'}"><h2>${settlement?'Known navigation choices':'Places'}</h2><div class="scene-observation-list">${choices.map(entry => `<article class="scene-observation-row"><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.present ? 'Here now' : entry.navigationState === 'remembered' ? 'Remembered · retrace needed' : entry.navigationState === 'familiar' ? 'Familiar route' : 'Recently spotted')}</small>${calm && !entry.present ? informationActionButton(entry.action) : ''}</article>`).join('')}</div></section>`
         : settlement ? '' : '<section class="scene-observations"><h2>Places</h2><p class="empty-note">No local places found yet.</p></section>';
+    let navigation = '';
+    if (mode === 'wilderness' && model.map) {
+        navigation = `<div class="scene-map-layout"><section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>${renderMovementPad(model.movement)}</div>`;
+    } else if (calm && settlement) {
+        navigation = `<div class="scene-map-layout">${renderSettlementAddressMap(model.localityMap, scene.title, model.localityDirectory)}${renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope)}</div>`;
+    }
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
-            <div class="area-log-column"><div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
-            <section class="current-situation" aria-label="Current Situation"><h2>Current Situation</h2>${activity ? renderActivityStatus(model.activity) : ''}${renderContextActions(model.contextualActions)}<div class="scene-focal"><div class="area-narrative">${focal}</div></div></section>
-            ${renderActivityFeed(scene.recent, true)}</div>
-            <div class="area-command-column"><h2>Local navigation</h2>${mode === 'wilderness' && model.map ? renderMovementPad(model.movement) : ''}${calm && local?.mode === 'locality' ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : ''}${mode !== 'combat' ? nearby : ''}</div>
+            <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
+            <section class="current-situation" aria-label="Current Situation">
+                <h2>Current Situation</h2>
+                ${activity ? renderActivityStatus(model.activity) : ''}
+                ${renderContextActions(model.contextualActions)}
+                <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
+            </section>
+            ${navigation}
+            ${renderActivityFeed(scene.recent, true)}
+            ${calm ? nearby : ''}
+            ${mode !== 'combat' ? renderPursuits(presentation.pursuits ?? []) : ''}
         </section>`;
 }
 

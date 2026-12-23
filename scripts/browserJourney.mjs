@@ -145,17 +145,36 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (await page.locator('.context-bar').count() !== 1 || await scene.locator('.context-bar').count() !== 1) throw new Error('Scene does not have one contextual action bar');
         const focal = { settlement: '.scene-description', venue: '.scene-venue-name', wilderness: '.scene-description', travel: '.scene-route', activity: '.current-situation .activity-panel', combat: '.scene-combatant' }[expected];
         if (!(await scene.locator(focal).count())) throw new Error('Scene lacks expected focal element: ' + expected);
-        if (expected === 'wilderness') {
-            if (await page.locator('.status-column .area-field-minimap .minimap').count() !== 1 || await page.locator('.minimap').count() !== 1 || await page.getByLabel('Movement controls', { exact: true }).count() !== 1) throw new Error('Wilderness map or movement duplicated');
+        const field = expected === 'wilderness';
+        const locality = ['settlement', 'venue'].includes(expected);
+        const busy = ['activity', 'travel'].includes(expected);
+        for (const [selector, count] of [
+            ['.settlement-address-map', Number(locality)], ['.minimap', Number(field)],
+            ['[aria-label="Local minimap"]', Number(field || locality)],
+            ['.movement-pad[aria-label="Movement controls"]', Number(field)],
+            ['.locality-directory', Number(locality)], ['.activity-panel', Number(busy)],
+        ]) {
+            if (await page.locator(selector).count() !== count || await scene.locator(selector).count() !== count) {
+                throw new Error('Unexpected Area control count or placement: ' + expected + ' ' + selector);
+            }
         }
-        if (['activity', 'travel'].includes(expected)) {
-            if (await page.locator('.activity-panel').count() !== 1) throw new Error('Activity progress duplicated');
-            if (await page.locator('.minimap').count() || await page.getByLabel('Movement controls', { exact: true }).count()) throw new Error('Inactive movement controls distract from current activity');
-        }
+        const layout = await scene.evaluate(area => {
+            const shell = area.closest('.game-layout');
+            const [workspace, rail] = shell.children;
+            if (shell.children.length !== 2 || !workspace.matches('.scene-column') || !workspace.contains(area)
+                || !rail.matches('.status-column') || !rail.querySelector('.status-panel')
+                || rail.querySelector('.scene-observations, .scene-map-layout, .pursuit-panel, [data-move]')) return false;
+            if (innerWidth <= 760) return true;
+            const left = area.getBoundingClientRect();
+            const right = rail.getBoundingClientRect();
+            const situation = area.querySelector('.current-situation').getBoundingClientRect();
+            return left.right <= right.left && left.top === right.top && situation.width > left.width * 0.9;
+        });
+        if (!layout) throw new Error('Expected one integrated Area workspace and character rail: ' + expected);
         if (!capturedSceneModes.has(expected)) {
             const measure = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth) }));
             const checkReachability = async () => {
-                const buttons = scene.locator('.context-bar button');
+                const buttons = scene.locator('.context-bar button, .movement-pad button:enabled, .locality-directory button, .scene-observations button:enabled');
                 for (let i = 0; i < await buttons.count(); i++) {
                     await buttons.nth(i).click({ trial: true, timeout: 5000 });
                     await buttons.nth(i).focus();
@@ -343,7 +362,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             for (let i = 0; i < 16; i++) {
                 if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
                 const greet = context().getByRole('button', { name: new RegExp('^Speak with .*' + guide, 'i') });
-                if (await greet.count() === 1) { await click(greet); continue; }
+                if (await greet.count() === 1) {
+                    if (await context().getByRole('button', { name: 'Leave', exact: true }).count()) await assertScene('venue');
+                    await click(greet);
+                    continue;
+                }
                 const unknownGreet = context().getByRole('button', { name: /^Speak with /i });
                 const leave = context().getByRole('button', { name: 'Leave', exact: true });
                 if (await leave.count() === 1) {
