@@ -4,6 +4,8 @@ Status: selected by user 2026-12-13. First bounded implementation S1–S5 founda
 
 ## Player-facing design
 
+**ASR-01 owner decision (2026-12-23).** Desktop web with mouse and keyboard is primary. Area has two regions across all six modes. The main workspace integrates Current Situation, narrative, feedback, optional pursuits and relevant navigation. The right rail is dedicated to character information. This supersedes the permanent middle command column and maps above character status. Pair the known address schematic with the directory or the discovered field map with movement as appropriate. Keep responses ahead of narrative. Combat, travel and activity suppress unrelated navigation. Review both themes at 1440×900 and 1920×1080, check 1280×800 and retain basic narrow stacking and reachability.
+
 Scene is the character's immediate point of view, not a dashboard of disconnected engines. Keep the existing primary navigation, world-clock header, character condition, contextual action area and mechanical feedback. Do not repeat page titles. Present one focal element with secondary observations only where meaningful. Map prominence varies with situation. Journal is the place for notices, history and optional current pursuits; no enforced quest route.
 
 | Priority | Context | Focal element | Secondary content |

@@ -6,11 +6,11 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-22. UI-01 published. UI-02A began on clean, synchronized main at the hosted SHA below, no open PRs. Local UI-02A implementation fecc7516dfdb95f4fc79874fa19914bccc6768ea follows it. This successor updates evidence only. Preserve the private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
+2026-12-23. ASR-01 started on clean synchronized main at the published UI-02A SHA below, no open PRs. Local implementation 6f09f3f01fd2b0e80b22aa3dd4fe130ca45179ae. This successor records evidence and policy only. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: b8a99883f7d38d6ed93ea9d69c77c66f64f376e9 | Check 51123098835 | Job 157873670009 | success
+Hosted evidence: e9b467a8830b0fd40d16c51d44c8ffc475695aea | Check 51193827918 | Job 158119398871 | success
 
-UI-01 R1 51123098958, R2 51123098838, Spatial Preview 51123098792, Mistmere 51123098897 and Pages 51123095142 all passed. Deployment 8766239252 succeeded. Prior hosted smoke confirmed nine served files, both themes, navigation, ordinary Thornwall recovery and reopening. This evidence excludes local UI-02A.
+UI-02A R1 51193827926, R2 51193827934, Spatial Preview 51193827911, Mistmere 51193827900 and Pages 51193826281 passed. Deployment 8774656953 succeeded. Prior hosted smoke verified served assets, modal isolation, both themes and ordinary Thornwall recovery and reopening. ASR-01 has no hosted evidence.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,13 +27,13 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A–C and UI-01 published. UI-02A COMPLETE locally. Await owner review and separate publication authorization. No active implementation order. Skydive remains inactive.
+Packages A–C, UI-01 and UI-02A published. ASR-01 COMPLETE locally. Owner visual review and separate publication authorization pending. No active implementation order. Skydive remains inactive.
 
 ## Validation
 
-UI-02A implementation tree tested before commit on Node 24.14.1, Chromium 141.0.7390.37, Windows. Focused 139/139, browser baseline 15/15 and ordinary Thornwall basic hunt 18/18 including recovery and save/reopen. QA disabled, synthetic profiles only. npm run check passed repository audit, 1192/1192 tests (zero failures, skips, cancellations or todos), census, Benchmark 3 and three-sample benchmark. Mechanics-scale NOT READY remains diagnostic. No hosted UI-02A or human acceptance.
+ASR-01 implementation tree on Windows, Node 24.14.1 and Chromium 141.0.7390.37. Focused 139/139. npm run check passed audit, 1192/1192 tests with zero skips, census and both benchmark runs. Mechanics-scale NOT READY remains diagnostic. R1 15/15 and Thornwall basic hunt 18/18 rerun at 6f09f3f0, including keyboard navigation, modal safeguards, material recovery and save/reopen.
 
-At 1440×900, 390×844 and 320×844 in Light and Dark, six previously failing checks now pass (entry focus, forward and reverse Tab, Escape, focus return and command isolation). Explicit Close and arrow isolation still pass. Tested account creation and login, repeated settings pages and theme changes, pointer isolation, cancellation at both clear-data confirmations and normal movement and /wildlife after dismissal. Supplementary DOM probes attempted background form submission and gameplay clicks. Three instrumented remounts retained one app observer, one interval and one listener per existing event. Screenshots and matrices are external.
+External before/after gallery covers ordinary synthetic Thornwall play, QA off, all six modes at 1440×900, 1920×1080, 1280×800, 390×844 and 320×844 in Light and Dark. Zero horizontal overflow. Desktop workspace 999 px, gap 12 px, character rail 245 px. Verified directory switching and northwest movement after reopen. Long feeds can require scrolling. Historical artifact downloads returned HTTP 401, so settlement references are local renders of 6df4157a and aedcf4b1. Browser evidence is scripted E3. Independent human acceptance remains outstanding.
 
 ### Prior FJ-06 evidence
 
@@ -41,7 +41,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-UI-02A. domRenderer names each dialog and marks the underlying screen inert. domApp uses the existing handlers and close intent, resolves live controls after rendering and returns focus to the original opener or fallback. Added uiArchitecture and browserBaseline regressions. No gameplay, simulation, save, schema, dependency or visual redesign changes.
+ASR-01 moves existing maps, directory, field movement and optional pursuits into one Area workspace. The right rail holds character status. Current Situation responses still precede narration. Updated renderer, styles and browser/markup regressions. See [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md). No gameplay, knowledge, persistence or dependency changes.
 
 ### Package B history
 
@@ -69,11 +69,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Deferred outside UI-02A are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside ASR-01 are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner review of UI-02A implementation and external modal acceptance matrix. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B or Skydive authorization.
+Owner visual review of the ASR-01 external gallery and both local commits. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B/C/D, playable slice expansion or Skydive authorization.
 
 ## Deferred ecology
 
