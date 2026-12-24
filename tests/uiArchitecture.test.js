@@ -7,6 +7,7 @@ import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 import { createGuidedCreatorState } from '../js/text/systems/characterCreationModel.js';
 import { renderCreatorScreen, renderDomApp, renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createContextualActions, createGameViewModel } from '../js/text/ui/gameViewModel.js';
+import { appendGameplayOutput, appendOutput } from '../js/text/ui/canvasInput.js';
 import { createUiState } from '../js/text/ui/uiState.js';
 
 test('DOM dialogs are named siblings of the inert screen and keep account fields editable', () => {
@@ -34,8 +35,13 @@ test('semantic game view model presents safe settlement locality status and cont
     const state = createNewGameState({ name: 'Lark' });
     const uiState = createUiState({
         screen: 'game',
-        outputLines: ['> look', 'A road bell sounds.', '', '> stats', 'Attributes:', 'STR 12'],
     });
+    appendOutput(uiState, '> look');
+    appendGameplayOutput(uiState, 'A road bell sounds.');
+    appendOutput(uiState, '');
+    appendOutput(uiState, '> stats');
+    appendGameplayOutput(uiState, 'Attributes:\nSTR 12');
+    uiState.historyExpanded = true;
 
     const model = createGameViewModel(state, uiState);
 
@@ -50,7 +56,8 @@ test('semantic game view model presents safe settlement locality status and cont
     assert.equal(model.map, null);
     assert.deepEqual(model.movement, []);
     assert.deepEqual(model.navigation.destinations, [], 'fresh locality arrival must not enumerate adjacent districts');
-    assert.deepEqual(model.scene.recent, ['A road bell sounds.', 'Attributes:', 'STR 12']);
+    assert.deepEqual(model.scene.recent, ['Attributes:', 'STR 12']);
+    assert.deepEqual(model.scene.history, [['A road bell sounds.']]);
     assert.equal(model.scene.recent.some((line) => line.startsWith('> ')), false);
 });
 
@@ -110,7 +117,7 @@ test('DOM game shell retains discovery-safe map and movement controls in wildern
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState, { displayName: 'Local Player' });
 
     const [workspace, rail] = html.split('<aside class="status-column"');
-    assert.match(workspace, /data-scene-mode="wilderness".*class="scene-map-layout".*class="area-field-minimap".*class="movement-pad"/s);
+    assert.match(workspace, /data-scene-mode="wilderness".*class="scene-map-layout".*class="area-field-minimap".*class="context-bar".*class="movement-pad".*class="current-situation".*Historical Log/s);
     assert.match(rail, /class="panel status-panel"/);
     assert.doesNotMatch(rail, /minimap|data-move|locality-directory|context-bar|scene-observations/);
     assert.match(html, /class="area-field-minimap" aria-label="Local minimap"/);

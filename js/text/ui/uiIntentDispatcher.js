@@ -2,6 +2,8 @@ import { createNewGameState, replaceState as replaceGameState } from '../gameSta
 import { activateAbility } from '../systems/abilityEngine.js';
 import {
     appendOutput,
+    appendGameplayOutput,
+    resetGameplayOutput,
     clearModalInputs,
     setActionCategory,
     setActiveFeedback,
@@ -230,6 +232,7 @@ function confirmAccountLogin(context) {
     setSession(context, result.session);
     setCanvasModal(context.uiState, null);
     setCanvasScreen(context.uiState, 'menu');
+    resetGameplayOutput(context.uiState);
     const message = `Logged in as ${context.session.displayName}.`;
     setActiveFeedback(context.uiState, message);
     appendOutput(context.uiState, message);
@@ -247,6 +250,7 @@ function createAccount(context) {
     context.uiState.selectedAccountId = context.session.accountId;
     setCanvasModal(context.uiState, null);
     setCanvasScreen(context.uiState, 'menu');
+    resetGameplayOutput(context.uiState);
     const feedbackText = `Created ${context.session.displayName}.`;
     setActiveFeedback(context.uiState, feedbackText);
     appendOutput(context.uiState, `Created account: ${context.session.displayName}.`);
@@ -259,6 +263,7 @@ function logout(context) {
     setSession(context, logoutAccount());
     setCanvasModal(context.uiState, null);
     setCanvasScreen(context.uiState, 'menu');
+    resetGameplayOutput(context.uiState);
     setActiveFeedback(context.uiState, 'Logged out.');
     appendOutput(context.uiState, 'Logged out.');
     return ok(context);
@@ -275,6 +280,7 @@ function selectCharacter(context) {
     refreshSession(context);
     setCanvasModal(context.uiState, null);
     setCanvasScreen(context.uiState, 'game');
+    resetGameplayOutput(context.uiState);
     const message = `Loaded ${loaded.player.identity.name}.`;
     setActiveFeedback(context.uiState, message);
     appendOutput(context.uiState, message);
@@ -349,6 +355,7 @@ function confirmCreator(context) {
     const saveGame = context.services.saveGame;
     const saved = saveGame ? saveGame(context.state) : false;
     refreshSession(context);
+    resetGameplayOutput(context.uiState);
     context.uiState.creatorIntro = describeCreatorOpening(context.uiState.creator);
     setCanvasScreen(context.uiState, 'creatorIntro');
     const message = saved ? `Created ${context.state.player.identity.name}. Character saved.` : `Created ${context.state.player.identity.name}. Save unavailable.`;
@@ -378,6 +385,7 @@ function moveNavigation(context) {
         if (context.uiState.activeAutoRunDirection === direction) {
             stopUiMovement(context.uiState);
             setActiveFeedback(context.uiState, 'Auto Run stopped.');
+            appendGameplayOutput(context.uiState, 'Auto Run stopped.');
             return ok(context, { message: 'Auto Run stopped.' });
         }
         context.uiState.heldDirection = null;
@@ -388,13 +396,13 @@ function moveNavigation(context) {
     if (!result.ok) {
         if (source === 'autoRun' || source === 'held' || context.uiState.activeAutoRunDirection === direction) stopUiMovement(context.uiState);
         setActiveFeedback(context.uiState, result.reason);
-        appendOutput(context.uiState, result.reason);
+        appendGameplayOutput(context.uiState, result.reason);
         return ok(context, { message: result.reason, movement: result });
     }
     if (result.exited) stopUiMovement(context.uiState);
     else setMovementCooldown(context.uiState, result.durationSeconds, nowMs);
     setActiveFeedback(context.uiState, result.message);
-    appendOutput(context.uiState, result.message);
+    appendGameplayOutput(context.uiState, result.message);
     appendOutput(context.uiState, '');
     return ok(context, { message: result.message, movement: result });
 }
@@ -403,7 +411,7 @@ function stopNavigation(context) {
     stopUiMovement(context.uiState);
     const result = stopTravel(context.state);
     setActiveFeedback(context.uiState, result.message);
-    appendOutput(context.uiState, result.message);
+    appendGameplayOutput(context.uiState, result.message);
     return ok(context, { message: result.message, stopped: result.stopped });
 }
 
@@ -411,6 +419,7 @@ function toggleAutoRun(context) {
     const enabled = setAutoRunEnabled(context.uiState, !context.uiState.autoRunEnabled);
     const message = `Auto Run ${enabled ? 'on' : 'off'}.`;
     setActiveFeedback(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     return ok(context, { message, autoRunEnabled: enabled });
 }
 
@@ -421,9 +430,9 @@ function activateCanonicalAbility(context) {
         preparationTags: context.payload.preparationTags,
         flags: context.payload.flags,
     });
-    const message = result.display?.text ?? result.message ?? result.reason ?? `${context.payload.abilityId ?? 'Ability'} updated.`;
+    const message = result.display?.text ?? result.message ?? result.reason ?? 'Ability updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { abilityResult: result, message });
 }
@@ -431,7 +440,7 @@ function activateCanonicalAbility(context) {
 function recordLocalityResult(context, result) {
     const message = result.message ?? result.reason ?? 'Locality updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { localityResult: result, message });
 }
@@ -439,7 +448,7 @@ function recordLocalityResult(context, result) {
 function recordCommitmentResult(context, result) {
     const message = result.display?.text ?? result.message ?? result.reason ?? 'Commitment updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { commitmentResult: result, message });
 }
@@ -447,7 +456,7 @@ function recordCommitmentResult(context, result) {
 function recordCultivationResult(context, result) {
     const message = result.display?.text ?? result.message ?? result.reason ?? 'Cultivation updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { cultivationResult: result, message });
 }
@@ -472,7 +481,7 @@ function startHomeInfrastructure(context) {
 function recordHomeResult(context, result) {
     const message = result.display?.text ?? result.message ?? result.reason ?? 'Home improvement updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { homeResult: result, message });
 }
@@ -494,9 +503,9 @@ function setCanonicalCompanionApproach(context) {
 }
 
 function recordPartyResult(context, result) {
-    const message = result.display?.text ?? result.message ?? result.reason ?? `${context.payload.companionId ?? 'Companion'} updated.`;
+    const message = result.display?.text ?? result.message ?? result.reason ?? 'Companion updated.';
     setActiveFeedback(context.uiState, message);
-    appendOutput(context.uiState, message);
+    appendGameplayOutput(context.uiState, message);
     appendOutput(context.uiState, '');
     return ok(context, { partyResult: result, message });
 }
@@ -508,11 +517,13 @@ function routeCommand(context) {
     if (command === '/newcharacter' || command === 'newcharacter') return openCreator(context);
     const commandAdapter = context.services.commandAdapter ?? context.services.routeCommand;
     if (!commandAdapter) return fail(context, 'Command adapter unavailable.');
+    const previousPlayer = context.state?.player;
     const response = commandAdapter(command, context.payload.action ?? null);
+    if (previousPlayer !== context.state?.player) resetGameplayOutput(context.uiState);
     refreshSession(context);
     setActiveFeedback(context.uiState, `Ran: ${command}`);
     appendOutput(context.uiState, `> ${command}`);
-    appendOutput(context.uiState, response);
+    appendGameplayOutput(context.uiState, response);
     appendOutput(context.uiState, '');
     if (context.payload.screenAfter) setCanvasScreen(context.uiState, context.payload.screenAfter);
     if (context.payload.clearFeedback) setActiveFeedback(context.uiState, '');

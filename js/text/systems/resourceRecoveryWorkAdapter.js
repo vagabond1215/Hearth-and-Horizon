@@ -23,10 +23,10 @@ export function checkCharacterResourceRecovery(state, opportunityId, actionId, o
     if (blockingTask) return blocked('resource.work-active', `${blockingTask.label} is already in progress.`);
 
     const opportunity = findResourceOpportunity(state, opportunityId);
-    if (!opportunity) return blocked('resource.not-found', `Unknown resource opportunity: ${opportunityId}.`);
+    if (!opportunity) return blocked('resource.not-found', 'Those materials are no longer available.');
     if (opportunity.status !== RESOURCE_OPPORTUNITY_STATUSES.AVAILABLE) return blocked('resource.exhausted', `${opportunity.sourceName} has no remaining recoverable resources.`);
     const action = opportunity.actions.find((candidate) => candidate.id === String(actionId ?? '').trim().toLowerCase());
-    if (!action) return blocked('resource.action-unsupported', `${opportunity.sourceName} does not support recovery action: ${actionId}.`);
+    if (!action) return blocked('resource.action-unsupported', `You cannot recover materials from ${opportunity.sourceName} that way.`);
     if (action.status !== RESOURCE_RECOVERY_STATUSES.AVAILABLE) return blocked('resource.action-unavailable', `${action.id} is already ${action.status}.`);
 
     const definition = RESOURCE_RECOVERY_ACTION_DEFINITIONS[action.id];

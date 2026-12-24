@@ -4,6 +4,8 @@ import {
     provideAbilityInterrupts,
     reconcileAbilityActivation,
 } from './abilityEngine.js';
+import { getAbility } from '../data/abilities.js';
+import { getEnemyAbility } from '../data/enemyAbilities.js';
 import { updateBattlePhase } from './battleEngine.js';
 import { provideCombatFieldInterrupts, resolveCombatFieldPulse } from './combatFieldEngine.js';
 import { COMBAT_LOADOUT_TASK_KIND, interruptCombatLoadoutIfHardDisabled, reconcileCombatLoadoutTransition } from './combatLoadoutEngine.js';
@@ -82,8 +84,13 @@ export function advanceCombatSimulation(state, requestedSeconds) {
     finalizeCombatState(state);
     const advanced = Number(result.data?.secondsAdvanced) || 0;
     const lines = [`Advanced combat time ${advanced}s.`];
-    if (enemyResult?.action) lines.push(`Enemy action: ${enemyResult.action.kind}${enemyResult.action.sourceId ? ` (${enemyResult.action.sourceId})` : ''}.`);
-    if (fieldAction) lines.push(`Field pulse: ${fieldAction.sourceId ?? fieldAction.id}.`);
+    if (enemyResult?.action) {
+        const { actorId, sourceId, data } = enemyResult.action;
+        const enemy = battle.combatants.find(actor => actor.id === actorId);
+        const attack = getEnemyAbility(sourceId)?.name ?? 'Attack';
+        lines.push(`${enemy?.identity.name ?? 'Opponent'} · ${attack}: ${data.hit ? `${data.damage} damage` : 'miss'}.`);
+    }
+    if (fieldAction) lines.push(`${getAbility(fieldAction.sourceId)?.name ?? 'Field effect'} pulses.`);
     if (abilityInterrupt?.message) lines.push(abilityInterrupt.message);
     if (abilityResult?.message) lines.push(abilityResult.message);
     if (loadoutResult?.display?.text || loadoutResult?.message) lines.push(loadoutResult.display?.text ?? loadoutResult.message);

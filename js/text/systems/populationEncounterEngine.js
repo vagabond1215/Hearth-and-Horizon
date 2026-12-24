@@ -57,7 +57,7 @@ export function startPopulationEncounter(state, query, options = {}) {
 
     const population = resolvePopulationQuery(state, query);
     if (!population) {
-        return failure('population-encounter.not-found', { query: String(query ?? '') }, 'No trackable wildlife population here matches that query.');
+        return failure('population-encounter.not-found', { query: String(query ?? '') }, 'You find no matching wildlife tracks here.');
     }
     const species = getCanonicalSpecies(population.speciesId);
     if (!species?.encounterTemplateId || !isTrackable(species)) {
@@ -120,14 +120,14 @@ export function startPopulationEncounter(state, query, options = {}) {
             eventId: event.id,
         },
         display: {
-            text: `You locate ${species.name} sign and deliberately close for an encounter. The population is only reduced if the animal is actually defeated.`,
+            text: `You follow signs of ${species.name} and close in.`,
         },
     });
 }
 
 export function describePopulationEncounterOptions(state) {
     const entries = listPopulationEncounterOptions(state, { includeInactive: true, includeDepleted: true });
-    if (!entries.length) return 'No trackable wildlife populations are recorded here.';
+    if (!entries.length) return 'You find no wildlife tracks here.';
 
     const lines = ['Trackable wildlife:'];
     for (const entry of entries) {
@@ -136,9 +136,9 @@ export function describePopulationEncounterOptions(state) {
             : entry.availableUnits < 1
                 ? 'signs exhausted for now'
                 : `${entry.availableUnits}/${entry.capacity} available`;
-        lines.push(`- ${entry.name} [${entry.aggression}; ${entry.density}; ${entry.rarity}] — ${status} (${entry.populationId})`);
+        lines.push(`- ${entry.name} [${entry.aggression}; ${entry.density}; ${entry.rarity}] — ${status}`);
     }
-    lines.push('Use `hunt <name or population id>` to deliberately locate one. Hostile populations are not trackable unless explicitly authored for a deliberate hunt; name those targets explicitly.');
+    lines.push('Use `/hunt <name>` to follow tracks. Dangerous quarry must be named explicitly.');
     return lines.join('\n');
 }
 

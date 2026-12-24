@@ -184,8 +184,8 @@ export function renderMinimap(map, compact = false) {
     const cells = (map.cells ?? []).map((entry) => {
         const point = center(entry);
         return entry.current
-            ? `<circle class="map-cell map-current" cx="${point.x}" cy="${point.y}" r="5"><title>Current: ${escapeHtml(map.currentLabel)}</title></circle>`
-            : `<rect class="map-cell" x="${point.x - 3.5}" y="${point.y - 3.5}" width="7" height="7"><title>${escapeHtml(entry.key)}</title></rect>`;
+            ? `<circle class="map-cell map-current" cx="${point.x}" cy="${point.y}" r="5"><title>You are here</title></circle>`
+            : `<rect class="map-cell" x="${point.x - 3.5}" y="${point.y - 3.5}" width="7" height="7"><title>Visited area</title></rect>`;
     }).join('');
 
     return `
@@ -205,7 +205,7 @@ function renderHeader(model, uiState, session) {
             <button type="button" class="menu-button" aria-label="Open menu" data-intent="ui.menu.open">☰</button>
             <div class="place-heading">
                 <strong>${escapeHtml(model.header.placeName)}</strong>
-                <span>${escapeHtml(model.header.region)} · ${escapeHtml(model.header.coordinate)}</span>
+                ${model.header.region && model.header.region !== model.header.placeName ? `<span>${escapeHtml(model.header.region)}</span>` : ''}
             </div>
             <nav class="primary-nav" aria-label="Game views">
                 ${PRIMARY_NAV.map(([id, label]) => {
@@ -245,8 +245,8 @@ export function renderLocalityDirectory(directory, selected = 'nearby') {
     const mode = selected === 'area' ? 'area' : 'nearby';
     const rows = directory?.[mode] ?? [];
     const controls = ['nearby','area'].map(key => `<button type="button" class="quiet-button locality-directory-tab" data-locality-directory="${key}" aria-pressed="${mode===key}">${key==='nearby'?'Nearby':'Area'}</button>`).join('');
-    const content = rows.length ? rows.map(row => `<li><strong>${escapeHtml(row.label)}</strong>${row.present?' <small>Here now</small>':''}</li>`).join('') : '<li class="empty-note">No known points in this view.</li>';
-    return `<section class="locality-directory" aria-label="Local directory"><h2>Directory</h2><div class="locality-directory-tabs" role="group" aria-label="Directory scope">${controls}</div><ul aria-label="${mode==='nearby'?'Nearby':'Area'} known points">${content}</ul></section>`;
+    const content = rows.length ? rows.map(row => `<li><strong>${escapeHtml(row.label)}</strong>${row.present?' <small>Here now</small>':''}</li>`).join('') : '<li class="empty-note">Nothing discovered here yet.</li>';
+    return `<section class="locality-directory" aria-label="Local directory"><div class="locality-directory-tabs" role="group" aria-label="Directory scope">${controls}</div><ul aria-label="${mode==='nearby'?'Nearby':'Area'} known points">${content}</ul></section>`;
 }
 
 function renderSceneView(model, uiState = {}) {
@@ -258,7 +258,7 @@ function renderSceneView(model, uiState = {}) {
     const guide = calm && uiState.journalGuideTips !== false && presentation.guide
         ? `<details class="scene-guide"><summary>Guide tip</summary><p>${escapeHtml(presentation.guide)}</p></details>` : '';
     const venue = presentation.venue;
-    const surroundings = `<p class="scene-description">You find yourself in ${escapeHtml(scene.title)}.</p><p class="scene-description">${escapeHtml(scene.description)}</p>`;
+    const surroundings = `<p class="scene-description">${escapeHtml(scene.description)}</p>`;
     let focal = surroundings;
     if (mode === 'combat') {
         focal = renderSceneCombat(presentation.combat);
@@ -281,36 +281,41 @@ function renderSceneView(model, uiState = {}) {
     const known = settlement ? [...local.destinations, ...local.points] : scene.nearby;
     // The directory owns passive knowledge; the navigation list retains only
     // existing actionable choices in settlements, never inventing new actions.
-    const choices = settlement ? known.filter(entry => calm && !entry.present && entry.action?.id) : known;
+    const choices = settlement ? known.filter(entry => {
+        if (!calm || entry.present || !entry.action?.id) return false;
+        // The same crossing or approach may already be in the contextual bar.
+        return !model.contextualActions.some(action => action.intent === entry.action.intent
+            && (action.payload?.destinationId === entry.id || action.payload?.poiId === entry.id));
+    }) : known;
     const nearby = choices.length
         ? `<section class="scene-observations" aria-label="${settlement?'Known navigation choices':'Places'}"><h2>${settlement?'Known navigation choices':'Places'}</h2><div class="scene-observation-list">${choices.map(entry => `<article class="scene-observation-row"><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.present ? 'Here now' : entry.navigationState === 'remembered' ? 'Remembered · retrace needed' : entry.navigationState === 'familiar' ? 'Familiar route' : 'Recently spotted')}</small>${calm && !entry.present ? informationActionButton(entry.action) : ''}</article>`).join('')}</div></section>`
-        : settlement ? '' : '<section class="scene-observations"><h2>Places</h2><p class="empty-note">No local places found yet.</p></section>';
-    let navigation = '';
-    if (mode === 'wilderness' && model.map) {
-        navigation = `<div class="scene-map-layout"><section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>${renderMovementPad(model.movement)}</div>`;
-    } else if (calm && settlement) {
-        navigation = `<div class="scene-map-layout">${renderSettlementAddressMap(model.localityMap, scene.title, model.localityDirectory)}${renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope)}</div>`;
-    }
+        : '';
+    const field = mode === 'wilderness' && model.map;
+    const map = field
+        ? `<section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>`
+        : mode === 'settlement' && settlement ? renderSettlementAddressMap(model.localityMap) : '';
+    const actions = renderContextActions(model.contextualActions, settlement ? known : []);
+    const directory = calm && settlement ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : '';
+    const navigation = calm ? `${field ? renderMovementPad(model.movement) : ''}${directory}${nearby}` : '';
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
             <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
+            ${map ? `<div class="scene-map-layout">${map}<div class="scene-controls">${actions}${navigation}</div></div>` : ''}
             <section class="current-situation" aria-label="Current Situation">
                 <h2>Current Situation</h2>
                 ${activity ? renderActivityStatus(model.activity) : ''}
-                ${renderContextActions(model.contextualActions)}
+                ${map ? '' : actions}
                 <div class="scene-focal"><div class="area-narrative">${focal}</div></div>
+                ${renderActivityFeed(scene.recent, true)}
             </section>
-            ${navigation}
-            ${renderActivityFeed(scene.recent, true)}
-            ${calm ? nearby : ''}
+            ${map ? '' : navigation}
+            ${renderHistory(scene.history, uiState.historyExpanded)}
             ${mode !== 'combat' ? renderPursuits(presentation.pursuits ?? []) : ''}
         </section>`;
 }
 
 // Settlement addresses are remembered locations, not a physical road survey.
-export function renderSettlementAddressMap(map, title, directory) {
-    const here = directory?.nearby?.find(row => row.present);
-    const location = here?.label ?? 'Local streets';
+export function renderSettlementAddressMap(map) {
     // Both grid and topology models expose visited/current cells; never render their connections here.
     const cells = ['grid', 'topology'].includes(map?.mode) ? map.cells ?? [] : [];
     const width = Math.max(1, map?.width ?? 1);
@@ -322,7 +327,7 @@ export function renderSettlementAddressMap(map, title, directory) {
             ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="5"><title>You are here</title></circle>`
             : `<rect class="map-cell" x="${x-4}" y="${y-4}" width="8" height="8"><title>Remembered location</title></rect>`;
     }).join('');
-    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}"><div class="immediate-location"><strong>${escapeHtml(title)}</strong><small>${escapeHtml(location)}</small></div>${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}<small>Known locations only · schematic, not roads</small></aside>`;
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
 }
 
 function renderSceneCombat(combat) {
@@ -380,10 +385,10 @@ function renderCharacterView(model, uiState = {}) {
         : '<p class="empty-note">No carried containers are accessible here.</p>';
     const skills = model.information?.skills?.entries?.length
         ? model.information.skills.entries.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.rank ?? 'practice')}</small></div><p>Learned ${escapeHtml(entry.learned)} · effective ${escapeHtml(entry.effective)} / ${escapeHtml(entry.cap)}</p></article>`).join('')
-        : '<p class="empty-note">No trained skills are recorded yet.</p>';
+        : '<p class="empty-note">You haven’t trained any skills yet.</p>';
     const capabilities = model.information?.capabilities?.entries?.length
         ? model.information.capabilities.entries.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.kind))}</small></div><p>${escapeHtml(entry.description)}</p></article>`).join('')
-        : '<p class="empty-note">No additional capabilities have been learned yet.</p>';
+        : '<p class="empty-note">You haven’t learned any additional skills yet.</p>';
     const companions = model.party?.entries?.length
         ? model.party.entries.map(renderCompanionCard).join('')
         : '<p class="empty-note">No one has joined you on the road yet.</p>';
@@ -436,7 +441,7 @@ function renderSpellbookView(model) {
                 ${entry.available ? informationActionButton({ id: `information:ability:${entry.id}`, label: `Use ${entry.name}` }) : ''}
             </article>
         `).join('')
-        : '<p class="empty-note">No spells or techniques learned yet.</p>';
+        : '<p class="empty-note">You haven’t learned any spells or techniques yet.</p>';
     return `
         <section class="panel primary-view spellbook-view compact-view" aria-label="Spellbook">
             <div class="compact-view-toolbar"><small class="compact-meta">${escapeHtml(entries.length)} known · ${escapeHtml(entries.filter(entry => entry.available).length)} ready</small></div>
@@ -571,13 +576,13 @@ function renderCodexView(model, uiState = {}) {
         : '';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
-        : '<p class="empty-note">No map knowledge is recorded yet.</p>';
+        : '<p class="empty-note">You have no maps yet.</p>';
     const places = information?.knowledge?.places?.length
         ? information.knowledge.places.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
-        : '<p class="empty-note">No visited places are recorded yet.</p>';
+        : '<p class="empty-note">You haven’t visited any places yet.</p>';
     const contacts = information?.knowledge?.discoveredPois?.length
         ? information.knowledge.discoveredPois.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.placeName)}</small></div><p>${escapeHtml(entry.notes)}</p></article>`).join('')
-        : '<p class="empty-note">No named places or contacts have been recorded through interaction yet.</p>';
+        : '<p class="empty-note">Explore and speak with people to learn their names.</p>';
     return `
         <section class="panel primary-view codex-view compact-view" aria-label="Codex">
             ${renderSectionToolbar('codex', section)}
@@ -596,14 +601,14 @@ function renderCraftView(model, uiState = {}) {
     if (!board?.available) {
         return `
             <section class="panel primary-view craft-view compact-view" aria-label="Craft">
-                <p class="empty-note">No settlement workshops or merchants available here.</p>
+                <p class="empty-note">There are no workshops or merchants here.</p>
             </section>
         `;
     }
 
     const production = board.production.length
         ? `<div class="nearby-list opportunity-list">${board.production.map(renderProductionServiceCard).join('')}</div>`
-        : '<p class="empty-note">No workshop process is available anywhere in this locality.</p>';
+        : '<p class="empty-note">No workshop work is available here.</p>';
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
             ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletCoin))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletCoin))}</small>`)}
@@ -739,7 +744,7 @@ function renderLearnedLocalityNetwork(graph) {
             else lines.push(word);
         }
         const label = lines.slice(0,2).map((line,index) => `<tspan x="${x}" y="${y-4+index*15}">${escapeHtml(line)}</tspan>`).join('');
-        const info = node.name + (node.current ? ' · You are here' : '') + ' · ' + node.points.length + ' discovered local points';
+        const info = node.name + (node.current ? ' · You are here' : '') + ' · ' + node.points.length + (node.points.length === 1 ? ' known place' : ' known places');
         return `<a href="#local-network-${escapeAttr(node.id)}" data-network-node="${escapeAttr(node.id)}" aria-label="${escapeAttr(info)}"><title>${escapeHtml(info)}</title><rect x="${x-86}" y="${y-27}" width="172" height="54" rx="5" stroke="currentColor" fill="none" stroke-width="${node.current ? 2.8 : 1.2}" pointer-events="all" ${node.visited ? '' : 'stroke-dasharray="4 3" opacity=".6"'}/><text text-anchor="middle" font-size="12" fill="currentColor">${label}</text>${node.current ? `<text x="${x}" y="${y+21}" text-anchor="middle" font-size="8" fill="currentColor">YOU ARE HERE</text>` : ''}</a>`;
     }).join('');
     const details = nodes.map(node => {
@@ -751,7 +756,7 @@ function renderLearnedLocalityNetwork(graph) {
         const points = node.points.map(point => `<li>${escapeHtml(point.name)} · ${escapeHtml(formatType(point.type))}</li>`).join('');
         return `<article class="panel locality-network-detail" id="local-network-${escapeAttr(node.id)}" tabindex="-1"><div><strong>${escapeHtml(node.name)}</strong><small>${node.current ? 'Here now' : node.visited ? 'Previously visited' : 'Entrance discovered'}</small></div>${routes ? '<ul>' + routes + '</ul>' : ''}${points ? '<ul>' + points + '</ul>' : ''}</article>`;
     }).join('');
-    return `<section class="opportunity-group locality-network"><div class="panel-heading opportunity-group-heading"><h2>District network</h2><small>your learned map</small></div><div style="overflow:auto;max-height:420px"><svg viewBox="0 0 ${width} ${height}" style="display:block;width:100%;min-width:${Math.min(width, 640)}px" role="group" aria-label="Discovered directional district connections"><title>Learned district network</title><defs><marker id="learned-locality-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>${paths}${boxes}</svg></div><p class="empty-note">Solid arrows show familiar routes; faint arrows may need retracing. Select a district for known details. This schematic is not a travel action.</p><div class="nearby-list">${details}</div></section>`;
+    return `<section class="opportunity-group locality-network"><div class="panel-heading opportunity-group-heading"><h2>District network</h2><small>known routes</small></div><div style="overflow:auto;max-height:420px"><svg viewBox="0 0 ${width} ${height}" style="display:block;width:100%;min-width:${Math.min(width, 640)}px" role="group" aria-label="Discovered directional district connections"><title>Learned district network</title><defs><marker id="learned-locality-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L6 3 L0 6" fill="none" stroke="currentColor"/></marker></defs>${paths}${boxes}</svg></div><p class="empty-note">Solid arrows show familiar routes; faint arrows may need retracing. Select a district for known details.</p><div class="nearby-list">${details}</div></section>`;
 }
 
 function renderLocalitySketch(local, header) {
@@ -794,7 +799,7 @@ function renderWorldView(model) {
         : '<p class="empty-note">No local places discovered yet. Observe or Wander.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
-        : '<p class="empty-note">No acquired maps are recorded yet.</p>';
+        : '<p class="empty-note">You have no maps yet.</p>';
     return `
         <section class="panel primary-view world-view compact-view" aria-label="World">
             ${model.map ? renderMinimap(model.map) : ''}
@@ -805,11 +810,17 @@ function renderWorldView(model) {
     `;
 }
 
-function renderContextActions(actions) {
+function renderContextActions(actions, known = []) {
     if (!actions?.length) return '';
+    function routeHint(action) {
+        const target = action.payload?.destinationId ?? action.payload?.poiId;
+        const entry = target && known.find(item => item.id === target && item.action?.intent === action.intent);
+        if (!entry || entry.present) return '';
+        return entry.navigationState === 'familiar' ? ' title="Familiar route"' : ' title="Recently spotted"';
+    }
     return `
         <section class="context-bar" aria-label="Context actions">
-            ${actions.map((action) => `<button type="button" class="context-action context-${escapeAttr(action.kind ?? 'action')}" data-context-action="${escapeAttr(action.id)}">${escapeHtml(action.label)}</button>`).join('')}
+            ${actions.map((action) => `<button type="button" class="context-action context-${escapeAttr(action.kind ?? 'action')}" data-context-action="${escapeAttr(action.id)}"${routeHint(action)}>${escapeHtml(action.label)}</button>`).join('')}
         </section>
     `;
 }
@@ -860,6 +871,14 @@ function renderActivityStatus(activity) {
             <small>${activity.remainingSeconds === 0 && activity.canAdvance ? 'Ready to resolve' : `${escapeHtml(formatActivityDuration(activity.remainingSeconds))} remaining`}</small>
         </section>
     `;
+}
+
+function renderHistory(history, expanded = false) {
+    const entries = history.map(lines => `<p>${escapeHtml(lines.join('\n'))}</p>`).join('');
+    return `<section class="scene-history">
+        <button type="button" class="quiet-button" data-history-toggle aria-expanded="${expanded}" aria-controls="scene-history"><span aria-hidden="true">${expanded ? '▾' : '▸'}</span> Historical Log</button>
+        <div id="scene-history" ${expanded ? '' : 'hidden'}>${expanded ? entries || '<p>No earlier events yet.</p>' : ''}</div>
+    </section>`;
 }
 
 function renderActivityFeed(lines, narrative = false) {

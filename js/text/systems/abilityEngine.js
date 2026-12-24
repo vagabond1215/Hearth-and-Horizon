@@ -275,7 +275,7 @@ export function listAbilityAvailability(state) {
 export function describeAbilities(state) {
     const entries = listAbilityAvailability(state);
     return [
-        'Canonical abilities:',
+        'Abilities:',
         ...entries.map((entry) => {
             const school = entry.school ? ` · ${entry.school.name}` : '';
             const stateText = entry.available ? 'ready' : entry.known ? entry.reason : 'not learned';

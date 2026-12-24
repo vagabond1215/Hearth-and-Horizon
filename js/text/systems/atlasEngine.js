@@ -56,7 +56,6 @@ export function describeAtlas(state, placeId = state.currentPlaceId) {
         `${place.name} Atlas`,
         `Known areas: ${visitedCount}`,
         currentRecorded ? 'Your current area is recorded.' : 'Your current area is elsewhere.',
-        'Unexplored layout and total map extent remain hidden until discovered through play.',
     ].join('\n');
 }
 
@@ -69,19 +68,19 @@ export function describeCurrentGrid(state) {
     return [
         `${place.name} local area`,
         visited ? 'This area is recorded in your atlas.' : 'This area has not been recorded yet.',
-        describeGridSpawnHints(place, position, visited),
+        describeGridSpawnHints(place, position, visited, state.enemies),
     ].join('\n');
 }
 
-export function describeGridSpawnHints(place, coordinate, visited = true) {
-    if (!visited) return 'Spawn details are unknown until visited.';
+export function describeGridSpawnHints(place, coordinate, visited = true, enemies = []) {
+    if (!visited) return 'You have yet to scout for threats here.';
 
     const matching = place.spawnRules.filter((rule) => rule.grids.includes(coordinateKey(coordinate)));
-    if (!matching.length) return 'No known hostile spawn information recorded here.';
+    if (!matching.length) return 'You know of no threats here.';
 
     return [
-        'Known spawn pressure:',
-        ...matching.map((rule) => `- ${rule.enemyId}: count ${rule.count}, aggro ${rule.aggroTypes.length ? rule.aggroTypes.join('/') : 'none'}, base ${Math.round(rule.baseChance * 100)}%`),
+        'Known threats:',
+        ...matching.map((rule) => `- ${enemies.find(enemy => enemy.id === rule.enemyId)?.identity.name ?? 'Unidentified threat'} × ${rule.count}, alerted by ${rule.aggroTypes.length ? rule.aggroTypes.join('/') : 'none'}, base ${Math.round(rule.baseChance * 100)}%`),
     ].join('\n');
 }
 

@@ -13,5 +13,5 @@ test('directory renders only selected scope with one pressed control and escaped
  assert.match(area,/Remembered merchant/);
  assert.ok(!area.includes('Unknown'));
  assert.ok(!area.includes('data-context-action'));
- assert.match(renderLocalityDirectory({nearby:[],area:[]},'invalid'),/No known points/);
+ assert.match(renderLocalityDirectory({nearby:[],area:[]},'invalid'),/Nothing discovered here yet/);
 });

@@ -1,3 +1,4 @@
+import { getPlace } from './data/places.js';
 import {
     appendLog,
     createNewGameState,
@@ -18,8 +19,9 @@ import { describeNations, findNation } from './data/nations.js';
 import { RACES } from './data/races.js';
 import { describeActionResult } from './systems/actionResult.js';
 import { reconcileDuePlayerActivity } from './systems/activityAdvanceEngine.js';
-import { describeAggroResult, evaluateAggroForGrid } from './systems/aggroEngine.js';
+import { evaluateAggroForGrid } from './systems/aggroEngine.js';
 import { activateAbility, describeAbilities, reconcileAbilityActivation } from './systems/abilityEngine.js';
+import { isSettlementLocality, listLocalityDestinations, listLocalityPoints } from './systems/localityEngine.js';
 import { describeAtlas, describeCurrentGrid } from './systems/atlasEngine.js';
 import {
     castSpell,
@@ -112,34 +114,34 @@ const HELP_TEXT = [
     '  character            Show the current character summary.',
     '  stats                Show attributes and derived combat stats.',
     '  inventory            Show carried items.',
-    '  item <query>          Inspect an accessible item template/runtime record.',
-    '  inspect item <query>  Inspect an accessible item template/runtime record.',
+    '  item <query>          Inspect an item you can access.',
+    '  inspect item <query>  Inspect an item you can access.',
     '  containers           Show all inventory/storage containers and access state.',
     '  container <id>       Inspect a specific container.',
     '  transfer <item> from <source> to <destination>  Move items between containers.',
     '  equip <item> [to slot] [from container]          Equip gear from Inventory/Wardrobe.',
     '  unequip <slot> [to container]                    Unequip gear into a container.',
     '  equipSources         Show accessible equipment source containers.',
-    '  home enter|leave     Toggle home-storage access context for storage testing.',
+    '  home enter|leave     Enter or leave home storage.',
     '  equipment            Show equipped gear slots and wardrobe containers.',
-    '  spells               Show learned canonical spells and active abilities.',
-    '  abilities            Show learned canonical spells, techniques, and utility abilities.',
+    '  spells               Show spells and abilities.',
+    '  abilities            Show spells, techniques, costs and readiness.',
     '  training             Show combat instruction available at the current trainer.',
     '  train <technique>    Learn an eligible technique from the current trainer.',
-    '  invoke <ability>     Activate a canonical learned ability through the ability engine.',
+    '  invoke <ability>     Use an ability you have learned.',
     '  techniques           Show recovered weapon-technique source data.',
     '  disciplineabilities  Show bounded recovered discipline abilities and traits.',
     '  bestiary             Show recovered bestiary notes for the current place.',
-    '  encounter <enemy>    Start a battle against a loaded enemy seed.',
-    '  wildlife             Show trackable local wildlife populations.',
-    '  hunt <wildlife>       Deliberately locate a passive/wary/territorial population encounter.',
+    '  encounter <enemy>    Challenge an enemy.',
+    '  wildlife             Find signs of wildlife nearby.',
+    '  hunt <wildlife>       Track an animal by name.',
     '  battle               Show the active battle state.',
     '  attack [target]      Perform a weapon-cadenced basic attack in battle.',
-    '  ranged [target]      Perform a first-class ranged attack with equipped weapon/ammo.',
+    '  ranged [target]      Fire your equipped ranged weapon.',
     '  kata [family]        Show configured proficiency-gated weapon kata slots.',
     '  kata set <family> <slot> <move>  Configure an unlocked kata slot outside combat.',
     '  kata use <move> [target]          Use a manual kata technique in combat.',
-    '  technique <name>     Use the current TP-gated combat technique adapter.',
+    '  technique <name>     Use a combat technique if you have enough TP.',
     '  cast <spell>         Use a learned spell in combat.',
     '  npcs                 List loaded NPCs.',
     '  enemies              List loaded enemies.',
@@ -154,7 +156,7 @@ const HELP_TEXT = [
     '  controls             Show resource bars, tick bar, keypad, and action groups.',
     '  recovered            Summarize useful data recovered from legacy research.',
     '  travel <destination> Start direct travel to a connected place.',
-    '  wait [seconds]       Advance canonical fictional time and reconcile timed actions.',
+    '  wait [seconds]       Let time pass and continue ongoing work.',
     '  databases            List planned/seeded/implemented data registries.',
     '  version              Show product/schema/data version tracking.',
     '  systems              Show system version map.',
@@ -210,8 +212,8 @@ export function createCommandRouter(state, services = {}) {
             case 'jobgrades': return describeJobStatGrades();
             case 'hpmpgrades': return describeInferredJobHpMpGrades();
             case 'hpmpcompare': return describeHpMpGradeComparisons();
-            case 'look': return describeLocation(state);
-            case 'here': return describeCurrentPois(state);
+            case 'look': return describeSurroundings(state);
+            case 'here': return describeNearby(state);
             case 'poi': return describePoiSummary();
             case 'pois': return describePlacePois(parsed.args.join(' ') || state.currentPlaceId);
             case 'talk': return talkAtCurrentGrid(state, parsed.args.join(' '));
@@ -224,7 +226,7 @@ export function createCommandRouter(state, services = {}) {
             case 'companion': return performPoiAction(state, 'companion', parsed.args.join(' '));
             case 'discovered': return describeDiscoveredPois(state);
             case 'fastpoi': return fastTravelToPoi(state, parsed.args.join(' '));
-            case 'exits': return describeZoneFastTravelOptions(state);
+            case 'exits': return describeKnownExits(state);
             case 'character': return describeCharacter(state);
             case 'stats': return describeStats(state);
             case 'inventory':
@@ -261,7 +263,7 @@ export function createCommandRouter(state, services = {}) {
             case 'maps': return describeMaps();
             case 'map': return describeMap(parsed.args.join(' '));
             case 'places': return describePlaces();
-            case 'place': return describePlace(parsed.args.join(' ') || state.currentPlaceId);
+            case 'place': return parsed.args.length ? describePlace(parsed.args.join(' ')) : describeSurroundings(state);
             case 'atlas': return describeAtlas(state, parsed.args.join(' ') || state.currentPlaceId);
             case 'grid': return describeCurrentGrid(state);
             case 'move': return describeMove(state, parsed.args[0]);
@@ -288,6 +290,31 @@ export function createCommandRouter(state, services = {}) {
             default: return `Unknown command: ${parsed.input}\nType "help" for available commands.`;
         }
     };
+}
+
+// Use the same learned contacts and crossings as Area. Explicit catalog
+// inspections remain separate from ordinary observations and arrivals.
+function describeNearby(state) {
+    if (!isSettlementLocality(state.currentPlaceId)) return describeCurrentPois(state);
+    const points = listLocalityPoints(state, { includeRemembered: true, limit: 100 });
+    return points.length ? points.map(point => `- ${point.name}${point.present ? ' · Here now' : point.navigationState === 'remembered' ? ' · Retrace your steps' : ''}`).join('\n')
+        : 'Observe or wander to find people and places nearby.';
+}
+
+function describeKnownExits(state) {
+    if (!isSettlementLocality(state.currentPlaceId)) return describeZoneFastTravelOptions(state);
+    const exits = listLocalityDestinations(state, { includeRemembered: true });
+    return [`Route connections from ${getPlace(state.currentPlaceId).name}:`,
+        ...exits.map(exit => `- ${exit.name} · ${exit.travelSeconds}s on foot${exit.navigationState === 'remembered' ? ' · Retrace your steps' : ''}`),
+        ...(exits.length ? [] : ['No district crossings discovered yet.']),
+    ].join('\n');
+}
+
+function describeSurroundings(state) {
+    if (!isSettlementLocality(state.currentPlaceId)) return describeLocation(state);
+    const place = getPlace(state.currentPlaceId);
+    return [place.name, place.region, `Danger level: ${place.dangerLevel}`, place.description,
+        '', describeNearby(state), '', describeKnownExits(state)].join('\n');
 }
 
 function describeEquipCommand(state, args) {
@@ -327,13 +354,13 @@ function describeHomeCommand(state, action = 'status') {
 }
 
 function describeEncounterStart(state, enemyQuery) {
-    if (!enemyQuery) return 'Encounter what? Try `enemies` to see loaded enemy seeds.';
+    if (!enemyQuery) return 'Encounter what? Try `enemies` to see possible opponents.';
     const result = startEncounter(state, enemyQuery, { source: 'command' });
     return result.message;
 }
 
 function describeAbilityActivation(state, abilityQuery) {
-    if (!abilityQuery) return 'Invoke what? Try `abilities` to see learned canonical abilities.';
+    if (!abilityQuery) return 'Invoke what? Try `abilities` to see learned abilities.';
     return describeActionResult(activateAbility(state, abilityQuery));
 }
 
@@ -376,11 +403,12 @@ function describeMove(state, direction) {
     const result = moveInDirection(state, direction);
     if (!result.ok) return result.reason;
     const aggro = evaluateAggroForGrid(state, { travelMode: 'foot' });
-    const lines = [result.message, '', describeCurrentGrid(state), '', describeAggroResult(aggro)];
+    const lines = [result.message, '', describeCurrentGrid(state)];
+    if (aggro.rolls?.length && !aggro.triggered) lines.push('You pass unnoticed.');
     if (aggro.triggered) {
         const encounter = startEncounter(state, aggro.encounter.enemyId, {
             source: 'aggro',
-            reason: `${aggro.encounter.enemyId} noticed you by ${aggro.encounter.aggroTypes.join('/')}`,
+            reason: `you were noticed by ${aggro.encounter.aggroTypes.join('/')}`,
         });
         lines.push('', encounter.message);
     }
@@ -405,7 +433,7 @@ function describeWait(state, tickEngine, secondsArg = '1') {
     if (activityResult) lines.push(describeActionResult(activityResult));
     if (travelResult?.message) lines.push(travelResult.message);
     if (abilityResult) lines.push(describeActionResult(abilityResult));
-    if (travelResult?.completed) lines.push('', describeLocation(state));
+    if (travelResult?.completed) lines.push('', describeSurroundings(state));
     else if (state.travel?.active) lines.push(describeTravel(state));
     return lines.join('\n');
 }
@@ -448,11 +476,11 @@ function inspectTarget(state, target = 'character', restArgs = []) {
         case 'hpmpgrades': return describeInferredJobHpMpGrades();
         case 'hpmpcompare': return describeHpMpGradeComparisons();
         case 'maps': return describeMaps();
-        case 'here': return describeCurrentPois(state);
+        case 'here': return describeNearby(state);
         case 'poi':
         case 'pois': return describePlacePois(state.currentPlaceId);
         case 'discovered': return describeDiscoveredPois(state);
-        case 'exits': return describeZoneFastTravelOptions(state);
+        case 'exits': return describeKnownExits(state);
         case 'place': return describeLocation(state);
         case 'atlas': return describeAtlas(state);
         case 'grid': return describeCurrentGrid(state);

@@ -48,6 +48,10 @@ test('resolveBattleRewards awards EXP without wildlife cash while leaving creatu
     assert.equal(result.resourceOpportunities[0].actions[0].id, 'skin');
     assert.equal(state.player.inventoryState.containers.inventory.items.length, 0);
     assert.match(result.message, /Materials remain in the world/);
+    assert.match(result.message, /Recoverable resources: Reward Hare\n/);
+    assert.match(result.message, /Check your Journal/);
+    assert.ok(result.resourceOpportunities[0].id);
+    assert.ok(!result.message.includes(result.resourceOpportunities[0].id));
 });
 
 test('resolveBattleRewards can level the player through the progression engine', () => {

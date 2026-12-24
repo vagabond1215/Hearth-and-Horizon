@@ -146,13 +146,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         const focal = { settlement: '.scene-description', venue: '.scene-venue-name', wilderness: '.scene-description', travel: '.scene-route', activity: '.current-situation .activity-panel', combat: '.scene-combatant' }[expected];
         if (!(await scene.locator(focal).count())) throw new Error('Scene lacks expected focal element: ' + expected);
         const field = expected === 'wilderness';
-        const locality = ['settlement', 'venue'].includes(expected);
+        const locality = expected === 'settlement';
         const busy = ['activity', 'travel'].includes(expected);
         for (const [selector, count] of [
             ['.settlement-address-map', Number(locality)], ['.minimap', Number(field)],
             ['[aria-label="Local minimap"]', Number(field || locality)],
             ['.movement-pad[aria-label="Movement controls"]', Number(field)],
-            ['.locality-directory', Number(locality)], ['.activity-panel', Number(busy)],
+            ['.locality-directory', Number(locality || expected === 'venue')], ['.activity-panel', Number(busy)],
         ]) {
             if (await page.locator(selector).count() !== count || await scene.locator(selector).count() !== count) {
                 throw new Error('Unexpected Area control count or placement: ' + expected + ' ' + selector);
@@ -168,6 +168,16 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const left = area.getBoundingClientRect();
             const right = rail.getBoundingClientRect();
             const situation = area.querySelector('.current-situation').getBoundingClientRect();
+            const map = area.querySelector('.scene-map-layout svg');
+            if (map) {
+                const viewport = map.getBoundingClientRect();
+                const bar = area.querySelector('.context-bar');
+                if (Math.abs(viewport.width / viewport.height - 1.5) > 0.01
+                    || (innerWidth >= 1280 && (viewport.width !== 480 || viewport.height !== 320))
+                    || viewport.right > bar.getBoundingClientRect().left || viewport.bottom > situation.top
+                    || getComputedStyle(bar).flexDirection !== 'column') return false;
+            }
+            if (area.querySelector('.locality-directory h2') || !area.querySelector('[data-history-toggle]')) return false;
             return left.right <= right.left && left.top === right.top && situation.width > left.width * 0.9;
         });
         if (!layout) throw new Error('Expected one integrated Area workspace and character rail: ' + expected);
@@ -1005,6 +1015,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     // Public gameplay slash commands are ordinary player input, not dev or console injection.
                     await playerCommand('/wildlife');
                     if (!/Brush Hare[^\n]*available/i.test(await feed())) throw new Error('No available local hare population visible');
+                    if (/population-[\w-]+/.test(await feed())) throw new Error('Wildlife listing exposes an internal identifier');
                     await playerCommand('/hunt Brush Hare');
                     await assertScene('combat');
                     const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
@@ -1017,6 +1028,14 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await attack().count() || (await hp()).current <= 0 || !/Battle ended: victory/i.test(await feed())) {
                         throw new Error('Basic hare hunt did not end in ordinary victory');
                     }
+                    const victory = await feed();
+                    if (!/EXP:.*Money:.*Recoverable resources:.*Brush Hare/s.test(victory) || /population-[\w-]+|resource-\d+|Ecology:/.test(victory)) {
+                        throw new Error('Incomplete or technical victory response');
+                    }
+                    await view('Area');
+                    if (await page.locator('.current-situation .activity-feed-lines').innerText() !== victory) throw new Error('Switching to Area changed victory feedback');
+                    await shot('hunt-rewards');
+                    await view('Journal');
                     if (await inventoryHasHide()) throw new Error('Victory granted hide before physical recovery');
                     await equip('Field Knife');
                     await view('Journal');

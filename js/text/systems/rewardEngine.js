@@ -23,7 +23,7 @@ export function resolveBattleRewards(state, battle, options = {}) {
             return {
                 ok: false,
                 code: 'rewards.population-consumption-failed',
-                message: `Victory could not reconcile ecology population ${battle.sourcePopulationId}: ${consumed.display?.text ?? consumed.code}`,
+                message: 'The hunt could not be resolved. No rewards were granted.',
             };
         }
         battle.sourcePopulationConsumed = true;
@@ -83,12 +83,9 @@ export function describeRewardResult(result) {
     if (result.progression?.levelUps?.length) {
         lines.push(`- Level up: ${result.progression.levelUps.join(', ')}`);
     }
-    if (result.populationConsumption) {
-        lines.push(`- Ecology: ${result.populationConsumption.populationId} reduced by 1; ${result.populationConsumption.remaining} currently available.`);
-    }
     if (opportunities.length) {
-        lines.push(`- Recoverable resources: ${opportunities.map((entry) => `${entry.id} ${entry.sourceName}`).join(', ')}`);
-        lines.push('- Materials remain in the world until recovered through an appropriate action.');
+        lines.push(`- Recoverable resources: ${opportunities.map((entry) => entry.sourceName).join(', ')}`);
+        lines.push('- Materials remain in the world until recovered. Check your Journal for ways to recover materials.');
     } else {
         lines.push('- Recoverable resources: none');
     }

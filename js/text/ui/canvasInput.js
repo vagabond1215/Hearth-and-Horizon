@@ -6,6 +6,8 @@ export function createCanvasUiState(options = {}) {
         screen: options.screen ?? 'menu',
         modal: options.modal ?? null,
         outputLines: [...(options.outputLines ?? [])],
+        gameplayRanges: [],
+        historyExpanded: false,
         commandHistory: [...(options.commandHistory ?? [])],
         historyIndex: null,
         modalPage: options.modalPage ?? null,
@@ -41,9 +43,40 @@ export function createCanvasUiState(options = {}) {
 export function appendOutput(uiState, text, limit = 600) {
     const lines = String(text ?? '').split('\n');
     uiState.outputLines.push(...lines);
-    if (uiState.outputLines.length > limit) uiState.outputLines.splice(0, uiState.outputLines.length - limit);
+    // Keep a single oversized current response intact until another replaces it.
+    const ranges = uiState.gameplayRanges;
+    const excess = uiState.outputLines.length - limit;
+    const latest = ranges?.at(-1);
+    const drop = Math.min(excess, latest?.start ?? excess);
+    // At capacity, discard trailing unmarked separators before clipping gameplay.
+    if (latest && excess > drop && latest.end > latest.start) {
+        uiState.outputLines.splice(latest.end, excess - drop);
+    }
+    if (drop > 0) {
+        uiState.outputLines.splice(0, drop);
+        // A partially evicted response must never appear as a complete one.
+        if (ranges) uiState.gameplayRanges = ranges.filter(range => range.start >= drop)
+            .map(({ start, end }) => ({ start: start - drop, end: end - drop }));
+    }
     uiState.outputScrollOffset = 0;
     return uiState.outputLines;
+}
+
+// Ranges point into outputLines. Echoes, separators and account notices stay unmarked.
+export function appendGameplayOutput(uiState, text) {
+    if (!String(text ?? '').trim()) return;
+    const start = uiState.outputLines.length;
+    const range = { start, end: start };
+    (uiState.gameplayRanges ??= []).push(range);
+    appendOutput(uiState, text);
+    uiState.gameplayRanges.at(-1).end = uiState.outputLines.length;
+}
+
+export function resetGameplayOutput(uiState) {
+    uiState.outputLines.length = 0;
+    uiState.gameplayRanges = [];
+    uiState.historyExpanded = false;
+    uiState.outputScrollOffset = 0;
 }
 
 export function setActiveFeedback(uiState, text) {
@@ -153,7 +186,7 @@ export function submitCommandInput(uiState, routeCommand) {
     const response = routeCommand(command);
     setActiveFeedback(uiState, `Ran: ${command}`);
     appendOutput(uiState, `> ${command}`);
-    appendOutput(uiState, response);
+    appendGameplayOutput(uiState, response);
     appendOutput(uiState, '');
     return { ok: true, command, response };
 }

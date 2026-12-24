@@ -84,7 +84,7 @@ export function createGameViewModel(state, uiState = {}) {
     return Object.freeze({
         header: Object.freeze({
             placeId: place?.id ?? state.currentPlaceId ?? null,
-            placeName: place?.name ?? state.location ?? 'Unknown place',
+            placeName: place?.name || state.location || (navigationMode === 'locality' ? 'In Town' : 'Open Countryside'),
             region: place?.region ?? '',
             coordinate: coordinateLabel,
             worldTime: describeWorldTime(ensureWorldTimeState(state)),
@@ -93,7 +93,7 @@ export function createGameViewModel(state, uiState = {}) {
         }),
         character: createCharacterModel(state.player, combat, activity),
         scene: Object.freeze({
-            title: place?.name ?? state.location ?? 'Unknown place',
+            title: place?.name || state.location || (navigationMode === 'locality' ? 'In Town' : 'Open Countryside'),
             region: place?.region ?? '',
             type: place?.type ?? '',
             dangerLevel: place?.dangerLevel ?? 0,
@@ -102,7 +102,7 @@ export function createGameViewModel(state, uiState = {}) {
             presentation: createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds: uiState.pinnedPursuitIds }),
             nearby: Object.freeze(nearby),
             nearbyTotal: navigationMode === 'locality' ? listLocalityPoints(state, { limit: 100 }).length : nearby.length,
-            recent: Object.freeze(createRecentSceneLines(uiState.outputLines ?? [])),
+            ...createSceneFeedback(uiState),
         }),
         navigation: Object.freeze({
             mode: navigationMode,
@@ -466,15 +466,13 @@ function createActivityModel(state, nowMs) {
     });
 }
 
-function createRecentSceneLines(lines) {
-    const ignored = new Set([
-        'Hearth & Horizon canvas shell initialized.',
-        'Hearth & Horizon interface initialized.',
-    ]);
-    return lines
-        .map((line) => String(line ?? '').trim())
-        .filter((line) => line && !line.startsWith('> ') && !ignored.has(line))
-        .slice(-10);
+function createSceneFeedback({ outputLines = [], gameplayRanges = [], historyExpanded }) {
+    const lines = ({ start, end }) => Object.freeze(outputLines.slice(start, end));
+    const current = gameplayRanges.at(-1);
+    return {
+        recent: current ? lines(current) : Object.freeze([]),
+        history: Object.freeze(historyExpanded ? gameplayRanges.slice(0, -1).map(lines) : []),
+    };
 }
 
 function toNearbyRecord(poi) {

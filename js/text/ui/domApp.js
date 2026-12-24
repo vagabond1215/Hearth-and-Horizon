@@ -50,7 +50,7 @@ import { startCharacterResourceRecovery } from '../systems/resourceRecoveryWorkA
 import { buyFromCurrentShopAction, sellToCurrentShopAction } from '../systems/shopEngine.js';
 import { startScheduledTransport } from '../systems/transportEngine.js';
 import { startTravel } from '../systems/travelEngine.js';
-import { appendOutput, isMovementOnCooldown, setActiveFeedback } from './canvasInput.js';
+import { appendGameplayOutput, isMovementOnCooldown, setActiveFeedback } from './canvasInput.js';
 import { createCommandIntentAdapter } from './commandIntentAdapter.js';
 import { renderDomApp } from './domRenderer.js';
 import { createGameViewModel } from './gameViewModel.js';
@@ -105,9 +105,12 @@ export function createDomApp({ host }) {
         screen: hasPlayableCharacter ? 'game' : 'menu',
         activeView: 'scene',
         activeFeedback: '',
-        outputLines: restoredSearch ? [restoredSearch.label, ...getRetainedLocalityCheckpointLines(state, restoredSearch.id)] : ['Hearth & Horizon interface initialized.'],
         selectedAccountId: session.accounts?.[0]?.id ?? null,
     });
+
+    if (restoredSearch) {
+        appendGameplayOutput(uiState, [restoredSearch.label, ...getRetainedLocalityCheckpointLines(state, restoredSearch.id)].join('\n'));
+    }
 
     const commandRouter = createCommandRouter(state, { saveGame, clearSave, reload: () => window.location.reload() });
     const slashRouter = createSlashCommandRouter(state, { saveGame, clearSave, reload: () => window.location.reload() });
@@ -209,8 +212,8 @@ export function createDomApp({ host }) {
             recordGameplayFeedback(result);
         } else if (intent === 'locality.poi') {
             result = performLocalityPoiAction(state, payload.poiId, payload.action);
+            recordGameplayFeedback(result);
             if (payload.action === 'shop') {
-                recordGameplayFeedback(result);
                 if (result.ok && getShopCatalogForPoi(payload.poiId)) {
                     setActiveView(uiState, 'craft');
                     uiState.viewSections.craft = 'trade';
@@ -314,7 +317,7 @@ export function createDomApp({ host }) {
         session = result.session ?? session;
         if (!result.ok && !DIRECT_GAMEPLAY_INTENTS.includes(intent)) {
             setActiveFeedback(uiState, result.reason);
-            appendOutput(uiState, result.reason);
+            appendGameplayOutput(uiState, result.reason);
         }
         if (options.render !== false) render();
         return result;
@@ -323,8 +326,7 @@ export function createDomApp({ host }) {
     function recordGameplayFeedback(result) {
         const message = result?.message ?? result?.display?.text ?? result?.reason ?? 'Action updated.';
         setActiveFeedback(uiState, message);
-        appendOutput(uiState, message);
-        appendOutput(uiState, '');
+        appendGameplayOutput(uiState, message);
     }
 
     function runCommand(command) {
@@ -358,6 +360,8 @@ export function createDomApp({ host }) {
                 .find(button => button.dataset.intent === openerIntent);
             openerIntent = null;
             (opener || host.querySelector('.menu-button, .landing-actions button:enabled, #creator-name'))?.focus();
+        } else if (focused?.hasAttribute?.('data-history-toggle')) {
+            host.querySelector('[data-history-toggle]')?.focus({ preventScroll: true });
         } else if (uiState.screen === 'creator') {
             const nameInput = host.querySelector('#creator-name');
             if (nameInput && document.activeElement === host) nameInput.focus();
@@ -372,6 +376,13 @@ export function createDomApp({ host }) {
         if (uiState.modal && !event.target.closest('[role="dialog"]')) return;
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
+
+        if (button.hasAttribute('data-history-toggle')) {
+            uiState.historyExpanded = !uiState.historyExpanded;
+            render();
+            host.querySelector('[data-history-toggle]')?.focus();
+            return;
+        }
 
         if (['nearby','area'].includes(button.dataset.localityDirectory)) {
             uiState.localityDirectoryScope = button.dataset.localityDirectory;

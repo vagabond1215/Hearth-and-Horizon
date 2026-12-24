@@ -11,7 +11,7 @@ import {
     saveGame,
     updateAccountSettings,
 } from '../js/text/save.js';
-import { createCanvasUiState } from '../js/text/ui/canvasInput.js';
+import { appendGameplayOutput, createCanvasUiState } from '../js/text/ui/canvasInput.js';
 import { dispatchUiIntent } from '../js/text/ui/uiIntentDispatcher.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 
@@ -153,6 +153,8 @@ test('character select intent loads a saved character into game state', () => {
     const state = createInitialState();
     state.player.identity.name = 'Before';
     const uiState = createCanvasUiState({ modal: 'characters' });
+    appendGameplayOutput(uiState, 'Private previous event');
+    uiState.historyExpanded = true;
 
     const result = dispatchUiIntent({
         intent: 'character.select',
@@ -167,7 +169,9 @@ test('character select intent loads a saved character into game state', () => {
     assert.equal(state.player.identity.name, 'Aldo');
     assert.equal(uiState.screen, 'game');
     assert.equal(uiState.modal, null);
-    assert.match(uiState.outputLines.join('\n'), /Loaded Aldo/);
+    assert.deepEqual(uiState.gameplayRanges, []);
+    assert.equal(uiState.historyExpanded, false);
+    assert.deepEqual(uiState.outputLines, ['Loaded Aldo.']);
 });
 
 test('command route intent remains routed through the command adapter', () => {
@@ -194,6 +198,8 @@ test('command route intent remains routed through the command adapter', () => {
     assert.equal(result.ok, true);
     assert.equal(routedCommand, 'stats');
     assert.equal(result.response, 'adapter output');
+    assert.deepEqual(uiState.gameplayRanges, [{ start: 1, end: 2 }]);
+    assert.equal(uiState.activeFeedback, 'Ran: stats');
     assert.match(uiState.outputLines.join('\n'), /> stats\nadapter output/);
 });
 
@@ -254,6 +260,8 @@ test('auto run waits for movement duration before moving again', () => {
     assert.equal(blocked.cooldown, true);
     assert.equal(second.cooldown, undefined);
     assert.equal(second.movement.coordinate.coord, 'I-10');
+    assert.deepEqual(uiState.gameplayRanges.map(({start, end}) => uiState.outputLines.slice(start, end).join('\n')),
+        [first.message, second.message]);
     assert.equal(state.position.coord, 'I-10');
 });
 
@@ -343,4 +351,28 @@ test('menu intent opens the top menu modal without command routing', () => {
     assert.equal(uiState.screen, 'game');
     assert.equal(uiState.modal, 'mainMenu');
     assert.equal(uiState.modalPage, null);
+});
+
+test('logout isolates the next account from earlier character output', () => {
+    const uiState = createCanvasUiState({ screen: 'game' });
+    appendGameplayOutput(uiState, 'Private event');
+    uiState.historyExpanded = true;
+    const result = dispatchUiIntent({ intent: 'account.logout', uiState, state: createInitialState(),
+        services: { logoutAccount: () => ({ loggedIn: false }) } });
+    assert.ok(result.ok);
+    assert.equal(uiState.historyExpanded, false);
+    assert.deepEqual(uiState.gameplayRanges, []);
+    assert.deepEqual(uiState.outputLines, ['Logged out.']);
+});
+
+test('ability, home and companion failures retain their complete gameplay messages', () => {
+    const state = createInitialState();
+    const uiState = createCanvasUiState({ screen: 'game' });
+    for (const intent of ['ability.activate', 'home.infrastructure.begin', 'party.join']) {
+        const result = dispatchUiIntent({ intent, state, uiState, session: { loggedIn: true } });
+        const { start, end } = uiState.gameplayRanges.at(-1);
+        assert.ok(result.message);
+        assert.equal(uiState.outputLines.slice(start, end).join('\n'), result.message);
+    }
+    assert.equal(uiState.gameplayRanges.length, 3);
 });

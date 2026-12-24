@@ -6,7 +6,7 @@ import {
     normalizeDirection,
     normalizePositionForPlace,
 } from '../data/coordinates.js';
-import { findRouteLeg, listRoutes } from '../data/routeCatalog.js';
+import { findRouteLeg, getRoute, listRoutes } from '../data/routeCatalog.js';
 import { getConnectionsFrom, getPlace, listPlaces } from '../data/places.js';
 import { actionFailure } from './actionResult.js';
 import { isSettlementLocality } from './localityEngine.js';
@@ -40,7 +40,7 @@ export function describePlace(placeId) {
                 .filter((stop) => stop.placeId !== place.id)
                 .map((stop) => getPlace(stop.placeId)?.name ?? stop.placeId)
                 .join(', ');
-            return `- ${route.name} (${route.id}) [${route.type}; ${route.allowedModes.join(', ')}] → ${destinations}`;
+            return `- ${route.name} [${route.type}; ${route.allowedModes.join(', ')}] → ${destinations}`;
         });
 
     return [
@@ -48,13 +48,12 @@ export function describePlace(placeId) {
         `Type: ${place.type}`,
         `Region: ${place.region}`,
         `Danger Level: ${place.dangerLevel}`,
-        describeCoordinateSystem(place),
         place.description,
         '',
         'Exits:',
         ...(exits.length ? exits : ['- None']),
         '',
-        'Known route records:',
+        'Known routes:',
         ...(canonicalRoutes.length ? canonicalRoutes : ['- None']),
     ].join('\n');
 }
@@ -220,7 +219,7 @@ export function describeTravel(state) {
     return [
         `${status === TRAVEL_STATUSES.WAITING ? 'Waiting to depart for' : 'Traveling to'} ${destination?.name ?? state.travel.to}.`,
         `Mode: ${state.travel.mode}`,
-        `Route: ${state.travel.routeId ?? 'legacy direct connection'}`,
+        `Route: ${getRoute(state.travel.routeId)?.name ?? 'Direct journey'}`,
         `Status: ${status}`,
         `Remaining: ${remainingSeconds}/${state.travel.totalSeconds}s`,
         state.travel.departAtWorldSeconds !== undefined ? `Departure world time: ${state.travel.departAtWorldSeconds}` : null,

@@ -13,6 +13,7 @@ import { startEncounter } from '../js/text/systems/combatActionEngine.js';
 import { startCampaignRecovery } from '../js/text/systems/campaignRecoveryEngine.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
+import { appendGameplayOutput, appendOutput } from '../js/text/ui/canvasInput.js';
 import { createUiState } from '../js/text/ui/uiState.js';
 import { createSceneChronicle, togglePursuitId } from '../js/text/ui/scenePresentation.js';
 
@@ -168,26 +169,60 @@ test('Area minimap shows only known addresses, with route detail retained in Wor
     assert.equal(count(map, /class="map-cell(?:\s[^"]*)?"/g), view.localityMap.cells.length);
     assert.equal(count(map, /map-current/g), 1);
     assert.doesNotMatch(map, /Familiar crossing fixture|Remembered crossing fixture|data-intent=|<line|<button/);
-    assert.match(map, /schematic, not roads/);
+    assert.doesNotMatch(map, /schematic|not roads|Known locations only/);
     assert.doesNotMatch(render(state), /class="opportunity-group locality-sketch"/);
     assert.match(render(state, createUiState({ activeView: 'world' })), /class="opportunity-group locality-sketch"/);
 });
 
-test('Current Situation responses precede narrative, with navigation integrated into Area', () => {
+test('Area places map and actions before Current Situation and separated history', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
-    const ui = createUiState({ outputLines: ['You look around the streets.'] });
-    const view = model(state, ui);
-    const html = renderGameScreen({ ...view, scene: { ...view.scene, recent: ['You look around the streets.'] } }, ui);
+    const ui = createUiState();
+    appendGameplayOutput(ui, 'You look around the streets.');
+    const html = render(state, ui);
     assert.doesNotMatch(html, /area-awareness|Familiar routes|Familiar places|area-heading/);
-    assert.match(html, /You find yourself in/);
-    assert.ok(html.indexOf('class="current-situation"') < html.indexOf('class="context-bar"'));
+    assert.doesNotMatch(html, /You find yourself in|>Directory<|immediate-location/);
+    assert.ok(html.includes(model(state).scene.description));
+    assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="current-situation"'));
     assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="scene-focal"'));
     const workspace = html.slice(html.indexOf('<section class="scene-column"'), html.indexOf('<aside class="status-column"'));
     const rail = html.slice(html.indexOf('<aside class="status-column"'), html.indexOf('</main>'));
     assert.doesNotMatch(html, /area-log-column|area-command-column|class="map-column"/);
     assert.equal(count(html, /class="activity-feed-lines"/g), 1);
-    assert.match(workspace, /class="current-situation".*class="scene-map-layout".*class="locality-directory".*You look around the streets\./s);
+    assert.match(workspace, /class="scene-map-layout".*class="context-bar".*class="locality-directory".*class="current-situation".*You look around the streets\./s);
     assert.equal(count(workspace, /class="area-minimap settlement-address-map"/g), 1);
+    assert.ok(workspace.indexOf('Historical Log') > workspace.indexOf('You look around the streets.'));
+    assert.match(workspace, /data-history-toggle aria-expanded="false" aria-controls="scene-history"/);
     assert.match(rail, /class="panel status-panel"/);
     assert.doesNotMatch(rail, /minimap|movement-pad|locality-directory|context-bar|scene-observations|pursuit-panel/);
+});
+
+test('Area preserves whole responses, including blank lines and command-like prose, once in order', () => {
+    const state = createNewGameState();
+    const ui = createUiState();
+    appendGameplayOutput(ui, 'First response');
+    appendGameplayOutput(ui, 'Second response\n\n> quoted line');
+    appendOutput(ui, '> ignored echo');
+    const latest = Array.from({ length: 15 }, (_, i) => 'Outcome ' + i);
+    appendGameplayOutput(ui, latest.join('\n'));
+    ui.activeFeedback = 'Settings saved.';
+    assert.deepEqual(model(state, ui).scene.recent, latest);
+    assert.doesNotMatch(render(state, ui), /First response|Second response|ignored echo|Settings saved/);
+    ui.historyExpanded = true;
+    assert.deepEqual(model(state, ui).scene.history, [['First response'], ['Second response', '', '> quoted line']]);
+    const html = render(state, ui);
+    assert.match(html, /Outcome 0.*Outcome 14.*Historical Log.*First response.*Second response.*&gt; quoted line/s);
+    assert.equal(count(html, /Outcome 14/g), 1);
+    assert.doesNotMatch(html, /ignored echo/);
+});
+
+test('output retention evicts partial earlier responses without exposing fragments', () => {
+    const ui = createUiState();
+    ui.historyExpanded = true;
+    appendGameplayOutput(ui, 'early\nfragment');
+    appendGameplayOutput(ui, 'retained');
+    appendGameplayOutput(ui, Array(598).fill('line').join('\n'));
+    assert.equal(ui.outputLines.length, 600);
+    const scene = model(createNewGameState(), ui).scene;
+    assert.deepEqual(scene.history, [['retained']]);
+    assert.equal(scene.recent.length, 598);
 });

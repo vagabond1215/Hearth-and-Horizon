@@ -25,20 +25,21 @@
 
 /* One Area workspace. Only the contextual map and its controls share a row. */
 .area-narrative { min-width: 0; max-width: 78ch; }
-.area-minimap { min-width: 0; text-align: center; color: var(--muted); }
-.area-minimap svg { display: block; width: 100%; height: auto; border: 1px solid currentColor; border-radius: .5rem; }
-.area-minimap small { font-size: .7rem; }
-.area-field-minimap { min-width: 0; }
-.area-field-minimap .minimap-wrap { padding: 0; }
-.scene-map-layout { margin-top: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--border-soft); }
-.scene-map-layout .locality-directory { margin: 0; }
+.area-minimap, .area-field-minimap { min-width: 0; width: 100%; aspect-ratio: 3 / 2; align-self: start; }
+.area-field-minimap .minimap-wrap { height: 100%; padding: 0; }
+.scene-map-layout svg { display: block; width: 100%; height: 100%; min-height: 0; max-height: none; border: 1px solid var(--border-soft); border-radius: .5rem; }
+.area-minimap { color: var(--muted); background: var(--bg); }
+.scene-map-layout { margin-block: var(--space-md); padding-block: var(--space-md); border-block: 1px solid var(--border-soft); }
+.scene-controls { min-width: 0; display: grid; gap: var(--space-md); align-content: start; }
+.scene-controls .context-bar { flex-direction: column; align-items: stretch; padding: 0; margin: 0; }
+.scene-controls .context-bar button { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+.scene-controls .locality-directory, .scene-controls .scene-observations { margin: 0; }
 .scene-view .scene-observation-row { display: grid; justify-items: start; gap: .3rem; overflow-wrap: anywhere; }
 .scene-view .scene-observation-row button { max-width: 100%; white-space: normal; }
 .scene-view .area-story-feed { padding: .6rem 0; }
 .scene-view .area-story-feed .activity-feed-lines { max-height: none; overflow: visible; font-family: inherit; font-size: .9rem; line-height: 1.55; gap: .45rem; }
 
 @media (min-width: 761px) {
-    .scene-map-central .scene-map-layout { grid-template-columns: minmax(0, 15rem) auto; justify-content: center; }
     #app .game-layout.area-desktop-layout { grid-template-columns: minmax(0, 1fr) minmax(195px, 245px); max-width: 1280px; }
 }
 
@@ -60,16 +61,12 @@
 .locality-directory ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
 .locality-directory li { margin-block: .35rem; }
 
+.scene-history { border-top: 1px solid var(--border); margin-top: var(--space-md); padding-top: var(--space-md); }
+.scene-history p { white-space: pre-wrap; overflow-wrap: anywhere; padding-block: var(--space-sm); border-bottom: 1px solid var(--border-soft); }
 .current-situation { min-width: 0; display: grid; gap: .65rem; }
 .current-situation .context-bar { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .current-situation .context-bar button { max-width: 100%; white-space: normal; }
 .current-situation .activity-panel { position: static; }
-
-.settlement-address-map .immediate-location { display: grid; gap: .2rem; margin-bottom: .4rem; overflow-wrap: anywhere; }
-.settlement-address-map svg { max-height: 190px; }
-
-/* A single known address should not consume a full map panel. */
-.settlement-address-map[data-address-count="1"] svg { max-height: 88px; }
 
 @media (min-width: 761px) and (max-width: 1080px) {
     /* Without an exploration column, reserve the second track for the status rail. */
@@ -86,12 +83,10 @@
 }
 
 @media (max-width: 760px) {
-    .scene-view .locality-directory h2 { margin-block: 0 var(--space-sm); }
     .scene-view .area-story-feed { padding-block: var(--space-sm) 0; }
     .current-situation { gap: var(--space-sm); }
     .current-situation .context-bar { margin: 0; padding: 0; }
     .current-situation .scene-focal { margin: 0; }
     .locality-directory { margin-block: var(--space-sm) 0; }
     .locality-directory ul { margin-block: var(--space-sm) 0; }
-    .settlement-address-map[data-address-count="1"] svg { max-height: 4rem; }
 }

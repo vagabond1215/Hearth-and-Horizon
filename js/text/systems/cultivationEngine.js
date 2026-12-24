@@ -537,7 +537,7 @@ export function createCultivationModel(state) {
         category: 'livelihood',
         title: 'Sweetroot Stewardship',
         summary,
-        motivation: 'A tended home crop turns prior field access into a repeatable local supply while preserving time, inventory, provenance, mastery, and paid-help costs.',
+        motivation: 'Tend a crop at home for a steady supply. Allow time and room for the harvest. You can practice your skills or pay for help.',
         progress,
         status: opportunityStatus,
         reason: 'Your lodging includes one small reusable cultivation bed tied to your existing home foothold.',

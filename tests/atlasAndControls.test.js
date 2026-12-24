@@ -19,7 +19,8 @@ test('initial state keeps coordinate state internal while atlas text exposes dis
     assert.equal(initialVisit.visitedAtWorldSeconds, DEFAULT_START_WORLD_TIME_SECONDS);
     assert.equal(Object.hasOwn(initialVisit, 'visitedAt'), false);
     assert.match(describeAtlas(state), /Known areas: 1/);
-    assert.match(describeAtlas(state), /total map extent remain hidden/i);
+    assert.match(describeAtlas(state), /Your current area is recorded/);
+    assert.doesNotMatch(describeAtlas(state), /total map extent|unexplored layout|\d+\s*\/\s*\d+/i);
     assert.doesNotMatch(describeAtlas(state), /G-10|A-M|13x13/);
 });
 

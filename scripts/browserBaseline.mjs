@@ -245,15 +245,19 @@ try {
             assert.equal(await scene.locator('.context-bar').count(), 1);
             const situation = scene.getByRole('region', {name:'Current Situation'});
             await visible(situation);
-            assert.equal(await situation.locator('.context-bar').count(), 1);
-            assert.equal(await situation.locator('.context-bar').evaluate(el => getComputedStyle(el).flexDirection), 'row');
-            assert.equal(await situation.evaluate(el => Boolean(el.querySelector('.context-bar').compareDocumentPosition(el.querySelector('.scene-focal')) & Node.DOCUMENT_POSITION_FOLLOWING)), true);
+            const interactive = scene.locator('.scene-map-layout');
+            assert.equal(await interactive.locator('.context-bar').count(), 1);
+            assert.equal(await interactive.locator('.context-bar').evaluate(el => getComputedStyle(el).flexDirection), 'column');
+            assert.equal(await interactive.evaluate(el => el.nextElementSibling.matches('.current-situation')), true);
+            assert.equal(await scene.locator('.locality-directory h2').count(), 0);
+            assert.equal(await scene.locator('[data-history-toggle]').getAttribute('aria-expanded'), 'false');
             assert.equal(await page.locator('.minimap').count(), 0);
             const addressMap = page.locator('.settlement-address-map');
             await visible(addressMap);
             assert.equal(await addressMap.locator('.map-current').count(),1);
             assert.equal(await addressMap.locator('line, button').count(),0);
-            await visible(addressMap.locator('.immediate-location'));
+            assert.equal(await addressMap.locator('.immediate-location').count(), 0);
+            assert.deepEqual(await addressMap.locator('svg').evaluate(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().height]), [480, 320]);
             const directory = scene.getByRole('region', { name: 'Local directory' });
             await visible(directory);
             const nearbyTab = directory.getByRole('button', { name: 'Nearby', exact: true });
@@ -328,6 +332,22 @@ try {
             await pending.waitFor({ state: 'detached', timeout: 15000 });
             assert.notEqual(await page.locator('.time-status').innerText(), before);
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'settlement');
+            const current = page.locator('.current-situation .activity-feed-lines');
+            const navigation = await page.locator('.scene-controls [data-context-action], .scene-controls [data-information-action]').allInnerTexts();
+            assert.equal(new Set(navigation).size, navigation.length, 'duplicate approach after observation');
+            const response = await current.innerText();
+            assert.ok(response.trim());
+            const toggle = page.locator('[data-history-toggle]');
+            await toggle.press('Space');
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+            assert.ok(await toggle.evaluate(el => document.activeElement === el));
+            await page.locator('[data-locality-directory="area"]').press('Enter');
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+            assert.equal(await current.innerText(), response);
+            await shot('05-observation-history');
+            await toggle.press('Enter');
+            assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+            assert.equal(await current.innerText(), response);
         });
     }
     if (journey) {
