@@ -34,6 +34,7 @@ import { listTrainingOptionsAtPoi } from '../systems/trainingServiceEngine.js';
 import { validateRangedLoadout } from '../systems/weaponCadenceEngine.js';
 import { getTimedTaskProgress, listTimedTasks } from '../systems/timedTaskEngine.js';
 import { createTransportServiceBoard } from '../systems/transportServiceBoardEngine.js';
+import { getBackstory } from '../data/characterCreationContent.js';
 import { describeWorldTime, ensureWorldTimeState } from '../systems/worldTimeEngine.js';
 import { createMinimapModel } from './minimapModel.js';
 import { createScenePresentation } from './scenePresentation.js';
@@ -409,6 +410,7 @@ function createCharacterModel(player, combat, activity) {
     return Object.freeze({
         name: player.identity.name,
         ancestry: player.identity.raceName,
+        backstory: getBackstory(player.identity.backstoryId)?.name,
         discipline: player.jobs.mainJobName,
         level: player.jobs.level,
         resources: Object.freeze([

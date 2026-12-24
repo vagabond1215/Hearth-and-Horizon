@@ -6,11 +6,11 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-24. ASR-02 started on clean synchronized main at the published ASR-01 SHA below, no open PRs. Local implementation 304c303d93997079961d0e55166e70299ac52fe1. This successor records evidence and policy only. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
+2026-12-24. PSE-01 began on clean synchronized main at the published ASR-02 SHA below. No open PRs. This local checkpoint includes the implementation, tests and handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: f2c6ee42c1da5976a5e5c854661fed28cbf54e28 | Check 51438323118 | Job 158948834971 | success
+Hosted evidence: f938307cbbea4d410c7065e9f10b3690e31b235a | Check 51634404430 | Job 159601399685 | success
 
-ASR-01 R1 51438323100, R2 51438323170, Spatial Preview 51438323168, Mistmere 51438323172 and Pages 51438321872 passed. Deployment 8803615183 succeeded with status 25675356164. Owner confirmed hosted engineering verification complete. ASR-02 has no hosted evidence.
+ASR-02 R1 51634404457, R2 51634404302, Spatial Preview 51634404272, Mistmere 51634404274 and Pages 51634403309 passed. No hosted PSE-01 results.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,13 +27,11 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A through C, UI-01, UI-02A and ASR-01 published. ASR-02A through F COMPLETE locally. Owner visual review and separate publication authorization pending. No active implementation order. Skydive remains inactive.
+PSE-01 Arrival and Identity complete locally. Owner will handle publication manually. No further work selected. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
 
 ## Validation
 
-Local implementation tree on Windows, Node 24.14.1 and Chromium 141.0.7390.37. Focused 188/188. An initial reward wording regression was corrected by retaining the recovery warning alongside Journal guidance. Final npm run check passed repository audit, 1198/1198 tests with zero skips, census and both benchmarks. Mechanics-scale NOT READY remains diagnostic. Three-sample medians in ms/op were player 0.258173, enemy 0.053177, attacks 0.001897, ticks 0.000887 and routes 0.009758. Local observations only.
-
-Scripted E3 with disposable profiles and QA disabled. R1 15/15 including modal safeguards. R2 Brasshaven 17/17 and Thornwall basic hunt 18/18 including recovery and save/reopen. External gallery and language audit cover six modes and seven views. Both themes at 1920 x 1080, 1440 x 900, 1280 x 800, 390 x 844 and 320 x 844. Zero document overflow in 60 mode captures and ten additional discovery captures. Applicable desktop maps measured 480 x 320 before and after discovery. Verified keyboard disclosure, locality checkpoints, slash responses, view and Settings persistence, history reset on load, resource values and northwest movement. Independent human acceptance pending.
+Focused regressions 72/72. Local `npm run check` passed with 1202/1202 tests, zero skips, repository audit and the ordinary bundled checks. Scripted Chromium 141 at 1440 x 900 with isolated synthetic profiles and QA disabled. Mistmere Local Spellblade entered via keyboard, retained the complete response through Begin Journey and moved it into history after /look. Reload showed the selected backstory without replay. Reload during a Thornwall Wayfarer introduction retained one character and two starting items. No browser errors. Independent human review remains outstanding.
 
 ### Prior FJ-06 evidence
 
@@ -41,7 +39,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-ASR-02 standardizes the workspace and removes redundant location and map labels. Current Situation and Historical Log use output boundaries without changing saves. Wildlife, rewards and recovery use player-facing names and guidance. See [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md). Existing combat summaries may repeat a reward within one complete response. Explicit catalog queries retain technical details.
+Ten narrative-only choices in the existing creator. Optional identity.backstoryId is validated when present and older State 23 identities retain no field. No new save owner, benefits, discovery or replay log. See [development direction](DEVELOPMENT_DIRECTION.md) and [verification policy](QUALITY_GATES.md#risk-based-local-verification). ASR-02 workspace and modal safeguards retained.
 
 ### Package B history
 
@@ -69,11 +67,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Deferred outside ASR-02 are creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside PSE-01 are independent homeland and spawn choices, inherited unlocks, starting bundles, creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner visual review of the ASR-02 external gallery and both local commits. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B/C/D, playable slice expansion or Skydive authorization.
+Owner review and manual push of the local PSE-01 checkpoint. After publication, verify the exact main SHA and existing CI before recording hosted results. No automatic push, further slice work or phase change authorized.
 
 ## Deferred ecology
 

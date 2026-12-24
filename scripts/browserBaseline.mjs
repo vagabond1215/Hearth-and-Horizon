@@ -133,7 +133,10 @@ try {
         await visible(screen('creatorIntro'));
         await visible(page.getByRole('heading', { name: characterName, exact: true }));
         await shot('04-introduction');
-        await page.getByRole('button', { name: 'Begin', exact: true }).click();
+        const entrance = await page.locator('.intro-prose p').allTextContents();
+        assert.ok(entrance.length >= 4);
+        await page.getByRole('button', { name: 'Begin Journey', exact: true }).click();
+        assert.deepEqual(await page.locator('.current-situation .activity-feed-lines p').allTextContents(), entrance);
     });
     let place;
     await checkpoint('game shell', async () => {

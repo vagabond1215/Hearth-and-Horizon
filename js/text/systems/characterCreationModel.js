@@ -4,6 +4,7 @@ import { RACES } from '../data/races.js';
 import { randomCharacterName } from '../data/characterNames.js';
 import {
     composeStartingNarrative,
+    getBackstory,
     describeCreatorSex,
     getJobCreationPresentation,
     getNationCreationPresentation,
@@ -19,6 +20,7 @@ export function createGuidedCreatorState(options = {}) {
     const sex = race.allowedSexes.includes(options.sex) ? options.sex : race.allowedSexes[0];
     return normalizeCreatorState({
         stepIndex: clampStep(options.stepIndex ?? 0),
+        backstoryId: options.backstoryId,
         name: options.name ?? '',
         raceId,
         sex,
@@ -35,6 +37,7 @@ export function normalizeCreatorState(creator = {}) {
     const mainJobId = STARTING_JOB_IDS.includes(creator.mainJobId) ? creator.mainJobId : 'vanguard';
     return {
         stepIndex: clampStep(creator.stepIndex ?? 0),
+        backstoryId: creator.backstoryId === undefined ? 'unwritten' : creator.backstoryId,
         name: normalizeName(creator.name ?? ''),
         raceId,
         sex,
@@ -128,9 +131,11 @@ export function getCreatorSummary(creator) {
     const job = getJobCreationPresentation(normalized.mainJobId);
     return {
         name: normalized.name || 'Traveler',
+        backstory: getBackstory(normalized.backstoryId),
         race: race.name,
         sex: describeCreatorSex(normalized.sex),
         nation: nation.name,
+        openingTitle: nation.openingTitle,
         startingCity: nation.startingPlaceName,
         starterRegion: nation.starterRegion,
         job: job.name,
@@ -144,6 +149,7 @@ export function getCreatorSummary(creator) {
 export function validateCreator(creator) {
     const normalized = normalizeCreatorState(creator);
     const issues = [];
+    if (!getBackstory(normalized.backstoryId)) issues.push('Choose a valid backstory.');
     if (!normalizeName(normalized.name)) issues.push('Name is required.');
     if (normalizeName(normalized.name).length > 24) issues.push('Name must be 24 characters or fewer.');
     if (!RACES[normalized.raceId].allowedSexes.includes(normalized.sex)) issues.push('Selected sex is not valid for the selected ancestry.');
@@ -159,12 +165,13 @@ export function createCreatorGameOptions(creator) {
         sex: normalized.sex,
         nationId: normalized.nationId,
         mainJobId: normalized.mainJobId,
+        backstoryId: normalized.backstoryId,
         includeStartingDisciplineKit: true,
     };
 }
 
-export function describeCreatorOpening(creator) {
-    return composeStartingNarrative(createCreatorGameOptions(creator));
+export function describeCreatorOpening(creator, state) {
+    return composeStartingNarrative(createCreatorGameOptions(creator), state);
 }
 
 function normalizeName(value) {

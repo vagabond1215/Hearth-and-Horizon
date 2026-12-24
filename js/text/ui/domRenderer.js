@@ -1,3 +1,4 @@
+import { BACKSTORIES, getBackstory } from '../data/characterCreationContent.js';
 import { formatCurrencyAmount, formatCurrencyBalance, formatCurrencyBreakdown } from '../data/currencyCatalog.js';
 import {
     getCreatorSummary,
@@ -121,6 +122,13 @@ export function renderCreatorScreen(uiState, session = {}) {
                     <div><dt>Region</dt><dd>${escapeHtml(summary.starterRegion)}</dd></div>
                     <div><dt>Training</dt><dd>${escapeHtml(summary.job)}</dd></div>
                 </dl>
+                <div class="creator-backstory">
+                    <label for="creator-backstory">Backstory</label>
+                    <select id="creator-backstory" aria-describedby="backstory-description">
+                        ${BACKSTORIES.map(story => `<option value="${escapeAttr(story.id)}" ${story === summary.backstory ? 'selected' : ''}>${escapeHtml(story.name)}</option>`).join('')}
+                    </select>
+                    <small id="backstory-description" aria-live="polite">${escapeHtml(summary.backstory?.description ?? 'Choose a backstory.')}</small>
+                </div>
                 <p class="creator-rule">Your starting discipline is initial training. It does not erase or forbid capabilities learned later.</p>
                 ${issues.length ? `<p class="form-error" role="alert">${escapeHtml(issues[0])}</p>` : ''}
                 <button type="button" class="primary-button creator-submit" data-intent="creator.confirm" ${issues.length ? 'disabled' : ''}>Create Character</button>
@@ -147,15 +155,19 @@ export function renderMenuScreen(session = {}, uiState = {}) {
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {
+    const identity = state.player.identity;
+    const story = getBackstory(identity.backstoryId);
     const intro = (uiState.creatorIntro ?? []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('');
     return `
         <main class="landing-screen">
             <section class="landing-card panel intro-card">
-                <p class="eyebrow">${escapeHtml(state.player.identity.raceName)} · ${escapeHtml(state.player.jobs.mainJobName)}</p>
-                <h1>${escapeHtml(state.player.identity.name)}</h1>
+                <p class="eyebrow">${escapeHtml(identity.nation)} &middot; ${escapeHtml(identity.startingCity)}</p>
+                <h1 tabindex="-1">${escapeHtml(identity.name)}</h1>
+                <p class="muted">${[identity.raceName, state.player.jobs.mainJobName, story?.name].filter(Boolean).map(escapeHtml).join(' &middot; ')}</p>
+                <h2>${escapeHtml(getCreatorSummary(uiState.creator).openingTitle)}</h2>
                 <div class="intro-prose">${intro}</div>
-                <button type="button" class="primary-button" data-intent="creator.begin">Begin</button>
-                ${session?.displayName ? `<small class="muted">Saved to ${escapeHtml(session.displayName)}</small>` : ''}
+                <button type="button" class="primary-button" data-intent="creator.begin">Begin Journey</button>
+                <small role="status" class="muted">${escapeHtml(uiState.activeFeedback ?? '')}</small>
             </section>
         </main>
     `;
@@ -394,7 +406,7 @@ function renderCharacterView(model, uiState = {}) {
         : '<p class="empty-note">No one has joined you on the road yet.</p>';
     return `
         <section class="panel primary-view character-view compact-view" aria-label="Character">
-            ${renderSectionToolbar('character', section, `<small class="compact-meta">Gear &amp; training · ${escapeHtml(formatCurrencyBalance(preparation?.coin ?? 0))}</small>`)}
+            ${renderSectionToolbar('character', section, `<small class="compact-meta">${model.character.backstory ? escapeHtml(model.character.backstory) + ' &middot; ' : ''}Gear &amp; training · ${escapeHtml(formatCurrencyBalance(preparation?.coin ?? 0))}</small>`)}
             ${show('gear') ? `<div class="attribute-grid large-attributes">${model.character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Equipped</h2><small>${escapeHtml(preparation?.equipment?.length ?? 0)} items</small></div><div class="nearby-list">${equipped}</div></section>` : ''}
             ${show('inventory') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Carried</h2><small>${escapeHtml(preparation?.itemCount ?? 0)} items</small></div>${carried}</section>` : ''}

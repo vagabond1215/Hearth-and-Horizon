@@ -2,6 +2,7 @@ import { formatCurrencyBalance } from './data/currencyCatalog.js';
 import { getNation } from './data/nations.js';
 import { getOriginExperienceContent } from './data/playerExperienceContent.js';
 import { getStartingDisciplineKit } from './data/startingDisciplineKits.js';
+import { getBackstory } from './data/characterCreationContent.js';
 import { createPlayerCharacter } from './entities/entityFactory.js';
 import { createSeedEnemies, createSeedNpcs } from './data/seedEntities.js';
 import { describeCoordinate, normalizePositionForPlace } from './data/coordinates.js';
@@ -51,6 +52,10 @@ export function createNewGameState(options = {}) {
             unlockedHomePoints: [startPlace.id],
         },
     });
+    if (options.backstoryId !== undefined) {
+        if (!getBackstory(options.backstoryId)) throw new RangeError('Unknown backstory.');
+        player.identity.backstoryId = options.backstoryId;
+    }
     if (options.includeStartingDisciplineKit === true) grantStartingDisciplineKit(player, mainJobId);
 
     const state = {

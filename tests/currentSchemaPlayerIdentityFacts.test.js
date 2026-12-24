@@ -119,3 +119,28 @@ test('load rejects malformed current player identity facts without repairing per
     assert.equal(unchanged.player.identity.raceName, 'Lethari');
     assert.equal(unchanged.player.flags['field-certified'], 1);
 });
+
+test('optional backstories round-trip independently and an absent field stays absent', () => {
+    installStorage();
+    assert.ok(createAccountWithPassword('Origins', 'pwd').ok);
+    assert.ok(saveGame(createNewGameState({ name: 'Before' })));
+    assert.ok(saveGame(createNewGameState({ name: 'Wren', backstoryId: 'wayfarer' })));
+    assert.ok(saveGame(createNewGameState({ name: 'Lark', backstoryId: 'local' })));
+    assert.equal(Object.hasOwn(loadCharacter('Before').player.identity, 'backstoryId'), false);
+    assert.equal(loadCharacter('Wren').player.identity.backstoryId, 'wayfarer');
+    assert.equal(loadCharacter('Lark').player.identity.backstoryId, 'local');
+    const key = 'hearthHorizonAccounts';
+    const registry = decodePayload(globalThis.localStorage.getItem(key));
+    const record = registry.accounts[0].characters.find(row => row.name === 'Wren');
+    const state = decodePayload(record.encodedState);
+    for (const invalid of [null, 1, {}, '', ' local', 'missing']) {
+        state.player.identity.backstoryId = invalid;
+        assert.ok(validateCurrentGameStateStructure(state).some(issue => issue.includes('identity.backstoryId')));
+    }
+    record.encodedState = encodePayload(state);
+    const corrupt = encodePayload(registry);
+    globalThis.localStorage.setItem(key, corrupt);
+    assert.equal(loadCharacter('Wren'), null);
+    assert.equal(globalThis.localStorage.getItem(key), corrupt);
+    assert.equal(loadCharacter('Lark').player.identity.backstoryId, 'local');
+});

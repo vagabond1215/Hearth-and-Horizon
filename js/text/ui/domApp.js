@@ -17,7 +17,7 @@ import {
 } from '../save.js';
 import { createSlashCommandRouter } from '../slashCommandRouter.js';
 import { advanceActiveActivityToCompletion } from '../systems/activityAdvanceEngine.js';
-import { setCreatorName, validateCreator } from '../systems/characterCreationModel.js';
+import { getCreatorSummary, setCreatorName, validateCreator } from '../systems/characterCreationModel.js';
 import { startCampaignRecovery } from '../systems/campaignRecoveryEngine.js';
 import {
     acceptCommitment,
@@ -315,6 +315,7 @@ export function createDomApp({ host }) {
             result = dispatchUiIntent({ intent, payload, state, uiState, session, services });
         }
         session = result.session ?? session;
+        if (result.ok && intent === 'creator.begin') setActiveView(uiState, 'scene');
         if (!result.ok && !DIRECT_GAMEPLAY_INTENTS.includes(intent)) {
             setActiveFeedback(uiState, result.reason);
             appendGameplayOutput(uiState, result.reason);
@@ -500,15 +501,24 @@ export function createDomApp({ host }) {
         if (button.dataset.intent) {
             // Pointer activation need not focus the opener in every browser.
             const opening = !uiState.modal;
-            const result = dispatch(button.dataset.intent);
+            dispatch(button.dataset.intent);
             if (opening && uiState.modal) openerIntent = button.dataset.intent;
-            if (button.dataset.intent === 'creator.begin' && result.ok) setActiveView(uiState, 'scene');
+            if (button.dataset.intent === 'creator.confirm' && uiState.screen === 'creatorIntro') {
+                host.querySelector('.intro-card h1')?.focus();
+            }
         }
     }
 
     function handleInput(event) {
         const target = event.target;
         if (uiState.modal && !target.closest('[role="dialog"]')) return;
+        if (target.id === 'creator-backstory' && uiState.screen === 'creator') {
+            // Keep the native select mounted while the player uses the arrow keys.
+            dispatch('creator.selectBackstory', { backstoryId: target.value }, { render: false });
+            const story = getCreatorSummary(uiState.creator).backstory;
+            host.querySelector('#backstory-description').textContent = story?.description ?? 'Choose a backstory.';
+            return;
+        }
         if (!(target instanceof HTMLInputElement)) return;
         if (target.id === 'creator-name') {
             uiState.creator = setCreatorName(uiState.creator, target.value);

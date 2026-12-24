@@ -124,6 +124,7 @@ export function dispatchUiIntent(request = {}) {
         case 'creator.selectRace': return updateCreator(context, (creator) => selectCreatorRace(creator, context.payload.raceId));
         case 'creator.selectSex': return updateCreator(context, (creator) => selectCreatorSex(creator, context.payload.sex));
         case 'creator.selectNation': return updateCreator(context, (creator) => selectCreatorNation(creator, context.payload.nationId));
+        case 'creator.selectBackstory': return updateCreator(context, { backstoryId: context.payload.backstoryId });
         case 'creator.selectJob': return updateCreator(context, (creator) => selectCreatorJob(creator, context.payload.mainJobId));
         case 'creator.next': return updateCreator(context, (creator) => advanceCreatorStep(creator, 1));
         case 'creator.back': return updateCreator(context, (creator) => advanceCreatorStep(creator, -1));
@@ -346,6 +347,7 @@ function cancelCreator(context) {
 }
 
 function confirmCreator(context) {
+    if (context.uiState.screen !== 'creator') return fail(context, 'Character creation is closed.');
     context.uiState.creator = normalizeCreatorState(context.uiState.creator ?? createGuidedCreatorState());
     const issues = validateCreator(context.uiState.creator);
     if (issues.length) return feedback(context, issues[0]);
@@ -356,7 +358,7 @@ function confirmCreator(context) {
     const saved = saveGame ? saveGame(context.state) : false;
     refreshSession(context);
     resetGameplayOutput(context.uiState);
-    context.uiState.creatorIntro = describeCreatorOpening(context.uiState.creator);
+    context.uiState.creatorIntro = describeCreatorOpening(context.uiState.creator, context.state);
     setCanvasScreen(context.uiState, 'creatorIntro');
     const message = saved ? `Created ${context.state.player.identity.name}. Character saved.` : `Created ${context.state.player.identity.name}. Save unavailable.`;
     setActiveFeedback(context.uiState, message);
@@ -364,6 +366,10 @@ function confirmCreator(context) {
 }
 
 function beginCreatedCharacter(context) {
+    if (context.uiState.screen !== 'creatorIntro') return fail(context, 'The introduction has ended.');
+    appendGameplayOutput(context.uiState, context.uiState.creatorIntro.join('\n'));
+    context.uiState.creatorIntro = [];
+    context.uiState.creator = null;
     setCanvasScreen(context.uiState, 'game');
     const message = `Begin ${context.state.player.identity.name}'s adventure.`;
     setActiveFeedback(context.uiState, message);

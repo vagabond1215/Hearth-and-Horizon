@@ -376,3 +376,32 @@ test('ability, home and companion failures retain their complete gameplay messag
     }
     assert.equal(uiState.gameplayRanges.length, 3);
 });
+
+test('creation commits once before Begin and moves the complete entrance into ordinary feedback', () => {
+    installStorage();
+    createAccountWithPassword('Entrance', 'pwd');
+    const state = createInitialState();
+    const uiState = createCanvasUiState();
+    const send = (intent, payload) => dispatchUiIntent({
+        intent, payload, state, uiState, session: loadAccountSession(), services: { ...accountServices(), saveGame },
+    });
+    send('creator.open');
+    uiState.creator.name = 'Rook';
+    send('creator.selectBackstory', { backstoryId: 'militia-levy' });
+    assert.equal(send('creator.confirm').saved, true);
+    assert.equal(uiState.screen, 'creatorIntro');
+    assert.equal(send('creator.confirm').ok, false);
+    const entry = [...uiState.creatorIntro];
+    assert.match(entry.join(' '), /levy duty/);
+    assert.equal(loadCharacter('Rook').player.identity.backstoryId, 'militia-levy');
+    assert.equal(send('creator.begin').ok, true);
+    assert.equal(send('creator.begin').ok, false);
+    assert.deepEqual(uiState.outputLines, entry);
+    assert.deepEqual(uiState.gameplayRanges, [{ start: 0, end: entry.length }]);
+    assert.deepEqual(uiState.creatorIntro, []);
+    assert.equal(loadAccountSession().characterCount, 1);
+    send('character.select', { characterSelector: 'Rook' });
+    assert.equal(uiState.screen, 'game');
+    assert.deepEqual(uiState.gameplayRanges, []);
+    assert.equal(state.player.inventoryState.containers.inventory.items.length, 2);
+});

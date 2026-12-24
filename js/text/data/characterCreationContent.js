@@ -30,25 +30,43 @@ const JOB_PRESENTATION = Object.freeze({
     shadowhand: presentation('Mobile training in precision, evasion, scouting, and exploiting openings.', ['Agile', 'Utility']),
 });
 
+// Formative memories only. Neither eligibility nor starting grants depend on these.
+export const BACKSTORIES = Object.freeze([
+    ['unwritten', 'Unwritten Past', 'Leave your earlier life open.', ''],
+    ['local', 'Local', 'You grew up here among these streets.', ''],
+    ['wayfarer', 'Wayfarer', 'Your early years were spent on the road.', 'Years on the road taught you to look past the loudest offers and see where the drivers eat.'],
+    ['exile', 'Exile', 'You were forced to leave a former home.', 'Since you were driven from home, even the sound of a door being bolted carries a little farther.'],
+    ['merchant-family', 'Merchant Family', 'You grew up around trade and bargaining.', 'At home a bargain was never settled until the scales stood still. Here, too, the hands on the weights tell half the story.'],
+    ['workshop-raised', 'Workshop-Raised', 'You grew up among tools and repairs.', 'You know the rhythm of a busy workshop. Somewhere under the street noise a hammer misses a beat, then finds it again.'],
+    ['foresters-kin', "Forester's Kin", 'Your family made a living in the woods.', 'Your family taught you to read timber. In the grain of a worn post you can still trace the lean of the tree.'],
+    ['temple-ward', 'Temple Ward', 'You were raised in the care of a temple.', 'Temple mornings began with the sweep of a broom. For a moment that familiar rasp carries above the crowd.'],
+    ['scholars-apprentice', "Scholar's Apprentice", 'You once studied under a scholar.', 'Long hours copying texts taught you to look in the margins. A hand has squeezed a few more words beneath a public notice.'],
+    ['militia-levy', 'Militia Levy', 'You once answered a call to local service.', 'On levy duty you learned how fast a crowd could close a narrow passage. You can pick out the gaps even now.'],
+].map(([id, name, description, memory]) => Object.freeze({ id, name, description, memory })));
+
+export function getBackstory(id) {
+    return BACKSTORIES.find(story => story.id === id);
+}
+
 const ORIGIN_OPENINGS = Object.freeze({
-    thornwall: Object.freeze({
-        arrival: 'The last timber wagon leaves you at Thornwall Southgate just after dawn. Behind you, the forest road is still wet with night rain; ahead, carts, hunters, laborers, and pack animals crowd beneath an old stone gate blackened by generations of smoke.',
-        contact: 'Warden Halric Dane checks your name against the newcomer roll while a hawker tries to sell you an “essential road bundle” for three times what it is worth. Dane sends the man away with a look, marks the roll, and tells you that honest newcomers usually do better by finding Sera Talwin near the Southgate guild stalls.',
-        scene: 'Inside the walls, axes ring from a training yard, guild criers compete with food sellers, and foresters in mud-stiff boots argue over trail conditions. Thornwall feels less like a courtly capital from here than a working gate between stone streets and Elderwood.',
-        guide: 'Dane’s advice is specific: put your pack somewhere safe, learn the streets around Southgate, then speak with Sera before paying anyone for work, tools, or directions you do not yet understand.',
-    }),
-    brasshaven: Object.freeze({
-        arrival: 'You reach Brasshaven with a morning freight caravan, walking the last stretch beside ore wagons because the passenger bench was sold twice. The Market Ring rises through foundry haze ahead of you, all brick, ironwork, shouting porters, and wheels grinding over stone.',
-        contact: 'A red-sashed labor broker catches you before the caravan is fully unloaded and promises easy quarry pay if you buy his tools first. Marshal Varric Stone cuts across the pitch, checks your name on the arrival slate, and tells the broker to find someone less new to fleece. Varric tells you to report to his Market Ring post once you have your bearings.',
-        scene: 'Assay clerks test ore beneath awnings, food smoke drifts between workshop doors, and civic notices share wall space with private contracts. Brasshaven makes its bargain plain: useful hands can rise quickly, but nobody gives away tools, trust, or a good name.',
-        guide: 'Varric points out the public workshops and supply stalls before returning to the gate traffic. If you want work that pays what it claims, he says, come back to his post and ask before signing anything expensive.',
-    }),
-    mistmere: Object.freeze({
-        arrival: 'Your ferry noses into Mistmere’s Canal Ward with the first busy run of the morning. Wet stone steps shine beneath hanging lamps, narrow boats slip between market bridges, and the air carries river water, herbs, frying grain cakes, and the faint mineral scent of civic spellwork.',
-        contact: 'At the landing, a cheerful runner offers to guide you to the registry for a “visitor’s fee” even though the desk is visible across the bridge. The canal registrar waves them off, records your name, and tells you that Reader Soli Venn handles newcomers who want real work, study, or reliable directions.',
-        scene: 'Students hurry past herb sellers with notebooks under their arms, cooks shout orders across a waterside market, and small practical enchantments keep lamps lit and lock gates against the current. Mistmere seems welcoming, but competence is the currency beneath the courtesy.',
-        guide: 'The registrar tells you to find Soli at the Canal Ward civic desk after you have looked around. “Ask questions before you buy answers,” they add, tapping the registry with one ink-stained finger.',
-    }),
+    thornwall: {
+        title: 'Under the Old Gate',
+        local: 'You grew up counting the blows it takes to swing the old gate wide. Today you hear the last one before you see the arch.',
+        scene: 'A timber wagon rattles under the smoke-blackened arch. Axes ring in the distance as a pair of foresters argue over the state of the road.',
+        lead: 'A hawker offers an essential road bundle at a remarkable price. A voice behind him suggests asking about honest work first.',
+    },
+    brasshaven: {
+        title: 'The Weight of a Bargain',
+        local: 'You grew up with the foundry bells. You know just when to pause a conversation and let the next peal roll over the roofs.',
+        scene: 'A freight caravan grinds to a halt. Under striped awnings, clerks weigh ore while porters call for room to unload.',
+        lead: 'A labor broker promises easy quarry pay to anyone who buys his tools. Someone in the crowd suggests checking the terms first.',
+    },
+    mistmere: {
+        title: 'Where the Locks Open',
+        local: 'You grew up beside these canals. The change in pitch as water slips under a lock tells you when to expect the rush of boats.',
+        scene: 'A ferry nudges the stone steps. The smell of frying grain cakes drifts over the water as students hurry across a narrow bridge.',
+        lead: 'A runner offers directions for a fee. An ink-stained hand waves the runner away. "Ask questions before you buy answers."',
+    },
 });
 
 const SEX_LABELS = Object.freeze({
@@ -67,6 +85,7 @@ export function getNationCreationPresentation(nationId) {
     return {
         id: nation.id,
         name: nation.name,
+        openingTitle: ORIGIN_OPENINGS[nation.id]?.title,
         startingPlaceId: nation.startingPlaceId,
         startingPlaceName: place?.name ?? nation.startingPlaceId,
         starterRegion: place?.region ?? 'Unknown',
@@ -98,34 +117,33 @@ export function describeCreatorSex(sex) {
     return SEX_LABELS[sex] ?? capitalize(sex);
 }
 
-export function composeStartingNarrative({ name = 'Traveler', nationId = 'thornwall', mainJobId = 'vanguard' } = {}) {
+export function composeStartingNarrative({ name = 'Traveler', nationId = 'thornwall', mainJobId = 'vanguard', backstoryId = 'unwritten' } = {}, state) {
     const nation = getNationCreationPresentation(nationId);
     const discipline = getJobCreationPresentation(mainJobId);
     const experience = getOriginExperienceContent(nationId);
-    const opening = ORIGIN_OPENINGS[nation.id] ?? ORIGIN_OPENINGS.thornwall;
-    const characterName = normalizeName(name) || 'Traveler';
-    return [
-        opening.arrival,
-        opening.contact,
-        opening.scene,
-        disciplineObservation(discipline, characterName),
-        opening.guide,
-        `Beyond ${nation.startingPlaceName}, ${experience.regionalHorizon} is the first wider country you can learn for yourself. The roads out are not promises of safety; they are chances to return with better judgment, stronger hands, useful material, or someone who remembers your name.`,
-    ];
-}
-
-function disciplineObservation(discipline, characterName) {
-    const gear = discipline.startingGear.map((item) => item.name).join(' and ');
-    const focus = discipline.skillFocus.map(formatIdentifier).join(', ');
+    const opening = ORIGIN_OPENINGS[nation.id];
+    const story = getBackstory(backstoryId);
+    if (!story) throw new RangeError('Unknown backstory.');
+    const hour = state && Math.floor(state.worldTime.totalSeconds / 3600) % 24;
+    const time = !state ? 'A day in' : hour < 5 || hour >= 21 ? 'Night in' : hour < 8 ? 'Early morning in'
+        : hour < 12 ? 'Morning in' : hour < 17 ? 'Afternoon in' : 'Evening in';
+    const gear = state?.player.inventoryState.containers.inventory.items ?? [];
     const observations = {
-        vanguard: `${characterName}'s Vanguard training makes the gate traffic easy to read: weapon belts, shield habits, tired guards, and who is standing where trouble would hit first. Your ${gear} mark you as trained, if still untested here.`,
-        pugilist: `${characterName}'s Pugilist training notices balance before heraldry—the laborers carrying badly, the guards who keep their weight centered, and the spaces in the crowd where quick feet matter. Your ${gear} are plain traveling equipment, not a uniform.`,
-        lifewarden: `${characterName}'s Lifewarden training catches smaller signs of strain: an old porter favoring one knee, a guard wrapping a split knuckle, and which travelers look one hard mile from exhaustion. Your ${gear} support the restorative practice you already know.`,
-        elementalist: `${characterName}'s Elementalist training turns the city’s ordinary details into magical ones as well: soot drawn by heat, damp carried on moving air, ward marks, lamp-glow, and the places spellwork has been built into daily life. Your ${gear} suit prepared casting rather than heavy protection.`,
-        spellblade: `${characterName}'s Spellblade training makes both steel and ward-work familiar. You notice how armed travelers carry their blades, where protective marks have been renewed, and how quickly a crowded street can become a problem of position and control. Your ${gear} reflect that mixed training.`,
-        shadowhand: `${characterName}'s Shadowhand training makes the crowd legible in a different way: loose purses, blocked sightlines, practiced watchers, and the people trying too hard not to look interested. Your ${gear} favor movement and precision over standing still to trade blows.`,
+        vanguard: 'where the crowd would break if trouble came',
+        pugilist: 'how the porters shift their weight under a load',
+        lifewarden: 'a porter quietly favoring one knee',
+        elementalist: 'the currents of warm air lifting dust from the stones',
+        spellblade: 'the space a drawn blade would need in the crush',
+        shadowhand: 'the watchers standing just beyond the busiest stretch',
     };
-    return observations[discipline.id] ?? `${characterName} arrives with practical training in ${focus || discipline.name.toLowerCase()} and a modest kit of ${gear}.`;
+    return [
+        `${time} ${nation.startingPlaceName}. ${opening.scene}`,
+        story.id === 'local' ? opening.local : story.memory,
+        `${normalizeName(name) || 'Traveler'}, your ${discipline.name} training draws your eye to ${observations[discipline.id]}.`,
+        gear.length ? `You carry: ${gear.map(item => item.name).join(', ')}.` : '',
+        `${opening.lead} One name comes up for advice: ${experience.guideName}.`,
+        `You could ask around, watch the street a little longer, or learn what lies beyond it in ${experience.regionalHorizon}. Even a short trip can turn up useful material to keep or trade.`,
+    ].filter(Boolean);
 }
 
 function presentation(blurb, tags = []) {
@@ -134,10 +152,6 @@ function presentation(blurb, tags = []) {
 
 function normalizeName(value) {
     return String(value ?? '').trim().replace(/\s+/g, ' ');
-}
-
-function formatIdentifier(value) {
-    return String(value ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[-_]/g, ' ').toLowerCase();
 }
 
 function capitalize(value) {

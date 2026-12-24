@@ -1,3 +1,4 @@
+import { getBackstory } from '../data/characterCreationContent.js';
 import { ENTITY_TYPES } from '../data/systemConstants.js';
 import { listNations } from '../data/nations.js';
 import { getPlace } from '../data/places.js';
@@ -21,6 +22,11 @@ export function validatePersistedPlayerIdentity(identity) {
     const issues = [];
 
     validateNormalizedString(identity.name, 'identity.name', issues, { maxLength: PLAYER_NAME_MAX_LENGTH });
+
+    // State 23 identities created before backstories omit this optional detail.
+    if (Object.hasOwn(identity, 'backstoryId') && !getBackstory(identity.backstoryId)) {
+        issues.push('identity.backstoryId must reference a known backstory.');
+    }
 
     const race = typeof identity.raceId === 'string' ? RACES[identity.raceId] ?? null : null;
     if (!race) {

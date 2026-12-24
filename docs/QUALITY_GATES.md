@@ -24,6 +24,10 @@ The audit checks recorded SHA, run, job and outcome formats and benchmark link c
 - For content work, prove the relevant catalog/Pack v2 ownership and validation path exists **before** high-volume authoring or import.
 - A roadmap packet is not authorization for later packets.
 
+## Risk-based local verification
+
+For bounded desktop changes, select regressions for the affected owners and their real callers. Cover altered save boundaries with valid, absent and malformed data. Exercise representative fresh and returning characters in isolated browser profiles with QA off. Run `npm run check` before handoff. Use existing CI for broader publication regressions and report pending evidence separately. Expand local scenarios or capture more screenshots when a concrete risk, observed failure or owner request warrants it. Phase acceptance still requires independent human evidence.
+
 ## Validation entry points
 
 ```bash

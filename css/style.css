@@ -955,6 +955,24 @@ p {
     font-size: 0.76rem;
 }
 
+.creator-backstory {
+    display: grid;
+    gap: .35rem;
+    color: var(--accent);
+}
+
+.creator-backstory select {
+    width: 100%;
+    padding: .45rem;
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: .4rem;
+}
+
+.creator-backstory small { color: var(--text); }
+
 .creator-submit {
     width: 100%;
 }
@@ -1032,6 +1050,10 @@ p {
 .character-select-card small {
     grid-column: 1 / -1;
 }
+
+.landing-card.intro-card { width: min(70ch, 100%); overflow-wrap: anywhere; }
+.intro-card h1:focus { outline: none; }
+.intro-card h2 { margin-top: 1.25rem; font: 1.5rem Georgia, serif; color: var(--accent-strong); }
 
 .intro-prose {
     margin: 1rem 0;

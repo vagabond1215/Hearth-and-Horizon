@@ -112,7 +112,7 @@ export function createCreatorActionList(uiState) {
 
 export function createCreatorIntroActionList() {
     return [
-        uiAction('creatorBegin', 'Begin Adventure', 'creator.begin', {}, { region: 'intro' }),
+        uiAction('creatorBegin', 'Begin Journey', 'creator.begin', {}, { region: 'intro' }),
     ];
 }
 
