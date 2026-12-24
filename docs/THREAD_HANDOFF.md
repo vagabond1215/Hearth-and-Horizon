@@ -6,11 +6,11 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-23. ASR-01 started on clean synchronized main at the published UI-02A SHA below, no open PRs. Local implementation 6f09f3f01fd2b0e80b22aa3dd4fe130ca45179ae. This successor records evidence and policy only. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
+2026-12-24. ASR-02 started on clean synchronized main at the published ASR-01 SHA below, no open PRs. Local implementation 304c303d93997079961d0e55166e70299ac52fe1. This successor records evidence and policy only. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: e9b467a8830b0fd40d16c51d44c8ffc475695aea | Check 51193827918 | Job 158119398871 | success
+Hosted evidence: f2c6ee42c1da5976a5e5c854661fed28cbf54e28 | Check 51438323118 | Job 158948834971 | success
 
-UI-02A R1 51193827926, R2 51193827934, Spatial Preview 51193827911, Mistmere 51193827900 and Pages 51193826281 passed. Deployment 8774656953 succeeded. Prior hosted smoke verified served assets, modal isolation, both themes and ordinary Thornwall recovery and reopening. ASR-01 has no hosted evidence.
+ASR-01 R1 51438323100, R2 51438323170, Spatial Preview 51438323168, Mistmere 51438323172 and Pages 51438321872 passed. Deployment 8803615183 succeeded with status 25675356164. Owner confirmed hosted engineering verification complete. ASR-02 has no hosted evidence.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,13 +27,13 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-Packages A–C, UI-01 and UI-02A published. ASR-01 COMPLETE locally. Owner visual review and separate publication authorization pending. No active implementation order. Skydive remains inactive.
+Packages A through C, UI-01, UI-02A and ASR-01 published. ASR-02A through F COMPLETE locally. Owner visual review and separate publication authorization pending. No active implementation order. Skydive remains inactive.
 
 ## Validation
 
-ASR-01 implementation tree on Windows, Node 24.14.1 and Chromium 141.0.7390.37. Focused 139/139. npm run check passed audit, 1192/1192 tests with zero skips, census and both benchmark runs. Mechanics-scale NOT READY remains diagnostic. R1 15/15 and Thornwall basic hunt 18/18 rerun at 6f09f3f0, including keyboard navigation, modal safeguards, material recovery and save/reopen.
+Local implementation tree on Windows, Node 24.14.1 and Chromium 141.0.7390.37. Focused 188/188. An initial reward wording regression was corrected by retaining the recovery warning alongside Journal guidance. Final npm run check passed repository audit, 1198/1198 tests with zero skips, census and both benchmarks. Mechanics-scale NOT READY remains diagnostic. Three-sample medians in ms/op were player 0.258173, enemy 0.053177, attacks 0.001897, ticks 0.000887 and routes 0.009758. Local observations only.
 
-External before/after gallery covers ordinary synthetic Thornwall play, QA off, all six modes at 1440×900, 1920×1080, 1280×800, 390×844 and 320×844 in Light and Dark. Zero horizontal overflow. Desktop workspace 999 px, gap 12 px, character rail 245 px. Verified directory switching and northwest movement after reopen. Long feeds can require scrolling. Historical artifact downloads returned HTTP 401, so settlement references are local renders of 6df4157a and aedcf4b1. Browser evidence is scripted E3. Independent human acceptance remains outstanding.
+Scripted E3 with disposable profiles and QA disabled. R1 15/15 including modal safeguards. R2 Brasshaven 17/17 and Thornwall basic hunt 18/18 including recovery and save/reopen. External gallery and language audit cover six modes and seven views. Both themes at 1920 x 1080, 1440 x 900, 1280 x 800, 390 x 844 and 320 x 844. Zero document overflow in 60 mode captures and ten additional discovery captures. Applicable desktop maps measured 480 x 320 before and after discovery. Verified keyboard disclosure, locality checkpoints, slash responses, view and Settings persistence, history reset on load, resource values and northwest movement. Independent human acceptance pending.
 
 ### Prior FJ-06 evidence
 
@@ -41,7 +41,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-ASR-01 moves existing maps, directory, field movement and optional pursuits into one Area workspace. The right rail holds character status. Current Situation responses still precede narration. Updated renderer, styles and browser/markup regressions. See [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md). No gameplay, knowledge, persistence or dependency changes.
+ASR-02 standardizes the workspace and removes redundant location and map labels. Current Situation and Historical Log use output boundaries without changing saves. Wildlife, rewards and recovery use player-facing names and guidance. See [Adaptive Scene](ADAPTIVE_SCENE_IMPLEMENTATION_PLAN.md). Existing combat summaries may repeat a reward within one complete response. Explicit catalog queries retain technical details.
 
 ### Package B history
 
@@ -69,11 +69,11 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Deferred outside ASR-01 are creator length, Journal guidance versus suggested projects, combat message competition, player-visible population identifiers, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside ASR-02 are creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner visual review of the ASR-01 external gallery and both local commits. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B/C/D, playable slice expansion or Skydive authorization.
+Owner visual review of the ASR-02 external gallery and both local commits. Before any separately authorized publication, refresh local and remote tips, check the entire unpublished range, confirm a clean fast-forward and account for automatic Pages deployment. Stop if the reviewed tip or baseline changed. No UI-02B/C/D, playable slice expansion or Skydive authorization.
 
 ## Deferred ecology
 
