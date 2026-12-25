@@ -668,14 +668,14 @@ function renderTradeServices(trade) {
         `;
     }
 
-    const buy = trade.buyOffers.slice(0, 8).map((offer) => `
+    const buy = trade.buyOffers.map((offer) => `
         <article class="nearby-card">
             <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(formatCurrencyAmount(offer.priceCoin))}</small></div>
             ${offer.blocker ? `<p class="opportunity-blockers">${escapeHtml(offer.blocker)}</p>` : ''}
             ${serviceActionButton(offer.action)}
         </article>
     `).join('') || '<p class="empty-note">Nothing is listed for sale.</p>';
-    const sell = trade.sellOffers.slice(0, 8).map((offer) => `
+    const sell = trade.sellOffers.map((offer) => `
         <article class="nearby-card">
             <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(offer.quantity)} carried</small></div>
             <p>${escapeHtml(formatCurrencyAmount(offer.unitPriceCoin))} each · ${escapeHtml(formatCurrencyAmount(offer.stackPriceCoin))} for the carried stack</p>
