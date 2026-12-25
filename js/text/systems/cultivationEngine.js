@@ -136,7 +136,7 @@ export function startCultivationPreparation(state) {
         code: 'cultivation.preparation-started',
         outcome: 'started',
         data: { work: work.data.work, durationSeconds, proficiency, eventId: event.id },
-        display: { text: `You begin preparing the Sweetroot bed. The work will take ${formatDuration(durationSeconds)}.` },
+        display: { text: `You begin loosening the soil in the small Sweetroot bed provided with your lodging. No planting material is used yet. The work will take ${formatDuration(durationSeconds)}.` },
     });
 }
 
@@ -379,7 +379,7 @@ export function reconcileCultivationWork(state) {
             code: 'cultivation.prepared',
             outcome: 'completed',
             data: { work: completed, eventId: event.id },
-            display: { text: 'The Sweetroot bed is prepared and ready for one propagation root.' },
+            display: { text: 'The soil in the Sweetroot bed at your lodging is ready. Bring one Elderwood Sweetroot gathered or obtained through trade to plant; none has been planted yet.' },
         }));
     } else if (plot.activeWorkKind === 'tend' && record.kind === CULTIVATION_WORK_KINDS.tend && plot.crop) {
         plot.crop.tendedAtWorldSeconds = completedAtWorldSeconds;
@@ -479,7 +479,7 @@ export function createCultivationModel(state) {
     let action = null;
 
     if (status === 'unprepared') {
-        progress = `Prepare the bed with ${formatDuration(prepareSeconds)} of hands-on work. Cultivation proficiency: ${proficiency}.`;
+        progress = `Your lodging includes a small reusable bed. Loosen the soil with ${formatDuration(prepareSeconds)} of labor; no materials are consumed until planting. Cultivation proficiency: ${proficiency}.`;
         if (atHome) action = cultivationAction('cultivation:prepare', `Prepare bed · ${formatDuration(prepareSeconds)}`, 'cultivation.prepare');
         else progress = `Return to ${homeName} to prepare the Sweetroot bed.`;
     } else if (status === 'preparing' || status === 'tending') {
@@ -494,7 +494,7 @@ export function createCultivationModel(state) {
         } else {
             opportunityStatus = atHome ? 'blocked' : 'available';
             progress = atHome ? 'Bring one Elderwood Sweetroot to propagate in the prepared bed.' : `Return to ${homeName} with one Elderwood Sweetroot.`;
-            if (atHome) blockers = ['Bring one Elderwood Sweetroot from your existing field/economy loop.'];
+            if (atHome) blockers = ['Obtain one Elderwood Sweetroot through gathering or trade before planting.'];
         }
     } else if (status === 'growing') {
         opportunityStatus = 'available';
