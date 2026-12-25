@@ -285,8 +285,9 @@ function createHomeOpportunity(state, definition, project, materials, { atHome, 
     let action = null;
 
     if (!effectiveProject) {
+        progress = `Planning only; nothing is built or consumed yet. You will need ${materials.map((entry) => `${entry.required} ${entry.name} (${entry.carried} carried)`).join(', ')} and ${formatDuration(definition.laborSeconds)} of labor at your lodging. ${definition.benefitSummary}`;
         if (atHome) action = homeAction(`home:${definition.id}:begin`, `Plan · ${name}`, 'home.infrastructure.begin', { improvementId: definition.id });
-        else progress = `Return to ${homeName} to lay out the work. ${definition.benefitSummary}`;
+        else progress = `Return to ${homeName} to lay out the work. ${progress}`;
     } else if (completed) {
         status = 'complete';
         summary = `${name} is complete at your lodging in ${homeName}.`;
@@ -310,7 +311,7 @@ function createHomeOpportunity(state, definition, project, materials, { atHome, 
         const canContribute = atHome && firstMissing.carried > 0;
         status = canContribute ? 'ready' : atHome ? 'blocked' : 'available';
         const amount = Math.min(firstMissing.missing, firstMissing.carried);
-        progress = `${materials.map((entry) => `${entry.contributed}/${entry.required} ${entry.name}`).join(' · ')}. Benefit: ${definition.benefitSummary}`;
+        progress = `Materials set aside for work at your lodging: ${materials.map((entry) => `${entry.contributed}/${entry.required} ${entry.name} (${entry.carried} carried)`).join(' · ')}. ${formatDuration(definition.laborSeconds)} of labor remains once the materials are ready. ${definition.benefitSummary}`;
         if (canContribute) {
             action = homeAction(`home:${definition.id}:contribute:${firstMissing.itemId}`, `Set aside ${amount} ${firstMissing.name}`, 'home.infrastructure.contribute', {
                 projectId: effectiveProject.id,
