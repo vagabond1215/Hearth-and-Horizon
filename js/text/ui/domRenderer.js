@@ -48,9 +48,9 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             ${sceneActive ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
-                ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
+                ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.actionMenu, uiState) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
-                ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(model.contextualActions) : ''}
+                ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(model.actionMenu, uiState) : ''}
                 ${sceneActive ? '' : renderActivityFeed(model.scene.recent)}
             </section>
 
@@ -306,7 +306,7 @@ function renderSceneView(model, uiState = {}) {
     const map = field
         ? `<section class="area-field-minimap" aria-label="Local minimap">${renderMinimap(model.map, true)}</section>`
         : mode === 'settlement' && settlement ? renderSettlementAddressMap(model.localityMap) : '';
-    const actions = renderContextActions(model.contextualActions, settlement ? known : []);
+    const actions = renderContextActions(model.actionMenu, uiState, settlement ? known : []);
     const directory = calm && settlement ? renderLocalityDirectory(model.localityDirectory, uiState.localityDirectoryScope) : '';
     const navigation = calm ? `${field ? renderMovementPad(model.movement) : ''}${directory}${nearby}` : '';
     return `
@@ -390,6 +390,7 @@ function renderCharacterView(model, uiState = {}) {
                         ${item.consumptionLabel ? `<p class="muted item-consumption-label">${escapeHtml(item.consumptionLabel)}</p>` : ''}
                         ${item.blocker ? `<p class="muted">${escapeHtml(item.blocker)}</p>` : ''}
                         ${informationActionButton(item.action)}
+                        ${item.transfers.map(informationActionButton).join('')}
                     </article>
                 `).join('') : '<p class="empty-note">Nothing here.</p>'}</div>
             </section>
@@ -628,7 +629,7 @@ function renderCraftView(model, uiState = {}) {
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} known here</small></div>
                 ${production}
             </section>` : ''}
-            ${show('trade') ? renderTradeServices(board.trade) : ''}
+            ${show('trade') ? renderTradeServices(board.trade, uiState) : ''}
         </section>
     `;
 }
@@ -654,7 +655,7 @@ function renderProductionServiceCard(entry) {
     `;
 }
 
-function renderTradeServices(trade) {
+function renderTradeServices(trade, uiState) {
     if (!trade) return '';
     if (!trade.currentShop) {
         const shops = trade.localShops?.length
@@ -668,6 +669,7 @@ function renderTradeServices(trade) {
         `;
     }
 
+    const scope = uiState.tradeShop === trade.currentShop.poiId ? uiState.tradeScope : 'all';
     const buy = trade.buyOffers.map((offer) => `
         <article class="nearby-card">
             <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(formatCurrencyAmount(offer.priceCoin))}</small></div>
@@ -679,15 +681,20 @@ function renderTradeServices(trade) {
         <article class="nearby-card">
             <div><strong>${escapeHtml(offer.name)}</strong><small>${escapeHtml(offer.quantity)} carried</small></div>
             <p>${escapeHtml(formatCurrencyAmount(offer.unitPriceCoin))} each · ${escapeHtml(formatCurrencyAmount(offer.stackPriceCoin))} for the carried stack</p>
-            ${serviceActionButton(offer.action)}
+            ${offer.action ? quantityInput(offer.quantity, offer.name) + serviceActionButton(offer.action)
+                : '<small>Sell or move the earlier stack first.</small>'}
         </article>
     `).join('') || '<p class="empty-note">You are carrying nothing this merchant will buy.</p>';
 
     return `
         <section class="opportunity-group" aria-labelledby="craft-trade-heading">
             <div class="panel-heading opportunity-group-heading"><h2 id="craft-trade-heading">${escapeHtml(trade.currentShop.name)}</h2><small>${escapeHtml(trade.currentShop.catalogName)}</small></div>
-            <h3>Buy</h3><div class="nearby-list">${buy}</div>
-            <h3>Sell</h3><div class="nearby-list">${sell}</div>
+            <div class="action-filters" role="group" aria-label="Browse offers">
+                ${[['all', 'All offers'], ['buy', 'Buy'], ['sell', 'Sell']].map(([id, label]) =>
+                    `<button type="button" class="quiet-button" data-trade-scope="${id}" aria-pressed="${scope === id}">${label}</button>`).join('')}
+            </div>
+            ${scope !== 'sell' ? `<h3>Buy</h3><div class="nearby-list">${buy}</div>` : ''}
+            ${scope !== 'buy' ? `<h3>Sell</h3><div class="nearby-list">${sell}</div>` : ''}
         </section>
     `;
 }
@@ -822,17 +829,31 @@ function renderWorldView(model) {
     `;
 }
 
-function renderContextActions(actions, known = []) {
-    if (!actions?.length) return '';
-    function routeHint(action) {
+function quantityInput(max, name) {
+    if (!(max > 1)) return '';
+    return `<label class="action-quantity">Quantity <input type="number" min="1" max="${max}" value="1" required data-quantity aria-label="Quantity for ${escapeAttr(name)}"> of ${max}</label>`;
+}
+
+function renderContextActions(menu, uiState, known = []) {
+    if (!menu?.quick.length && !menu?.groups.length) return '';
+    const selected = menu.groups.find(group => group.id === uiState.actionCategory);
+    function control(action) {
         const target = action.payload?.destinationId ?? action.payload?.poiId;
         const entry = target && known.find(item => item.id === target && item.action?.intent === action.intent);
-        if (!entry || entry.present) return '';
-        return entry.navigationState === 'familiar' ? ' title="Familiar route"' : ' title="Recently spotted"';
+        const hint = entry && !entry.present ? (entry.navigationState === 'familiar' ? ' title="Familiar route"' : ' title="Recently spotted"') : '';
+        const button = `<button type="button" class="context-action context-${escapeAttr(action.kind ?? 'action')}" data-context-action="${escapeAttr(action.id)}"${hint}${action.blocker ? ' disabled' : ''}>${escapeHtml(action.label)}</button>`;
+        const detail = [action.recommended ? 'Recommended' : '', action.detail, action.intent === 'transport.start' ? '' : action.blocker].filter(Boolean).join(' · ');
+        const quantity = action.blocker ? '' : quantityInput(action.maxQuantity, action.label);
+        const targets = action.targets?.length > 1 ? `<label>Target <select data-combat-target>${action.targets.map((actor, index) =>
+            `<option value="${escapeAttr(actor.id)}">${index + 1}. ${escapeHtml(actor.name)}</option>`).join('')}</select></label>` : '';
+        return detail || targets || quantity ? `<div class="action-choice">${detail ? `<small>${escapeHtml(detail)}</small>` : ''}${targets}${quantity}${button}</div>` : button;
     }
     return `
         <section class="context-bar" aria-label="Context actions">
-            ${actions.map((action) => `<button type="button" class="context-action context-${escapeAttr(action.kind ?? 'action')}" data-context-action="${escapeAttr(action.id)}"${routeHint(action)}>${escapeHtml(action.label)}</button>`).join('')}
+            ${menu.quick.map(control).join('')}
+            ${menu.groups.length ? `<div class="action-filters" role="group" aria-label="Other actions">
+                ${menu.groups.map(group => `<button type="button" class="quiet-button" data-action-group="${group.id}" aria-expanded="${group === selected}" aria-controls="action-options">${group.label} (${group.actions.length})</button>`).join('')}
+            </div><div id="action-options" ${selected ? '' : 'hidden'}>${selected?.actions.map(control).join('') ?? ''}</div>` : ''}
         </section>
     `;
 }

@@ -257,7 +257,7 @@ export function createDomApp({ host }) {
             result = startTravel(state, payload.destinationId);
             recordGameplayFeedback(result);
         } else if (intent === 'transport.start') {
-            result = startScheduledTransport(state, payload.serviceId, payload.destinationPlaceId, { cargoUnits: payload.cargoUnits ?? 0 });
+            result = startScheduledTransport(state, payload.serviceId, payload.destinationPlaceId);
             recordGameplayFeedback(result);
         } else if (intent === 'gathering.start') {
             result = startGatheringWork(state, payload.sourceId, { quantity: payload.quantity ?? 1 });
@@ -351,6 +351,11 @@ export function createDomApp({ host }) {
         if (getPendingLocalitySearch(state) && uiState.screen === 'game') {
             for (const button of host.querySelectorAll('[data-context-action], [data-information-action], [data-opportunity-action], [data-service-action], [data-party-action], [data-move]')) button.disabled = true;
         }
+        const shopId = model?.settlementServices?.trade?.currentShop?.poiId ?? null;
+        if (uiState.tradeShop !== shopId) {
+            uiState.tradeShop = shopId;
+            uiState.tradeScope = 'all';
+        }
         if (uiState.modal) {
             const dialog = host.querySelector('[role="dialog"]');
             const retained = previousAction && Array.from(dialog.querySelectorAll('[data-menu-action]:enabled'))
@@ -361,6 +366,10 @@ export function createDomApp({ host }) {
                 .find(button => button.dataset.intent === openerIntent);
             openerIntent = null;
             (opener || host.querySelector('.menu-button, .landing-actions button:enabled, #creator-name'))?.focus();
+        } else if (focused?.dataset?.actionGroup || focused?.dataset?.tradeScope || focused?.dataset?.contextAction || focused?.dataset?.serviceAction) {
+            const key = ['actionGroup', 'tradeScope', 'contextAction', 'serviceAction'].find(key => focused.dataset[key]);
+            const retained = Array.from(host.querySelectorAll('button:enabled')).find(el => el.dataset[key] === focused.dataset[key]);
+            (retained ?? host.querySelector('[data-action-group][aria-expanded="true"], [data-trade-scope][aria-pressed="true"], [data-context-action]:enabled'))?.focus({ preventScroll: true });
         } else if (focused?.hasAttribute?.('data-history-toggle')) {
             host.querySelector('[data-history-toggle]')?.focus({ preventScroll: true });
         } else if (uiState.screen === 'creator') {
@@ -373,11 +382,38 @@ export function createDomApp({ host }) {
         return createMenuActionList(session, uiState.modal, uiState.modalPage).find((action) => action.id === actionId) ?? null;
     }
 
+    function dispatchChoice(action, button) {
+        if (action.blocker) return;
+        const payload = { ...action.payload };
+        const quantity = button.parentElement.querySelector('[data-quantity]');
+        if (quantity && ['shop.sell', 'gathering.start'].includes(action.intent)) {
+            if (!quantity.reportValidity()) return;
+            payload.quantity = quantity.valueAsNumber;
+        }
+        const target = button.parentElement.querySelector('[data-combat-target]');
+        if (target && action.targets?.length > 1) {
+            if (!action.targets.some(actor => actor.id === target.value)) return;
+            if (action.intent === 'ability.activate') payload.targetQuery = target.value;
+            else payload.targetId = target.value;
+        }
+        dispatch(action.intent, payload);
+    }
+
     function handleClick(event) {
         if (uiState.modal && !event.target.closest('[role="dialog"]')) return;
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
 
+        if (button.dataset.actionGroup) {
+            const categoryId = button.dataset.actionGroup;
+            dispatch(uiState.actionCategory === categoryId ? 'ui.actions.closeCategory' : 'ui.actions.openCategory', { categoryId });
+            return;
+        }
+        if (button.dataset.tradeScope) {
+            uiState.tradeScope = button.dataset.tradeScope;
+            render();
+            return;
+        }
         if (button.hasAttribute('data-history-toggle')) {
             uiState.historyExpanded = !uiState.historyExpanded;
             render();
@@ -448,14 +484,14 @@ export function createDomApp({ host }) {
         if (button.dataset.serviceAction) {
             const model = createGameViewModel(state, uiState);
             const action = model.settlementServices?.actions?.find((item) => item.id === button.dataset.serviceAction);
-            if (action) dispatch(action.intent, action.payload);
+            if (action) dispatchChoice(action, button);
             return;
         }
 
         if (button.dataset.contextAction) {
             const model = createGameViewModel(state, uiState);
             const action = model.contextualActions.find((item) => item.id === button.dataset.contextAction);
-            if (action) dispatch(action.intent, action.payload);
+            if (action) dispatchChoice(action, button);
             return;
         }
 
@@ -512,6 +548,11 @@ export function createDomApp({ host }) {
     function handleInput(event) {
         const target = event.target;
         if (uiState.modal && !target.closest('[role="dialog"]')) return;
+        if (target.hasAttribute('data-quantity')) {
+            const sell = target.closest('.nearby-card')?.querySelector('[data-service-action]');
+            if (sell && target.validity.valid) sell.textContent = sell.textContent.replace(/^Sell \d+/, 'Sell ' + target.valueAsNumber);
+            return;
+        }
         if (target.id === 'creator-backstory' && uiState.screen === 'creator') {
             // Keep the native select mounted while the player uses the arrow keys.
             dispatch('creator.selectBackstory', { backstoryId: target.value }, { render: false });
@@ -565,7 +606,7 @@ export function createDomApp({ host }) {
         }
         if (uiState.screen !== 'game') return;
         const target = event.target;
-        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable) return;
+        if (target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement || target?.isContentEditable) return;
         const direction = keyDirection(event.key);
         if (!direction) return;
         if (createGameViewModel(state, uiState).navigation.mode !== 'exploration') return;

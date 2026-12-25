@@ -31,7 +31,7 @@
 .area-minimap { color: var(--muted); background: var(--bg); }
 .scene-map-layout { margin-block: var(--space-md); padding-block: var(--space-md); border-block: 1px solid var(--border-soft); }
 .scene-controls { min-width: 0; display: grid; gap: var(--space-md); align-content: start; }
-.scene-controls .context-bar { flex-direction: column; align-items: stretch; padding: 0; margin: 0; }
+.scene-controls .context-bar { flex-direction: column; flex-wrap: nowrap; min-width: 0; align-items: stretch; padding: 0; margin: 0; }
 .scene-controls .context-bar button { text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .scene-controls .locality-directory, .scene-controls .scene-observations { margin: 0; }
 .scene-view .scene-observation-row { display: grid; justify-items: start; gap: .3rem; overflow-wrap: anywhere; }
@@ -90,3 +90,12 @@
     .locality-directory { margin-block: var(--space-sm) 0; }
     .locality-directory ul { margin-block: var(--space-sm) 0; }
 }
+
+.action-filters { display: flex; flex-wrap: wrap; gap: .4rem; width: 100%; }
+.action-filters button:is([aria-expanded="true"], [aria-pressed="true"]) { border-color: var(--accent); color: var(--accent-strong); }
+#action-options:not([hidden]) { display: grid; gap: .55rem; width: 100%; max-height: 19rem; overflow: auto; padding: .25rem; }
+.action-choice { display: grid; gap: .25rem; min-width: 0; overflow-wrap: anywhere; }
+.action-choice small, .action-quantity { color: var(--muted); font-size: .85rem; }
+.action-quantity input, .action-choice select { background: var(--bg); color: var(--text); font: inherit; border: 1px solid var(--border); border-radius: .25rem; padding: .3rem; }
+.action-quantity input { width: 5rem; }
+.action-choice select { max-width: 100%; }

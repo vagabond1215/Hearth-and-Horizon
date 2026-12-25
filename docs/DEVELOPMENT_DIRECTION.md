@@ -388,6 +388,8 @@ Race/faction/species antagonism may influence baseline hostility, decay, focus f
 
 Character creation should center on **where this person begins in life**, not merely a starting combat class.
 
+**PSE-02 (2026-12-25).** Keep immediate actions beside the desktop map and essential exits available. Use named groups for additional choices. A compact nearby list or recommended pursuit must never cap the complete set of known, reachable interactions. Respect discovery, presence, schedules and requirements. The UI presents choices and blockers while existing handlers validate execution. Keep browsing state transient.
+
 **PSE-01 (2026-12-24).** Backstory is a freely chosen formative experience independent of ancestry, starting power and discipline. Unwritten Past leaves earlier life open. Use the existing three origins, actual possessions and time, and the established guide referral without revealing a contact's location. A local can recognize the sounds of home without gaining map knowledge. Backstories affect prose and identity only. The possibilities below are longer-term design considerations.
 
 Confirmation saves the character once. Begin Journey transfers the introduction to Current Situation as one response. Earlier responses belong to the transient Historical Log. An interrupted introduction resumes from the saved character without replay or another grant. The existing State 23 identity object accepts optional `player.identity.backstoryId` from the [creator catalog](../js/text/data/characterCreationContent.js). Absence remains absence. Reject invalid values through the existing identity validator. This adds no required field, renamed identifier, migration or independent storage.

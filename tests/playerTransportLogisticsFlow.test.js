@@ -77,7 +77,7 @@ test('0.8.300 makes scheduled transport capacity depend on actual carried invent
     assert.ok(brass.blockers.some((blocker) => /carrying 25 cargo units/i.test(blocker)));
     assert.match(describeTransportServiceBoard(state), /load 25\/24/i);
 
-    const uiState = createUiState({ screen: 'game', activeView: 'scene' });
+    const uiState = createUiState({ screen: 'game', activeView: 'scene', actionCategory: 'departures' });
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState);
     assert.match(html, /carrying 25 cargo units/i, 'ordinary browser context should expose the real load blocker');
 

@@ -184,7 +184,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (!capturedSceneModes.has(expected)) {
             const measure = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth) }));
             const checkReachability = async () => {
-                const buttons = scene.locator('.context-bar button, .movement-pad button:enabled, .locality-directory button, .scene-observations button:enabled');
+                for (const blocked of await scene.locator('.context-bar button:disabled').all()) {
+                    if (!await blocked.evaluate(button => button.closest('.action-choice')?.querySelector('small')?.textContent.trim())) throw new Error('Blocked context action lacks a reason');
+                }
+                const buttons = scene.locator('.context-bar button:enabled, .movement-pad button:enabled, .locality-directory button, .scene-observations button:enabled');
                 for (let i = 0; i < await buttons.count(); i++) {
                     await buttons.nth(i).click({ trial: true, timeout: 5000 });
                     await buttons.nth(i).focus();
@@ -1016,7 +1019,18 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await playerCommand('/wildlife');
                     if (!/Brush Hare[^\n]*available/i.test(await feed())) throw new Error('No available local hare population visible');
                     if (/population-[\w-]+/.test(await feed())) throw new Error('Wildlife listing exposes an internal identifier');
-                    await playerCommand('/hunt Brush Hare');
+                    await view('Area');
+                    const hunting = page.locator('[data-action-group="hunt"]');
+                    if (await hunting.count() && await hunting.getAttribute('aria-expanded') !== 'true') {
+                        await hunting.press('Enter');
+                        if (!await hunting.evaluate(button => document.activeElement === button)) throw new Error('Hunt disclosure lost focus');
+                        await page.locator('[data-history-toggle]').press('Space');
+                        if (await hunting.getAttribute('aria-expanded') !== 'true') throw new Error('Hunt choices lost on redraw');
+                        await page.locator('[data-history-toggle]').press('Space');
+                    }
+                    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error('Expanded hunt choices overflow Area');
+                    await shot('hunt-choices');
+                    await click(context().getByRole('button', { name: 'Hunt · Brush Hare', exact: true }));
                     await assertScene('combat');
                     const attack = () => context().getByRole('button', { name: 'Attack', exact: true });
                     if (await attack().count() !== 1) throw new Error('Hare hunt did not expose Attack');
@@ -1158,10 +1172,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (!(await tradeSection().innerText()).includes('Elderwood Field Supplies')) throw new Error('Nessa storefront unavailable');
                 const before = await wallet();
                 if (before !== 20) throw new Error('Expected 20 Coin before shopping');
+                await tradeSection().locator('[data-trade-scope="buy"]').press('Enter');
                 const water = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Buy · Flask of Water', exact: true }) });
                 if (!(await water.innerText()).includes('8 Coin')) throw new Error('Water price unavailable');
                 await click(water.getByRole('button', { name: 'Buy · Flask of Water', exact: true }));
                 if (await wallet() !== before - 8) throw new Error('Purchase did not debit wallet');
+                if (await tradeSection().locator('[data-trade-scope="buy"]').getAttribute('aria-pressed') !== 'true') throw new Error('Purchase lost trade filter');
+                await tradeSection().locator('[data-trade-scope="sell"]').press('Space');
                 const resin = tradeSection().locator('.nearby-card').filter({ has: page.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true }) });
                 const price = (await resin.innerText()).match(/(\d+) Coin each/i);
                 if (!price || Number(price[1]) <= 0) throw new Error('Visible resin sale price unavailable');
@@ -1226,9 +1243,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     const beforeSales = await wallet();
                     for (let i = 0; i < 5; i++) {
                         // Distinct harvest timestamps preserve distinct provenance stacks; sell one displayed lot at a time.
-                        const lots = tradeSection().getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true });
-                        if (await lots.count() < 2) throw new Error('No surplus resin lot to sell while retaining one for production');
-                        await click(lots.first());
+                        const lots = tradeSection().locator('.nearby-card').filter({ has: page.locator('strong', { hasText: /^Amber Resin$/ }) });
+                        const sell = lots.getByRole('button', { name: 'Sell 1 · Amber Resin', exact: true });
+                        const count = await lots.count();
+                        if (count < 2 || await sell.count() !== 1) throw new Error('Expected surplus resin lots with only the first stack available');
+                        await click(sell);
+                        if (await lots.count() !== count - 1) throw new Error('Expected exactly one resin lot sold');
                     }
                     const beforePurchase = await wallet();
                     if (beforePurchase !== beforeSales + 25 || beforePurchase < 40) throw new Error('Earned resin sale proceeds insufficient for hides');

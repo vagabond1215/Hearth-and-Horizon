@@ -46,6 +46,7 @@ export function listTrainingOptionsAtPoi(state, poiId = state?.activePoiId) {
                 known,
                 eligible: Boolean(learning.ok),
                 reason: learning.ok ? '' : learning.reason,
+                learningPaths: Object.freeze(capability.learning.anyDiscipline.map(path => Object.freeze({ ...path }))),
                 requiredSkills: Object.freeze((capability.use?.requiredSkills ?? []).map((entry) => Object.freeze({ ...entry }))),
             });
         });

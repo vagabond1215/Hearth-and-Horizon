@@ -76,6 +76,9 @@ export function resetGameplayOutput(uiState) {
     uiState.outputLines.length = 0;
     uiState.gameplayRanges = [];
     uiState.historyExpanded = false;
+    uiState.tradeShop = null;
+    uiState.tradeScope = 'all';
+    setActionCategory(uiState, null);
     uiState.outputScrollOffset = 0;
 }
 

@@ -5,7 +5,7 @@ import { getPlace } from '../data/places.js';
 import { listAbilityAvailability } from './abilityEngine.js';
 import { listKnownCapabilities } from './capabilityEngine.js';
 import { inferEquipmentSlot, validateEquipmentEligibility } from './equipmentEngine.js';
-import { getContainerCapacity, isContainerAccessible } from './inventoryEngine.js';
+import { canStoreItemInContainer, findItemInContainer, getContainerCapacity, isContainerAccessible } from './inventoryEngine.js';
 import { getNavigationMode, getLocalityDiscoveryOptions, listLocalityDestinations, listLocalityPoints, createLearnedLocalityGraph } from './localityEngine.js';
 import { getDiscoveredPoisForPlace } from './poiEngine.js';
 import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, localityInteractionLabel } from './localityNarrative.js';
@@ -44,12 +44,13 @@ export function createPlayerInformationModel(state, options = {}) {
 
 function createPreparationModel(state) {
     const inventoryState = state.player.inventoryState;
-    const containers = listContainerDefinitions()
+    const accessible = listContainerDefinitions()
         .filter((definition) => inventoryState?.containers?.[definition.id]?.unlocked)
-        .filter((definition) => isContainerAccessible(inventoryState, definition.id))
+        .filter((definition) => isContainerAccessible(inventoryState, definition.id));
+    const containers = accessible
         .map((definition) => {
             const container = inventoryState.containers[definition.id];
-            const items = (container.items ?? []).map((item, index) => toCarriedItem(state, item, definition.id, index));
+            const items = (container.items ?? []).map((item, index) => toCarriedItem(state, item, definition.id, index, accessible));
             return Object.freeze({
                 id: definition.id,
                 label: definition.label,
@@ -85,7 +86,17 @@ function createPreparationModel(state) {
     });
 }
 
-function toCarriedItem(state, item, containerId, index) {
+function toCarriedItem(state, item, containerId, index, accessible) {
+    // The canonical transfer command resolves the first matching stack only.
+    const inventory = state.player.inventoryState;
+    const transfers = findItemInContainer(inventory, containerId, item.id).index === index
+        ? accessible.filter(to => to.id !== containerId && canStoreItemInContainer(inventory, to.id, item).ok)
+            .map(to => Object.freeze({
+                id: `information:transfer:${containerId}:${item.id}:${index}:${to.id}`,
+                label: `Move ${item.name} to ${to.label}`,
+                intent: 'command.route',
+                payload: Object.freeze({ command: `transfer ${item.id} from ${containerId} to ${to.id}` }),
+            })) : [];
     const slot = inferEquipmentSlot(item);
     const eligibility = slot ? validateEquipmentEligibility(state, item, slot) : null;
     const action = slot && eligibility?.ok
@@ -105,6 +116,7 @@ function toCarriedItem(state, item, containerId, index) {
         containerId,
         containerLabel: getContainerDefinition(containerId)?.label ?? 'Inventory',
         slot,
+        transfers: Object.freeze(transfers),
         equipReady: Boolean(action),
         blocker: slot && !eligibility?.ok ? eligibility?.reason ?? 'Cannot equip now.' : null,
         consumptionLabel: item.consumption?.explicit ? describeItemConsumption(item) : null,
@@ -197,7 +209,7 @@ function createLocalModel(state) {
     }
 
     const inside = Boolean(state.activePoiId);
-    const points = listLocalityPoints(state, { limit: 100, includeRemembered: true }).map((poi) => {
+    const points = listLocalityPoints(state, { limit: Infinity, includeRemembered: true }).map((poi) => {
         const action = LOCALITY_ACTION_PRIORITY.find((candidate) => poi.actions.includes(candidate)) ?? 'talk';
         const primaryAction = poi.present
             ? Object.freeze({
@@ -353,7 +365,10 @@ function viewAction(view, label) {
 function collectActions(model) {
     const actions = [];
     for (const entry of model.preparation.equipment) if (entry.action) actions.push(entry.action);
-    for (const container of model.preparation.containers) for (const entry of container.items) if (entry.action) actions.push(entry.action);
+    for (const container of model.preparation.containers) for (const entry of container.items) {
+        if (entry.action) actions.push(entry.action);
+        actions.push(...entry.transfers);
+    }
     for (const entry of model.abilities.entries) if (entry.action) actions.push(entry.action);
     for (const entry of model.local.points) if (entry.action) actions.push(entry.action);
     for (const entry of model.local.destinations) if (entry.action) actions.push(entry.action);

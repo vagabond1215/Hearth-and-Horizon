@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { learnLocality, useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
 
+import { getPoiScheduleStatus } from '../js/text/systems/npcScheduleEngine.js';
+import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 import { createNewGameState } from '../js/text/gameState.js';
 import { createAccountWithPassword, loadCharacter, saveGame } from '../js/text/save.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
@@ -79,6 +81,11 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     smelt = processEntry(state);
     assert.equal(smelt.status, 'ready');
     assert.equal(smelt.action.intent, 'production.start');
+    const merchant = getPoiScheduleStatus(state, 'poi-bastok-markets-carmelide');
+    assert.equal(merchant.available, false);
+    assert.equal(board.trade.currentShop, null, 'known shared coordinates cannot bypass a closed stall');
+    advanceWorldTime(state, merchant.nextAvailableInSeconds);
+    board = createSettlementServiceBoard(state);
     assert.equal(board.trade.currentShop.poiId, 'poi-bastok-markets-carmelide', 'the I-8 workshop coordinate should also expose the real Mae Oris merchant');
     const unaffordableWater = board.trade.buyOffers.find((offer) => offer.itemId === 'flask-of-water');
     assert.ok(unaffordableWater, 'current merchant should expose real stock even when the player cannot afford it yet');

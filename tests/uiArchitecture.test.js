@@ -65,7 +65,8 @@ test('settlement context actions progressively disclose learned destinations and
     const state = createNewGameState({ name: 'Lark' });
     let model = createGameViewModel(state, createUiState({ screen: 'game' }));
 
-    assert.ok(model.contextualActions.length <= 6);
+    assert.ok(model.actionMenu.quick.length <= 6);
+    assert.deepEqual(new Set([...model.actionMenu.quick, ...model.actionMenu.groups.flatMap(group => group.actions)]), new Set(model.contextualActions));
     assert.equal(model.contextualActions[0].intent, 'locality.look');
     assert.equal(model.contextualActions[1].intent, 'locality.explore');
     assert.equal(model.contextualActions.some((action) => action.intent === 'locality.move'), false);

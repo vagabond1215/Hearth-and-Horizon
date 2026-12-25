@@ -89,7 +89,9 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.match(brassAction.label, /every 6h/);
     assert.match(brassAction.label, /Fare is 60 Coin; you have 0/);
 
-    let html = renderGameScreen(model, createUiState({ screen: 'game', activeView: 'scene' }));
+    const departures = createUiState({ screen: 'game', activeView: 'scene', actionCategory: 'departures' });
+    let html = renderGameScreen(model, departures);
+    assert.match(html, /data-action-group="departures" aria-expanded="true"/);
     assert.match(html, /Crown-Forge Caravan/);
     assert.match(html, /60 Coin/);
     assert.doesNotMatch(html, /Tall Reedbed|source-west-starfen/i, 'transport presentation must not leak hidden remote resource topology');
@@ -157,7 +159,7 @@ test('PX9 exposes canonical scheduled transport as an ordinary semantic Thornwal
     assert.equal(state.travel, null);
     assert.equal(state.player.wallet.coin, 76, 'the full 60 + 52 + 52 + 60 fare circuit should be paid exactly once per booking');
 
-    html = renderGameScreen(view(state), createUiState({ screen: 'game', activeView: 'scene' }));
+    html = renderGameScreen(view(state), departures);
     assert.match(html, /Crown-Forge Caravan/);
     assert.doesNotMatch(html, /Tall Reedbed|source-west-starfen/i);
     assert.deepEqual(validateGameState(state), []);

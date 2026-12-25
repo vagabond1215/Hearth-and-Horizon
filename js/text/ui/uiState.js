@@ -46,6 +46,8 @@ export function createUiState(options = {}) {
     return {
         ...createCanvasUiState(options),
         activeView: PRIMARY_UI_VIEWS.includes(options.activeView) ? options.activeView : 'scene',
+        tradeScope: 'all',
+        tradeShop: null,
         informationQuery: String(options.informationQuery ?? '').trim(),
         journalGuideTips: options.journalGuideTips !== false,
         journalSection: normalizeJournalSection(options.journalSection),

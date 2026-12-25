@@ -3,7 +3,7 @@ import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
 import { collectAccessibleFacilities } from './facilityEngine.js';
-import { getContainerItemQuantity } from './inventoryEngine.js';
+import { findItemInContainer, getContainerItemQuantity } from './inventoryEngine.js';
 import { getPoisForPlace } from '../data/pointsOfInterest.js';
 import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition, canDirectlyNavigateToPoi } from './localKnowledgeEngine.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
@@ -11,6 +11,7 @@ import { createCampaignRecoveryModel } from './campaignRecoveryEngine.js';
 import { calculateSellValue, canSellItem } from './itemBehaviorEngine.js';
 import { isSettlementLocality } from './localityEngine.js';
 import { checkProductionRequirements } from './productionEngine.js';
+import { getPoiScheduleStatus } from './npcScheduleEngine.js';
 import { findCurrentShopPoi } from './shopEngine.js';
 import {
     collectAvailableWorkstationTags,
@@ -39,7 +40,12 @@ export function createSettlementServiceBoard(state) {
         ...workshopPois.flatMap((entry) => entry.stationTags),
         ...homeStationTags,
     ]);
-    const currentShopPoi = findCurrentShopPoi(state);
+    const merchant = findCurrentShopPoi(state);
+    const schedule = merchant && getPoiScheduleStatus(state, merchant);
+    const currentShopPoi = merchant && localPois.some(poi => poi.id === merchant.id)
+        && (!schedule.scheduled || schedule.available)
+        && (!schedule.npcId || state.npcs.some(npc => npc.id === schedule.npcId && npc.identity.locationId === placeId))
+        ? merchant : null;
     const currentShopCatalog = currentShopPoi ? getShopCatalogForPoi(currentShopPoi.id) : null;
 
     const workshops = workshopPois.map(({ poi, stationTags }) => {
@@ -241,14 +247,16 @@ function createTradeModel(state, currentShopPoi, catalog, localShops, actions) {
         const check = canSellItem(item, { shopPoi: currentShopPoi, catalog });
         if (!check.ok) return [];
         const quantity = Math.max(1, Number(item.quantity) || 1);
-        const action = createAction(
+        // Sell resolves the first matching stack. Keep later lots visible without selling a different lot.
+        const first = findItemInContainer(state.player.inventoryState, 'inventory', item.id).index === index;
+        const action = first ? createAction(
             `settlement:sell:${currentShopPoi.id}:${item.id}:${index}`,
             `Sell 1 · ${item.name}`,
             'shop.sell',
             { itemQuery: item.id, shopQuery: currentShopPoi.id, quantity: 1 },
             'trade',
-        );
-        actions.push(action);
+        ) : null;
+        if (action) actions.push(action);
         return [Object.freeze({
             itemId: item.id,
             name: item.name,

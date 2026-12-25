@@ -1,7 +1,15 @@
+import { listCanonicalGatheringSources } from '../data/ecologyRegistry.js';
+import { checkGatheringWorkRequirements } from '../systems/gatheringWorkEngine.js';
+import { listPopulationEncounterOptions } from '../systems/populationEncounterEngine.js';
+import { listResourceOpportunities, RESOURCE_OPPORTUNITY_STATUSES, RESOURCE_RECOVERY_STATUSES } from '../systems/resourceOpportunityEngine.js';
+import { checkCharacterResourceRecovery } from '../systems/resourceRecoveryWorkAdapter.js';
 import { createLocalityDirectoryModel } from './localityDirectoryModel.js';
 import { DIRECTION_ARROWS, DIRECTION_ORDER, describeCoordinate } from '../data/coordinates.js';
+import { getCommitmentDefinition } from '../data/commitments.js';
 import { getCompanionDefinition } from '../data/companions.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
+import { getJob } from '../data/jobs.js';
+import { findTravelRoute } from '../systems/travelEngine.js';
 import { getPlace } from '../data/places.js';
 import { listAbilityAvailability } from '../systems/abilityEngine.js';
 import { getActiveActivityTarget } from '../systems/activityAdvanceEngine.js';
@@ -10,6 +18,7 @@ import { getLatestDaySummary } from '../systems/dayCycleEngine.js';
 import { decorateHomeInfrastructureOpportunityModel } from '../systems/homeInfrastructureEngine.js';
 import {
     getNavigationMode,
+    isSettlementLocality,
     getLocalityDiscoveryOptions,
     getPendingLocalitySearch,
     getLocalitySearchProgress,
@@ -20,6 +29,7 @@ import { canMoveDirection } from '../systems/navigationEngine.js';
 import {
     listActiveCompanions,
     listCompanionApproaches,
+    canRecruitCompanion,
     listRecruitableCompanions,
     listRecruitedCompanions,
 } from '../systems/partyEngine.js';
@@ -51,15 +61,13 @@ const POI_ACTION_LABELS = Object.freeze({
     talk: 'Talk',
 });
 
-const LOCALITY_ACTION_PRIORITY = Object.freeze(['shop', 'guild', 'training', 'quest', 'storage', 'companion', 'travel', 'talk']);
-
 export function createGameViewModel(state, uiState = {}) {
     if (!state?.player) throw new Error('Game view model requires player state.');
     const place = getPlace(state.currentPlaceId);
     const combat = calculateCombatProfile(state.player);
     const navigationMode = getNavigationMode(state);
     const nearbySource = navigationMode === 'locality'
-        ? listLocalityPoints(state, { limit: 8 })
+        ? listLocalityPoints(state, { limit: Infinity })
         : getContextualPois(state);
     const nearby = nearbySource.map(toNearbyRecord);
     const activity = createActivityModel(state, uiState.localitySearchNowMs);
@@ -74,12 +82,13 @@ export function createGameViewModel(state, uiState = {}) {
         ),
     );
     const information = createPlayerInformationModel(state, { query: uiState.informationQuery ?? '' });
-    const transportDesk = navigationMode === 'locality'
+    const transportDesk = navigationMode === 'locality' || nearby.some(point => point.actions.includes('travel'))
         ? createTransportServiceBoard(state)
         : Object.freeze({ version: 1, placeId: state.currentPlaceId, placeName: place?.name ?? state.location ?? '', entries: Object.freeze([]) });
     const settlementServices = navigationMode === 'locality'
         ? createSettlementServiceBoard(state)
         : createSettlementServiceBoard(null);
+    const contextualActions = Object.freeze(createContextualActions(state, nearby, opportunities, transportDesk, settlementServices));
     const coordinateLabel = navigationMode === 'locality' ? 'Local streets' : describeCoordinate(state.position);
 
     return Object.freeze({
@@ -101,8 +110,8 @@ export function createGameViewModel(state, uiState = {}) {
             coordinate: coordinateLabel,
             description: place?.description ?? 'The surroundings are not yet described.',
             presentation: createScenePresentation(state, { navigationMode, nearby, activity, guidance, opportunities, pinnedIds: uiState.pinnedPursuitIds }),
-            nearby: Object.freeze(nearby),
-            nearbyTotal: navigationMode === 'locality' ? listLocalityPoints(state, { limit: 100 }).length : nearby.length,
+            nearby: Object.freeze(nearby.slice(0, 8)),
+            nearbyTotal: nearby.length,
             ...createSceneFeedback(uiState),
         }),
         navigation: Object.freeze({
@@ -111,7 +120,8 @@ export function createGameViewModel(state, uiState = {}) {
         }),
         map: navigationMode === 'exploration' ? createMinimapModel(state) : null,
         movement: Object.freeze(navigationMode === 'exploration' ? createMovementActions(state) : []),
-        contextualActions: Object.freeze(createContextualActions(state, nearby, opportunities, transportDesk)),
+        contextualActions,
+        actionMenu: groupContextActions(contextualActions),
         localityDirectory: createLocalityDirectoryModel(state),
         localityMap: navigationMode === 'locality' ? createMinimapModel(state) : null,
         transportDesk,
@@ -126,22 +136,28 @@ export function createGameViewModel(state, uiState = {}) {
     });
 }
 
-export function createContextualActions(state, nearby = null, opportunities = null, transportDesk = null) {
+export function createContextualActions(state, nearby = null, opportunities = null, transportDesk = null, services = null) {
     if (state.activeBattle?.phase === 'active') {
-        const readyAbilities = listAbilityAvailability(state)
-            .filter((entry) => entry.known && entry.available && entry.ability.contexts.includes('combat'))
-            .slice(0, 2)
-            .map((entry) => abilityAction(entry));
-        const ranged = validateRangedLoadout(state.player);
+        const targets = state.activeBattle.combatants.filter(actor => actor.type === 'enemy' && !actor.battle.defeated)
+            .map(actor => ({ id: actor.id, name: actor.identity.name }));
+        const abilities = listAbilityAvailability(state)
+            .filter(entry => entry.known && entry.ability.contexts.includes('combat'))
+            .sort((a, b) => Number(b.available) - Number(a.available))
+            .map(entry => ({
+                ...abilityAction(entry), kind: 'abilities',
+                targets: entry.ability.target.kind === 'enemy' ? targets : [],
+                detail: formatCosts(entry.ability.costs),
+                blocker: entry.available ? '' : entry.reason || 'Not ready',
+            }));
         return [
-            directAction('context:attack', 'Attack', 'combat.attack', {}, 'combat'),
-            ...(ranged.ok ? [directAction('context:ranged', 'Ranged', 'combat.ranged', {}, 'combat')] : []),
-            ...readyAbilities,
+            { ...directAction('context:attack', 'Attack', 'combat.attack', {}, 'combat'), targets },
+            ...(validateRangedLoadout(state.player).ok ? [{ ...directAction('context:ranged', 'Ranged', 'combat.ranged', {}, 'combat'), targets }] : []),
             directAction('context:combat-wait', 'Wait · 3s', 'combat.wait', { seconds: 3 }, 'combat'),
+            ...abilities,
             directAction('context:items', 'Items', 'ui.view.open', { view: 'character' }, 'utility'),
             commandAction('context:battle', 'Battle Status', 'battle', 'utility'),
             directAction('context:spellbook', 'Spellbook', 'ui.view.open', { view: 'spellbook' }, 'utility'),
-        ].slice(0, 6);
+        ];
     }
 
     if (getPendingLocalitySearch(state)) return [];
@@ -166,144 +182,169 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             kind: 'social',
         }));
 
-    if (getNavigationMode(state) === 'locality') {
-        const localityOpportunityModel = opportunities ?? decoratePlayerSocialScheduleModel(
-            state,
-            decorateCultivationOpportunityModel(
-                state,
-                decorateHomeInfrastructureOpportunityModel(state, decoratePlayerOpportunityModel(state, createPlayerOpportunityModel(state))),
-            ),
-        );
-        const activeRecommended = localityOpportunityModel.entries.find((entry) => entry.id === localityOpportunityModel.recommendedOpportunityId
-            && entry.status === 'active'
-            && entry.action);
-        const points = nearby ?? listLocalityPoints(state, { limit: 8 }).map(toNearbyRecord);
-        const activePoint = points.find((poi) => poi.present) ?? null;
-        if (activePoint) {
-            const actions = [];
-            if (activeRecommended) actions.push(Object.freeze({ ...activeRecommended.action, kind: activeRecommended.category }));
-            const contactAction = activePoint.actions.includes('inspect') ? 'inspect' : activePoint.actions.includes('talk') ? 'talk' : null;
-            if (contactAction) actions.push(
-                Object.freeze({
-                    id: `context:locality-poi:${activePoint.id}:${contactAction}`,
-                    label: localityInteractionLabel(activePoint, contactAction),
-                    intent: 'locality.poi',
-                    payload: Object.freeze({ poiId: activePoint.id, action: contactAction }),
-                    kind: 'social',
-                }),
-            );
-            const serviceAction = LOCALITY_ACTION_PRIORITY.find((candidate) => candidate !== 'talk' && candidate !== 'travel' && activePoint.actions.includes(candidate));
-            if (serviceAction && (!activePoint.availability?.scheduled || activePoint.availability.available)) {
-                actions.push(Object.freeze({
-                    id: `context:locality-poi:${activePoint.id}:${serviceAction}`,
-                    label: localityInteractionLabel(activePoint, serviceAction),
-                    intent: 'locality.poi',
-                    payload: Object.freeze({ poiId: activePoint.id, action: serviceAction }),
-                    kind: serviceAction,
-                }));
+    const board = opportunities ?? decoratePlayerSocialScheduleModel(state,
+        decorateCultivationOpportunityModel(state, decorateHomeInfrastructureOpportunityModel(state,
+            decoratePlayerOpportunityModel(state, createPlayerOpportunityModel(state)))));
+    const locality = getNavigationMode(state) === 'locality';
+    const points = nearby ?? (locality ? listLocalityPoints(state, { limit: Infinity }) : getContextualPois(state)).map(toNearbyRecord);
+    const present = points.find(point => point.present);
+    const actions = [];
+    if (locality) {
+        const desk = transportDesk ?? createTransportServiceBoard(state);
+        if (present) {
+            const schedule = present.availability;
+            const contactId = schedule?.npcId ?? present.trainingNpcId;
+            const here = (!schedule?.scheduled || schedule.available) && (!contactId ||
+                state.npcs.some(npc => npc.id === contactId && npc.identity.locationId === state.currentPlaceId));
+            for (const action of present.actions) {
+                if (!here && action !== 'inspect') continue;
+                const option = directAction(`context:locality-poi:${present.id}:${action}`, localityInteractionLabel(present, action),
+                    'locality.poi', { poiId: present.id, action }, 'social');
+                const blocked = action === 'companion' && !canRecruitCompanion(state, present.name).ok;
+                actions.push(blocked ? { ...option, blocker: 'Recruitment unavailable.' } : option);
             }
-            if (activePoint.actions.includes('training') && (!activePoint.availability?.scheduled || activePoint.availability.available)) {
-                for (const option of listTrainingOptionsAtPoi(state, activePoint.id).filter((entry) => !entry.known).slice(0, 2)) {
-                    actions.push(directAction(
-                        `context:training:${activePoint.id}:${option.capabilityId}`,
-                        `${option.eligible ? 'Learn' : 'Review'} · ${option.name}`,
-                        'training.learn',
-                        { poiId: activePoint.id, capabilityId: option.capabilityId },
-                        'training',
-                    ));
+            if (here && present.actions.includes('training')) {
+                for (const option of listTrainingOptionsAtPoi(state, present.id)) {
+                    if (option.known) continue;
+                    actions.push({
+                        ...directAction(`context:training:${present.id}:${option.capabilityId}`, `Learn · ${option.name}`,
+                            'training.learn', { poiId: present.id, capabilityId: option.capabilityId }, 'training'),
+                        blocker: option.eligible ? '' : option.learningPaths.map(path => `${getJob(path.disciplineId).name} Lv.${path.minLevel}`).join(' or ') || option.reason,
+                        detail: option.requiredSkills.map(skill => `To use: ${skill.skillId} ${skill.min}`).join(', '),
+                    });
                 }
             }
-            if (activePoint.actions.includes('travel')) {
-                actions.push(...((transportDesk?.entries ?? []).slice(0, 4).map(transportBoardAction)));
+            if (here && present.actions.includes('travel')) actions.push(...desk.entries.map(transportBoardAction));
+            actions.push(directAction('context:locality-poi-leave', 'Leave', 'locality.poi.leave', {}, 'travel'));
+            if (!here) {
+                const wait = Math.min(3600, schedule?.nextAvailableInSeconds);
+                if (wait > 0) actions.push(commandAction('context:wait-open',
+                    `Wait · ${formatDurationShort(wait)}`, `wait ${wait}`, 'time'));
+                return actions;
             }
-            return [
-                ...dedupeActions(actions).slice(0, 4),
-                directAction('context:locality-poi-leave', 'Leave', 'locality.poi.leave', {}, 'travel'),
-            ];
+        } else {
+            const discovery = getLocalityDiscoveryOptions(state);
+            const entrance = points.find(point => point.atEntrance && point.requiresEntry);
+            if (entrance) actions.push(directAction(`context:locality-poi-enter:${entrance.id}`, localityEntryLabel(entrance),
+                'locality.poi.enter', { poiId: entrance.id }, 'travel'));
+            if (!entrance || discovery.canLook) actions.push(directAction('context:locality-look', 'Observe', 'locality.look', {}, 'exploration'));
+            if (discovery.canExplore) actions.push(directAction('context:locality-explore', entrance ? 'Keep Wandering' : 'Wander', 'locality.explore', {}, 'exploration'));
+            for (const destination of listLocalityDestinations(state).sort((a, b) => Number(b.navigationState === 'sighted') - Number(a.navigationState === 'sighted'))) {
+                actions.push(directAction(`context:locality:${destination.id}`, localityCrossingLabel(destination), 'locality.move', { destinationId: destination.id }, 'routes'));
+            }
+            for (const point of points) {
+                if (point === entrance) continue;
+                actions.push(directAction(`context:locality-poi-visit:${point.id}`, localityApproachLabel(point), 'locality.poi.visit', { poiId: point.id }, 'places'));
+            }
+            actions.push(...desk.entries.map(transportBoardAction));
         }
-
-        const discovery = getLocalityDiscoveryOptions(state);
-        const entrancePoint = points.find((poi) => poi.atEntrance && poi.requiresEntry) ?? null;
-        if (entrancePoint) {
-            return [
-                Object.freeze({
-                    id: `context:locality-poi-enter:${entrancePoint.id}`,
-                    label: localityEntryLabel(entrancePoint),
-                    intent: 'locality.poi.enter',
-                    payload: Object.freeze({ poiId: entrancePoint.id }),
-                    kind: 'travel',
-                }),
-                ...(discovery.canLook ? [directAction('context:locality-look', 'Observe', 'locality.look', {}, 'exploration')] : []),
-                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Keep Wandering', 'locality.explore', {}, 'exploration')] : []),
-            ];
+        for (const entry of (services ?? createSettlementServiceBoard(state)).production) {
+            if (entry.action?.intent.startsWith('production.')) actions.push({ ...entry.action, label: entry.action.intent === 'production.claimOutputs' ? `Claim · ${entry.name}` : entry.action.label, kind: 'work' });
         }
-
-        const denseTransportEntries = transportDesk?.entries ?? [];
-        if (denseTransportEntries.length >= 3) {
-            return dedupeActions([
-                ...denseTransportEntries.map(transportBoardAction),
-                ...(discovery.canExplore ? [directAction('context:locality-explore', 'Wander', 'locality.explore', {}, 'exploration')] : []),
-            ]);
+    } else {
+        actions.push(...recruitActions, ...fieldActions(state));
+        if (points.some(point => point.actions.includes('travel'))) {
+            actions.push(...(transportDesk ?? createTransportServiceBoard(state)).entries.map(transportBoardAction));
         }
-
-        const actions = [
-            directAction('context:locality-look', 'Observe', 'locality.look', {}, 'exploration'),
-            ...(discovery.canExplore ? [directAction('context:locality-explore', 'Wander', 'locality.explore', {}, 'exploration')] : []),
-            ...listLocalityDestinations(state)
-                .sort((a, b) => Number(b.navigationState === 'sighted') - Number(a.navigationState === 'sighted'))
-                .slice(0, 1)
-                .map((destination) => Object.freeze({
-                    id: `context:locality:${destination.id}`,
-                    label: localityCrossingLabel(destination),
-                    intent: 'locality.move',
-                    payload: Object.freeze({ destinationId: destination.id }),
-                    kind: 'travel',
-                })),
-        ];
-
-        const firstKnownPoi = points[0] ?? null;
-        if (firstKnownPoi) {
-            actions.push(Object.freeze({
-                id: `context:locality-poi-visit:${firstKnownPoi.id}`,
-                label: localityApproachLabel(firstKnownPoi),
-                intent: 'locality.poi.visit',
-                payload: Object.freeze({ poiId: firstKnownPoi.id }),
-                kind: 'exploration',
-            }));
+        for (const poi of points) {
+            for (const action of poi.actions) {
+                if (!['talk', 'shop', 'guild', 'quest', 'storage', 'companion'].includes(action)) continue;
+                actions.push(commandAction(`context:${action}:${poi.id}`, `${POI_ACTION_LABELS[action]} · ${poi.name}`, `${action} ${poi.name}`, 'social'));
+            }
         }
-        // Keep every local scheduled departure in the contextual action budget.
-        const bookingActions = (transportDesk?.entries ?? []).slice(0, 2).map(transportBoardAction);
-        const rest = localityOpportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
-        return dedupeActions([...actions.slice(0, 5 - bookingActions.length), ...bookingActions, ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
+        actions.push(directAction('context:look', 'World & Nearby', 'ui.view.open', { view: 'world' }, 'world'));
     }
 
-    const points = nearby ?? getContextualPois(state).map(toNearbyRecord);
-    const actions = [...recruitActions];
-    const opportunityModel = opportunities ?? decoratePlayerSocialScheduleModel(
-        state,
-        decorateCultivationOpportunityModel(
-            state,
-            decorateHomeInfrastructureOpportunityModel(state, decoratePlayerOpportunityModel(state, createPlayerOpportunityModel(state))),
-        ),
-    );
-    const recommendedOpportunity = opportunityModel.entries.find((entry) => entry.id === opportunityModel.recommendedOpportunityId);
-    if (recommendedOpportunity?.action) actions.push(Object.freeze({ ...recommendedOpportunity.action, kind: recommendedOpportunity.category }));
-    for (const poi of points) {
-        actions.push(commandAction(`context:talk:${poi.id}`, `Talk · ${poi.name}`, `talk ${poi.name}`, 'social'));
-        for (const action of poi.actions) {
-            if (!POI_ACTION_LABELS[action]) continue;
-            actions.push(commandAction(
-                `context:${action}:${poi.id}`,
-                `${POI_ACTION_LABELS[action]} · ${poi.name}`,
-                `${action} ${poi.name}`,
-                action,
-            ));
+    // Remembered places never imply knowledge of a new settlement crossing.
+    if (!present) {
+        for (const id of Object.keys(state.atlas ?? {})) {
+            if (id === state.currentPlaceId || (locality && isSettlementLocality(id))) continue;
+            const route = findTravelRoute(state, id);
+            if (route.ok) actions.push(directAction(`context:journey:${id}`, `Travel to ${route.destination.name}`, 'travel.start', { destinationId: id }, 'routes'));
         }
     }
 
-    actions.push(directAction('context:look', 'World & Nearby', 'ui.view.open', { view: 'world' }, 'world'));
-    const rest = opportunityModel.entries.find(entry => entry.action?.intent === 'recovery.start');
-    return dedupeActions([...actions.slice(0, 6), ...(rest ? [{ ...rest.action, kind: 'recovery' }] : [])]);
+    // Preserve the Journal's eligibility and recommendation. Local navigation,
+    // venue access and resource work already have more specific controls above.
+    for (const entry of board.entries) {
+        const action = entry.action;
+        if (!action || entry.status === 'complete') continue;
+        const recommended = entry.id === board.recommendedOpportunityId;
+        const match = actions.find(candidate => actionKey(candidate) === actionKey(action));
+        if (match) {
+            if (recommended) actions[actions.indexOf(match)] = { ...match, recommended };
+            continue;
+        }
+        if (action.intent.startsWith('locality.') || ['gathering.start', 'resource.recovery.start', 'population.encounter'].includes(action.intent)) continue;
+        if (locality && action.intent.startsWith('commitment.')) {
+            const contact = getCommitmentDefinition(action.payload.commitmentId);
+            if (!present || contact?.offerPoiId !== present.id ||
+                !state.npcs.some(npc => npc.id === contact.giverNpcId && npc.identity.locationId === state.currentPlaceId)) continue;
+        }
+        if (action.intent === 'shop.buy' && services?.trade.currentShop?.poiId !== action.payload.shopQuery) continue;
+        if (present && ['travel.start', 'transport.start'].includes(action.intent)) continue;
+        actions.push({ ...action, recommended, kind: action.intent === 'recovery.start' ? 'recovery' : 'pursuits' });
+    }
+    return dedupeActions(actions);
+}
+
+function fieldActions(state) {
+    // Availability can reconcile lazy ecology pools. A menu preview must not initialize them.
+    const preview = { ...state, ecology: structuredClone(state.ecology) };
+    const actions = [];
+    if (state.player.resources.hp > 0) {
+        for (const animal of listPopulationEncounterOptions(preview)) {
+            actions.push({ ...directAction(`context:hunt:${animal.populationId}`, `Hunt · ${animal.name}`, 'population.encounter',
+                { populationId: animal.populationId }, 'hunt'), detail: `${animal.aggression} · ${animal.density} · ${animal.rarity}` });
+        }
+    }
+    for (const source of listCanonicalGatheringSources()) {
+        if (source.placeId !== state.currentPlaceId) continue;
+        const check = checkGatheringWorkRequirements(preview, source.id);
+        if (!check.availability?.active) continue;
+        actions.push({
+            ...directAction(`context:gather:${source.id}`, `${source.action[0].toUpperCase() + source.action.slice(1)} · ${source.name}`,
+                'gathering.start', { sourceId: source.id, quantity: 1 }, 'gather'),
+            maxQuantity: check.availability.availableUnits, blocker: check.blockers.join(' '),
+        });
+    }
+    for (const resource of listResourceOpportunities(state, { placeId: state.currentPlaceId, status: RESOURCE_OPPORTUNITY_STATUSES.AVAILABLE })) {
+        for (const method of resource.actions) {
+            if (method.status !== RESOURCE_RECOVERY_STATUSES.AVAILABLE) continue;
+            const check = checkCharacterResourceRecovery(state, resource.id, method.id);
+            actions.push({
+                ...directAction(`context:recover:${resource.id}:${method.id}`, `${method.id[0].toUpperCase() + method.id.slice(1)} · ${resource.sourceName}`,
+                    'resource.recovery.start', { opportunityId: resource.id, actionId: method.id }, 'recovery'),
+                blocker: check.ok ? '' : check.display?.text ?? check.reason ?? 'Cannot recover now.',
+            });
+        }
+    }
+    return actions;
+}
+
+const GROUP_LABELS = { routes: 'Routes', places: 'Places', social: 'Contacts', training: 'Training', departures: 'Departures',
+    abilities: 'Abilities', utility: 'Battle tools', work: 'Workshop', gather: 'Gather', hunt: 'Hunt', recovery: 'Recovery', pursuits: 'Pursuits' };
+
+function groupContextActions(actions) {
+    const quick = [];
+    const groups = new Map();
+    for (const action of actions) {
+        if (!GROUP_LABELS[action.kind] || action.intent === 'recovery.start' || (action.recommended && !action.blocker)
+            || (action.kind === 'social' && ['talk', 'inspect', 'shop'].includes(action.payload.action))
+            || (action.kind === 'abilities' && !action.blocker && quick.length < 4)) {
+            quick.push(action);
+            continue;
+        }
+        if (!groups.has(action.kind)) groups.set(action.kind, { id: action.kind, label: GROUP_LABELS[action.kind], actions: [] });
+        groups.get(action.kind).actions.push(action);
+    }
+    for (const [key, group] of groups) {
+        if (group.actions.length === 1 && quick.length < 5) {
+            quick.push(group.actions[0]);
+            groups.delete(key);
+        }
+    }
+    return { quick, groups: [...groups.values()] };
 }
 
 export function createMovementActions(state) {
@@ -486,6 +527,7 @@ function toNearbyRecord(poi) {
         notes: poi.notes,
         knowledgeState: poi.knowledgeState ?? null,
         familiarityPoints: poi.familiarityPoints ?? 0,
+        trainingNpcId: poi.trainingNpcId,
         present: Boolean(poi.present),
         atEntrance: Boolean(poi.atEntrance),
         requiresEntry: Boolean(poi.requiresEntry),
@@ -527,26 +569,26 @@ function abilityAction(entry) {
 function transportBoardAction(entry) {
     const readiness = entry.available
         ? `departs in ${formatDurationShort(entry.waitSeconds)}`
-        : entry.blockers[0];
-    return directAction(
-        `context:${entry.id}`,
-        `${entry.serviceName} → ${entry.destinationName} · ${entry.fareAmount} ${entry.currencyId} · every ${formatDurationShort(entry.cadenceSeconds)} · ${readiness}`,
-        'transport.start',
-        { serviceId: entry.serviceId, destinationPlaceId: entry.destinationPlaceId },
-        'travel',
-    );
+        : entry.blockers.join(' ');
+    return {
+        ...directAction(`context:${entry.id}`,
+            `${entry.serviceName} → ${entry.destinationName} · ${entry.fareAmount} ${entry.currencyId} · every ${formatDurationShort(entry.cadenceSeconds)} · ${readiness}`,
+            'transport.start', { serviceId: entry.serviceId, destinationPlaceId: entry.destinationPlaceId }, 'departures'),
+        detail: `Carried load ${entry.cargoUnits}/${entry.cargoAllowanceUnits} · Journey ${formatDurationShort(entry.durationSeconds)}`,
+        blocker: entry.available ? '' : entry.blockers.join(' '),
+    };
+}
+
+function actionKey({ intent, payload = {} }) {
+    if (intent === 'production.start') return intent + ':' + payload.processId + ':' + (payload.containerId ?? 'inventory');
+    if (intent === 'gathering.start') return intent + ':' + payload.sourceId;
+    return intent + ':' + JSON.stringify(Object.entries(payload).sort(([a], [b]) => a.localeCompare(b)));
 }
 
 function dedupeActions(actions) {
     const seen = new Set();
-    return actions.filter((action) => {
-        const transportKey = action.payload?.serviceId && action.payload?.destinationPlaceId
-            ? `${action.payload.serviceId}:${action.payload.destinationPlaceId}`
-            : null;
-        const poiActionKey = action.payload?.poiId
-            ? `poi:${action.payload.poiId}:${action.payload?.action ?? 'default'}`
-            : null;
-        const key = `${action.intent}:${action.payload?.command ?? action.payload?.abilityId ?? action.payload?.capabilityId ?? action.payload?.companionId ?? action.payload?.commitmentId ?? action.payload?.destinationId ?? poiActionKey ?? action.payload?.itemId ?? action.payload?.sourceId ?? action.payload?.enemyId ?? action.payload?.opportunityId ?? action.payload?.view ?? transportKey ?? action.id}`;
+    return actions.filter(action => {
+        const key = actionKey(action);
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
