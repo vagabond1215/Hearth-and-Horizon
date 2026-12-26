@@ -1,3 +1,4 @@
+import { recordSuccessfulRecipeExecution } from './recipeFamiliarityEngine.js';
 import { listRecipeAvailability } from './recipeAvailabilityEngine.js';
 import { getProductionDefinition, getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
@@ -184,6 +185,10 @@ function resolveProductionOutput(state, workId, options = {}) {
     }
 
     const outputs = definition.outputs.map((output) => buildRuntimeOutput(state, record, definition, output));
+    // Pending outputs are the existing durable resolution boundary; claims do not resolve again.
+    if (!(record.data.pendingOutputs?.length)) {
+        recordSuccessfulRecipeExecution(state, definition.id);
+    }
     record.data.pendingOutputs = outputs.map((item) => ({ ...item }));
     return materializePendingOutputs(state, record, options);
 }

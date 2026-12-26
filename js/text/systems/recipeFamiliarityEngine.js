@@ -21,3 +21,15 @@ export function validateRecipeFamiliarity(records) {
     }
     return issues;
 }
+
+// Called only by authoritative production resolution, never by collection or projection.
+export function recordSuccessfulRecipeExecution(state, id) {
+    if (!getProductionDefinition(id) || !state?.player?.progression) return false;
+    const progression = state.player.progression;
+    const records = progression.recipeFamiliarity ?? {};
+    const previous = Object.hasOwn(records, id) ? records[id] : emptyRecipeFamiliarity();
+    progression.recipeFamiliarity = { ...records, [id]: {
+        ...previous, successfulExecutions: Math.min(Number.MAX_SAFE_INTEGER, previous.successfulExecutions + 1),
+    } };
+    return true;
+}

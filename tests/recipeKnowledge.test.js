@@ -113,6 +113,7 @@ test('reference-backed work needs no study grant and existing work remains colle
     assert.match(craft(state, 'Metalworking'), /Reference available/);
     const started = startProductionWork(state, draw);
     assert.ok(started.ok);
+    assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
     assert.ok(!knowsRecipe(state, draw));
     const old = structuredClone(state);
     old.player.keyItems = old.player.keyItems.filter(id => !id.startsWith('book-'));
@@ -120,6 +121,8 @@ test('reference-backed work needs no study grant and existing work remains colle
     assert.match(craft(old), /Finish · Draw Copper Wire/);
     assert.ok(advanceActiveActivityToCompletion(old).ok);
     assert.ok(!claimProductionOutputs(old, started.data.work.id).ok);
+    assert.equal(old.player.progression.recipeFamiliarity[draw].successfulExecutions, 1);
+    assert.equal(old.player.progression.recipeFamiliarity[smelt].successfulExecutions, 1);
     assert.equal(getContainerItemQuantity(old.player.inventoryState, 'inventory', wire), 2);
     assert.ok(!knowsRecipe(old, draw));
 });

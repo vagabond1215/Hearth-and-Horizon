@@ -82,6 +82,10 @@ At 0d4005ba30daeaddf15c38c1af914797a3c1cffb, Check 52003377554, R1 52003377589, 
 
 At c181bbc7b2a12705c8165817b5b6c3a585963e80, Check 52006374494, R1 52006374437, Spatial 52006374503 and Mistmere 52006374447 passed; R2 52006374562 failed. Integrate optional player.progression.recipeFamiliarity validation using existing optional work-proficiency precedent. Missing field remains valid; present malformed records rejected. Synthetic account save/load fixture verifies records and unchanged keys. No runtime awards or eligibility changes. Keep existing versions for this additive optional validation; revisit before runtime writes or mandatory schema changes. Successor validation pending.
 
+### Practical execution evidence
+
+At 2859a2a06df65a277958d009cf7368cd49e2a876, Check 52012317325, R1 52012317368, Spatial 52012317320 and Mistmere 52012317397 passed; R2 52012317405 job 160817329605 again exhausted board workshop search. Add successful execution evidence at production resolution before storage materialization, using existing pending outputs and outputsMaterialized as resolution guards. Claims do not call resolution. One count per resolved order, not output quantity; no retroactive awards for existing pending outputs. Existing optional State 23 field remains additive, no required fields or migration. Extend reference-backed manufacturing fixture to assert no award at start and one count after completion and rejected duplicate claim. Pending-storage and cancellation focused fixtures still needed. No eligibility or learning rate changes. Successor validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -97,7 +101,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: c181bbc7b2a12705c8165817b5b6c3a585963e80 | Check 52006374494 | Job 160798198217 | success
+Hosted evidence: 2859a2a06df65a277958d009cf7368cd49e2a876 | Check 52012317325 | Job 160817329688 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
