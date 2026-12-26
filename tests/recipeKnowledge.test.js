@@ -7,6 +7,7 @@ import { createCommandRouter } from '../js/text/commandRouter.js';
 import { getProductionDefinition, listProductionDefinitions } from '../js/text/data/productionCatalog.js';
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/recipeEditionCatalog.js';
+import { getPoiReferenceCollection } from '../js/text/data/recipeReferenceCatalog.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
@@ -281,4 +282,24 @@ test('fixed edition catalog preserves unique canonical membership and immutable 
     }
     assert.equal(getRecipeEditionForRecipe(smelt), null);
     assert.equal(recipeKey(smelt), 'pattern-' + smelt);
+});
+
+test('reference collections are stable POI-scoped offers, not facilities or owned storage', () => {
+    const poi = { id: 'fixture-support', tags: ['woodworking', 'craftSupport'] };
+    const first = getPoiReferenceCollection(poi);
+    assert.deepEqual(first, getPoiReferenceCollection(structuredClone(poi)));
+    assert.equal(first.id, 'reference-collection:fixture-support');
+    assert.equal(first.storageKind, 'unspecified');
+    assert.ok(Object.isFrozen(first.sources));
+    assert.ok(first.sources.some(source => source.id === 'book-basic-wood'));
+    assert.ok(!first.sources.some(source => source.id === 'book-basic-smithing'));
+    assert.notEqual(first.id, getPoiReferenceCollection({ ...poi, id: 'fixture-other' }).id);
+    assert.equal(getPoiReferenceCollection({ id: 'fixture-empty', tags: [] }), null);
+    const state = fresh();
+    visit(state, studio);
+    const before = JSON.stringify(state);
+    assert.deepEqual(availableLessons(state), availableLessons(state));
+    assert.equal(JSON.stringify(state), before);
+    leaveLocalityPoi(state);
+    assert.deepEqual(availableLessons(state), []);
 });

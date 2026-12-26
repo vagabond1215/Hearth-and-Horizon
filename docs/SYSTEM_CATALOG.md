@@ -136,7 +136,7 @@ player.wallet.coin and inventoryState retain balances and goods. currencyCatalog
 
 **Integrated** · E2, prior E3 trade, assisted copper · [t2dCopperRecycling](../tests/t2dCopperRecycling.test.js)
 
-Work records, tasks and inventory preserve input lots, bound tools and outputs. tradeWorkshopCatalog describes operations. PSE-03 adds [study records](../js/text/systems/recipeKnowledge.js) in player key items, [fixed recipe editions](../js/text/data/recipeEditionCatalog.js) and [trade filters](../js/text/data/recipeTrades.js). See [knowledge checks](../tests/recipeKnowledge.test.js).
+Work records, tasks and inventory preserve input lots, bound tools and outputs. tradeWorkshopCatalog describes operations. PSE-03 adds [study records](../js/text/systems/recipeKnowledge.js) in player key items, [fixed recipe editions](../js/text/data/recipeEditionCatalog.js), [contextual reference collections](../js/text/data/recipeReferenceCatalog.js) and [trade filters](../js/text/data/recipeTrades.js). See [knowledge checks](../tests/recipeKnowledge.test.js).
 
 [domApp](../js/text/ui/domApp.js) → [productionEngine](../js/text/systems/productionEngine.js) with [productionCatalog](../js/text/data/productionCatalog.js). Start or claim via DOM. Facility, workstation and proficiency checks constrain work. activityAdvanceEngine reconciles output.
 

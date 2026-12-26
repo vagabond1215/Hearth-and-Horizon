@@ -1,7 +1,7 @@
-import { getProductionDefinition, listProductionDefinitions } from '../data/productionCatalog.js';
-import { listRecipeEditions, getRecipeEditionForRecipe } from '../data/recipeEditionCatalog.js';
+import { getProductionDefinition } from '../data/productionCatalog.js';
+import { getRecipeEditionForRecipe } from '../data/recipeEditionCatalog.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
-import { getWorkstationTagsForPoi } from './workstationEngine.js';
+import { getPoiReferenceCollection } from '../data/recipeReferenceCatalog.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 
 // Keys identify fixed editions. Do not expand an acquired edition when adding recipes.
@@ -20,12 +20,10 @@ export function availableLessons(state) {
     if (!state?.player || state.travel?.active || state.activeBattle?.phase === 'active' || getBlockingHandsOnTask(state)) return [];
     const workplace = getContextualPois(state).find(poi => poi.id === state.activePoiId);
     if (!workplace) return [];
-    const tags = getWorkstationTagsForPoi(workplace);
-    const books = listRecipeEditions().filter(book => tags.includes(book.station) && !state.player.keyItems.includes(book.id));
-    const patterns = listProductionDefinitions().filter(d => !getRecipeEditionForRecipe(d.id) && !knowsRecipe(state, d.id)
-        && d.requiredStationTags.length && d.requiredStationTags.every(tag => tags.includes(tag)))
-        .map(d => ({ id: 'pattern-' + d.id, name: d.name, recipes: [d.id], kind: 'Individual pattern' }));
-    return [...books, ...patterns];
+    const collection = getPoiReferenceCollection(workplace);
+    return (collection?.sources ?? []).filter(source => source.kind === 'Individual pattern'
+        ? !knowsRecipe(state, source.recipes[0])
+        : !state.player.keyItems.includes(source.id));
 }
 
 export function studyRecipeSource(state, id) {

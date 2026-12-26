@@ -12,7 +12,7 @@ PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classifi
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.
 
-Workplace libraries should be contextual: permanent trade core, regional traditions, proprietary techniques, restricted guild/trust/payment/apprenticeship access, exceptional manuscripts, and optional rotating or seeded random stock. Stable across UI reopen/reload; no reroll exploit. Define access duration and authority before implementing. Keep unknown recipes undisclosed unless discovered or offered through a legitimate source.
+Reference collections (not necessarily libraries) should be contextual: permanent trade core, regional traditions, proprietary techniques, restricted guild/trust/payment/apprenticeship access, exceptional manuscripts, and optional rotating or seeded random stock. Stable across UI reopen/reload; no reroll exploit. Define access duration and authority before implementing. Keep unknown recipes undisclosed unless discovered or offered through a legitimate source.
 
 Potential outcomes: exceptional, normal, imperfect, unfinished, recoverable failure, complete failure; duration, quality, salvage, material loss, fuel and tool wear may vary. All thresholds, probability curves, progress rates, quality tiers and loss rules are proposals requiring design and balance, not approved numeric contracts. Avoid duplicate production authorities, reload rerolls and double consumption. Preserve active orders and legacy learned recipes; do not silently expand acquired editions or revoke individual pattern keys.
 
@@ -30,11 +30,15 @@ At a445229, R2 51907082720, R1 51907082727, Spatial Preview 51907082694 and Mist
 
 At 8185736d03e2adec54038100e8c4657986c7feb1 all five push workflows passed: Check 51910726506, R1 51910726483, R2 51910726422, Spatial Preview 51910726411, Mistmere 51910726443. The woodworking fixture is now hosted-validated. Extract existing ten editions into recipeEditionCatalog.js with frozen list, records and membership; preserve all study keys, ordering, public basics, individual pattern fallback and station access. Add exact membership and immutability regression. No new grants or schema changes. Successor hosted validation pending. Next: validate extraction, then define contextual library offers without changing learned eligibility.
 
+### Contextual reference collection boundary
+
+At 59b15c3ec7af44460349ee26efde17a6e887f0df all five push workflows passed: Check 51913197642, R1 51913198073, R2 51913197529, Spatial 51913197861, Mistmere 51913197465. Owner clarified that a library is only one storage form: shelves, blueprint racks, drawers, cupboards, chests and portable storage can hold related texts. Implement recipeReferenceCatalog.js with stable POI-scoped collection identity and independent transitional reference profiles reproducing existing offers; storage kind unspecified until actual storage is authored. No physical assets, randomized stock, new grants or knowledge-state changes. Add stable/read-only access tests. Successor validation pending. Next: authored collection overrides and explicit source access policy, then temporary availability.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
 2. Continue connector-safe taxonomy and fixed-edition content planning after R2 reconciliation; suspend new instantaneous permanent study grants. Existing recipeTrades, recipeKnowledge, productionEngine, facility/workstation/service board, inventory and Game State keyItems/work validation inspected. Reference Lineage_Reforged read-only at 83831e4188b074f9e7be55c75ee86121eeb2b439 where useful; no foreign runtime or IDs.
-3. Design contextual libraries and temporary reference access, then persistent familiarity, physical books/borrowing/instruction, manufacturing outcomes, mastery/teaching, and property/independent workshops. Establish compatibility, persistence, access, order-resolution and quality contracts before structural implementation. No schema/version changes without owner approval.
+3. Design contextual reference collections and temporary reference access, then persistent familiarity, physical books/borrowing/instruction, manufacturing outcomes, mastery/teaching, and property/independent workshops. Establish compatibility, persistence, access, order-resolution and quality contracts before structural implementation. No schema/version changes without owner approval.
 4. Connector first for bounded safe changes; reserve Codex for genuinely coordinated changes, keep assignments small due to token limits, stop local Codex before publication. Owner pushes local work; connector verifies exact SHA. No accumulating branches or repetitive full validation for minor edits.
 
 Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic property or cultivation, no recommendations to manufacture unsolicited crafts, existing accommodation/furniture/container blockers, recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554. Six version contracts unchanged. First Playable UNACCEPTED, mechanics-scale NOT READY, Skydive INACTIVE. No genuine player saves in diagnostics. PSE-04 follows this extension, not automatic advancement.
@@ -45,7 +49,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 8185736d03e2adec54038100e8c4657986c7feb1 | Check 51910726506 | Job 160495144036 | success
+Hosted evidence: 59b15c3ec7af44460349ee26efde17a6e887f0df | Check 51913197642 | Job 160502999494 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
@@ -62,7 +66,7 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.1 | active
+Assignment: PSE-03E | PSE-03E.2 | active
 
 PSE-03 Crafting, Knowledge, Property and World Continuity complete locally within compatibility limits. READY_PARTIAL. Owner review pending. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
 

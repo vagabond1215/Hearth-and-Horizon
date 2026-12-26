@@ -97,7 +97,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: PSE-03E.1
+  current_normal_work: PSE-03E.2
   # Historical implementation freezes below. Consult the handoff for exact current evidence.
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
@@ -356,7 +356,7 @@ progression:
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
-  latest_bounded_unit: PSE-03E.1
+  latest_bounded_unit: PSE-03E.2
   latest_bounded_unit_status: active
   last_journey_unit: FJ-06
   last_journey_unit_status: engineering-closeout-complete
