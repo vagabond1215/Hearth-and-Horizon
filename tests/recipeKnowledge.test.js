@@ -9,6 +9,7 @@ import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/recipeEditionCatalog.js';
 import { getPoiReferenceCollection } from '../js/text/data/recipeReferenceCatalog.js';
 import { canConsultReferenceCollection, getAccessibleRecipeReferences } from '../js/text/systems/recipeReferenceAccessEngine.js';
+import { selectStableReferenceStock } from '../js/text/data/recipeReferenceStock.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
@@ -332,4 +333,21 @@ test('reference consultation is local, fail-closed and independent of learned st
     leaveLocalityPoi(state);
     assert.deepEqual(getAccessibleRecipeReferences(state), []);
     assert.ok(knowsRecipe(state, draw));
+});
+
+test('optional reference stock is deterministic, bounded, unique and excludes core texts', () => {
+    const request = { collectionId: 'fixture-shelf', poolId: 'fixture-v1',
+        eligibleIds: ['a', 'b', 'c', 'd', 'a'], coreIds: ['a'], count: 2 };
+    const selected = selectStableReferenceStock(request);
+    assert.equal(selected.length, 2);
+    assert.equal(new Set(selected).size, 2);
+    assert.ok(!selected.includes('a'));
+    assert.ok(selected.every(id => request.eligibleIds.includes(id)));
+    assert.ok(Object.isFrozen(selected));
+    assert.deepEqual(selected, selectStableReferenceStock(structuredClone(request)));
+    assert.deepEqual(selected, selectStableReferenceStock({ ...request, eligibleIds: [...request.eligibleIds].reverse() }));
+    assert.equal(selectStableReferenceStock({ ...request, count: 99 }).length, 3);
+    assert.deepEqual(selectStableReferenceStock({ ...request, count: -1 }), []);
+    assert.deepEqual(selectStableReferenceStock({ ...request, count: 0 }), []);
+    assert.deepEqual(selectStableReferenceStock({ ...request, poolId: '' }), []);
 });

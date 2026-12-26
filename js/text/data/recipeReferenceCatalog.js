@@ -1,3 +1,4 @@
+import { selectStableReferenceStock } from './recipeReferenceStock.js';
 import { listProductionDefinitions } from './productionCatalog.js';
 import { listRecipeEditions, getRecipeEditionForRecipe } from './recipeEditionCatalog.js';
 
@@ -40,14 +41,21 @@ export function getPoiReferenceCollection(poi) {
         Object.hasOwn(referenceProfiles, tag) ? referenceProfiles[tag] : []));
     const authored = Object.hasOwn(authoredCollections, poi.id) ? authoredCollections[poi.id] : null;
     if (!subjects.size && !authored) return null;
+    const collectionId = 'reference-collection:' + poi.id;
+    const coreIds = authored?.editionIds ?? [];
+    const optionalIds = authored?.optionalStock ? selectStableReferenceStock({
+        collectionId, poolId: authored.optionalStock.poolId,
+        eligibleIds: authored.optionalStock.editionIds.filter(id => listRecipeEditions().some(book => book.id === id)),
+        coreIds, count: authored.optionalStock.count,
+    }) : [];
     const books = listRecipeEditions().filter(book => authored
-        ? authored.editionIds.includes(book.id) : subjects.has(book.station));
+        ? coreIds.includes(book.id) || optionalIds.includes(book.id) : subjects.has(book.station));
     const patterns = listProductionDefinitions().filter(d => !getRecipeEditionForRecipe(d.id)
         && d.requiredStationTags.length && d.requiredStationTags.every(tag => subjects.has(tag)))
         .map(d => Object.freeze({ id: 'pattern-' + d.id, name: d.name,
             recipes: Object.freeze([d.id]), kind: 'Individual pattern' }));
     return Object.freeze({
-        id: 'reference-collection:' + poi.id,
+        id: collectionId,
         poiId: poi.id,
         storageKind: authored?.storageKind ?? 'unspecified',
         name: authored?.name ?? 'On-site references',

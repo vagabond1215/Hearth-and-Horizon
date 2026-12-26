@@ -42,6 +42,10 @@ At f79884f401cff79294367d9e400ab40cc61826ad, Check 51917107915, R1 51917108020, 
 
 At 9da9200e498de962cb2dfd6d3561e54210d58237 all five push workflows passed: Check 51918376705, R1 51918376667, R2 51918376642, Spatial 51918376654, Mistmere 51918376746. Add explicit entered-public-consultation policy and recipeReferenceAccessEngine.js; unknown policies fail closed, access projection independent of learned status, existing study behavior preserved. No private permission grants or random stock yet. Successor validation pending. Next: define stable stock selection with an explicit assignment contract; then temporary availability without permanent grants.
 
+### Stable optional stock selection
+
+At 63485b0d171864b2040c09ad98bedf8e8b4041dd all five workflows passed: Check 51923514097, R1 51923514001, R2 51923514024, Spatial 51923514017, Mistmere 51923513993. Add deterministic static authored stock selector v1, keyed by collection and pool identity, excluding core and duplicate texts, independent of input order, clock and player state. Wire optional edition pools into collection projection but activate none pending authored content review. No live offer changes, rotation, persisted assignment or schema changes. Successor validation pending. Next: temporary availability projection separate from learned eligibility, then explicit progression compatibility decisions.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -57,7 +61,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 9da9200e498de962cb2dfd6d3561e54210d58237 | Check 51918376705 | Job 160519533668 | success
+Hosted evidence: 63485b0d171864b2040c09ad98bedf8e8b4041dd | Check 51923514097 | Job 160536128414 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
