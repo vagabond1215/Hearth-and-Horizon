@@ -20,7 +20,7 @@ import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import { beginHomeInfrastructureProject } from '../js/text/systems/homeInfrastructureEngine.js';
 import { startCultivationPreparation } from '../js/text/systems/cultivationEngine.js';
 import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
-import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
+import { exploreTowardFixture, reachPoi } from './helpers/localKnowledgeTestSupport.js';
 
 const studio = 'poi-bastok-markets-reinberta';
 const draw = 'process-material-copper-wire';
@@ -169,4 +169,34 @@ test('grouping recipes into a new edition preserves individually learned pattern
     for (const id of tome.recipes) assert.ok(knowsRecipe(state, id), id);
     assert.ok(!studyRecipeSource(state, tome.id).ok);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
+});
+
+test('woodworking reference access does not confer the classified woodshop capability', () => {
+    const state = fresh();
+    const district = 'thornwall-crownward';
+    assert.ok(setPositionAndDiscover(state, district, getPlace(district).coordinateSystem.start).ok);
+    const support = 'poi-sandoria-n-amarefice';
+    const facility = 'poi-sandoria-n-cheupirudaux';
+    const recipe = 'craft-elderwood-resin-board';
+    const bag = state.player.inventoryState;
+    for (const id of ['item-elderwood-hardwood', 'item-elderwood-amber-resin']) {
+        assert.ok(addItemToContainer(bag, 'inventory', { ...getCanonicalItem(id), quantity: 1 }).ok);
+    }
+    // Synthetic fixture only: reach and enter the actual support venue, not the classified shop.
+    reachPoi(state, support);
+    assert.ok(enterLocalityPoi(state, support).ok);
+    assert.ok(studyRecipeSource(state, 'book-basic-wood').ok);
+    assert.ok(knowsRecipe(state, recipe));
+    const before = JSON.stringify(bag);
+    const blocked = startProductionWork(state, recipe);
+    assert.ok(!blocked.ok);
+    assert.match(blocked.data.blockers.join(' '), /No accessible classified facility/);
+    assert.equal(JSON.stringify(bag), before);
+    assert.ok(leaveLocalityPoi(state).ok);
+    reachPoi(state, facility);
+    assert.ok(enterLocalityPoi(state, facility).ok);
+    assert.ok(startProductionWork(state, recipe).ok);
+    assert.equal(getContainerItemQuantity(bag, 'inventory', 'item-elderwood-hardwood'), 0);
+    assert.equal(getContainerItemQuantity(bag, 'inventory', 'item-elderwood-amber-resin'), 0);
+    assert.ok(advanceActiveActivityToCompletion(state).ok);
 });

@@ -1460,6 +1460,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     return context().getByRole('button',{name:'Observe',exact:true});
                 }
                 async function approachRecipe(name){
+                    let seekingFacility = false;
                     for(let i=0;i<30;i++){
                         if (name === 'Seal Elderwood Hardwood Board') {
                             const book = page.getByRole('button', { name: 'Study · Basic Woodworking', exact: true });
@@ -1476,9 +1477,20 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                                 if(/^(Go to|Enter|Step inside|Make your way to|Approach|Go closer to|Leave|Look for|Explore|Retrace your steps)/.test(label)){await click(next);continue;}
                             }
                         }
-                        const look=await discoveryAction(i);
+                        // A generic guild/support venue can offer a reference without the classified
+                        // equipment needed for execution. After study, follow the recipe's own route;
+                        // if the capable facility is still undiscovered, leave before searching.
+                        if (await entry.count()===1 && /No accessible classified facility/.test(await entry.innerText())) {
+                            seekingFacility = true;
+                            const leave = context().getByRole('button',{name:'Leave',exact:true});
+                            if(await leave.count()===1 && await leave.isVisible() && await leave.isEnabled()){await click(leave);continue;}
+                            const venueLeaves = page.locator('.craft-view .view-links').getByRole('button',{name:'Leave current venue',exact:true});
+                            // All these controls perform the same ordinary locality leave action.
+                            if(await venueLeaves.count() && await venueLeaves.first().isVisible() && await venueLeaves.first().isEnabled()){await click(venueLeaves.first());continue;}
+                        }
+                        const look=await discoveryAction(seekingFacility ? Math.max(i,18) : i);
                         if(await look.count()===1){await click(look);continue;}
-                        throw new Error('Cannot locate workshop for '+name);
+                        throw new Error('Cannot locate workshop for '+name+(await entry.count()===1?'; '+(await entry.innerText()).slice(0,1200):''));
                     }
                     throw new Error('Workshop search budget exhausted for '+name);
                 }

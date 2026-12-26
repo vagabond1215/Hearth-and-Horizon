@@ -8,9 +8,32 @@
 
 [Recipe knowledge](../js/text/systems/recipeKnowledge.js) reads the existing unique player key items. Four public basics cover Redstone copper smelting and cleaning Bronze Dace, Coldstream Trout and Brackish Reed Eel. No backstory bonus. Existing characters without study records use these same basics. Existing work may finish or be claimed without retroactive study. A new start always requires knowledge. A prior output alone does not confer a permanent pattern.
 
-At an entered workshop, Craft offers free study of shared reference copies. The book stays on site. A stable edition key records the lesson once. Basic, Apprentice, Journeyman and Master Metalworking, Basic Woodworking, Basic Leatherworking, Basic Provisioning and the Fine Metalwork and Leather Armor Patterns tomes cover 23 named processes. Other recipes have individual study keys at matching workplaces. Never silently add recipes to a learned edition. No Coin, materials, practice or specialist privileges change during study. The reference collection is an initial access policy, with no purchased inventory books or independent specialty skill tree.
+At an entered workshop, Craft offers free study of shared reference copies. The book stays on site. A stable edition key records the lesson once. Basic, Apprentice, Journeyman and Master Metalworking, Basic Woodworking, Basic Leatherworking, Basic Provisioning and the Fine Metalwork and Leather Armor Patterns tomes cover 23 named processes; the subsequent Base Metals and Alloys tome adds five fixed members (28 total across ten editions). Other recipes have individual study keys at matching workplaces. Never silently add recipes to a learned edition. No Coin, materials, practice or specialist privileges change during study. The reference collection is an initial access policy, with no purchased inventory books or independent specialty skill tree.
 
 Craft owns selection, work requests and claims. Area keeps entry, discovery and activity completion. Journal commissions can point to Craft without teaching or starting a job. Character summarizes learned work and existing proficiency. Production checks knowledge, real workstation or classified grade and capabilities, portable tool bindings, skill, lot availability and activity conflicts. Public callers cannot supply substitute station or tool tags. The wire route uses the actual studio wire-drawing capability. The leather chain cures hide with resin, tans hide with Duskcap and stitches gloves from both materials.
+
+### PSE-03E.1 · Fixed editions and knowledge boundary (2026-12-26)
+
+The following is an inventory of the existing edition contract, not a new set of permanent study grants. Edition membership remains frozen. Exact process IDs are owned by recipeKnowledge.js; do not duplicate them as an executable catalog here.
+
+| Current edition key | Book | Station | Members |
+|---|---|---|---:|
+| book-basic-smithing | Basic Metalworking | forge | 3 |
+| book-apprentice-smithing | Apprentice Metalworking | forge | 3 |
+| book-journeyman-smithing | Journeyman Metalworking | forge | 2 |
+| book-master-smithing | Master Metalworking | forge | 2 |
+| book-fine-metal | Fine Metalwork | forge | 1 |
+| book-base-metal-alloys | Base Metals and Alloys | forge | 5 |
+| book-basic-leather | Basic Leatherworking | tannery | 3 |
+| book-leather-patterns | Leather Armor Patterns | tannery | 3 |
+| book-basic-wood | Basic Woodworking | woodshop | 4 |
+| book-basic-provisions | Basic Provisioning | kitchen | 2 |
+
+The owner-directed successor separates awareness, current instruction access, persistent recipe familiarity, independent execution and practical mastery. Do not add another book or pattern that instantly grants permanent learning while this transition is pending. Keep existing book and pattern keys valid, preserve active orders and prior outputs. A book's tier is descriptive scope, not a global skill or facility rank.
+
+Current owner boundaries reviewed: recipeTrades describes Craft labels; tradeWorkshopCatalog and facilityEngine own classified installation requirements; workstationEngine owns generic station access; recipeKnowledge owns existing reference/study keys; settlementServiceBoardEngine projects lessons and legitimate routes; productionEngine owns start checks, input removal, output resolution and practice via workTaskEngine and inventoryEngine. currentGameStateSchema validates the player keyItems array and work state. Do not overload key strings, inventory flags or task records with a hidden familiarity schema to avoid a version increment.
+
+Proposed successor contract, pending structural approval: immutable edition definitions separate from facility library offers; offers scoped by stable facility/POI and access policy, not merely a station tag. A reference can be present at a support venue that lacks execution equipment. Read-only access projection must not create awareness or alter state; explicit discovery/consultation events do. Stable selection for optional stock must derive from a durable facility identity and explicitly authorized world seed/rotation epoch or persisted assignment, never render-time randomness. New start checks knowledge/reference independently from facility/tool/material constraints; active orders retain their authorized terms if access later expires. Familiarity and outcome persistence require an explicit owner/schema decision before implementation. Prefer one recorded outcome per work order, separate from storage claims, with exactly-once material and progression accounting. No numerical thresholds or failure rates selected.
 
 ### Asset boundary
 
