@@ -15,6 +15,7 @@ const volumes = [
     ['leather-patterns', 'Leather Armor Patterns', 'tannery', ['craft-leather-vest', 'craft-leather-trousers', 'craft-elderwood-waywarden-mantle'], 'Specialty tome'],
     ['basic-wood', 'Basic Woodworking', 'woodshop', ['craft-elderwood-resin-board', 'process-elderwood-resin-pitch', 'craft-elderwood-trail-repair-bundle', 'craft-elderwood-hunters-bracer']],
     ['basic-provisions', 'Basic Provisioning', 'kitchen', ['cook-starfen-bluekelp-broth', 'cook-silverfin-sweetroot-stew']],
+    ['base-metal-alloys', 'Base Metals and Alloys', 'forge', ['process-material-tin-ingot', 'process-material-lead-ingot', 'process-material-bronze-ingot', 'process-material-pewter-ingot', 'process-material-solder-bar'], 'Specialty tome'],
 ].map(([id, name, station, recipes, kind = 'Trade book']) => Object.freeze({
     id: 'book-' + id, name, station, recipes: Object.freeze(recipes), kind,
 }));
@@ -24,7 +25,8 @@ export function recipeKey(id) {
 }
 
 export function knowsRecipe(state, id) {
-    return starting.has(id) || state.player.keyItems.includes(recipeKey(id));
+    // Preserve individual patterns learned before a recipe was grouped into a fixed edition.
+    return starting.has(id) || state.player.keyItems.includes(recipeKey(id)) || state.player.keyItems.includes('pattern-' + id);
 }
 
 // Public reference copies stay at the workplace. The permanent key is the player's study record.
