@@ -8,6 +8,7 @@ import { getProductionDefinition, listProductionDefinitions } from '../js/text/d
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/recipeEditionCatalog.js';
 import { getPoiReferenceCollection } from '../js/text/data/recipeReferenceCatalog.js';
+import { canConsultReferenceCollection, getAccessibleRecipeReferences } from '../js/text/systems/recipeReferenceAccessEngine.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
@@ -315,4 +316,20 @@ test('authored reference storage overrides generic edition selection independent
     const studioCollection = getPoiReferenceCollection({ id: studio, tags: ['goldsmithing'] });
     assert.equal(studioCollection.sources.filter(source => source.id.startsWith('book-')).length, 6);
     assert.deepEqual(studioCollection, getPoiReferenceCollection({ id: studio, tags: ['goldsmithing'] }));
+});
+
+test('reference consultation is local, fail-closed and independent of learned status', () => {
+    const state = fresh();
+    visit(state, studio);
+    const collection = getPoiReferenceCollection({ id: studio, tags: ['goldsmithing'] });
+    assert.ok(canConsultReferenceCollection(state, collection));
+    assert.ok(!canConsultReferenceCollection(state, { ...collection, accessPolicy: 'private' }));
+    assert.ok(!canConsultReferenceCollection(state, { ...collection, accessPolicy: undefined }));
+    assert.ok(!canConsultReferenceCollection(state, { ...collection, poiId: 'other' }));
+    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.ok(getAccessibleRecipeReferences(state).some(source => source.id === 'book-apprentice-smithing'));
+    assert.ok(!availableLessons(state).some(source => source.id === 'book-apprentice-smithing'));
+    leaveLocalityPoi(state);
+    assert.deepEqual(getAccessibleRecipeReferences(state), []);
+    assert.ok(knowsRecipe(state, draw));
 });

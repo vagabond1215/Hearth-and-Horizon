@@ -38,6 +38,10 @@ At 59b15c3ec7af44460349ee26efde17a6e887f0df all five push workflows passed: Chec
 
 At f79884f401cff79294367d9e400ab40cc61826ad, Check 51917107915, R1 51917108020, Spatial 51917107930 and Mistmere 51917107686 passed; R2 51917107647 still running at inspection. Add explicit fixed-edition membership and descriptive storage anchors for Ilya Moss, Corven Ash and Selka Aurum. Preserve their existing edition membership and individual pattern policy; other venues retain transitional profiles. No physical inventory, new grants, random stock or permission changes. Successor validation pending. Next: explicit access policy and contextual stock design.
 
+### Reference consultation authority
+
+At 9da9200e498de962cb2dfd6d3561e54210d58237 all five push workflows passed: Check 51918376705, R1 51918376667, R2 51918376642, Spatial 51918376654, Mistmere 51918376746. Add explicit entered-public-consultation policy and recipeReferenceAccessEngine.js; unknown policies fail closed, access projection independent of learned status, existing study behavior preserved. No private permission grants or random stock yet. Successor validation pending. Next: define stable stock selection with an explicit assignment contract; then temporary availability without permanent grants.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -53,7 +57,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: f79884f401cff79294367d9e400ab40cc61826ad | Check 51917107915 | Job 160515469251 | success
+Hosted evidence: 9da9200e498de962cb2dfd6d3561e54210d58237 | Check 51918376705 | Job 160519533668 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

@@ -171,3 +171,7 @@ Owner clarification: instructional material can reside on a bookshelf, blueprint
 #### Authored storage pilot
 
 Three existing venues now have explicit descriptive storage anchors and fixed-edition selections: Ilya Moss (woodworking reference shelf), Corven Ash (woodshop plans and manuals rack), and Selka Aurum (metalworking manuals and design notes shelf). Authored edition selection is independent of station tags; existing individual pattern offers remain transitional. The pilot preserves existing edition membership and does not instantiate physical furniture or books. Unlisted venues retain their prior profiles. Future content can vary edition selection by venue without changing equipment or learned keys.
+
+#### Consultation authority
+
+[Reference access engine](../js/text/systems/recipeReferenceAccessEngine.js) owns current consultation eligibility: entered contextual POI, no active travel/battle/blocking hands-on task, explicit entered-public-consultation policy. Unknown policies fail closed. Accessible references include already learned texts; the legacy study action separately filters learned keys. No permission to remove physical copies is implied. Future restricted policies must resolve against authoritative rental, relationship, membership or ownership records rather than caller-supplied flags. Stable optional stock remains deferred until its assignment authority is selected; no random render-time selection.

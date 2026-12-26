@@ -51,6 +51,7 @@ export function getPoiReferenceCollection(poi) {
         poiId: poi.id,
         storageKind: authored?.storageKind ?? 'unspecified',
         name: authored?.name ?? 'On-site references',
+        accessPolicy: 'entered-public-consultation',
         sources: Object.freeze([...books, ...patterns]),
     });
 }
