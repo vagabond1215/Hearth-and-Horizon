@@ -176,6 +176,12 @@ classify('Metalworking', 'Sheet metal', ['process-material-bronze-sheet']);
 classify('Metalworking', 'Weaponsmithing', ['craft-material-steel-blade-blank']);
 classify('Metalworking', 'Fine metalwork', ['craft-material-cloudsilver-spellwire']);
 
+// Ceramic preparation, dye reference samples and marine repair products.
+classify('Ceramics', 'Clay preparation', ['process-slatewater-white-clay-slip']);
+classify('Ceramics', 'Glazing', ['craft-slatewater-silver-glaze']);
+classify('Textileworking', 'Dyeing', ['craft-regional-dyers-sample-book']);
+classify('Construction', 'Marine repair', ['craft-delta-marine-repair-panel', 'craft-delta-ordinary-repair-panel']);
+
 // These labels organize Craft. Only the recipe and facility authorities set mechanical requirements.
 export function recipeTrade(definition) {
     const { id, proficiencyId, requiredStationTags, kind } = definition;
