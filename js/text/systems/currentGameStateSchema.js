@@ -33,6 +33,7 @@ import { validateSimulationControlState } from './simulationControlEngine.js';
 import { validateTimedTaskState } from './timedTaskEngine.js';
 import { TRAVEL_KINDS, validateActiveTravel } from './transportEngine.js';
 import { validateInventoryState } from './validation.js';
+import { validateRecipeFamiliarity } from './recipeFamiliarityEngine.js';
 import { validateWorkProficiencies } from './workProficiencyEngine.js';
 import { validateWorkState } from './workTaskEngine.js';
 import { validateWorldTimeState } from './worldTimeEngine.js';
@@ -112,6 +113,9 @@ export function validateCurrentGameStateStructure(state, options = {}) {
         if (Array.isArray(state.player.statuses)) issues.push(...validatePersistedPlayerStatuses(state.player.statuses).map((issue) => `player.${issue}`));
         if (isObject(state.player.inventoryState)) issues.push(...validateInventoryState(state.player.inventoryState).map((issue) => `player.inventoryState.${issue}`));
         if (isObject(state.player.progression)) {
+            if (Object.hasOwn(state.player.progression, 'recipeFamiliarity')) {
+                issues.push(...validateRecipeFamiliarity(state.player.progression.recipeFamiliarity).map(issue => `player.progression.recipeFamiliarity: ${issue}`));
+            }
             const workProficiencies = state.player.progression.workProficiencies;
             if (workProficiencies !== undefined) {
                 if (!isObject(workProficiencies)) issues.push('player.progression.workProficiencies must be a persisted object when present.');
