@@ -216,7 +216,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         await view(previous);
     }
     async function study(name) {
-        const button = page.getByRole('button', { name: 'Study · ' + name, exact: true });
+        const button = page.getByRole('button', { name: 'Study · ' + name, exact: true, includeHidden: true });
         // Legacy study is optional and collapsed in recipe-first Craft.
         const disclosure = page.locator('.craft-view details').filter({ has: page.getByText('Optional study (legacy)', { exact: true }) });
         if (await button.count() === 1 && !await button.isVisible() && await disclosure.count() === 1) {
@@ -869,8 +869,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
             await stage('draw copper wire',async()=>{
                 await assertScene('venue');await workshopView();
-                if (await card().count()) throw new Error('Wire recipe already visible before study');
-                await study('Apprentice Metalworking');
+                if (await card().count() !== 1 || !/Reference available/.test(await card().innerText())) throw new Error('Wire recipe not automatically available from studio references');
                 if(await card().count()!==1 || !/Smithing.*Copper.*Grade 3.*Wire drawing.*Market Ring Fine-Metal Studio/i.test(await card().innerText())) throw new Error('Classified wire drawing card unavailable at Selka');
                 if(!(await card().innerText()).includes('1 Redstone Copper Ingot (1 carried)')) throw new Error('Natural smelt did not supply wire ingot');
                 await action(card(),/^Start · Draw Copper Wire$/);
@@ -1373,7 +1372,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         const label = await next.innerText();
                         if (label === 'Open Craft') {
                             await click(next);
-                            if (await page.getByRole('button', { name: 'Study · Basic Leatherworking' }).count()) {
+                            if (await page.getByRole('button', { name: 'Study · Basic Leatherworking', includeHidden: true }).count()) {
                                 await study('Basic Leatherworking');
                                 // Study the later clothing commission here, before leaving the tannery.
                                 if (qa) await study('Leather Armor Patterns');
@@ -1468,7 +1467,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     let seekingFacility = false;
                     for(let i=0;i<30;i++){
                         if (name === 'Seal Elderwood Hardwood Board') {
-                            const book = page.getByRole('button', { name: 'Study · Basic Woodworking', exact: true });
+                            const book = page.getByRole('button', { name: 'Study · Basic Woodworking', exact: true, includeHidden: true });
                             if (await book.count()) await study('Basic Woodworking');
                             const workshop = page.locator('.craft-view .view-links').filter({ hasText: /woodshop/i }).locator('[data-service-action]');
                             if (!await card(name).count() && await workshop.count()) { await click(workshop.first()); continue; }

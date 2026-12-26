@@ -62,6 +62,10 @@ At 3fdfea7d123a6b0d4782687acee0f3caf3efb1de Check 51987988057, R1 51987988134, S
 
 At 0c181e415a601718f47ddf2ee20626678843b957, Check 51989835514, R1 51989835429 and Spatial 51989835476 passed. Mistmere 51989835453 (job 160745270106) and R2 51989835432 (job 160745460487) failed with Expected one enabled visible player action; found 0. Shared browser study helper still targets buttons now collapsed in Optional study (legacy). Open the disclosure via ordinary visible UI before invoking legacy study. This is a compatibility correction, not a return to mandatory book selection. No gameplay or version changes. Successor validation pending; investigate any remaining failures before E.4.
 
+### Second browser compatibility correction
+
+At ff7c1780563dcad873cd903c01a7a3acbce7c7d0, Check 51992457112, R1 51992457207 and Spatial 51992457184 passed; Mistmere 51992457100 (job 160753621547) and R2 51992457109 (job 160753621733) failed. Logs include missing visible action and classified vest absent. Role locators exclude collapsed controls by default, so the prior helper could not detect them. Include hidden study buttons for discovery only, then open the disclosure and use ordinary visible clicks. Apply the same discovery fix to leather and wood study guards. Replace obsolete wire recipe absence assertion with positive reference availability assertion and execute wire without study. Retain all material, facility, save/reopen and output assertions. Successor validation pending. No runtime changes.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -77,7 +81,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 0c181e415a601718f47ddf2ee20626678843b957 | Check 51989835514 | Job 160745270432 | success
+Hosted evidence: ff7c1780563dcad873cd903c01a7a3acbce7c7d0 | Check 51992457112 | Job 160753621578 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
