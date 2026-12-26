@@ -10,7 +10,7 @@ import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/r
 import { getPoiReferenceCollection } from '../js/text/data/recipeReferenceCatalog.js';
 import { canConsultReferenceCollection, getAccessibleRecipeReferences } from '../js/text/systems/recipeReferenceAccessEngine.js';
 import { selectStableReferenceStock } from '../js/text/data/recipeReferenceStock.js';
-import { listRecipeAvailability } from '../js/text/systems/recipeAvailabilityEngine.js';
+import { listRecipeAwareness, listRecipeAvailability } from '../js/text/systems/recipeAvailabilityEngine.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
@@ -386,4 +386,26 @@ test('recipe-first projection exposes temporary references without granting know
     const independent = listRecipeAvailability(state).find(row => row.recipeId === draw);
     assert.equal(independent.learned, true);
     assert.equal(independent.referenceAvailable, false);
+});
+
+test('remembered recipe awareness persists without granting reference-free execution', () => {
+    const state = fresh();
+    visit(state, studio);
+    const before = JSON.stringify(state);
+    const reference = listRecipeAwareness(state).find(entry => entry.recipeId === draw);
+    assert.equal(reference.knowledgeMode, 'reference');
+    assert.equal(reference.remembered, false);
+    assert.equal(JSON.stringify(state), before);
+    state.player.progression.recipeFamiliarity = { [draw]: { studySessions: 0, successfulExecutions: 1 } };
+    leaveLocalityPoi(state);
+    const remembered = listRecipeAwareness(state).find(entry => entry.recipeId === draw);
+    assert.equal(remembered.knowledgeMode, 'remembered');
+    assert.equal(remembered.referenceAvailable, false);
+    assert.equal(remembered.learned, false);
+    assert.equal(remembered.familiarity.successfulExecutions, 1);
+    assert.ok(Object.isFrozen(remembered.familiarity));
+    assert.ok(!listRecipeAvailability(state).some(entry => entry.recipeId === draw));
+    assert.ok(!startProductionWork(state, draw).ok);
+    assert.match(startProductionWork(state, draw).data.blockers.join(' '), /Recipe not learned/);
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });

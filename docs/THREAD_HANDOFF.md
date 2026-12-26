@@ -94,6 +94,10 @@ At debf17bdec3d3549876b2d00f76f3b7aca1fa424, Check 52016355033, R1 52016355039, 
 
 At 27a14d23faa03a38e6385cd25521f12b07211c44 all five passed: Check 52019690079, R1 52019690089, Spatial 52019690093, Mistmere 52019690065, R2 52019690115. Pending storage and cancellation fixtures validated. R2 prior intermittent workshop discovery failures remain noted. Add study evidence at existing authorized legacy study action, one session per recipe in fixed source; blocked repeat or unavailable study does not award. Existing permanent grants deliberately unchanged for compatibility; this is transitional evidence capture, not replacement study mechanics. No retroactive study counts, learning thresholds or version changes. Next implement read-only familiarity/awareness projection without granting eligibility, then design replacement study action. Successor validation pending.
 
+### Read-only remembered recipe projection
+
+At a0ee0cbdcb4bf4c541d147a0ac8d451abec1d434, Check 52023316115, R1 52023316110 and Spatial 52023316099 passed; R2 52023316161 and Mistmere 52023316084 pending at inspection. Separate listRecipeAwareness (learned, reference or remembered evidence) from listRecipeAvailability (learned or accessible reference only). Positive study or successful execution evidence establishes remembered status; zero counts do not. Projection remains read-only and frozen. No remembered-only execution authorization, UI exposure, thresholds or version changes. Add fixture for reference loss and blocked remembered execution. Next expose remembered recipes in Craft without treating them as available, and revise study mechanics. Successor validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -109,7 +113,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 27a14d23faa03a38e6385cd25521f12b07211c44 | Check 52019690079 | Job 160840901386 | success
+Hosted evidence: a0ee0cbdcb4bf4c541d147a0ac8d451abec1d434 | Check 52023316115 | Job 160852482443 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

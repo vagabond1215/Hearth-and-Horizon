@@ -4,7 +4,7 @@ import { getAccessibleRecipeReferences } from './recipeReferenceAccessEngine.js'
 
 // Read-only recipe-first projection. Knowledge and reference access are independent.
 // Execution requirements and active work orders remain production-engine concerns.
-export function listRecipeAvailability(state) {
+export function listRecipeAwareness(state) {
     if (!state?.player) return Object.freeze([]);
     const references = new Map();
     for (const source of getAccessibleRecipeReferences(state)) {
@@ -16,9 +16,18 @@ export function listRecipeAvailability(state) {
     return Object.freeze(listProductionDefinitions().flatMap(definition => {
         const learned = knowsRecipe(state, definition.id);
         const sources = Object.freeze([...(references.get(definition.id)?.values() ?? [])]);
-        if (!learned && !sources.length) return [];
+        const record = state.player.progression?.recipeFamiliarity?.[definition.id];
+        const familiarity = Object.freeze({ studySessions: record?.studySessions ?? 0,
+            successfulExecutions: record?.successfulExecutions ?? 0 });
+        const remembered = familiarity.studySessions > 0 || familiarity.successfulExecutions > 0;
+        if (!learned && !sources.length && !remembered) return [];
         return [Object.freeze({ recipeId: definition.id, learned,
-            referenceAvailable: sources.length > 0, sources,
-            knowledgeMode: learned ? 'learned' : 'reference' })];
+            referenceAvailable: sources.length > 0, sources, familiarity, remembered,
+            knowledgeMode: learned ? 'learned' : sources.length ? 'reference' : 'remembered' })];
     }));
+}
+
+// Execution eligibility deliberately excludes remembered-only recipes.
+export function listRecipeAvailability(state) {
+    return Object.freeze(listRecipeAwareness(state).filter(entry => entry.learned || entry.referenceAvailable));
 }
