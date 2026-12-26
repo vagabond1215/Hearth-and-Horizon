@@ -405,6 +405,10 @@ test('remembered recipe awareness persists without granting reference-free execu
     assert.equal(remembered.familiarity.successfulExecutions, 1);
     assert.ok(Object.isFrozen(remembered.familiarity));
     assert.ok(!listRecipeAvailability(state).some(entry => entry.recipeId === draw));
+    const html = craft(state, 'Metalworking');
+    assert.match(html, /Remembered · reference required/);
+    assert.match(html, /0 study sessions · 1 successful executions/);
+    assert.doesNotMatch(html, /Start · Draw Copper Wire/);
     assert.ok(!startProductionWork(state, draw).ok);
     assert.match(startProductionWork(state, draw).data.blockers.join(' '), /Recipe not learned/);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);

@@ -664,7 +664,8 @@ function renderProductionServiceCard(entry) {
     return `
         <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}">
             <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.stage)} · ${escapeHtml(entry.status)}</small></div>
-            <p class="muted">${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : 'Existing work order'}${entry.referenceSources?.length ? ' · ' + escapeHtml(entry.referenceSources.map(source => source.name).join(', ')) : ''}</p>
+            <p class="muted">${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : entry.remembered ? 'Remembered · reference required' : 'Existing work order'}${entry.referenceSources?.length ? ' · ' + escapeHtml(entry.referenceSources.map(source => source.name).join(', ')) : ''}</p>
+            <p class="muted">Recipe experience: ${escapeHtml(entry.familiarity?.studySessions ?? 0)} study sessions · ${escapeHtml(entry.familiarity?.successfulExecutions ?? 0)} successful executions</p>
             ${entry.tradeLabel ? `<p class="muted">${escapeHtml(entry.tradeLabel)} · ${escapeHtml(entry.facilityRequirement)}${entry.facilityName ? ` · ${escapeHtml(entry.facilityName)}` : ''}</p>` : ''}
             <p>${escapeHtml(entry.parent)} · ${escapeHtml(formatType(entry.specialty))} · ${escapeHtml(formatType(entry.proficiencyId))} ${entry.proficiency} / ${entry.minProficiency} required</p>
             <p>Workplace: ${escapeHtml(entry.requiredStationTags.join(', ') || 'No station needed')} · Tools: ${escapeHtml(entry.tools.map(tool => tool.tag + (tool.available ? ' ready' : ' missing')).join(', ') || 'No portable tool required')}</p>

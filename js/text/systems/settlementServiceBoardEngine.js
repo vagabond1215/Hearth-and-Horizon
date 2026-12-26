@@ -1,5 +1,5 @@
 import { recipeTrade } from '../data/recipeTrades.js';
-import { listRecipeAvailability } from './recipeAvailabilityEngine.js';
+import { listRecipeAwareness } from './recipeAvailabilityEngine.js';
 import { availableLessons, knowsRecipe } from './recipeKnowledge.js';
 import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
@@ -92,7 +92,7 @@ export function createSettlementServiceBoard(state) {
     });
     const unfinished = new Set((state.work?.records ?? []).filter(record => ['active', 'awaitingStorage'].includes(record.status))
         .map(record => record.data?.processId));
-    const availability = new Map(listRecipeAvailability(state).map(entry => [entry.recipeId, entry]));
+    const availability = new Map(listRecipeAwareness(state).map(entry => [entry.recipeId, entry]));
     const production = listProductionDefinitions()
         .filter(definition => unfinished.has(definition.id) || availability.has(definition.id))
         .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions, availability.get(definition.id)));
@@ -175,6 +175,8 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             { processId: definition.id, containerId: 'inventory' },
             'work',
         );
+    } else if (availability?.knowledgeMode === 'remembered') {
+        status = 'blocked';
     } else if (target && operation.classification === 'pilot') {
         status = 'needsWorkshop';
         action = createVenueAccessAction(state, target, 'settlement:production:facility:' + definition.id + ':' + target.id, 'work');
@@ -194,6 +196,8 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             : definition.kind === 'processing' ? 'Processing'
             : outputs.some(item => item.sinks.includes('craftIngredient') || item.sinks.includes('processInput')) ? 'Component' : 'Finished goods',
         learned: knowsRecipe(state, definition.id),
+        remembered: availability?.remembered ?? false,
+        familiarity: availability?.familiarity ?? Object.freeze({ studySessions: 0, successfulExecutions: 0 }),
         referenceAvailable: availability?.referenceAvailable ?? false,
         referenceSources: availability?.sources ?? Object.freeze([]),
         minProficiency: definition.minProficiency,
