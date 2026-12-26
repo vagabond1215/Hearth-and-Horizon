@@ -149,6 +149,17 @@ classify('Metalworking', 'Armorsmithing', [
     'craft-bronze-cap', 'craft-bronze-harness', 'craft-bronze-subligar', 'craft-bronze-mittens', 'craft-iron-buckler',
 ]);
 
+// Material-specific operations reviewed against canonical inputs and outputs.
+classify('Leatherworking', 'Hide curing', ['process-redstone-sunscale-lining']);
+classify('Leatherworking', 'Leathercraft', ['craft-coppergrass-windfang-grip']);
+classify('Textileworking', 'Cordage', ['craft-coppergrass-fiber-grip']);
+classify('Textileworking', 'Textiles', [
+    'craft-starfen-miregel-wrap',
+    'craft-starfen-waterproof-wrap',
+]);
+classify('Woodworking', 'Toolmaking', ['craft-coppergrass-talon-tool-fitting']);
+classify('Stoneworking', 'Stonework', ['process-slatewater-mineral-plate']);
+
 // These labels organize Craft. Only the recipe and facility authorities set mechanical requirements.
 export function recipeTrade(definition) {
     const { id, proficiencyId, requiredStationTags, kind } = definition;
