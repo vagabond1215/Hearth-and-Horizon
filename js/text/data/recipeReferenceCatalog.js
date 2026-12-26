@@ -13,14 +13,35 @@ const referenceProfiles = Object.freeze({
     craftSupport: Object.freeze(['workshop']),
 });
 
-// Stable POI-scoped collection identity. Future authored shelves, racks, drawers,
-// archives and portable containers may each supply their own collection.
+// Authored consultation locations. These are descriptive storage anchors,
+// not inventory containers or permission to take physical copies.
+// Unlisted venues retain transitional offers until their content is authored.
+const authoredCollections = Object.freeze({
+    'poi-sandoria-n-amarefice': Object.freeze({
+        storageKind: 'shelf', name: 'Woodworking reference shelf',
+        editionIds: Object.freeze(['book-basic-wood']),
+    }),
+    'poi-sandoria-n-cheupirudaux': Object.freeze({
+        storageKind: 'plan-rack', name: 'Woodshop plans and manuals',
+        editionIds: Object.freeze(['book-basic-wood']),
+    }),
+    'poi-bastok-markets-reinberta': Object.freeze({
+        storageKind: 'shelf', name: 'Metalworking manuals and design notes',
+        editionIds: Object.freeze(['book-basic-smithing', 'book-apprentice-smithing',
+            'book-journeyman-smithing', 'book-master-smithing', 'book-fine-metal', 'book-base-metal-alloys']),
+    }),
+});
+
+// Stable POI-scoped collection identity. Authored edition membership overrides
+// the transitional profile; individual patterns retain their existing policy.
 export function getPoiReferenceCollection(poi) {
     if (!poi?.id) return null;
     const subjects = new Set((poi.tags ?? []).flatMap(tag =>
         Object.hasOwn(referenceProfiles, tag) ? referenceProfiles[tag] : []));
-    if (!subjects.size) return null;
-    const books = listRecipeEditions().filter(book => subjects.has(book.station));
+    const authored = Object.hasOwn(authoredCollections, poi.id) ? authoredCollections[poi.id] : null;
+    if (!subjects.size && !authored) return null;
+    const books = listRecipeEditions().filter(book => authored
+        ? authored.editionIds.includes(book.id) : subjects.has(book.station));
     const patterns = listProductionDefinitions().filter(d => !getRecipeEditionForRecipe(d.id)
         && d.requiredStationTags.length && d.requiredStationTags.every(tag => subjects.has(tag)))
         .map(d => Object.freeze({ id: 'pattern-' + d.id, name: d.name,
@@ -28,7 +49,8 @@ export function getPoiReferenceCollection(poi) {
     return Object.freeze({
         id: 'reference-collection:' + poi.id,
         poiId: poi.id,
-        storageKind: 'unspecified',
+        storageKind: authored?.storageKind ?? 'unspecified',
+        name: authored?.name ?? 'On-site references',
         sources: Object.freeze([...books, ...patterns]),
     });
 }

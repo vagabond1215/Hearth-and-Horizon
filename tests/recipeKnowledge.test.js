@@ -303,3 +303,16 @@ test('reference collections are stable POI-scoped offers, not facilities or owne
     leaveLocalityPoi(state);
     assert.deepEqual(availableLessons(state), []);
 });
+
+test('authored reference storage overrides generic edition selection independently of equipment', () => {
+    const support = getPoiReferenceCollection({ id: 'poi-sandoria-n-amarefice', tags: [] });
+    assert.equal(support.storageKind, 'shelf');
+    assert.deepEqual(support.sources.map(source => source.id), ['book-basic-wood']);
+    const shop = getPoiReferenceCollection({ id: 'poi-sandoria-n-cheupirudaux', tags: ['woodworking'] });
+    assert.equal(shop.storageKind, 'plan-rack');
+    assert.notEqual(shop.id, support.id);
+    assert.ok(shop.sources.some(source => source.id === 'book-basic-wood'));
+    const studioCollection = getPoiReferenceCollection({ id: studio, tags: ['goldsmithing'] });
+    assert.equal(studioCollection.sources.filter(source => source.id.startsWith('book-')).length, 6);
+    assert.deepEqual(studioCollection, getPoiReferenceCollection({ id: studio, tags: ['goldsmithing'] }));
+});

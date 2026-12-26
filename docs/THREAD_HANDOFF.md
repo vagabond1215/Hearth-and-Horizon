@@ -34,6 +34,10 @@ At 8185736d03e2adec54038100e8c4657986c7feb1 all five push workflows passed: Chec
 
 At 59b15c3ec7af44460349ee26efde17a6e887f0df all five push workflows passed: Check 51913197642, R1 51913198073, R2 51913197529, Spatial 51913197861, Mistmere 51913197465. Owner clarified that a library is only one storage form: shelves, blueprint racks, drawers, cupboards, chests and portable storage can hold related texts. Implement recipeReferenceCatalog.js with stable POI-scoped collection identity and independent transitional reference profiles reproducing existing offers; storage kind unspecified until actual storage is authored. No physical assets, randomized stock, new grants or knowledge-state changes. Add stable/read-only access tests. Successor validation pending. Next: authored collection overrides and explicit source access policy, then temporary availability.
 
+### Authored reference storage pilot
+
+At f79884f401cff79294367d9e400ab40cc61826ad, Check 51917107915, R1 51917108020, Spatial 51917107930 and Mistmere 51917107686 passed; R2 51917107647 still running at inspection. Add explicit fixed-edition membership and descriptive storage anchors for Ilya Moss, Corven Ash and Selka Aurum. Preserve their existing edition membership and individual pattern policy; other venues retain transitional profiles. No physical inventory, new grants, random stock or permission changes. Successor validation pending. Next: explicit access policy and contextual stock design.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -49,7 +53,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 59b15c3ec7af44460349ee26efde17a6e887f0df | Check 51913197642 | Job 160502999494 | success
+Hosted evidence: f79884f401cff79294367d9e400ab40cc61826ad | Check 51917107915 | Job 160515469251 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
