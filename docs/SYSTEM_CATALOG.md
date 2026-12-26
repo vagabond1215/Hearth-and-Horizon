@@ -136,7 +136,7 @@ player.wallet.coin and inventoryState retain balances and goods. currencyCatalog
 
 **Integrated** · E2, prior E3 trade, assisted copper · [t2dCopperRecycling](../tests/t2dCopperRecycling.test.js)
 
-work records, tasks and inventory preserve input lots, bound tools and outputs. tradeWorkshopCatalog describes operations.
+Work records, tasks and inventory preserve input lots, bound tools and outputs. tradeWorkshopCatalog describes operations. PSE-03 adds [study records](../js/text/systems/recipeKnowledge.js) in player key items and [trade filters](../js/text/data/recipeTrades.js). See [knowledge checks](../tests/recipeKnowledge.test.js).
 
 [domApp](../js/text/ui/domApp.js) → [productionEngine](../js/text/systems/productionEngine.js) with [productionCatalog](../js/text/data/productionCatalog.js). Start or claim via DOM. Facility, workstation and proficiency checks constrain work. activityAdvanceEngine reconciles output.
 
@@ -188,7 +188,7 @@ party retains recruitment and participation. NPC projection derives from seeds a
 
 **Integrated** · E2 · [playerHomeInfrastructureFlow](../tests/playerHomeInfrastructureFlow.test.js)
 
-projects retains contributions and labor. inventoryState holds container unlocks and placed furniture.
+Existing projects retain contributions and labor. inventoryState holds container unlocks and placed furniture. New home plans are held pending physical item and placement support. A return locality grants no accommodation.
 
 [uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [homeInfrastructureEngine](../js/text/systems/homeInfrastructureEngine.js) with [homeInfrastructure](../js/text/data/homeInfrastructure.js). Journal starts a project and contributes carried materials. projectEngine and activityAdvanceEngine reconcile benefits for storage and work.
 
@@ -198,7 +198,7 @@ projects retains contributions and labor. inventoryState holds container unlocks
 
 **Integrated** · E2 · [playerCultivationStewardshipFlow](../tests/playerCultivationStewardshipFlow.test.js)
 
-cultivation holds the home plot. Work and tasks track effort. resourceProvenance constrains harvest.
+The cultivation record preserves established beds. An empty record grants no land. Digging capability is required for preparation. Work and tasks track effort. resourceProvenance constrains harvest.
 
 [uiIntentDispatcher](../js/text/ui/uiIntentDispatcher.js) → [cultivationEngine](../js/text/systems/cultivationEngine.js) with [resourceItems](../js/text/data/resourceItems.js). Prepare, plant, tend and harvest depend on home access, inventory, Coin and fictional days. Produce feeds household commitments.
 

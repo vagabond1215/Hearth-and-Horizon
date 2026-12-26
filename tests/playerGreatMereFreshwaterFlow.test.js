@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -20,7 +21,7 @@ import { getProductionDefinition, validateProductionCatalog } from '../js/text/d
 import { getServiceJourney, validateRouteCatalog } from '../js/text/data/routeCatalog.js';
 import { REGIONAL_CONTENT_PACKS } from '../js/text/data/regionalContentPacks.js';
 import { validateEcologyRegistry } from '../js/text/data/ecologyRegistry.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { validateContentPacks } from '../js/text/systems/contentPackValidator.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
@@ -154,7 +155,7 @@ test('every preparation-required Great Mere raw food has a production path and B
 });
 
 test('Great Mere processing preserves intermediate provenance through a safe fish ration', () => {
-    const state = createNewGameState({ nationId: 'mistmere', name: 'Merewatch Auditor' });
+    const state = createArtisanState({ nationId: 'mistmere', name: 'Merewatch Auditor' });
     state.currentPlaceId = 'merewatch-landing';
     state.location = 'Merewatch Landing';
     gainWorkProficiency(state, 'cooking', 2);
@@ -165,12 +166,12 @@ test('Great Mere processing preserves intermediate provenance through a safe fis
     addItem(state, perch, 1);
     addItem(state, salt, 1);
 
-    let result = startProductionWork(state, 'process-great-mere-clean-perch', { stationTags: ['kitchen'] });
+    let result = startAtWorkshop(state, 'process-great-mere-clean-perch', 'kitchen');
     assert.equal(result.ok, true, result.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-great-mere-perch-fillet'), 2);
 
-    result = startProductionWork(state, 'cook-great-mere-smoked-perch', { stationTags: ['kitchen'] });
+    result = startAtWorkshop(state, 'cook-great-mere-smoked-perch', 'kitchen');
     assert.equal(result.ok, true, result.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-great-mere-smoked-perch-ration'), 2);
@@ -185,7 +186,7 @@ test('Great Mere processing preserves intermediate provenance through a safe fis
 });
 
 test('toxic and ready-to-eat item labels are visible on the player information surface', () => {
-    const state = createNewGameState({ nationId: 'mistmere', name: 'Lake Cook' });
+    const state = createArtisanState({ nationId: 'mistmere', name: 'Lake Cook' });
     const bitterflag = listGreatMereResourceItems().find((entry) => entry.id === 'item-great-mere-bitterflag-rhizome');
     const cress = listGreatMereResourceItems().find((entry) => entry.id === 'item-great-mere-lake-cress');
     addItem(state, bitterflag, 1);

@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,7 +16,7 @@ import {
 import {
     listStarterCasterOffhandProcessDefinitions,
 } from '../js/text/data/starterCasterOffhandProductionCatalog.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import {
     createAccountWithPassword,
     loadActiveCharacter,
@@ -67,7 +68,7 @@ function addCanonicalItem(state, itemId, quantity = 1) {
 }
 
 function completeProduction(state, processId, options = {}) {
-    const started = startProductionWork(state, processId, options);
+    const started = options.stationTags?.length ? startAtWorkshop(state, processId, options.stationTags[0]) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -159,7 +160,7 @@ test('A3 recipes reuse established wood alloy binding and Redstone iron supply c
 });
 
 test('A1 crafted Field Knife binds into both A3 wood-equipment recipes', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     prepareProficiencies(state);
 
     for (const itemId of [
@@ -186,7 +187,7 @@ test('A1 crafted Field Knife binds into both A3 wood-equipment recipes', () => {
 });
 
 test('crafted staff wand buckler and ring exercise real two-handed offhand cadence and stat rules', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     prepareProficiencies(state);
 
     addCanonicalItem(state, 'field-knife');
@@ -238,7 +239,7 @@ test('A3 crafted caster offhand loadout and stored Ash Staff preserve production
     installStorage();
     assert.equal(createAccountWithPassword('A3 Outfitter', 'pwd', { persistentLogin: true }).ok, true);
 
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.player.identity.name = 'Outfitter';
     prepareProficiencies(state);
 

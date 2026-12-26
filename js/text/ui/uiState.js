@@ -46,6 +46,8 @@ export function createUiState(options = {}) {
     return {
         ...createCanvasUiState(options),
         activeView: PRIMARY_UI_VIEWS.includes(options.activeView) ? options.activeView : 'scene',
+        craftTrade: '',
+        craftSpecialty: '',
         tradeScope: 'all',
         tradeShop: null,
         informationQuery: String(options.informationQuery ?? '').trim(),

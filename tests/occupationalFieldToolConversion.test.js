@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -16,7 +17,7 @@ import {
     getRegionalContentPack,
     listRegionalContentPacks,
 } from '../js/text/data/regionalContentPacks.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import {
     createAccountWithPassword,
     loadActiveCharacter,
@@ -71,7 +72,7 @@ function addCanonicalItem(state, itemId, quantity = 1) {
 }
 
 function completeProduction(state, processId, options = {}) {
-    const started = startProductionWork(state, processId, options);
+    const started = options.stationTags?.length ? startAtWorkshop(state, processId, options.stationTags[0]) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const [completed] = reconcileProductionWork(state);
@@ -141,7 +142,7 @@ test('A1 field tools use existing shared stocks with a cutting-gated marsh rod a
 });
 
 test('crafted Field Knife keeps canonical equipment behavior and unlocks real cutting-gated downstream work', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     gainWorkProficiency(state, 'metalworking', 4);
     gainWorkProficiency(state, 'crafting', 2);
 
@@ -180,7 +181,7 @@ test('crafted Field Knife can bind into Marsh Fishing Rod production and both cr
     const account = createAccountWithPassword('A1 Toolwright', 'pwd', { persistentLogin: true });
     assert.equal(account.ok, true);
 
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.player.identity.name = 'Toolwright';
     gainWorkProficiency(state, 'metalworking', 4);
     gainWorkProficiency(state, 'crafting', 2);

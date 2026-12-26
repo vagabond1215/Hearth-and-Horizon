@@ -1,3 +1,4 @@
+import { withLegacyStorage } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -17,7 +18,7 @@ import { validateGameState } from '../js/text/systems/validation.js';
 
 
 test('player starts with structured inventory containers', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
 
     assert.ok(inventoryState.containers.inventory);
@@ -29,7 +30,7 @@ test('player starts with structured inventory containers', () => {
 });
 
 test('home storage accessibility follows context', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
 
     assert.equal(isContainerAccessible(inventoryState, 'storage'), false);
@@ -41,14 +42,14 @@ test('home storage accessibility follows context', () => {
 });
 
 test('furniture controls storage capacity', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const capacity = getContainerCapacity(state.player.inventoryState, 'storage');
 
     assert.equal(capacity, 3);
 });
 
 test('portable containers and wardrobes follow unlock and item-kind rules', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
 
     assert.equal(isContainerAccessible(inventoryState, 'fieldSatchel'), false);
@@ -58,7 +59,7 @@ test('portable containers and wardrobes follow unlock and item-kind rules', () =
 });
 
 test('addItemToContainer respects access and capacity rules', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
 
     assert.equal(addItemToContainer(inventoryState, 'homeSafe', { id: 'potion', name: 'Potion', kind: 'consumable' }).ok, false);
@@ -68,7 +69,7 @@ test('addItemToContainer respects access and capacity rules', () => {
 });
 
 test('transferItemBetweenContainers enforces home storage access', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
     addItemToContainer(inventoryState, 'inventory', { id: 'potion', name: 'Potion', kind: 'consumable' });
 
@@ -82,7 +83,7 @@ test('transferItemBetweenContainers enforces home storage access', () => {
 });
 
 test('transferItemBetweenContainers supports equipment transfer to wardrobe anywhere', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
     addItemToContainer(inventoryState, 'inventory', { id: 'bronze-sword', name: 'Bronze Sword', kind: 'equipment' });
 
@@ -92,7 +93,7 @@ test('transferItemBetweenContainers supports equipment transfer to wardrobe anyw
 });
 
 test('transferItemBetweenContainers rejects consumable transfer to wardrobe', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
     addItemToContainer(inventoryState, 'inventory', { id: 'potion', name: 'Potion', kind: 'consumable' });
 
@@ -102,7 +103,7 @@ test('transferItemBetweenContainers rejects consumable transfer to wardrobe', ()
 });
 
 test('router exposes container transfer command', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const inventoryState = state.player.inventoryState;
     addItemToContainer(inventoryState, 'inventory', { id: 'bronze-sword', name: 'Bronze Sword', kind: 'equipment' });
     const router = createCommandRouter(state, {
@@ -116,7 +117,7 @@ test('router exposes container transfer command', () => {
 });
 
 test('router home command exposes canonical storage wording', () => {
-    const state = createInitialState();
+    const state = withLegacyStorage(createInitialState());
     const router = createCommandRouter(state, {
         saveGame: () => true,
         clearSave: () => {},

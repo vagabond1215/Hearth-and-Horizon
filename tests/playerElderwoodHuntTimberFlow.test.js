@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import {
     REGIONAL_CONTENT_PACKS,
 } from '../js/text/data/regionalContentPacks.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { createCommandRouter } from '../js/text/commandRouter.js';
 import { startTravel } from '../js/text/systems/travelEngine.js';
 import { startGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
@@ -67,7 +68,7 @@ function completeWork(state, processId, stationTag) {
         assert.equal(exploreTowardFixture(state, { targetPoiId: poiId }).ok, true);
         assert.equal(enterLocalityPoi(state, poiId).ok, true);
     }
-    const started = startProductionWork(state, processId, { stationTags: [stationTag] });
+    const started = startAtWorkshop(state, processId, stationTag);
     assert.equal(started.ok, true, started.display?.text ?? started.code);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -113,7 +114,7 @@ test('Elderwood Hunt-Timber is one Pack-v2-owned hunt, forestry, production, civ
 });
 
 test('Barkboar recovery and forest gathering become provenance-bearing field gear and road repair stock with exactly-once civic delivery', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     assert.equal(state.currentPlaceId, 'thornwall-southgate');
 
     gainWorkProficiency(state, 'crafting', 4, { sourceId: 'elderwood-prior-fieldcraft' });
@@ -171,7 +172,7 @@ test('Barkboar recovery and forest gathering become provenance-bearing field gea
 });
 
 test('Oren road works availability is derived from fictional time rather than a social clock', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     const morning = getNpcScheduleStatus(state, 'npc-thornwall-oren-vale');
     assert.equal(morning.available, true);
     assert.equal(morning.windowSummary, '07:00–15:00');
@@ -184,7 +185,7 @@ test('Oren road works availability is derived from fictional time rather than a 
 });
 
 test('Barkboar Brace is character-owned and executable through the existing ability engine', () => {
-    const state = createNewGameState({ nationId: 'thornwall', mainJobId: 'vanguard' });
+    const state = createArtisanState({ nationId: 'thornwall', mainJobId: 'vanguard' });
     grantCapability(state.player, 'technique-barkboar-brace', { source: 'instruction', worldSeconds: state.worldTime.totalSeconds });
     setLearnedSkill(state.player, 'axe', 2);
     state.player.equipment.mainHand = getEquipmentCatalogEntry('bronze-axe');
@@ -201,7 +202,7 @@ test('Barkboar Brace is character-owned and executable through the existing abil
 });
 
 test('Forester commission projects missing materials and uses actual tannery entry and beginner practice', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     const id = 'commitment-thornwall-forester-gloves';
     const tannery = 'poi-sandoria-s-faulpie';
     assert.equal(acceptCommitment(state, id).ok, true);
@@ -224,8 +225,8 @@ test('Forester commission projects missing materials and uses actual tannery ent
     assert.equal(enterLocalityPoi(state, tannery).ok, true);
     for (const processId of ['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves']) {
         lead = createCommitmentOpportunity(state, id);
-        assert.equal(lead.action?.intent, 'production.start', JSON.stringify(lead));
-        assert.equal(lead.action.payload.processId, processId);
+        assert.equal(lead.action?.intent, 'ui.view.open', JSON.stringify(lead));
+        assert.equal(lead.action.payload.view, 'craft');
         assert.equal(startProductionWork(state, processId).ok, true);
         assert.equal(createCommitmentOpportunity(state, id).action?.intent, 'activity.advanceToCompletion');
         assert.equal(advanceActiveActivityToCompletion(state).ok, true);
@@ -238,7 +239,7 @@ test('Forester commission projects missing materials and uses actual tannery ent
 });
 
 test('Forester Duskcap lead exposes the authored schedule and advances only through ordinary bounded waits', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     const id = 'commitment-thornwall-forester-gloves';
     const sourceId = 'source-west-elderwood-duskcap-ring';
     assert.equal(acceptCommitment(state, id).ok, true);

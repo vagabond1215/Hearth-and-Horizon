@@ -1,3 +1,4 @@
+import { knowsRecipe } from './recipeKnowledge.js';
 import { getProductionDefinition, getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { resolveRequiredToolBindings } from './equipmentToolEngine.js';
@@ -29,7 +30,7 @@ import {
 export const PRODUCTION_ENGINE_VERSION = 4;
 
 export function listAvailableProduction(state, options = {}) {
-    return listProductionDefinitions().map((definition) => {
+    return listProductionDefinitions().filter(definition => knowsRecipe(state, definition.id)).map((definition) => {
         const check = checkProductionRequirements(state, definition, options);
         return Object.freeze({
             id: definition.id,
@@ -80,7 +81,7 @@ export function startProductionWork(state, processId, options = {}) {
     if (!taskResult.ok) return taskResult;
 
     const workId = taskResult.data.work.id;
-    const removed = applyInventoryRemovalPlan(inventoryState, check.inputPlan.removals, options.inventoryContext ?? {});
+    const removed = applyInventoryRemovalPlan(inventoryState, check.inputPlan.removals);
     if (!removed.ok) {
         cancelWorkTask(state, workId);
         return failure('production.inputs-unavailable', { processId: definition.id, reason: removed.reason }, removed.reason);
@@ -103,7 +104,7 @@ export function startProductionWork(state, processId, options = {}) {
         code: 'production.started',
         outcome: 'started',
         data: { work: findWorkRecord(state, workId), task: taskResult.data.task, process: definition, eventId: event.id },
-        display: { text: `Started ${definition.name}; ${durationSeconds}s required.` },
+        display: { text: `Started ${definition.name}. Used ${definition.inputs.map(input => `${input.quantity} ${getProductionInputItem(input.itemId).name}`).join(', ')}. Work takes ${durationSeconds}s.` },
     });
 }
 
@@ -131,17 +132,18 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
     const definition = typeof definitionOrId === 'string' ? getProductionDefinition(definitionOrId) : definitionOrId;
     if (!definition) return { ok: false, code: 'production.not-found', blockers: ['Unknown production process.'] };
     const blockers = [];
+    if (!knowsRecipe(state, definition.id)) blockers.push('Study this recipe at a suitable workplace in Craft first.');
     if (state.activeBattle?.phase === 'active') blockers.push('Production cannot start during combat.');
     if (state.travel?.active) blockers.push('Production cannot start during active travel.');
     const blockingTask = getBlockingHandsOnTask(state);
     if (blockingTask) blockers.push(`${blockingTask.label} is already in progress.`);
 
     const tradeOperation = getProductionTradeOperation(definition.id);
-    const station = hasWorkstationTags(state, definition.requiredStationTags, tradeOperation.classification === 'pilot' ? [] : options.stationTags);
+    const station = hasWorkstationTags(state, definition.requiredStationTags);
     const facility = checkFacilityRequirement(state, tradeOperation);
     if (tradeOperation.classification === 'pilot') blockers.push(...facility.blockers);
     else if (!station.ok) blockers.push(`Requires workstation: ${station.missing.join(', ')}.`);
-    const toolResolution = resolveRequiredToolBindings(state.player, definition.requiredToolTags, tradeOperation.classification === 'pilot' ? [] : options.toolTags);
+    const toolResolution = resolveRequiredToolBindings(state.player, definition.requiredToolTags);
     if (toolResolution.missing.length) blockers.push(`Requires tool capability: ${toolResolution.missing.join(', ')}.`);
 
     const proficiency = getWorkProficiency(state.player, definition.proficiencyId, { readOnly: true });
@@ -149,7 +151,7 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
 
     const inventoryState = state.player?.inventoryState;
     const containerId = String(options.containerId ?? 'inventory');
-    const inputPlan = inventoryState ? planContainerInputs(inventoryState, containerId, definition.inputs, options.inventoryContext ?? {}) : null;
+    const inputPlan = inventoryState ? planContainerInputs(inventoryState, containerId, definition.inputs) : null;
     if (!inputPlan) blockers.push('No inventory state is available.');
     else if (inputPlan.reason) blockers.push(inputPlan.reason);
     else for (const missing of inputPlan.missing) {
@@ -192,7 +194,7 @@ function materializePendingOutputs(state, record, options = {}) {
     const outputs = (record.data.pendingOutputs ?? []).map((item) => ({ ...item }));
     if (!outputs.length) return failure('production.outputs-missing', { workId: record.id }, `${record.label} has no output definitions.`);
 
-    const preflight = preflightOutputStorage(inventoryState, containerId, outputs, options.inventoryContext ?? {});
+    const preflight = preflightOutputStorage(inventoryState, containerId, outputs);
     if (!preflight.ok) {
         markWorkAwaitingStorage(state, record.id, { storageFailure: preflight.reason, pendingOutputs: outputs });
         const event = emitSemanticEvent(state, 'production.output-pending', {
@@ -213,7 +215,7 @@ function materializePendingOutputs(state, record, options = {}) {
 
     const added = [];
     for (const item of outputs) {
-        const addResult = addItemToContainer(inventoryState, containerId, item, options.inventoryContext ?? {});
+        const addResult = addItemToContainer(inventoryState, containerId, item);
         if (!addResult.ok) throw new Error(`Production storage preflight diverged: ${addResult.reason}`);
         added.push({ itemId: item.id, quantity: item.quantity });
     }
@@ -239,7 +241,7 @@ function materializePendingOutputs(state, record, options = {}) {
         code: 'production.completed',
         outcome: 'completed',
         data: { work: completedWork, outputs: added, eventId: event.id },
-        display: { text: `Completed ${record.label}.` },
+        display: { text: `Completed ${record.label}. Collected ${added.map(item => `${item.quantity} ${getProductionOutputItem(item.itemId).name}`).join(', ')}.` },
     });
 }
 

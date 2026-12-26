@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -17,7 +18,7 @@ import {
     getCanonicalResourceItem,
     listCanonicalResourceItems,
 } from '../js/text/data/resourceItemRegistry.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { startProductionWork } from '../js/text/systems/productionEngine.js';
@@ -104,18 +105,18 @@ test('combined production catalog consumes at least three quarters of current ca
 });
 
 test('Crownfields flour is an intermediate that chains into bread with inherited provenance', () => {
-    const state = createNewGameState({ nationId: 'thornwall', name: 'Ingredient Chain Auditor' });
+    const state = createArtisanState({ nationId: 'thornwall', name: 'Ingredient Chain Auditor' });
     state.currentPlaceId = 'crownfields-grange';
     state.location = 'Crownfields Grange';
     addCanonicalRaw(state, 'item-crownfields-crown-rye', 2);
     addCanonicalRaw(state, 'item-redstone-rock-salt', 1);
 
-    const flour = startProductionWork(state, 'process-crownfields-rye-flour', { stationTags: ['workshop'] });
+    const flour = startAtWorkshop(state, 'process-crownfields-rye-flour', 'workshop');
     assert.equal(flour.ok, true, flour.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-crownfields-rye-flour'), 2);
 
-    const loaf = startProductionWork(state, 'cook-crownfields-rye-loaf', { stationTags: ['kitchen'] });
+    const loaf = startAtWorkshop(state, 'cook-crownfields-rye-loaf', 'kitchen');
     assert.equal(loaf.ok, true, loaf.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-crownfields-rye-flour'), 0);
@@ -131,7 +132,7 @@ test('Crownfields flour is an intermediate that chains into bread with inherited
 });
 
 test('two regional luxury raws become intermediates before a cross-regional finished perfume', () => {
-    const state = createNewGameState({ nationId: 'thornwall', name: 'Luxury Chain Auditor' });
+    const state = createArtisanState({ nationId: 'thornwall', name: 'Luxury Chain Auditor' });
     state.currentPlaceId = 'thornwall-crownward';
     state.location = 'Thornwall Crownward';
     gainWorkProficiency(state, 'crafting', 2);
@@ -139,17 +140,17 @@ test('two regional luxury raws become intermediates before a cross-regional fini
     addCanonicalRaw(state, 'item-elderwood-ghost-orchid', 1);
     addCanonicalRaw(state, 'item-starfen-moonlotus-blossom', 1);
 
-    let result = startProductionWork(state, 'process-elderwood-orchid-absolute', { stationTags: ['workshop'] });
+    let result = startAtWorkshop(state, 'process-elderwood-orchid-absolute', 'workshop');
     assert.equal(result.ok, true, result.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-elderwood-orchid-absolute'), 1);
 
-    result = startProductionWork(state, 'process-starfen-moonlotus-essence', { stationTags: ['kitchen'] });
+    result = startAtWorkshop(state, 'process-starfen-moonlotus-essence', 'kitchen');
     assert.equal(result.ok, true, result.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-starfen-moonlotus-essence'), 1);
 
-    result = startProductionWork(state, 'craft-starfen-moonlotus-orchid-perfume', { stationTags: ['workshop'] });
+    result = startAtWorkshop(state, 'craft-starfen-moonlotus-orchid-perfume', 'workshop');
     assert.equal(result.ok, true, result.display?.text);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     assert.equal(quantity(state, 'item-elderwood-orchid-absolute'), 0);

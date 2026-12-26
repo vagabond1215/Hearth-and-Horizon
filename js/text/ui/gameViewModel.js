@@ -85,9 +85,7 @@ export function createGameViewModel(state, uiState = {}) {
     const transportDesk = navigationMode === 'locality' || nearby.some(point => point.actions.includes('travel'))
         ? createTransportServiceBoard(state)
         : Object.freeze({ version: 1, placeId: state.currentPlaceId, placeName: place?.name ?? state.location ?? '', entries: Object.freeze([]) });
-    const settlementServices = navigationMode === 'locality'
-        ? createSettlementServiceBoard(state)
-        : createSettlementServiceBoard(null);
+    const settlementServices = createSettlementServiceBoard(state);
     const contextualActions = Object.freeze(createContextualActions(state, nearby, opportunities, transportDesk, settlementServices));
     const coordinateLabel = navigationMode === 'locality' ? 'Local streets' : describeCoordinate(state.position);
 
@@ -238,8 +236,8 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             }
             actions.push(...desk.entries.map(transportBoardAction));
         }
-        for (const entry of (services ?? createSettlementServiceBoard(state)).production) {
-            if (entry.action?.intent.startsWith('production.')) actions.push({ ...entry.action, label: entry.action.intent === 'production.claimOutputs' ? `Claim · ${entry.name}` : entry.action.label, kind: 'work' });
+        if (present && services?.workshops.some(workshop => workshop.poiId === present.id && workshop.current)) {
+            actions.push(directAction('context:craft', 'Open Craft', 'ui.view.open', { view: 'craft', section: 'workshop' }, 'work'));
         }
     } else {
         actions.push(...recruitActions, ...fieldActions(state));
@@ -268,7 +266,9 @@ export function createContextualActions(state, nearby = null, opportunities = nu
     // venue access and resource work already have more specific controls above.
     for (const entry of board.entries) {
         const action = entry.action;
-        if (!action || entry.status === 'complete') continue;
+        if (!action || entry.status === 'complete' || action.intent.startsWith('production.') ||
+            action.intent.startsWith('home.') || action.intent.startsWith('cultivation.') ||
+            action.payload?.view === 'craft' || entry.category === 'ambition') continue;
         const recommended = entry.id === board.recommendedOpportunityId;
         const match = actions.find(candidate => actionKey(candidate) === actionKey(action));
         if (match) {

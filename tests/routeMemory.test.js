@@ -143,6 +143,7 @@ test('actual account save and reopen retains route profile and prevents a second
 test('discovered workshop remains listed after leaving the anchor, without remote production access', () => {
     const state = createNewGameState({ nationId: 'thornwall' });
     const tannery = getPoisForPlace(state.currentPlaceId).find(p => p.id === 'poi-sandoria-s-faulpie');
+    state.player.keyItems.push('book-basic-leather');
     const recipe = 'craft-elderwood-hide-binding';
     const board = () => createSettlementServiceBoard(state);
     assert.equal(board().workshops.some(row => row.poiId === tannery.id), false);

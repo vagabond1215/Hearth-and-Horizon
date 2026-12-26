@@ -1,3 +1,4 @@
+import { studyRecipeSource } from '../systems/recipeKnowledge.js';
 import { getPlace } from '../data/places.js';
 import { getRetainedLocalityCheckpointLines } from '../systems/activityCheckpointCatalog.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
@@ -79,6 +80,7 @@ const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'travel.start',
     'transport.start',
     'gathering.start',
+    'recipe.study',
     'production.start',
     'production.claimOutputs',
     'shop.buy',
@@ -161,6 +163,10 @@ export function createDomApp({ host }) {
         }
         if (intent === 'ui.view.open') {
             const view = setActiveView(uiState, payload.view);
+            if (view === 'craft' && payload.section === 'workshop') {
+                uiState.viewSections.craft = 'workshop';
+                uiState.craftTrade = uiState.craftSpecialty = '';
+            }
             result = { ok: true, view };
         } else if (intent === 'ui.section.open') {
             const view = uiState.activeView;
@@ -261,6 +267,10 @@ export function createDomApp({ host }) {
             recordGameplayFeedback(result);
         } else if (intent === 'gathering.start') {
             result = startGatheringWork(state, payload.sourceId, { quantity: payload.quantity ?? 1 });
+            recordGameplayFeedback(result);
+        } else if (intent === 'recipe.study') {
+            result = studyRecipeSource(state, payload.sourceId);
+            if (result.ok) uiState.craftTrade = uiState.craftSpecialty = '';
             recordGameplayFeedback(result);
         } else if (intent === 'production.start') {
             result = startProductionWork(state, payload.processId, { containerId: payload.containerId ?? 'inventory' });
@@ -407,6 +417,14 @@ export function createDomApp({ host }) {
         if (button.dataset.actionGroup) {
             const categoryId = button.dataset.actionGroup;
             dispatch(uiState.actionCategory === categoryId ? 'ui.actions.closeCategory' : 'ui.actions.openCategory', { categoryId });
+            return;
+        }
+        if (button.hasAttribute('data-craft-trade') || button.hasAttribute('data-craft-specialty')) {
+            const key = button.hasAttribute('data-craft-trade') ? 'craftTrade' : 'craftSpecialty';
+            uiState[key] = button.dataset[key];
+            if (key === 'craftTrade') uiState.craftSpecialty = '';
+            render();
+            Array.from(host.querySelectorAll('button')).find(el => el.dataset[key] === uiState[key])?.focus();
             return;
         }
         if (button.dataset.tradeScope) {

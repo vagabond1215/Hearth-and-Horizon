@@ -1,3 +1,4 @@
+import { establishedBed } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -81,6 +82,7 @@ test('0.8.700 turns one physical Sweetroot into a deterministic multi-day home c
     assert.equal(createAccountWithPassword('Cultivation Audit', 'pwd', { persistentLogin: true }).ok, true);
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Cultivation Auditor' });
+    establishedBed(state);
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
     assert.deepEqual(validateGameState(state), []);

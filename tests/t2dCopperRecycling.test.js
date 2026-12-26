@@ -1,7 +1,8 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
@@ -41,7 +42,7 @@ test('T2d copper operations use independent facility capabilities and existing p
     assert.deepEqual(getProductionTradeOperation(salvage).capabilityIds,['metal-recovery']);
     assert.equal(facilityMatchesOperation({...getPoiFacility(studio),capabilityIds:['metal-heating-shaping','crucible-melting']},getProductionTradeOperation(salvage)),false);
     assert.equal(getProductionTradeOperation('process-material-silver-wire').classification,'unclassified');
-    const state=createNewGameState({nationId:'brasshaven'});
+    const state=createArtisanState({nationId:'brasshaven'});
     add(state,ore,2);
     refused(state,smelt,/No accessible classified facility/,{stationTags:['forge']});
     sight(state,studio);
@@ -54,7 +55,7 @@ test('T2d two separately smelted and salvaged lots remelt into one ingot with ne
     const values=new Map();
     globalThis.localStorage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
     assert.equal(createAccountWithPassword('T2d Auditor','pwd',{persistentLogin:true}).ok,true);
-    let state=createNewGameState({nationId:'brasshaven',name:'Copper Auditor'});
+    let state=createArtisanState({nationId:'brasshaven',name:'Copper Auditor'});
     for(let i=0;i<2;i++)add(state,ore,2,[{type:'gathering',sourceId:'source-south-redstone-copper-seam',placeId:'south-redstone-reach',action:'mine',data:{worldTimeSeconds:i,units:2}}]);
     add(state,fiber,2);sight(state,studio);assert.equal(enterLocalityPoi(state,studio).ok,true);
     work(state,smelt);work(state,smelt);

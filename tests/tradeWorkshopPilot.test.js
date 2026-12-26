@@ -1,3 +1,4 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import { getPlace } from '../js/text/data/places.js';
 import { getProductionDefinition, getProductionInputItem, listProductionDefinitions } from '../js/text/data/productionCatalog.js';
 import { listHomeInfrastructureDefinitions } from '../js/text/data/homeInfrastructure.js';
 import { getProductionTradeOperation, getProjectTradeOperation, getPoiFacility, validateTradeWorkshopCatalog } from '../js/text/data/tradeWorkshopCatalog.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import { enterLocalityPoi, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
@@ -61,7 +62,7 @@ test('T1 classifications reference existing recipe, facility and project authori
 });
 
 test('T1 grade is independent of specialty; actual entry required and generic station overrides cannot satisfy pilot', () => {
-    const state = createNewGameState({ nationId: 'brasshaven' });
+    const state = createArtisanState({ nationId: 'brasshaven' });
     const silver = 'process-material-silver-ingot';
     const setting = 'craft-material-silver-setting-kit';
     const studio = 'poi-bastok-markets-reinberta';
@@ -96,7 +97,7 @@ test('T1 grade is independent of specialty; actual entry required and generic st
 });
 
 test('T1 home installation supports grade-two timber work, rejects grade-three work, and is unavailable away from home', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     const plank = 'craft-material-oak-plank';
     const board = 'craft-material-maple-fine-board';
     seed(state, plank);

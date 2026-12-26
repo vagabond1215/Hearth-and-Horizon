@@ -1,7 +1,8 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
 import { getProductionTradeOperation, getPoiFacility, getFurnitureFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
@@ -49,7 +50,7 @@ test('T2c facilities keep sealing, heating, repair and gear fitting distinct, pr
     assert.equal(facilityMatchesOperation(getPoiFacility(tannery),getProductionTradeOperation(mantle)),true);
     assert.equal(facilityMatchesOperation(oldbough,getProductionTradeOperation(mantle)),false);
     for(const id of [board,pitch,bundle,bracer,mantle]) assert.deepEqual(getProductionDefinition(id).requiredToolTags,[]);
-    const state=createNewGameState({nationId:'thornwall'});
+    const state=createArtisanState({nationId:'thornwall'});
     add(state,'item-elderwood-amber-resin',2);
     const before=JSON.stringify(state);
     const refused=startProductionWork(state,pitch,{stationTags:['woodshop']});
@@ -65,7 +66,7 @@ test('T2c actual tannery and woodshop crossings transform raw lots into composit
     const values=new Map();
     globalThis.localStorage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
     assert.equal(createAccountWithPassword('T2c Auditor','pwd',{persistentLogin:true}).ok,true);
-    let state=createNewGameState({nationId:'thornwall',name:'Composite Auditor'});
+    let state=createArtisanState({nationId:'thornwall',name:'Composite Auditor'});
     const rawId='item-elderwood-amber-resin';
     for(let i=0;i<6;i++) add(state,rawId,1,[{type:'gathering',sourceId:'source-west-elderwood-amber-resin-grove',placeId:'west-elderwood',action:'forage',data:{worldTimeSeconds:i,units:1}}]);
     add(state,'item-elderwood-hardwood',3);add(state,'item-elderwood-barkboar-hide',3);add(state,'item-elderwood-duskcap',2);

@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop, returnToPlace } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,7 +19,7 @@ import { getProductionDefinition, validateProductionCatalog } from '../js/text/d
 import { getProductionItem } from '../js/text/data/productionItems.js';
 import { getCanonicalResourceItem, listCanonicalResourceItems, validateResourceItemRegistry } from '../js/text/data/resourceItemRegistry.js';
 import { createSeedEnemies } from '../js/text/data/seedEntities.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { validateContentPacks } from '../js/text/systems/contentPackValidator.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { startGatheringWork, reconcileGatheringWork } from '../js/text/systems/gatheringWorkEngine.js';
@@ -115,7 +116,7 @@ test('each anchor region has new environmental resources connected to production
 });
 
 test('new regional source participates in timed gathering and preserves source provenance', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.currentPlaceId = 'west-elderwood';
     add(state, getEquipmentCatalogEntry('field-knife'));
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
@@ -132,7 +133,7 @@ test('new regional source participates in timed gathering and preserves source p
 });
 
 test('regional hunting body recovery restores production sinks and can feed canonical crafting', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     assert.equal(startTravel(state, 'west-elderwood').ok, true);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     const barkboar = createSeedEnemies().find((enemy) => enemy.id === 'enemy-elderwood-barkboar');
@@ -166,7 +167,7 @@ test('regional hunting body recovery restores production sinks and can feed cano
 });
 
 test('higher-tier Redstone iron source and process use persistent proficiency rather than discipline identity', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.currentPlaceId = 'south-redstone-reach';
     add(state, getEquipmentCatalogEntry('prospector-pick'));
     assert.match(equipItem(state, 'Prospector Pick'), /Equipped Prospector Pick/);
@@ -177,12 +178,12 @@ test('higher-tier Redstone iron source and process use persistent proficiency ra
     assert.equal(gather.ok, true);
     advanceWorldTime(state, gather.data.task.durationSeconds);
     reconcileGatheringWork(state);
-    const process = startProductionWork(state, 'process-redstone-iron-bloom', { stationTags: ['forge'] });
+    const process = startAtWorkshop(state, 'process-redstone-iron-bloom', 'forge');
     assert.equal(process.ok, true);
 });
 
 test('Amberwing detached surplus comb uses a single renewable hive pool, timed gathering and explicit provenance', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     const sourceId = 'source-west-elderwood-amberwing-surplus-comb';
     const source = getCanonicalGatheringSource(sourceId);
     assert.equal(source.type, 'hive');
@@ -218,14 +219,14 @@ test('Amberwing detached surplus comb uses a single renewable hive pool, timed g
 });
 
 test('hive comb separation consumes one input and yields honey and wax exactly once with inherited provenance', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.currentPlaceId = 'west-elderwood';
     const sourceId = 'source-west-elderwood-amberwing-surplus-comb';
     const gathering = startGatheringWork(state,sourceId);
     assert.equal(gathering.ok,true);
     advanceWorldTime(state,gathering.data.task.durationSeconds);
     assert.equal(reconcileGatheringWork(state)[0].ok,true);
-    const work = startProductionWork(state,'process-elderwood-amberwing-comb',{stationTags:['workshop']});
+    const work = startAtWorkshop(state, 'process-elderwood-amberwing-comb', 'workshop');
     assert.equal(work.ok,true,JSON.stringify(work.data));
     assert.ok(!state.player.inventory.some(item=>item.id==='item-elderwood-amberwing-comb'));
     advanceWorldTime(state,work.data.task.durationSeconds);
@@ -241,7 +242,7 @@ test('hive comb separation consumes one input and yields honey and wax exactly o
 });
 
 test('Stonewisp is passive noncombat ecology and leaves finite ordinary elemental residue', () => {
-    const state=createNewGameState({startingPlaceId:'south-redstone-reach'});
+    const state=createArtisanState({startingPlaceId:'south-redstone-reach'});
     const species=getCanonicalSpecies('species-redstone-stonewisp');
     const pop=getCanonicalPopulation('population-redstone-stonewisp');
     assert.equal(species.behavior.aggression,'passive');
@@ -252,7 +253,7 @@ test('Stonewisp is passive noncombat ecology and leaves finite ordinary elementa
     const id='source-south-redstone-stonewisp-residue';
     const source=getCanonicalGatheringSource(id);
     assert.equal(source.type,'elementalResidue');
-    assert.equal(startGatheringWork(createNewGameState({startingPlaceId:'west-elderwood'}),id).ok,false);
+    assert.equal(startGatheringWork(createArtisanState({startingPlaceId:'west-elderwood'}),id).ok,false);
     const work=startGatheringWork(state,id,{quantity:2});
     assert.equal(work.ok,true);
     advanceWorldTime(state,work.data.task.durationSeconds);
@@ -271,7 +272,7 @@ test('Stonewisp is passive noncombat ecology and leaves finite ordinary elementa
     advanceWorldTime(state,1);
     assert.equal(getGatheringSourceAvailability(state,id).availableUnits,1);
     gainWorkProficiency(state,'crafting',4);
-    const powder=startProductionWork(state,'process-redstone-stonewisp-powder',{stationTags:['workshop']});
+    const powder=startAtWorkshop(state, 'process-redstone-stonewisp-powder', 'workshop');
     assert.equal(powder.ok,true,JSON.stringify(powder.data));
     advanceWorldTime(state,powder.data.task.durationSeconds);
     assert.equal(reconcileProductionWork(state)[0].ok,true);
@@ -286,7 +287,7 @@ test('Stonewisp is passive noncombat ecology and leaves finite ordinary elementa
 });
 
 test('Mereplate body recovery supplies safe cooked portions and shell laminate for an existing creel',()=>{
-    const state=createNewGameState({startingPlaceId:'great-mere-westshore',nationId:'mistmere'});
+    const state=createArtisanState({startingPlaceId:'great-mere-westshore',nationId:'mistmere'});
     add(state,getEquipmentCatalogEntry('field-knife'));
     assert.match(equipItem(state,'Field Knife'),/Equipped Field Knife/);
     const enemy=createSeedEnemies().find(entry=>entry.id==='enemy-great-mere-crayback');
@@ -320,7 +321,7 @@ test('Mereplate body recovery supplies safe cooked portions and shell laminate f
     gainWorkProficiency(state,'cooking',2);
     gainWorkProficiency(state,'crafting',3);
     const run=(id,station)=>{
-        const work=startProductionWork(state,id,{stationTags:[station]});
+        const work=startAtWorkshop(state, id, station);
         assert.equal(work.ok,true,JSON.stringify(work.data));
         advanceWorldTime(state,work.data.task.durationSeconds);
         assert.equal(reconcileProductionWork(state)[0].ok,true);
@@ -343,7 +344,7 @@ test('Mereplate body recovery supplies safe cooked portions and shell laminate f
 });
 
 test('Reedstalker separate body actions feed leather and cover production with ordinary alternative',()=>{
-    const state=createNewGameState({startingPlaceId:'headwater-upper-vale'});
+    const state=createArtisanState({startingPlaceId:'headwater-upper-vale'});
     add(state,getEquipmentCatalogEntry('field-knife'));
     assert.match(equipItem(state,'Field Knife'),/Equipped Field Knife/);
     const enemy=createSeedEnemies().find(entry=>entry.id==='enemy-headwater-reedstalker');
@@ -368,7 +369,7 @@ test('Reedstalker separate body actions feed leather and cover production with o
     add(state,getCanonicalResourceItem('item-headwater-alder-bark'));
     gainWorkProficiency(state,'crafting',3);
     for(const [id,station] of [['process-headwater-reedstalker-leather','tannery'],['craft-headwater-riverproof-tool-cover','workshop']]){
-        const work=startProductionWork(state,id,{stationTags:[station]});
+        const work=startAtWorkshop(state, id, station);
         assert.equal(work.ok,true,JSON.stringify(work.data));
         advanceWorldTime(state,work.data.task.durationSeconds);
         assert.equal(reconcileProductionWork(state)[0].ok,true);
@@ -384,7 +385,7 @@ test('Reedstalker separate body actions feed leather and cover production with o
 });
 
 test('Cairnveil traces are a finite noncombat route to the same research output',()=>{
- const state=createNewGameState({startingPlaceId:'waymeet-south-marches'});
+ const state=createArtisanState({startingPlaceId:'waymeet-south-marches'});
  const sourceId='source-waymeet-cairnveil-trace';
  const source=getCanonicalGatheringSource(sourceId);
  assert.equal(source.type,'spectralResidue');assert.equal(source.capacity,2);
@@ -433,7 +434,7 @@ test('final advanced material chains retain distinct canonical sources and nonca
 
 test('ordinary crayfish and crab trapping consumes local wildlife without starting combat',()=>{
  for(const [place,id,pop,cap] of [['great-mere-westshore','source-great-mere-blueclaw-trap-bed','population-great-mere-blueclaw-crayfish',9],['starfen-brackish-coast','source-delta-mud-crab-flat','population-delta-saltflat-mud-crabs',10]]){
-  const state=createNewGameState({startingPlaceId:place});
+  const state=createArtisanState({startingPlaceId:place});
   gainWorkProficiency(state,'fishing',1);
   const work=startGatheringWork(state,id,{quantity:2,toolTags:['fishing']});
   assert.equal(work.ok,true,JSON.stringify(work.data));
@@ -449,7 +450,7 @@ test('ordinary crayfish and crab trapping consumes local wildlife without starti
  }
 });
 test('ordinary lizard capture is daylight-limited, depletes population and supplies cooked food and repair inputs',()=>{
- const state=createNewGameState({startingPlaceId:'emberwash-north-wash'});
+ const state=createArtisanState({startingPlaceId:'emberwash-north-wash'});
  state.worldTime.totalSeconds=0;
  const id='source-emberwash-copperback-handcatch',pop='population-emberwash-copperback-lizards';
  gainWorkProficiency(state,'gathering',1);
@@ -474,7 +475,7 @@ test('ordinary lizard capture is daylight-limited, depletes population and suppl
  assert.equal(getGatheringSourceAvailability(state,id).availableUnits,1);
  assert.equal(getPopulationAvailability(state,pop).availableUnits,5);
  gainWorkProficiency(state,'cooking',1);
- const cook=startProductionWork(state,'cook-emberwash-copperback',{stationTags:['kitchen']});
+ const cook=startAtWorkshop(state, 'cook-emberwash-copperback', 'kitchen');
  assert.equal(cook.ok,true,JSON.stringify(cook.data));
  advanceWorldTime(state,cook.data.task.durationSeconds);
  assert.equal(reconcileProductionWork(state)[0].ok,true);
@@ -491,7 +492,7 @@ test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living
  ['west-starfen','source-west-starfen-reed-crab-trap','population-west-starfen-reed-crabs',7,1,'fishing',['fishing'],'cook-starfen-reed-crab','item-starfen-cooked-reed-crab','item-starfen-reed-crab-shell',1],
  ['gloamwood-deep','source-gloamwood-moss-shell-handcatch','population-gloamwood-moss-shell-snails',10,2,'gathering',[],'cook-gloamwood-moss-snails','item-gloamwood-cooked-moss-snail','item-gloamwood-moss-snail-shell',2]
  ]){
-  const state=createNewGameState({startingPlaceId:place});
+  const state=createArtisanState({startingPlaceId:place});
   state.worldTime.totalSeconds=8*3600;
   gainWorkProficiency(state,prof,1);
   const work=startGatheringWork(state,id,{quantity,toolTags:tools});assert.equal(work.ok,true,JSON.stringify(work.data));
@@ -503,7 +504,7 @@ test('Sunscale, Reed Crab and Moss-Shell Snail collection and cooking use living
   const source=getCanonicalGatheringSource(id),raw=state.player.inventory.find(i=>i.id===source.outputItemId);
   assert.equal(raw.quantity,quantity);assert.equal(raw.consumption.mode,'processRequired');assert.equal(raw.provenance[0].data.populationId,pop);
   gainWorkProficiency(state,'cooking',1);
-  const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+  const cook=startAtWorkshop(state, recipe, 'kitchen');assert.equal(cook.ok,true,JSON.stringify(cook.data));
   advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
   assert.deepEqual(reconcileProductionWork(state),[]);
   const cooked=state.player.inventory.find(i=>i.id===food);
@@ -521,7 +522,7 @@ test('detached scutes, abandoned silk and beetle casings retain species provenan
  ['sunken-archive','source-sunken-archive-abandoned-silk','population-sunken-archive-threadspiders',4,2,14400,'process-starfen-archive-silk-binding','item-starfen-archive-silk-binding'],
  ['emberwash-north-wash','source-emberwash-glasswing-exuviae','population-emberwash-glasswing-beetles',10,4,10800,'process-emberwash-glasswing-flakes','item-emberwash-glasswing-flakes']
  ]){
-    const state=createNewGameState({startingPlaceId:place});
+    const state=createArtisanState({startingPlaceId:place});
     state.worldTime.totalSeconds=0;
     gainWorkProficiency(state,'gathering',1);
     const work=startGatheringWork(state,id,{quantity:2});assert.equal(work.ok,true,JSON.stringify(work.data));
@@ -533,7 +534,7 @@ test('detached scutes, abandoned silk and beetle casings retain species provenan
     assert.equal(raw.provenance[0].type,'wildlifeShed');assert.equal(raw.provenance[0].data.populationId,pop);
     assert.equal(raw.consumption.mode,'nonFood');assert.equal(state.activeBattle,null);
     gainWorkProficiency(state,'crafting',2);
-    const make=startProductionWork(state,recipe,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
+    const make=startAtWorkshop(state, recipe, 'workshop');assert.equal(make.ok,true,JSON.stringify(make.data));
     advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
     assert.ok(state.player.inventory.find(i=>i.id===output).provenance[0].data.inputSources.some(i=>i.provenance.some(p=>p.type==='wildlifeShed')));
     if (id==='source-sunken-archive-abandoned-silk'||id==='source-emberwash-glasswing-exuviae'){
@@ -541,7 +542,7 @@ test('detached scutes, abandoned silk and beetle casings retain species provenan
         const def=getProductionDefinition(downstream);
         gainWorkProficiency(state,'crafting',4);
         for(const input of def.inputs){if(input.itemId!==output)add(state,getProductionItem(input.itemId)??getCanonicalResourceItem(input.itemId),input.quantity);}
-        const finish=startProductionWork(state,downstream,{stationTags:['workshop']});assert.equal(finish.ok,true,JSON.stringify(finish.data));
+        const finish=startAtWorkshop(state, downstream, 'workshop');assert.equal(finish.ok,true,JSON.stringify(finish.data));
         advanceWorldTime(state,finish.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
         const finished=state.player.inventory.find(i=>i.id===def.outputs[0].itemId);
         assert.ok(finished);assert.ok(!state.player.inventory.some(i=>i.id===output));
@@ -558,7 +559,7 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
  ['windscar-saddle','source-waymeet-tarn-duck-capture','population-waymeet-tarn-ducks',7,'cook-waymeet-tarn-duck','item-waymeet-cooked-tarn-duck','item-waymeet-tarn-duck-feathers'],
  ['east-starfen','source-east-starfen-fen-duck-capture','population-east-starfen-fen-ducks',6,'cook-starfen-fen-duck','item-starfen-cooked-fen-duck','item-starfen-fen-duck-feathers']
  ]){
-    const state=createNewGameState({startingPlaceId:place});
+    const state=createArtisanState({startingPlaceId:place});
     state.worldTime.totalSeconds=8*3600;
     gainWorkProficiency(state,'gathering',2);
     assert.equal(startGatheringWork(state,id,{toolTags:['fishing']}).ok,false);
@@ -567,14 +568,15 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
     gainWorkProficiency(state,'crafting',1);
     add(state,getCanonicalResourceItem('item-emberwash-cinderbrush-fiber'),5);
     for(let i=0;i<2;i++){
-        const cord=startProductionWork(state,'process-emberwash-cinderbrush-cord',{stationTags:['workshop']});
+        const cord=startAtWorkshop(state, 'process-emberwash-cinderbrush-cord', 'workshop');
         assert.equal(cord.ok,true,JSON.stringify(cord.data));
         advanceWorldTime(state,cord.data.task.durationSeconds);
         assert.equal(reconcileProductionWork(state)[0].ok,true);
     }
-    const make=startProductionWork(state,kitRecipe.id,{stationTags:['workshop']});assert.equal(make.ok,true,JSON.stringify(make.data));
+    const make=startAtWorkshop(state, kitRecipe.id, 'workshop');assert.equal(make.ok,true,JSON.stringify(make.data));
     advanceWorldTime(state,make.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
     assert.match(equipItem(state,'Small-Game Capture Kit'),/Equipped Small-Game Capture Kit/);
+    returnToPlace(state, place);
     const work=startGatheringWork(state,id);assert.equal(work.ok,true,JSON.stringify(work.data));
     assert.ok(work.data.task.durationSeconds>60);
     advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state)[0].ok,true);
@@ -584,7 +586,7 @@ test('small-game capture requires crafted equipped kit, not fishing gear, and yi
     const raw=state.player.inventory.find(i=>i.id===getCanonicalGatheringSource(id).outputItemId);
     assert.equal(raw.provenance[0].type,'wildlifeCapture');assert.equal(raw.provenance[0].data.populationId,pop);
     gainWorkProficiency(state,'cooking',2);
-    const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+    const cook=startAtWorkshop(state, recipe, 'kitchen');assert.equal(cook.ok,true,JSON.stringify(cook.data));
     advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
     assert.ok(state.player.inventory.some(i=>i.id===food));assert.ok(state.player.inventory.some(i=>i.id===byproduct));
  }
@@ -603,7 +605,7 @@ test('ten aquatic sources debit their exact local living stocks without combat',
  ['timbercross-landing','source-timbercross-bronze-dace-run','population-timbercross-bronze-dace',12],
  ['west-starfen','source-west-starfen-silverfin-water','population-west-starfen-silverfin',10]
  ]){
-    const state=createNewGameState({startingPlaceId:place});
+    const state=createArtisanState({startingPlaceId:place});
     state.worldTime.totalSeconds=8*3600;
     gainWorkProficiency(state,'fishing',3);
     const source=getCanonicalGatheringSource(id);
@@ -620,7 +622,7 @@ test('ten aquatic sources debit their exact local living stocks without combat',
     assert.equal(state.activeBattle,null);
     if(id==='source-west-starfen-reed-eel-channel'){
        gainWorkProficiency(state,'cooking',1);
-       const cook=startProductionWork(state,'cook-starfen-freshwater-reed-eel',{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+       const cook=startAtWorkshop(state, 'cook-starfen-freshwater-reed-eel', 'kitchen');assert.equal(cook.ok,true,JSON.stringify(cook.data));
        advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
        const food=state.player.inventory.find(i=>i.id==='item-starfen-cooked-reed-eel');
        assert.equal(food.quantity,2);assert.equal(food.consumption.mode,'direct');
@@ -629,7 +631,7 @@ test('ten aquatic sources debit their exact local living stocks without combat',
  }
 });
 test('Reedcrown pearl extraction consumes only island mussels and is limited by slow living-stock regeneration',()=>{
- const state=createNewGameState({startingPlaceId:'reedcrown-isle'});
+ const state=createArtisanState({startingPlaceId:'reedcrown-isle'});
  const id='source-great-mere-cloudwater-pearl-bed',pop='population-reedcrown-pearl-mussels',shore='population-great-mere-cloudwater-mussels';
  gainWorkProficiency(state,'fishing',3);
  assert.equal(getPopulationAvailability(state,pop).availableUnits,3);
@@ -652,7 +654,7 @@ test('Reedcrown pearl extraction consumes only island mussels and is limited by 
  assert.equal(getGatheringSourceAvailability(state,id).availableUnits,0);
 });
 test('Reed Pike respects daylight window and the lower living stock limit',()=>{
- const state=createNewGameState({startingPlaceId:'great-mere-westshore'});
+ const state=createArtisanState({startingPlaceId:'great-mere-westshore'});
  const id='source-great-mere-reed-pike-dropoff';
  gainWorkProficiency(state,'fishing',3);
  state.worldTime.totalSeconds=12*3600;
@@ -670,18 +672,18 @@ test('all canonical fishing sources are population-linked and duck feathers have
  ['windscar-saddle','craft-waymeet-feather-padded-pack-mat','item-waymeet-tarn-duck-feathers','item-waymeet-sedge-pack-mat'],
  ['east-starfen','craft-starfen-duck-feather-survey-kit','item-starfen-fen-duck-feathers','item-starfen-marsh-survey-kit']
  ]){
-  const state=createNewGameState({startingPlaceId:place});
+  const state=createArtisanState({startingPlaceId:place});
   gainWorkProficiency(state,'crafting',3);
   const definition=getProductionDefinition(recipe);
   assert.ok(definition.inputs.some(i=>i.itemId===feather));
   for(const input of definition.inputs){add(state,getProductionItem(input.itemId)??getCanonicalResourceItem(input.itemId),input.quantity);}
-  const work=startProductionWork(state,recipe,{stationTags:['workshop']});assert.equal(work.ok,true,JSON.stringify(work.data));
+  const work=startAtWorkshop(state, recipe, 'workshop');assert.equal(work.ok,true,JSON.stringify(work.data));
   advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
   assert.ok(state.player.inventory.some(i=>i.id===output));
   assert.ok(!state.player.inventory.some(i=>i.id===feather));
  }
  for(const [place,id] of [['windscar-saddle','source-waymeet-tarn-duck-capture'],['east-starfen','source-east-starfen-fen-duck-capture']]){
-  const state=createNewGameState({startingPlaceId:place});state.worldTime.totalSeconds=23*3600;
+  const state=createArtisanState({startingPlaceId:place});state.worldTime.totalSeconds=23*3600;
   gainWorkProficiency(state,'gathering',2);
   assert.equal(startGatheringWork(state,id,{toolTags:['trapping']}).ok,false);
  }
@@ -690,9 +692,9 @@ test('all canonical fishing sources are population-linked and duck feathers have
 
 test('detached arthropod sources respect place and finite quota without adding combat targets',()=>{
  for(const [place,id,pop,quota] of [['sunken-archive','source-sunken-archive-abandoned-silk','population-sunken-archive-threadspiders',2],['emberwash-north-wash','source-emberwash-glasswing-exuviae','population-emberwash-glasswing-beetles',4]]){
-  const wrong=createNewGameState({startingPlaceId:'west-starfen'});gainWorkProficiency(wrong,'gathering',1);
+  const wrong=createArtisanState({startingPlaceId:'west-starfen'});gainWorkProficiency(wrong,'gathering',1);
   assert.equal(startGatheringWork(wrong,id).ok,false);
-  const state=createNewGameState({startingPlaceId:place});gainWorkProficiency(state,'gathering',1);
+  const state=createArtisanState({startingPlaceId:place});gainWorkProficiency(state,'gathering',1);
   const population=getCanonicalPopulation(pop);assert.equal(getCanonicalSpecies(population.speciesId).encounterTemplateId,null);
   const work=startGatheringWork(state,id,{quantity:quota});assert.equal(work.ok,true,JSON.stringify(work.data));
   advanceWorldTime(state,work.data.task.durationSeconds);assert.equal(reconcileGatheringWork(state)[0].ok,true);
@@ -706,7 +708,7 @@ test('detached arthropod sources respect place and finite quota without adding c
 
 test('Silverfin preserves its local fishery and both existing meal chains, without debiting neighboring stocks',()=>{
  const id='source-west-starfen-silverfin-water',pop='population-west-starfen-silverfin',eel='population-west-starfen-reed-eels',mussel='population-west-starfen-pearl-mussels';
- const state=createNewGameState({startingPlaceId:'west-starfen'});state.worldTime.totalSeconds=4*3600;
+ const state=createArtisanState({startingPlaceId:'west-starfen'});state.worldTime.totalSeconds=4*3600;
  const source=getCanonicalGatheringSource(id),population=getCanonicalPopulation(pop),species=getCanonicalSpecies(population.speciesId);
  assert.equal(source.populationId,pop);assert.equal(source.outputItemId,'item-starfen-silverfin');assert.equal(source.capacity,10);
  assert.equal(species.familyId,'family-silverfin');assert.equal(species.ecosystem,'fish');assert.equal(species.encounterTemplateId,null);
@@ -722,7 +724,7 @@ test('Silverfin preserves its local fishery and both existing meal chains, witho
  assert.equal(startGatheringWork(state,id,{quantity:9,toolTags:['fishing']}).ok,false);
  for(const [recipe,ingredient,output] of [['cook-silverfin-sweetroot-stew','item-elderwood-sweetroot','item-silverfin-sweetroot-stew'],['cook-starfen-bluekelp-broth','item-starfen-bluekelp','item-starfen-bluekelp-broth']]){
   add(state,getCanonicalResourceItem(ingredient),1);
-  const cook=startProductionWork(state,recipe,{stationTags:['kitchen']});assert.equal(cook.ok,true,JSON.stringify(cook.data));
+  const cook=startAtWorkshop(state, recipe, 'kitchen');assert.equal(cook.ok,true,JSON.stringify(cook.data));
   advanceWorldTime(state,cook.data.task.durationSeconds);assert.equal(reconcileProductionWork(state)[0].ok,true);
   const meal=state.player.inventory.find(i=>i.id===output);assert.equal(meal.quantity,2);assert.equal(meal.consumption.mode,'direct');
   assert.ok(meal.provenance[0].data.inputSources.some(s=>s.provenance.some(pr=>pr.type==='fishing'&&pr.data.populationId===pop&&pr.data.speciesId===species.id)));

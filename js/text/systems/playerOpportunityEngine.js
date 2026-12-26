@@ -341,7 +341,7 @@ function createRegionalLoopLivelihood({ state, origin, destination, source, star
                 requirement(`Carry ${loop.targetResourceQuantity} copper ore`, true),
                 requirement('Use a forge', true),
             ],
-            action: action('start-loop-smelting', `Start · ${production?.name ?? 'Smelt copper'}`, 'production.start', { processId: loop.productionId }),
+            action: action('start-loop-smelting', 'Open Craft', 'ui.view.open', { view: 'craft', section: 'workshop' }),
         });
     }
 

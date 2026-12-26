@@ -78,7 +78,7 @@ export function createProject(state, definition = {}) {
         code: 'project.created',
         outcome: 'created',
         data: { project: snapshotProject(project), eventId: event.id },
-        display: { text: `Created project ${project.label}.` },
+        display: { text: `You draw up a plan for ${project.label}. Materials and labor are still needed.` },
     });
 }
 

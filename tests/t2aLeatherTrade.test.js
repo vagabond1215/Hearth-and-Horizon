@@ -1,7 +1,8 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
 import { getShopCatalogForPoi } from '../js/text/data/shopCatalogs.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
@@ -19,7 +20,7 @@ const seller = 'poi-sandoria-s-corua', tannery = 'poi-sandoria-s-faulpie';
 const id = 'commitment-thornwall-forester-gloves', hide = 'item-elderwood-barkboar-hide';
 const recipes = ['craft-elderwood-hide-binding', 'process-elderwood-tanned-hide', 'craft-elderwood-forester-gloves'];
 test('T2a paid hide supply, commerce provenance, real entry and ordinary work preserve reward and practice', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     assert.equal(acceptCommitment(state, id).ok, true);
     assert.equal(getShopCatalogForPoi(seller).items.find(x => x.id === hide).priceCoin, 20);
     assert.equal(buyFromCurrentShopAction(state, hide, seller).ok, false);
@@ -54,7 +55,7 @@ test('T2a paid hide supply, commerce provenance, real entry and ordinary work pr
     assert.equal(exploreTowardFixture(state, { targetPoiId: tannery }).ok, true);
     assert.equal(enterLocalityPoi(state, tannery).ok, true);
     for (const recipe of recipes) {
-        assert.equal(createCommitmentOpportunity(state,id).action.payload.processId, recipe);
+        assert.equal(createCommitmentOpportunity(state,id).action.payload.view, 'craft');
         assert.equal(startProductionWork(state, recipe).ok, true);
         assert.equal(advanceActiveActivityToCompletion(state).ok, true);
     }

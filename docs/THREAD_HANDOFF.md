@@ -6,11 +6,11 @@
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
 
-2026-12-25. Synchronized clean main from e69cc796dbe1e87af527e135823b8de115bc1386 to d5ca470bd156c16807774cf7ca49d63ba0c2cb1b (published PSE-01 and complete merchant listings). No open PRs at entry. The local PSE-02 checkpoint includes implementation, tests and handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
+2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: d5ca470bd156c16807774cf7ca49d63ba0c2cb1b | Check 51694625471 | Job 159801158863 | success
+Hosted evidence: 701b267182249827eea710f25a2c4faede99b103 | Check 51738226585 | Job 159942808648 | success
 
-R1 51694625431, R2 51694625529, Spatial Preview 51694625434, Mistmere 51694625426 and Pages 51694623667 passed on that baseline. No hosted PSE-02 evidence.
+R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
 ```text
 Product:       0.1.4-prealpha
@@ -27,11 +27,13 @@ Benchmark:     3
 
 Assignment: modernization-package-c | M6 | complete-local
 
-PSE-02 Contextual Interaction Expansion complete locally. Publication held for owner review. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
+PSE-03 Crafting, Knowledge, Property and World Continuity complete locally within compatibility limits. READY_PARTIAL. Owner review pending. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
 
 ## Validation
 
-PSE-02 local working tree, [risk-based checks](QUALITY_GATES.md#risk-based-local-verification). Focused tests 226/226. Local `npm run check` passed with 1207/1207 tests, repository audit, census and bundled benchmarks. QA-disabled scripted Chromium with isolated synthetic Thornwall characters passed basic hunt (18 steps including keyboard disclosure, combat, hide recovery and reopen) and trade (27 steps including gathering, purchase and sale filters, manufacture, delivery and reopen). An intermediate trade run counted buttons instead of distinct provenance lots. The passing rerun checks the visible surplus, one actionable stack, one lot removed per sale and the reserved crafting material. Independent human review outstanding.
+PSE-03 local working tree. Focused tests 202/202. Local `npm run check` passed, 1213/1213 with no skips, audit, census and bundled benchmarks. After the QA harness study-order edit, browser syntax, pipeline and study tests passed 10/10. QA-disabled scripted Chromium passed R1 15/15, ordinary Brasshaven 17/17, Brush Hare 18/18, Thornwall trade 27/27, Mistmere 20/20 and wire trade 18/18 including active draw save, reopen, completion and sale. Advanced challenge verified defeat with 0 HP (25 steps passed, two not run). Tanning and delivery were not run on that path. No developer grants. QA-only subjourneys, broader hosted workflows and independent human review were not run.
+
+R2 logs 51734248446 and 51738226650 showed repeated Observe despite known descriptive merchant labels. The replacement uses existing Trade actions and the same 24-action ceiling. The nonblocking advanced encounter ended in a legitimate round-ten defeat. The updated probe checks the resolved battle and health independently of the last damage message.
 
 ### Prior FJ-06 evidence
 
@@ -39,7 +41,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-PSE-02 separates quick actions from complete contextual choices. Preserves PSE-01 origins and entrances and the ASR-02 workspace. Known places, routes, venue services, instruction, scheduled departures, pursuits, workshop actions, hunting, gathering, recovery and combat use existing handlers. Merchant filters and action disclosure use transient state. Carried items expose valid transfers. See [development direction](DEVELOPMENT_DIRECTION.md).
+Craft owns study, trade filters, work and claims. Recipe keys and real tools and facilities gate starts. Return locality no longer grants furniture or plots. Retain previous installed assets, old project contributions, work in progress and established cultivation. See [implementation and asset boundaries](TRADE_AND_WORKSHOP_ARCHITECTURE.md), [system catalog](SYSTEM_CATALOG.md) and [quality gates](QUALITY_GATES.md).
 
 ### Package B history
 
@@ -67,13 +69,13 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Transport derives cargo from carried load. Buying remains single-item. Sale and transfer queries resolve the first matching stack, so later lots must wait until it moves. No new cargo or lot selection authority. Broader workflows await publication.
+New furniture, satchel and land access require owner decisions on tenure, physical placement, container contents and conversion. No migration performed. A further 71 process classifications require review. Transport cargo derives from carried load. First-stack sale and transfer restrictions remain.
 
-Deferred outside PSE-02 are independent homeland and spawn choices, inherited unlocks, starting bundles, creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
+Deferred outside PSE-03 are independent homeland and spawn choices, inherited unlocks, starting bundles, creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner review and separate publication authorization for the exact local PSE-02 checkpoint. After publication, verify the exact main SHA and existing CI before recording hosted results. No automatic push, further slice work or phase change authorized.
+Owner review and separate publication authorization for the exact local PSE-03 checkpoint. After publication, verify the exact main SHA and existing CI before recording hosted results. No automatic push, further slice work or phase change authorized.
 
 ## Deferred ecology
 

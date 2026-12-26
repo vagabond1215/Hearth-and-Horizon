@@ -1,3 +1,4 @@
+import { establishedBed } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -78,6 +79,7 @@ test('cultivation schema rejects forged crop timing, delegated tending, and malf
     assert.ok(delegationIssues.some((issue) => issue.includes('must be hired before the tending boundary')));
 
     const active = createNewGameState({ nationId: 'thornwall' });
+    establishedBed(active);
     const started = startCultivationPreparation(active);
     assert.equal(started.ok, true, started.display?.text);
     assert.deepEqual(validateCurrentGameStateStructure(active), []);

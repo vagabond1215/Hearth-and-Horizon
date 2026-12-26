@@ -87,8 +87,8 @@ function finishPx4ThroughFollowUp(state) {
 
     view = model(state);
     work = category(view, 'livelihood');
-    assert.equal(work.action?.intent, 'production.start');
-    assert.equal(startProductionWork(state, work.action.payload.processId).ok, true);
+    assert.equal(work.action?.intent, 'ui.view.open');
+    assert.equal(startProductionWork(state, 'process-redstone-copper-ingot').ok, true);
     assert.equal(advanceActiveActivityToCompletion(state).ok, true);
 
     assert.equal(resolveCommitment(state, COMMITMENT_ID).ok, true);
@@ -134,6 +134,7 @@ test('PX5 groups and ranks only acquired opportunities without persisting a camp
 
 test('PX5 turns Varric follow-up into an honest semantic Brasshaven to Starfen route without revealing the remote source early', () => {
     const state = finishPx4ThroughFollowUp(createNewGameState({ nationId: 'brasshaven' }));
+    state.player.keyItems.push('book-basic-smithing');
 
     let view = model(state);
     assert.ok(view.opportunities.groups.some((group) => group.label === 'Redstone Reach' && group.current));

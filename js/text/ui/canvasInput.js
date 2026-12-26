@@ -77,6 +77,7 @@ export function resetGameplayOutput(uiState) {
     uiState.gameplayRanges = [];
     uiState.historyExpanded = false;
     uiState.tradeShop = null;
+    uiState.craftTrade = uiState.craftSpecialty = '';
     uiState.tradeScope = 'all';
     setActionCategory(uiState, null);
     uiState.outputScrollOffset = 0;

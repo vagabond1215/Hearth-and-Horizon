@@ -1,3 +1,4 @@
+import { withLegacyStorage } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { learnLocality, moveToKnownLocality } from './helpers/localKnowledgeTestSupport.js';
@@ -89,6 +90,7 @@ test('0.8.300 makes scheduled transport capacity depend on actual carried invent
     assert.equal(state.travel, null);
 
     moveHome(state);
+    withLegacyStorage(state);
     assert.equal(setHomeAccess(state, true).ok, true);
     const storedAtHome = transferItemBetweenContainers(state, 'Bronze Sword', 'inventory', 'homeSafe', { isAtHome: true });
     assert.match(storedAtHome, /Transferred Bronze Sword/);

@@ -1,3 +1,4 @@
+import { startAtWorkshop, returnToPlace } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -274,8 +275,9 @@ test('crafted equipped capture kit and due-but-unresolved quail harvest reopen a
     gainWorkProficiency(state, 'crafting', 1);
     assert.equal(startGatheringWork(state, source.id).ok, false);
     assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', { ...getCanonicalResourceItem('item-emberwash-cinderbrush-fiber'), quantity: 5 }).ok, true);
+    state.player.keyItems.push('pattern-process-emberwash-cinderbrush-cord', 'pattern-craft-emberwash-small-game-kit');
     for (const recipe of ['process-emberwash-cinderbrush-cord', 'process-emberwash-cinderbrush-cord', 'craft-emberwash-small-game-kit']) {
-        const started = startProductionWork(state, recipe, { stationTags: ['workshop'] });
+        const started = startAtWorkshop(state, recipe, 'workshop');
         assert.equal(started.ok, true, JSON.stringify(started.data));
         advanceWorldTime(state, started.data.task.durationSeconds);
         assert.equal(reconcileProductionWork(state)[0].ok, true);
@@ -290,6 +292,7 @@ test('crafted equipped capture kit and due-but-unresolved quail harvest reopen a
     assert.equal(hasEquippedToolTag(state.player, 'trapping'), true);
     assert.equal(rawQuantity(state, equipped.id), 0);
 
+    returnToPlace(state, 'emberwash-north-wash');
     const started = startGatheringWork(state, source.id, { quantity: source.capacity });
     assert.equal(started.ok, true, JSON.stringify(started.data));
     const workId = started.data.work.id, taskId = started.data.task.id;

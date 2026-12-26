@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,7 +16,7 @@ import {
 import {
     listRemainingBronzeStarterProcessDefinitions,
 } from '../js/text/data/remainingBronzeStarterProductionCatalog.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import {
     createAccountWithPassword,
     loadActiveCharacter,
@@ -83,7 +84,7 @@ function addCanonicalItem(state, itemId, quantity = 1) {
 }
 
 function completeProduction(state, processId, options = {}) {
-    const started = startProductionWork(state, processId, options);
+    const started = options.stationTags?.length ? startAtWorkshop(state, processId, options.stationTags[0]) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -163,7 +164,7 @@ test('A4 recipes reuse the established bronze handle textile and hardware graph'
 });
 
 test('crafted Bronze Axe Dagger and Pick retain distinct canonical weapon cadence while Bronze Pick remains non-mining', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     prepareMetalworking(state);
     addWeaponInputs(state);
 
@@ -190,7 +191,7 @@ test('crafted Bronze Axe Dagger and Pick retain distinct canonical weapon cadenc
 });
 
 test('A1 Field Knife binds into A4 armor assembly and crafted Subligar Mittens drive normal armor stats', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     prepareMetalworking(state);
     addCanonicalItem(state, 'field-knife');
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
@@ -219,7 +220,7 @@ test('A4 crafted Bronze Pick Subligar and Mittens preserve canonical identities 
     installStorage();
     assert.equal(createAccountWithPassword('A4 Bronzesmith', 'pwd', { persistentLogin: true }).ok, true);
 
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.player.identity.name = 'Bronzesmith';
     prepareMetalworking(state);
 

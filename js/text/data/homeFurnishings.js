@@ -8,10 +8,8 @@ const HOME_FURNITURE_DEFINITIONS = Object.freeze({
 
 export const HOME_FURNITURE = HOME_FURNITURE_DEFINITIONS;
 
-export const STARTING_FURNITURE_IDS = Object.freeze([
-    'bronze-bed',
-    'maple-table',
-]);
+// Existing installed furniture remains valid. A starting locality conveys no lodging.
+export const STARTING_FURNITURE_IDS = Object.freeze([]);
 
 export function getFurniture(furnitureId) {
     return Object.values(HOME_FURNITURE).find((item) => item.id === furnitureId) ?? null;

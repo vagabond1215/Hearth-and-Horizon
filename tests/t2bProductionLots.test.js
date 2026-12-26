@@ -1,6 +1,7 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { addItemToContainer, applyInventoryRemovalPlan, getContainerItemQuantity, planContainerInputs } from '../js/text/systems/inventoryEngine.js';
@@ -20,7 +21,7 @@ function add(state, id, quantity, sourceId) {
     assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', item).ok, true);
 }
 function prepare() {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     gainWorkProficiency(state, 'crafting', 3);
     add(state, 'field-knife', 1);
     referencePoi(state, tannery, { learnedName: true });
@@ -93,7 +94,7 @@ test('T2b two separately manufactured hides survive active work save/reopen as d
     assert.equal(loadActiveCharacter().player.inventory.filter(item=>item.id==='leather-vest').length,1);
 });
 test('T2b garment rules preserve real tool/facility checks and reject generic overrides',()=>{
-    const state=createNewGameState({nationId:'thornwall'});
+    const state=createArtisanState({nationId:'thornwall'});
     gainWorkProficiency(state,'crafting',3);
     add(state,hide,2,'work-000001');add(state,binding,1);
     const before=JSON.stringify(state);

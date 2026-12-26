@@ -1,3 +1,4 @@
+import { resolveRequiredToolBindings } from './equipmentToolEngine.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { planCoinDebit } from './walletEngine.js';
 import { getResourceItem } from '../data/resourceItems.js';
@@ -115,6 +116,8 @@ export function startCultivationPreparation(state) {
         data: {
             cultivationPlotId: plot.id,
             cultivationAction: 'prepare',
+            requiredToolTags: ['digging'],
+            toolBindings: resolveRequiredToolBindings(state.player, ['digging']).bindings,
             startPlaceId: state.currentPlaceId,
             proficiencyId: CULTIVATION_PROFICIENCY_ID,
             proficiencyAtStart: proficiency,
@@ -453,13 +456,19 @@ export function harvestCultivationCrop(state, options = {}) {
         code: 'cultivation.harvested',
         outcome: 'harvested',
         data: { item: stored.item, quantity, containerId, crop: harvestedCrop, delegatedTending, eventId: event.id },
-        display: { text: `You harvest ${quantity} Elderwood Sweetroots. Their provenance now records this home cultivation cycle.` },
+        display: { text: `You harvest ${quantity} Elderwood Sweetroots. You add the crop to your supplies.` },
     });
+}
+
+// Preserve an established bed and its ongoing work. An empty starting record is not tenure.
+function hasCultivationAccess(state, plot) {
+    return state.player.keyItems.includes('garden-' + plot.homePlaceId) || plot.phase !== 'unprepared' || Boolean(plot.activeWorkId || plot.crop || plot.harvestCount > 0);
 }
 
 export function createCultivationModel(state) {
     const cultivation = ensureCultivationState(state);
     const plot = cultivation.plot;
+    if (!hasCultivationAccess(state, plot)) return { available: false, entries: [], actions: [], status: 'no-land', plot: snapshotPlot(plot) };
     const status = getCultivationPlotStatus(state);
     const atHome = isAtHomePlace(state);
     const homeName = state?.player?.identity?.startingCity ?? plot.homePlaceId;
@@ -473,14 +482,17 @@ export function createCultivationModel(state) {
     const coin = state.player?.wallet?.coin ?? 0;
 
     let opportunityStatus = atHome ? 'ready' : 'available';
-    let summary = 'Keep a small Sweetroot bed at your lodging and turn field material into a repeatable local food-and-medicine crop.';
+    let summary = 'Grow Sweetroots in your established bed for food and medicine.';
     let progress = `Cultivation proficiency ${proficiency}.`;
     let blockers = [];
     let action = null;
 
     if (status === 'unprepared') {
-        progress = `Your lodging includes a small reusable bed. Loosen the soil with ${formatDuration(prepareSeconds)} of labor; no materials are consumed until planting. Cultivation proficiency: ${proficiency}.`;
-        if (atHome) action = cultivationAction('cultivation:prepare', `Prepare bed · ${formatDuration(prepareSeconds)}`, 'cultivation.prepare');
+        progress = `Use a digging spade to loosen the soil of your established bed with ${formatDuration(prepareSeconds)} of labor; no materials are consumed until planting. Cultivation proficiency: ${proficiency}.`;
+        if (atHome && resolveRequiredToolBindings(state.player, ['digging']).missing.length) {
+            blockers.push('Bring a digging spade to work the soil.');
+            opportunityStatus = 'blocked';
+        } else if (atHome) action = cultivationAction('cultivation:prepare', `Prepare bed · ${formatDuration(prepareSeconds)}`, 'cultivation.prepare');
         else progress = `Return to ${homeName} to prepare the Sweetroot bed.`;
     } else if (status === 'preparing' || status === 'tending') {
         opportunityStatus = 'active';
@@ -527,7 +539,7 @@ export function createCultivationModel(state) {
         else progress = `Return to ${homeName}; the Sweetroot bed needs tending.`;
     } else if (status === 'ready') {
         opportunityStatus = atHome ? 'ready' : 'available';
-        progress = `Ready to harvest ${CULTIVATION_BASE_HARVEST_QUANTITY} Sweetroots into ordinary inventory with home-cultivation provenance.`;
+        progress = `Ready to harvest ${CULTIVATION_BASE_HARVEST_QUANTITY} Sweetroots for your supplies.`;
         if (atHome) action = cultivationAction('cultivation:harvest', `Harvest ${CULTIVATION_BASE_HARVEST_QUANTITY} Sweetroots`, 'cultivation.harvest');
         else progress = `Return to ${homeName}; the Sweetroot crop is ready to harvest.`;
     }
@@ -540,7 +552,7 @@ export function createCultivationModel(state) {
         motivation: 'Tend a crop at home for a steady supply. Allow time and room for the harvest. You can practice your skills or pay for help.',
         progress,
         status: opportunityStatus,
-        reason: 'Your lodging includes one small reusable cultivation bed tied to your existing home foothold.',
+        reason: 'The established bed can be used again after harvest.',
         requirements: Object.freeze([
             Object.freeze({ label: `Work at ${homeName}`, met: atHome || ['growing', 'active'].includes(opportunityStatus) }),
             Object.freeze({ label: 'Use one physical Elderwood Sweetroot as propagation input', met: Boolean(plot.crop) || carriedSweetroot > 0 || plot.harvestCount > 0 }),
@@ -567,6 +579,7 @@ export function createCultivationModel(state) {
 export function decorateCultivationOpportunityModel(state, baseModel) {
     if (!baseModel) return baseModel;
     const cultivation = createCultivationModel(state);
+    if (!cultivation.entries.length) return baseModel;
     const cultivationIds = new Set(cultivation.entries.map((entry) => entry.id));
     const entries = [...(baseModel.entries ?? []).filter((entry) => !cultivationIds.has(entry.id)), ...cultivation.entries];
     const groups = [...(baseModel.groups ?? []).filter((group) => group.id !== 'cultivation-stewardship'), createCultivationGroup(cultivation.entries, isAtHomePlace(state))];
@@ -717,6 +730,9 @@ function createCultivatedOutput(plot, quantity) {
 
 function handsOnBlockers(state, plot, action) {
     const blockers = [];
+    if (!hasCultivationAccess(state, plot)) blockers.push('You have no established growing bed here.');
+    if (action === 'prepare' && resolveRequiredToolBindings(state.player, ['digging']).missing.length)
+        blockers.push('Use a digging spade to loosen the soil before planting.');
     if (!isAtHomePlace(state) || state.currentPlaceId !== plot.homePlaceId) blockers.push('Return to your home foothold before working the Sweetroot bed.');
     if (state.activeBattle?.phase === 'active') blockers.push('Cultivation cannot start during combat.');
     if (state.travel?.active) blockers.push('Cultivation cannot start during active travel.');

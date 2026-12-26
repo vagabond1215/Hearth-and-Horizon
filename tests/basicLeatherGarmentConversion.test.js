@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop, returnToPlace } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +17,7 @@ import {
 import {
     listBasicLeatherGarmentProcessDefinitions,
 } from '../js/text/data/basicLeatherGarmentProductionCatalog.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import {
     createAccountWithPassword,
     loadActiveCharacter,
@@ -65,7 +66,7 @@ function addCanonicalItem(state, itemId, quantity = 1) {
 }
 
 function completeProduction(state, processId, options = {}) {
-    const started = startProductionWork(state, processId, options);
+    const started = options.stationTags?.length ? startAtWorkshop(state, processId, options.stationTags[0]) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -127,7 +128,7 @@ test('A5 recipes reuse the established Elderwood tanned-hide and hide-binding su
 });
 
 test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     prepareCrafting(state);
 
     for (const itemId of [
@@ -138,6 +139,7 @@ test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => 
 
     completeProduction(state, 'craft-field-knife', { stationTags: ['forge'] });
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
+    returnToPlace(state, 'thornwall-southgate');
 
     referencePoi(state, 'poi-sandoria-s-faulpie', { learnedName: true });
     assert.equal(exploreTowardFixture(state, { targetPoiId: 'poi-sandoria-s-faulpie' }).ok, true);
@@ -159,7 +161,7 @@ test('A1 crafted Field Knife binds into both A5 leather garment recipes', () => 
 });
 
 test('crafted Leather Vest and Leather Trousers drive canonical light-armor stats', () => {
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     prepareCrafting(state);
 
     addCanonicalItem(state, 'field-knife');
@@ -190,7 +192,7 @@ test('A5 crafted leather loadout preserves canonical identities and provenance t
     installStorage();
     assert.equal(createAccountWithPassword('A5 Leatherworker', 'pwd', { persistentLogin: true }).ok, true);
 
-    const state = createNewGameState({ nationId: 'thornwall' });
+    const state = createArtisanState({ nationId: 'thornwall' });
     state.player.identity.name = 'Leatherworker';
     prepareCrafting(state);
 

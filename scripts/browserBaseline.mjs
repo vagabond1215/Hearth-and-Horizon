@@ -145,6 +145,7 @@ try {
         await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
         place = await page.locator('.place-heading strong').innerText();
         assert.match(place, mistmereFishing ? /Mistmere/i : thornwall ? /Thornwall/i : /Brasshaven/i);
+        assert.doesNotMatch(await page.locator('.scene-view').innerText(), /storage chest|joiner's workbench|field satchel|Sweetroot bed|Start · (Smelt|Craft|Make)/i);
         report.startingPlace = place;
         await metrics('desktop');
         await shot('05-scene-desktop');
@@ -156,6 +157,13 @@ try {
             await btn.click();
             assert.ok((await btn.getAttribute('class')).split(/\s+/).includes('selected'), label + ' not selected');
             await visible(page.locator('.primary-view'));
+            if (label === 'Journal') assert.doesNotMatch(await page.locator('.primary-view').innerText(), /storage chest|joiner's workbench|field satchel|Sweetroot bed/i);
+            if (label === 'Craft') assert.doesNotMatch(await page.locator('.primary-view').innerText(), /Draw Copper Wire|Stitch Forester Grip Gloves/i);
+        }
+        if (!journey) {
+            await page.locator('#omnibox-input').fill('/home enter');
+            await page.locator('#omnibox-input').press('Enter');
+            assert.match(await page.locator('.activity-feed-lines').innerText(), /no established storage/i);
         }
     });
     if (!journey) {

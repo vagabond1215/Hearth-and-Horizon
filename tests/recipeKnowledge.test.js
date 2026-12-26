@@ -1,0 +1,154 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
+import { getPlace } from '../js/text/data/places.js';
+import { createNewGameState } from '../js/text/gameState.js';
+import { createCommandRouter } from '../js/text/commandRouter.js';
+import { getProductionDefinition, listProductionDefinitions } from '../js/text/data/productionCatalog.js';
+import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
+import { recipeTrade } from '../js/text/data/recipeTrades.js';
+import { availableLessons, knowsRecipe, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
+import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
+import { renderGameScreen } from '../js/text/ui/domRenderer.js';
+import { createUiState } from '../js/text/ui/uiState.js';
+import { claimProductionOutputs, listAvailableProduction, startProductionWork } from '../js/text/systems/productionEngine.js';
+import { addItemToContainer, getContainerItemQuantity, setHomeAccess } from '../js/text/systems/inventoryEngine.js';
+import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
+import { getWorkProficiency } from '../js/text/systems/workProficiencyEngine.js';
+import { enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
+import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
+import { beginHomeInfrastructureProject } from '../js/text/systems/homeInfrastructureEngine.js';
+import { startCultivationPreparation } from '../js/text/systems/cultivationEngine.js';
+import { validateCurrentGameStateStructure } from '../js/text/systems/currentGameStateSchema.js';
+import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
+
+const studio = 'poi-bastok-markets-reinberta';
+const draw = 'process-material-copper-wire';
+const ingot = 'item-redstone-copper-ingot';
+const wire = 'item-material-copper-wire';
+const smelt = 'process-redstone-copper-ingot';
+const fresh = () => createNewGameState({ nationId: 'brasshaven' });
+function visit(state, poi) {
+    referencePoi(state, poi, { learnedName: true });
+    assert.ok(exploreTowardFixture(state, { targetPoiId: poi }).ok);
+    assert.ok(enterLocalityPoi(state, poi).ok);
+}
+function craft(state, craftTrade = '') {
+    const ui = createUiState({ screen: 'game', activeView: 'craft' });
+    ui.craftTrade = craftTrade;
+    return renderGameScreen(createGameViewModel(state, ui), ui);
+}
+
+test('arrival has no property, manufacturing objectives or inherited patterns', () => {
+    const state = fresh();
+    const model = createGameViewModel(state);
+    assert.equal(listAvailableProduction(state).length, 4);
+    assert.ok(knowsRecipe(state, smelt));
+    assert.ok(!knowsRecipe(state, draw));
+    assert.deepEqual(state.player.inventoryState.home.placedFurniture, []);
+    assert.deepEqual(availableLessons(state), []);
+    assert.ok(!studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    for (const id of ['storage-chest', 'joiners-workbench', 'field-satchel']) assert.ok(!beginHomeInfrastructureProject(state, id).ok);
+    assert.deepEqual(state.projects.records, []);
+    assert.ok(!startCultivationPreparation(state).ok);
+    assert.equal(state.cultivation.plot.phase, 'unprepared');
+    const route = createCommandRouter(state);
+    assert.match(route('home enter'), /no established storage/i);
+    assert.equal(state.player.inventoryState.home.isAtHome, false);
+    assert.ok(!model.opportunities.entries.some(e => /satchel|sweetroot bed|storage chest|workbench/i.test(e.title)));
+    assert.ok(!model.contextualActions.some(a => /production|cultivation|home\.infrastructure/.test(a.intent)));
+    assert.doesNotMatch(craft(state), /Draw Copper Wire|Study · Apprentice Metalworking/);
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
+});
+
+test('studio study is local, idempotent, bounded and independent from proficiency and materials', () => {
+    const state = fresh();
+    visit(state, studio);
+    const lessons = availableLessons(state);
+    assert.ok(lessons.some(b => b.kind === 'Specialty tome'));
+    for (const source of lessons) for (const id of source.recipes) assert.ok(getProductionDefinition(id), id);
+    const before = JSON.stringify(state.player.inventoryState);
+    const coin = state.player.wallet.coin;
+    assert.match(craft(state), /Study · Apprentice Metalworking/);
+    const pattern = lessons.find(source => source.kind === 'Individual pattern');
+    assert.ok(pattern);
+    assert.ok(studyRecipeSource(state, pattern.id).ok);
+    assert.ok(knowsRecipe(state, pattern.recipes[0]));
+    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.ok(!studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.equal(state.player.keyItems.filter(id => id === 'book-apprentice-smithing').length, 1);
+    assert.ok(knowsRecipe(state, draw));
+    assert.ok(!knowsRecipe(state, 'craft-material-silver-setting-kit'));
+    assert.ok(studyRecipeSource(state, 'book-fine-metal').ok);
+    assert.ok(knowsRecipe(state, 'craft-material-silver-setting-kit'));
+    assert.equal(getWorkProficiency(state.player, 'metalworking'), 0);
+    const result = startProductionWork(state, draw);
+    assert.ok(!result.ok);
+    assert.match(result.data.blockers.join(' '), /proficiency/);
+    assert.match(result.data.blockers.join(' '), /Copper Ingot/);
+    assert.equal(JSON.stringify(state.player.inventoryState), before);
+    assert.equal(state.player.wallet.coin, coin);
+    assert.match(craft(state, 'Metalworking'), /Draw Copper Wire/);
+    assert.doesNotMatch(craft(state, 'Jewelcraft'), /Draw Copper Wire/);
+    assert.ok(!createGameViewModel(state).contextualActions.some(a => a.intent.startsWith('production.')));
+    leaveLocalityPoi(state);
+    assert.match(startProductionWork(state, draw, { stationTags: ['forge'] }).data.blockers.join(' '), /facility/i);
+    assert.ok(!studyRecipeSource(state, 'book-basic-smithing').ok);
+});
+
+test('unknown work cannot consume inputs even at the right grade with enough practice, existing work remains collectible once', () => {
+    const state = fresh();
+    visit(state, studio);
+    const bag = state.player.inventoryState;
+    assert.ok(addItemToContainer(bag, 'inventory', { ...getCanonicalItem('item-redstone-copper-ore'), quantity: 2 }).ok);
+    assert.ok(startProductionWork(state, smelt).ok);
+    assert.ok(advanceActiveActivityToCompletion(state).ok);
+    assert.equal(getContainerItemQuantity(bag, 'inventory', ingot), 1);
+    assert.match(startProductionWork(state, draw).display.text, /study/i);
+    assert.equal(getContainerItemQuantity(bag, 'inventory', ingot), 1);
+    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    const started = startProductionWork(state, draw);
+    assert.ok(started.ok);
+    const old = structuredClone(state);
+    old.player.keyItems = old.player.keyItems.filter(id => !id.startsWith('book-'));
+    assert.deepEqual(validateCurrentGameStateStructure(old), []);
+    assert.match(craft(old), /Finish · Draw Copper Wire/);
+    assert.ok(advanceActiveActivityToCompletion(old).ok);
+    assert.ok(!claimProductionOutputs(old, started.data.work.id).ok);
+    assert.equal(getContainerItemQuantity(old.player.inventoryState, 'inventory', wire), 2);
+    assert.ok(!knowsRecipe(old, draw));
+});
+
+test('trade organization preserves authored requirements and distinguishes material processing', () => {
+    for (const d of listProductionDefinitions()) {
+        const { parent, specialty } = recipeTrade(d);
+        assert.ok(parent && specialty, d.id);
+        assert.ok(!['mining', 'fishing', 'logging', 'cultivation'].includes(parent.toLowerCase()));
+    }
+    assert.equal(recipeTrade(getProductionDefinition(draw)).parent, 'Metalworking');
+    assert.equal(recipeTrade(getProductionDefinition('craft-elderwood-hide-binding')).parent, 'Leatherworking');
+    assert.equal(recipeTrade(getProductionDefinition('craft-material-oak-plank')).parent, 'Woodworking');
+    assert.match(startProductionWork(fresh(), 'process-timbercross-clean-bronze-dace').data.blockers.join(' '), /cutting/);
+});
+
+test('established storage is local, an old bed is preserved and new soil work needs a spade', () => {
+    const state = fresh();
+    state.player.inventoryState.home.placedFurniture.push('bronze-bed', 'maple-table');
+    assert.ok(setHomeAccess(state, true).ok);
+    assert.ok(!startCultivationPreparation(state).ok, 'old furniture is not land tenure');
+    state.cultivation.plot.harvestCount = 1;
+    assert.match(startCultivationPreparation(state).display.text, /spade/);
+    setPositionAndDiscover(state, 'south-redstone-reach', getPlace('south-redstone-reach').coordinateSystem.start);
+    assert.equal(state.player.inventoryState.home.isAtHome, false);
+    assert.ok(!setHomeAccess(state, true).ok);
+    assert.deepEqual(state.player.inventoryState.home.placedFurniture, ['bronze-bed', 'maple-table']);
+});
+
+test('neither station nor tool options can authorize generic processing in a commercial district', () => {
+    const state = fresh();
+    const request = startProductionWork(state, 'process-timbercross-clean-bronze-dace',
+        { stationTags: ['kitchen', 'workshop'], toolTags: ['cutting'] });
+    assert.ok(!request.ok);
+    assert.match(request.data.blockers.join(' '), /workstation/);
+    assert.match(request.data.blockers.join(' '), /cutting/);
+});

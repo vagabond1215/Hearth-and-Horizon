@@ -1,3 +1,4 @@
+import { knowsRecipe } from './recipeKnowledge.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { planCoinDebit } from './walletEngine.js';
 import { getCanonicalGatheringSource } from '../data/ecologyRegistry.js';
@@ -52,7 +53,7 @@ export function decorateCampaignReadabilityModel(state, baseModel) {
         regionalTarget,
     }));
     const crossRegion = createCopperTrailOpportunity(state);
-    if (crossRegion) entries.push(crossRegion);
+    if (crossRegion && (knowsRecipe(state, 'craft-copper-trail-clasp') || crossRegion.status === 'complete')) entries.push(crossRegion);
 
     const groups = buildGroups(entries, currentRegion);
     const orderedEntries = groups.flatMap((group) => group.entries);
@@ -348,7 +349,7 @@ function createCraftStep(state, { proof, craft, forge, knowledgeSource }) {
             groupKind: 'region',
             linkedAmbition: proof.ambitionName,
             knowledgeSource,
-            action: check.ok ? action('craft-copper-trail-clasp', `Craft · ${craft?.name ?? proof.ambitionName}`, 'production.start', { processId: proof.craftId }) : null,
+            action: check.ok ? action('craft-copper-trail-clasp', 'Open Craft', 'ui.view.open', { view: 'craft', section: 'workshop' }) : null,
         });
     }
 

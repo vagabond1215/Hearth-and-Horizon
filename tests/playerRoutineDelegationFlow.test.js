@@ -1,3 +1,4 @@
+import { establishedBed } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -97,6 +98,7 @@ test(`Sweetroot tending preserves ${paidFee} Coin paid fee through reopen and ex
     assert.equal(createAccountWithPassword('Delegation Audit', 'pwd', { persistentLogin: true }).ok, true);
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Delegation Auditor' });
+    establishedBed(state);
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
     completeManualFirstCycle(state, uiState);
     assert.equal(CULTIVATION_DELEGATION_WAGE_COIN, 4);

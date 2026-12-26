@@ -98,6 +98,7 @@ export function setPositionAndDiscover(state, placeId, coordinate, details = {})
         state.activePoiId = null;
         if (state.localKnowledge) state.localKnowledge.currentAnchor = null;
     }
+    if (state.currentPlaceId !== place.id && state.player?.inventoryState?.home) state.player.inventoryState.home.isAtHome = false;
     state.currentPlaceId = place.id;
     state.location = place.name;
     state.position = normalizePositionForPlace(place, coordinate, coordinate?.facing);

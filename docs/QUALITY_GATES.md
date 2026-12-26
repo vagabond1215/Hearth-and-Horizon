@@ -26,6 +26,8 @@ The audit checks recorded SHA, run, job and outcome formats and benchmark link c
 
 ## Risk-based local verification
 
+PSE-03 keeps Brush Hare hunting and recovery as introductory acceptance. The separate advanced Barkboar diagnostic may end in a verified defeat. Require combat to end, zero displayed HP and a matching player defeat against the Barkboar in the battle report. Unresolved combat and inconsistent results remain errors. Downstream manufacturing and delivery remain unrun on defeat. The unassisted merchant route separately verifies manufacturing. Wire trade follows discovered merchant controls even before learning personal names and retains its action budget.
+
 For bounded desktop changes, select regressions for the affected owners and their real callers. Cover altered save boundaries with valid, absent and malformed data. Exercise representative fresh and returning characters in isolated browser profiles with QA off. Run `npm run check` before handoff. Use existing CI for broader publication regressions and report pending evidence separately. Expand local scenarios or capture more screenshots when a concrete risk, observed failure or owner request warrants it. Phase acceptance still requires independent human evidence.
 
 ## Validation entry points

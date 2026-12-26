@@ -388,6 +388,8 @@ Race/faction/species antagonism may influence baseline hostility, decay, focus f
 
 Character creation should center on **where this person begins in life**, not merely a starting combat class.
 
+**PSE-03 (2026-12-25).** Manufacturing is a choice. Discover and enter facilities in Area, study references and make goods in Craft, and consult learned work in Character. Journal may carry a commission without granting the pattern. Keep knowledge, ability, physical access and ownership distinct. A starting city establishes a return locality only. See [trade and property boundaries](TRADE_AND_WORKSHOP_ARCHITECTURE.md).
+
 **PSE-02 (2026-12-25).** Keep immediate actions beside the desktop map and essential exits available. Use named groups for additional choices. A compact nearby list or recommended pursuit must never cap the complete set of known, reachable interactions. Respect discovery, presence, schedules and requirements. The UI presents choices and blockers while existing handlers validate execution. Keep browsing state transient.
 
 **PSE-01 (2026-12-24).** Backstory is a freely chosen formative experience independent of ancestry, starting power and discipline. Unwritten Past leaves earlier life open. Use the existing three origins, actual possessions and time, and the established guide referral without revealing a contact's location. A local can recognize the sounds of home without gaining map knowledge. Backstories affect prose and identity only. The possibilities below are longer-term design considerations.

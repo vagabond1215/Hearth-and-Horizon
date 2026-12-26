@@ -411,7 +411,8 @@ function renderCharacterView(model, uiState = {}) {
             ${show('gear') ? `<div class="attribute-grid large-attributes">${model.character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Equipped</h2><small>${escapeHtml(preparation?.equipment?.length ?? 0)} items</small></div><div class="nearby-list">${equipped}</div></section>` : ''}
             ${show('inventory') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Carried</h2><small>${escapeHtml(preparation?.itemCount ?? 0)} items</small></div>${carried}</section>` : ''}
-            ${show('skills') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Skills</h2><small>${escapeHtml(model.character.discipline)}</small></div><div class="nearby-list">${skills}</div></section>
+            ${show('skills') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Skills</h2><small>${escapeHtml(model.character.discipline)}</small></div><div class="nearby-list">${skills}</div>
+            <h3>Trade knowledge</h3>${model.settlementServices.production.filter(entry => entry.learned).map(entry => `<p>${escapeHtml(entry.name)} · ${escapeHtml(formatType(entry.proficiencyId))} ${entry.proficiency}</p>`).join('')}</section>
             <section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Capabilities</h2></div><div class="nearby-list">${capabilities}</div></section>` : ''}
             ${show('company') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Traveling company</h2><small>${escapeHtml(model.party?.activeCount ?? 0)} with you</small></div><div class="nearby-list">${companions}</div></section>` : ''}
         </section>
@@ -611,7 +612,7 @@ function renderCraftView(model, uiState = {}) {
     const section = normalizeViewSection('craft', uiState.viewSections?.craft);
     const show = id => section === 'all' || section === id;
     const board = model.settlementServices;
-    if (!board?.available) {
+    if (!board?.production?.length && !board?.available) {
         return `
             <section class="panel primary-view craft-view compact-view" aria-label="Craft">
                 <p class="empty-note">There are no workshops or merchants here.</p>
@@ -619,17 +620,34 @@ function renderCraftView(model, uiState = {}) {
         `;
     }
 
-    const production = board.production.length
-        ? `<div class="nearby-list opportunity-list">${board.production.map(renderProductionServiceCard).join('')}</div>`
-        : '<p class="empty-note">No workshop work is available here.</p>';
+    const trades = [...new Set(board.production.map(entry => entry.parent))].sort();
+    const trade = trades.includes(uiState.craftTrade) ? uiState.craftTrade : '';
+    const matching = board.production.filter(entry => !trade || trade === entry.parent);
+    const specialties = [...new Set(matching.map(entry => entry.specialty))].sort();
+    const specialty = trade && specialties.includes(uiState.craftSpecialty) ? uiState.craftSpecialty : '';
+    const visible = board.production.filter(entry => ['active', 'awaitingStorage'].includes(entry.status) ||
+        (matching.includes(entry) && (!specialty || entry.specialty === specialty)));
+    const filters = (key, label, values, selected) => `<div class="action-filters" role="group" aria-label="${label}">
+        ${['', ...values].map(value => `<button class="quiet-button" type="button" data-craft-${key}="${escapeAttr(value)}" aria-pressed="${value === selected}">${escapeHtml(value || label)}</button>`).join('')}</div>`;
+    const books = (board.lessons ?? []).filter(entry => entry.kind !== 'Individual pattern');
+    const patterns = (board.lessons ?? []).filter(entry => entry.kind === 'Individual pattern');
+    const production = `
+        ${board.workshops.filter(shop => shop.action).map(shop =>
+            `<div class="view-links"><small>${escapeHtml(shop.stationTags.map(formatType).join(' · '))}</small>${serviceActionButton(shop.action)}</div>`).join('')}
+        <p class="muted">Study a reference at a workshop to learn its recipes. Reading costs no Coin or supplies and grants no practice.</p>
+        ${books.map(entry => `<p>${serviceActionButton(entry.action)} <small>${entry.kind} · ${entry.recipes.length} recipes</small></p>`).join('')}
+        ${patterns.length ? `<details><summary>Individual patterns (${patterns.length})</summary>${patterns.map(entry => serviceActionButton(entry.action)).join('')}</details>` : ''}
+        ${filters('trade', 'All trades', trades, trade)}
+        ${trade && specialties.length > 1 ? filters('specialty', 'All specialties', specialties, specialty) : ''}
+        <div class="nearby-list opportunity-list">${visible.map(renderProductionServiceCard).join('')}</div>`;
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
             ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletCoin))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletCoin))}</small>`)}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
-                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} known here</small></div>
+                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.filter(entry => entry.learned).length)} known recipes</small></div>
                 ${production}
             </section>` : ''}
-            ${show('trade') ? renderTradeServices(board.trade, uiState) : ''}
+            ${show('trade') ? board.available ? renderTradeServices(board.trade, uiState) : '<p>No local merchant services here.</p>' : ''}
         </section>
     `;
 }
@@ -643,8 +661,10 @@ function renderProductionServiceCard(entry) {
         : '';
     return `
         <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}">
-            <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(formatType(entry.kind))} · ${escapeHtml(entry.status)}</small></div>
+            <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.stage)} · ${escapeHtml(entry.status)}</small></div>
             ${entry.tradeLabel ? `<p class="muted">${escapeHtml(entry.tradeLabel)} · ${escapeHtml(entry.facilityRequirement)}${entry.facilityName ? ` · ${escapeHtml(entry.facilityName)}` : ''}</p>` : ''}
+            <p>${escapeHtml(entry.parent)} · ${escapeHtml(formatType(entry.specialty))} · ${escapeHtml(formatType(entry.proficiencyId))} ${entry.proficiency} / ${entry.minProficiency} required</p>
+            <p>Workplace: ${escapeHtml(entry.requiredStationTags.join(', ') || 'No station needed')} · Tools: ${escapeHtml(entry.tools.map(tool => tool.tag + (tool.available ? ' ready' : ' missing')).join(', ') || 'No portable tool required')}</p>
             <p><strong>Use:</strong> ${escapeHtml(inputs || 'No carried materials required')}</p>
             <p><strong>Make:</strong> ${escapeHtml(outputs)}</p>
             <p><strong>Time:</strong> ${escapeHtml(formatDuration(entry.durationSeconds))} · ${escapeHtml(formatType(entry.proficiencyId))} ${escapeHtml(entry.proficiency)} → +${escapeHtml(entry.proficiencyGain)} practice</p>

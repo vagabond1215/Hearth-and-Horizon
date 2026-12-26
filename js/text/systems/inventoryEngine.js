@@ -225,6 +225,10 @@ export function describeEquipmentAndWardrobes(state, context = {}) {
 export function setHomeAccess(state, isAtHome) {
     const inventoryState = state.player?.inventoryState ?? state.inventoryState;
     if (!inventoryState) return { ok: false, message: 'No inventory container state found.' };
+    const legacyAssets = inventoryState.home.placedFurniture.length || Object.values(inventoryState.containers)
+        .some(container => getContainerDefinition(container.id)?.access === INVENTORY_ACCESS_CONTEXTS.HOME && container.items?.length);
+    if (isAtHome && (!legacyAssets || state.currentPlaceId !== state.player?.progression?.unlockedHomePoints?.[0] || state.travel?.active))
+        return { ok: false, message: 'No established storage is available here.' };
     inventoryState.home.isAtHome = Boolean(isAtHome);
     return { ok: true, message: `Home-storage context: ${inventoryState.home.isAtHome ? 'entered' : 'left'}.` };
 }

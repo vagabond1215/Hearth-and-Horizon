@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,7 +16,7 @@ import {
 import {
     listStarterBronzeMartialProcessDefinitions,
 } from '../js/text/data/starterBronzeMartialProductionCatalog.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import {
     createAccountWithPassword,
     loadActiveCharacter,
@@ -65,7 +66,7 @@ function addCanonicalItem(state, itemId, quantity = 1) {
 }
 
 function completeProduction(state, processId, options = {}) {
-    const started = startProductionWork(state, processId, options);
+    const started = options.stationTags?.length ? startAtWorkshop(state, processId, options.stationTags[0]) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -126,7 +127,7 @@ test('A2 bronze martial recipes reuse existing alloy wood textile and hardware s
 });
 
 test('A1 crafted Field Knife binds into A2 Bronze Harness assembly', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     gainWorkProficiency(state, 'metalworking', 4);
     gainWorkProficiency(state, 'crafting', 2);
 
@@ -155,7 +156,7 @@ test('A1 crafted Field Knife binds into A2 Bronze Harness assembly', () => {
 });
 
 test('crafted bronze sword cap and harness drive canonical combat profile and weapon cadence', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     gainWorkProficiency(state, 'metalworking', 4);
 
     addCanonicalItem(state, 'item-material-bronze-ingot');
@@ -203,7 +204,7 @@ test('crafted bronze martial loadout preserves canonical identities and provenan
     installStorage();
     assert.equal(createAccountWithPassword('A2 Bronzesmith', 'pwd', { persistentLogin: true }).ok, true);
 
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.player.identity.name = 'Bronzesmith';
     gainWorkProficiency(state, 'metalworking', 4);
 

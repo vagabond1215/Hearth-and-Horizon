@@ -1,10 +1,11 @@
+import { recipeTrade } from '../data/recipeTrades.js';
+import { availableLessons, knowsRecipe } from './recipeKnowledge.js';
 import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import { getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
-import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, getProductionTradeOperation, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
+import { describeTradeOperation, facilityMatchesOperation, getPoiFacility, FACILITY_CAPABILITIES } from '../data/tradeWorkshopCatalog.js';
 import { collectAccessibleFacilities } from './facilityEngine.js';
 import { findItemInContainer, getContainerItemQuantity } from './inventoryEngine.js';
-import { getPoisForPlace } from '../data/pointsOfInterest.js';
 import { getKnownPoisForPlace, getPlayerFacingPoiName, getCurrentLocalAnchor, requiresPoiEntryTransition, canDirectlyNavigateToPoi } from './localKnowledgeEngine.js';
 import { getShopCatalogForPoi } from '../data/shopCatalogs.js';
 import { createCampaignRecoveryModel } from './campaignRecoveryEngine.js';
@@ -24,23 +25,20 @@ export const SETTLEMENT_SERVICE_BOARD_VERSION = 4;
 
 export function createSettlementServiceBoard(state) {
     const placeId = state?.currentPlaceId ?? null;
-    if (!state?.player || !isSettlementLocality(placeId)) return emptyBoard(placeId);
+    if (!state?.player) return emptyBoard(placeId);
+    const local = isSettlementLocality(placeId);
 
     const actions = [];
-    const localPois = state
+    const localPois = local
         ? getKnownPoisForPlace(state, placeId, { includeRemembered: true }).map((poi) => ({ ...poi, name: getPlayerFacingPoiName(state, poi) }))
-        : getPoisForPlace(placeId);
+        : [];
     const workshopPois = localPois
         .map((poi) => ({ poi, stationTags: getWorkstationTagsForPoi(poi) }))
         .filter((entry) => entry.stationTags.length > 0);
     const accessibleFacilities = collectAccessibleFacilities(state);
     const currentStationTags = new Set(collectAvailableWorkstationTags(state));
     const homeStationTags = new Set(collectHomeWorkstationTags(state));
-    const localStationTags = new Set([
-        ...workshopPois.flatMap((entry) => entry.stationTags),
-        ...homeStationTags,
-    ]);
-    const merchant = findCurrentShopPoi(state);
+    const merchant = local && findCurrentShopPoi(state);
     const schedule = merchant && getPoiScheduleStatus(state, merchant);
     const currentShopPoi = merchant && localPois.some(poi => poi.id === merchant.id)
         && (!schedule.scheduled || schedule.available)
@@ -86,17 +84,15 @@ export function createSettlementServiceBoard(state) {
             });
         });
 
+    const lessons = (local ? availableLessons(state) : []).map(source => {
+        const action = createAction('study:' + source.id, 'Study · ' + source.name, 'recipe.study', { sourceId: source.id }, 'work');
+        actions.push(action);
+        return { ...source, action };
+    });
+    const unfinished = new Set((state.work?.records ?? []).filter(record => ['active', 'awaitingStorage'].includes(record.status))
+        .map(record => record.data?.processId));
     const production = listProductionDefinitions()
-        .filter((definition) => {
-            const operation = getProductionTradeOperation(definition.id);
-            if (operation.classification === 'pilot') {
-                // Show the requirements when a known local facility supports the trade, even if its grade is too low.
-                // Only a fully capable facility may be proposed as a destination.
-                const relevant = entry => entry?.tradeIds.includes(operation.tradeId);
-                return accessibleFacilities.some(relevant) || workshopPois.some(({ poi }) => relevant(getPoiFacility(poi.id)));
-            }
-            return definition.requiredStationTags.every((tag) => localStationTags.has(tag));
-        })
+        .filter(definition => unfinished.has(definition.id) || knowsRecipe(state, definition.id))
         .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions));
 
     const trade = createTradeModel(state, currentShopPoi, currentShopCatalog, localShops, actions);
@@ -104,12 +100,13 @@ export function createSettlementServiceBoard(state) {
 
     return Object.freeze({
         version: SETTLEMENT_SERVICE_BOARD_VERSION,
-        available: true,
+        available: local,
         placeId,
         walletCoin: Math.max(0, Number(state.player.wallet?.coin) || 0),
         currentStationTags: Object.freeze(Array.from(currentStationTags)),
         homeWorkshop,
         workshops: Object.freeze(workshops),
+        lessons,
         production: Object.freeze(production),
         trade,
         recovery,
@@ -190,6 +187,13 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
     return Object.freeze({
         id: definition.id,
         name: definition.name,
+        ...recipeTrade(definition),
+        stage: definition.kind === 'salvage' ? 'Salvage'
+            : definition.kind === 'processing' ? 'Processing'
+            : outputs.some(item => item.sinks.includes('craftIngredient') || item.sinks.includes('processInput')) ? 'Component' : 'Finished goods',
+        learned: knowsRecipe(state, definition.id),
+        minProficiency: definition.minProficiency,
+        tools: definition.requiredToolTags.map(tag => ({ tag, available: check.availableToolTags.includes(tag) })),
         kind: definition.kind,
         status,
         available: check.ok,

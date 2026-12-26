@@ -1,7 +1,8 @@
+import { createArtisanState } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { getPlace } from '../js/text/data/places.js';
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
@@ -41,7 +42,7 @@ test('T2e wire drawing has explicit grade and capability, ordinary entry, and at
     assert.equal(facilityMatchesOperation({...facility,grade:2},op),false);
     assert.equal(facilityMatchesOperation(getPoiFacility(foundry),op),false);
     assert.equal(facilityMatchesOperation(getPoiFacility('poi-sandoria-n-mevreauche'),op),false);
-    const state=createNewGameState({nationId:'brasshaven'});
+    const state=createArtisanState({nationId:'brasshaven'});
     refused(state,/No accessible classified facility/,{stationTags:['forge']});
     add(state,ingot,1);sight(state,studio);
     const entry=createSettlementServiceBoard(state).production.find(row=>row.id===draw);
@@ -56,7 +57,7 @@ test('T2e wire drawing has explicit grade and capability, ordinary entry, and at
     assert.equal(setPositionAndDiscover(state,'brasshaven-foundry-hall',place.coordinateSystem.start).ok,true);
     sight(state,foundry);assert.equal(visitLocalityPoi(state,foundry).ok,true);
     refused(state,/lacks the required trade capability/,{stationTags:['forge']});
-    const missing=createNewGameState({nationId:'brasshaven'});
+    const missing=createArtisanState({nationId:'brasshaven'});
     gainWorkProficiency(missing,'metalworking',2);sight(missing,studio);assert.equal(enterLocalityPoi(missing,studio).ok,true);
     refused(missing,/Requires 1 Redstone Copper Ingot/);
 });
@@ -65,7 +66,7 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     const values=new Map();
     globalThis.localStorage={getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key)};
     assert.equal(createAccountWithPassword('T2e Auditor','pwd',{persistentLogin:true}).ok,true);
-    let state=createNewGameState({nationId:'brasshaven',name:'Wire Auditor'});
+    let state=createArtisanState({nationId:'brasshaven',name:'Wire Auditor'});
     add(state,ore,2,[{type:'gathering',sourceId:'source-south-redstone-copper-seam',placeId:'south-redstone-reach',action:'mine',data:{worldTimeSeconds:0,units:2}}]);
     sight(state,studio);assert.equal(enterLocalityPoi(state,studio).ok,true);
     assert.equal(getWorkProficiency(state.player,'metalworking'),0);

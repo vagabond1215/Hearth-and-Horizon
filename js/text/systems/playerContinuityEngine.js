@@ -387,8 +387,9 @@ function createForesterManufacturingOpportunity(state, definition, offerPlace, i
     }
     const recipe = processes[0] ?? gloves;
     const check = checkProductionRequirements(state, recipe);
-    if (check.ok) return result(`Ready to ${recipe.name.toLowerCase()}.`, 'ready',
-        action(`start-${recipe.id}`, `Start · ${recipe.name}`, 'production.start', { processId: recipe.id }));
+    if (check.facility.ok && state.activePoiId === tannery.id) return result(
+        check.ok ? `Ready to ${recipe.name.toLowerCase()}.` : 'Study Basic Leatherworking at the tannery and check the requirements in Craft.',
+        'ready', action('open-glove-workshop', 'Open Craft', 'ui.view.open', { view: 'craft', section: 'workshop' }), check.blockers);
     if (check.blockers.some((blocker) => blocker.startsWith('Requires workstation:') || blocker.startsWith('Requires facility:'))) {
         if (state.currentPlaceId !== tannery.placeId) {
             const step = createReturnStep(state, definition);

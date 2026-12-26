@@ -95,10 +95,10 @@ test('Brasshaven first regional loop leaves and returns with persistent material
 
     step = livelihood(state);
     assert.equal(step.status, 'ready');
-    assert.equal(step.action.intent, 'production.start');
-    assert.equal(step.action.payload.processId, 'process-redstone-copper-ingot');
+    assert.equal(step.action.intent, 'ui.view.open');
+    assert.equal(step.action.payload.view, 'craft');
 
-    const production = startProductionWork(state, step.action.payload.processId);
+    const production = startProductionWork(state, 'process-redstone-copper-ingot');
     assert.equal(production.ok, true, production.display?.text ?? production.reason);
     assert.equal(inventoryQuantity(state, 'item-redstone-copper-ore'), 0, 'production consumes ore at start');
     step = livelihood(state);

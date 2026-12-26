@@ -7,7 +7,6 @@ import { getContainerCapacity, unlockInventoryContainer } from './inventoryEngin
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import {
     contributeProjectMaterial,
-    createProject,
     ensureProjectState,
     findProject,
     getProjectProgress,
@@ -43,23 +42,11 @@ export function beginHomeInfrastructureProject(state, improvementId = DEFAULT_HO
         return failure('home.benefit-exists', `${benefitName(definition)} is already ready for the road.`);
     }
 
-    return createProject(state, {
-        kind: definition.projectKind,
-        label: definition.name,
-        laborSeconds: definition.laborSeconds,
-        materials: definition.materials.map((material) => ({
-            itemId: material.itemId,
-            name: material.name,
-            quantity: material.quantity,
-        })),
-        data: {
-            homeInfrastructureId: definition.id,
-            homePlaceId: getHomePlaceId(state),
-            furnitureId: definition.benefit.furnitureId ?? null,
-            containerId: definition.benefit.containerId ?? null,
-            completionApplied: false,
-        },
-    });
+    // The old project grants an installed benefit directly. Preserve existing contracts,
+    // but never issue a new one without an actual placement or portable output owner.
+    return failure('home.placement-required', definition.benefit.kind === 'container'
+        ? 'A field satchel must be made and fitted as portable gear.'
+        : 'You need an established dwelling and a suitable place to install this furnishing.');
 }
 
 export function contributeHomeInfrastructureMaterial(state, projectId, itemId, quantity = 1) {
@@ -159,14 +146,16 @@ export function createHomeInfrastructureModel(state) {
     if (!state?.player || !definitions.length) return emptyHomeModel();
 
     const homePlaceId = getHomePlaceId(state);
-    const atHome = isAtHomePlace(state);
     const placedFurnitureIds = state.player.inventoryState?.home?.placedFurniture ?? [];
+    const atHome = isAtHomePlace(state) && (placedFurnitureIds.length > 0 || listProjects(state).some(project =>
+        project.data?.homeInfrastructureId && project.status !== PROJECT_STATUSES.CANCELLED));
     const storageCapacity = calculateFurnitureStorageCapacity(placedFurnitureIds);
     const entries = [];
     const actions = [];
 
     for (const definition of definitions) {
         const project = findHomeInfrastructureProject(state, definition.id);
+        if (!project || project.status === PROJECT_STATUSES.CANCELLED) continue;
         const materials = buildMaterialState(state, definition, project);
         const opportunity = createHomeOpportunity(state, definition, project, materials, { atHome, storageCapacity });
         entries.push(opportunity);
@@ -175,7 +164,7 @@ export function createHomeInfrastructureModel(state) {
 
     return Object.freeze({
         version: HOME_INFRASTRUCTURE_VERSION,
-        available: Boolean(homePlaceId),
+        available: Boolean(entries.length || placedFurnitureIds.length),
         homePlaceId,
         homePlaceName: homePlaceName(state),
         atHome,
@@ -284,11 +273,7 @@ function createHomeOpportunity(state, definition, project, materials, { atHome, 
     let blockers = [];
     let action = null;
 
-    if (!effectiveProject) {
-        progress = `Planning only; nothing is built or consumed yet. You will need ${materials.map((entry) => `${entry.required} ${entry.name} (${entry.carried} carried)`).join(', ')} and ${formatDuration(definition.laborSeconds)} of labor at your lodging. ${definition.benefitSummary}`;
-        if (atHome) action = homeAction(`home:${definition.id}:begin`, `Plan · ${name}`, 'home.infrastructure.begin', { improvementId: definition.id });
-        else progress = `Return to ${homeName} to lay out the work. ${progress}`;
-    } else if (completed) {
+    if (completed) {
         status = 'complete';
         summary = `${name} is complete at your lodging in ${homeName}.`;
         progress = describeCompletedBenefit(definition, storageCapacity, state);

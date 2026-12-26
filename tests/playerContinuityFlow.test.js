@@ -105,8 +105,8 @@ test('PX4 turns the proven Brasshaven copper loop into persistent commitment and
 
     view = model(state);
     work = livelihood(view);
-    assert.equal(work.action.intent, 'production.start');
-    assert.equal(startProductionWork(state, work.action.payload.processId).ok, true);
+    assert.equal(work.action.intent, 'ui.view.open');
+    assert.equal(startProductionWork(state, 'process-redstone-copper-ingot').ok, true);
 
     view = model(state);
     work = livelihood(view);

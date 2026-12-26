@@ -1,3 +1,4 @@
+import { recipeKey } from '../js/text/systems/recipeKnowledge.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { learnLocality, useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
@@ -37,6 +38,7 @@ test('one settlement service board derives existing workshop and merchant breadt
         assert.deepEqual(board.trade.localShops, [], 'fresh arrival must not enumerate unknown merchants');
 
         learnLocality(state);
+        state.player.keyItems.push(recipeKey(proof.processId));
         board = createSettlementServiceBoard(state);
         const workshop = board.workshops.find((entry) => entry.poiId === proof.workshopPoiId);
         assert.ok(workshop, `${proof.nationId} should derive its authored workshop POI`);

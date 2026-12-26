@@ -1,3 +1,4 @@
+import { existingProject } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -61,6 +62,7 @@ test('0.8.100 turns real regional materials and fictional labor into an exactly-
 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Foothold Auditor' });
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
+    existingProject(state, 'storage-chest');
     const initialHome = createHomeInfrastructureModel(state);
     assert.equal(initialHome.atHome, true);
     assert.equal(initialHome.storageCapacity, 3, 'starting furnishings provide three home-storage slots');
@@ -70,16 +72,14 @@ test('0.8.100 turns real regional materials and fictional labor into an exactly-
     assert.ok(homeGroup);
     assert.equal(homeGroup.label, 'Home & Foothold');
     const initialEntry = homeGroup.entries[0];
-    assert.equal(initialEntry.status, 'ready');
-    assert.equal(initialEntry.action.intent, 'home.infrastructure.begin');
+    assert.equal(initialEntry.status, 'blocked');
+    assert.equal(initialEntry.action, null);
     assert.match(initialEntry.summary, /travel chest|lodging/i);
     assert.match(initialEntry.progress, /5 home-storage slots/i);
 
     addMaterial(state, 'item-elderwood-resin-board', 2);
     addMaterial(state, 'item-redstone-copper-ingot', 1);
 
-    const begun = dispatchOpportunity(state, uiState);
-    assert.equal(begun.entry.action.intent, 'home.infrastructure.begin');
     assert.equal(state.projects.records.length, 1);
     assert.equal(state.projects.records[0].kind, 'home.infrastructure.storage-chest');
 

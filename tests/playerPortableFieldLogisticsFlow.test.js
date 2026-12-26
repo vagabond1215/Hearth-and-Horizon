@@ -1,3 +1,4 @@
+import { existingProject } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { learnLocality, moveToKnownLocality } from './helpers/localKnowledgeTestSupport.js';
@@ -94,20 +95,21 @@ test('0.8.400 earns portable Field Satchel capacity without turning it into free
     state.player.wallet.coin = 300;
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
 
+    existingProject(state, 'field-satchel');
     const initialHome = createHomeInfrastructureModel(state);
     const initialSatchel = initialHome.entries.find((entry) => entry.id === SATCHEL_ENTRY_ID);
     assert.ok(initialSatchel);
     assert.equal(state.player.inventoryState.containers.fieldSatchel.unlocked, false);
     assert.equal(getContainerCapacity(state.player.inventoryState, 'fieldSatchel'), 8);
     assert.equal(isContainerAccessible(state.player.inventoryState, 'fieldSatchel'), false);
-    assert.equal(initialSatchel.action.intent, 'home.infrastructure.begin');
+    assert.equal(initialSatchel.action, null);
     assert.match(initialSatchel.progress, /8 portable slots/i);
     assert.match(initialSatchel.motivation, /still counts as carried transport load/i);
 
     addMaterial(state, 'item-elderwood-hide-binding', 2);
     addMaterial(state, 'item-copper-trail-clasp', 1);
 
-    assert.equal(dispatchSatchelOpportunity(state, uiState).entry.action.intent, 'home.infrastructure.begin');
+    assert.equal(initialSatchel.action, null);
     assert.equal(state.projects.records.length, 1);
     assert.equal(state.projects.records[0].kind, 'home.infrastructure.field-satchel');
 

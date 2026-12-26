@@ -1,3 +1,4 @@
+import { withLegacyStorage } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -326,6 +327,7 @@ test('item inspection shows behavior metadata for latent enchantment charges and
 test('item inspection searches accessible non-wardrobe containers for consumables and materials', () => {
     const state = createInitialState();
     const inventoryState = state.player.inventoryState;
+    withLegacyStorage(state);
     setHomeAccess(state, true);
     addItemToContainer(inventoryState, 'homeSafe', potion());
     addItemToContainer(inventoryState, 'storage', craftingMaterial());

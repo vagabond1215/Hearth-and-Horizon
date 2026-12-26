@@ -1,3 +1,4 @@
+import { existingProject } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -83,14 +84,16 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
     let state = createNewGameState({ nationId: 'thornwall', name: 'Workshop Auditor' });
     const uiState = createUiState({ screen: 'game', activeView: 'journal' });
 
+    state.player.keyItems.push('book-basic-wood');
+    existingProject(state, 'joiners-workbench');
     const initialHome = createHomeInfrastructureModel(state);
     assert.equal(initialHome.atHome, true);
     assert.equal(initialHome.storageCapacity, 3);
-    assert.ok(initialHome.entries.some((entry) => entry.id === 'home-infrastructure-storage-chest'));
+    assert.equal(initialHome.entries.length, 1);
     const initialWorkbench = initialHome.entries.find((entry) => entry.id === 'home-infrastructure-joiners-workbench');
     assert.ok(initialWorkbench);
-    assert.equal(initialWorkbench.status, 'ready');
-    assert.equal(initialWorkbench.action.intent, 'home.infrastructure.begin');
+    assert.equal(initialWorkbench.status, 'blocked');
+    assert.equal(initialWorkbench.action, null);
     assert.match(initialWorkbench.progress, /woodshop workstation at home/i);
     assert.deepEqual(collectHomeWorkstationTags(state), []);
 
@@ -101,8 +104,6 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
     addItem(state, 'item-elderwood-resin-board', 2);
     addItem(state, 'item-copper-trail-clasp', 1);
 
-    const begun = dispatchHomeEntry(state, uiState);
-    assert.equal(begun.entry.action.intent, 'home.infrastructure.begin');
     const project = state.projects.records.find((entry) => entry.data?.homeInfrastructureId === 'joiners-workbench');
     assert.ok(project);
     assert.equal(project.kind, 'home.infrastructure.joiners-workbench');
@@ -203,6 +204,7 @@ test('0.8.200 turns a home improvement into a real reusable woodshop capability 
     // The completed and reopened real Builder project now supplies a classified installation, not a generic station override.
     addItem(state, 'item-elderwood-crown-oak-timber', 1);
     addItem(state, 'field-knife', 1);
+    state.player.keyItems.push('pattern-craft-material-oak-plank', 'pattern-craft-material-maple-fine-board');
     const plank = checkProductionRequirements(state, 'craft-material-oak-plank');
     assert.equal(plank.ok, true, plank.blockers.join(' '));
     assert.equal(plank.facility.facility.furnitureId, 'joiners-workbench');

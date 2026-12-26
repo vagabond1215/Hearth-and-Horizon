@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import { exploreTowardFixture } from './helpers/localKnowledgeTestSupport.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,7 +79,7 @@ test('production catalog proves processing crafting cooking salvage and a lossy 
 });
 
 test('work proficiency improves duration but cannot be reduced by a lower later cap', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     assert.equal(workDurationForProficiency(300, 0), 300);
     gainWorkProficiency(state, 'metalworking', 100);
     assert.equal(workDurationForProficiency(300, getWorkProficiency(state.player, 'metalworking')), 150);
@@ -89,7 +90,7 @@ test('work proficiency improves duration but cannot be reduced by a lower later 
 });
 
 test('environmental gathering is timed, uses equipped tool tags, gains character work proficiency, and owns movement', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     state.currentPlaceId = 'south-redstone-reach';
     state.location = 'South Redstone Reach';
     addEquipment(state, 'prospector-pick');
@@ -114,7 +115,7 @@ test('environmental gathering is timed, uses equipped tool tags, gains character
 });
 
 test('processing consumes inputs at start and materializes provenance-bearing output only at completion', () => {
-    const state = createNewGameState({ nationId: 'brasshaven' });
+    const state = createArtisanState({ nationId: 'brasshaven' });
     enterCopperStudio(state);
     addItem(state, getResourceItem('item-redstone-copper-ore'), 2);
 
@@ -136,7 +137,7 @@ test('processing consumes inputs at start and materializes provenance-bearing ou
 });
 
 test('crafted production equipment is a real equippable item rather than a log-only reward', () => {
-    const state = createNewGameState({ nationId: 'brasshaven' });
+    const state = createArtisanState({ nationId: 'brasshaven' });
     enterCopperStudio(state);
     addItem(state, getProductionItem('item-redstone-copper-ingot'));
     addItem(state, getResourceItem('item-starfen-reed-fiber'));
@@ -151,7 +152,7 @@ test('crafted production equipment is a real equippable item rather than a log-o
 });
 
 test('completed production persists pending outputs when storage is full and claims them exactly once later', () => {
-    const state = createNewGameState({ nationId: 'brasshaven' });
+    const state = createArtisanState({ nationId: 'brasshaven' });
     enterCopperStudio(state);
     addItem(state, getResourceItem('item-redstone-copper-ore'), 2);
     for (let index = 0; index < 29; index += 1) {
@@ -179,7 +180,7 @@ test('completed production persists pending outputs when storage is full and cla
 });
 
 test('locality POI tags provide workstation context without exposing a separate facility database', () => {
-    const state = createNewGameState({ nationId: 'mistmere' });
+    const state = createArtisanState({ nationId: 'mistmere' });
     assert.equal(state.currentPlaceId, 'mistmere-canal-ward');
     const focused = useKnownPoi(state, 'poi-waters-chomo-jinjahl', 'guild');
     assert.equal(focused.ok, true);
@@ -205,12 +206,12 @@ test('character resource recovery automatically composes equipped tools and pers
 
 
 test('production can bind a portable inventory tool without consuming it and releases the binding on completion', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     gainWorkProficiency(state, 'crafting', 1);
     addEquipment(state, 'field-knife');
     addItem(state, getCanonicalResourceItem('item-elderwood-ash-timber'));
 
-    const started = startProductionWork(state, 'craft-material-ash-handle-blank', { stationTags: ['woodshop'] });
+    const started = startAtWorkshop(state, 'craft-material-ash-handle-blank', 'woodshop');
 
     assert.equal(started.ok, true, started.display?.text);
     assert.deepEqual(started.data.work.data.toolBindings.map((entry) => ({
@@ -229,14 +230,14 @@ test('production can bind a portable inventory tool without consuming it and rel
 });
 
 test('production binds an equipped tool and prevents unequipping or replacing it during active work', () => {
-    const state = createNewGameState();
+    const state = createArtisanState();
     gainWorkProficiency(state, 'crafting', 1);
     addEquipment(state, 'field-knife');
     addEquipment(state, 'bronze-dagger');
     addItem(state, getCanonicalResourceItem('item-elderwood-ash-timber'));
     assert.match(equipItem(state, 'Field Knife'), /Equipped Field Knife/);
 
-    const started = startProductionWork(state, 'craft-material-ash-handle-blank', { stationTags: ['woodshop'] });
+    const started = startAtWorkshop(state, 'craft-material-ash-handle-blank', 'woodshop');
 
     assert.equal(started.ok, true, started.display?.text);
     assert.equal(started.data.work.data.toolBindings[0].sourceType, 'equipment');

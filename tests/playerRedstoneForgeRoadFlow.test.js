@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -12,7 +13,7 @@ import {
     REGIONAL_CONTENT_PACKS,
 } from '../js/text/data/regionalContentPacks.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { activateAbility } from '../js/text/systems/abilityEngine.js';
 import { grantCapability } from '../js/text/systems/capabilityEngine.js';
 import {
@@ -38,7 +39,7 @@ function addItem(state, item, quantity = 1) {
 }
 
 function completeForgeWork(state, processId) {
-    const started = startProductionWork(state, processId, { stationTags: ['forge'] });
+    const started = startAtWorkshop(state, processId, 'forge');
     assert.equal(started.ok, true, started.display?.text ?? started.code);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -77,7 +78,7 @@ test('Redstone Forge-Road is one Pack-v2-owned connected production, contract, a
 });
 
 test('Redstone field inputs become provenance-bearing caravan hardware through existing forge work and satisfy a real contract exactly once', () => {
-    const state = createNewGameState({ nationId: 'brasshaven' });
+    const state = createArtisanState({ nationId: 'brasshaven' });
     assert.equal(state.currentPlaceId, 'brasshaven-market-ring');
 
     gainWorkProficiency(state, 'metalworking', 2, { sourceId: 'redstone-prior-copper-work' });
@@ -119,7 +120,7 @@ test('Redstone field inputs become provenance-bearing caravan hardware through e
 });
 
 test('a Redstone technique is character-owned and executable through the existing ability engine', () => {
-    const state = createNewGameState({ nationId: 'brasshaven', mainJobId: 'vanguard' });
+    const state = createArtisanState({ nationId: 'brasshaven', mainJobId: 'vanguard' });
     grantCapability(state.player, 'technique-ridge-breaker', { source: 'instruction', worldSeconds: state.worldTime.totalSeconds });
     setLearnedSkill(state.player, 'axe', 2);
     state.player.equipment.mainHand = getEquipmentCatalogEntry('bronze-axe');

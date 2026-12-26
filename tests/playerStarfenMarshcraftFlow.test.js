@@ -1,3 +1,4 @@
+import { createArtisanState, startAtWorkshop } from './helpers/workshopFixtures.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -12,7 +13,7 @@ import {
     STARFEN_MARSHCRAFT_PACK,
 } from '../js/text/data/regionalContentPacks.js';
 import { getCanonicalResourceItem } from '../js/text/data/resourceItemRegistry.js';
-import { createNewGameState } from '../js/text/gameState.js';
+
 import { knowsCapability } from '../js/text/systems/capabilityEngine.js';
 import {
     acceptCommitment,
@@ -39,7 +40,7 @@ function addItem(state, item, quantity = 1) {
 }
 
 function completeWork(state, processId, stationTag) {
-    const started = startProductionWork(state, processId, { stationTags: stationTag ? [stationTag] : [] });
+    const started = stationTag ? startAtWorkshop(state, processId, stationTag) : startProductionWork(state, processId);
     assert.equal(started.ok, true, started.display?.text ?? started.code);
     advanceWorldTime(state, started.data.task.durationSeconds);
     const results = reconcileProductionWork(state);
@@ -86,7 +87,7 @@ test('Starfen Marshcraft remains a regional production and community tranche whi
 });
 
 test('Starfen wetland inputs become provenance-bearing medicine and civic delivery without gating universal magic', () => {
-    const state = createNewGameState({ nationId: 'mistmere', mainJobId: 'lifewarden' });
+    const state = createArtisanState({ nationId: 'mistmere', mainJobId: 'lifewarden' });
     assert.equal(state.currentPlaceId, 'mistmere-canal-ward');
     gainWorkProficiency(state, 'cooking', 2, { sourceId: 'starfen-prior-kitchen-work' });
 
@@ -124,7 +125,7 @@ test('Starfen wetland inputs become provenance-bearing medicine and civic delive
 });
 
 test('regional Current Reading instruction still checks character training atomically because it is field knowledge, not magic', () => {
-    const state = createNewGameState({ nationId: 'mistmere', mainJobId: 'wayfinder' });
+    const state = createArtisanState({ nationId: 'mistmere', mainJobId: 'wayfinder' });
     addItem(state, getProductionItem('item-starfen-marsh-survey-kit'), 1);
 
     const beforeCoin = state.player.wallet.coin;
@@ -146,7 +147,7 @@ test('regional Current Reading instruction still checks character training atomi
 });
 
 test('Pelu and Tavi availability derives from canonical fictional time without a second social clock', () => {
-    const state = createNewGameState({ nationId: 'mistmere' });
+    const state = createArtisanState({ nationId: 'mistmere' });
     const peluMorning = getNpcScheduleStatus(state, 'npc-mistmere-pelu-senn');
     const taviMorning = getNpcScheduleStatus(state, 'npc-mistmere-tavi-meren');
     assert.equal(peluMorning.available, true);
