@@ -1,6 +1,6 @@
 import { getProductionDefinition } from '../data/productionCatalog.js';
 
-// Pure evidence contract. Persistence and award authority are wired separately.
+// Recipe-specific evidence; eligibility and learning formulas remain separate.
 const fields = Object.freeze(['studySessions', 'successfulExecutions']);
 export function emptyRecipeFamiliarity() {
     return Object.freeze({ studySessions: 0, successfulExecutions: 0 });
@@ -24,12 +24,21 @@ export function validateRecipeFamiliarity(records) {
 
 // Called only by authoritative production resolution, never by collection or projection.
 export function recordSuccessfulRecipeExecution(state, id) {
+    return recordEvidence(state, id, 'successfulExecutions');
+}
+
+// Called by authorized study, not by viewing reference collections.
+export function recordRecipeStudy(state, id) {
+    return recordEvidence(state, id, 'studySessions');
+}
+
+function recordEvidence(state, id, field) {
     if (!getProductionDefinition(id) || !state?.player?.progression) return false;
     const progression = state.player.progression;
     const records = progression.recipeFamiliarity ?? {};
     const previous = Object.hasOwn(records, id) ? records[id] : emptyRecipeFamiliarity();
     progression.recipeFamiliarity = { ...records, [id]: {
-        ...previous, successfulExecutions: Math.min(Number.MAX_SAFE_INTEGER, previous.successfulExecutions + 1),
+        ...previous, [field]: Math.min(Number.MAX_SAFE_INTEGER, previous[field] + 1),
     } };
     return true;
 }

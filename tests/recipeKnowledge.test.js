@@ -81,6 +81,7 @@ test('studio study is local, idempotent, bounded and independent from proficienc
     assert.ok(knowsRecipe(state, pattern.recipes[0]));
     assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
     assert.ok(!studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.deepEqual(state.player.progression.recipeFamiliarity[draw], { studySessions: 1, successfulExecutions: 0 });
     assert.equal(state.player.keyItems.filter(id => id === 'book-apprentice-smithing').length, 1);
     assert.ok(knowsRecipe(state, draw));
     assert.ok(!knowsRecipe(state, 'craft-material-silver-setting-kit'));
@@ -98,7 +99,10 @@ test('studio study is local, idempotent, bounded and independent from proficienc
     assert.ok(!createGameViewModel(state).contextualActions.some(a => a.intent.startsWith('production.')));
     leaveLocalityPoi(state);
     assert.match(startProductionWork(state, draw, { stationTags: ['forge'] }).data.blockers.join(' '), /facility/i);
+    const evidence = JSON.stringify(state.player.progression.recipeFamiliarity);
     assert.ok(!studyRecipeSource(state, 'book-basic-smithing').ok);
+    assert.equal(JSON.stringify(state.player.progression.recipeFamiliarity), evidence);
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
 
 test('reference-backed work needs no study grant and existing work remains collectible once', () => {
