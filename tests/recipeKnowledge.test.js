@@ -10,6 +10,7 @@ import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/r
 import { getPoiReferenceCollection } from '../js/text/data/recipeReferenceCatalog.js';
 import { canConsultReferenceCollection, getAccessibleRecipeReferences } from '../js/text/systems/recipeReferenceAccessEngine.js';
 import { selectStableReferenceStock } from '../js/text/data/recipeReferenceStock.js';
+import { listRecipeAvailability } from '../js/text/systems/recipeAvailabilityEngine.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
@@ -350,4 +351,32 @@ test('optional reference stock is deterministic, bounded, unique and excludes co
     assert.deepEqual(selectStableReferenceStock({ ...request, count: -1 }), []);
     assert.deepEqual(selectStableReferenceStock({ ...request, count: 0 }), []);
     assert.deepEqual(selectStableReferenceStock({ ...request, poolId: '' }), []);
+});
+
+test('recipe-first projection exposes temporary references without granting knowledge', () => {
+    const state = fresh();
+    assert.equal(listRecipeAvailability(state).length, 4);
+    visit(state, studio);
+    const before = JSON.stringify(state);
+    const entries = listRecipeAvailability(state);
+    const entry = entries.find(row => row.recipeId === draw);
+    assert.equal(entry.knowledgeMode, 'reference');
+    assert.equal(entry.learned, false);
+    assert.equal(entry.referenceAvailable, true);
+    assert.ok(entry.sources.some(source => source.id === 'book-apprentice-smithing'));
+    assert.equal(new Set(entries.map(row => row.recipeId)).size, entries.length);
+    assert.deepEqual(entries, listRecipeAvailability(state));
+    assert.equal(JSON.stringify(state), before);
+    assert.ok(!knowsRecipe(state, draw));
+    leaveLocalityPoi(state);
+    assert.ok(!listRecipeAvailability(state).some(row => row.recipeId === draw));
+    visit(state, studio);
+    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    const learned = listRecipeAvailability(state).find(row => row.recipeId === draw);
+    assert.equal(learned.knowledgeMode, 'learned');
+    assert.equal(learned.referenceAvailable, true);
+    leaveLocalityPoi(state);
+    const independent = listRecipeAvailability(state).find(row => row.recipeId === draw);
+    assert.equal(independent.learned, true);
+    assert.equal(independent.referenceAvailable, false);
 });
