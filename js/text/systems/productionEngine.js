@@ -1,4 +1,4 @@
-import { knowsRecipe } from './recipeKnowledge.js';
+import { listRecipeAvailability } from './recipeAvailabilityEngine.js';
 import { getProductionDefinition, getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { resolveRequiredToolBindings } from './equipmentToolEngine.js';
@@ -30,7 +30,8 @@ import {
 export const PRODUCTION_ENGINE_VERSION = 4;
 
 export function listAvailableProduction(state, options = {}) {
-    return listProductionDefinitions().filter(definition => knowsRecipe(state, definition.id)).map((definition) => {
+    const available = new Set(listRecipeAvailability(state).map(entry => entry.recipeId));
+    return listProductionDefinitions().filter(definition => available.has(definition.id)).map((definition) => {
         const check = checkProductionRequirements(state, definition, options);
         return Object.freeze({
             id: definition.id,
@@ -132,7 +133,7 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
     const definition = typeof definitionOrId === 'string' ? getProductionDefinition(definitionOrId) : definitionOrId;
     if (!definition) return { ok: false, code: 'production.not-found', blockers: ['Unknown production process.'] };
     const blockers = [];
-    if (!knowsRecipe(state, definition.id)) blockers.push('Study this recipe at a suitable workplace in Craft first.');
+    if (!listRecipeAvailability(state).some(entry => entry.recipeId === definition.id)) blockers.push('Recipe not learned and no accessible reference.');
     if (state.activeBattle?.phase === 'active') blockers.push('Production cannot start during combat.');
     if (state.travel?.active) blockers.push('Production cannot start during active travel.');
     const blockingTask = getBlockingHandsOnTask(state);

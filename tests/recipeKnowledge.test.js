@@ -101,7 +101,7 @@ test('studio study is local, idempotent, bounded and independent from proficienc
     assert.ok(!studyRecipeSource(state, 'book-basic-smithing').ok);
 });
 
-test('unknown work cannot consume inputs even at the right grade with enough practice, existing work remains collectible once', () => {
+test('reference-backed work needs no study grant and existing work remains collectible once', () => {
     const state = fresh();
     visit(state, studio);
     const bag = state.player.inventoryState;
@@ -109,11 +109,11 @@ test('unknown work cannot consume inputs even at the right grade with enough pra
     assert.ok(startProductionWork(state, smelt).ok);
     assert.ok(advanceActiveActivityToCompletion(state).ok);
     assert.equal(getContainerItemQuantity(bag, 'inventory', ingot), 1);
-    assert.match(startProductionWork(state, draw).display.text, /study/i);
-    assert.equal(getContainerItemQuantity(bag, 'inventory', ingot), 1);
-    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.ok(!knowsRecipe(state, draw));
+    assert.match(craft(state, 'Metalworking'), /Reference available/);
     const started = startProductionWork(state, draw);
     assert.ok(started.ok);
+    assert.ok(!knowsRecipe(state, draw));
     const old = structuredClone(state);
     old.player.keyItems = old.player.keyItems.filter(id => !id.startsWith('book-'));
     assert.deepEqual(validateCurrentGameStateStructure(old), []);

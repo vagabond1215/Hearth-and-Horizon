@@ -634,9 +634,11 @@ function renderCraftView(model, uiState = {}) {
     const production = `
         ${board.workshops.filter(shop => shop.action).map(shop =>
             `<div class="view-links"><small>${escapeHtml(shop.stationTags.map(formatType).join(' · '))}</small>${serviceActionButton(shop.action)}</div>`).join('')}
-        <p class="muted">Study a reference at a workshop to learn its recipes. Reading costs no Coin or supplies and grants no practice.</p>
+        <p class="muted">Select a recipe directly. Accessible references permit crafting without permanent knowledge.</p>
+        <details><summary>Optional study (legacy)</summary>
         ${books.map(entry => `<p>${serviceActionButton(entry.action)} <small>${entry.kind} · ${entry.recipes.length} recipes</small></p>`).join('')}
         ${patterns.length ? `<details><summary>Individual patterns (${patterns.length})</summary>${patterns.map(entry => serviceActionButton(entry.action)).join('')}</details>` : ''}
+        </details>
         ${filters('trade', 'All trades', trades, trade)}
         ${trade && specialties.length > 1 ? filters('specialty', 'All specialties', specialties, specialty) : ''}
         <div class="nearby-list opportunity-list">${visible.map(renderProductionServiceCard).join('')}</div>`;
@@ -644,7 +646,7 @@ function renderCraftView(model, uiState = {}) {
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
             ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletCoin))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletCoin))}</small>`)}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
-                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.filter(entry => entry.learned).length)} known recipes</small></div>
+                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} recipes</small></div>
                 ${production}
             </section>` : ''}
             ${show('trade') ? board.available ? renderTradeServices(board.trade, uiState) : '<p>No local merchant services here.</p>' : ''}
@@ -662,6 +664,7 @@ function renderProductionServiceCard(entry) {
     return `
         <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}">
             <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.stage)} · ${escapeHtml(entry.status)}</small></div>
+            <p class="muted">${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : 'Existing work order'}${entry.referenceSources?.length ? ' · ' + escapeHtml(entry.referenceSources.map(source => source.name).join(', ')) : ''}</p>
             ${entry.tradeLabel ? `<p class="muted">${escapeHtml(entry.tradeLabel)} · ${escapeHtml(entry.facilityRequirement)}${entry.facilityName ? ` · ${escapeHtml(entry.facilityName)}` : ''}</p>` : ''}
             <p>${escapeHtml(entry.parent)} · ${escapeHtml(formatType(entry.specialty))} · ${escapeHtml(formatType(entry.proficiencyId))} ${entry.proficiency} / ${entry.minProficiency} required</p>
             <p>Workplace: ${escapeHtml(entry.requiredStationTags.join(', ') || 'No station needed')} · Tools: ${escapeHtml(entry.tools.map(tool => tool.tag + (tool.available ? ' ready' : ' missing')).join(', ') || 'No portable tool required')}</p>

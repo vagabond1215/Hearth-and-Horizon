@@ -1,4 +1,5 @@
 import { recipeTrade } from '../data/recipeTrades.js';
+import { listRecipeAvailability } from './recipeAvailabilityEngine.js';
 import { availableLessons, knowsRecipe } from './recipeKnowledge.js';
 import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
@@ -91,9 +92,10 @@ export function createSettlementServiceBoard(state) {
     });
     const unfinished = new Set((state.work?.records ?? []).filter(record => ['active', 'awaitingStorage'].includes(record.status))
         .map(record => record.data?.processId));
+    const availability = new Map(listRecipeAvailability(state).map(entry => [entry.recipeId, entry]));
     const production = listProductionDefinitions()
-        .filter(definition => unfinished.has(definition.id) || knowsRecipe(state, definition.id))
-        .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions));
+        .filter(definition => unfinished.has(definition.id) || availability.has(definition.id))
+        .map((definition) => createProductionEntry(state, definition, workshopPois, currentStationTags, actions, availability.get(definition.id)));
 
     const trade = createTradeModel(state, currentShopPoi, currentShopCatalog, localShops, actions);
     const recovery = createRecoveryEntry(state);
@@ -114,7 +116,7 @@ export function createSettlementServiceBoard(state) {
     });
 }
 
-function createProductionEntry(state, definition, workshopPois, currentStationTags, actions) {
+function createProductionEntry(state, definition, workshopPois, currentStationTags, actions, availability) {
     const activeRecord = (state.work?.records ?? [])
         .find((record) => record.data?.processId === definition.id && ['active', 'awaitingStorage'].includes(record.status));
     const check = checkProductionRequirements(state, definition);
@@ -192,6 +194,8 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
             : definition.kind === 'processing' ? 'Processing'
             : outputs.some(item => item.sinks.includes('craftIngredient') || item.sinks.includes('processInput')) ? 'Component' : 'Finished goods',
         learned: knowsRecipe(state, definition.id),
+        referenceAvailable: availability?.referenceAvailable ?? false,
+        referenceSources: availability?.sources ?? Object.freeze([]),
         minProficiency: definition.minProficiency,
         tools: definition.requiredToolTags.map(tag => ({ tag, available: check.availableToolTags.includes(tag) })),
         kind: definition.kind,

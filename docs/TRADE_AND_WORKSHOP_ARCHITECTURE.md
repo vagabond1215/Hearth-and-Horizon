@@ -187,3 +187,7 @@ The player selects a recipe, not an instructional book or storage location, duri
 #### PSE-03E.3 · Recipe-first availability projection
 
 [Recipe availability engine](../js/text/systems/recipeAvailabilityEngine.js) projects one entry per canonical recipe, combining learned eligibility and accessible reference provenance without mutating state. Learned mode takes precedence but reference availability remains independently observable. Unknown recipes without accessible references are omitted. This projection is not yet consumed by Craft or production start; those must be integrated together so displayed eligibility and execution authorization agree. Existing active orders remain independent of later reference loss.
+
+#### Live recipe-first integration
+
+Craft and production start now consume recipe availability; accessible references authorize recipe selection and execution subject to all existing requirements. No permanent key is granted by reference-backed execution. Source names are displayed on recipe cards. Legacy study remains optional under a disclosure until progression replacement is authorized. Active orders remain visible independently of current availability. No schema changes or numerical progression changes.
