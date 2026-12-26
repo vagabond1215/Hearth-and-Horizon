@@ -97,7 +97,7 @@ authority:
   world_civilization_geography_plan: docs/WORLD_CIVILIZATION_GEOGRAPHY_PLAN.md
   world_macro_topology: docs/WORLD_MACRO_TOPOLOGY.md
 git:
-  current_normal_work: awaiting-explicit-selection
+  current_normal_work: PSE-03E.1
   # Historical implementation freezes below. Consult the handoff for exact current evidence.
   latest_product_checkpoint_sha: 702d06bd123e1f6f85eebf7f0fdb02dd7b394359
   latest_product_checkpoint_pull_request: 414
@@ -350,14 +350,14 @@ progression:
   historical_main_sha: ef12c76903aab4837d36f44d50aa2270712b88e4
   historical_engineering_fields_below_are_not_current_work_authorization: true
   current_phase: '0.1'
-  current_track: modernization-package-c
-  current_track_status: complete-local-safe-partial
+  current_track: PSE-03E
+  current_track_status: active
   completed_track: 0.9.400-economy-production-depth
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
-  latest_bounded_unit: M6
-  latest_bounded_unit_status: complete-local
+  latest_bounded_unit: PSE-03E.1
+  latest_bounded_unit_status: active
   last_journey_unit: FJ-06
   last_journey_unit_status: engineering-closeout-complete
   historical_baseline: R1-reproducible-browser-runtime-baseline

@@ -22,6 +22,10 @@ Inspected main dbc36f4d8b401277a7af0f50940cafa3f26329a0, no open PRs. On that do
 
 This pass changes scripts/browserJourney.mjs to leave an unsuitable venue via ordinary controls and prefer onward discovery when the learned recipe lacks an accessible classified facility and no recipe-specific route exists. Same 30-action ceiling; no runtime, access, combat, material or property changes. tests/recipeKnowledge.test.js adds a synthetic support-versus-classified-woodshop test covering successful reference study, no input loss on blocked start, and valid execution at the actual facility. Architecture inventories ten fixed editions/28 members and identifies owner boundaries; pipeline current assignment reconciled. No new permanent grants or schema changes. Connector-only, no Codex or local executable validation; exact successor Check/R2 pending, not claimed passing. No genuine player saves or recovery/locality branch changes.
 
+### Validation follow-up
+
+At a445229, R2 51907082720, R1 51907082727, Spatial Preview 51907082694 and Mistmere 51907082700 passed. Check 51907082674 stopped at repository audit before tests: inconsistent assignment in EXECUTION_PIPELINE.md. Reconcile profile, handoff and pipeline assignment to PSE-03E | PSE-03E.1 | active; retain audit enforcement. Successor Check pending; focused fixture not yet executed.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -37,7 +41,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 701b267182249827eea710f25a2c4faede99b103 | Check 51738226585 | Job 159942808648 | success
+Hosted evidence: a445229a4829564ee3da55e264b9e4c988ff7b45 | Check 51907082674 | Job 160483542653 | failure
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
@@ -54,7 +58,7 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: modernization-package-c | M6 | complete-local
+Assignment: PSE-03E | PSE-03E.1 | active
 
 PSE-03 Crafting, Knowledge, Property and World Continuity complete locally within compatibility limits. READY_PARTIAL. Owner review pending. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
 
