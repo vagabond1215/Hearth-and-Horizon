@@ -46,6 +46,10 @@ At 9da9200e498de962cb2dfd6d3561e54210d58237 all five push workflows passed: Chec
 
 At 63485b0d171864b2040c09ad98bedf8e8b4041dd all five workflows passed: Check 51923514097, R1 51923514001, R2 51923514024, Spatial 51923514017, Mistmere 51923513993. Add deterministic static authored stock selector v1, keyed by collection and pool identity, excluding core and duplicate texts, independent of input order, clock and player state. Wire optional edition pools into collection projection but activate none pending authored content review. No live offer changes, rotation, persisted assignment or schema changes. Successor validation pending. Next: temporary availability projection separate from learned eligibility, then explicit progression compatibility decisions.
 
+### Recipe-first Craft direction (owner clarification)
+
+Central Craft owns recipe selection. Accessible texts are passive availability modules; no mandatory workstation book picker. Aggregate and deduplicate by recipe ID; group by volume or type (and trade/specialty where useful). Show source provenance in details, separate execution requirements from reference access, and keep physical text management/study separate from routine selection. E.3 must implement this projection before any replacement of legacy study grants. No runtime changes in this clarification.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
