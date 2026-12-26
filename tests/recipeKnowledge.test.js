@@ -6,8 +6,9 @@ import { createNewGameState } from '../js/text/gameState.js';
 import { createCommandRouter } from '../js/text/commandRouter.js';
 import { getProductionDefinition, listProductionDefinitions } from '../js/text/data/productionCatalog.js';
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
+import { listRecipeEditions, getRecipeEditionForRecipe } from '../js/text/data/recipeEditionCatalog.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
-import { availableLessons, knowsRecipe, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
+import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createUiState } from '../js/text/ui/uiState.js';
@@ -199,4 +200,85 @@ test('woodworking reference access does not confer the classified woodshop capab
     assert.equal(getContainerItemQuantity(bag, 'inventory', 'item-elderwood-hardwood'), 0);
     assert.equal(getContainerItemQuantity(bag, 'inventory', 'item-elderwood-amber-resin'), 0);
     assert.ok(advanceActiveActivityToCompletion(state).ok);
+});
+
+test('fixed edition catalog preserves unique canonical membership and immutable study keys', () => {
+    const editions = listRecipeEditions();
+    assert.ok(Object.isFrozen(editions));
+    const expected = [
+    [
+        "book-basic-smithing",
+        "craft-copper-trail-clasp",
+        "salvage-copper-trail-clasp",
+        "process-copper-scrap-remelt"
+    ],
+    [
+        "book-apprentice-smithing",
+        "process-material-copper-wire",
+        "craft-material-iron-nail-set",
+        "craft-material-iron-hinge-set"
+    ],
+    [
+        "book-journeyman-smithing",
+        "process-material-silver-ingot",
+        "process-material-silver-wire"
+    ],
+    [
+        "book-master-smithing",
+        "craft-material-cloudsilver-spellwire",
+        "craft-material-steel-blade-blank"
+    ],
+    [
+        "book-fine-metal",
+        "craft-material-silver-setting-kit"
+    ],
+    [
+        "book-basic-leather",
+        "process-elderwood-tanned-hide",
+        "craft-elderwood-hide-binding",
+        "craft-elderwood-forester-gloves"
+    ],
+    [
+        "book-leather-patterns",
+        "craft-leather-vest",
+        "craft-leather-trousers",
+        "craft-elderwood-waywarden-mantle"
+    ],
+    [
+        "book-basic-wood",
+        "craft-elderwood-resin-board",
+        "process-elderwood-resin-pitch",
+        "craft-elderwood-trail-repair-bundle",
+        "craft-elderwood-hunters-bracer"
+    ],
+    [
+        "book-basic-provisions",
+        "cook-starfen-bluekelp-broth",
+        "cook-silverfin-sweetroot-stew"
+    ],
+    [
+        "book-base-metal-alloys",
+        "process-material-tin-ingot",
+        "process-material-lead-ingot",
+        "process-material-bronze-ingot",
+        "process-material-pewter-ingot",
+        "process-material-solder-bar"
+    ]
+];
+    assert.deepEqual(editions.map(book => [book.id, ...book.recipes]), expected);
+    assert.equal(new Set(editions.map(book => book.id)).size, editions.length);
+    const members = editions.flatMap(book => book.recipes);
+    assert.equal(members.length, 28);
+    assert.equal(new Set(members).size, members.length);
+    for (const book of editions) {
+        assert.ok(Object.isFrozen(book));
+        assert.ok(Object.isFrozen(book.recipes));
+        for (const id of book.recipes) {
+            assert.ok(getProductionDefinition(id), id);
+            assert.equal(getRecipeEditionForRecipe(id), book);
+            assert.equal(recipeKey(id), book.id);
+        }
+    }
+    assert.equal(getRecipeEditionForRecipe(smelt), null);
+    assert.equal(recipeKey(smelt), 'pattern-' + smelt);
 });

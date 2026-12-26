@@ -26,6 +26,10 @@ This pass changes scripts/browserJourney.mjs to leave an unsuitable venue via or
 
 At a445229, R2 51907082720, R1 51907082727, Spatial Preview 51907082694 and Mistmere 51907082700 passed. Check 51907082674 stopped at repository audit before tests: inconsistent assignment in EXECUTION_PIPELINE.md. Reconcile profile, handoff and pipeline assignment to PSE-03E | PSE-03E.1 | active; retain audit enforcement. Successor Check pending; focused fixture not yet executed.
 
+### Fixed edition extraction
+
+At 8185736d03e2adec54038100e8c4657986c7feb1 all five push workflows passed: Check 51910726506, R1 51910726483, R2 51910726422, Spatial Preview 51910726411, Mistmere 51910726443. The woodworking fixture is now hosted-validated. Extract existing ten editions into recipeEditionCatalog.js with frozen list, records and membership; preserve all study keys, ordering, public basics, individual pattern fallback and station access. Add exact membership and immutability regression. No new grants or schema changes. Successor hosted validation pending. Next: validate extraction, then define contextual library offers without changing learned eligibility.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -41,7 +45,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: a445229a4829564ee3da55e264b9e4c988ff7b45 | Check 51907082674 | Job 160483542653 | failure
+Hosted evidence: 8185736d03e2adec54038100e8c4657986c7feb1 | Check 51910726506 | Job 160495144036 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
