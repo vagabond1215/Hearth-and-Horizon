@@ -160,6 +160,14 @@ classify('Textileworking', 'Textiles', [
 classify('Woodworking', 'Toolmaking', ['craft-coppergrass-talon-tool-fitting']);
 classify('Stoneworking', 'Stonework', ['process-slatewater-mineral-plate']);
 
+// Regional material and finished-product classifications.
+classify('Textileworking', 'Cordage', ['craft-emberwash-small-game-kit', 'process-gloamwood-bramble-binding']);
+classify('Textileworking', 'Weaving', ['craft-great-mere-laminate-creel']);
+classify('Alchemy and Apothecary', 'Compounding', ['process-gloamwood-hollowcap-binder']);
+classify('Provisioning', 'Preservation', ['craft-waymeet-preserving-bundle']);
+classify('Construction', 'Roadworks', ['craft-waymeet-road-fascine', 'craft-waymeet-wheel-rut-repair-kit']);
+classify('Glassworking', 'Glassmaking', ['process-material-clear-glass-batch']);
+
 // These labels organize Craft. Only the recipe and facility authorities set mechanical requirements.
 export function recipeTrade(definition) {
     const { id, proficiencyId, requiredStationTags, kind } = definition;
