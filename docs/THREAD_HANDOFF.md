@@ -66,6 +66,10 @@ At 0c181e415a601718f47ddf2ee20626678843b957, Check 51989835514, R1 51989835429 a
 
 At ff7c1780563dcad873cd903c01a7a3acbce7c7d0, Check 51992457112, R1 51992457207 and Spatial 51992457184 passed; Mistmere 51992457100 (job 160753621547) and R2 51992457109 (job 160753621733) failed. Logs include missing visible action and classified vest absent. Role locators exclude collapsed controls by default, so the prior helper could not detect them. Include hidden study buttons for discovery only, then open the disclosure and use ordinary visible clicks. Apply the same discovery fix to leather and wood study guards. Replace obsolete wire recipe absence assertion with positive reference availability assertion and execute wire without study. Retain all material, facility, save/reopen and output assertions. Successor validation pending. No runtime changes.
 
+### Reference-only save/reopen regression correction
+
+At 203c3c7db11acf06b693944ae405bf7f8e45bc2c, Check 51994302387, R1 51994302388, Spatial 51994302398 and Mistmere 51994302393 passed. R2 51994302342 (job 160759498876) failed at wire trade save and reopen: Wire knowledge lost on reopen. The journey now manufactures directly from studio references, then leaves for a merchant without studying. The old assertion incorrectly required permanent knowledge in Character after reopening. Reverse that assertion to require no learned wire recipe, retaining output, wallet, commission and unassisted checks. Earlier active-order save/reopen assertion remains unchanged. No gameplay or version changes. Successor validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -81,7 +85,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: ff7c1780563dcad873cd903c01a7a3acbce7c7d0 | Check 51992457112 | Job 160753621578 | success
+Hosted evidence: 203c3c7db11acf06b693944ae405bf7f8e45bc2c | Check 51994302387 | Job 160759499110 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

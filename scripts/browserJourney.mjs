@@ -918,7 +918,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('wire trade save and reopen',async()=>{
                 await saveAndReopen();await wireQuantity(1);
-                if (!(await page.locator('.primary-view').innerText()).includes('Draw Copper Wire')) throw new Error('Wire knowledge lost on reopen');
+                if ((await page.locator('.primary-view').innerText()).includes('Draw Copper Wire')) throw new Error('Reference-only wire recipe incorrectly persisted as learned after leaving studio');
                 if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' coin')) throw new Error('Wire sale wallet not retained');
                 await view('Journal');
                 if((await contract().innerText()).match(/credited|remembered/i)) throw new Error('Wire route unexpectedly delivered the copper commission');
