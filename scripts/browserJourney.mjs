@@ -217,6 +217,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     }
     async function study(name) {
         const button = page.getByRole('button', { name: 'Study · ' + name, exact: true });
+        // Legacy study is optional and collapsed in recipe-first Craft.
+        const disclosure = page.locator('.craft-view details').filter({ has: page.getByText('Optional study (legacy)', { exact: true }) });
+        if (await button.count() === 1 && !await button.isVisible() && await disclosure.count() === 1) {
+            await click(disclosure.locator('summary').first());
+        }
         await click(button);
         if (await button.count()) throw new Error('Study was not recorded: ' + name);
     }

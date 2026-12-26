@@ -58,6 +58,10 @@ At a1d462df2ca8dea0cc6f14f4a49659b996fe63a4 all five workflows passed: Check 519
 
 At 3fdfea7d123a6b0d4782687acee0f3caf3efb1de Check 51987988057, R1 51987988134, Spatial 51987988128 and Mistmere 51987988053 passed; R2 51987988168 pending at inspection. Wire recipe availability into Craft and production authorization, display reference provenance, retain optional legacy study under disclosure for existing journeys. Reference-backed execution does not grant knowledge. Existing orders remain collectible. Update focused regression. Successor validation pending; browser journey legacy study interaction may require adjustment for disclosure. Next: validate, remove instantaneous study grants only with progression replacement.
 
+### Recipe-first browser compatibility correction
+
+At 0c181e415a601718f47ddf2ee20626678843b957, Check 51989835514, R1 51989835429 and Spatial 51989835476 passed. Mistmere 51989835453 (job 160745270106) and R2 51989835432 (job 160745460487) failed with Expected one enabled visible player action; found 0. Shared browser study helper still targets buttons now collapsed in Optional study (legacy). Open the disclosure via ordinary visible UI before invoking legacy study. This is a compatibility correction, not a return to mandatory book selection. No gameplay or version changes. Successor validation pending; investigate any remaining failures before E.4.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -73,7 +77,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 3fdfea7d123a6b0d4782687acee0f3caf3efb1de | Check 51987988057 | Job 160739410046 | success
+Hosted evidence: 0c181e415a601718f47ddf2ee20626678843b957 | Check 51989835514 | Job 160745270432 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
