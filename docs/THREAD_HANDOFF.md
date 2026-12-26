@@ -70,6 +70,10 @@ At ff7c1780563dcad873cd903c01a7a3acbce7c7d0, Check 51992457112, R1 51992457207 a
 
 At 203c3c7db11acf06b693944ae405bf7f8e45bc2c, Check 51994302387, R1 51994302388, Spatial 51994302398 and Mistmere 51994302393 passed. R2 51994302342 (job 160759498876) failed at wire trade save and reopen: Wire knowledge lost on reopen. The journey now manufactures directly from studio references, then leaves for a merchant without studying. The old assertion incorrectly required permanent knowledge in Character after reopening. Reverse that assertion to require no learned wire recipe, retaining output, wallet, commission and unassisted checks. Earlier active-order save/reopen assertion remains unchanged. No gameplay or version changes. Successor validation pending.
 
+### E.3 validated; E.4 opened
+
+At c41f3636e3484fe5064de05b52789768babd9ab5 all five workflows passed: Check 51996187900, R1 51996187839, R2 51996187862, Spatial 51996187891, Mistmere 51996187874. E.3 is validated at this checkpoint. E.4 begins with the persistence and progression contract below; no schema or runtime changes yet. Next inspect save normalization, migration and production completion authority before implementing durable recipe records. Do not encode progression in key-item strings or introduce thresholds by accident.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -85,7 +89,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 203c3c7db11acf06b693944ae405bf7f8e45bc2c | Check 51994302387 | Job 160759499110 | success
+Hosted evidence: c41f3636e3484fe5064de05b52789768babd9ab5 | Check 51996187900 | Job 160765483325 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
@@ -102,7 +106,7 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.3 | active
+Assignment: PSE-03E | PSE-03E.4 | active
 
 PSE-03 Crafting, Knowledge, Property and World Continuity complete locally within compatibility limits. READY_PARTIAL. Owner review pending. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
 

@@ -13,7 +13,7 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.3 | active
+Assignment: PSE-03E | PSE-03E.4 | active
 
 PSE-03 published at a5d44d6; four classification batches green at 2a14a86. R2 at be5d944 failed in assisted composite woodworking (not combat); bounded harness correction passed R2 at a445229; Check stopped at assignment audit before the focused fixture. Assignment authorities reconciled; all five workflows green at 8185736 and fixed edition extraction 59b15c3. PSE-03E.2 separates contextual reference collections from execution capability; shelves, racks, drawers and other storage are valid, no mandatory library. Transitional offers preserved; successor validation pending, then recipe-first temporary access, persistent familiarity, physical books/borrowing, manufacturing outcomes, mastery/teaching and property. Schema/version changes and numeric progression/outcome decisions require owner approval. Physical furnishing placement, portable satchel ownership and new land tenure remain unselected. [Trade architecture](TRADE_AND_WORKSHOP_ARCHITECTURE.md) · [Current evidence](THREAD_HANDOFF.md).
 
