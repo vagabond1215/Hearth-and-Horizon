@@ -2,6 +2,29 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
+## Active restart checkpoint: PSE-03E (2026-12-26)
+
+This section supersedes older assignment, publication and restart instructions below; retain historical evidence.
+
+PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classification commits 89adbb2, 23ce7e7, e592f13 and 2a14a86 refined 28 recipe labels; expected 296/345 classified, not runtime-censused. All five application push workflows passed at 2a14a866aacf8183dea47c0cd9504b71c742407c. f351f41 added Base Metals and Alloys fixed tome and retained legacy individual pattern knowledge; be5d944fc939e255944d1ba4e6bcac55c9934c0d added regression coverage. At be5d944 Check, R1, Spatial Preview and Mistmere passed; R2 failed, cause not yet investigated. Pages not verified here.
+
+### Owner-directed knowledge redesign
+
+Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.
+
+Workplace libraries should be contextual: permanent trade core, regional traditions, proprietary techniques, restricted guild/trust/payment/apprenticeship access, exceptional manuscripts, and optional rotating or seeded random stock. Stable across UI reopen/reload; no reroll exploit. Define access duration and authority before implementing. Keep unknown recipes undisclosed unless discovered or offered through a legitimate source.
+
+Potential outcomes: exceptional, normal, imperfect, unfinished, recoverable failure, complete failure; duration, quality, salvage, material loss, fuel and tool wear may vary. All thresholds, probability curves, progress rates, quality tiers and loss rules are proposals requiring design and balance, not approved numeric contracts. Avoid duplicate production authorities, reload rerolls and double consumption. Preserve active orders and legacy learned recipes; do not silently expand acquired editions or revoke individual pattern keys.
+
+### Next bounded work
+
+1. Refresh main, PRs, exact CI and R2 failure logs; distinguish legitimate combat defeat from defects. Fix only evidenced regressions.
+2. Continue connector-safe taxonomy and fixed-edition content planning; suspend new instantaneous permanent study grants. Review existing recipeTrades, recipeKnowledge, productionEngine, workplace/service, inventory and save authorities. Reference Lineage_Reforged read-only at 83831e4188b074f9e7be55c75ee86121eeb2b439 where useful; no foreign runtime or IDs.
+3. Design contextual libraries and temporary reference access, then persistent familiarity, physical books/borrowing/instruction, manufacturing outcomes, mastery/teaching, and property/independent workshops. Establish compatibility, persistence, access, order-resolution and quality contracts before structural implementation. No schema/version changes without owner approval.
+4. Connector first for bounded safe changes; reserve Codex for genuinely coordinated changes, keep assignments small due to token limits, stop local Codex before publication. Owner pushes local work; connector verifies exact SHA. No accumulating branches or repetitive full validation for minor edits.
+
+Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic property or cultivation, no recommendations to manufacture unsolicited crafts, existing accommodation/furniture/container blockers, recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554. Six version contracts unchanged. First Playable UNACCEPTED, mechanics-scale NOT READY, Skydive INACTIVE. No genuine player saves in diagnostics. PSE-04 follows this extension, not automatic advancement.
+
 ## Checkpoint
 
 Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
