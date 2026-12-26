@@ -74,6 +74,10 @@ At 203c3c7db11acf06b693944ae405bf7f8e45bc2c, Check 51994302387, R1 51994302388, 
 
 At c41f3636e3484fe5064de05b52789768babd9ab5 all five workflows passed: Check 51996187900, R1 51996187839, R2 51996187862, Spatial 51996187891, Mistmere 51996187874. E.3 is validated at this checkpoint. E.4 begins with the persistence and progression contract below; no schema or runtime changes yet. Next inspect save normalization, migration and production completion authority before implementing durable recipe records. Do not encode progression in key-item strings or introduce thresholds by accident.
 
+### E.4 evidence contract foundation
+
+At 0d4005ba30daeaddf15c38c1af914797a3c1cffb, Check 52003377554, R1 52003377589, Spatial 52003377558 and Mistmere 52003377598 passed. R2 52003377563 job 160788617564 failed with Workshop search budget exhausted for Seal Elderwood Hardwood Board; preceding runtime SHA passed. Investigate separately, no gameplay correction inferred. Located currentGameStateSchema, playerProgressionPersistence and productionEngine. Add pure familiarity evidence validator and fixture only: nonnegative safe integer study sessions and successful executions per canonical recipe. Counters are evidence, not learning rates or eligibility thresholds. No persistence wiring, awards or schema change yet. Next review normalization and completion versus output storage boundary; settle version contract before persistent writes.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -89,7 +93,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: c41f3636e3484fe5064de05b52789768babd9ab5 | Check 51996187900 | Job 160765483325 | success
+Hosted evidence: 0d4005ba30daeaddf15c38c1af914797a3c1cffb | Check 52003377554 | Job 160788617560 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
