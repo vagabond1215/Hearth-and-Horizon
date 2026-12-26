@@ -168,6 +168,14 @@ classify('Provisioning', 'Preservation', ['craft-waymeet-preserving-bundle']);
 classify('Construction', 'Roadworks', ['craft-waymeet-road-fascine', 'craft-waymeet-wheel-rut-repair-kit']);
 classify('Glassworking', 'Glassmaking', ['process-material-clear-glass-batch']);
 
+// Specialized operations retain their authored proficiency and facility requirements.
+classify('Alchemy and Apothecary', 'Medicinal preparations', ['craft-ironspine-frost-lichen-salve', 'craft-gloamwood-field-dressing-roll']);
+classify('Metalworking', 'Alloying', ['process-material-solder-bar', 'process-material-steel-bar']);
+classify('Metalworking', 'Wire drawing', ['process-material-silver-wire']);
+classify('Metalworking', 'Sheet metal', ['process-material-bronze-sheet']);
+classify('Metalworking', 'Weaponsmithing', ['craft-material-steel-blade-blank']);
+classify('Metalworking', 'Fine metalwork', ['craft-material-cloudsilver-spellwire']);
+
 // These labels organize Craft. Only the recipe and facility authorities set mechanical requirements.
 export function recipeTrade(definition) {
     const { id, proficiencyId, requiredStationTags, kind } = definition;
