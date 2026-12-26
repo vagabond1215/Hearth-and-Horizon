@@ -152,3 +152,21 @@ test('neither station nor tool options can authorize generic processing in a com
     assert.match(request.data.blockers.join(' '), /workstation/);
     assert.match(request.data.blockers.join(' '), /cutting/);
 });
+
+test('grouping recipes into a new edition preserves individually learned patterns', () => {
+    const state = fresh();
+    const tin = 'process-material-tin-ingot';
+    const bronze = 'process-material-bronze-ingot';
+    state.player.keyItems.push('pattern-' + tin);
+    assert.ok(knowsRecipe(state, tin));
+    assert.ok(!knowsRecipe(state, bronze));
+    visit(state, studio);
+    const tome = availableLessons(state).find(source => source.id === 'book-base-metal-alloys');
+    assert.ok(tome);
+    assert.equal(tome.recipes.length, 5);
+    for (const id of tome.recipes) assert.ok(getProductionDefinition(id), id);
+    assert.ok(studyRecipeSource(state, tome.id).ok);
+    for (const id of tome.recipes) assert.ok(knowsRecipe(state, id), id);
+    assert.ok(!studyRecipeSource(state, tome.id).ok);
+    assert.deepEqual(validateCurrentGameStateStructure(state), []);
+});
