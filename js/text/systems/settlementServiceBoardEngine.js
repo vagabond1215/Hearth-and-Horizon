@@ -86,10 +86,11 @@ export function createSettlementServiceBoard(state) {
             });
         });
 
-    const references = (local ? getAccessibleRecipeReferences(state) : []).map(source => ({
-        id: source.id, name: source.name, kind: source.kind,
-        action: createAction('examine:' + source.id, 'Examine · ' + source.name, 'recipe.examine', { sourceId: source.id }, 'work'),
-    }));
+    const references = (local ? getAccessibleRecipeReferences(state) : []).map(source => {
+        const action = createAction('examine:' + source.id, 'Examine · ' + source.name, 'recipe.examine', { sourceId: source.id }, 'work');
+        actions.push(action);
+        return { id: source.id, name: source.name, kind: source.kind, action };
+    });
     const lessons = (local ? availableLessons(state) : []).map(source => {
         const action = createAction('study:' + source.id, 'Study · ' + source.name, 'recipe.study', { sourceId: source.id }, 'work');
         actions.push(action);
