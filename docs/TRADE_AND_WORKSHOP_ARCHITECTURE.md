@@ -2,6 +2,10 @@
 
 **Approved design direction, 2026-12-13.** This is the forward design authority for occupational progression and physical production facilities, subordinate to the product maturity gates in ROADMAP.md. Approval selects a staged revision of the existing architecture, not an assertion that these mechanics are already implemented. Preserve the existing 254-recipe/process census baseline, item identities, provenance, commitments, deterministic time, and existing task/project ownership; classify and revise in bounded slices. Do not import legacy setting names or arbitrary content targets.
 
+## Manufacturing environments and workshop naming (2026-12-27)
+
+[Manufacturing environments and trade equipment plans](MANUFACTURING_ENVIRONMENTS_AND_TRADE_EQUIPMENT.md) records the owner-approved separation of handcrafting, portable tools, makeshift, mobile and fixed workshops; five fixed technical grades, independent footprint through Complex, contextual names and initial Smithing module plan. Forward design supersedes older proposed grade nomenclature; executable grades remain transitional.
+
 ## Timed recipe comprehension (2026-12-27)
 
 Owner clarification in [manufacturing architecture](MANUFACTURING_INTERACTION_AND_WORKPLACE_OPERATIONS.md#timed-recipe-comprehension-owner-clarification) supersedes instant discovery: individual recipe study, complexity-dependent minimum time, Intelligence and elapsed-study RNG, persistent discovery only on successful comprehension. Existing discovery and learned records preserved; runtime migration pending.

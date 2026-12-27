@@ -22,6 +22,10 @@ Proposed controls: study selected recipe for a duration, resume, or study until 
 
 Delivery: E.6A inspect catalog complexity and Intelligence authorities and select authored study parameters; E.6B canonical timed activity; E.6C persistent per-recipe minutes and deterministic checkpoint RNG; E.6D reference controls and coordinated removal of instant discovery/grants; E.6E optional study queues. Then practical learning and automatic manufacturing outcomes. No numeric complexity scale, durations, probabilities, checkpoint intervals or save schema approved. Do not wire the old instant theory helper into new UI as final behavior.
 
+## Manufacturing environment authority
+
+See [manufacturing environments and trade equipment plans](MANUFACTURING_ENVIRONMENTS_AND_TRADE_EQUIPMENT.md) for the approved environment separation, mobile transport/deployment, fixed grade and footprint independence, and Smithing reference plan. Shared execution applies across eligible environments; names do not grant capability.
+
 ## Physical workplace and resources
 
 Facilities eventually have stable identity, operating condition, energy/fuel, temperature or equivalent readiness, contents, capacity, occupied workstations, tools and condition. Retain heat and contents between orders when physically appropriate. Wood, coal, charcoal or magical energy are contextual inputs, not universally interchangeable. Authorized carried inventory, workplace storage and attached on-site storage count as available; remote or unauthorized storage does not. Reserve committed resources, consume at the appropriate operation, track workpieces, waste, salvage and finished goods exactly once. Cancellation and interruption must respect already committed costs. No new property rights from access. Storage capacity and permissions constrain output placement.
