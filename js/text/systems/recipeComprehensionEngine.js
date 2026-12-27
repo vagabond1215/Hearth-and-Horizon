@@ -1,0 +1,30 @@
+import { getProductionDefinition } from '../data/productionCatalog.js';
+import { getManufacturingRecipeRelationship } from '../data/manufacturingRelationships.js';
+import { getWorkProficiency } from './workProficiencyEngine.js';
+import { calculateAttributes } from './statEngine.js';
+import { listRecipeAwareness } from './recipeAvailabilityEngine.js';
+
+// Evidence only: no comprehension thresholds, learning grants or execution permissions.
+export function getRecipeComprehensionEvidence(state, recipeId) {
+    if (!state?.player || !getProductionDefinition(recipeId)) return null;
+    const awareness = listRecipeAwareness(state).find(entry => entry.recipeId === recipeId);
+    if (!awareness) return null;
+    const definition = getProductionDefinition(recipeId);
+    const relationship = getManufacturingRecipeRelationship(recipeId);
+    const player = state.player;
+    // Stat synchronization assigns statState on its argument, not on nested records.
+    const intelligence = calculateAttributes({ ...player }).int;
+    const proficiencyId = definition.proficiencyId;
+    const tradeProficiencyId = relationship?.tradeProficiencyId ?? null;
+    return Object.freeze({
+        recipeId, awareness, relationship, intelligence,
+        operationProficiency: Object.freeze({ id: proficiencyId, value: getWorkProficiency(player, proficiencyId, { readOnly: true }) }),
+        tradeProficiency: tradeProficiencyId === null ? null : Object.freeze({
+            id: tradeProficiencyId, value: getWorkProficiency(player, tradeProficiencyId, { readOnly: true }),
+        }),
+        // Missing models are unknown, not zero competence.
+        theoreticalKnowledge: null, specializationExperience: null,
+        recipeComplexity: null, instructionQuality: null,
+        comprehension: 'unevaluated',
+    });
+}
