@@ -224,6 +224,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         return page.locator('.craft-view [data-recipe-details]').filter({ has: page.getByText(name, { exact: true }) });
     }
     async function study(name) {
+        const examine = page.getByRole('button', { name: 'Examine · ' + name, exact: true, includeHidden: true });
+        const references = page.locator('.craft-view details').filter({ has: page.getByText('Accessible references', { exact: true }) });
+        if (await examine.count() !== 1) throw new Error('Missing accessible reference: ' + name);
+        if (!await examine.isVisible()) await click(references.locator('summary').first());
+        await click(examine);
+        if (await page.getByText('Reference unavailable here.', { exact: true }).count()) throw new Error('Reference examination failed: ' + name);
         const button = page.getByRole('button', { name: 'Study · ' + name, exact: true, includeHidden: true });
         // Legacy study is optional and collapsed in recipe-first Craft.
         const disclosure = page.locator('.craft-view details').filter({ has: page.getByText('Optional study (legacy)', { exact: true }) });

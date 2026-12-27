@@ -28,6 +28,10 @@ Craft offers optional accessible reference examination independently of legacy s
 
 At 27b85417def09e6b37aa6e6138769bd88ec8addd, R1 52055305982, R2 52055305974, Spatial 52055305997 and Mistmere 52055306075 passed. Check 52055305995 job 160955629607 had 1230 pass and one failure: test expected Apprentice Smithing instead of canonical Apprentice Metalworking. Correct assertion and register examination actions in board.actions for service-action dispatch. Successor validation pending; no study changes.
 
+### Examination browser regression
+
+At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, Spatial 52059013332 and Mistmere 52059013286 passed; R2 52059013394 pending. Extend existing browser study helper to open accessible references and click the matching examination before legacy study. Preserve existing study assertions and journey requirements. Successor hosted validation pending.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.
