@@ -20,6 +20,10 @@ At 1a1d359041fbec93c23a84272e7ac10d9f2d7e01, Check 52049897675, R1 52049897736, 
 
 At 8ac4899d3c0333410298b892616deb789d526d73, Check 52050973404, R1 52050973449 and Spatial 52050973618 passed; R2 and Mistmere running. Add references command: title listing is read-only; references <id> explicitly discovers only the selected accessible source, using the existing authoritative access gate and discovery records. No familiarity or learned grants. Add focused regression. Successor validation pending; graphical source interaction and theoretical study remain outstanding.
 
+### Graphical reference examination
+
+Craft offers optional accessible reference examination independently of legacy study, including previously studied sources. The semantic recipe.examine action rechecks access and uses existing source-specific discovery; rendering is read-only. Add presentation regression. No new learning grants, schema or balance changes. Successor hosted validation pending; graphical click journey not yet exercised.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.

@@ -1,3 +1,5 @@
+import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
+import { getProductionDefinition } from '../data/productionCatalog.js';
 import { studyRecipeSource } from '../systems/recipeKnowledge.js';
 import { getPlace } from '../data/places.js';
 import { getRetainedLocalityCheckpointLines } from '../systems/activityCheckpointCatalog.js';
@@ -80,6 +82,7 @@ const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'travel.start',
     'transport.start',
     'gathering.start',
+    'recipe.examine',
     'recipe.study',
     'production.start',
     'production.claimOutputs',
@@ -268,6 +271,12 @@ export function createDomApp({ host }) {
             recordGameplayFeedback(result);
         } else if (intent === 'gathering.start') {
             result = startGatheringWork(state, payload.sourceId, { quantity: payload.quantity ?? 1 });
+            recordGameplayFeedback(result);
+        } else if (intent === 'recipe.examine') {
+            const examined = discoverRecipeReference(state, payload.sourceId);
+            result = { ok: examined.ok, message: examined.ok
+                ? examined.source.name + ': ' + examined.source.recipes.map(id => getProductionDefinition(id).name).join(', ')
+                : 'Reference unavailable here.' };
             recordGameplayFeedback(result);
         } else if (intent === 'recipe.study') {
             result = studyRecipeSource(state, payload.sourceId);

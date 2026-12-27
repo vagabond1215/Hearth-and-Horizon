@@ -526,3 +526,16 @@ test('reference command lists titles without discovery and examines only the sel
     assert.match(route('references book-apprentice-smithing'), /unavailable/i);
     assert.ok(state.player.progression.recipeDiscoveries[draw]);
 });
+
+test('Craft exposes accessible reference examination independently of legacy study', () => {
+    const state = fresh();
+    assert.doesNotMatch(craft(state), /Examine · Apprentice Smithing/);
+    visit(state, studio);
+    const before = JSON.stringify(state.player.progression);
+    assert.match(craft(state), /Examine · Apprentice Smithing/);
+    assert.equal(JSON.stringify(state.player.progression), before);
+    assert.ok(studyRecipeSource(state, 'book-apprentice-smithing').ok);
+    assert.match(craft(state), /Examine · Apprentice Smithing/);
+    leaveLocalityPoi(state);
+    assert.doesNotMatch(craft(state), /Examine · Apprentice Smithing/);
+});

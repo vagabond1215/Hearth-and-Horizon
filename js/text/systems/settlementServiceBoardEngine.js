@@ -1,5 +1,6 @@
 import { recipeTrade } from '../data/recipeTrades.js';
 import { listRecipeAwareness } from './recipeAvailabilityEngine.js';
+import { getAccessibleRecipeReferences } from './recipeReferenceAccessEngine.js';
 import { availableLessons, knowsRecipe } from './recipeKnowledge.js';
 import { localityEntryLabel, localityApproachLabel } from './localityNarrative.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
@@ -85,6 +86,10 @@ export function createSettlementServiceBoard(state) {
             });
         });
 
+    const references = (local ? getAccessibleRecipeReferences(state) : []).map(source => ({
+        id: source.id, name: source.name, kind: source.kind,
+        action: createAction('examine:' + source.id, 'Examine · ' + source.name, 'recipe.examine', { sourceId: source.id }, 'work'),
+    }));
     const lessons = (local ? availableLessons(state) : []).map(source => {
         const action = createAction('study:' + source.id, 'Study · ' + source.name, 'recipe.study', { sourceId: source.id }, 'work');
         actions.push(action);
@@ -108,6 +113,7 @@ export function createSettlementServiceBoard(state) {
         currentStationTags: Object.freeze(Array.from(currentStationTags)),
         homeWorkshop,
         workshops: Object.freeze(workshops),
+        references: Object.freeze(references),
         lessons,
         production: Object.freeze(production),
         trade,
