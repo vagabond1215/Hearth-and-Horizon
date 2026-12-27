@@ -2,6 +2,10 @@
 
 **Approved design direction, 2026-12-13.** This is the forward design authority for occupational progression and physical production facilities, subordinate to the product maturity gates in ROADMAP.md. Approval selects a staged revision of the existing architecture, not an assertion that these mechanics are already implemented. Preserve the existing 254-recipe/process census baseline, item identities, provenance, commitments, deterministic time, and existing task/project ownership; classify and revise in bounded slices. Do not import legacy setting names or arbitrary content targets.
 
+## Manufacturing interaction modes (2026-12-27)
+
+[Manufacturing interaction and workplace operations](MANUFACTURING_INTERACTION_AND_WORKPLACE_OPERATIONS.md) records the owner-directed automatic RNG scenario and optional manual physical operation model, shared capacity/labor/resource rules, representative craft families and delegated work. This is forward E0 design, not shipped runtime; it supersedes any implication that manual minigames or instant study grants are the intended default.
+
 ## PSE-03 · Deliberate manufacturing (2026-12-25)
 
 [Recipe trades](../js/text/data/recipeTrades.js) groups 345 processes. Classified operations use tradeWorkshopCatalog first. Explicit mappings, cooking or metalworking proficiency and specialist workplaces organize the rest. Provisioning 86, Metalworking 54, Woodworking 39, Textileworking 37, Alchemy and Apothecary 25, Leatherworking 20, Jewelcraft 8 and Stoneworking 5. The remaining 71 cross-trade or unclear records stay under Other pending authorship review. These headings grant no skills. Acquisition stays separate. Processing, salvage, component and finished work use process kind and output sinks. Building remains a project discipline.
