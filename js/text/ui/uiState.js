@@ -50,6 +50,7 @@ export function createUiState(options = {}) {
         craftTrade: '',
         craftSpecialty: '',
         craftStatuses: [],
+        craftRecipeId: null,
         tradeScope: 'all',
         tradeShop: null,
         informationQuery: String(options.informationQuery ?? '').trim(),

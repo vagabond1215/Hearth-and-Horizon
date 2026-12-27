@@ -39,9 +39,10 @@ function visit(state, poi) {
     assert.ok(exploreTowardFixture(state, { targetPoiId: poi }).ok);
     assert.ok(enterLocalityPoi(state, poi).ok);
 }
-function craft(state, craftTrade = '') {
+function craft(state, craftTrade = '', recipeId = null) {
     const ui = createUiState({ screen: 'game', activeView: 'craft' });
     ui.craftTrade = craftTrade;
+    ui.craftRecipeId = recipeId;
     return renderGameScreen(createGameViewModel(state, ui), ui);
 }
 
@@ -115,7 +116,7 @@ test('reference-backed work needs no study grant and existing work remains colle
     assert.ok(advanceActiveActivityToCompletion(state).ok);
     assert.equal(getContainerItemQuantity(bag, 'inventory', ingot), 1);
     assert.ok(!knowsRecipe(state, draw));
-    assert.match(craft(state, 'Metalworking'), /Reference available/);
+    assert.match(craft(state, 'Metalworking', draw), /Reference available/);
     const started = startProductionWork(state, draw);
     assert.ok(started.ok);
     assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
@@ -123,7 +124,9 @@ test('reference-backed work needs no study grant and existing work remains colle
     const old = structuredClone(state);
     old.player.keyItems = old.player.keyItems.filter(id => !id.startsWith('book-'));
     assert.deepEqual(validateCurrentGameStateStructure(old), []);
-    assert.match(craft(old), /Finish · Draw Copper Wire/);
+    const orderUi = createUiState({ screen: 'game', activeView: 'craft' });
+    orderUi.craftStatuses = ['practiced'];
+    assert.match(renderGameScreen(createGameViewModel(old, orderUi), orderUi), /Finish · Draw Copper Wire/);
     assert.ok(advanceActiveActivityToCompletion(old).ok);
     assert.ok(!claimProductionOutputs(old, started.data.work.id).ok);
     assert.equal(old.player.progression.recipeFamiliarity[draw].successfulExecutions, 1);
@@ -406,8 +409,9 @@ test('remembered recipe awareness persists without granting reference-free execu
     assert.equal(remembered.familiarity.successfulExecutions, 1);
     assert.ok(Object.isFrozen(remembered.familiarity));
     assert.ok(!listRecipeAvailability(state).some(entry => entry.recipeId === draw));
-    const html = craft(state, 'Metalworking');
-    assert.match(html, /Remembered · reference required/);
+    const html = craft(state, 'Metalworking', draw);
+    assert.match(html, /Knowledge: Discovered/);
+    assert.match(html, /Reference required for a new start/);
     assert.match(html, /0 study sessions · 1 successful executions/);
     assert.doesNotMatch(html, /Start · Draw Copper Wire/);
     assert.ok(!startProductionWork(state, draw).ok);
@@ -422,9 +426,14 @@ test('Craft status filters hide remembered recipes without changing knowledge or
     const render = () => renderGameScreen(createGameViewModel(state, ui), ui);
     const snapshot = () => JSON.stringify({ progression: state.player.progression, keys: state.player.keyItems, inventory: state.player.inventoryState, work: state.work });
     assert.match(render(), /Draw Copper Wire/);
+    assert.match(render(), /data-craft-recipe="process-material-copper-wire" data-knowledge-status="discovered"/);
+    assert.doesNotMatch(render(), /data-recipe-details="process-material-copper-wire"/);
+    ui.craftRecipeId = draw;
+    assert.match(render(), /data-recipe-details="process-material-copper-wire"/);
     const before = snapshot();
     ui.craftStatuses = ['learned'];
     assert.doesNotMatch(render(), /Draw Copper Wire/);
+    assert.doesNotMatch(render(), /data-recipe-details="process-material-copper-wire"/);
     ui.craftStatuses = ['discovered'];
     assert.match(render(), /Draw Copper Wire/);
     assert.doesNotMatch(render(), /Start · Draw Copper Wire/);

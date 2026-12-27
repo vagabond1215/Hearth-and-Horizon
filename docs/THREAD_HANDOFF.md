@@ -124,9 +124,15 @@ At cabbc0d53eaa07e2e97dd215a986e5cf372fdc1a, Check 52034573590, R1 52034573530, 
 
 At 347e96361bd5fae7131ee5f8146fffc0c5f50503, Check 52040966377, R1 52040966152, Spatial 52040966132 and Mistmere 52040966115 passed; R2 52040966131 pending at inspection. Bind discovery to explicit Craft view/section opening and successful venue entry/visit while recipe selection is already open; exclude trade-only and non-game screens. Rendering remains read-only with respect to discovery. Update wire save/reopen browser assertion to inspect Craft and require retained awareness without Start permission. Add focused browse fixture. No new familiarity or learning grants. Command-only venue transitions and other access changes while Craft stays open are not covered by this initial UI integration; review in subsequent pass. Hosted validation pending.
 
+### Compact browser and R2 search correction
+
+Inspected main 4fc810da487edfedfcd1e5b6ae6a8284698bb012; no open PRs. Exact Check 52042775796, R1 52042775843, Spatial 52042775806 and Mistmere 52042775798 passed. R2 52042775753 job 160915293621 failed composite board search. Actual trace: Crownward arrival 19:25, Observe, enter woodworkers’ guild, study Basic Woodworking, Leave at 19:26, then only Keep Wandering/Wander until 20:21. Repeatedly revisited known guild offices without attempting another Observe. LocalityEngine Observe explicitly selects unseen candidates; ordinary wandering can repeat familiar ones. Correct the journey to prefer enabled Observe while seeking an undiscovered classified facility, retaining 30-action limit and ordinary recipe-specific access routes; add final selected-detail diagnostics. This is a harness navigation correction, not a proven final R2 fix.
+
+Implement compact alphabetical recipe-name rows with one accessible knowledge icon, independent union filters, explicit selected details, and a separate always-visible active/pending work area within Workshop. UI-only selection and scroll/focus retention. Learned and Discovered are current states; Practiced intentionally empty. Separate current reference access from knowledge label. Update browser journeys to select recipes through visible rows and validate union filters and active-work access; update rendered fixtures. No production, progression, authored data, save schema or version changes; no new rates, grants or permission changes. Connector-only static review; successor hosted Check and all browser journeys pending. Next: verify successor workflows; if R2 still fails inspect selected recipe detail and actual ordinary discovery path; then complete command-based discovery coverage.
+
 ### Next bounded work
 
-1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
+1. Verify compact browser successor Check and all browser journeys, including R2. If composite still fails, inspect the new selected-detail and discovery logs; do not weaken facilities or combat. Retain legitimate defeat.
 2. Continue connector-safe taxonomy and fixed-edition content planning after R2 reconciliation; suspend new instantaneous permanent study grants. Existing recipeTrades, recipeKnowledge, productionEngine, facility/workstation/service board, inventory and Game State keyItems/work validation inspected. Reference Lineage_Reforged read-only at 83831e4188b074f9e7be55c75ee86121eeb2b439 where useful; no foreign runtime or IDs.
 3. Design contextual reference collections and temporary reference access, then persistent familiarity, physical books/borrowing/instruction, manufacturing outcomes, mastery/teaching, and property/independent workshops. Establish compatibility, persistence, access, order-resolution and quality contracts before structural implementation. No schema/version changes without owner approval.
 4. Connector first for bounded safe changes; reserve Codex for genuinely coordinated changes, keep assignments small due to token limits, stop local Codex before publication. Owner pushes local work; connector verifies exact SHA. No accumulating branches or repetitive full validation for minor edits.
@@ -139,7 +145,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 347e96361bd5fae7131ee5f8146fffc0c5f50503 | Check 52040966377 | Job 160909339545 | success
+Hosted evidence: 4fc810da487edfedfcd1e5b6ae6a8284698bb012 | Check 52042775796 | success; successor compact browser validation pending.
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

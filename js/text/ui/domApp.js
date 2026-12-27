@@ -144,6 +144,7 @@ export function createDomApp({ host }) {
         loadCharacter,
         replaceState: (...args) => {
             uiState.pinnedPursuitIds = [];
+            uiState.craftRecipeId = null;
             return replaceState(...args);
         },
         saveGame,
@@ -358,7 +359,10 @@ export function createDomApp({ host }) {
         uiState.localitySearchNowMs = Date.now();
         refreshSession();
         const model = uiState.screen === 'game' ? createGameViewModel(state, uiState) : null;
+        const recipeScroll = host.querySelector('.craft-recipe-list')?.scrollTop ?? 0;
         host.innerHTML = renderDomApp({ state, uiState, session });
+        const recipeList = host.querySelector('.craft-recipe-list');
+        if (recipeList) recipeList.scrollTop = recipeScroll;
         host.dataset.screen = uiState.screen;
         host.dataset.navigationMode = model?.navigation?.mode ?? '';
         if (getPendingLocalitySearch(state) && uiState.screen === 'game') {
@@ -379,6 +383,8 @@ export function createDomApp({ host }) {
                 .find(button => button.dataset.intent === openerIntent);
             openerIntent = null;
             (opener || host.querySelector('.menu-button, .landing-actions button:enabled, #creator-name'))?.focus();
+        } else if (focused?.dataset?.craftRecipe) {
+            Array.from(host.querySelectorAll('[data-craft-recipe]')).find(el => el.dataset.craftRecipe === focused.dataset.craftRecipe)?.focus({ preventScroll: true });
         } else if (focused?.dataset?.actionGroup || focused?.dataset?.tradeScope || focused?.dataset?.contextAction || focused?.dataset?.serviceAction) {
             const key = ['actionGroup', 'tradeScope', 'contextAction', 'serviceAction'].find(key => focused.dataset[key]);
             const retained = Array.from(host.querySelectorAll('button:enabled')).find(el => el.dataset[key] === focused.dataset[key]);
@@ -420,6 +426,12 @@ export function createDomApp({ host }) {
         if (button.dataset.actionGroup) {
             const categoryId = button.dataset.actionGroup;
             dispatch(uiState.actionCategory === categoryId ? 'ui.actions.closeCategory' : 'ui.actions.openCategory', { categoryId });
+            return;
+        }
+        if (button.hasAttribute('data-craft-recipe')) {
+            uiState.craftRecipeId = button.dataset.craftRecipe;
+            render();
+            Array.from(host.querySelectorAll('[data-craft-recipe]')).find(el => el.dataset.craftRecipe === uiState.craftRecipeId)?.focus({ preventScroll: true });
             return;
         }
         if (button.hasAttribute('data-craft-status')) {

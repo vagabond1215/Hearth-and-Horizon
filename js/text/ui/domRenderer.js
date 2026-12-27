@@ -628,8 +628,12 @@ function renderCraftView(model, uiState = {}) {
     const statusOptions = [['learned', 'Learned'], ['practiced', 'Practiced'], ['discovered', 'Discovered']];
     const statuses = (uiState.craftStatuses ?? []).filter(id => statusOptions.some(([key]) => key === id));
     const matchesStatus = entry => !statuses.length || statuses.includes(recipeBrowserStatus(entry));
-    const visible = board.production.filter(entry => ['active', 'awaitingStorage'].includes(entry.status) ||
-        (matching.includes(entry) && (!specialty || entry.specialty === specialty) && matchesStatus(entry)));
+    const isOrder = entry => ['active', 'awaitingStorage'].includes(entry.status);
+    const orders = board.production.filter(isOrder);
+    const visible = matching.filter(entry => !isOrder(entry) && recipeBrowserStatus(entry) !== 'order' &&
+        (!specialty || entry.specialty === specialty) && matchesStatus(entry))
+        .sort((left, right) => left.name.localeCompare(right.name) || left.id.localeCompare(right.id));
+    const selected = visible.find(entry => entry.id === uiState.craftRecipeId);
     const filters = (key, label, values, selected) => `<div class="action-filters" role="group" aria-label="${label}">
         ${['', ...values].map(value => `<button class="quiet-button" type="button" data-craft-${key}="${escapeAttr(value)}" aria-pressed="${value === selected}">${escapeHtml(value || label)}</button>`).join('')}</div>`;
     const books = (board.lessons ?? []).filter(entry => entry.kind !== 'Individual pattern');
@@ -645,7 +649,11 @@ function renderCraftView(model, uiState = {}) {
         ${filters('trade', 'All trades', trades, trade)}
         ${trade && specialties.length > 1 ? filters('specialty', 'All specialties', specialties, specialty) : ''}
         <div class="action-filters" role="group" aria-label="Recipe status">${statusOptions.map(([id, label]) => `<button type="button" class="quiet-button" data-craft-status="${id}" aria-pressed="${statuses.includes(id)}">${label}</button>`).join('')}</div>
-        <div class="nearby-list opportunity-list">${visible.map(renderProductionServiceCard).join('') || '<p class="empty-note">No recipes match these filters.</p>'}</div>`;
+        ${orders.length ? `<section aria-label="Active work and collections"><h3>Active work and collections</h3><div class="nearby-list">${orders.map(renderProductionServiceCard).join('')}</div></section>` : ''}
+        <div class="craft-browser">
+            <div class="craft-recipe-list" role="group" aria-label="Recipes">${visible.map(entry => renderRecipeRow(entry, selected?.id)).join('') || '<p class="empty-note">No recipes match these filters.</p>'}</div>
+            <section class="craft-recipe-details" id="craft-recipe-details" aria-label="Recipe details">${selected ? renderProductionServiceCard(selected) : '<p class="empty-note">Select a recipe to inspect its requirements.</p>'}</section>
+        </div>`;
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
             ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletCoin))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletCoin))}</small>`)}
@@ -662,6 +670,14 @@ function recipeBrowserStatus(entry) {
     return entry.learned ? 'learned' : entry.referenceAvailable || entry.remembered ? 'discovered' : 'order';
 }
 
+function renderRecipeRow(entry, selectedId) {
+    const status = recipeBrowserStatus(entry);
+    const [label, symbol] = ({ learned: ['Learned', '✓'], practiced: ['Practiced', '◐'], discovered: ['Discovered', '○'] })[status];
+    return `<button type="button" class="craft-recipe-row" data-craft-recipe="${escapeAttr(entry.id)}" data-knowledge-status="${status}" aria-label="${escapeAttr(entry.name + ' · ' + label)}" aria-pressed="${entry.id === selectedId}" aria-controls="craft-recipe-details">
+        <span class="craft-recipe-name">${escapeHtml(entry.name)}</span><span class="craft-knowledge-icon" aria-hidden="true" title="${label}">${symbol}</span>
+    </button>`;
+}
+
 function renderProductionServiceCard(entry) {
     const inputs = entry.inputs.map((item) => `${item.requiredQuantity} ${item.name} (${item.carriedQuantity} carried)`).join(' + ');
     const outputs = entry.outputs.map((item) => `${item.quantity} ${item.name}`).join(' + ');
@@ -670,9 +686,10 @@ function renderProductionServiceCard(entry) {
         ? `<p class="opportunity-blockers"><strong>Needs:</strong> ${escapeHtml(entry.blockers.join(' '))}</p>`
         : '';
     return `
-        <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}">
+        <article class="nearby-card opportunity-card status-${escapeAttr(entry.status)}" data-recipe-details="${escapeAttr(entry.id)}">
             <div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.stage)} · ${escapeHtml(entry.status)}</small></div>
-            <p class="muted">${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : entry.remembered ? 'Remembered · reference required' : 'Existing work order'}${entry.referenceSources?.length ? ' · ' + escapeHtml(entry.referenceSources.map(source => source.name).join(', ')) : ''}</p>
+            <p class="muted">Knowledge: ${entry.learned ? 'Learned' : entry.referenceAvailable || entry.remembered ? 'Discovered' : 'Existing work order'}</p>
+            <p class="muted">${entry.referenceAvailable ? 'Reference available' : entry.learned ? 'Reference not required' : 'Reference required for a new start'}${entry.referenceSources?.length ? ' · ' + escapeHtml(entry.referenceSources.map(source => source.name).join(', ')) : ''}</p>
             <p class="muted">Recipe experience: ${escapeHtml(entry.familiarity?.studySessions ?? 0)} study sessions · ${escapeHtml(entry.familiarity?.successfulExecutions ?? 0)} successful executions</p>
             ${entry.tradeLabel ? `<p class="muted">${escapeHtml(entry.tradeLabel)} · ${escapeHtml(entry.facilityRequirement)}${entry.facilityName ? ` · ${escapeHtml(entry.facilityName)}` : ''}</p>` : ''}
             <p>${escapeHtml(entry.parent)} · ${escapeHtml(formatType(entry.specialty))} · ${escapeHtml(formatType(entry.proficiencyId))} ${entry.proficiency} / ${entry.minProficiency} required</p>
