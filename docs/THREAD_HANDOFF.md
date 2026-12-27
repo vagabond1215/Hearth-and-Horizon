@@ -145,7 +145,9 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 4fc810da487edfedfcd1e5b6ae6a8284698bb012 | Check 52042775796 | success; successor compact browser validation pending.
+Hosted evidence: 4fc810da487edfedfcd1e5b6ae6a8284698bb012 | Check 52042775796 | Job 160915156847 | success
+
+Successor cfdecab1bfb141c4c0b756e4aae2d0819d800b67 Check 52046403077 job 160926934516 failed repository audit before tests because this evidence line lacked the job identity and included trailing prose. Restore exact audited format. R1 and Spatial passed; R2 and Mistmere in progress at inspection. Corrected successor validation pending.
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
