@@ -120,6 +120,10 @@ Previous 2e2879e476d4090d7dc356572f7ce3c3c0cc1a93: four browser workflows passed
 
 At cabbc0d53eaa07e2e97dd215a986e5cf372fdc1a, Check 52034573590, R1 52034573530, Spatial 52034573539 and Mistmere 52034573511 passed. R2 52034573563 job 160888794878 failed with the recurring Seal Elderwood Hardwood Board workshop search budget exhaustion. Add optional canonical recipeDiscoveries map, true-only validation, explicit authorized discovery operation, awareness projection and synthetic JSON roundtrip fixture. No automatic encounter wiring yet: next bind to explicit Craft browse intent, not rendering or venue entry alone. Existing evidence and learned keys remain intact. Optional additive State 23 field; no version change or real saves. Hosted validation pending.
 
+### Explicit Craft encounter integration
+
+At 347e96361bd5fae7131ee5f8146fffc0c5f50503, Check 52040966377, R1 52040966152, Spatial 52040966132 and Mistmere 52040966115 passed; R2 52040966131 pending at inspection. Bind discovery to explicit Craft view/section opening and successful venue entry/visit while recipe selection is already open; exclude trade-only and non-game screens. Rendering remains read-only with respect to discovery. Update wire save/reopen browser assertion to inspect Craft and require retained awareness without Start permission. Add focused browse fixture. No new familiarity or learning grants. Command-only venue transitions and other access changes while Craft stays open are not covered by this initial UI integration; review in subsequent pass. Hosted validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -135,7 +139,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: cabbc0d53eaa07e2e97dd215a986e5cf372fdc1a | Check 52034573590 | Job 160888794924 | success
+Hosted evidence: 347e96361bd5fae7131ee5f8146fffc0c5f50503 | Check 52040966377 | Job 160909339545 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

@@ -57,7 +57,7 @@ import { renderDomApp } from './domRenderer.js';
 import { createGameViewModel } from './gameViewModel.js';
 import { createMenuActionList } from './uiActions.js';
 import { dispatchUiIntent } from './uiIntentDispatcher.js';
-import { createUiState, normalizeJournalSection, normalizeViewSection, VIEW_SECTIONS, setActiveView } from './uiState.js';
+import { createUiState, normalizeJournalSection, normalizeViewSection, VIEW_SECTIONS, setActiveView, discoverCraftViewRecipes } from './uiState.js';
 import { togglePursuitId } from './scenePresentation.js';
 
 const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
@@ -330,6 +330,9 @@ export function createDomApp({ host }) {
             setActiveFeedback(uiState, result.reason);
             appendGameplayOutput(uiState, result.reason);
         }
+        if (result.ok && ['ui.view.open', 'ui.section.open', 'locality.poi.enter', 'locality.poi.visit'].includes(intent)) {
+            discoverCraftViewRecipes(state, uiState);
+        }
         if (options.render !== false) render();
         return result;
     }
@@ -463,8 +466,7 @@ export function createDomApp({ host }) {
             return;
         }
         if (button.dataset.view) {
-            setActiveView(uiState, button.dataset.view);
-            render();
+            dispatch('ui.view.open', { view: button.dataset.view });
             host.querySelector('.primary-nav [aria-current="page"]')?.focus({ preventScroll: true });
             return;
         }

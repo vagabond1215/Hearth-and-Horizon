@@ -1,3 +1,4 @@
+import { discoverAccessibleRecipes } from '../systems/recipeDiscoveryEngine.js';
 import { createCanvasUiState } from './canvasInput.js';
 import { normalizePursuitIds } from './scenePresentation.js';
 
@@ -63,4 +64,10 @@ export function setActiveView(uiState, viewId) {
     const view = PRIMARY_UI_VIEWS.includes(viewId) ? viewId : 'scene';
     uiState.activeView = view;
     return view;
+}
+
+// Explicit recipe browsing, not a render or passive view-model operation.
+export function discoverCraftViewRecipes(state, uiState) {
+    if (uiState.screen !== 'game' || uiState.activeView !== 'craft' || uiState.viewSections?.craft === 'trade') return 0;
+    return discoverAccessibleRecipes(state);
 }

@@ -918,8 +918,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('wire trade save and reopen',async()=>{
                 await saveAndReopen();await wireQuantity(1);
-                if ((await page.locator('.primary-view').innerText()).includes('Draw Copper Wire')) throw new Error('Reference-only wire recipe incorrectly persisted as learned after leaving studio');
                 if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' coin')) throw new Error('Wire sale wallet not retained');
+                await view('Craft');
+                const rememberedWire = page.locator('.craft-view .opportunity-card').filter({ has: page.locator('strong').filter({ hasText: /^Draw Copper Wire$/ }) });
+                if (await rememberedWire.count() !== 1 || !/Remembered · reference required/.test(await rememberedWire.innerText()) || await rememberedWire.getByRole('button', { name: 'Start · Draw Copper Wire', exact: true }).count()) throw new Error('Discovered wire recipe must persist without independent execution after leaving studio');
                 await view('Journal');
                 if((await contract().innerText()).match(/credited|remembered/i)) throw new Error('Wire route unexpectedly delivered the copper commission');
                 if(report.journey.developerInterventions.length) throw new Error('Unassisted wire journey used developer interventions');

@@ -16,7 +16,7 @@ import { recipeTrade } from '../js/text/data/recipeTrades.js';
 import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
-import { createUiState } from '../js/text/ui/uiState.js';
+import { createUiState, discoverCraftViewRecipes, setActiveView } from '../js/text/ui/uiState.js';
 import { claimProductionOutputs, listAvailableProduction, startProductionWork } from '../js/text/systems/productionEngine.js';
 import { addItemToContainer, getContainerItemQuantity, setHomeAccess } from '../js/text/systems/inventoryEngine.js';
 import { advanceActiveActivityToCompletion } from '../js/text/systems/activityAdvanceEngine.js';
@@ -458,4 +458,25 @@ test('explicit accessible instruction discovery persists without familiarity or 
     assert.ok(!startProductionWork(restored, draw).ok);
     assert.ok(validateRecipeDiscoveries({ [draw]: false }).length);
     assert.ok(validateRecipeDiscoveries({ 'not-a-recipe': true }).length);
+});
+
+test('explicit Craft browsing discovers accessible instructions, not trade views or rendering', () => {
+    const state = fresh();
+    visit(state, studio);
+    const ui = createUiState({ screen: 'game', activeView: 'scene' });
+    assert.equal(discoverCraftViewRecipes(state, ui), 0);
+    setActiveView(ui, 'craft');
+    ui.viewSections.craft = 'trade';
+    assert.equal(discoverCraftViewRecipes(state, ui), 0);
+    ui.viewSections.craft = 'workshop';
+    renderGameScreen(createGameViewModel(state, ui), ui);
+    assert.equal(state.player.progression.recipeDiscoveries, undefined);
+    assert.ok(discoverCraftViewRecipes(state, ui) > 0);
+    assert.equal(discoverCraftViewRecipes(state, ui), 0);
+    assert.equal(state.player.progression.recipeDiscoveries[draw], true);
+    assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
+    leaveLocalityPoi(state);
+    assert.equal(discoverCraftViewRecipes(state, ui), 0);
+    assert.match(craft(state), /Draw Copper Wire/);
+    assert.doesNotMatch(craft(state), /Start · Draw Copper Wire/);
 });
