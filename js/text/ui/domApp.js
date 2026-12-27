@@ -419,6 +419,12 @@ export function createDomApp({ host }) {
             dispatch(uiState.actionCategory === categoryId ? 'ui.actions.closeCategory' : 'ui.actions.openCategory', { categoryId });
             return;
         }
+        if (button.hasAttribute('data-craft-status')) {
+            uiState.craftStatus = button.dataset.craftStatus;
+            render();
+            Array.from(host.querySelectorAll('[data-craft-status]')).find(el => el.dataset.craftStatus === uiState.craftStatus)?.focus();
+            return;
+        }
         if (button.hasAttribute('data-craft-trade') || button.hasAttribute('data-craft-specialty')) {
             const key = button.hasAttribute('data-craft-trade') ? 'craftTrade' : 'craftSpecialty';
             uiState[key] = button.dataset[key];

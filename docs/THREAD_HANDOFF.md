@@ -106,6 +106,10 @@ At 802a2d00b7c8518c2289fce5d9f5225abebe27a5, Check 52023562938, R1 52023562518 a
 
 The central Craft recipe list is a compact selection surface: recipe name and one knowledge-status icon only, with accessible text/tooltip for the icon. Grouping by trade/type or volume remains presentation only. Selecting a recipe reveals a separate detail panel containing experience, references, materials, tools, facility, proficiency, blockers, duration and authorized actions. Provide status filtering (including All and an available-to-attempt view); hiding entries never changes knowledge or execution authority. Keep unknown undisclosed. Distinguish Learned (independent knowledge), Reference available (temporary instruction access), Remembered (retained awareness but no current authorization), and future Memory attempt (eligible uncertain independent execution). Mastery remains separate progression; do not introduce eligibility thresholds or imply remembered means attemptable. Active/pending work must remain accessible regardless of recipe filters. No mandatory book selection. Exact icons and layout are implementation choices, subject to accessibility and desktop usability. Replace expanded list cards in a bounded UI pass, preserving browser journey action coverage and existing production authority.
 
+### Compact browser pass 1: status filtering
+
+At 330186e3537ecfb0a1e3bb2355f6d7e3402c8307, Check 52030278746, R1 52030278707 and Spatial 52030278681 passed; Mistmere 52030278680 and R2 52030278742 pending at inspection. Add UI-only status filter (all, hide unavailable by knowledge, learned, reference, remembered), retain active/pending orders regardless of filters, accessible pressed state and focus. Existing expanded cards intentionally retained for this pass because browser journeys depend on them. Next compact rows and selected detail panel with coordinated browser selector updates. No new execution permission, save or version changes. Successor validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -121,7 +125,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 802a2d00b7c8518c2289fce5d9f5225abebe27a5 | Check 52023562938 | Job 160853266869 | success
+Hosted evidence: 330186e3537ecfb0a1e3bb2355f6d7e3402c8307 | Check 52030278746 | Job 160874809569 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

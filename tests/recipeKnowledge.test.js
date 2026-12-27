@@ -413,3 +413,18 @@ test('remembered recipe awareness persists without granting reference-free execu
     assert.match(startProductionWork(state, draw).data.blockers.join(' '), /Recipe not learned/);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
+
+test('Craft status filters hide remembered recipes without changing knowledge or work authority', () => {
+    const state = fresh();
+    state.player.progression.recipeFamiliarity = { [draw]: { studySessions: 0, successfulExecutions: 1 } };
+    const ui = createUiState({ screen: 'game', activeView: 'craft' });
+    const render = () => renderGameScreen(createGameViewModel(state, ui), ui);
+    const before = JSON.stringify(state);
+    assert.match(render(), /Draw Copper Wire/);
+    ui.craftStatus = 'available';
+    assert.doesNotMatch(render(), /Draw Copper Wire/);
+    ui.craftStatus = 'remembered';
+    assert.match(render(), /Draw Copper Wire/);
+    assert.doesNotMatch(render(), /Start · Draw Copper Wire/);
+    assert.equal(JSON.stringify(state), before);
+});
