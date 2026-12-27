@@ -19,6 +19,7 @@ import { getRemainingBronzeStarterProcessDefinition, listRemainingBronzeStarterP
 import { getBasicLeatherGarmentProcessDefinition, listBasicLeatherGarmentProcessDefinitions } from './basicLeatherGarmentProductionCatalog.js';
 import { getStarfenDeltaProcessDefinition, listStarfenDeltaProcessDefinitions } from './starfenDeltaProductionCatalog.js';
 
+import { validateManufacturingRelationships } from './manufacturingRelationships.js';
 import { validateTradeWorkshopCatalog } from './tradeWorkshopCatalog.js';
 
 export const PRODUCTION_CATALOG_VERSION = 33;
@@ -118,6 +119,7 @@ export function validateProductionCatalog() {
     }
     issues.push(...validateProductionRequirementAuthority(listProductionDefinitions()));
     issues.push(...validateTradeWorkshopCatalog(listProductionDefinitions()));
+    issues.push(...validateManufacturingRelationships(listProductionDefinitions()));
     return issues;
 }
 
