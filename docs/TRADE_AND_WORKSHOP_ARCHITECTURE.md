@@ -2,6 +2,10 @@
 
 **Approved design direction, 2026-12-13.** This is the forward design authority for occupational progression and physical production facilities, subordinate to the product maturity gates in ROADMAP.md. Approval selects a staged revision of the existing architecture, not an assertion that these mechanics are already implemented. Preserve the existing 254-recipe/process census baseline, item identities, provenance, commitments, deterministic time, and existing task/project ownership; classify and revise in bounded slices. Do not import legacy setting names or arbitrary content targets.
 
+## Occupational and quality terminology revision (2026-12-27)
+
+Owner revises forward ranks to Novice, Apprentice, Journeyman, Artisan (former Master), Master (former Grandmaster). Existing proposed 0–200 bands and credential requirements unchanged; nominal Artisan 100 and Master 175. Item quality Crude, Normal (unlabeled), Fine, Artisan, Masterwork; facility modifiers Crude, unmodified, Fine, Artisan, Master. See [manufacturing environment authority](MANUFACTURING_ENVIRONMENTS_AND_TRADE_EQUIPMENT.md#unified-terminology-owner-revision). Historical T3 titles and runtime IDs/edition keys retain original wording pending coordinated migration. Epic/relic/artifact distinctions deferred. This supersedes older forward rank and grade terminology below, not historical evidence.
+
 ## Manufacturing environments and workshop naming (2026-12-27)
 
 [Manufacturing environments and trade equipment plans](MANUFACTURING_ENVIRONMENTS_AND_TRADE_EQUIPMENT.md) records the owner-approved separation of handcrafting, portable tools, makeshift, mobile and fixed workshops; five fixed technical grades, independent footprint through Complex, contextual names and initial Smithing module plan. Forward design supersedes older proposed grade nomenclature; executable grades remain transitional.

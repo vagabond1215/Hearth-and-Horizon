@@ -10,11 +10,15 @@ Owner-approved direction, 2026-12-27. E0 design, not executable facility data. S
 | Portable Tools | Handheld or lap-operated tools; no required setup or supporting fixture | Pliers, knife, file, needles, small mortar |
 | Makeshift Workstation | Temporary arrangement requiring a surface, support, freestanding fixture or processing fire | Small anvil, secured loom, fly vise, camp kitchen |
 | Mobile Workshop | Dedicated transportable equipment installation or organized workshop transport | Smith's Handcart, Traveling Smithy, Forge Wagon |
-| Fixed Workshop | Authorized persistent workplace, including freestanding equipment arranged at a building or courtyard | Crude Smithy through High Forgeworks Complex |
+| Fixed Workshop | Authorized persistent workplace, including freestanding equipment arranged at a building or courtyard | Crude Smithy through Master Forgeworks Complex |
 
 Ordinary incidental surfaces do not establish a workstation. Creating a fire is distinct from using a fire as processing equipment. Required rather than optional equipment determines the minimum environment; optional tools may improve efficiency. A portable fixture carried in a pack remains a makeshift workstation when deployed. A cart transporting loose supplies alone does not grant a workshop. No manufacturing while moving unless a specific safe operation is explicitly supported.
 
 Mobile scales: Handcart (compact, potentially human-drawn), Traveling Workshop (substantial animal-drawn installation), Workshop Wagon (heavy equipment and sustained operations, potentially draft team). Transport burden derives from loaded weight/bulk, route, terrain, pulling capacity and fatigue; no blanket city-boundary animal rule. Deploy and stabilize before operation, account for setup, teardown, fuel, supplies, storage and legitimate site access. No numerical limits selected.
+
+## Unified terminology (owner revision)
+
+Forward occupational ranks: Novice, Apprentice, Journeyman, Artisan (formerly Master), Master (formerly Grandmaster). Retain existing proposed mastery bands and qualification rules: Journeyman nominal 50 (40–60), Artisan 100 (90–110), Master 175 (165–185), 0–200 framework. These are renames, not new progression thresholds. Item quality vocabulary: Crude, Normal (unlabeled), Fine, Artisan, Masterwork. Fixed workshop modifiers: Crude, unmodified, Fine, Artisan, Master. Equipment quality, finished-item quality, occupational credentials, recipe mastery and facility capability remain independent; no guaranteed quality from rank or facility. Epic, relic/artifact classifications and extraordinary distinctions are deferred, not ordinary quality tiers. Historical documents, existing edition names/keys and executable identifiers remain unchanged until coordinated migration; older Master/Grandmaster references mean Artisan/Master respectively in forward design.
 
 ## Fixed technical grade and independent footprint
 
@@ -22,9 +26,9 @@ Mobile scales: Handcart (compact, potentially human-drawn), Traveling Workshop (
 |---|---|---|
 | 1 Crude | Crude | Freestanding rough equipment at an authorized room/courtyard; minimal infrastructure |
 | 2 Apprentice | Unmodified | Purpose-designed entry-level workshop, basic installed equipment |
-| 3 Journeyman | Established | Professional equipment and complementary stations |
-| 4 Master | Artisan | Precision equipment and advanced specialist operations |
-| 5 Grandmaster | High | Exceptional equipment and demanding specialized processes |
+| 3 Journeyman | Fine | Professional equipment and complementary stations |
+| 4 Artisan | Artisan | Precision equipment and advanced specialist operations |
+| 5 Master | Master | Exceptional equipment and demanding specialized processes |
 
 | Footprint | Naming vocabulary | Meaning |
 |---|---|---|
@@ -53,8 +57,8 @@ Existing primary trade smithing; existing smelting branch covers smelting/refini
 | Crude | Open hearth, anvil, rough whetstone, bench, storage | Routine farriery, sharpening, simple fittings |
 | Apprentice | Fixed forge, bellows, quench station, organized bench | Routine forging and tools |
 | Journeyman | Improved forge, grinding, forming fixtures; optional crucible and molds | Broader components, wire, ordinary alloy/casting where installed |
-| Master | Controlled heating/treatment, precision forming, specialized finishing | Fine weapons, fitted armor, specialty components |
-| Grandmaster | Exceptional process control, rare-material and composite apparatus | Demanding specialist products |
+| Artisan | Controlled heating/treatment, precision forming, specialized finishing | Fine weapons, fitted armor, specialty components |
+| Master | Exceptional process control, rare-material and composite apparatus | Demanding specialist products |
 
 Module paths (independent upgrades): heating/energy; ore extraction; refining; alloying; casting (charge, mold cavities, cooling); forging (workpiece dimensions, anvils/dies); wire drawing; rolling; treatment; grinding/finishing; inspection; handling/storage; recycling. Each module needs compatible materials, supported operations, physical capacity, occupancy, energy, labor, condition and installation requirements as applicable. Stable intermediate stock can buffer bottlenecks; unstable intermediates require safe holding windows. No numerical capacities or costs approved.
 
@@ -80,8 +84,8 @@ Primary trade Jewelcraft; Gemcutting branch; proposed focuses setting, filigree,
 | Crude | Rough bench, clamps, abrasives, basic light | Simple polish and repair |
 | Apprentice | Dedicated fine bench, bench pin, small lap, measuring tools | Ordinary settings and shaped stones |
 | Journeyman | Controlled lap, faceting fixture, fine forming and joining equipment | Consistent facets, fitted jewelry |
-| Master | Precision indexing, magnification, fine engraving and inspection | Complex settings, fine regalia |
-| Grandmaster | Exceptional precision, rare-material fixtures and specialized environmental control | Demanding optical or magical-focus substrates |
+| Artisan | Precision indexing, magnification, fine engraving and inspection | Complex settings, fine regalia |
+| Master | Exceptional precision, rare-material fixtures and specialized environmental control | Demanding optical or magical-focus substrates |
 
 Module upgrades: bench stability and light; stone identification/inspection; cutting and shaping; lap/polish; faceting/indexing; fine metal forming; joining; setting; engraving; secure stock and dust/scrap recovery. Distinguish stone size/hardness compatibility, abrasive condition, tolerance, available fixture slots, active labor and recoverable scrap. Precision is not volume. Commercial production repeats stations; rare unique stones may need individual handling. No assumed universal gemstone yield or mass conversion. Manual example: inspect rough stone, secure, shape, polish, inspect, transfer to storage; setting uses prepared metal and stone, fit, secure and inspect. Automatic follows same operations and costs.
 
@@ -107,8 +111,8 @@ Primary trade Carpentry; Timberworking branch; proposed focuses joinery, cabinet
 | Crude | Sawhorses, rough bench, hand saw, basic clamps and covered stock | Rough cutting and simple repairs |
 | Apprentice | Purpose-built bench, vise, planing tools, drying rack, assembly surface | Planks, pegs and ordinary joinery |
 | Journeyman | Improved cutting/planing, turning, bending and resin-finishing fixtures | Fine boards, wheels, staves, composite fittings |
-| Master | Precision joinery jigs, controlled seasoning, specialized bending and finishing | Fine furniture, instruments, complex fitted assemblies |
-| Grandmaster | Exceptional dimensional control, rare timber treatment and specialist fixtures | Demanding precision or specialty timber products |
+| Artisan | Precision joinery jigs, controlled seasoning, specialized bending and finishing | Fine furniture, instruments, complex fitted assemblies |
+| Master | Exceptional dimensional control, rare timber treatment and specialist fixtures | Demanding precision or specialty timber products |
 
 Module upgrades: timber intake and handling; sawing/splitting; planing; seasoning/drying; turning; bending; joinery; resin preparation/sealing; assembly; finishing; inspection; stock and offcut storage. Capacity follows stock length/width, supported workpiece size, clamp count, drying rack occupancy, bending fixture geometry, assembly clearance, labor and handling. Large workpieces may require larger footprint even at low technical grade. Drying and curing occupy equipment/space without continuous hands-on labor; skilled workers reduce active labor, not arbitrary physical waiting. Preserve legitimate intermediate state, material yield and offcuts; no instant bulk output. Manual example: select stock, support, cut, plane, fit, assemble, finish and allow curing as applicable; automatic uses same chain. No universal timber volume conversion.
 

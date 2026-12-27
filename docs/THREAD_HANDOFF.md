@@ -36,6 +36,10 @@ At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, 
 
 At f547a547c6d2ee30139ea13a74d44a565a17a742, Check 52059634248, R1 52059634226, Spatial 52059634263 and Mistmere 52059634345 passed; R2 52059634259 pending. Add isolated studyRecipeTheory operation with authoritative access, explicit discovery and theoretical evidence but no permanent key grants. Temporary one-encounter evidence guard prevents unlimited free repetition pending approved duration and repetition policy; not a learning threshold. Legacy study and UI remain unchanged pending coordinated journey transition. Successor validation pending.
 
+### Unified occupational and quality terminology (2026-12-27)
+
+Inspected main 3d5a66503f89b863f109edd93ad7984f3e5827b7; Check 52142678266, R1 52142678108, R2 52142678179, Spatial 52142678218, Mistmere 52142678169 and Pages 52142677134 all passed. Owner replaces Established with Fine, former Master rank with Artisan and former Grandmaster with Master; item quality Crude/Normal/Fine/Artisan/Masterwork, facility modifiers Crude/unmodified/Fine/Artisan/Master. Existing proposed mastery bands unchanged; no runtime or edition renames, schema or balance changes. Epic/relic/artifact distinctions deferred. Next trade-design unit Leatherworking and Clothcraft; E.6A runtime priority unchanged. Successor validation pending.
+
 ### Jewelcraft and Carpentry trade design (2026-12-27)
 
 Inspected main ec0d61a3f615f08f41a7d7169b79ae8bc2a425cc; Check 52142302555, R1 52142302500, Spatial 52142302543 and Pages 52142300404 passed; R2 52142302537 and Mistmere 52142302493 not yet concluded at inspection. Extend manufacturing environment authority with Jewelcraft and Carpentry environment/grade matrices, independent module paths, capacity constraints, existing recipe yields and facility anchors. No executable changes or new balance. Next trade-design unit Leatherworking and Clothcraft; runtime priority unchanged (E.6A timed comprehension parameters and persistence). Successor validation pending.
