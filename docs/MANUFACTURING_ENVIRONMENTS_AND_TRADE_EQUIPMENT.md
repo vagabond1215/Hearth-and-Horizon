@@ -120,14 +120,68 @@ Footprint: Woodshop / Carpenter's Workshop / Timberyard (where stock handling is
 
 Existing anchors: craft-material-oak-plank (1 Crown Oak timber to 2 planks); craft-material-maple-fine-board (1 Silvermaple timber to 2 boards); craft-material-oak-dowel-set (1 plank to 3 sets); craft-material-oak-wheel-spoke-set and craft-material-oak-cooper-stave-set (2 planks to 1 set each). Existing classified anchors also include craft-elderwood-resin-board, process-elderwood-resin-pitch, craft-elderwood-trail-repair-bundle (one board, hide binding and pitch to 2 bundles), craft-elderwood-hunters-bracer. Crownward Woodshop and Oldbough Workyard provide existing capability fixtures; Joiner's Workbench provides timber-shaping and wood-sealing only. Do not grant additional modules to those sites by renaming. Existing yields and access stay authoritative.
 
+## Leatherworking: wet processing and dry assembly
+
+Primary Leatherworking, Tanning branch. Existing focuses hide-binding, field-gear, garments and weatherproof-gear remain authoritative; saddlery, cobbling, fur and armor are proposed further focuses. Hunting supplies hides; Husbandry may supply livestock products; Smithing supplies buckles and rivets. Tannery is a wet-processing specialty, not a generic higher-grade leather shop.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Tie prepared leather strips and simple bindings without tools |
+| Portable Tools | Knife, awl, needles, handheld punch; patching and small stitching |
+| Makeshift Workstation | Supported cutting board, stitching pony, scraping beam or drying frame; small preparation and assembly |
+| Handcart | Compact cutting/stitching bench, prepared stock, tools; repairs and small goods |
+| Traveling Leather Shop | Deployable cutting table, stitching fixtures, protected leather stock; garments and expedition repairs |
+| Saddler's Wagon | Larger forming and assembly fixtures, stock racks; sustained harness and equipment maintenance; wet processing only if separately equipped and site permits |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough cutting bench, scraping beam, drying frame, basic stitching tools | Bindings, patches, simple goods |
+| Apprentice | Organized cutting table, stitching pony, patterns, storage; optional basic curing/tanning vats | Routine garments, ordinary leather processing where equipped |
+| Journeyman (Fine) | Improved cutting dies, splitting/skiving, forming lasts, controlled wet-treatment and drying where installed | Fitted garments, footwear, harness, weatherproof gear |
+| Artisan | Precision patterns, specialist forming, controlled treatment and finishing | Fine saddlery, fitted armor, demanding leather goods |
+| Master | Exceptional material-specific treatment, precision forming and inspection | Rare hides and demanding specialist products |
+
+Independent modules: raw hide intake and preservation; scraping/fleshing; washing and treatment; curing; tanning vats; rinsing; drying/stretching; splitting/skiving; cutting; stitching; forming; riveting; weatherproofing; finishing; inspection; waste handling and storage. Wet and dry zones can be separate businesses. Wet capacity depends on compatible hide dimensions, bath volume/chemistry, vat occupancy, water, drainage, drying area and safe waste handling. Dry capacity depends on cutting surface, pattern size, fixtures and labor. Preserve intermediate condition and legitimate passive treatment time; no arbitrary acceleration from skill. Stable treated leather may be purchased; no mandatory tanning before tailoring. Mobile wet processing is optional and constrained by water, load, deployment and site permission, not granted by cart name.
+
+Illustrative manual chain: inspect hide, prepare/scrape, treat in compatible vat, wait, rinse, stretch/dry, inspect; separate finished-goods chain select prepared leather, cut, fit, stitch, finish. Automatic obeys same resources and occupancy. No new recipe stages or numerical times approved.
+
+Footprint: Leather Shop / Leather Workshop / Leather Yard / Leatherworks / Leatherworks Complex. Tannery, Saddler's Shop and Cobbler's Shop denote actual specialties; Tannery Complex may specialize in wet processing without garment production.
+
+Existing anchors: craft-elderwood-hide-binding (1 Barkboar hide + 1 amber resin to 1 binding); process-elderwood-tanned-hide (1 hide + 1 Duskcap to 1 tanned hide); craft-elderwood-forester-gloves (1 tanned hide + 1 binding to 1 gloves); craft-leather-vest and craft-leather-trousers (existing garment definitions); craft-elderwood-waywarden-mantle (1 tanned hide + 1 repair bundle + 1 resin board to 1 mantle). Southgate Tannery currently supplies hide-curing, tanning-vats, leather-stitching and weatherproof-assembly; Headwater Riverworks Yard supplies hide-curing and tanning-vats but not stitching. Preserve these boundaries and existing catalog yields. Current short durations are transitional, not approved future tanning times.
+
+## Clothcraft: fiber, yarn, fabric and finished goods
+
+Primary Clothcraft; spinning/weaving supporting methods, with tailoring, dyeing, embroidery, sailmaking and cordage as proposed focuses. Agriculture/Foraging/Husbandry supply fibers; Alchemy may supply pigments or treatment reagents; Engineering/Carpentry supply equipment. Distinguish fiber preparation, spinning, weaving and garment assembly; not every tailor owns a loom or every weaver makes clothing.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Twist prepared fibers, tie nets, braid suitable cord without tools |
+| Portable Tools | Needles, scissors, handheld spindle; stitching, spinning, patching |
+| Makeshift Workstation | Supported stitching frame, small loom, carding surface, cutting table; weaving and assembly |
+| Handcart | Compact deployable sewing bench/frame and protected stock; local tailoring |
+| Traveling Tailor | Deployable loom or cutting/stitching equipment as installed; repairs and small fabric or garments |
+| Clothworker's Wagon | Larger deployable looms, winding equipment and stock; sustained production, optional wet processing only with appropriate site and utilities |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough cutting surface, spindle, simple supported frame | Cord, patches, simple fabric |
+| Apprentice | Dedicated cutting table, spinning wheel, basic loom or tailoring fixtures | Ordinary yarn, cloth and garments where equipped |
+| Journeyman (Fine) | Improved loom, winding/warping, pattern fixtures, optional dye vats | Consistent fabrics, fitted garments, patterned work |
+| Artisan | Precision tension control, specialist looms, controlled dye/finish and embroidery | Fine textiles, complex garments, specialized fabrics |
+| Master | Exceptional fiber-specific processing, precision weaving and inspection | Rare fibers, demanding textiles and specialist assemblies |
+
+Independent modules: sorting/cleaning; retting/dressing; carding/combing; spinning; winding; warping; weaving; dyeing; washing; drying; cutting; stitching; embroidery; finishing; inspection; storage. Capacity depends on fiber charge, spindle throughput, warp length and loom width, tension, dye bath compatibility, drying space, cutting dimensions and labor. Distinguish continuous lengths of fabric from discrete garment outputs; use authored inventory units and ratios, no universal length conversion. Stable yarn and cloth buffer stages. Wet processing requires water, drainage and safe holding; do not force all dyeing before weaving or all fiber types through retting. Large sails require suitable assembly area, not simply higher precision. Manual example: prepare fiber, spin, wind, set warp, weave, finish; tailoring separately selects cloth, cuts, fits, stitches and finishes. No repeated stitch-click requirement; automatic shares operation constraints.
+
+Footprint: Cloth Shop / Cloth Workshop / Weaving Hall (if weaving installed; otherwise Cloth Hall) / Textile Works / Textile Complex. Textile Manufactory is an alternative commercial proper designation. Tailor, Dyehouse, Ropewalk and Sail Loft describe real specialties, not grades.
+
+Existing anchors: process-material-hemp-fiber (2 hemp stalks to 2 fiber); process-material-hemp-yarn (2 fiber to 2 yarn); craft-material-flax-lamp-wick (1 flax thread to 3 wicks); process-material-nettle-thread (2 nettle bast to 2 thread); process-starfen-reed-cord (2 reed fiber to 1 cord). These currently use generic workshop tags and crafting proficiency; no Clothcraft runtime classifications are added here. Handcraft and portable eligibility examples are future proposals, not changes to existing station requirements. Preserve actual yields and avoid invented downstream fabric recipes.
+
 ## Remaining trade buildout queue
 
-The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft and Carpentry now have reference plans above. The following remaining nine trades are initial design seeds, not complete module catalogs.
+The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking and Clothcraft now have reference plans above. The following remaining seven trades are initial design seeds, not complete module catalogs.
 
 | Trade | Module families to elaborate | Footprint naming seed (compact to industrial) |
 |---|---|---|
-| Leatherworking | Scraping, curing, tanning, cutting, stitching, forming | Leather Shop / Workshop / Leather Yard / Leatherworks / Leatherworks Complex |
-| Clothcraft | Fiber prep, spinning, weaving, dyeing, cutting, stitching | Cloth Shop / Workshop / Weaving Hall / Textile Works / Textile Manufactory Complex |
 | Cooking | Preparation, heating, baking, brewing, preservation, portioning | Kitchen / Cookhouse / Provisioning Hall / Provisioning Works / Provisioning Complex |
 | Alchemy | Reagent prep, brewing, distilling, filtration, holding, bottling, sealing | Apothecary / Laboratory / Alchemical Hall / Alchemical Works / Alchemical Complex |
 | Engineering | Component machining, assembly, calibration, testing, lifting | Engineer's Shop / Workshop / Engineering Yard / Engineering Works / Engineering Complex |
@@ -140,4 +194,4 @@ Development and acquisition professions retain separate domain authorities. Each
 
 ## Delivery boundary
 
-This is design and initial trade authorship only. Next bounded trade-design unit: Leatherworking and Clothcraft module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
+This is design and initial trade authorship only. Next bounded trade-design unit: Cooking and Alchemy module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
