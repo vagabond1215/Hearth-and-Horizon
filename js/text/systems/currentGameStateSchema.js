@@ -33,6 +33,7 @@ import { validateSimulationControlState } from './simulationControlEngine.js';
 import { validateTimedTaskState } from './timedTaskEngine.js';
 import { TRAVEL_KINDS, validateActiveTravel } from './transportEngine.js';
 import { validateInventoryState } from './validation.js';
+import { validateRecipeDiscoveries } from './recipeDiscoveryEngine.js';
 import { validateRecipeFamiliarity } from './recipeFamiliarityEngine.js';
 import { validateWorkProficiencies } from './workProficiencyEngine.js';
 import { validateWorkState } from './workTaskEngine.js';
@@ -115,6 +116,9 @@ export function validateCurrentGameStateStructure(state, options = {}) {
         if (isObject(state.player.progression)) {
             if (Object.hasOwn(state.player.progression, 'recipeFamiliarity')) {
                 issues.push(...validateRecipeFamiliarity(state.player.progression.recipeFamiliarity).map(issue => `player.progression.recipeFamiliarity: ${issue}`));
+            }
+            if (Object.hasOwn(state.player.progression, 'recipeDiscoveries')) {
+                issues.push(...validateRecipeDiscoveries(state.player.progression.recipeDiscoveries).map(issue => `player.progression.recipeDiscoveries: ${issue}`));
             }
             const workProficiencies = state.player.progression.workProficiencies;
             if (workProficiencies !== undefined) {

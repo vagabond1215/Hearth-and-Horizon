@@ -1,3 +1,4 @@
+import { discoverAccessibleRecipes, validateRecipeDiscoveries } from '../js/text/systems/recipeDiscoveryEngine.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
@@ -435,4 +436,26 @@ test('Craft status filters hide remembered recipes without changing knowledge or
     ui.craftStatuses = [];
     assert.match(render(), /Draw Copper Wire/);
     assert.equal(snapshot(), before);
+});
+
+test('explicit accessible instruction discovery persists without familiarity or independent execution', () => {
+    const state = fresh();
+    assert.equal(discoverAccessibleRecipes(state), 0);
+    assert.equal(state.player.progression.recipeDiscoveries, undefined);
+    visit(state, studio);
+    assert.ok(discoverAccessibleRecipes(state) > 0);
+    assert.equal(discoverAccessibleRecipes(state), 0);
+    assert.equal(state.player.progression.recipeDiscoveries[draw], true);
+    assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
+    leaveLocalityPoi(state);
+    const restored = JSON.parse(JSON.stringify(state));
+    assert.deepEqual(validateCurrentGameStateStructure(restored), []);
+    const entry = listRecipeAwareness(restored).find(row => row.recipeId === draw);
+    assert.equal(entry.remembered, true);
+    assert.equal(entry.referenceAvailable, false);
+    assert.equal(entry.learned, false);
+    assert.deepEqual(entry.familiarity, { studySessions: 0, successfulExecutions: 0 });
+    assert.ok(!startProductionWork(restored, draw).ok);
+    assert.ok(validateRecipeDiscoveries({ [draw]: false }).length);
+    assert.ok(validateRecipeDiscoveries({ 'not-a-recipe': true }).length);
 });

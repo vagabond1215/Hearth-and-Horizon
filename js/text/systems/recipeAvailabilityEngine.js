@@ -19,7 +19,7 @@ export function listRecipeAwareness(state) {
         const record = state.player.progression?.recipeFamiliarity?.[definition.id];
         const familiarity = Object.freeze({ studySessions: record?.studySessions ?? 0,
             successfulExecutions: record?.successfulExecutions ?? 0 });
-        const remembered = familiarity.studySessions > 0 || familiarity.successfulExecutions > 0;
+        const remembered = state.player.progression?.recipeDiscoveries?.[definition.id] === true || familiarity.studySessions > 0 || familiarity.successfulExecutions > 0;
         if (!learned && !sources.length && !remembered) return [];
         return [Object.freeze({ recipeId: definition.id, learned,
             referenceAvailable: sources.length > 0, sources, familiarity, remembered,

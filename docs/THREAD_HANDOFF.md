@@ -116,6 +116,10 @@ Learned = independent reliable execution; Practiced = future uncertain independe
 
 Previous 2e2879e476d4090d7dc356572f7ce3c3c0cc1a93: four browser workflows passed; Check 52030626365 job 160875972016 failed one of 1226 tests on whole-state equality after rendering. Revised fixture warms view then compares progression, keys, inventory and work rather than unrelated view normalization. Replace exclusive filters with union toggles and independent reference access. Successor validation pending.
 
+### Persistent discovery foundation
+
+At cabbc0d53eaa07e2e97dd215a986e5cf372fdc1a, Check 52034573590, R1 52034573530, Spatial 52034573539 and Mistmere 52034573511 passed. R2 52034573563 job 160888794878 failed with the recurring Seal Elderwood Hardwood Board workshop search budget exhaustion. Add optional canonical recipeDiscoveries map, true-only validation, explicit authorized discovery operation, awareness projection and synthetic JSON roundtrip fixture. No automatic encounter wiring yet: next bind to explicit Craft browse intent, not rendering or venue entry alone. Existing evidence and learned keys remain intact. Optional additive State 23 field; no version change or real saves. Hosted validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -131,7 +135,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 2e2879e476d4090d7dc356572f7ce3c3c0cc1a93 | Check 52030626365 | Job 160875972016 | failure
+Hosted evidence: cabbc0d53eaa07e2e97dd215a986e5cf372fdc1a | Check 52034573590 | Job 160888794924 | success
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 
