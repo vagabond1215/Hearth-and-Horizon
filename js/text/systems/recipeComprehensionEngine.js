@@ -18,6 +18,8 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
     const tradeProficiencyId = relationship?.tradeProficiencyId ?? null;
     return Object.freeze({
         recipeId, awareness, relationship, intelligence,
+        // Existing authored requirement is execution evidence, not a comprehension threshold.
+        minimumOperationProficiency: definition.minProficiency ?? null,
         operationProficiency: Object.freeze({ id: proficiencyId, value: getWorkProficiency(player, proficiencyId, { readOnly: true }) }),
         tradeProficiency: tradeProficiencyId === null ? null : Object.freeze({
             id: tradeProficiencyId, value: getWorkProficiency(player, tradeProficiencyId, { readOnly: true }),
