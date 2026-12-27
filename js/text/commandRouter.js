@@ -1,3 +1,6 @@
+import { discoverAccessibleRecipes } from './systems/recipeDiscoveryEngine.js';
+import { listRecipeAwareness } from './systems/recipeAvailabilityEngine.js';
+import { getProductionDefinition } from './data/productionCatalog.js';
 import { getPlace } from './data/places.js';
 import {
     appendLog,
@@ -95,6 +98,7 @@ const HELP_TEXT = [
     '  disciplines          List available starting disciplines.',
     '  discipline           Show unlocked discipline progression.',
     '  discipline <id>      Change active discipline to an unlocked discipline.',
+    '  recipes              Browse known recipes and discover accessible instructions.',
     '  skills               Show current character-owned skill progression.',
     '  skill <id>           Inspect one character-owned skill.',
     '  look                 Describe the current location, coordinate, and contextual POIs.',
@@ -205,6 +209,7 @@ export function createCommandRouter(state, services = {}) {
             case 'ancestries': return describeAncestries();
             case 'disciplines': return describeDisciplines();
             case 'discipline': return parsed.args.length ? switchMainJob(state.player, parsed.args.join(' ')).message : describeJobProgression(state.player);
+            case 'recipes': return parsed.args.length ? 'Usage: recipes' : describeRecipes(state);
             case 'skills': return describeSkillProgression(state.player);
             case 'skill': return describeSkillProgression(state.player, parsed.args[0]);
             case 'statformula': return describeStatFormulaOverview();
@@ -290,6 +295,16 @@ export function createCommandRouter(state, services = {}) {
             default: return `Unknown command: ${parsed.input}\nType "help" for available commands.`;
         }
     };
+}
+
+function describeRecipes(state) {
+    discoverAccessibleRecipes(state);
+    const entries = listRecipeAwareness(state).map(entry => ({
+        ...entry, name: getProductionDefinition(entry.recipeId).name,
+    })).sort((a, b) => a.name.localeCompare(b.name));
+    return ['Recipes:', ...entries.map(entry =>
+        '- ' + entry.name + ' · ' + (entry.learned ? 'Learned' : 'Discovered')
+        + ' · ' + (entry.referenceAvailable ? 'Reference available' : 'No reference available'))].join('\n');
 }
 
 // Use the same learned contacts and crossings as Area. Explicit catalog

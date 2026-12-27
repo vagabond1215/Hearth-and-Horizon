@@ -23,7 +23,7 @@ const SLASH_HELP = [
     '  /reset                Clear local account/characters and reload.',
     '',
     'Gameplay commands use a slash prefix:',
-    '  /look, /stats, /inventory, /equipment, /containers, /talk, /shop, /buy, /travel, /move, /battle, /attack, etc.',
+    '  /look, /stats, /inventory, /equipment, /containers, /recipes, /talk, /shop, /buy, /travel, /move, /battle, /attack, etc.',
     '',
     'Character-creation answers do not need a slash while prompts are active.',
 ].join('\n');

@@ -12,6 +12,10 @@ PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classifi
 
 At 50fe3ed3b52a611442826eaad25246e6b6f3abe9, R1 52046727260, R2 52046727285, Mistmere 52046727281 and Spatial 52046727297 passed. Check 52046727257 job 160927988941 passed repository audit but failed the settlement economy presentation test because it expected recipe details before selecting a compact row. Update the test to assert the compact list first and then select the existing smelt recipe before checking the unchanged economic details. No runtime or balance changes. Successor Check pending.
 
+### Command discovery implementation
+
+At 1a1d359041fbec93c23a84272e7ac10d9f2d7e01, Check 52049897675, R1 52049897736, Spatial 52049897785 and Mistmere 52049897775 passed; R2 52049897795 pending at inspection. Add recipes command (also /recipes through existing slash delegation), using the same explicit discovery operation as Craft and read-only awareness projection. Lists only disclosed recipes, separates learned status from current reference access, no study or execution grants. Add regression for inaccessible, accessible, repeated and departed browsing. No schema or balance changes. Successor validation pending. Contextual source-specific interactions and theoretical study remain next.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.

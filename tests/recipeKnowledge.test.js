@@ -489,3 +489,23 @@ test('explicit Craft browsing discovers accessible instructions, not trade views
     assert.match(craft(state), /Draw Copper Wire/);
     assert.doesNotMatch(craft(state), /Start · Draw Copper Wire/);
 });
+
+test('recipe command discovers only accessible instructions and retains awareness without learning', () => {
+    const state = fresh();
+    const route = createCommandRouter(state);
+    assert.match(route('recipes'), /Smelt Redstone Copper/);
+    assert.doesNotMatch(route('recipes'), /Draw Copper Wire/);
+    visit(state, studio);
+    assert.match(route('recipes unknown'), /Usage: recipes/);
+    assert.equal(state.player.progression.recipeDiscoveries, undefined);
+    const keys = [...state.player.keyItems];
+    assert.match(route('recipes'), /Draw Copper Wire · Discovered · Reference available/);
+    const discoveries = JSON.stringify(state.player.progression.recipeDiscoveries);
+    assert.match(route('recipes'), /Draw Copper Wire · Discovered/);
+    assert.equal(JSON.stringify(state.player.progression.recipeDiscoveries), discoveries);
+    assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
+    assert.deepEqual(state.player.keyItems, keys);
+    leaveLocalityPoi(state);
+    assert.match(route('recipes'), /Draw Copper Wire · Discovered · No reference available/);
+    assert.ok(!startProductionWork(state, draw).ok);
+});
