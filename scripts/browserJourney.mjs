@@ -307,14 +307,14 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const foundry = 'Brasshaven Foundry Hall';
             async function findCard(card, description) {
                 await view('World');
-                for (let i = 0; i < 32 && await (await card()).count() === 0; i++) {
+                for (let i = 0; i < 32 && await card().count() === 0; i++) {
                     const look = context().getByRole('button', { name: 'Observe', exact: true });
                     const explore = context().getByRole('button', { name: /^(Keep Wandering|Wander)$/ });
                     if (await look.count() === 1) await click(look);
                     else if (await explore.count() === 1) await click(explore);
                     else throw new Error('No discovery action for ' + description);
                 }
-                if (await (await card()).count() !== 1) throw new Error('Could not discover ' + description);
+                if (await card().count() !== 1) throw new Error('Could not discover ' + description);
             }
             let retraceAttempts = 0;
             let retraceMisses = 0;
@@ -1403,7 +1403,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                             }
                             const recipe = ['Cure Barkboar Hide Binding', 'Tan Barkboar Hide with Duskcap', 'Stitch Forester Grip Gloves'][workActions / 2];
                             spendWorkAction();
-                            await action(await recipeDetails(recipe), new RegExp('^Start · ' + recipe + '
+                            await action(await recipeDetails(recipe), new RegExp('^Start · ' + recipe + '$'));
                             await view('Journal');
                         } else {
                             spendNavigationAction();
@@ -1557,170 +1557,6 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 for(const name of ['Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Cook Amber Resin Pitch','Assemble Elderwood Trail Repair Bundle',"Shape Hunter's Timber Bracer"]) await doWork(name);
                 await district(home);await workshopView();
                 if(await (await card('Craft Waywarden Weather Mantle')).count()!==1) throw new Error('Previously discovered Southgate Tannery not retained on return');
-                await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
-                await view('Character');
-                if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()) || !/Hunter's Timber Bracer/.test(await page.locator('.primary-view').innerText()))throw new Error('Composite gear missing');
-                await saveAndReopen();await view('Character');
-                if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()))throw new Error('Mantle missing after reopen');
-                report.journey.t2cComposite={outcome:'PASS',scope:'QA raw grants, real district crossings, uncertain return and ten timed production jobs'};
-                });
-            }
-        }
-    } finally {
-        report.journey.actionCount = report.journey.actions.length;
-    }
-}
-));
-                            await view('Journal');
-                        } else {
-                            spendNavigationAction();
-                            await click(next);
-                        }
-                    }
-                }
-                report.journey.gloveWorkshopActions = { navigationActions, workActions };
-                await view('Character');
-                if (!/Forester Grip Gloves/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted gloves not visible');
-            });
-            await stage('glove delivery and reopen', async () => {
-                await view('Journal');
-                const leave = context().getByRole('button', { name: 'Leave', exact: true });
-                if (await leave.count() === 1) await click(leave);
-                await view('Craft');
-                const before = await wallet();
-                await view('Journal');
-                await action(gloves(), /^Deliver · Grip for the Resin Crews$/);
-                if (!(await gloves().innerText()).match(/credited|remembered/i)) throw new Error('Gloves delivery not credited');
-                await view('Craft');
-                if (await wallet() !== before + 68) throw new Error('Glove commission reward incorrect');
-                await saveAndReopen();
-                await view('Journal');
-                if (!(await gloves().innerText()).match(/credited|remembered/i)) throw new Error('Glove credit missing after reopen');
-                await view('Craft');
-                if (await wallet() !== before + 68) throw new Error('Glove reward missing after reopen');
-            });
-            if (qa) await stage(T2B_QA_STEP, async () => {
-                // Assisted raw materials only; separate actual tanning jobs create distinct provenance lots.
-                for (const [id,quantity] of [['item-elderwood-barkboar-hide',5],['item-elderwood-duskcap',3],['item-elderwood-amber-resin',2]]) {
-                    const command = '/dev giveitem ' + id + ' ' + quantity;
-                    const input = page.locator('#omnibox-input');
-                    await input.fill(command); await input.press('Enter');
-                    const output = await page.locator('.activity-feed-lines').innerText();
-                    if (!output.includes('QA OK: Granted ' + quantity)) throw new Error('Garment QA raw grant failed: ' + id);
-                    report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
-                }
-                await view('Craft');
-                const workshop = page.locator('[data-view-section="workshop"]');
-                if (await workshop.count() === 1) await click(workshop);
-                const card = recipeDetails;
-                for (let i=0;i<8;i++) {
-                    const entry=await card('Stitch Leather Vest');
-                    if (await entry.count()!==1) throw new Error('Classified vest absent from known workshop');
-                    const next=entry.locator('[data-service-action]');
-                    if (await next.count()!==1) break;
-                    const label=await next.innerText();
-                    if (!/^(Go to|Enter|Step inside|Make your way to|Approach|Leave|Retrace your steps)/.test(label)) break;
-                    await click(next);
-                }
-                for (const name of ['Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Cure Barkboar Hide Binding','Cure Barkboar Hide Binding','Stitch Leather Vest','Stitch Leather Trousers']) {
-                    const entry=await card(name);
-                    if (!/Leatherworking.*Grade 2/i.test(await entry.innerText())) throw new Error('Missing garment facility classification '+name);
-                    if (name==='Stitch Leather Vest' && !/2 Dusk-Tanned Barkboar Hide \(3 carried\)/i.test(await entry.innerText())) throw new Error('Combined three separately produced hide lots not displayed');
-                    await action(entry,new RegExp('^Start · '+name+'$'));
-                    await click(context().getByRole('button',{name:/^Finish ·/}));
-                }
-                await view('Character');
-                if (!/Leather Vest/i.test(await page.locator('.primary-view').innerText()) || !/Leather Trousers/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted garment outputs not visible');
-                await saveAndReopen();
-                await view('Character');
-                if (!/Leather Trousers/i.test(await page.locator('.primary-view').innerText())) throw new Error('Crafted trousers absent after reload');
-                report.journey.t2bGarments = {outcome:'PASS',scope:'QA raw material grants; ordinary production and save/reopen',separateTanningJobs:3};
-            });
-            if (qa) {
-                const card = recipeDetails;
-                async function workshopView(){await view('Craft');const tab=page.locator('[data-view-section="workshop"]');if(await tab.count()===1) await click(tab);}
-                async function doWork(name){
-                    const entry=await card(name);
-                    if(await entry.count()!==1 || !/Grade 2/.test(await entry.innerText())) throw new Error('Classified recipe missing: '+name);
-                    await action(entry,new RegExp('^Start · '+name+'$'));
-                    await click(context().getByRole('button',{name:/^Finish ·/}));
-                }
-                async function discoveryAction(attempt){
-                    // Prefer systematic observation before repeat exploration; exact labels avoid ambiguity.
-                    const labels=attempt<18?['Observe','Keep Wandering','Wander']:['Keep Wandering','Wander','Observe'];
-                    for(const label of labels){
-                        const next=context().getByRole('button',{name:label,exact:true});
-                        if(await next.count()===1 && await next.isEnabled()) return next;
-                    }
-                    return context().getByRole('button',{name:'Observe',exact:true});
-                }
-                async function approachRecipe(name){
-                    let seekingFacility = false;
-                    for(let i=0;i<30;i++){
-                        if (name === 'Seal Elderwood Hardwood Board') {
-                            const book = page.getByRole('button', { name: 'Study · Basic Woodworking', exact: true, includeHidden: true });
-                            if (await book.count()) await study('Basic Woodworking');
-                            const workshop = page.locator('.craft-view .view-links').filter({ hasText: /woodshop/i }).locator('[data-service-action]');
-                            if (!await card(name).count() && await workshop.count()) { await click(workshop.first()); continue; }
-                        }
-                        const entry=await card(name);
-                        if(await entry.count()===1){
-                            const next=entry.locator('[data-service-action]');
-                            if(await next.count()===1){
-                                const label=await next.innerText();
-                                if(/^Start ·/.test(label)) return;
-                                if(/^(Go to|Enter|Step inside|Make your way to|Approach|Go closer to|Leave|Look for|Explore|Retrace your steps)/.test(label)){await click(next);continue;}
-                            }
-                        }
-                        // A generic guild/support venue can offer a reference without the classified
-                        // equipment needed for execution. After study, follow the recipe's own route;
-                        // if the capable facility is still undiscovered, leave before searching.
-                        if (await entry.count()===1 && /No accessible classified facility/.test(await entry.innerText())) {
-                            seekingFacility = true;
-                            const leave = context().getByRole('button',{name:'Leave',exact:true});
-                            if(await leave.count()===1 && await leave.isVisible() && await leave.isEnabled()){await click(leave);continue;}
-                            const venueLeaves = page.locator('.craft-view .view-links').getByRole('button',{name:'Leave current venue',exact:true});
-                            // All these controls perform the same ordinary locality leave action.
-                            if(await venueLeaves.count() && await venueLeaves.first().isVisible() && await venueLeaves.first().isEnabled()){await click(venueLeaves.first());continue;}
-                        }
-                        const look=await discoveryAction(seekingFacility ? Math.max(i,18) : i);
-                        if(await look.count()===1){await click(look);continue;}
-                        throw new Error('Cannot locate workshop for '+name+(await entry.count()===1?'; '+(await entry.innerText()).slice(0,1200):''));
-                    }
-                    throw new Error('Workshop search budget exhausted for '+name);
-                }
-                async function district(destination){
-                    const leave=context().getByRole('button',{name:'Leave',exact:true});if(await leave.count()===1) await click(leave);
-                    await view('World');
-                    for(let i=0;i<32;i++){
-                        if(await place()===destination)return;
-                        const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Follow the way into |Retrace your steps toward )'+destination+'$')});
-                        if(await go.count()===1){await click(go);continue;}
-                        const look=await discoveryAction(i);
-                        if(await look.count()===1){await click(look);continue;}
-                        throw new Error('No ordinary district discovery action for '+destination);
-                    }
-                    throw new Error('District search budget exhausted for '+destination);
-                }
-                await stage(T2C_QA_STEP, async () => {
-                // Only raw ingredients are assisted. No travel, finished materials, gear or proficiency grants.
-                for(const [id,quantity] of [['item-elderwood-hardwood',3],['item-elderwood-amber-resin',6],['item-elderwood-barkboar-hide',3],['item-elderwood-duskcap',2]]) {
-                    const command='/dev giveitem '+id+' '+quantity;
-                    const input=page.locator('#omnibox-input');
-                    await input.fill(command);await input.press('Enter');
-                    const output=await page.locator('.activity-feed-lines').innerText();
-                    if(!output.includes('QA OK: Granted '+quantity)) throw new Error('Composite raw grant failed '+id);
-                    report.journey.developerInterventions.push({phase,command,output,evidence:'ASSISTED'});
-                }
-                await workshopView();await approachRecipe('Cure Barkboar Hide Binding');
-                for(const name of ['Cure Barkboar Hide Binding','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap']) await doWork(name);
-                // Same-day greeting and reentry must not be used to master the route.
-                // On return, the discovered facility remains visible and can be retraced.
-                await click(context().getByRole('button',{name:'Speak with Edrin Bale',exact:true}));
-                await district('Thornwall Crownward');await workshopView();await approachRecipe('Seal Elderwood Hardwood Board');
-                for(const name of ['Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Seal Elderwood Hardwood Board','Cook Amber Resin Pitch','Assemble Elderwood Trail Repair Bundle',"Shape Hunter's Timber Bracer"]) await doWork(name);
-                await district(home);await workshopView();
-                if(await card('Craft Waywarden Weather Mantle').count()!==1) throw new Error('Previously discovered Southgate Tannery not retained on return');
                 await approachRecipe('Craft Waywarden Weather Mantle');await doWork('Craft Waywarden Weather Mantle');
                 await view('Character');
                 if(!/Waywarden Weather Mantle/.test(await page.locator('.primary-view').innerText()) || !/Hunter's Timber Bracer/.test(await page.locator('.primary-view').innerText()))throw new Error('Composite gear missing');
