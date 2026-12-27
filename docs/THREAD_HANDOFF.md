@@ -36,6 +36,10 @@ At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, 
 
 At f547a547c6d2ee30139ea13a74d44a565a17a742, Check 52059634248, R1 52059634226, Spatial 52059634263 and Mistmere 52059634345 passed; R2 52059634259 pending. Add isolated studyRecipeTheory operation with authoritative access, explicit discovery and theoretical evidence but no permanent key grants. Temporary one-encounter evidence guard prevents unlimited free repetition pending approved duration and repetition policy; not a learning threshold. Legacy study and UI remain unchanged pending coordinated journey transition. Successor validation pending.
 
+### Jewelcraft and Carpentry trade design (2026-12-27)
+
+Inspected main ec0d61a3f615f08f41a7d7169b79ae8bc2a425cc; Check 52142302555, R1 52142302500, Spatial 52142302543 and Pages 52142300404 passed; R2 52142302537 and Mistmere 52142302493 not yet concluded at inspection. Extend manufacturing environment authority with Jewelcraft and Carpentry environment/grade matrices, independent module paths, capacity constraints, existing recipe yields and facility anchors. No executable changes or new balance. Next trade-design unit Leatherworking and Clothcraft; runtime priority unchanged (E.6A timed comprehension parameters and persistence). Successor validation pending.
+
 ### Manufacturing environment and trade design (2026-12-27)
 
 Inspected main dde0750f100978132da8e920bdcaec312182c3a1; Check 52079961803, R1 52079961773, R2 52079961748, Spatial 52079961759, Mistmere 52079961775 and Pages 52079960679 passed; no open PRs. Owner approved separate handcrafting/portable/makeshift/mobile/fixed environments, five fixed grades and independent footprint through Complex. New manufacturing environments document includes Smithing reference module matrix and remaining eleven trade design seeds. Next trade-design unit Jewelcraft and Carpentry; runtime next E.6A study parameters and persistence contracts, then timed comprehension. Documentation only; no runtime/schema/balance changes. Successor validation pending.
