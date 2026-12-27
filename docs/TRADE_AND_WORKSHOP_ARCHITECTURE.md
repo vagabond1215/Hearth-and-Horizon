@@ -10,9 +10,9 @@ Owner revises forward ranks to Novice, Apprentice, Journeyman, Artisan (former M
 
 [Manufacturing environments and trade equipment plans](MANUFACTURING_ENVIRONMENTS_AND_TRADE_EQUIPMENT.md) records the owner-approved separation of handcrafting, portable tools, makeshift, mobile and fixed workshops; five fixed technical grades, independent footprint through Complex, contextual names and initial Smithing module plan. Forward design supersedes older proposed grade nomenclature; executable grades remain transitional.
 
-## Timed recipe comprehension (2026-12-27)
+## Knowledge, specialization and Master breadth (2026-12-27)
 
-Owner clarification in [manufacturing architecture](MANUFACTURING_INTERACTION_AND_WORKPLACE_OPERATIONS.md#timed-recipe-comprehension-owner-clarification) supersedes instant discovery: individual recipe study, complexity-dependent minimum time, Intelligence and elapsed-study RNG, persistent discovery only on successful comprehension. Existing discovery and learned records preserved; runtime migration pending.
+[Manufacturing knowledge and research](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md) supersedes mandatory timed recipe comprehension and aggregate-only Master qualification. Below Master, specialization can drive rank advancement; Master requires minimum competence across every required branch and core subtype plus advanced overall proficiency. Knowledge, practical experience and recipe familiarity remain independent. Existing runtime and historical evidence unchanged.
 
 ## Manufacturing interaction modes (2026-12-27)
 

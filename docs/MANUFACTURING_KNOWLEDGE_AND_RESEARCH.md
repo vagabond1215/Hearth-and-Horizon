@@ -1,0 +1,41 @@
+# Manufacturing knowledge and research
+
+Owner-approved forward direction, 2026-12-27. E0 design, not shipped runtime. Supersedes mandatory per-recipe timed comprehension and rank qualification by aggregate proficiency alone. Retain existing recipe IDs, discoveries, learned keys, active orders, save contracts and historical evidence until coordinated migration.
+
+## Independent competence layers
+
+Trade proficiency is broad practical competence; specialization experience is practical competence in a branch or subtype; theoretical knowledge is understanding of principles, materials and methods; recipe familiarity is experience with an individual process. Occupational level/rank recognizes competence, not a universal outcome multiplier. Intelligence and relevant existing character attributes contribute through canonical stat authority. Knowledge and experience are distinct, and neither is a substitute for physical capability.
+
+The twelve manufacturing trades retain their reference architectures. Each trade has authored core branches and subtypes, with optional advanced specialties. Subjects form a reusable knowledge network, not a mandatory linear technology tree: metallurgy can support tools, weapons and armor; plate geometry and articulation primarily support plate armor; pastry and dessert knowledge support related cooking recipes. Recipes reference relevant subjects and practical specialties. Transfer must be explicit, bounded and avoid double counting. Technology means understood methods, compatible materials, process improvements and techniques, not automatic ownership of equipment or recipe keys.
+
+## Recipe comprehension and instruction
+
+An accessible recipe card exposes ingredients, tools, equipment, timing constraints and process overview. Competent characters can comprehend unfamiliar related recipes immediately or with cursory review; no compulsory timed study before each recipe. Evaluate authored complexity relative to general proficiency, relevant knowledge and experience, Intelligence and instruction quality. A master reviewing a basic unfamiliar recipe should ordinarily be able to follow it; a novice facing advanced techniques may need instruction, research or practice. No arbitrary render-triggered rolls or free retry loops.
+
+Unknown remains hidden from manufacturing until understood; reference contents may identify titles. Discovered means understood and potentially instruction-assisted eligible; Practiced permits uncertain independent attempts; Learned permits reliable independent execution, not guaranteed success. Instruction access is orthogonal; consultation is assumed during assisted work. Loss of reference access removes assisted eligibility unless independent competence permits execution. Practical work develops familiarity; reading alone does not grant Practiced/Learned or new permanent edition keys. Existing records remain valid. Mastery continues beyond Learned.
+
+## Independent study and research
+
+Study is a separate timed character activity, not a required manufacturing stage. Books, prints, teachers, lessons and examination of objects may expose recipes, subjects or both. Research can deepen a specialization or shared subject; practical observations and experimental work may also teach. Use canonical fictional time, access and interruption rules, persisted progress and committed RNG where applicable. Existing competence reduces redundant study. Some subjects are theory-heavy, others predominantly hands-on; author emphasis by subject rather than universal ratios. Meaningful practice improves practical experience; deliberate failure farming must not dominate.
+
+Knowledge may improve comprehension, success, quality, waste avoidance and labor efficiency; it may reveal explicitly supported material/tool substitutions and process improvements. No arbitrary substitutions, free resources, bypass of physical constraints or automatic advanced recipe grants. Study parameter validator from E.6A is retained as an isolated structural utility, potentially reusable for subjects; no mandatory per-recipe minimum timer wiring.
+
+## Occupational ranks and breadth
+
+Novice, Apprentice, Journeyman, Artisan, Master remain the forward ranks. Existing proposed 0–200 occupational framework and nominal Journeyman 50, Artisan 100, Master 175 remain design targets, not new runtime balance. Every rank below Master may advance through concentrated specialty development. Master requires advanced overall proficiency AND minimum demonstrated competence in every required branch and core subtype of the trade. Both theoretical knowledge and practical experience must be represented; formal examination where applicable remains separate. Optional rare, secret, culturally restricted and legendary techniques are not automatically core requirements. Author required breadth explicitly; avoid retroactive invalidation from optional additions. No numeric branch minima or exam mechanics approved.
+
+An Artisan plate armorsmith may outperform a broadly competent Master Smith in plate armor. Actual relevant competence, not title alone, drives outcomes. Master is comprehensive occupational recognition; Artisan is a valid specialist career destination.
+
+## Shared production and technology interfaces
+
+Automatic and manual modes use the same recipe eligibility, competence, resources, RNG, time and outcome authority. Equipment capability, technical grade, footprint, authorization, energy, capacity, worker availability and material compatibility remain independent. Knowledge cannot make an unavailable facility usable. Distinguish active labor, passive processing, occupancy and batch limits. Actual participating workers gain relevant experience; no automatic owner XP from delegated work. Physical quality, magical properties and professional rank remain independent.
+
+## Revised bounded delivery
+
+- E.6A: inspect existing proficiency, familiarity, classification, stat and reference authorities; define stable subject/specialization relationships and core-branch membership with validation, without unapproved numeric defaults.
+- E.6B: competence-based comprehension and reference eligibility contract; preserve legacy records and coordinate all UI/command/production paths.
+- E.6C: independent timed study/research with persistence and canonical activity authority.
+- E.6D: instruction-assisted manufacturing and practical recipe familiarity transition.
+- E.6E: knowledge/experience outcome integration and occupational breadth qualification, then automatic manufacturing, labor/capacity, installed equipment and manual operations. Advanced substitutions and experimental research later.
+
+No subject taxonomy, transfer weights, XP rates, probabilities, thresholds, save schema or new runtime permissions approved by this design publication.
