@@ -509,3 +509,20 @@ test('recipe command discovers only accessible instructions and retains awarenes
     assert.match(route('recipes'), /Draw Copper Wire · Discovered · No reference available/);
     assert.ok(!startProductionWork(state, draw).ok);
 });
+
+test('reference command lists titles without discovery and examines only the selected accessible source', () => {
+    const state = fresh();
+    const route = createCommandRouter(state);
+    assert.match(route('references book-apprentice-smithing'), /unavailable/i);
+    visit(state, studio);
+    assert.match(route('references'), /book-apprentice-smithing/);
+    assert.equal(state.player.progression.recipeDiscoveries, undefined);
+    assert.match(route('references book-apprentice-smithing'), /Draw Copper Wire/);
+    const ids = getRecipeEditionForRecipe(draw).recipes;
+    assert.deepEqual(Object.keys(state.player.progression.recipeDiscoveries).sort(), [...ids].sort());
+    assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
+    assert.ok(!knowsRecipe(state, draw));
+    leaveLocalityPoi(state);
+    assert.match(route('references book-apprentice-smithing'), /unavailable/i);
+    assert.ok(state.player.progression.recipeDiscoveries[draw]);
+});

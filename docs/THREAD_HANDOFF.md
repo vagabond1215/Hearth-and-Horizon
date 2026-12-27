@@ -16,6 +16,10 @@ At 50fe3ed3b52a611442826eaad25246e6b6f3abe9, R1 52046727260, R2 52046727285, Mis
 
 At 1a1d359041fbec93c23a84272e7ac10d9f2d7e01, Check 52049897675, R1 52049897736, Spatial 52049897785 and Mistmere 52049897775 passed; R2 52049897795 pending at inspection. Add recipes command (also /recipes through existing slash delegation), using the same explicit discovery operation as Craft and read-only awareness projection. Lists only disclosed recipes, separates learned status from current reference access, no study or execution grants. Add regression for inaccessible, accessible, repeated and departed browsing. No schema or balance changes. Successor validation pending. Contextual source-specific interactions and theoretical study remain next.
 
+### Source-specific discovery
+
+At 8ac4899d3c0333410298b892616deb789d526d73, Check 52050973404, R1 52050973449 and Spatial 52050973618 passed; R2 and Mistmere running. Add references command: title listing is read-only; references <id> explicitly discovers only the selected accessible source, using the existing authoritative access gate and discovery records. No familiarity or learned grants. Add focused regression. Successor validation pending; graphical source interaction and theoretical study remain outstanding.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.

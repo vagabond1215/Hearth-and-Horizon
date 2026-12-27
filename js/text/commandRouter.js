@@ -1,4 +1,5 @@
-import { discoverAccessibleRecipes } from './systems/recipeDiscoveryEngine.js';
+import { discoverAccessibleRecipes, discoverRecipeReference } from './systems/recipeDiscoveryEngine.js';
+import { getAccessibleRecipeReferences } from './systems/recipeReferenceAccessEngine.js';
 import { listRecipeAwareness } from './systems/recipeAvailabilityEngine.js';
 import { getProductionDefinition } from './data/productionCatalog.js';
 import { getPlace } from './data/places.js';
@@ -99,6 +100,8 @@ const HELP_TEXT = [
     '  discipline           Show unlocked discipline progression.',
     '  discipline <id>      Change active discipline to an unlocked discipline.',
     '  recipes              Browse known recipes and discover accessible instructions.',
+    '  references           List currently accessible reference titles.',
+    '  references <id>      Examine one accessible reference.',
     '  skills               Show current character-owned skill progression.',
     '  skill <id>           Inspect one character-owned skill.',
     '  look                 Describe the current location, coordinate, and contextual POIs.',
@@ -209,6 +212,7 @@ export function createCommandRouter(state, services = {}) {
             case 'ancestries': return describeAncestries();
             case 'disciplines': return describeDisciplines();
             case 'discipline': return parsed.args.length ? switchMainJob(state.player, parsed.args.join(' ')).message : describeJobProgression(state.player);
+            case 'references': return describeReferences(state, parsed.args.join(' '));
             case 'recipes': return parsed.args.length ? 'Usage: recipes' : describeRecipes(state);
             case 'skills': return describeSkillProgression(state.player);
             case 'skill': return describeSkillProgression(state.player, parsed.args[0]);
@@ -295,6 +299,18 @@ export function createCommandRouter(state, services = {}) {
             default: return `Unknown command: ${parsed.input}\nType "help" for available commands.`;
         }
     };
+}
+
+function describeReferences(state, query) {
+    if (!query) {
+        const sources = getAccessibleRecipeReferences(state);
+        return sources.length ? ['Accessible references:', ...sources.map(source =>
+            '- ' + source.name + ' (' + source.id + ')')].join('\n') : 'No accessible references here.';
+    }
+    const result = discoverRecipeReference(state, query);
+    if (!result.ok) return 'Reference unavailable here.';
+    return [result.source.name + ':', ...result.source.recipes.map(id =>
+        '- ' + getProductionDefinition(id).name)].join('\n');
 }
 
 function describeRecipes(state) {
