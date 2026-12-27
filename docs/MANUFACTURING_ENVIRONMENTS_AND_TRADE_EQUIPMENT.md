@@ -284,18 +284,68 @@ Footprint: Pottery Shop / Kiln Workshop / Kilnyard / Kilnworks / Kilnworks Compl
 
 Existing anchor: process-material-clear-glass-batch (2 glass sand + 1 quicklime + 1 wood-ash potash to 1 clear glass batch; current crafting/forge). This supports future glass processing migration, not evidence of an existing pottery, bottle or kiln equipment catalog. No invented downstream recipes or new permissions. Preserve current requirements and ratios until coordinated migration.
 
+## Masonry: stone preparation and architectural components
+
+Primary Masonry; Stonecutting supporting branch; dressing, sculpture, architectural components and stonework as proposed focuses. Mining supplies quarried stock; Kilncraft supplies fired bricks/tiles and compatible thermal products; Building owns site construction, foundations and installed structures. Manufacturing a dressed block does not place it in a building. Jewelcraft retains gemstone precision operations where classified.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Sort or arrange prepared small stones without tools; no implicit cutting |
+| Portable Tools | Handheld chisel, mallet, abrasive and measure; minor dressing and repair preparation |
+| Makeshift Workstation | Supported stone bed, wedges, measuring guides, temporary lifting aids; small components |
+| Mason's Handcart | Tools, deployable support and limited prepared stock; local dressing and repairs |
+| Traveling Mason's Workshop | Stabilized cutting bed, guides and lifting fixtures; field component preparation |
+| Mason's Workshop Wagon | Optional deployable larger fixtures and handling equipment; limited by transport and site load, not a mobile quarry |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough stone bed, chisels, mallets and stock area | Simple dressed stone |
+| Apprentice | Dedicated cutting bed, gauges, supports and finishing bench | Ordinary blocks and fittings |
+| Journeyman (Fine) | Improved cutting guides, polishing, lifting and dimensional inspection | Consistent architectural components |
+| Artisan | Precision templates, specialist carving, controlled cutting and handling | Fine sculpture and complex fitted stonework |
+| Master | Exceptional material-specific cutting, precision finishing and inspection | Rare stone and demanding specialist components |
+
+Independent modules: intake/sorting, splitting, cutting, dressing, carving, drilling, grinding, polishing, measuring/inspection, lifting, stock handling and waste recovery. Capacity depends on stone dimensions, hardness/fracture behavior, support and fixture envelope, lifting and floor load, abrasive/tool compatibility, dust/water management and labor. Large stone requires appropriate handling rather than merely higher grade. Preserve authored inventory units and offcuts; no universal mass conversion. Manual example: inspect, support, mark, cut/dress, finish, inspect and move; automatic same constraints. Quarry extraction and on-site placement remain separate. Footprint: Mason's Shop / Mason's Workshop / Stoneyard / Stoneworks / Stoneworks Complex. Sculptor's Studio and Stonecutting Yard denote actual specialties.
+
+Existing adjacent anchor: process-material-quicklime (2 Slatewater limestone + 1 charcoal to 2 quicklime; current crafting/forge). Thermal lime production is a cross-trade boundary candidate for Kilncraft rather than automatic Masonry ownership. process-ironspine-polished-cloud-quartz remains classified Jewelcraft, not Masonry. Inspected anchors do not establish a dedicated dressed-block or sculpture recipe; author those only in a separate catalog tranche. No new stone recipes or construction permissions.
+
+## Enchanting: inscription, imbuement and stabilization
+
+Primary Enchanting; inscription as proposed supporting branch; imbuement, wards, talismans and runes as proposed focuses. Physical substrate manufacture remains with its actual trade. Distinguish magical material properties, physical inscription, active imbuement and final magical effect. A magical-sounding material name does not prove an active enchantment. Physical quality Crude/Normal/Fine/Artisan/Masterwork remains independent of magical potency, compatibility, stability and rarity. No Epic/relic/artifact quality tier introduced.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Only explicitly authored tool-free magical operations; no assumed ability or energy |
+| Portable Tools | Handheld inscription tools, prepared focus and measures; compatible small operations |
+| Makeshift Workstation | Stable inscription surface, supported focus, temporary containment where required |
+| Inscriber's Handcart | Deployable inscription bench, protected reagents and tools |
+| Traveling Enchanter | Stabilized focus fixtures, compatible energy and containment apparatus |
+| Enchanter's Workshop Wagon | Optional larger deployable apparatus, protected storage and stabilization; site and energy constraints remain |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough inscription surface, basic focus fixture | Simple compatible inscriptions |
+| Apprentice | Dedicated bench, measures, compatible focus and containment | Ordinary authored imbuements |
+| Journeyman (Fine) | Improved alignment, controlled energy transfer and inspection | Consistent specialist enchantments |
+| Artisan | Precision inscription, specialized containment and stabilization | Complex compatible magical transformations |
+| Master | Exceptional material-specific apparatus, energy control and verification | Demanding advanced magical work |
+
+Independent modules: substrate inspection/preparation, inscription, alignment, reagent preparation, focus mounting, energy supply/transfer, containment, imbuement, stabilization, verification and protected storage. Existing magical authority must govern energy availability, compatibility and costs; no invented universal mana currency, free power or automatic spell knowledge. Capacity follows substrate dimensions, compatible energy source, focus slots, containment envelope, stabilization occupancy, reagent availability and qualified labor. Preserve base item identity, physical quality and existing properties according to future explicit transformation contract; no silent duplication, overwrite or stacking of effects. No rerolls through reload, mode switching or repeated inspection. Manual example: inspect substrate, prepare pattern, align and secure, supply authorized energy, imbue, stabilize, verify; automatic same constraints. No numeric enchantment effects, probabilities or energy model approved.
+
+Footprint: Enchanter's Shop / Enchanting Studio / Enchanting Hall / Enchantment Works / Enchanting Complex. Inscription Studio and Ward Workshop denote installed specialties; site-scale wards require separate installation authority.
+
+Existing adjacent anchors: craft-material-cloudsilver-spellwire (1 silver wire + 1 polished cloud quartz + 1 lodestone billet to 1 spellwire; current metalworking/forge); process-redstone-stonewisp-powder (2 residue to 1 powder); craft-redstone-resonant-study-sample (1 powder + 1 rock salt to 1 sample); process-ironspine-whiteout-binding-sample (1 binding stone to 1 stabilized sample). Last three use crafting/workshop. These are material/research anchors, not proof of active item enchantment or new Enchanting eligibility. Preserve current IDs, yields and requirements; audit actual magical authority before runtime migration.
+
 ## Remaining trade buildout queue
 
-The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking, Alchemy, Engineering and Kilncraft now have reference plans above. The following remaining three trades are initial design seeds, not complete module catalogs.
+The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking, Alchemy, Engineering, Kilncraft, Masonry and Enchanting now have reference plans above. The remaining trade is an initial design seed, not a complete module catalog.
 
 | Trade | Module families to elaborate | Footprint naming seed (compact to industrial) |
 |---|---|---|
-| Masonry | Cutting, shaping, lifting, polishing, inspection | Mason's Shop / Workshop / Stoneyard / Stoneworks / Stoneworks Complex |
-| Enchanting | Inscription, energy, imbuement, containment, stabilization | Enchanter's Shop / Studio / Enchanting Hall / Enchantment Works / Enchanting Complex |
 | General Crafting | Binding, basketry, paper, presses, miscellaneous assembly | Craft Shop / Workshop / Craft Hall / Craftworks / Craftworks Complex |
 
 Development and acquisition professions retain separate domain authorities. Each trade plan must identify actual portable applicability, fixed grade modules, mobile configurations where justified, independent footprint names, operation ownership, existing recipe anchors, capacity bottlenecks and shared infrastructure. Avoid mandatory vertical integration and redundant profession IDs.
 
 ## Delivery boundary
 
-This is design and initial trade authorship only. Next bounded trade-design unit: Masonry and Enchanting module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
+This is design and initial trade authorship only. Next bounded trade-design unit: General Crafting module matrix and cross-trade boundary review. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
