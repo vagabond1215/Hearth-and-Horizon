@@ -13,7 +13,7 @@ import { canConsultReferenceCollection, getAccessibleRecipeReferences } from '..
 import { selectStableReferenceStock } from '../js/text/data/recipeReferenceStock.js';
 import { listRecipeAwareness, listRecipeAvailability } from '../js/text/systems/recipeAvailabilityEngine.js';
 import { recipeTrade } from '../js/text/data/recipeTrades.js';
-import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource } from '../js/text/systems/recipeKnowledge.js';
+import { availableLessons, knowsRecipe, recipeKey, studyRecipeSource, studyRecipeTheory } from '../js/text/systems/recipeKnowledge.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 import { renderGameScreen } from '../js/text/ui/domRenderer.js';
 import { createUiState, discoverCraftViewRecipes, setActiveView } from '../js/text/ui/uiState.js';
@@ -538,4 +538,22 @@ test('Craft exposes accessible reference examination independently of legacy stu
     assert.match(craft(state), /Examine · Apprentice Metalworking/);
     leaveLocalityPoi(state);
     assert.doesNotMatch(craft(state), /Examine · Apprentice Metalworking/);
+});
+
+test('theoretical study records discovery and evidence without granting permanent knowledge', () => {
+    const state = fresh();
+    const id = 'book-apprentice-smithing';
+    assert.ok(!studyRecipeTheory(state, id).ok);
+    visit(state, studio);
+    const keys = [...state.player.keyItems];
+    assert.ok(studyRecipeTheory(state, id).ok);
+    assert.deepEqual(state.player.keyItems, keys);
+    assert.ok(!knowsRecipe(state, draw));
+    assert.ok(state.player.progression.recipeDiscoveries[draw]);
+    assert.deepEqual(state.player.progression.recipeFamiliarity[draw], { studySessions: 1, successfulExecutions: 0 });
+    assert.ok(!studyRecipeTheory(state, id).ok);
+    leaveLocalityPoi(state);
+    assert.ok(!studyRecipeTheory(state, id).ok);
+    assert.ok(!knowsRecipe(state, draw));
+    assert.ok(knowsRecipe(state, smelt));
 });

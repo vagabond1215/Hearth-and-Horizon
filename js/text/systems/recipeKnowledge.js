@@ -1,3 +1,4 @@
+import { discoverRecipeReference } from './recipeDiscoveryEngine.js';
 import { recordRecipeStudy } from './recipeFamiliarityEngine.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
 import { getRecipeEditionForRecipe } from '../data/recipeEditionCatalog.js';
@@ -29,4 +30,18 @@ export function studyRecipeSource(state, id) {
     // Transitional legacy study still grants its fixed edition; evidence is separate.
     for (const recipe of source.recipes) recordRecipeStudy(state, recipe);
     return { ok: true, message: `You study ${source.name} here and learn: ${names.join(', ')}. The reference stays here. No Coin or supplies spent.` };
+}
+
+// Theoretical study records evidence without granting a permanent edition key.
+// Until study duration and repetition rules are approved, allow one theoretical
+// encounter per recipe; this is an evidence guard, not a learning threshold.
+export function studyRecipeTheory(state, sourceId) {
+    const source = getAccessibleRecipeReferences(state).find(entry => entry.id === sourceId);
+    if (!source) return { ok: false, message: 'Reference unavailable here.' };
+    const ids = source.recipes.filter(id => !knowsRecipe(state, id)
+        && !(state.player.progression.recipeFamiliarity?.[id]?.studySessions > 0));
+    if (!ids.length) return { ok: false, message: 'No new theoretical study available in this reference.' };
+    discoverRecipeReference(state, sourceId);
+    for (const id of ids) recordRecipeStudy(state, id);
+    return { ok: true, message: 'You study the theory in ' + source.name + '. Permanent recipe knowledge is unchanged.' };
 }

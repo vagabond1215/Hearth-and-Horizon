@@ -32,6 +32,10 @@ At 27b85417def09e6b37aa6e6138769bd88ec8addd, R1 52055305982, R2 52055305974, Spa
 
 At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, Spatial 52059013332 and Mistmere 52059013286 passed; R2 52059013394 pending. Extend existing browser study helper to open accessible references and click the matching examination before legacy study. Preserve existing study assertions and journey requirements. Successor hosted validation pending.
 
+### Theoretical study foundation
+
+At f547a547c6d2ee30139ea13a74d44a565a17a742, Check 52059634248, R1 52059634226, Spatial 52059634263 and Mistmere 52059634345 passed; R2 52059634259 pending. Add isolated studyRecipeTheory operation with authoritative access, explicit discovery and theoretical evidence but no permanent key grants. Temporary one-encounter evidence guard prevents unlimited free repetition pending approved duration and repetition policy; not a learning threshold. Legacy study and UI remain unchanged pending coordinated journey transition. Successor validation pending.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.
