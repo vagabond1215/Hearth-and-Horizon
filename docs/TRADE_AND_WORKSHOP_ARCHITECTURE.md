@@ -2,6 +2,10 @@
 
 **Approved design direction, 2026-12-13.** This is the forward design authority for occupational progression and physical production facilities, subordinate to the product maturity gates in ROADMAP.md. Approval selects a staged revision of the existing architecture, not an assertion that these mechanics are already implemented. Preserve the existing 254-recipe/process census baseline, item identities, provenance, commitments, deterministic time, and existing task/project ownership; classify and revise in bounded slices. Do not import legacy setting names or arbitrary content targets.
 
+## Timed recipe comprehension (2026-12-27)
+
+Owner clarification in [manufacturing architecture](MANUFACTURING_INTERACTION_AND_WORKPLACE_OPERATIONS.md#timed-recipe-comprehension-owner-clarification) supersedes instant discovery: individual recipe study, complexity-dependent minimum time, Intelligence and elapsed-study RNG, persistent discovery only on successful comprehension. Existing discovery and learned records preserved; runtime migration pending.
+
 ## Manufacturing interaction modes (2026-12-27)
 
 [Manufacturing interaction and workplace operations](MANUFACTURING_INTERACTION_AND_WORKPLACE_OPERATIONS.md) records the owner-directed automatic RNG scenario and optional manual physical operation model, shared capacity/labor/resource rules, representative craft families and delegated work. This is forward E0 design, not shipped runtime; it supersedes any implication that manual minigames or instant study grants are the intended default.
