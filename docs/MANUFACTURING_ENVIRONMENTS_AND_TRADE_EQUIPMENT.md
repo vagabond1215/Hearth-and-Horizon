@@ -176,14 +176,66 @@ Footprint: Cloth Shop / Cloth Workshop / Weaving Hall (if weaving installed; oth
 
 Existing anchors: process-material-hemp-fiber (2 hemp stalks to 2 fiber); process-material-hemp-yarn (2 fiber to 2 yarn); craft-material-flax-lamp-wick (1 flax thread to 3 wicks); process-material-nettle-thread (2 nettle bast to 2 thread); process-starfen-reed-cord (2 reed fiber to 1 cord). These currently use generic workshop tags and crafting proficiency; no Clothcraft runtime classifications are added here. Handcraft and portable eligibility examples are future proposals, not changes to existing station requirements. Preserve actual yields and avoid invented downstream fabric recipes.
 
+## Cooking: meals, preservation and provisioning
+
+Primary Cooking; food processing/preservation branch; baking, brewing, confectionery and meals as proposed focuses. Agriculture, Husbandry, Fishing, Hunting and Foraging supply ingredients. Cooking owns culinary transformation; Alchemy owns specialist reagent transformations after explicit classification. Existing cooking proficiency and kitchen tags remain authoritative.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Assemble ready-to-eat ingredients without tools or heat |
+| Portable Tools | Knife, handheld grater or mixing implement; cold preparation |
+| Makeshift Workstation | Supported pot, hearth, grill, preparation surface; camp meals |
+| Cook's Handcart | Deployable hearth, utensils, protected ingredients; local meals |
+| Traveling Kitchen | Stabilized stove, vessels, preparation and washing facilities; expedition provisioning |
+| Provisioning Wagon | Larger ovens/vessels, fuel and protected stock; sustained service at authorized sites |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Open hearth, rough preparation surface, pot, basic storage | Simple meals |
+| Apprentice | Dedicated stove, preparation bench, vessels, washing and storage | Routine meals and ordinary baking where equipped |
+| Journeyman (Fine) | Controlled ovens, separate preparation stations, preservation and brewing fixtures | Consistent meals, bread, preserves |
+| Artisan | Precision thermal control, specialist ovens, confectionery and fermentation apparatus | Demanding culinary products |
+| Master | Exceptional specialist equipment, environmental control and inspection | Rare ingredients and complex preparations |
+
+Independent modules: washing/preparation, cutting, grinding, mixing, hearth/stove, oven, roasting, steaming, brewing/fermentation, smoking/drying, preservation, cooling/holding, portioning, packaging, storage and cleaning. Capacity follows compatible vessel charge, oven rack/tray dimensions, heat recovery, preparation labor, safe holding and downstream portioning. Stable preserves buffer throughput; perishable meals require appropriate holding and dispatch. Do not equate cooking duration with hands-on labor or assume all food needs heat. Fuel, water, containers and byproducts follow authored recipes and future operation contracts; no implicit new consumption. Manual example: prepare ingredients, fuel/heat, load vessel, cook, portion, clean as applicable; automatic same constraints. No numeric food safety or spoilage rules approved.
+
+Footprint: Kitchen / Cookhouse / Provisioning Hall / Provisioning Works / Provisioning Complex. Bakery, Brewery, Smokehouse and Preserving House denote actual specialties. Commercial kitchen may buy flour, prepared meat and preserved ingredients rather than own every upstream operation.
+
+Existing anchors: cook-silverfin-sweetroot-stew (1 silverfin + 1 sweetroot to 2 stew); cook-starfen-fen-duck (1 duck to 2 cooked duck + 1 feathers); cook-starfen-reed-crab (1 crab to 1 cooked crab + 1 shell); cook-material-silvermaple-syrup (3 sap to 1 syrup). Preserve byproducts, ratios, existing station requirements and durations until migration.
+
+## Alchemy: reagent transformation and stable or unstable intermediates
+
+Primary Alchemy; reagent preparation branch; herbal medicine, potions, pigments and solvents as proposed focuses. Cooking shares generic heating/mixing operations but does not automatically grant alchemical expertise. Kilncraft supplies vessels/glass, Smithing and Engineering apparatus, Foraging and Agriculture reagents; Enchanting owns imbuement. No new magical effect or potion catalog authorized.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Combine prepared dry ingredients only where no tools or fixtures required |
+| Portable Tools | Small mortar/pestle, handheld measures; simple reagent preparation |
+| Makeshift Workstation | Supported mortar, stable stand, small heated vessel, filtration; simple preparations |
+| Apothecary's Handcart | Protected reagent stock, deployable bench and measures; local preparations |
+| Traveling Apothecary | Stabilized vessels, heating, filtration and protected storage; expedition support |
+| Alchemical Laboratory Wagon | Larger deployable apparatus, still, holding and filling fixtures; compatible processes only at suitable sites |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough bench, mortar, basic vessel and heat source | Simple preparations |
+| Apprentice | Dedicated bench, measures, controlled hearth, filtration and bottling | Ordinary extracts and remedies |
+| Journeyman (Fine) | Improved thermal control, still, condensation, holding and filling fixtures | Consistent potions and refined extracts |
+| Artisan | Precision dosing, specialist stills, controlled transfer and stabilization | Complex or sensitive preparations |
+| Master | Exceptional material-specific apparatus, containment and inspection | Demanding rare or magical reagents |
+
+Independent modules: reagent inspection/preparation, grinding, measurement, mixing, extraction, heating, distillation/condensation, filtration, reaction containment, cooling, stabilization, holding, transfer, filling, sealing, cleaning and storage. Vessel charge and compatibility, still throughput, safe holding volume/temperature/duration, filling jig capacity/cycle time, available containers and labor are distinct. Stable intermediates can buffer successive filling cycles; unstable intermediates may require smaller charges, specialized stills or controlled transfer. Larger vessels do not guarantee greater safe throughput. Do not assume all rare potions unstable or all ordinary potions stable. Respect recipe-specific loss/failure/quality outcomes when authored; no numeric windows or probabilities selected. Manual example: prepare and measure, load, heat or mix, process, transfer/filter, stabilize, fill/seal, inspect; automatic same chain. Worker assistance may handle qualified downstream operations without granting recipe knowledge to owner.
+
+Footprint: Apothecary / Laboratory / Alchemical Hall / Alchemical Works / Alchemical Complex. Distillery, Reagent House and Potion Laboratory denote installed specialties. Commercial ordinary remedies and compact Master laboratories are both valid.
+
+Existing transitional anchors: process-starfen-bluekelp-extract (2 bluekelp to 1 extract); craft-starfen-marsh-poultice (1 extract + 1 marrowleaf to 1 poultice); cook-starfen-bogberry-tonic (2 bogberry + 1 extract to 1 tonic). These currently use cooking proficiency and kitchen tags; future occupational ownership requires explicit migration, not silent reclassification. No new bottle costs, recipes, effects or access grants.
+
 ## Remaining trade buildout queue
 
-The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking and Clothcraft now have reference plans above. The following remaining seven trades are initial design seeds, not complete module catalogs.
+The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking and Alchemy now have reference plans above. The following remaining five trades are initial design seeds, not complete module catalogs.
 
 | Trade | Module families to elaborate | Footprint naming seed (compact to industrial) |
 |---|---|---|
-| Cooking | Preparation, heating, baking, brewing, preservation, portioning | Kitchen / Cookhouse / Provisioning Hall / Provisioning Works / Provisioning Complex |
-| Alchemy | Reagent prep, brewing, distilling, filtration, holding, bottling, sealing | Apothecary / Laboratory / Alchemical Hall / Alchemical Works / Alchemical Complex |
 | Engineering | Component machining, assembly, calibration, testing, lifting | Engineer's Shop / Workshop / Engineering Yard / Engineering Works / Engineering Complex |
 | Kilncraft | Clay prep, forming, drying, firing, glazing, glassworking | Pottery Shop / Kiln Workshop / Kilnyard / Kilnworks / Kilnworks Complex |
 | Masonry | Cutting, shaping, lifting, polishing, inspection | Mason's Shop / Workshop / Stoneyard / Stoneworks / Stoneworks Complex |
@@ -194,4 +246,4 @@ Development and acquisition professions retain separate domain authorities. Each
 
 ## Delivery boundary
 
-This is design and initial trade authorship only. Next bounded trade-design unit: Cooking and Alchemy module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
+This is design and initial trade authorship only. Next bounded trade-design unit: Engineering and Kilncraft module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.

@@ -36,6 +36,10 @@ At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, 
 
 At f547a547c6d2ee30139ea13a74d44a565a17a742, Check 52059634248, R1 52059634226, Spatial 52059634263 and Mistmere 52059634345 passed; R2 52059634259 pending. Add isolated studyRecipeTheory operation with authoritative access, explicit discovery and theoretical evidence but no permanent key grants. Temporary one-encounter evidence guard prevents unlimited free repetition pending approved duration and repetition policy; not a learning threshold. Legacy study and UI remain unchanged pending coordinated journey transition. Successor validation pending.
 
+### Cooking and Alchemy trade design (2026-12-27)
+
+Inspected main e021a752065361afe5a0f4c0c4eab59e5f457bc7; Check 52150738006, R1 52150738162, Spatial 52150738028, Mistmere 52150738097 and Pages 52150736295 passed; R2 52150738020 pending at inspection. Added Cooking and Alchemy environment/grade matrices, vessel and thermal modules, holding/bottling constraints and existing recipe anchors. Seven of twelve trade reference plans complete. No runtime or balance changes. Next Engineering and Kilncraft; E.6A runtime priority unchanged. Successor validation pending.
+
 ### Leatherworking and Clothcraft trade design (2026-12-27)
 
 Inspected main efd66f44eaaa6f1197096bdda10904eed0001de0; Check 52150419955, R1 52150420007, Spatial 52150419956 and Pages 52150418808 passed; R2 52150420039 and Mistmere 52150419941 pending at inspection. Extend manufacturing environment authority with Leatherworking and Clothcraft matrices, wet/dry processing, independent modules, capacity and existing recipe anchors. Five of twelve trade reference plans complete. No runtime or balance changes. Next trade-design unit Cooking and Alchemy; E.6A runtime priority unchanged. Successor validation pending.
