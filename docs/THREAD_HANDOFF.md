@@ -8,6 +8,10 @@ This section supersedes older assignment, publication and restart instructions b
 
 PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classification commits 89adbb2, 23ce7e7, e592f13 and 2a14a86 refined 28 recipe labels; expected 296/345 classified, not runtime-censused. All five application push workflows passed at 2a14a866aacf8183dea47c0cd9504b71c742407c. f351f41 added Base Metals and Alloys fixed tome and retained legacy individual pattern knowledge; be5d944fc939e255944d1ba4e6bcac55c9934c0d added regression coverage. At be5d944 Check 51903095868, R1 51903095938, Spatial Preview 51903095901 and Mistmere 51903095976 passed; R2 51903095943 failed. Pages not verified here.
 
+### Compact Craft validation follow-up
+
+At 50fe3ed3b52a611442826eaad25246e6b6f3abe9, R1 52046727260, R2 52046727285, Mistmere 52046727281 and Spatial 52046727297 passed. Check 52046727257 job 160927988941 passed repository audit but failed the settlement economy presentation test because it expected recipe details before selecting a compact row. Update the test to assert the compact list first and then select the existing smelt recipe before checking the unchanged economic details. No runtime or balance changes. Successor Check pending.
+
 ### Owner-directed knowledge redesign
 
 Separate awareness, contextual access to instructions, persistent recipe familiarity, learned independent execution, and practical mastery. Access is orthogonal to familiarity: a character can consult a workplace book while learning, lose access on departure, and retain progress. Physical books, borrowing, instruction and workplace access are distinct from permanent knowledge. Study and actual practice develop familiarity; sufficiently familiar characters may attempt from memory with disclosed risks. Relevant trade skill helps learning and execution but does not substitute for recipe knowledge. Learned does not imply perfect execution. Mastery improves reliability and efficiency.

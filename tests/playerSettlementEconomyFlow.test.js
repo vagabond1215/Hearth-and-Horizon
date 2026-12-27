@@ -152,10 +152,12 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(state.worldTime.totalSeconds - recoveryStartedAt, 3600);
     assert.equal(state.player.resources.hp, createSettlementServiceBoard(state).recovery.maxHp);
 
-    const html = renderGameScreen(
-        createGameViewModel(state, createUiState({ screen: 'game', activeView: 'craft' })),
-        createUiState({ screen: 'game', activeView: 'craft' }),
-    );
+    const uiState = createUiState({ screen: 'game', activeView: 'craft' });
+    const listHtml = renderGameScreen(createGameViewModel(state, uiState), uiState);
+    assert.match(listHtml, /Smelt Redstone Copper/);
+    assert.doesNotMatch(listHtml, /Typical value: 16 Coin/);
+    uiState.craftRecipeId = smelt.id;
+    const html = renderGameScreen(createGameViewModel(state, uiState), uiState);
     assert.match(html, /aria-label="Craft"/);
     assert.match(html, /Smelt Redstone Copper/);
     assert.match(html, /Typical value: 16 Coin → 22 Coin \(\+6 Coin; labor excluded\)/);
