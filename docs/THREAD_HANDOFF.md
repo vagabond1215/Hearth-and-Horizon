@@ -110,6 +110,12 @@ The central Craft recipe list is a compact selection surface: recipe name and on
 
 At 330186e3537ecfb0a1e3bb2355f6d7e3402c8307, Check 52030278746, R1 52030278707 and Spatial 52030278681 passed; Mistmere 52030278680 and R2 52030278742 pending at inspection. Add UI-only status filter (all, hide unavailable by knowledge, learned, reference, remembered), retain active/pending orders regardless of filters, accessible pressed state and focus. Existing expanded cards intentionally retained for this pass because browser journeys depend on them. Next compact rows and selected detail panel with coordinated browser selector updates. No new execution permission, save or version changes. Successor validation pending.
 
+### Owner-approved knowledge tiers and discovery
+
+Learned = independent reliable execution; Practiced = future uncertain independent attempt eligibility; Discovered = awareness without independent execution permission; Unknown = undisclosed. Instructional access is orthogonal. Seeing actual accessible recipe instructions establishes persistent discovery with zero familiarity; merely seeing a closed book, venue or finished product does not. Record discovery at an explicit authoritative encounter/browse event, never as a side effect of read-only projection. Preserve prior learned keys and positive evidence as implicit discovery. No filters selected shows all disclosed recipes; independent Learned, Practiced, Discovered toggles combine by union. Active/pending orders remain accessible. No numerical thresholds selected. Practiced currently has no eligible recipes; do not fabricate eligibility. Persistent zero-evidence discovery and compact list/details remain next implementation work.
+
+Previous 2e2879e476d4090d7dc356572f7ce3c3c0cc1a93: four browser workflows passed; Check 52030626365 job 160875972016 failed one of 1226 tests on whole-state equality after rendering. Revised fixture warms view then compares progression, keys, inventory and work rather than unrelated view normalization. Replace exclusive filters with union toggles and independent reference access. Successor validation pending.
+
 ### Next bounded work
 
 1. Refresh main and reconcile exact successor Check and R2. If composite still fails, inspect new logs for actual path/controls; do not weaken facilities or combat. Retain legitimate defeat. Do not proceed to gameplay changes until the result is understood.
@@ -125,7 +131,7 @@ Evidence provenance: local checkpoint IDs from M2 onward in the package records 
 
 2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
 
-Hosted evidence: 330186e3537ecfb0a1e3bb2355f6d7e3402c8307 | Check 52030278746 | Job 160874809569 | success
+Hosted evidence: 2e2879e476d4090d7dc356572f7ce3c3c0cc1a93 | Check 52030626365 | Job 160875972016 | failure
 
 R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
 

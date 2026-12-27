@@ -420,9 +420,11 @@ export function createDomApp({ host }) {
             return;
         }
         if (button.hasAttribute('data-craft-status')) {
-            uiState.craftStatus = button.dataset.craftStatus;
+            const status = button.dataset.craftStatus;
+            const selected = uiState.craftStatuses ?? [];
+            uiState.craftStatuses = selected.includes(status) ? selected.filter(id => id !== status) : [...selected, status];
             render();
-            Array.from(host.querySelectorAll('[data-craft-status]')).find(el => el.dataset.craftStatus === uiState.craftStatus)?.focus();
+            Array.from(host.querySelectorAll('[data-craft-status]')).find(el => el.dataset.craftStatus === status)?.focus();
             return;
         }
         if (button.hasAttribute('data-craft-trade') || button.hasAttribute('data-craft-specialty')) {

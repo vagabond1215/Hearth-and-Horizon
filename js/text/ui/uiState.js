@@ -48,7 +48,7 @@ export function createUiState(options = {}) {
         activeView: PRIMARY_UI_VIEWS.includes(options.activeView) ? options.activeView : 'scene',
         craftTrade: '',
         craftSpecialty: '',
-        craftStatus: 'all',
+        craftStatuses: [],
         tradeScope: 'all',
         tradeShop: null,
         informationQuery: String(options.informationQuery ?? '').trim(),
