@@ -230,14 +230,66 @@ Footprint: Apothecary / Laboratory / Alchemical Hall / Alchemical Works / Alchem
 
 Existing transitional anchors: process-starfen-bluekelp-extract (2 bluekelp to 1 extract); craft-starfen-marsh-poultice (1 extract + 1 marrowleaf to 1 poultice); cook-starfen-bogberry-tonic (2 bogberry + 1 extract to 1 tonic). These currently use cooking proficiency and kitchen tags; future occupational ownership requires explicit migration, not silent reclassification. No new bottle costs, recipes, effects or access grants.
 
+## Engineering: mechanisms, apparatus and precision assembly
+
+Primary Engineering; component fabrication branch; mechanisms, machinery, vehicles, precision instruments and siegecraft as proposed focuses. Smithing, Carpentry, Jewelcraft and Kilncraft supply components; Engineering owns functional mechanical integration, calibration and testing. Building owns authorized installation and site infrastructure. An inventory machine is not an installed capability; no automatic property rights or power supply.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Fit prepared snap-fit or tied components only where no tools required |
+| Portable Tools | Pliers, screwdriver-equivalent hand tools, files, measures; minor adjustments and repairs |
+| Makeshift Workstation | Supported vise, drill fixture, bench and measuring tools; small mechanism assembly |
+| Tinker's Handcart | Deployable bench, tools, protected spares; local repairs |
+| Traveling Workshop | Stabilized bench, portable drilling/turning fixtures, testing tools; expedition maintenance |
+| Engineer's Workshop Wagon | Larger fixtures, lifting aids, spares and compatible power source; sustained field repair and assembly |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough bench, vise, hand drill, files and measures | Simple fittings and repairs |
+| Apprentice | Dedicated assembly bench, drilling fixture, gauges, organized spares | Ordinary mechanisms and component fitting |
+| Journeyman (Fine) | Improved turning, boring, gear-forming fixtures, alignment and testing | Reliable machinery and precision assemblies |
+| Artisan | Precision jigs, specialist machining, calibrated inspection and load-test fixtures | Complex instruments and advanced machinery |
+| Master | Exceptional tolerance control, rare-material apparatus and specialized test installations | Demanding mechanical and magical-interface equipment |
+
+Independent modules: component preparation, drilling/boring, turning, gear forming, fitting, fastening, alignment, assembly, calibration, testing, lifting, lubrication/maintenance, storage. Shared power infrastructure may be human, animal, water, wind or authored magical/mechanical sources; availability, transmission, compatible load, condition and occupancy must be checked. No assumed universal power unit or free energy. Equipment upgrade manufacture and installation are separate orders; compatible interface, site authorization, installation labor and commissioning required. Capacity follows workpiece dimensions, fixture envelope, tolerances, lifting limits, available power, test occupancy and labor. Large machinery can be assembled from purchased components; no mandatory upstream integration. Manual example: inspect parts, secure, fit, align, fasten, calibrate and test; automatic same chain. No new weapon, vehicle or power simulation authorized.
+
+Footprint: Engineer's Shop / Engineering Workshop / Engineering Yard / Engineering Works / Engineering Complex. Instrument Maker, Millwright and Machine Works denote actual specialties. Compact Master instrument workshop and ordinary commercial machinery works both valid.
+
+Existing transitional anchors: craft-ironspine-high-pass-compass (1 lodestone pointer + 1 polished cloud quartz + 1 rivet set to 1 compass; current crafting/workshop); craft-ironspine-colossus-joint-assembly (2 colossus joints to 1 assembly; current metalworking/forge); process-redstone-cindervein-joint (2 sentinel fittings to 1 reconditioned joint; current metalworking/forge); craft-redstone-jointed-miners-brace (1 reconditioned joint + 1 ibex hide to 1 brace; current metalworking/forge). These are candidates for operation ownership audit, not automatic Engineering reclassification. Preserve yields and requirements.
+
+## Kilncraft: ceramics, glass and thermal material processing
+
+Primary Kilncraft; clay/glass preparation branch; pottery, ceramics, glassworking, lenses and refractories as proposed focuses. Mining and Foraging supply mineral inputs; Smithing and Engineering supply compatible fixtures; Masonry and Building install kiln structures. Jewelcraft may finish optical components where explicitly classified. A pottery kiln and glass furnace are not interchangeable by grade alone.
+
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Hand-form suitable prepared clay without tools; unfired intermediate only unless recipe explicitly supports other output |
+| Portable Tools | Handheld shaping tools, scraper and small mold held in hand; forming and repair preparation |
+| Makeshift Workstation | Supported forming board, drying rack, portable wheel or suitable temporary firing apparatus; small compatible products |
+| Handcart | Protected clay, deployable forming surface and tools; unfired goods or repairs |
+| Traveling Workshop | Stabilized wheel, drying racks and optional compatible portable kiln; small ceramics where site permits |
+| Workshop Wagon | Protected stock, deployable forming and firing equipment with fuel and ventilation; optional specialist configuration, not mandatory |
+
+| Fixed grade | Representative modules | Scope |
+|---|---|---|
+| Crude | Rough forming surface, drying area, simple compatible kiln | Basic earthenware |
+| Apprentice | Dedicated wheel, molds, drying racks, controlled kiln | Ordinary pottery and containers |
+| Journeyman (Fine) | Improved firing control, glazing station, compatible glass furnace or ceramic kiln | Consistent ceramics and glass where equipped |
+| Artisan | Specialist refractory lining, precise thermal cycles, forming and annealing fixtures | Fine ceramics, optical blanks, specialized vessels |
+| Master | Exceptional material-specific furnaces, controlled atmosphere and precision inspection | Demanding rare glass, ceramics and refractory components |
+
+Independent modules: raw material sorting/preparation, crushing/mixing, clay forming, wheel, molds, drying, glazing, kiln firing, glass melting, glass forming, annealing, finishing, inspection, refractory maintenance, storage. Capacity follows compatible charge, chamber dimensions, shelf spacing, mold cavities, thermal profile, fuel, ventilation, cooling/annealing occupancy and labor. Drying, firing and cooling are separate elapsed-time constraints; skill reduces active preparation, not arbitrary physical waiting. Kiln load may contain compatible orders only under explicit shared-cycle rules; no free mixed-batch processing. Retained heat and condition belong to installed equipment; no free reheating or duplicate fuel costs. Stable unfired or cooled intermediates may buffer production where authored; fragile or hot stock requires suitable handling. Manual example: prepare, form, dry, load, fire, cool, inspect; glass uses compatible melt/form/anneal chain. Automatic same constraints. No numerical temperatures, firing durations, yields or new fuel costs approved.
+
+Footprint: Pottery Shop / Kiln Workshop / Kilnyard / Kilnworks / Kilnworks Complex. Glassworks, Pottery, Brickworks and Refractory Works denote installed specialties; brick manufacture and masonry installation are separate operations.
+
+Existing anchor: process-material-clear-glass-batch (2 glass sand + 1 quicklime + 1 wood-ash potash to 1 clear glass batch; current crafting/forge). This supports future glass processing migration, not evidence of an existing pottery, bottle or kiln equipment catalog. No invented downstream recipes or new permissions. Preserve current requirements and ratios until coordinated migration.
+
 ## Remaining trade buildout queue
 
-The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking and Alchemy now have reference plans above. The following remaining five trades are initial design seeds, not complete module catalogs.
+The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking, Alchemy, Engineering and Kilncraft now have reference plans above. The following remaining three trades are initial design seeds, not complete module catalogs.
 
 | Trade | Module families to elaborate | Footprint naming seed (compact to industrial) |
 |---|---|---|
-| Engineering | Component machining, assembly, calibration, testing, lifting | Engineer's Shop / Workshop / Engineering Yard / Engineering Works / Engineering Complex |
-| Kilncraft | Clay prep, forming, drying, firing, glazing, glassworking | Pottery Shop / Kiln Workshop / Kilnyard / Kilnworks / Kilnworks Complex |
 | Masonry | Cutting, shaping, lifting, polishing, inspection | Mason's Shop / Workshop / Stoneyard / Stoneworks / Stoneworks Complex |
 | Enchanting | Inscription, energy, imbuement, containment, stabilization | Enchanter's Shop / Studio / Enchanting Hall / Enchantment Works / Enchanting Complex |
 | General Crafting | Binding, basketry, paper, presses, miscellaneous assembly | Craft Shop / Workshop / Craft Hall / Craftworks / Craftworks Complex |
@@ -246,4 +298,4 @@ Development and acquisition professions retain separate domain authorities. Each
 
 ## Delivery boundary
 
-This is design and initial trade authorship only. Next bounded trade-design unit: Engineering and Kilncraft module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
+This is design and initial trade authorship only. Next bounded trade-design unit: Masonry and Enchanting module matrices grounded in existing recipes. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
