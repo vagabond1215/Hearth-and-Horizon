@@ -336,16 +336,45 @@ Footprint: Enchanter's Shop / Enchanting Studio / Enchanting Hall / Enchantment 
 
 Existing adjacent anchors: craft-material-cloudsilver-spellwire (1 silver wire + 1 polished cloud quartz + 1 lodestone billet to 1 spellwire; current metalworking/forge); process-redstone-stonewisp-powder (2 residue to 1 powder); craft-redstone-resonant-study-sample (1 powder + 1 rock salt to 1 sample); process-ironspine-whiteout-binding-sample (1 binding stone to 1 stabilized sample). Last three use crafting/workshop. These are material/research anchors, not proof of active item enchantment or new Enchanting eligibility. Preserve current IDs, yields and requirements; audit actual magical authority before runtime migration.
 
-## Remaining trade buildout queue
+## General Crafting: miscellaneous fabrication and assembly
 
-The occupational authority contains twelve manufacturing trades including General Crafting. Smithing, Jewelcraft, Carpentry, Leatherworking, Clothcraft, Cooking, Alchemy, Engineering, Kilncraft, Masonry and Enchanting now have reference plans above. The remaining trade is an initial design seed, not a complete module catalog.
+Primary General Crafting; proposed focuses basketry, papermaking, bone/horn working, binding and miscellaneous assembly. Own operations without a more specific occupational authority; not a fallback eligibility grant for specialist recipes. Prepared inputs may come from any trade. Existing generic crafting proficiency is transitional and is not equivalent to future General Crafting ownership.
 
-| Trade | Module families to elaborate | Footprint naming seed (compact to industrial) |
+| Environment | Representative equipment and scope |
+|---|---|
+| Handcrafted | Tie, braid or assemble prepared materials where no tools required |
+| Portable Tools | Knife, awl, scissors, small file; small baskets, bindings and bone/horn shaping where compatible |
+| Makeshift Workstation | Supported cutting surface, weaving form, clamps or drying frame; larger assemblies |
+| Crafter's Handcart | Deployable bench, hand tools and protected stock; local repairs and miscellaneous goods |
+| Traveling Craft Workshop | Stabilized bench, forms, clamps and preparation fixtures; expedition supplies |
+| Craft Workshop Wagon | Optional larger presses, frames and stock handling; compatible operations at suitable sites |
+
+| Fixed grade | Representative modules | Scope |
 |---|---|---|
-| General Crafting | Binding, basketry, paper, presses, miscellaneous assembly | Craft Shop / Workshop / Craft Hall / Craftworks / Craftworks Complex |
+| Crude | Rough bench, hand tools, simple forms | Everyday bindings and assemblies |
+| Apprentice | Dedicated cutting surface, clamps, forms and organized storage | Routine baskets, small components and kits |
+| Journeyman (Fine) | Improved forming fixtures, presses, drying racks and gauges | Consistent paper, fitted components and larger assemblies where equipped |
+| Artisan | Precision patterns, specialist forming and controlled finishing | Demanding miscellaneous goods |
+| Master | Exceptional material-specific fixtures and inspection | Rare specialist products not owned by another trade |
 
-Development and acquisition professions retain separate domain authorities. Each trade plan must identify actual portable applicability, fixed grade modules, mobile configurations where justified, independent footprint names, operation ownership, existing recipe anchors, capacity bottlenecks and shared infrastructure. Avoid mandatory vertical integration and redundant profession IDs.
+Independent modules: sorting/preparation, cutting, scraping, soaking, forming, weaving/binding, pulp preparation, sheet forming, pressing, drying, assembly, finishing, inspection and storage. Capacity follows material dimensions, compatible forms, press area/load, drying space, working clearance, labor and water/drainage where needed. Basketry uses suitable prepared strips and forms; papermaking uses compatible pulp, sheet forming, pressing and drying; bone/horn uses appropriate preparation, shaping and finishing. These are illustrative operation families, not new recipes. No automatic access to specialist looms, metalworking, alchemy or enchantment through generic benches. Manual example: inspect prepared stock, cut or form, bind/assemble, finish and inspect; automatic same constraints. Footprint: Craft Shop / Craft Workshop / Craft Hall / Craftworks / Craftworks Complex. Basketmaker's Shop and Paper Mill denote actual specialties.
+
+Existing candidate anchors: craft-starfen-marsh-survey-kit (1 waterproof wrap + 1 reed cord + 1 heron feather to 1 kit); craft-starfen-duck-feather-survey-kit (same wrap and cord + 1 duck feather to 1 kit); craft-starfen-shell-survey-kit (same wrap and cord + 1 shell marker to 1 kit); process-coppergrass-stormcrest-feather-bundle (2 flight feathers to 1 bundle). All currently crafting/workshop. Preserve alternate recipes and their distinct inputs. No inspected anchor establishes a dedicated basket, paper or bone/horn recipe. Existing craft-elderwood-trail-repair-bundle remains classified Carpentry; hemp cord/rope are Clothcraft candidates, not generic ownership by default.
+
+## Cross-trade consolidation
+
+All twelve manufacturing trades now have initial reference plans. These are E0 design, not an executable module catalog.
+
+- Assign operation ownership by actual transformation and explicit authored classification, not material name, output name, legacy proficiency or generic station tag. Existing classifications remain authoritative until coordinated migration.
+- Shared operation families (cutting, heating, mixing, binding, finishing, inspection) may be reused without sharing occupational eligibility. Equipment capabilities, recipe knowledge, worker qualifications, authorization and resource compatibility remain independent.
+- Composite goods may use purchased intermediates or explicitly authored multi-trade operations. Do not require every owner to master every upstream trade; no duplicate recipe solely for alternate environment or interaction mode.
+- Acquisition supplies raw materials; manufacturing produces tradable components; Building/project authority installs equipment and structures. Storage possession is not installed capability.
+- Technical grade (Crude, Apprentice, Journeyman, Artisan, Master), narrative modifiers (Crude, unlabeled, Fine, Artisan, Master), footprint, workforce and physical item quality (Crude, unlabeled Normal, Fine, Artisan, Masterwork) remain independent. No Epic/relic/artifact tier introduced.
+- Shared facilities and infrastructure require explicit compatibility, access, occupancy and costs. General Crafting is not a universal bypass.
+- Future migration must inventory actual recipe IDs, existing classifications, operation requirements and reference access; flag ambiguous ownership for review rather than bulk relabeling. Preserve existing yields and permissions until deliberately changed.
+
+Development and acquisition professions retain separate domain authorities. No new numeric balance or runtime permissions approved.
 
 ## Delivery boundary
 
-This is design and initial trade authorship only. Next bounded trade-design unit: General Crafting module matrix and cross-trade boundary review. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.
+This is design and initial trade authorship only. Initial twelve-trade reference design complete. Next bounded runtime unit: E.6A inspect authored recipe complexity and effective Intelligence authorities; define validated study parameter contract without inventing unapproved numeric defaults. Runtime priority remains timed recipe comprehension E.6A onward, then automatic outcomes, capacity/labor contracts, installed equipment and manual operation pilot. Coordinate facility migration, version contracts, eligibility, UI, saves and browser journeys before replacing existing grades. No new numeric balance, schema, property, transport or manufacturing permissions approved.

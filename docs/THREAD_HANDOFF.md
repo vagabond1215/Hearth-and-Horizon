@@ -36,6 +36,10 @@ At 890181bcbd112eeb10d4f399e170c2240e7fccca, Check 52059013328, R1 52059013302, 
 
 At f547a547c6d2ee30139ea13a74d44a565a17a742, Check 52059634248, R1 52059634226, Spatial 52059634263 and Mistmere 52059634345 passed; R2 52059634259 pending. Add isolated studyRecipeTheory operation with authoritative access, explicit discovery and theoretical evidence but no permanent key grants. Temporary one-encounter evidence guard prevents unlimited free repetition pending approved duration and repetition policy; not a learning threshold. Legacy study and UI remain unchanged pending coordinated journey transition. Successor validation pending.
 
+### General Crafting and trade consolidation (2026-12-27)
+
+Inspected main aef64495908463131ab0e5b35d16bbe0a554c1c9; Check 52153688215, R1 52153688095, Spatial 52153688139 and Pages 52153687021 passed; R2 52153688149 and Mistmere 52153688172 pending at inspection. Completed General Crafting environment/grade matrix and cross-trade ownership boundaries. All twelve initial trade reference designs complete (E0 only). No runtime, schema, balance or recipe changes. Next bounded action E.6A: inspect production catalog normalization and effective Intelligence authority, define validated authored complexity/study parameter contract without unapproved numeric defaults; retain legacy runtime until coordinated timed comprehension migration. Successor validation pending.
+
 ### Masonry and Enchanting trade design (2026-12-27)
 
 Inspected main 54ffdfeb5286611bf49dfaef82bbe9d79b4c8de1; Check 52152661146, R1 52152661151, Spatial 52152661609, Mistmere 52152661212 and Pages 52152659817 passed; R2 52152661134 pending at inspection. Added Masonry and Enchanting environment/grade matrices, dimensional and magical compatibility constraints, operation ownership boundaries and existing adjacent recipe anchors. Eleven of twelve trade reference plans complete. No runtime or balance changes. Next General Crafting and cross-trade boundary review; E.6A runtime priority unchanged. Successor validation pending.
