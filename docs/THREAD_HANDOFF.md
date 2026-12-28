@@ -6,6 +6,10 @@
 
 Manufacturing persistence and five learning units published; all five hosted workflows green at 99984ce. E.6C numerical policy ready for native end-to-end implementation; see work order below. No live grants or phase change.
 
+### Owner-selected First Playable closure (2026-12-27)
+
+Inspected published main 5ca3b9853a42ecad4da085b5bc7adc852b57f983; no open PRs, no published E.6C runtime successor. Exact hosted Check 52213512534, R1 52213512514, R2 52213512468, Spatial 52213512501, Mistmere 52213512463 all PASS. Native local Codex changes unavailable for inspection; do not claim completion or overwrite them. Owner selects conclusive functional slice as next overarching goal, recorded in ROADMAP and EXECUTION_PIPELINE. Preserve current native assignment; reconcile its result and integrate this docs-only checkpoint without discarding local changes. Then minimum viable crafting closure and continuous fresh-character journey, observed repairs and acceptance. No runtime/schema/version change or maturity promotion.
+
 ### E.6C numerical policy and native implementation handoff (2026-12-27)
 
 All five hosted workflows green at 99984ce6cdee28a11f316c1d78b5df1cf5d0958a: Check 52210741638, R1 52210741560, R2 52210741619, Spatial 52210741609, Mistmere 52210741557. Owner continued after 0–100 numerical proposal. Working pilot policy and executable native work order recorded in MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md. No runtime changes this pass. Next action is native end-to-end research activity, not another connector scaffold; native checkout/execution unavailable in current chat. First Playable remains unaccepted.
