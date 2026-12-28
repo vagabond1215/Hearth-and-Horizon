@@ -27,3 +27,7 @@ Implement deterministic development-only staging candidate adapter using existin
 ## M2.3b raster envelope checkpoint
 
 Added scripts/ironQuayStagingPilot.mjs and retained iron-quay-staging.json/svg. Equivalent connector-side calculation produced 14 components / 300 cells. Native module and regression not executed; exact reproduction test added. This is raster envelope geometry only, not continuous yard polygons, terrain or freight clearance. Next native verification and engineering screening. Parent 06e19c8 Check/R1/Spatial passed; R2/Mistmere pending.
+
+## M2.3c preliminary yard screen
+
+Do not use brasshaven-terrain.json: retained coastal fixture differs from conditioned inland-valley Broad Bench despite matching seed/frame. New screenStaging regenerates correct profile via generateProfilePilot. Provisional 8% maximum sample slope (borrowed from preferred freight grade, not approved yard standard), 30m square screening footprint (not a vehicle swept-path model), excludes flood/water/cliff/unsuitable samples. Reports square relief and road-adjacent contact, not verified access or grading feasibility. No numeric output claimed before execution. Added deterministic regression. Next native run and continuous access/turning/drainage review; no canonical adoption.
