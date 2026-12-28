@@ -68,6 +68,11 @@ Added settlementNeighborhoods.mjs, tests and brasshaven-neighborhoods.json. Conn
 
 Added settlementNeighborhoodAllocation.mjs, regression and brasshaven-neighborhood-allocation.json. Connector execution counts {"commercial":6,"residential":2,"unallocated":6,"industrial":3,"artisan":5}. Lightweight Manhattan sample distance to sector road and known industrial plot, not access or pollution model. Provisional thresholds 4/8/12 cells, 20/30m road proximity, 50m known industrial separation; no population or tenancy inferred. Iron Quay has no free envelopes because staging is conservatively reserved. Civic/agricultural allocation unresolved. Exact b94f75f Check 52369738923/R1 52369739227/Spatial 52369738926 passed; Mistmere 52369738898/R2 52369739053 running. Native successor pending. Next 03e road-edge boundary refinement with conservative fallback, preserve existing plots and reserves. No runtime adoption.
 
+
+### Geographic milestone 03e.1: conservative road-direction boundary pilot
+
+Added settlementBoundaryRefinement.mjs, regression and brasshaven-road-boundaries.json. Connector execution: 16 inward convex-corner trims across 8 neighborhood envelopes; signed areas verified. Quarter-cell trims only, near parallel road segment on exterior side; no expansion, property changes, holes modified or reserve encroachment. This is direction matching, NOT exact road corridor edge alignment; no bank/shore/cliff geometry inferred. Next 03e.2 review actual geometry and feature boundary provenance, then combined review; avoid detailed engineering. Exact eadac1c Check 52370345048/R1 52370345022/Spatial 52370345091 passed; Mistmere 52370345014/R2 52370345104 running. Native successor pending. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
