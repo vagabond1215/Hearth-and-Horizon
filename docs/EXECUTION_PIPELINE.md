@@ -15,7 +15,7 @@ Benchmark:     3
 
 Assignment: PSE-03E | PSE-03E.6B | complete-local
 
-E.6B persistence published at f6b1039; hosted validation partial. State 24 stores direct character evidence. E.6C research activity contract documented; timing/repetition and source coverage review precede native activity integration. No live grants or comparison policy approved.
+E.6B persistence published at f6b1039; hosted validation partial. State 24 stores direct character evidence. E.6C research activity contract documented; timing/repetition and source coverage review precede native activity integration. No live grants or comparison policy approved. Owner prioritizes ordinary First Playable character/login/town/NPC/quest/hunt/gather/craft/trade loop. [General knowledge expansion](GENERAL_CHARACTER_KNOWLEDGE.md) deferred; continue E.6C bounded pilot timing/repetition and coverage, not broad domain implementation.
 
 ### Earlier sequencing (superseded by the assignment above)
 

@@ -6,6 +6,10 @@
 
 Manufacturing persistence published at f6b1039; hosted validation partial. E.6C research activity contract documented below. Next review timing/repetition and source coverage before native activity integration; no live grants or phase change.
 
+### Owner direction: general knowledge and First Playable focus (2026-12-27)
+
+Main bff2ac2f6349934b8cefffbf1f94b26e8c5721cf: Check 52209273613, R1 52209273632, Spatial 52209273622 passed; R2 52209273577 and Mistmere 52209273593 running. Persistence f6b1039 R2/Mistmere cancelled, not failed. Owner directs general knowledge beyond crafting, deferred implementation, current pipeline continues; basic character/login/town/NPC/quest/hunt/gather/craft/trade loop is priority. Added GENERAL_CHARACTER_KNOWLEDGE.md and linked design authority. Advanced E.6C timing/repetition proposal: explicit learning units, no duplicate credit across copies/anchors, competence-relative fictional time; no numeric balance or runtime change. Next review pilot learning unit coverage and timing/repetition policy, then native research lifecycle; do not expand general knowledge now or make it a First Playable gate.
+
 ### E.6C research activity contract (2026-12-27)
 
 Published persistence main f6b10395fb79a85dd27cc1686bac361cc424a42e verified. Check 52208985775, R1 52208985703, Spatial 52208985709 passed; R2 52208985705 and Mistmere 52208985711 running. Inspected activityAdvanceEngine, recipeKnowledge, recipeReferenceAccessEngine and manufacturingProgression. Documented explicit subject coverage, one-subject activity proposal, source/worker/location binding, exact own-task access exception, cancellation and shared completion ownership. No runtime or schema changes; no live awards. Next: owner review timing/repetition principles and initial subject coverage, then native implementation of research task and resolver with save/replay tests. No phase promotion.
