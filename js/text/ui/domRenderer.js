@@ -648,18 +648,19 @@ function renderCraftView(model, uiState = {}) {
         `;
     }
 
-    const trades = [...new Set(board.production.map(entry => entry.parent))].sort();
+    const isOrder = entry => ['active', 'awaitingStorage'].includes(entry.status);
+    const orders = board.production.filter(isOrder);
+    const compatible = board.production.filter(entry => !isOrder(entry) &&
+        recipeBrowserStatus(entry) !== 'order' && entry.workplaceCompatible === true && entry.toolsCompatible === true);
+    const trades = [...new Set(compatible.map(entry => entry.parent))].sort();
     const trade = trades.includes(uiState.craftTrade) ? uiState.craftTrade : '';
-    const matching = board.production.filter(entry => !trade || trade === entry.parent);
+    const matching = compatible.filter(entry => !trade || trade === entry.parent);
     const specialties = [...new Set(matching.map(entry => entry.specialty))].sort();
     const specialty = trade && specialties.includes(uiState.craftSpecialty) ? uiState.craftSpecialty : '';
     const statusOptions = [['learned', 'Learned'], ['practiced', 'Practiced'], ['discovered', 'Discovered']];
     const statuses = (uiState.craftStatuses ?? []).filter(id => statusOptions.some(([key]) => key === id));
     const matchesStatus = entry => !statuses.length || statuses.includes(recipeBrowserStatus(entry));
-    const isOrder = entry => ['active', 'awaitingStorage'].includes(entry.status);
-    const orders = board.production.filter(isOrder);
-    const visible = matching.filter(entry => !isOrder(entry) && recipeBrowserStatus(entry) !== 'order' &&
-        (!specialty || entry.specialty === specialty) && matchesStatus(entry))
+    const visible = matching.filter(entry => (!specialty || entry.specialty === specialty) && matchesStatus(entry))
         .sort((left, right) => left.name.localeCompare(right.name) || left.id.localeCompare(right.id));
     const selected = visible.find(entry => entry.id === uiState.craftRecipeId);
     const filters = (key, label, values, selected) => `<div class="action-filters" role="group" aria-label="${label}">
@@ -680,19 +681,19 @@ function renderCraftView(model, uiState = {}) {
         ${books.map(entry => `<p>${serviceActionButton(entry.action)} <small>${entry.kind} · ${entry.recipes.length} recipes</small></p>`).join('')}
         ${patterns.length ? `<details><summary>Individual patterns (${patterns.length})</summary>${patterns.map(entry => serviceActionButton(entry.action)).join('')}</details>` : ''}
         </details>` : ''}
-        ${filters('trade', 'All trades', trades, trade)}
+        ${trades.length ? filters('trade', 'All trades', trades, trade) : ''}
         ${trade && specialties.length > 1 ? filters('specialty', 'All specialties', specialties, specialty) : ''}
-        <div class="action-filters" role="group" aria-label="Recipe status">${statusOptions.map(([id, label]) => `<button type="button" class="quiet-button" data-craft-status="${id}" aria-pressed="${statuses.includes(id)}">${label}</button>`).join('')}</div>
+        ${compatible.length ? `<div class="action-filters" role="group" aria-label="Recipe status">${statusOptions.map(([id, label]) => `<button type="button" class="quiet-button" data-craft-status="${id}" aria-pressed="${statuses.includes(id)}">${label}</button>`).join('')}</div>` : ''}
         ${orders.length ? `<section aria-label="Active work and collections"><h3>Active work and collections</h3><div class="nearby-list">${orders.map(renderProductionServiceCard).join('')}</div></section>` : ''}
-        <div class="craft-browser">
+        ${compatible.length ? `<div class="craft-browser">
             <div class="craft-recipe-list" role="group" aria-label="Recipes">${visible.map(entry => renderRecipeRow(entry, selected?.id)).join('') || '<p class="empty-note">No recipes match these filters.</p>'}</div>
             <section class="craft-recipe-details" id="craft-recipe-details" aria-label="Recipe details">${selected ? renderProductionServiceCard(selected) : '<p class="empty-note">Select a recipe to inspect its requirements.</p>'}</section>
-        </div>`;
+        </div>` : '<p class="empty-note">No known recipes fit your current workplace and tools. Check Known recipes for requirements.</p>'}`;
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
             ${renderSectionToolbar('craft', section, '<button type="button" class="quiet-button" data-view="codex" data-target-section="recipes">Known recipes</button>')}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
-                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} recipes</small></div>
+                <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(compatible.length)} recipes</small></div>
                 ${production}
             </section>` : ''}
             ${show('trade') ? board.available ? renderTradeServices(board.trade, uiState) : '<p>No local merchant services here.</p>' : ''}
