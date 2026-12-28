@@ -12,7 +12,9 @@ test('comprehension evidence preserves learned recipes and does not initialize c
     assert.equal(result.operationProficiency.value, 80);
     assert.equal(result.tradeProficiency.value, 80);
     assert.equal(result.comprehension, 'unevaluated');
-    assert.equal(result.recipeComplexity, null);
+    assert.equal(result.recipeComplexity.conceptualDemand, 'moderate');
+    assert.ok(result.techniqueDemands.includes('thermal-control'));
+    assert.equal(result.instructionQuality, null);
     assert.ok(Number.isFinite(result.minimumOperationProficiency));
     assert.equal(result.theoreticalKnowledge, null);
     assert.ok(Number.isFinite(result.intelligence));

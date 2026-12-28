@@ -1,3 +1,4 @@
+import { getManufacturingInstructionProfile } from '../data/manufacturingInstructionProfiles.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
 import { getManufacturingRecipeRelationship } from '../data/manufacturingRelationships.js';
 import { getWorkProficiency } from './workProficiencyEngine.js';
@@ -12,6 +13,7 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
     const definition = getProductionDefinition(recipeId);
     const relationship = getManufacturingRecipeRelationship(recipeId);
     const player = state.player;
+    const profile = getManufacturingInstructionProfile(recipeId);
     // Stat synchronization assigns statState on its argument, not on nested records.
     const intelligence = calculateAttributes({ ...player }).int;
     const proficiencyId = definition.proficiencyId;
@@ -26,7 +28,9 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
         }),
         // Missing models are unknown, not zero competence.
         theoreticalKnowledge: null, specializationExperience: null,
-        recipeComplexity: null, instructionQuality: null,
+        recipeComplexity: profile?.complexity ?? null,
+        techniqueDemands: profile?.techniqueDemands ?? null,
+        instructionQuality: null,
         comprehension: 'unevaluated',
     });
 }
