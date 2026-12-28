@@ -40,6 +40,9 @@ export function renderDomApp({ state, uiState, session }) {
 export function renderGameScreen(model, uiState = {}, session = {}) {
     const sceneActive = (uiState.activeView ?? 'scene') === 'scene';
     const sceneMode = model.scene.presentation?.mode;
+    const areaOnly = action => ['locality.look', 'locality.explore'].includes(action.intent);
+    const nonAreaMenu = { quick: model.actionMenu.quick.filter(action => !areaOnly(action)),
+        groups: model.actionMenu.groups.map(group => ({ ...group, actions: group.actions.filter(action => !areaOnly(action)) })).filter(group => group.actions.length) };
     const centralMap = sceneActive && sceneMode === 'wilderness' && Boolean(model.map);
     const centralActivity = sceneActive && ['travel', 'activity'].includes(sceneMode);
     return `
@@ -48,9 +51,9 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
             ${sceneActive ? '' : renderExplorationColumn(model, uiState.activeView)}
 
             <section class="scene-column" aria-live="polite">
-                ${!sceneActive && model.activity?.canAdvance ? renderContextActions(model.actionMenu, uiState) : ''}
+                ${!sceneActive && model.activity?.canAdvance ? renderContextActions(nonAreaMenu, uiState) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
-                ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(model.actionMenu, uiState) : ''}
+                ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(nonAreaMenu, uiState) : ''}
                 ${sceneActive ? '' : renderActivityFeed(model.scene.recent)}
             </section>
 

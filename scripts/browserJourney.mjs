@@ -310,8 +310,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const work = byCategory('livelihood');
             const next = (lead ? lead() : thornwall && destination === home ? contract() : work).getByRole('button', { name: /^(Travel|Return|Go to|Explore for|Walk to)/i });
             if (await next.count() === 1) { await click(next); continue; }
+            await view('Area');
             const look = context().getByRole('button', { name: 'Observe', exact: true });
-            if (await look.count() === 1) { await click(look); continue; }
+            if (await look.count() === 1) { await click(look); await view('Journal'); continue; }
             throw new Error('No visible livelihood route action to ' + destination);
         }
         throw new Error('Travel observation budget exhausted before ' + destination);
@@ -347,11 +348,13 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             async function findCard(card, description) {
                 await view('World');
                 for (let i = 0; i < 32 && await card().count() === 0; i++) {
+                    await view('Area');
                     const look = context().getByRole('button', { name: 'Observe', exact: true });
                     const explore = context().getByRole('button', { name: /^(Keep Wandering|Wander)$/ });
                     if (await look.count() === 1) await click(look);
                     else if (await explore.count() === 1) await click(explore);
                     else throw new Error('No discovery action for ' + description);
+                    await view('World');
                 }
                 if (await card().count() !== 1) throw new Error('Could not discover ' + description);
             }
@@ -454,10 +457,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const contact = byCategory('orientation').getByRole('button', { name: /^(Approach|Speak with|Go to|Enter|Step inside|Make your way to|Retrace your steps|Look for)/i });
                 if (await contact.count() === 1) { await click(contact); continue; }
                 // Continue past unrelated entrances; do not repeatedly enter a known wrong venue.
+                await view('Area');
                 const continuation = context().getByRole('button', { name: 'Keep Wandering', exact: true });
-                if (await continuation.count() === 1) { await click(continuation); continue; }
+                if (await continuation.count() === 1) { await click(continuation); await view('Journal'); continue; }
                 const look = context().getByRole('button', { name: i < 8 ? 'Observe' : 'Wander', exact: true });
-                if (await look.count() === 1) { await click(look); continue; }
+                if (await look.count() === 1) { await click(look); await view('Journal'); continue; }
                 throw new Error('No visible orientation or discovery action');
             }
             if (await byCategory('orientation').count() === 0 && await byCategory('preparation').count() === 1) return;
@@ -592,10 +596,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 proof.waitHours++;
             }
             async function discover(attempt) {
+                const previous = await page.locator('.primary-nav .selected').innerText();
+                await view('Area');
                 const labels = attempt < 18 ? ['Observe', 'Keep Wandering', 'Wander'] : ['Keep Wandering', 'Wander', 'Observe'];
                 for (const label of labels) {
                     const next = context().getByRole('button', { name: label, exact: true });
-                    if (await next.count() === 1 && await next.isEnabled()) { await click(next); return; }
+                    if (await next.count() === 1 && await next.isEnabled()) { await click(next); await view(previous); return; }
                 }
                 throw new Error('No ordinary locality discovery action');
             }
@@ -968,12 +974,14 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await wait.count()) { await click(wait.first()); continue; }
                     const visit = section.locator('.view-links [data-service-action]');
                     if (await visit.count()) { await click(visit.first()); continue; }
+                    await view('Area');
                     let advanced=false;
                     for(const label of ['Leave', ...(observed ? [] : ['Observe']), 'Keep Wandering', 'Wander', 'Observe']){
                         const next=context().getByRole('button',{name:label,exact:true});
                         if(await next.count()===1 && await next.isEnabled()){await click(next);observed=label==='Observe';advanced=true;break;}
                     }
                     if(!advanced) throw new Error('No ordinary merchant discovery action');
+                    await tradeView();
                 }
                 const text=await tradeSection().innerText();
                 merchant=text.match(shopName)?.[0];
@@ -1528,6 +1536,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     await click(context().getByRole('button',{name:/^Finish ·/}));
                 }
                 async function discoveryAction(attempt, preferUnseen = false){
+                    await view('Area');
                     // Prefer systematic observation before repeat exploration; exact labels avoid ambiguity.
                     const labels=preferUnseen || attempt<18?['Observe','Keep Wandering','Wander']:['Keep Wandering','Wander','Observe'];
                     for(const label of labels){
@@ -1568,7 +1577,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         // Observe reveals an unseen destination when one remains; do not spend the entire
                         // remaining budget revisiting familiar streets after leaving a support venue.
                         const look=await discoveryAction(i, seekingFacility);
-                        if(await look.count()===1){await click(look);continue;}
+                        if(await look.count()===1){await click(look);await workshopView();continue;}
                         throw new Error('Cannot locate workshop for '+name+(await entry.count()===1?'; '+(await entry.innerText()).slice(0,1200):''));
                     }
                     const last = await card(name);
@@ -1582,7 +1591,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         const go=page.locator('.world-view').getByRole('button',{name:new RegExp('^(Follow the way into |Retrace your steps toward )'+destination+'$')});
                         if(await go.count()===1){await click(go);continue;}
                         const look=await discoveryAction(i);
-                        if(await look.count()===1){await click(look);continue;}
+                        if(await look.count()===1){await click(look);await view('World');continue;}
                         throw new Error('No ordinary district discovery action for '+destination);
                     }
                     throw new Error('District search budget exhausted for '+destination);

@@ -375,6 +375,8 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
+Presentation cleanup part 2: parent 42d59c39adbbb0838f3f8d8873df43112930ab5b passed Check 52234005423, R1 52234005362, R2 52234005380, Mistmere 52234005323, Spatial 52234005377. Restrict locality.look and locality.explore rendering to Area; retain other context actions and feedback. Adapt browser journey discovery callers to switch to Area and return. Hosted validation pending; no local execution. Next reconcile exact checks, then replace persistent non-Area Recent with contextual feedback and history access. No schema changes.
+
 Presentation cleanup part 1: moved Craft wallet to shared character status, collapsed reference help and renamed functional legacy study to Learn recipes (hidden when empty). Added focused DOM regression. Connector publication only; hosted checks pending, no local execution. Area-only Observe/Wander and Recent removal remain pending because existing browser journeys use context controls while on Craft and feedback must remain accessible; adapt callers and verify in next native unit. No schema changes.
 
 Owner first-entry feedback above selects presentation cleanup before remaining native crafting closure and continuous journey. Keep each subsequent UI/runtime unit bounded.
