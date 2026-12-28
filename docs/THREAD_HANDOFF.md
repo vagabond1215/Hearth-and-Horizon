@@ -43,6 +43,11 @@ Retained brasshaven-reference-index.json, revision 1 development-only, with stab
 
 Added scripts/settlementReferenceIndex.mjs and tests/settlementReferenceIndex.test.js. Connector JS executed same functions against retained sources, exact JSON equality and missing-road rejection verified. Native Node suite not run locally. Exact 7b7461b Check 52362226043/R1 52362226038/Spatial 52362226427 passed; Mistmere 52362226293/R2 52362226263 running. Next milestone 03a differentiated plot candidates, preserve reservations and no invented occupancy. Final mapping approval and runtime adoption remain separate.
 
+
+### Geographic milestone 03a: differentiated plot envelopes
+
+Added settlementPlotPilot.mjs, regression and retained brasshaven-plot-candidates.json. Coarse connected sample envelopes expand existing reservations by intended use within sector, excluding road/access/infrastructure reserves, excluded terrain and all Iron Quay staging envelopes. No occupancy or new buildings. Connector execution: 45 plots, 76 unique cells, 22 expanded, 17 space-limited. Target sizes provisional; cell envelope area not surveyed property area. Exact 794f535 Check 52363207765/R1 52363207801/Spatial 52363207894/Mistmere 52363207697 passed, R2 52363207839 running. Native successor pending. Next 03b review actual envelopes and generate differentiated structure candidates without assigning tenancy; preserve open spaces. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.

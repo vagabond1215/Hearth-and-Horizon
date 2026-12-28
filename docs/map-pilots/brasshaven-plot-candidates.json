@@ -1,0 +1,630 @@
+{
+  "kind": "development-differentiated-plots",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "frame": {
+    "width": 96,
+    "height": 96,
+    "cellMeters": 10
+  },
+  "plots": [
+    {
+      "id": "parcel-3015",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "use": "service-unresolved",
+      "cells": [
+        3015
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3116",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "use": "commercial",
+      "cells": [
+        3116,
+        3212,
+        3211
+      ],
+      "areaEnvelopeM2": 300,
+      "targetCells": 3,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2930",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "use": "workshop-commercial",
+      "cells": [
+        2930,
+        2834,
+        2738,
+        2642
+      ],
+      "areaEnvelopeM2": 400,
+      "targetCells": 4,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2926",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "use": "service-unresolved",
+      "cells": [
+        2926
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1666",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "use": "threshold-forecourt",
+      "cells": [
+        1666
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1660",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "use": "service-unresolved",
+      "cells": [
+        1660
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1888",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "use": "service-unresolved",
+      "cells": [
+        1888
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3330",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "use": "commercial",
+      "cells": [
+        3330
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 3,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3118",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "use": "market-open-space",
+      "cells": [
+        3118,
+        3119,
+        3120,
+        3214
+      ],
+      "areaEnvelopeM2": 400,
+      "targetCells": 4,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1852",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "use": "industrial-yard",
+      "cells": [
+        1852,
+        1853,
+        1854,
+        1948,
+        1947,
+        1946
+      ],
+      "areaEnvelopeM2": 600,
+      "targetCells": 6,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3232",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "use": "freight-staging-yard",
+      "cells": [
+        3232
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 1,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2927",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "use": "building-use-unassigned",
+      "cells": [
+        2927,
+        2831
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3115",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "use": "open-yard",
+      "cells": [
+        3115
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2244",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "use": "building-use-unassigned",
+      "cells": [
+        2244,
+        2243
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2340",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "use": "open-yard",
+      "cells": [
+        2340,
+        2339
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2825",
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "use": "building-use-unassigned",
+      "cells": [
+        2825
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2635",
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "use": "open-yard",
+      "cells": [
+        2635,
+        2636
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2725",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "use": "building-use-unassigned",
+      "cells": [
+        2725,
+        2629
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2820",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "use": "open-yard",
+      "cells": [
+        2820,
+        2724
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2929",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "use": "building-use-unassigned",
+      "cells": [
+        2929,
+        2833
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3121",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "use": "open-yard",
+      "cells": [
+        3121,
+        3122
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1661",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "use": "building-use-unassigned",
+      "cells": [
+        1661,
+        1565
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1851",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "use": "open-yard",
+      "cells": [
+        1851,
+        1850
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1167",
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "use": "building-use-unassigned",
+      "cells": [
+        1167,
+        1071
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1262",
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "use": "open-yard",
+      "cells": [
+        1262,
+        1166
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1460",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "use": "building-use-unassigned",
+      "cells": [
+        1460,
+        1364
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1461",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "use": "open-yard",
+      "cells": [
+        1461,
+        1365
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1665",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "use": "building-use-unassigned",
+      "cells": [
+        1665,
+        1569
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1953",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "use": "open-yard",
+      "cells": [
+        1953,
+        1954
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1768",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "use": "building-use-unassigned",
+      "cells": [
+        1768,
+        1672
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1865",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "use": "open-yard",
+      "cells": [
+        1865,
+        1769
+      ],
+      "areaEnvelopeM2": 200,
+      "targetCells": 2,
+      "status": "candidate",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3234",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "use": "building-use-unassigned",
+      "cells": [
+        3234
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-3519",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "use": "open-yard",
+      "cells": [
+        3519
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-166",
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "use": "building-use-unassigned",
+      "cells": [
+        166
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-261",
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "use": "open-yard",
+      "cells": [
+        261
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-835",
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "use": "building-use-unassigned",
+      "cells": [
+        835
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1028",
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "use": "open-yard",
+      "cells": [
+        1028
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1312",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "use": "building-use-unassigned",
+      "cells": [
+        1312
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-1314",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "use": "open-yard",
+      "cells": [
+        1314
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2080",
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "use": "building-use-unassigned",
+      "cells": [
+        2080
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2082",
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "use": "open-yard",
+      "cells": [
+        2082
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2848",
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "use": "building-use-unassigned",
+      "cells": [
+        2848
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2850",
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "use": "open-yard",
+      "cells": [
+        2850
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2937",
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "use": "building-use-unassigned",
+      "cells": [
+        2937
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    },
+    {
+      "id": "parcel-2938",
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "use": "open-yard",
+      "cells": [
+        2938
+      ],
+      "areaEnvelopeM2": 100,
+      "targetCells": 2,
+      "status": "space-limited",
+      "occupancy": "unassigned",
+      "legalEdge": false
+    }
+  ]
+}
