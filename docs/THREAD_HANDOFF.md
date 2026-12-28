@@ -4,7 +4,11 @@
 
 ## Active restart checkpoint: PSE-03E.6B (2026-12-27)
 
-Manufacturing persistence COMPLETE locally. See [checkpoint](#checkpoint). No publishing, balance, permission or phase change. On explicit selection, define the E.6C research activity contract for selected subject IDs, completion-time source access, cancellation and save/retry ownership in activityAdvanceEngine and recipeKnowledge. Stop before live grants without approved timing and repetition rules.
+Manufacturing persistence published at f6b1039; hosted validation partial. E.6C research activity contract documented below. Next review timing/repetition and source coverage before native activity integration; no live grants or phase change.
+
+### E.6C research activity contract (2026-12-27)
+
+Published persistence main f6b10395fb79a85dd27cc1686bac361cc424a42e verified. Check 52208985775, R1 52208985703, Spatial 52208985709 passed; R2 52208985705 and Mistmere 52208985711 running. Inspected activityAdvanceEngine, recipeKnowledge, recipeReferenceAccessEngine and manufacturingProgression. Documented explicit subject coverage, one-subject activity proposal, source/worker/location binding, exact own-task access exception, cancellation and shared completion ownership. No runtime or schema changes; no live awards. Next: owner review timing/repetition principles and initial subject coverage, then native implementation of research task and resolver with save/replay tests. No phase promotion.
 
 ### Prior history (earlier next steps superseded)
 
