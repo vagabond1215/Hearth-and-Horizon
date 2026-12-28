@@ -68,3 +68,14 @@ export function hasWorkstationTags(state, requiredTags = [], explicitTags = []) 
     const missing = (requiredTags ?? []).filter((tag) => !available.has(tag));
     return { ok: missing.length === 0, available: Array.from(available), missing };
 }
+
+
+// Initial food-preparation pilot: an authored surface, not a generic
+// settlement, merchant, or outdoor workstation grant.
+const FOOD_PREPARATION_POIS = Object.freeze(['poi-waters-chomo-jinjahl']);
+
+export function hasFoodPreparationSurface(state) {
+    return getContextualPois(state).some(poi =>
+        FOOD_PREPARATION_POIS.includes(poi.id)
+        && state.activePoiId === poi.id);
+}
