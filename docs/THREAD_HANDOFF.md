@@ -8,6 +8,10 @@ This section supersedes older assignment, publication and restart instructions b
 
 PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classification commits 89adbb2, 23ce7e7, e592f13 and 2a14a86 refined 28 recipe labels; expected 296/345 classified, not runtime-censused. All five application push workflows passed at 2a14a866aacf8183dea47c0cd9504b71c742407c. f351f41 added Base Metals and Alloys fixed tome and retained legacy individual pattern knowledge; be5d944fc939e255944d1ba4e6bcac55c9934c0d added regression coverage. At be5d944 Check 51903095868, R1 51903095938, Spatial Preview 51903095901 and Mistmere 51903095976 passed; R2 51903095943 failed. Pages not verified here.
 
+### E.6B comprehension decision contract (2026-12-27)
+
+Main 67d64749ede923712cfcd1d8871014fa42b76e94: Check 52197761239, R1 52197761223, Spatial 52197761403, Mistmere 52197761196 passed; R2 52197761245 running. Added pure per-source decision contract consuming explicitly assessed conceptual/procedural gaps; no conversion from raw proficiency or Intelligence, no execution authorization. Unknown gaps remain unevaluated; legacy learned and remembered states independent. Tests cover consultation levels, unavailable sources and recall. Successor CI pending; no local execution. Next verify checks and define actual competence assessment authority (subject knowledge and practical experience currently absent); do not invent numeric thresholds or wire permissions prematurely.
+
 ### E.6B source-specific pilot (2026-12-27)
 
 Main 3327d1b52a64dc67c852072268acab7707199eb7: Check 52196466103, R1 52196466139, Spatial 52196466082, Mistmere 52196466116 passed; R2 52196466117 running. Added three source/recipe quality pairs for existing Basic Provisioning edition and two individual patterns, with coverage tests and read-only projection from authorized awareness sources. Reliability and prerequisites remain unknown; no global quality aggregate or new access. No numeric balance, permissions or schema changes. Successor CI pending; no local execution. Next verify hosted checks, define competence-relative policy and coordinate shared callers.

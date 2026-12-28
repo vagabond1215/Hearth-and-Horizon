@@ -62,3 +62,7 @@ Retain six dimensions and three qualitative levels. Distinguish comprehension, i
 ### Source-specific pilot evidence
 
 Author quality by source ID and recipe ID. Existing Basic Provisioning stew coverage and individual bronze sword/fen duck patterns are the first descriptive profiles. Do not infer quality from edition titles or aggregate sources into a fictitious composite manual. Only currently authorized sources contribute consultation evidence; learned and remembered recipes remain independent. Reliability and prerequisite subjects remain null until authored. No source access or permanent knowledge is granted by profile metadata.
+
+### Comprehension decision contract
+
+Assess conceptual and procedural gaps relative to each authorized source separately. Explicit gap categories are none, consultation, study and unknown. No gap permits cursory consultation; consultation requires careful reference use; study requires substantial study. Unknown remains unevaluated. These are descriptive outcomes, not timed tasks or execution gates. Practical demand belongs to execution readiness and hands-on training, not an automatic reading penalty. Independent recall remains separate. Actual competence assessment requires a canonical subject/experience authority; raw proficiency and Intelligence must not be silently converted into gap categories. No source ranking, numerical thresholds or permanent learning grants introduced.
