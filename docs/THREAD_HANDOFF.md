@@ -93,6 +93,11 @@ See map-pilots/BRASSHAVEN_LAYOUT_REVIEW.md. Source 92108927c139b7565668a92e57fe1
 
 Added settlementExpansion.mjs and regression. Uses actual inland broad-bench terrain generator, unassigned dry mask, existing districts and reserves, coarse suitability >=55, 50m industrial district separation, 120m road proximity, connected components >=20 cells. Compact 10–50m and separate 60–120m from Market Ring, sample Manhattan distance not access. No selected sites, no civic occupancy or population. Native execution and actual candidate export outstanding; next run/export and compare groups before local streets. Exact 01e2bed all five passed Check 52396463353/R1 52396463387/Spatial 52396463306/Mistmere 52396463375/R2 52396463394. No runtime adoption.
 
+
+### Geographic milestone 03f.3b: expansion candidate export
+
+Retained brasshaven-expansion-candidates.json and brasshaven-expansion-review.svg. Connector independently reproduced terrain suitability and screening from source; native exact export parity test added. Groups [["compact",[{"root":2622,"areaM2":8000,"roadProximityMeters":40,"meanSuitability":80},{"root":2159,"areaM2":7000,"roadProximityMeters":40,"meanSuitability":66},{"root":3502,"areaM2":6200,"roadProximityMeters":40,"meanSuitability":79}]],["separate",[{"root":1097,"areaM2":9300,"roadProximityMeters":50,"meanSuitability":64},{"root":2519,"areaM2":7900,"roadProximityMeters":80,"meanSuitability":77},{"root":3707,"areaM2":4900,"roadProximityMeters":40,"meanSuitability":77}]]]. Alternatives unselected; road proximity not access. Exact 949b1a4 Check 52402415496/R1 52402415493/Spatial 52402415596/Mistmere 52402415521 passed; R2 52402415523 running. Next compare local access and civic/residential layout on strongest candidates; no canonical adoption. Visual inspection and native parity pending.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.

@@ -11,3 +11,5 @@ test('expansion preserves district and protected land',()=>{
  assert.ok(cells.length>0);assert.equal(new Set(cells).size,cells.length);assert.ok(cells.every(c=>!blocked.has(c)));assert.equal(out.legalEdge,false);assert.deepEqual(args,before);
  assert.deepEqual(screenExpansion(...args),out);
 });
+
+test('retained expansion matches native generator',()=>assert.deepEqual(screenExpansion(...['brasshaven-spatial-projection','brasshaven-frontage-detail','brasshaven-land-use'].map(read)),read('brasshaven-expansion-candidates')));
