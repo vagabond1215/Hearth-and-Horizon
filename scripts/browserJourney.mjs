@@ -172,8 +172,14 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             if (map) {
                 const viewport = map.getBoundingClientRect();
                 const bar = area.querySelector('.context-bar');
-                if (Math.abs(viewport.width / viewport.height - 1.5) > 0.01
-                    || (innerWidth >= 1280 && (viewport.width !== 480 || viewport.height !== 320))
+                const addressMap = map.closest('.settlement-address-map');
+                const compactHeight = Number(addressMap?.dataset.addressCount) === 1 ? 128 : 240;
+                const invalidSize = addressMap
+                    ? viewport.width <= 0 || viewport.height <= 0 || viewport.height > compactHeight + 1
+                        || viewport.width > addressMap.clientWidth + 1
+                    : Math.abs(viewport.width / viewport.height - 1.5) > 0.01
+                        || (innerWidth >= 1280 && (viewport.width !== 480 || viewport.height !== 320));
+                if (invalidSize
                     || viewport.right > bar.getBoundingClientRect().left || viewport.bottom > situation.top
                     || getComputedStyle(bar).flexDirection !== 'column') return false;
             }

@@ -282,7 +282,13 @@ try {
             assert.equal(await addressMap.locator('.map-current').count(),1);
             assert.equal(await addressMap.locator('line, button').count(),0);
             assert.equal(await addressMap.locator('.immediate-location').count(), 0);
-            assert.deepEqual(await addressMap.locator('svg').evaluate(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().height]), [480, 320]);
+            assert.equal(await addressMap.locator('svg').evaluate(el => {
+                const bounds = el.getBoundingClientRect();
+                const count = Number(el.closest('.settlement-address-map').dataset.addressCount);
+                return bounds.width > 0 && bounds.height > 0
+                    && bounds.height <= (count === 1 ? 128 : 240) + 1
+                    && bounds.width <= el.closest('.settlement-address-map').clientWidth + 1;
+            }), true, 'Address schematic must fit its compact viewport');
             const directory = scene.getByRole('region', { name: 'Local directory' });
             await visible(directory);
             const nearbyTab = directory.getByRole('button', { name: 'Nearby', exact: true });
