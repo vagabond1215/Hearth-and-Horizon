@@ -6,6 +6,10 @@
 
 Manufacturing persistence published at f6b1039; hosted validation partial. E.6C research activity contract documented below. Next review timing/repetition and source coverage before native activity integration; no live grants or phase change.
 
+### E.6C pilot learning units (2026-12-27)
+
+Main 71accb2968e6203fd245cabcee9d411ddf2347cd: Check 52209911719, R1 52209911748, Spatial 52209911722, Mistmere 52209911692 passed; R2 52209911686 running. Owner added magic/spells/elements and adventuring knowledge (monsters/dungeons/loot) to deferred general design. Added five explicit learning units anchored to actual fixed editions or pattern membership, subject relationship validator and focused tests. Read-only source projection requires caller-authorized sources; no live access or grants. Depth descriptive only, duration unassigned. Next verify successor CI, then native research lifecycle with durable unit completion and reviewed timing policy. Preserve First Playable focus; no further disconnected scaffolding.
+
 ### Owner direction: general knowledge and First Playable focus (2026-12-27)
 
 Main bff2ac2f6349934b8cefffbf1f94b26e8c5721cf: Check 52209273613, R1 52209273632, Spatial 52209273622 passed; R2 52209273577 and Mistmere 52209273593 running. Persistence f6b1039 R2/Mistmere cancelled, not failed. Owner directs general knowledge beyond crafting, deferred implementation, current pipeline continues; basic character/login/town/NPC/quest/hunt/gather/craft/trade loop is priority. Added GENERAL_CHARACTER_KNOWLEDGE.md and linked design authority. Advanced E.6C timing/repetition proposal: explicit learning units, no duplicate credit across copies/anchors, competence-relative fictional time; no numeric balance or runtime change. Next review pilot learning unit coverage and timing/repetition policy, then native research lifecycle; do not expand general knowledge now or make it a First Playable gate.

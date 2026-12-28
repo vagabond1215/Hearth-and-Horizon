@@ -11,3 +11,7 @@ Candidate domains and applications (not authored content or approved mechanical 
 ## Sequencing
 
 Deferred expansion after the current manufacturing research work and basic player-loop priorities; no new domain runtime, schema, content mass-authoring or maturity promotion authorized. Future consumers should request relevant subject evidence from a common authority, preserve perception and access limits, and expose contextual choices rather than blanket bonuses. Test transfer, persistence, no duplicate credit, and ordinary player-facing usefulness before expansion.
+
+## Magic and adventuring knowledge (owner addition)
+
+Include arcane theory, spell knowledge, elemental interactions, bestiary, dungeon lore, treasure/artifact lore and expedition knowledge. Knowledge of a spell is separate from learned casting capability, preparation, resources and aptitude. Monster behavior, habitats, vulnerabilities and possible material rewards may become known through observation, instruction or research; preserve perception and discovery limits, never expose hidden exact stats, loot tables or undiscovered locations by default. Dungeon knowledge can reveal historically or observationally supported clues, not automatic map omniscience. Distinguish factual knowledge, rumor and uncertainty. Deferred; no new magic rules, content or permissions selected.
