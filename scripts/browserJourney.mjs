@@ -229,6 +229,44 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (await row.count() === 1 && await row.getAttribute('aria-pressed') !== 'true') await click(row);
         return page.locator('.craft-view [data-recipe-details]').filter({ has: page.getByText(name, { exact: true }) });
     }
+    // Canonical venue identities, not recipe availability, drive ordinary travel.
+    const tannery = { id: 'poi-sandoria-s-faulpie', name: 'Southgate Tannery' };
+    const woodshop = { id: 'poi-sandoria-n-cheupirudaux', name: 'Crownward Woodshop' };
+    const worldVenue = venue => page.locator('.world-view .nearby-card[id="local-sketch-' + venue.id + '"]');
+    async function approachWorkshop(venue){
+        for(let i=0;i<90;i++){
+            await view('World');
+            const entry = worldVenue(venue);
+            if(await entry.count()===1 && /Here now/.test(await entry.innerText())){
+                await view('Craft');
+                const tab=page.locator('[data-view-section="workshop"]');
+                if(await tab.count()===1 && await tab.getAttribute('aria-pressed')!=='true') await click(tab);
+                return;
+            }
+            const leave=context().getByRole('button',{name:'Leave',exact:true});
+            if(await leave.count()===1 && await leave.isVisible() && await leave.isEnabled()){
+                await click(leave);
+                continue;
+            }
+            const next=entry.locator('[data-information-action]');
+            if(await next.count()===1 && await next.isEnabled()){
+                const label=await next.innerText();
+                if(!/^(Retrace your steps toward |Approach|Go to|Make your way to|Go closer to|Step inside |Enter )/.test(label))
+                    throw new Error('Unexpected World approach for '+venue.name+': '+label);
+                await click(next);
+                continue;
+            }
+            await view('Area');
+            let look;
+            for(const label of ['Observe','Keep Wandering','Wander']){
+                const candidate=context().getByRole('button',{name:label,exact:true});
+                if(await candidate.count()===1 && await candidate.isEnabled() && await candidate.isVisible()){look=candidate;break;}
+            }
+            if(look){await click(look);continue;}
+            throw new Error('No ordinary discovery action for '+venue.name);
+        }
+        throw new Error('World workshop search budget exhausted for '+venue.name);
+    }
     async function researchUnit(id, score, gain, { cancel = false, reopen = false, workshop } = {}) {
         const unit = () => page.locator('[data-research-unit="' + id + '"]');
         const open = async () => {
@@ -1510,15 +1548,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const workshop = page.locator('[data-view-section="workshop"]');
                 if (await workshop.count() === 1) await click(workshop);
                 const card = recipeDetails;
-                for (let i=0;i<8;i++) {
-                    const entry=await card('Stitch Leather Vest');
-                    if (await entry.count()!==1) throw new Error('Classified vest absent from known workshop');
-                    const next=entry.locator('[data-service-action]');
-                    if (await next.count()!==1) break;
-                    const label=await next.innerText();
-                    if (!/^(Go to|Enter|Step inside|Make your way to|Approach|Leave|Retrace your steps)/.test(label)) break;
-                    await click(next);
-                }
+                await approachWorkshop(tannery);
                 for (const name of ['Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Tan Barkboar Hide with Duskcap','Cure Barkboar Hide Binding','Cure Barkboar Hide Binding','Stitch Leather Vest','Stitch Leather Trousers']) {
                     const entry=await card(name);
                     if (!/Leatherworking.*Grade 2/i.test(await entry.innerText())) throw new Error('Missing garment facility classification '+name);
@@ -1551,37 +1581,6 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                         if(await next.count()===1 && await next.isEnabled()) return next;
                     }
                     return context().getByRole('button',{name:'Observe',exact:true});
-                }
-                // Canonical venue identities, not recipe availability, drive ordinary travel.
-                const tannery = { id: 'poi-sandoria-s-faulpie', name: 'Southgate Tannery' };
-                const woodshop = { id: 'poi-sandoria-n-cheupirudaux', name: 'Crownward Woodshop' };
-                const worldVenue = venue => page.locator('.world-view .nearby-card[id="local-sketch-' + venue.id + '"]');
-                async function approachWorkshop(venue){
-                    for(let i=0;i<90;i++){
-                        await view('World');
-                        const entry = worldVenue(venue);
-                        if(await entry.count()===1 && /Here now/.test(await entry.innerText())){
-                            await workshopView();
-                            return;
-                        }
-                        const leave=context().getByRole('button',{name:'Leave',exact:true});
-                        if(await leave.count()===1 && await leave.isVisible() && await leave.isEnabled()){
-                            await click(leave);
-                            continue;
-                        }
-                        const next=entry.locator('[data-information-action]');
-                        if(await next.count()===1 && await next.isEnabled()){
-                            const label=await next.innerText();
-                            if(!/^(Retrace your steps toward |Approach|Go to|Make your way to|Go closer to|Step inside |Enter )/.test(label))
-                                throw new Error('Unexpected World approach for '+venue.name+': '+label);
-                            await click(next);
-                            continue;
-                        }
-                        const look=await discoveryAction(i, true);
-                        if(await look.count()===1 && await look.isEnabled()){await click(look);continue;}
-                        throw new Error('No ordinary discovery action for '+venue.name);
-                    }
-                    throw new Error('World workshop search budget exhausted for '+venue.name);
                 }
                 async function district(destination){
                     const leave=context().getByRole('button',{name:'Leave',exact:true});if(await leave.count()===1) await click(leave);
