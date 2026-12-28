@@ -99,3 +99,10 @@
 .action-quantity input, .action-choice select { background: var(--bg); color: var(--text); font: inherit; border: 1px solid var(--border); border-radius: .25rem; padding: .3rem; }
 .action-quantity input { width: 5rem; }
 .action-choice select { max-width: 100%; }
+
+/* Address schematic: stable minimum extent, compact when knowledge is sparse. */
+.scene-map-layout .settlement-address-map { aspect-ratio: auto; background: transparent; }
+.scene-map-layout .settlement-address-map svg { height: auto; max-height: 15rem; background: var(--bg); }
+.scene-map-layout .settlement-address-map[data-address-count="1"] svg { max-height: 8rem; }
+.settlement-address-map .map-legend { margin-top: .35rem; }
+.address-map-note { color: var(--muted); font-size: .7rem; margin: .25rem 0 0; }

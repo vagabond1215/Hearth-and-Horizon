@@ -331,18 +331,22 @@ function renderSceneView(model, uiState = {}) {
 
 // Settlement addresses are remembered locations, not a physical road survey.
 export function renderSettlementAddressMap(map) {
-    // Both grid and topology models expose visited/current cells; never render their connections here.
+    // Logical addresses only: no inferred streets, facing, or undiscovered geometry.
     const cells = ['grid', 'topology'].includes(map?.mode) ? map.cells ?? [] : [];
     const width = Math.max(1, map?.width ?? 1);
     const height = Math.max(1, map?.height ?? 1);
+    const svgWidth = Math.max(160, width * 20 + 20);
+    const svgHeight = Math.max(100, height * 20 + 20);
+    const offsetX = (svgWidth - width * 20) / 2;
+    const offsetY = (svgHeight - height * 20) / 2;
     const markers = cells.map(cell => {
-        const x = 10 + (cell.x + .5) * 20;
-        const y = 10 + (cell.y + .5) * 20;
+        const x = offsetX + (cell.x + .5) * 20;
+        const y = offsetY + (cell.y + .5) * 20;
         return cell.current
-            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="5"><title>You are here</title></circle>`
-            : `<rect class="map-cell" x="${x-4}" y="${y-4}" width="8" height="8"><title>Remembered location</title></rect>`;
+            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>You are here</title></circle>`
+            : `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6"><title>Remembered location</title></rect>`;
     }).join('');
-    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${width*20+20} ${height*20+20}" role="img" aria-label="Remembered local addresses">${markers}</svg>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers}</svg><div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Visited</span></div><p class="address-map-note">Known addresses only · physical layout not mapped</p>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
 }
 
 function renderSceneCombat(combat) {

@@ -23,3 +23,11 @@ test('settlement address schematic shows only projected cells without repeating 
  assert.equal((html.match(/map-current/g)||[]).length,1);
  assert.doesNotMatch(html,/<line|<button|data-intent=/);
  });
+
+test('sparse address map preserves minimum extent and explains its limited scope', () => {
+ const html = renderSettlementAddressMap({mode:'grid',width:1,height:1,cells:[{x:0,y:0,current:true}]});
+ assert.match(html,/viewBox="0 0 160 100"/);
+ assert.match(html,/cx="80" cy="50" r="3.5"/);
+ assert.match(html,/Known addresses only · physical layout not mapped/);
+ assert.doesNotMatch(html,/<line|<button|data-intent=/);
+});
