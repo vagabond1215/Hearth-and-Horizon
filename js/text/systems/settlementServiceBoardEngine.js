@@ -230,6 +230,8 @@ function createProductionEntry(state, definition, workshopPois, currentStationTa
         kind: definition.kind,
         status,
         available: check.ok,
+        workplaceCompatible: check.workplaceCompatible,
+        toolsCompatible: check.toolsCompatible,
         durationSeconds: workDurationForProficiency(definition.durationSeconds, proficiency),
         proficiencyId: definition.proficiencyId,
         proficiency,

@@ -171,6 +171,8 @@ export function checkProductionRequirements(state, definitionOrId, options = {})
         availableToolTags: [...toolResolution.availableTags],
         toolBindings: toolResolution.bindings.map((entry) => ({ ...entry, tags: [...entry.tags] })),
         availableStationTags: station.available,
+        workplaceCompatible: tradeOperation.classification === 'pilot' ? facility.ok : station.ok,
+        toolsCompatible: toolResolution.missing.length === 0,
         tradeOperation,
         facility,
         inputPlan,

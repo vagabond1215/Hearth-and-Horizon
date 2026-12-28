@@ -43,7 +43,9 @@ test('one settlement service board derives existing workshop and merchant breadt
         const workshop = board.workshops.find((entry) => entry.poiId === proof.workshopPoiId);
         assert.ok(workshop, `${proof.nationId} should derive its authored workshop POI`);
         assert.ok(workshop.stationTags.includes(proof.stationTag));
-        assert.ok(board.production.some((entry) => entry.id === proof.processId), `${proof.nationId} should derive production from that station type`);
+        const outside = board.production.find(entry => entry.id === proof.processId);
+        assert.ok(outside, `${proof.nationId} should derive production from that station type`);
+        assert.equal(outside.workplaceCompatible, false, 'known workshop does not grant workplace access');
         assert.ok(board.trade.localShops.length > 0, `${proof.nationId} should derive its existing local merchants`);
 
         const moved = useKnownPoi(state, proof.workshopPoiId, 'talk');
@@ -52,6 +54,8 @@ test('one settlement service board derives existing workshop and merchant breadt
         assert.ok(board.currentStationTags.includes(proof.stationTag));
         const process = board.production.find((entry) => entry.id === proof.processId);
         assert.ok(process);
+        assert.equal(process.workplaceCompatible, true);
+        assert.equal(process.toolsCompatible, process.tools.every(tool => tool.available));
         assert.notEqual(process.status, 'needsWorkshop', `${proof.nationId} process should recognize the current authored workstation`);
     }
 });

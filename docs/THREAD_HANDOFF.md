@@ -377,7 +377,9 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 Presentation cleanup parts 1–2 validated at 0afcf4d1b4a8f5b16e198fe329e9cc806bc364a4: Check 52238320104, Spatial 52238320088, R1 52238320166, Mistmere 52238320107, R2 52238320124 all passed. Wallet shared, learning help simplified, locality Observe/Wander Area-only.
 
-Part 3: replace non-Area Recent panel with latest action-result status, retaining all lines of the existing current gameplay output range and existing browser feedback selector. Area retains current narrative and historical log. This is not a new event classifier or Chronicle; latest output may persist across view switches. Added focused rendering regression. No state, timing, schema or history authority changes. Hosted validation pending, local execution not performed. Next reconcile exact checks, then inspect canonical context-compatible crafting and portable preparation requirements before changes.
+Part 3 validated at 063840fd56a54221e36f685a73b31c44af41c46c: Check 52246635850, R1 52246635790, Spatial 52246635875, Mistmere 52246636051, R2 52246635742 all passed.
+
+Part 4a: expose workplaceCompatible and toolsCompatible from canonical production check and service board. Pilot uses facility.ok, other operations use station.ok; tool compatibility uses missing binding count. No permission, data, schema or UI filtering changes. Extend three-origin service board regression to distinguish known venue from actual access. Hosted validation pending; no local execution. Next reconcile exact checks and provide separate known-recipe/workshop navigation before filtering active Craft recipes. Browser journey currently approaches workshops via recipe cards and checks remembered wire after leaving; preserve these paths via explicit alternative access before hiding rows.
 
 Owner first-entry feedback above selects presentation cleanup before remaining native crafting closure and continuous journey. Keep each subsequent UI/runtime unit bounded.
 
