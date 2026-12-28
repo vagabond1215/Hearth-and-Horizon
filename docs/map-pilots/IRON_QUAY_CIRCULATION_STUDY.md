@@ -39,3 +39,7 @@ Terrain slope is degrees (geographyProfilePilot slopes), freight grade is percen
 ## M2.3c.3 future earthworks
 
 Owner direction: terracing or terraforming may later level ground. Keep natural-ground candidates separate from earthworks-dependent unresolved pads. New development-only screen estimates balanced cut/fill at mean sample elevation using cell prisms; excludes existing unsuitable/flood/water/cliff and reserved land, preserves inputs. No compaction, topsoil, retaining walls, drainage, transition slopes, material transport, labor, cost or construction feasibility inferred. Shared office terminal remains under study. No terrain mutation or runtime mechanic authorized. Native numerical results pending.
+
+## M2.3c.4 comparison
+
+Independent connector calculation of unreserved road-adjacent office squares (unconditioned land elevations; river carving affects river samples only) finds west 3 options, minimum origin1598 cut/fill646.56m3 each, max cut2.58m fill2.55m; east 5 options, minimum origin1794 cut/fill584.44m3 each, max cut2.21m fill2.13m. These are provisional nominal estimates before native suitability reproduction. Added comparison adapter retaining natural and prepared options separately, ranking within envelope by relief or cut respectively, no global selection. Regression checks east estimate and north count. Exact d291ee4 workflows all cancelled; parent 0aca510 checks running/pending. Next native evidence and continuous access/turning. No runtime changes.
