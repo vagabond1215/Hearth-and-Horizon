@@ -1,3 +1,4 @@
+import { projectInstructionSourceEvidence } from '../data/manufacturingInstructionSources.js';
 import { getManufacturingInstructionProfile } from '../data/manufacturingInstructionProfiles.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
 import { getManufacturingRecipeRelationship } from '../data/manufacturingRelationships.js';
@@ -30,7 +31,8 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
         theoreticalKnowledge: null, specializationExperience: null,
         recipeComplexity: profile?.complexity ?? null,
         techniqueDemands: profile?.techniqueDemands ?? null,
-        instructionQuality: null,
+        instructionQuality: null, // No aggregate across different sources.
+        instructionSources: projectInstructionSourceEvidence(recipeId, awareness.sources),
         comprehension: 'unevaluated',
     });
 }
