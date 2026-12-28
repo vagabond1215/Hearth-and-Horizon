@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createInitialState } from '../js/text/gameState.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
-import { projectKnownGridAddresses } from '../js/text/systems/spatialKnowledgeProjection.js';
+import { projectKnownGridAddresses, projectCurrentAddressPoi } from '../js/text/systems/spatialKnowledgeProjection.js';
 import { createMinimapModel } from '../js/text/ui/minimapModel.js';
 
 test('canonical address projection derives only visited grid addresses without mutating state', () => {
@@ -28,4 +28,24 @@ test('address projection excludes invalid and other-place current addresses',()=
     assert.deepEqual(projectKnownGridAddresses(state,'missing-place'),[]);
     setPositionAndDiscover(state,'thornwall-southgate',{coord:'F-10'});
     assert.ok(projectKnownGridAddresses(state,'west-elderwood').every(r=>!r.current));
+});
+
+import { getPoisForPlace } from '../js/text/data/pointsOfInterest.js';
+import { recordPoiExposure, setCurrentLocalAnchor, learnPoiName } from '../js/text/systems/localKnowledgeEngine.js';
+test('current POI projection requires matching physical address and knowledge', () => {
+    const state = createInitialState();
+    const poi = getPoisForPlace('thornwall-southgate')[0];
+    const other = getPoisForPlace('thornwall-southgate').find(p => JSON.stringify(p.coordinate) !== JSON.stringify(poi.coordinate));
+    setPositionAndDiscover(state, poi.placeId, other.coordinate);
+    recordPoiExposure(state, poi);
+    setCurrentLocalAnchor(state, {type:'poi',id:poi.id,placeId:poi.placeId});
+    assert.equal(projectCurrentAddressPoi(state), null);
+    setPositionAndDiscover(state, poi.placeId, poi.coordinate);
+    assert.equal(projectCurrentAddressPoi(state), null);
+    setCurrentLocalAnchor(state, {type:'poi',id:poi.id,placeId:poi.placeId});
+    const before = structuredClone(state);
+    assert.deepEqual(projectCurrentAddressPoi(state), {label:'Unidentified point of interest'});
+    assert.deepEqual(state,before);
+    learnPoiName(state,poi);
+    assert.deepEqual(projectCurrentAddressPoi(state), {label:poi.name});
 });
