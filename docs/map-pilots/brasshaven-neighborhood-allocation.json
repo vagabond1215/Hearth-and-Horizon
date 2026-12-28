@@ -1,0 +1,285 @@
+{
+  "kind": "development-neighborhood-allocation",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "areas": [
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:2638",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 240,
+      "areaM2": 900,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:3215",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": "residential",
+      "secondary": [],
+      "reason": "away-from-known-industrial-plot",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 310,
+      "areaM2": 800,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:3307",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 30,
+      "knownIndustrialDistanceMeters": 280,
+      "areaM2": 200,
+      "status": "unallocated",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2241",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "primary": "residential",
+      "secondary": [],
+      "reason": "away-from-known-industrial-plot",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 70,
+      "areaM2": 1000,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2247",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 130,
+      "areaM2": 1600,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2630",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 160,
+      "areaM2": 100,
+      "status": "unallocated",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2632:2637",
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 230,
+      "areaM2": 400,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2821:2627",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 130,
+      "areaM2": 3400,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2821:2726",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 170,
+      "areaM2": 200,
+      "status": "unallocated",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:2641",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 30,
+      "knownIndustrialDistanceMeters": 270,
+      "areaM2": 200,
+      "status": "unallocated",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:2643",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 290,
+      "areaM2": 2400,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:3123",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": "commercial",
+      "secondary": [
+        "artisan"
+      ],
+      "reason": "near-road",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 330,
+      "areaM2": 3000,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1756:1274",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": "industrial",
+      "secondary": [],
+      "reason": "near-known-industrial-plot",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 20,
+      "areaM2": 2400,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1756:1949",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": "industrial",
+      "secondary": [],
+      "reason": "near-known-industrial-plot",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 10,
+      "areaM2": 1800,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1263:879",
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "primary": "artisan",
+      "secondary": [],
+      "reason": "compatible-district-use",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 70,
+      "areaM2": 4800,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1556:1172",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "primary": "artisan",
+      "secondary": [],
+      "reason": "compatible-district-use",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 50,
+      "areaM2": 1900,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1556:1748",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "primary": "industrial",
+      "secondary": [],
+      "reason": "near-known-industrial-plot",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 10,
+      "areaM2": 2100,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1761:1377",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "primary": "artisan",
+      "secondary": [],
+      "reason": "compatible-district-use",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 70,
+      "areaM2": 2200,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1761:1955",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "primary": "artisan",
+      "secondary": [],
+      "reason": "compatible-district-use",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 50,
+      "areaM2": 1100,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:1480",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "primary": "artisan",
+      "secondary": [],
+      "reason": "compatible-district-use",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 120,
+      "areaM2": 2000,
+      "status": "proposed-use",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:2053",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 10,
+      "knownIndustrialDistanceMeters": 90,
+      "areaM2": 100,
+      "status": "unallocated",
+      "legalEdge": false
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:2148",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "primary": null,
+      "secondary": [],
+      "reason": "reserve-small-or-disconnected",
+      "roadDistanceMeters": 20,
+      "knownIndustrialDistanceMeters": 90,
+      "areaM2": 100,
+      "status": "unallocated",
+      "legalEdge": false
+    }
+  ]
+}

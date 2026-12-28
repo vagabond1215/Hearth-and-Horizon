@@ -63,6 +63,11 @@ Owner approved land-use-first sequence and geography-following boundaries. Added
 
 Added settlementNeighborhoods.mjs, tests and brasshaven-neighborhoods.json. Connector JS generated 22 connected unallocated envelopes and 45 plot outlines; signed polygon areas match sample areas. District preferences inherited, not actual residential or industrial allocation. Excludes existing plots, all staging, road/access/infrastructure and excluded/reserved masks. Metric cell-corner rings preserve holes; no feature snapping yet. Exact 5bf9c87 Check 52369358215/R1 52369358183/Spatial 52369358275 passed; Mistmere 52369358100/R2 52369358047 running. Native successor pending. Next 03d completion: allocate compatible neighborhood uses and inspect available land, then 03e feature-aligned edges. No runtime adoption.
 
+
+### Geographic milestone 03d.2: neighborhood use candidates
+
+Added settlementNeighborhoodAllocation.mjs, regression and brasshaven-neighborhood-allocation.json. Connector execution counts {"commercial":6,"residential":2,"unallocated":6,"industrial":3,"artisan":5}. Lightweight Manhattan sample distance to sector road and known industrial plot, not access or pollution model. Provisional thresholds 4/8/12 cells, 20/30m road proximity, 50m known industrial separation; no population or tenancy inferred. Iron Quay has no free envelopes because staging is conservatively reserved. Civic/agricultural allocation unresolved. Exact b94f75f Check 52369738923/R1 52369739227/Spatial 52369738926 passed; Mistmere 52369738898/R2 52369739053 running. Native successor pending. Next 03e road-edge boundary refinement with conservative fallback, preserve existing plots and reserves. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
