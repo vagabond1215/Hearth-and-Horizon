@@ -38,6 +38,11 @@ Exact 40827f1 Check 52359540894/R1 52359540779/Spatial 52359540705/Mistmere 5235
 
 Retained brasshaven-reference-index.json, revision 1 development-only, with stable logical address keys, revision-scoped geometry references, parcel reservations and candidate entrances; structures deliberately empty. Source 55ac2c6 exact Check 52361164990/R1 52361164881/Spatial 52361164863/Mistmere 52361164966 passed, R2 52361164920 running. Connector-side referential inspection found 0 issues in address-sector, parcel-sector/road and group-address/parcel references. No native execution or approval. Next reproducible generator/contract validation, then differentiated plots and structures. No runtime adoption.
 
+
+### Geographic milestone 02b: reproducible reference index
+
+Added scripts/settlementReferenceIndex.mjs and tests/settlementReferenceIndex.test.js. Connector JS executed same functions against retained sources, exact JSON equality and missing-road rejection verified. Native Node suite not run locally. Exact 7b7461b Check 52362226043/R1 52362226038/Spatial 52362226427 passed; Mistmere 52362226293/R2 52362226263 running. Next milestone 03a differentiated plot candidates, preserve reservations and no invented occupancy. Final mapping approval and runtime adoption remain separate.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
