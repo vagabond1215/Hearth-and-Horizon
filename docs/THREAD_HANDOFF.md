@@ -88,6 +88,11 @@ Retained docs/map-pilots/brasshaven-combined-review.svg from exact source 6f6da3
 
 See map-pilots/BRASSHAVEN_LAYOUT_REVIEW.md. Source 92108927c139b7565668a92e57fe1a47e07dbf7c: residential 1800 m² before trims, staging alternatives 30000 m², 20 small structure candidates, not population-complete. Core expansion and civic/residential balance are next; no detailed gradient work. Next 03f.3 screen connected residential/civic expansion candidates using correct inland broad-bench terrain and protected masks; compare compact and separate neighborhood options. No canonical districts, occupancy or legal movement. Source Check/R1/Spatial passed, R2/Mistmere pending. Visual and owner review still outstanding.
 
+
+### Geographic milestone 03f.3: expansion screening implementation
+
+Added settlementExpansion.mjs and regression. Uses actual inland broad-bench terrain generator, unassigned dry mask, existing districts and reserves, coarse suitability >=55, 50m industrial district separation, 120m road proximity, connected components >=20 cells. Compact 10–50m and separate 60–120m from Market Ring, sample Manhattan distance not access. No selected sites, no civic occupancy or population. Native execution and actual candidate export outstanding; next run/export and compare groups before local streets. Exact 01e2bed all five passed Check 52396463353/R1 52396463387/Spatial 52396463306/Mistmere 52396463375/R2 52396463394. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
