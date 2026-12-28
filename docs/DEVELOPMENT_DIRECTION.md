@@ -627,3 +627,7 @@ Data95 monetary continuation: existing tending fee4 Coin for new hires (paid his
 
 
 Data96/State23: explicit carried cash for four authored raider encounters, other enemies default zero; materials and social payments preserve independent provenance. No implicit level-generated money. Exact validation pending. See [combat cash audit](M2_COMBAT_CASH_SOURCE_AUDIT.md).
+
+## Near-term delivery priority (owner direction 2026-12-27)
+
+Deliver the [conclusive First Playable goal](ROADMAP.md#owner-selected-conclusive-first-playable-goal-2026-12-27) after the active research pilot. Favor connected ordinary character, town, NPC, quest, combat, hunting, gathering, crafting, exploration and trade play over isolated subsystem depth. Preserve long-term vision and deferred designs; observed player blockers determine near-term repairs. ROADMAP owns acceptance and EXECUTION_PIPELINE owns bounded sequencing.

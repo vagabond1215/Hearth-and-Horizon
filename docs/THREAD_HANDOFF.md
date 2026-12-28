@@ -4,7 +4,11 @@
 
 ## Active restart checkpoint: PSE-03E.6C (2026-12-27)
 
-Five-unit research lifecycle complete locally. [Checkpoint and evidence](#checkpoint) supersede historical assignments. Stop here. The next proposal is ordinary First Playable evidence, subject to owner selection. No promotion or publication.
+Five-unit research lifecycle complete. [Checkpoint and evidence](#checkpoint) supersede historical assignments. First Playable remains unaccepted.
+
+### Owner-selected First Playable closure (2026-12-27)
+
+Reconciled local E.6C evidence dcba2fba88c793702e635bd59e7b4361b45bce84 with the owner-selected [First Playable goal](ROADMAP.md#owner-selected-conclusive-first-playable-goal-2026-12-27) from 91108926c2dfd779ac9cc863794c5c8205efdfec. The merge changes documentation only relative to local main. No further gameplay work or maturity change.
 
 ### Prior history (earlier next steps superseded)
 
@@ -267,11 +271,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Clean main fast-forwarded from f6b10395fb79a85dd27cc1686bac361cc424a42e to verified origin/main 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs. Local implementation and exact validation target 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff. The subsequent evidence checkpoint changes only this handoff and the pipeline. Resolve local HEAD before continuing.
+Implementation 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff and remote planning commit 91108926c2dfd779ac9cc863794c5c8205efdfec share base 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs at reconciliation. Remote planning Check 52221245733, R1 52221245627 and Spatial 52221245705 passed. R2 52221245746 and Mistmere 52221245631 were pending. Verify hosted results for the actual merged SHA separately.
 
 Hosted evidence: 5ca3b9853a42ecad4da085b5bc7adc852b57f983 | Check 52213512534 | Job 161462702852 | success
 
-Parent only. R1 52213512514, R2 52213512468, Spatial 52213512501 and Mistmere 52213512463 passed.
+Shared base only. R1 52213512514, R2 52213512468, Spatial 52213512501 and Mistmere 52213512463 passed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -346,7 +350,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-On owner selection, assess the continuous ordinary First Playable path from creation and login through exploration, NPC interaction, quest, hunt, gather, craft and sale. Compare QA-off journey coverage against ROADMAP and record the first reproducible gap. Stop before expanding systems or promoting maturity.
+Review minimum viable crafting closure for the provisional Brasshaven/Redstone Reach circuit using existing recipes, facilities and ordinary controls. Identify any blocker before the continuous fresh-character journey. Retain independent human review and explicit owner acceptance.
 
 ## Deferred ecology
 
@@ -358,4 +362,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. E.6C is complete locally. Await selection of the First Playable evidence pass.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. E.6C is complete locally. Resume only the next authorized crafting closure review.

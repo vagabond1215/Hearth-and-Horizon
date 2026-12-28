@@ -66,6 +66,16 @@ Local evidence review can continue while publication is held. Geography recovery
 3. **Triage observed gaps.** R3 compares visible actions with the underlying owners. Separate an unavailable action from a misunderstood choice and a legitimate defeat. If a P0/P1 blocks the path, stop acceptance, preserve reproduction steps and select only the necessary R4 repair separately. Retest the failed step and its downstream consequences on the repaired build.
 4. **Review the whole experience.** R5 requires the fresh-profile regression, keyboard and narrow-screen checks, save/close/reopen comparison and independent uncoached study below. Record P2/P3 dispositions, observed choices and follow-on ambition. Bring the evidence to the owner for a phase decision. First Playable remains unaccepted.
 
+### Owner-selected conclusive First Playable goal (2026-12-27)
+
+After the current E.6C research pilot, prioritize a functional, connected adventure and livelihood experience over additional subsystem breadth. One ordinary fresh character must be able to create a profile/character, enter and resume play, navigate town, discover and interact with NPCs and services, accept and complete quests, buy and sell, equip supplies, travel and explore, fight, recover, personally hunt and harvest, gather resources, craft useful goods and retain progress across close/reopen. These activities must be reachable through ordinary controls, with meaningful choices and understandable feedback. A continuous journey must demonstrate the links between activities, not just isolated fixtures. The existing E3/E4, 60–120 minute study, no P0/P1 and explicit owner acceptance gates remain in force.
+
+Use Brasshaven/Redstone Reach as provisional first circuit; confirm actual reachability and select existing content before authoring more. Hunting/leatherworking, mining/metalworking and fishing/cooking are candidate linked loops, not mandatory new content quotas. Demonstrate at least one connected journey and verify all named basic capabilities; alternate viable playstyles and polished regional breadth are 0.3 goals. No mandatory combat for every livelihood or mandatory crafting for every adventurer.
+
+Close manufacturing at the minimum useful boundary: finish and validate E.6C, then assess recipe comprehension/reference execution and ordinary crafting access; implement only necessary bounded fixes. Do not make comprehensive knowledge effects, remembered recipe attempts, advanced mastery, general knowledge, magic/religion expansion, industrial production, workforce, procedural geography or large content expansion prerequisites. Preserve deferred designs.
+
+Sequence: (1) reconcile native E.6C result and exact validation; (2) minimum viable crafting closure; (3) fresh-character continuous browser journey and blocker ledger; (4) targeted combat/hunt/gather/recovery, NPC/quest/trade, navigation and opening UI repairs as observed; (5) initial time/risk/reward/economy balance and regression; (6) independent human session, save/reopen, failure recovery and owner acceptance review. Each unit remains separately bounded under AGENTS.md. Green CI alone is not acceptance. No version promotion by this direction.
+
 ### Dependencies beyond the first journey
 
 | Accepted foundation | Next question | Evidence to carry forward |
