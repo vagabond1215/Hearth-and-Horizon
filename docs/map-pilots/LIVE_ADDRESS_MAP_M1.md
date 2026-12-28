@@ -13,3 +13,13 @@ Observe establishes an anchor but does not move to its coordinate; Explore/Appro
 ## M1.2b: current marker label integration
 
 Parent dd1c425 Check failed because the test chose the initially named Sera Talwin; R1 and Spatial Preview passed. Select an initially unknown POI instead, retain all evidence gates. Minimap model now carries a read-only current POI label; settlement SVG current marker tooltip includes the escaped label when available. No separate marker, no duplicate visible directory label, no inferred bearing or navigation. Added model and rendering regression coverage. Hosted verification pending. Next review candidate geography and persistent positional evidence before adding remote markers.
+
+## M2.1: geographic artifact inventory (2026-12-28)
+
+Inspected main 6b009634 (parallel crafting checkpoint preserved). Handoff records d4e0ef9 exact Check/R1/Spatial pass; R2/Mistmere outstanding at that inspection. Current head workflows pending. No runtime changes.
+
+Broad Bench spatial projection: 96x96 samples at 10 m, 3 outdoor districts, 17 sectors, 91 canonical address associations (75 outdoor approaches, 16 interior), 19 POIs, 5 portals/10 directional crossings, 3 stops (2 unresolved). Market Ring (2,4) shared departure/stop remains provisional. Waterfront landing unresolved. Frontage detail: 45 access reservations, 10 groups, 3 junction candidates; not accepted buildings. Older brasshaven-detail.json is a separate development fixture (4 districts, 25 sectors, 698 hypothetical buildings), not the terrain-conditioned source. Do not mix its polygons with Broad Bench.
+
+L4g.2b-R2 retained hardened network: 5 primary alignments, 1 secondary (Market Ring 50m chord saving 138.76m), 38 nodes/38 segments/2 junctions, zero legal edges. Iron Quay redundant chords rejected, turning unresolved. Historical local 22/22 focused, 1159/1159 check and 2/2 hardening evidence, not current hosted validation. Iron Quay destination-driven circulation explicitly awaits separate approval; no R3/L4g.3 authorization.
+
+Next independent preparation: audit stable address mapping and coordinate frame correspondence, identify unresolved and conflicting associations without changing canonical IDs or adopting geometry. Prepare owner review packet for district relationships, portal preservation, interior separation, access reservations, freight/shore/turning and knowledge visibility. Physical runtime integration requires explicit mapping approval and separate authorization. No inferred approval from CI. Directional markers deferred until actual bearing evidence exists.
