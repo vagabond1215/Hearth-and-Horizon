@@ -69,3 +69,33 @@ test('wallet displays one numeric balance with collapsed equivalent denomination
     assert.match(html, /data-wallet-total="57">57<\/span>/);
     assert.match(html, /Equivalent denominations: 1 Silver, 1 Brass, 2 Cold Iron/);
 });
+
+
+test('Craft filters context, not materials or existing orders, and Codex retains knowledge', () => {
+    const ui = { activeView: 'craft' };
+    const model = createGameViewModel(createInitialState(), ui);
+    const base = model.settlementServices.production.find(entry => entry.learned || entry.remembered || entry.referenceAvailable);
+    assert.ok(base, 'expected starter recipe');
+    const make = (id, extra) => ({ ...base, id, name: id, learned: true, workplaceCompatible: true, toolsCompatible: true, status: 'blocked', ...extra });
+    const production = [
+        make('context-materials', { blockers: ['Missing materials'], available: false }),
+        make('context-workplace', { parent: 'Remote trade', workplaceCompatible: false }),
+        make('context-tools', { parent: 'Missing tool trade', toolsCompatible: false }),
+        make('context-active', { workplaceCompatible: false, toolsCompatible: false, status: 'active' }),
+        make('context-storage', { workplaceCompatible: false, toolsCompatible: false, status: 'awaitingStorage' }),
+    ];
+    const fixture = { ...model, settlementServices: { ...model.settlementServices, production } };
+    const html = renderGameScreen(fixture, { ...ui, craftRecipeId: 'context-materials' });
+    assert.match(html, /data-craft-recipe="context-materials"/);
+    assert.match(html, /Missing materials/);
+    assert.doesNotMatch(html, /data-craft-recipe="context-(workplace|tools|active|storage)"|data-craft-trade="(Remote trade|Missing tool trade)"/);
+    for (const id of ['context-active', 'context-storage']) assert.ok(html.includes('data-recipe-details="' + id + '"'));
+    const filtered = renderGameScreen(fixture, { ...ui, craftStatuses: ['discovered'] });
+    assert.doesNotMatch(filtered, /data-craft-recipe="context-materials"/);
+    for (const id of ['context-active', 'context-storage']) assert.ok(filtered.includes('data-recipe-details="' + id + '"'));
+    const empty = renderGameScreen({ ...fixture, settlementServices: { ...fixture.settlementServices, production: production.slice(1) } }, ui);
+    assert.match(empty, /No known recipes fit your current workplace and tools/);
+    assert.doesNotMatch(empty, /data-craft-trade=|data-craft-status=/);
+    const codex = renderGameScreen(fixture, { activeView: 'codex', viewSections: { codex: 'recipes' } });
+    for (const entry of production) assert.ok(codex.includes('data-codex-recipe="' + entry.id + '"'));
+});
