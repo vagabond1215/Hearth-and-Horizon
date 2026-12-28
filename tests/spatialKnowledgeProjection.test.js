@@ -34,7 +34,8 @@ import { getPoisForPlace } from '../js/text/data/pointsOfInterest.js';
 import { recordPoiExposure, setCurrentLocalAnchor, learnPoiName } from '../js/text/systems/localKnowledgeEngine.js';
 test('current POI projection requires matching physical address and knowledge', () => {
     const state = createInitialState();
-    const poi = getPoisForPlace('thornwall-southgate')[0];
+    const poi = getPoisForPlace('thornwall-southgate').find(p => !state.localKnowledge?.pois?.[p.id]);
+    assert.ok(poi, 'Fixture requires an initially unknown POI');
     const other = getPoisForPlace('thornwall-southgate').find(p => JSON.stringify(p.coordinate) !== JSON.stringify(poi.coordinate));
     setPositionAndDiscover(state, poi.placeId, other.coordinate);
     recordPoiExposure(state, poi);
@@ -48,4 +49,5 @@ test('current POI projection requires matching physical address and knowledge', 
     assert.deepEqual(state,before);
     learnPoiName(state,poi);
     assert.deepEqual(projectCurrentAddressPoi(state), {label:poi.name});
+    assert.deepEqual(createMinimapModel(state).currentPoi, {label:poi.name});
 });

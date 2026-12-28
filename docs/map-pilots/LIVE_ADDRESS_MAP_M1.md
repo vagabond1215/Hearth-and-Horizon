@@ -9,3 +9,7 @@ Parent c32a990: Check and Spatial Preview passed; R1 failed on fixed 480×320 ex
 ## M1.2a: current-address POI evidence projection
 
 Observe establishes an anchor but does not move to its coordinate; Explore/Approach/Enter do. Added read-only current-address POI projection requiring active/anchor identity, matching place and coordinate, and sighted-or-better knowledge. Output only a knowledge-safe label, no IDs, bearings or actions. Not wired to rendering yet. Regression covers remote sighting, cleared anchor, unidentified and learned labels and purity. Parent 354e031: Spatial Preview passed, other workflows pending at inspection. Next validate projection then wire to current marker without duplicating nearby labels. No schema changes.
+
+## M1.2b: current marker label integration
+
+Parent dd1c425 Check failed because the test chose the initially named Sera Talwin; R1 and Spatial Preview passed. Select an initially unknown POI instead, retain all evidence gates. Minimap model now carries a read-only current POI label; settlement SVG current marker tooltip includes the escaped label when available. No separate marker, no duplicate visible directory label, no inferred bearing or navigation. Added model and rendering regression coverage. Hosted verification pending. Next review candidate geography and persistent positional evidence before adding remote markers.

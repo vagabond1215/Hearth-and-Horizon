@@ -31,3 +31,11 @@ test('sparse address map preserves minimum extent and explains its limited scope
  assert.match(html,/Known addresses only · physical layout not mapped/);
  assert.doesNotMatch(html,/<line|<button|data-intent=/);
 });
+
+test('current marker exposes only the projected POI label in its tooltip', () => {
+ const map = {mode:'grid',width:1,height:1,cells:[{x:0,y:0,current:true}],currentPoi:{label:'Known <venue>'}};
+ const html = renderSettlementAddressMap(map);
+ assert.match(html,/You are here: Known &lt;venue&gt;/);
+ assert.equal((html.match(/map-current/g)||[]).length,1);
+ assert.doesNotMatch(html,/<button|data-intent=/);
+});

@@ -343,7 +343,7 @@ export function renderSettlementAddressMap(map) {
         const x = offsetX + (cell.x + .5) * 20;
         const y = offsetY + (cell.y + .5) * 20;
         return cell.current
-            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>You are here</title></circle>`
+            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>${escapeHtml(map.currentPoi?.label ? `You are here: ${map.currentPoi.label}` : 'You are here')}</title></circle>`
             : `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6"><title>Remembered location</title></rect>`;
     }).join('');
     return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers}</svg><div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Visited</span></div><p class="address-map-note">Known addresses only · physical layout not mapped</p>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;

@@ -7,7 +7,7 @@ import {
     parseCoordinate,
 } from '../data/coordinates.js';
 import { getPlace } from '../data/places.js';
-import { projectKnownGridAddresses } from '../systems/spatialKnowledgeProjection.js';
+import { projectKnownGridAddresses, projectCurrentAddressPoi } from '../systems/spatialKnowledgeProjection.js';
 
 const DIRECTION_VECTORS = Object.freeze({
     northwest: Object.freeze({ x: -1, y: -1 }),
@@ -51,6 +51,7 @@ function createTopologyModel(state, place, currentKey, visitedKeys) {
         height: visible.height,
         currentKey: 'current-area',
         currentLabel: 'Current area',
+        currentPoi: Object.freeze(projectCurrentAddressPoi(state) ?? {}),
         exploredCount: visitedKeys.size,
         totalCount: '?',
         cells: Object.freeze(visible.cells.map((cell) => Object.freeze(cell))),
@@ -71,6 +72,7 @@ function createGridModel(state, place, currentKey, visitedKeys) {
         height: visible.height,
         currentKey: 'current-area',
         currentLabel: 'Current area',
+        currentPoi: Object.freeze(projectCurrentAddressPoi(state) ?? {}),
         exploredCount: visitedKeys.size,
         totalCount: '?',
         cells: Object.freeze(visible.cells.map((cell) => Object.freeze(cell))),
