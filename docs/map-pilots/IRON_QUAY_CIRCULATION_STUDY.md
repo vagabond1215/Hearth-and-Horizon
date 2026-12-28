@@ -47,3 +47,7 @@ Independent connector calculation of unreserved road-adjacent office squares (un
 ## M2.3c.5 staged development and access diagnostics
 
 Owner approved natural-ground infrastructure first, engineered expansion later; not site approval. Added continuous segment projection and existing freight corridor sampling for lowest-relief northern and lowest-cut eastern office footprints. Straight connectors are diagnostics only; no reserve crossing permission, junction turning clearance, ramp grading, or legal access inferred. Existing primary route preserved. Freight profile reused (3m corridor, 15% maximum grade, 12m preferred radius). Exact 14b90ee Check/R1/Spatial/Mistmere passed, R2 running. Native successor not run locally. Next retained output and swept junction/reserve screening.
+
+## M2.3c.6 junction diagnostics
+
+Reuse roundRoad and inspectCorridor for both primary-segment approach directions, preferred 12m radius only. Expanded segment bounding boxes conservatively flag infrastructure/access reserves and parcels; road reserve intentionally not treated as prohibited because joining primary road is the purpose. No claim of full swept vehicle envelope, junction ownership, or permitted reserve crossings. Short local segment tangents can reject a candidate even if a longer approach could work; investigate rather than automatically reduce radius. Prepared ramp still unresolved. Exact d1bddab Check/R1/Spatial passed, R2/Mistmere running. Native successor not run locally. Next generate retained output, investigate alternate entrance and ramp geometry.
