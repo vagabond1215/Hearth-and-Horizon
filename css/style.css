@@ -1490,3 +1490,10 @@ p {
     .craft-browser { grid-template-columns: minmax(0, 1fr); }
     .craft-recipe-list { max-height: 16rem; }
 }
+
+/* Codex uses a compact, equal-width icon index and readable recipe entries. */
+.codex-sections { flex: 0 1 auto; flex-wrap: nowrap; }
+.codex-sections .view-section { box-sizing: border-box; width: 2.75rem; height: 2.5rem; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 2.75rem; }
+.codex-recipe-category + .codex-recipe-category { margin-top: 0.8rem; }
+.codex-recipe-category h2 { margin-bottom: 0.4rem; }
+.codex-recipe-card .codex-recipe-status { display: block; overflow-wrap: normal; }

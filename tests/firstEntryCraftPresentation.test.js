@@ -47,3 +47,15 @@ test('Craft offers a direct shortcut to Codex recipes', () => {
     const html = renderGameScreen(createGameViewModel(state, ui), ui);
     assert.match(html, /data-view="codex" data-target-section="recipes">Known recipes/);
 });
+
+test('Codex uses icon sections and only populated recipe categories', () => {
+    const state = createInitialState();
+    const ui = { activeView: 'codex', viewSections: { codex: 'recipes' } };
+    const model = createGameViewModel(state, ui);
+    const html = renderGameScreen(model, ui);
+    assert.doesNotMatch(html, /data-view-section="all"|<h2>Recipes<\/h2>/);
+    assert.match(html, /data-view-section="recipes" aria-label="Recipes" title="Recipes"/);
+    for (const category of new Set(model.settlementServices.production.filter(entry => entry.learned || entry.remembered || entry.referenceAvailable).map(entry => entry.parent))) {
+        assert.ok(html.includes('<h2>' + category + '</h2>'));
+    }
+});

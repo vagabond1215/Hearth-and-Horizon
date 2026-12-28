@@ -36,11 +36,11 @@ export function matchesJournalSection(entry, sectionId) {
 export const VIEW_SECTIONS = Object.freeze({
     character: Object.freeze([['all', 'All'], ['gear', 'Gear & Stats'], ['inventory', 'Inventory'], ['skills', 'Skills & Training'], ['company', 'Company']].map(Object.freeze)),
     craft: Object.freeze([['all', 'All'], ['workshop', 'Workshop'], ['trade', 'Trade']].map(Object.freeze)),
-    codex: Object.freeze([['all', 'All'], ['maps', 'Maps'], ['places', 'Places'], ['contacts', 'Contacts'], ['recipes', 'Recipes']].map(Object.freeze)),
+    codex: Object.freeze([['maps', 'Maps'], ['places', 'Places'], ['contacts', 'Contacts'], ['recipes', 'Recipes']].map(Object.freeze)),
 });
 
 export function normalizeViewSection(view, section) {
-    return VIEW_SECTIONS[view]?.some(([id]) => id === section) ? section : 'all';
+    return VIEW_SECTIONS[view]?.some(([id]) => id === section) ? section : view === 'codex' ? 'maps' : 'all';
 }
 
 export function createUiState(options = {}) {

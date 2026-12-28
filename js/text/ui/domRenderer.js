@@ -577,6 +577,16 @@ function renderOpportunityCard(entry, recommendedOpportunityId, busy = false, gu
     `;
 }
 
+function renderCodexToolbar(selected) {
+    const paths = {
+        maps: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>',
+        places: '<path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/>',
+        contacts: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
+        recipes: '<path d="M4 3h13a3 3 0 0 1 3 3v15H7a3 3 0 0 1-3-3zM4 17h16M8 7h8M8 11h6"/>',
+    };
+    return `<div class="compact-view-toolbar"><nav class="view-sections codex-sections" aria-label="Codex sections">${VIEW_SECTIONS.codex.map(([id, label]) => `<button type="button" class="quiet-button view-section${id === selected ? ' selected' : ''}" data-view-section="${escapeAttr(id)}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}" aria-pressed="${id === selected}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[id]}</svg></button>`).join('')}</nav></div>`;
+}
+
 function renderCodexView(model, uiState = {}) {
     const section = normalizeViewSection('codex', uiState.viewSections?.codex);
     const show = id => section === 'all' || section === id;
@@ -592,12 +602,14 @@ function renderCodexView(model, uiState = {}) {
         `).join('')}</div>` : `<p class="empty-note">Nothing you currently know, carry, or can act on matches “${escapeHtml(search.query)}”.</p>`}<div class="view-links"><button type="button" data-intent="ui.search.clear">Clear search</button></div></section>`
         : '';
     const recipes = (model.settlementServices?.production ?? []).filter(entry => entry.learned || entry.remembered || entry.referenceAvailable);
-    const recipeContent = recipes.length ? recipes.map(entry => `<article class="nearby-card" data-codex-recipe="${escapeAttr(entry.id)}">
-        <div><strong>${escapeHtml(entry.name)}</strong><small>${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : 'Discovered'}</small></div>
-        <p>${escapeHtml(entry.requiredStationTags.join(', ') || 'No station needed')}${entry.tools.length ? ' · ' + escapeHtml(entry.tools.map(tool => tool.tag).join(', ')) : ''}</p>
+    const categories = [...new Set(recipes.map(entry => entry.parent))].sort();
+    const recipeContent = categories.length ? categories.map(category => `<section class="codex-recipe-category"><h2>${escapeHtml(category)}</h2><div class="nearby-list">${recipes.filter(entry => entry.parent === category).sort((a, b) => a.name.localeCompare(b.name)).map(entry => `<article class="nearby-card codex-recipe-card" data-codex-recipe="${escapeAttr(entry.id)}">
+        <strong>${escapeHtml(entry.name)}</strong><small class="codex-recipe-status">${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : 'Discovered'}</small>
+        <p>${entry.requiredStationTags.length ? 'Workplace: ' + escapeHtml(entry.requiredStationTags.map(formatType).join(', ')) : 'No workstation required.'}</p>
+        ${entry.tools.length ? `<p>Tools: ${escapeHtml(entry.tools.map(tool => formatType(tool.tag) + ' tool').join(', '))}</p>` : ''}
         ${entry.facilityRequirement ? `<p>${escapeHtml(entry.facilityRequirement)}</p>` : ''}
         ${!entry.learned && !entry.referenceAvailable ? '<p>Reference required for a new start.</p>' : ''}
-    </article>`).join('') : '<p class="empty-note">You have not discovered any recipes yet.</p>';
+    </article>`).join('')}</div></section>`).join('') : '<p class="empty-note">You have not discovered any recipes yet.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
         : '<p class="empty-note">You have no maps yet.</p>';
@@ -609,9 +621,9 @@ function renderCodexView(model, uiState = {}) {
         : '<p class="empty-note">Explore and speak with people to learn their names.</p>';
     return `
         <section class="panel primary-view codex-view compact-view" aria-label="Codex">
-            ${renderSectionToolbar('codex', section)}
+            ${renderCodexToolbar(section)}
             ${searchContent}
-            ${show('recipes') ? `<section class="opportunity-group" aria-label="Known recipes"><h2>Recipes</h2><div class="nearby-list">${recipeContent}</div></section>` : ''}
+            ${show('recipes') ? `<section class="opportunity-group" aria-label="Known recipes">${recipeContent}</section>` : ''}
             ${show('maps') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Maps</h2><small>${escapeHtml(information?.knowledge?.maps?.length ?? 0)}</small></div><div class="nearby-list">${maps}</div></section>` : ''}
             ${show('places') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Visited places</h2><small>${escapeHtml(information?.knowledge?.places?.length ?? 0)}</small></div><div class="nearby-list">${places}</div></section>` : ''}
             ${show('contacts') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Known contacts &amp; places</h2><small>${escapeHtml(information?.knowledge?.discoveredPois?.length ?? 0)}</small></div><div class="nearby-list">${contacts}</div></section>` : ''}

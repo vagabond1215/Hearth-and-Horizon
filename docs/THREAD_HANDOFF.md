@@ -375,6 +375,8 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
+Owner Codex refinement: remove All tab and redundant Recipes heading, use equal-width accessible icon navigation (Maps default), group known recipes by populated canonical parent trade, place status on separate line, humanize workplace/tool requirements. No recipe authority changes. Parent 0cb96407f6d434b2c53328df35198bf3a29c6c8c verified published (prior publication discrepancy resolved); Check 52253616731, R1 52253616671, Spatial 52253616696, Mistmere 52253616730 passed, R2 52253616687 pending at inspection. New hosted validation pending; no local execution. Resume workshop navigation reconciliation after validation.
+
 Part 4d: T2e wire journey now uses Craft Known recipes shortcut and checks remembered wire in Codex after save/reopen, including reference requirement and absence of execution controls. No runtime changes. Parent 0863700cb0d20c3d3701dd55516c4f0716c4fd0f Check 52251751274, R1 52251751449, Spatial 52251751365, Mistmere 52251751370 passed; R2 52251751359 pending at inspection. New hosted validation pending, no local execution. Remaining recipe-based workshop approach callers must be reconciled before filtering Craft.
 
 Part 4c: add Craft Known recipes shortcut targeting Codex Recipes through existing view and section intents, including empty Craft state. No gameplay changes. Parent 8916aff1771d1af26471f32990a8dacde119ac3c Check 52250614708, R1 52250614726, Spatial 52250614784, Mistmere 52250614729 passed; R2 52250614793 pending at inspection. New hosted validation pending, no local execution. Next migrate recipe-dependent browser workshop approach to existing World local-place controls, then filter Craft.
