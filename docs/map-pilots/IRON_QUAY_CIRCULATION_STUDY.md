@@ -51,3 +51,7 @@ Owner approved natural-ground infrastructure first, engineered expansion later; 
 ## M2.3c.6 junction diagnostics
 
 Reuse roundRoad and inspectCorridor for both primary-segment approach directions, preferred 12m radius only. Expanded segment bounding boxes conservatively flag infrastructure/access reserves and parcels; road reserve intentionally not treated as prohibited because joining primary road is the purpose. No claim of full swept vehicle envelope, junction ownership, or permitted reserve crossings. Short local segment tangents can reject a candidate even if a longer approach could work; investigate rather than automatically reduce radius. Prepared ramp still unresolved. Exact d1bddab Check/R1/Spatial passed, R2/Mistmere running. Native successor not run locally. Next generate retained output, investigate alternate entrance and ramp geometry.
+
+## M2.3c.7 review preview
+
+Retained iron-quay-access-review.svg/json from actual source cells and primary road coordinates, using natural origin167 (lowest relief from independent screen) and prepared origin1794 (lowest nominal cut). Blue lines are nearest-road diagnostics only, not accepted turns. Native export: node scripts/exportIronQuayJunctionReview.mjs writes full junction JSON; not executed here. Parent b5ac545 Check/R1/Spatial/Mistmere passed, R2 running. Next native output and alternative entrance/ramp investigation. No runtime change.

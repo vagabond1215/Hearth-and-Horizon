@@ -1,0 +1,154 @@
+{
+  "kind": "development-iron-quay-review-preview",
+  "canonical": false,
+  "legalEdge": false,
+  "sourceCommit": "b5ac545da6d08f535b77f9f5932ad38906032b69",
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "frame": {
+    "width": 96,
+    "height": 96,
+    "cellMeters": 10
+  },
+  "pads": [
+    {
+      "stage": "natural",
+      "origin": 167,
+      "id": "staging-262-68",
+      "cells": [
+        167,
+        168,
+        169,
+        263,
+        264,
+        265,
+        359,
+        360,
+        361
+      ],
+      "frontage": [
+        263,
+        359
+      ],
+      "approaches": [
+        {
+          "cell": 263,
+          "points": [
+            [
+              70,
+              2
+            ],
+            [
+              71,
+              2
+            ]
+          ],
+          "lengthMeters": 10,
+          "tangentSpaceMeters": [
+            37.1036,
+            0
+          ]
+        },
+        {
+          "cell": 359,
+          "points": [
+            [
+              70,
+              3
+            ],
+            [
+              71,
+              3
+            ]
+          ],
+          "lengthMeters": 10,
+          "tangentSpaceMeters": [
+            27.103599999999997,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "prepared",
+      "origin": 1794,
+      "id": "staging-1313-1315",
+      "cells": [
+        1794,
+        1795,
+        1796,
+        1890,
+        1891,
+        1892,
+        1986,
+        1987,
+        1988
+      ],
+      "frontage": [
+        1794,
+        1890,
+        1986
+      ],
+      "approaches": [
+        {
+          "cell": 1794,
+          "points": [
+            [
+              65,
+              18
+            ],
+            [
+              66,
+              18
+            ]
+          ],
+          "lengthMeters": 10,
+          "tangentSpaceMeters": [
+            170,
+            57.1036
+          ]
+        },
+        {
+          "cell": 1890,
+          "points": [
+            [
+              65,
+              19
+            ],
+            [
+              66,
+              19
+            ]
+          ],
+          "lengthMeters": 10,
+          "tangentSpaceMeters": [
+            160,
+            67.1036
+          ]
+        },
+        {
+          "cell": 1986,
+          "points": [
+            [
+              65,
+              20
+            ],
+            [
+              66,
+              20
+            ]
+          ],
+          "lengthMeters": 10,
+          "tangentSpaceMeters": [
+            150,
+            77.1036
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Connector-side geometry only; native junction results not included",
+    "No site selection or clearance certification"
+  ]
+}
