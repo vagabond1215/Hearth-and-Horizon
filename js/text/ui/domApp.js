@@ -494,6 +494,7 @@ export function createDomApp({ host }) {
         }
         if (button.dataset.view) {
             dispatch('ui.view.open', { view: button.dataset.view });
+            if (button.dataset.targetSection) dispatch('ui.section.open', { sectionId: button.dataset.targetSection });
             host.querySelector('.primary-nav [aria-current="page"]')?.focus({ preventScroll: true });
             return;
         }

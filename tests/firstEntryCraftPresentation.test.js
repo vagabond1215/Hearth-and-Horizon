@@ -40,3 +40,10 @@ test('Codex recipes section preserves known recipes independently of workplace a
     }
     assert.doesNotMatch(html, /data-craft-recipe=/);
 });
+
+test('Craft offers a direct shortcut to Codex recipes', () => {
+    const state = createInitialState();
+    const ui = { activeView: 'craft' };
+    const html = renderGameScreen(createGameViewModel(state, ui), ui);
+    assert.match(html, /data-view="codex" data-target-section="recipes">Known recipes/);
+});

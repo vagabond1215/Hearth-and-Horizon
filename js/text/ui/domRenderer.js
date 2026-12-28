@@ -627,6 +627,7 @@ function renderCraftView(model, uiState = {}) {
         return `
             <section class="panel primary-view craft-view compact-view" aria-label="Craft">
                 <p class="empty-note">There are no workshops or merchants here.</p>
+                <button type="button" class="quiet-button" data-view="codex" data-target-section="recipes">Known recipes</button>
             </section>
         `;
     }
@@ -673,7 +674,7 @@ function renderCraftView(model, uiState = {}) {
         </div>`;
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
-            ${renderSectionToolbar('craft', section)}
+            ${renderSectionToolbar('craft', section, '<button type="button" class="quiet-button" data-view="codex" data-target-section="recipes">Known recipes</button>')}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} recipes</small></div>
                 ${production}
