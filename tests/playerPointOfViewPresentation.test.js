@@ -25,10 +25,10 @@ const FORBIDDEN_PLAYER_COPY = [
     'recovery:character',
 ];
 
-function render(state, view) {
+function render(state, view, viewSections = {}) {
     return renderDomApp({
         state,
-        uiState: createUiState({ screen: 'game', activeView: view }),
+        uiState: createUiState({ screen: 'game', activeView: view, viewSections }),
         session: { loggedIn: true, displayName: 'POV Audit' },
     });
 }
@@ -55,8 +55,16 @@ test('ordinary browser surfaces stay inside what the character sees, knows, carr
     assert.match(character, /<h2>Capabilities<\/h2>/i);
 
     const codex = render(state, 'codex');
-    assert.match(codex, /Known contacts &amp; places/i);
-    assert.doesNotMatch(codex, /Tall Reedbed/i);
+    assert.match(codex, /data-view-section="maps"[^>]*aria-pressed="true"/);
+    assert.match(codex, /<h2>Maps<\/h2>/);
+    assert.doesNotMatch(codex, /data-view-section="all"|Known contacts &amp; places/i);
+    for (const section of ['maps', 'places', 'contacts', 'recipes']) {
+        const html = render(state, 'codex', { codex: section });
+        assertCharacterFacing(html);
+        assert.match(html, new RegExp('data-view-section="' + section + '"[^>]*aria-pressed="true"'));
+        assert.doesNotMatch(html, /Tall Reedbed/i);
+        if (section === 'contacts') assert.match(html, /Known contacts &amp; places/i);
+    }
 
     const world = render(state, 'world');
     assert.match(world, /Nearby districts/i);

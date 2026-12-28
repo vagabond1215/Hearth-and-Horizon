@@ -375,7 +375,9 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-Immediate blocker: diagnose Check 52255918610 and R1 52255918701 failures at cc934f4ff926294e1dbfaa3f4fc0e3adb824107a; Mistmere 52255918697 and Spatial 52255918599 passed, R2 52255918551 pending at inspection. Reconcile prior Codex failures too. Do not stack further runtime features on unresolved failures.
+Immediate blocker: regression repair for the approved Codex navigation; successor hosted validation pending. Inspected main d8511232a1073213d716c85f77ce50c8467b7678; no open PRs. Check 52257492903 (job 161603034427) audit passed, 1265/1266 tests passed, one failure at tests/playerPointOfViewPresentation.test.js:42 expecting the contacts heading on the default Maps section; census and benchmarks skipped. R1 52257492960 (job 161603034978) failed compact views waiting for the deliberately removed Codex All button; downstream steps not run. Same failures confirmed on 7903ec91c20a1e034bc70e5de3577c57ce0a575d (Check 52255493198, R1 52255493249; Spatial 52255493138 passed; R2 52255493697 and Mistmere 52255493407 cancelled). Wallet parent cc934f4ff926294e1dbfaa3f4fc0e3adb824107a Check 52255918610 and R1 52255918701 failed, Mistmere 52255918697 and Spatial 52255918599 passed, R2 52255918551 cancelled. Starting-head Spatial 52257492932 passed; R2 52257492917 and Mistmere 52257492980 running at inspection.
+
+Completed this pass: update POV test to exercise each Codex section explicitly, retain forbidden-copy and undiscovered-place assertions, and assert default Maps with no All. R1 compact-view probe selects accessible icon tabs, checks selected state and restores Maps; Character/Craft All behavior unchanged. No player runtime, save, authored data, wallet, knowledge, active work or version changes. Connector-only source review; no native execution available in this session. Next bounded action: verify all five exact-successor workflows, diagnose remaining failures before workshop navigation and context-compatible Craft filtering. First Playable remains unaccepted.
 
 ### Owner-approved Momentum and Stamina direction (2026-12-28)
 

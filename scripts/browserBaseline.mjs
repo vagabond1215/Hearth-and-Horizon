@@ -237,7 +237,21 @@ try {
                 const button = primary.locator('[data-view-section="' + section + '"]');
                 await button.click();
                 assert.equal(await button.getAttribute('aria-pressed'), 'true');
-                await primary.locator('[data-view-section="all"]').click();
+                if (view === 'Codex') {
+                    const sections = primary.getByRole('navigation', { name: 'Codex sections' });
+                    assert.equal(await sections.locator('[data-view-section="all"]').count(), 0);
+                    assert.equal(await sections.getByRole('button').count(), 4);
+                    for (const [id, label] of [['places', 'Places'], ['recipes', 'Recipes'], ['maps', 'Maps']]) {
+                        const tab = sections.getByRole('button', { name: label, exact: true });
+                        await tab.click();
+                        assert.equal(await tab.getAttribute('data-view-section'), id);
+                        assert.equal(await tab.getAttribute('aria-pressed'), 'true');
+                        assert.equal(await sections.locator('[aria-pressed="true"]').count(), 1);
+                    }
+                    assert.equal(await primary.getByRole('heading', { name: 'Maps', exact: true }).count(), 1);
+                } else {
+                    await primary.locator('[data-view-section="all"]').click();
+                }
                 await shot('05-compact-' + view.toLowerCase());
             }
             for (const view of ['Area', 'Spellbook', 'World']) {
