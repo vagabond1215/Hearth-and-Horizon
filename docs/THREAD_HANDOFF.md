@@ -58,6 +58,11 @@ Added settlementStructurePilot.mjs, regression and brasshaven-structure-candidat
 
 Owner approved land-use-first sequence and geography-following boundaries. Added development land-use classifier and retained candidate data, with source-supported uses only; district preferences provisional, unassigned plots stay unassigned. Boundary contract in map-pilots/LAND_USE_AND_BOUNDARIES.md. Exact a50786e Check 52366795821/R1 52366795853/Spatial 52366795943/Mistmere 52366795848 passed; R2 52366795987 running. Connector JS executed classifier; native tests not run. Next 03d connected neighborhood allocation and polygon outline extraction, then 03e feature alignment and property refinement, 03f review. No runtime adoption.
 
+
+### Geographic milestone 03d: neighborhood outlines
+
+Added settlementNeighborhoods.mjs, tests and brasshaven-neighborhoods.json. Connector JS generated 22 connected unallocated envelopes and 45 plot outlines; signed polygon areas match sample areas. District preferences inherited, not actual residential or industrial allocation. Excludes existing plots, all staging, road/access/infrastructure and excluded/reserved masks. Metric cell-corner rings preserve holes; no feature snapping yet. Exact 5bf9c87 Check 52369358215/R1 52369358183/Spatial 52369358275 passed; Mistmere 52369358100/R2 52369358047 running. Native successor pending. Next 03d completion: allocate compatible neighborhood uses and inspect available land, then 03e feature-aligned edges. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
