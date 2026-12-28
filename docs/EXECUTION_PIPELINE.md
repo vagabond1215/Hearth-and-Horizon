@@ -15,7 +15,7 @@ Benchmark:     3
 
 Assignment: PSE-03E | PSE-03E.6C | complete-local
 
-E.6C complete locally on the 5ca3b985 base. [Five pilot units](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementation-game-state-25-data-102) use existing public collections, fictional time and character-owned subject evidence. State 25 and Data 102. No migration, execution bonus, recipe grant or promotion. See [handoff](THREAD_HANDOFF.md#validation) for local evidence.
+E.6C complete locally at 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff on the 5ca3b985 base. Exact local check passed 1260/1260 and R1 15/15. Development browser journeys passed wire trade 18/18 and Mistmere 20/20 with all five units. Hosted successor and human evidence remain outstanding. [Five pilot units](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementation-game-state-25-data-102) use existing public collections, fictional time and character-owned subject evidence. State 25 and Data 102. No migration, execution bonus, recipe grant or promotion. See [handoff](THREAD_HANDOFF.md#validation) for local evidence.
 
 Next on owner selection, check the remaining ordinary First Playable journey from fresh account through sign-in, exploration, NPC commitment, hunting, gathering, crafting and commerce. Use the existing QA-off browser journeys and record the first reproducible gap. Independent human evaluation and owner acceptance remain required. [Broader knowledge](GENERAL_CHARACTER_KNOWLEDGE.md), crafting outcomes and profession qualification stay deferred.
 

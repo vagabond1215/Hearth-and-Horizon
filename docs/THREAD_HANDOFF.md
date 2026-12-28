@@ -267,7 +267,7 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Clean main fast-forwarded from f6b10395fb79a85dd27cc1686bac361cc424a42e to verified origin/main 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs. Local checks target the E.6C implementation on this parent. Resolve local HEAD before continuing.
+Clean main fast-forwarded from f6b10395fb79a85dd27cc1686bac361cc424a42e to verified origin/main 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs. Local implementation and exact validation target 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff. The subsequent evidence checkpoint changes only this handoff and the pipeline. Resolve local HEAD before continuing.
 
 Hosted evidence: 5ca3b9853a42ecad4da085b5bc7adc852b57f983 | Check 52213512534 | Job 161462702852 | success
 
@@ -290,9 +290,9 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-Node 24.14.1 focused 137/137 across 24 suites. Audit passed after synchronizing the activityAdvance catalog revision. Development full check passed 1259 tests, census and benchmarks before the extra copy test and final refinements. Exact implementation check pending.
+Node 24.14.1 focused tests passed 137/137 across 24 files. At 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff, npm run check passed repository audit, 1260/1260 tests (zero skips), census, benchmark and three-sample benchmark. QA-off R1 rerun passed 15/15 on this SHA. Additional console location logging identified the baseline 404 as /favicon.ico. Local evidence under artifacts/browser-baseline/e6c-wire/check-43f77fbf.log and e6c-r1-43f77fbf/report.json.
 
-QA-off Chrome 159 with bundled Playwright and isolated profiles. R1 15/15. Brasshaven wire trade 18/18, 131 ordinary actions, cancellation and active/completed reopen, Metallurgy 0 to 4 to 9 and Edge geometry 4. Mistmere fishing 20/20, 189 actions, Food safety and Ingredient preparation 4 each, followed by successful cooking and reopen. One generic console 404 per run, no failing application HTTP diagnostics. Browser reports in ignored artifacts/browser-baseline/e6c-{baseline,smithing,cooking}/report.json name the precommit parent. These are working-tree probes during development, not hosted or exact-commit E3 runs. Integer ratio rounding and terminal release ordering were refined during the journey runs. Browser and temporary server exits verified in each processes.jsonl. No E4 evidence.
+Development browser evidence used QA-off Chrome 159 with bundled Playwright and isolated profiles. R1 15/15. Brasshaven wire trade 18/18, 131 ordinary actions, cancellation and active/completed reopen, Metallurgy 0 to 4 to 9 and Edge geometry 4. Mistmere fishing 20/20, 189 actions, Food safety and Ingredient preparation 4 each, followed by successful cooking and reopen. One generic console 404 per run, no failing application HTTP diagnostics. Browser reports in ignored artifacts/browser-baseline/e6c-{baseline,smithing,cooking}/report.json name the precommit parent. These are working-tree probes during development, not hosted or exact-commit E3 runs. Integer ratio rounding and terminal release ordering were refined during the journey runs. Five browser and five server exits verified against the launch records in processes.jsonl for each run. No E4 evidence.
 
 ### Historical validation
 
