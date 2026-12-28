@@ -46,6 +46,11 @@ function craft(state, craftTrade = '', recipeId = null) {
     return renderGameScreen(createGameViewModel(state, ui), ui);
 }
 
+function codexRecipes(state) {
+    const ui = createUiState({ screen: 'game', activeView: 'codex', viewSections: { codex: 'recipes' } });
+    return renderGameScreen(createGameViewModel(state, ui), ui);
+}
+
 test('arrival has no property, manufacturing objectives or inherited patterns', () => {
     const state = fresh();
     const model = createGameViewModel(state);
@@ -409,18 +414,19 @@ test('remembered recipe awareness persists without granting reference-free execu
     assert.equal(remembered.familiarity.successfulExecutions, 1);
     assert.ok(Object.isFrozen(remembered.familiarity));
     assert.ok(!listRecipeAvailability(state).some(entry => entry.recipeId === draw));
-    const html = craft(state, 'Metalworking', draw);
-    assert.match(html, /Knowledge: Discovered/);
+    const html = codexRecipes(state);
+    assert.match(html, /data-codex-recipe="process-material-copper-wire"/);
     assert.match(html, /Reference required for a new start/);
-    assert.match(html, /0 study sessions · 1 successful executions/);
     assert.doesNotMatch(html, /Start · Draw Copper Wire/);
+    assert.doesNotMatch(craft(state, 'Metalworking', draw), /data-craft-recipe="process-material-copper-wire"/);
     assert.ok(!startProductionWork(state, draw).ok);
     assert.match(startProductionWork(state, draw).data.blockers.join(' '), /Recipe not learned/);
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
 
-test('Craft status filters hide remembered recipes without changing knowledge or work authority', () => {
+test('Craft status filters compatible reference recipes without changing knowledge or work authority', () => {
     const state = fresh();
+    visit(state, studio);
     state.player.progression.recipeFamiliarity = { [draw]: { studySessions: 0, successfulExecutions: 1 } };
     const ui = createUiState({ screen: 'game', activeView: 'craft' });
     const render = () => renderGameScreen(createGameViewModel(state, ui), ui);
@@ -436,7 +442,6 @@ test('Craft status filters hide remembered recipes without changing knowledge or
     assert.doesNotMatch(render(), /data-recipe-details="process-material-copper-wire"/);
     ui.craftStatuses = ['discovered'];
     assert.match(render(), /Draw Copper Wire/);
-    assert.doesNotMatch(render(), /Start · Draw Copper Wire/);
     ui.craftStatuses = ['learned', 'discovered'];
     assert.match(render(), /Draw Copper Wire/);
     assert.match(render(), /Smelt Redstone Copper/);
@@ -486,8 +491,8 @@ test('explicit Craft browsing discovers accessible instructions, not trade views
     assert.equal(state.player.progression.recipeFamiliarity?.[draw], undefined);
     leaveLocalityPoi(state);
     assert.equal(discoverCraftViewRecipes(state, ui), 0);
-    assert.match(craft(state), /Draw Copper Wire/);
-    assert.doesNotMatch(craft(state), /Start · Draw Copper Wire/);
+    assert.match(codexRecipes(state), /data-codex-recipe="process-material-copper-wire"/);
+    assert.doesNotMatch(craft(state), /data-craft-recipe="process-material-copper-wire"|Start · Draw Copper Wire/);
 });
 
 test('recipe command discovers only accessible instructions and retains awareness without learning', () => {
