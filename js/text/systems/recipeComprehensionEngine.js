@@ -1,3 +1,5 @@
+import { projectRecipeCompetence } from './recipeCompetenceEngine.js';
+import { evaluateRecipeComprehension } from './recipeComprehensionPolicy.js';
 import { projectInstructionSourceEvidence } from '../data/manufacturingInstructionSources.js';
 import { getManufacturingInstructionProfile } from '../data/manufacturingInstructionProfiles.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
@@ -35,4 +37,12 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
         instructionSources: projectInstructionSourceEvidence(recipeId, awareness.sources),
         comprehension: 'unevaluated',
     });
+}
+
+// Read-only composed preview; production eligibility remains unchanged.
+export function getRecipeComprehensionPreview(state, recipeId) {
+    const evidence = getRecipeComprehensionEvidence(state, recipeId);
+    if (!evidence) return null;
+    const competence = projectRecipeCompetence(evidence);
+    return Object.freeze({ evidence, competence, decision: evaluateRecipeComprehension(evidence, competence.assessments) });
 }

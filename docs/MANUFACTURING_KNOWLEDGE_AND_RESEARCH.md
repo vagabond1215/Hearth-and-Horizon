@@ -66,3 +66,7 @@ Author quality by source ID and recipe ID. Existing Basic Provisioning stew cove
 ### Comprehension decision contract
 
 Assess conceptual and procedural gaps relative to each authorized source separately. Explicit gap categories are none, consultation, study and unknown. No gap permits cursory consultation; consultation requires careful reference use; study requires substantial study. Unknown remains unevaluated. These are descriptive outcomes, not timed tasks or execution gates. Practical demand belongs to execution readiness and hands-on training, not an automatic reading penalty. Independent recall remains separate. Actual competence assessment requires a canonical subject/experience authority; raw proficiency and Intelligence must not be silently converted into gap categories. No source ranking, numerical thresholds or permanent learning grants introduced.
+
+### Character competence coverage boundary
+
+The read-only preview joins disclosed recipe evidence, deduplicated relevant subject and technique coverage, and per-source comprehension decisions. Missing subject and technique competence remains null, not zero; no assessed gaps are emitted until canonical knowledge and experience records and comparison policy exist. General proficiency, Intelligence and familiarity remain separate evidence. Next design must identify persistent record ownership, progression events, schema/version impact and transfer rules before enabling live eligibility. Avoid further evidence-only scaffolding without resolving that dependency.
