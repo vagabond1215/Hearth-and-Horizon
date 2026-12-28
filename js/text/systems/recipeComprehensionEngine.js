@@ -33,6 +33,7 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
         }),
         // Missing models are unknown, not zero competence.
         theoreticalKnowledge: practice?.studies ?? null,
+        subjectScores: practice?.scores ?? null,
         specializationExperience: practice?.operations ?? null,
         techniqueExperience: practice?.applications ?? null,
         recipeComplexity: profile?.complexity ?? null,

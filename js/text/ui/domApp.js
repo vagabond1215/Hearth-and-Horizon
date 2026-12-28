@@ -1,3 +1,4 @@
+import { startResearch, cancelResearch } from '../systems/researchEngine.js';
 import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
 import { studyRecipeSource } from '../systems/recipeKnowledge.js';
@@ -82,6 +83,8 @@ const DIRECT_GAMEPLAY_INTENTS = Object.freeze([
     'travel.start',
     'transport.start',
     'gathering.start',
+    'research.start',
+    'research.cancel',
     'recipe.examine',
     'recipe.study',
     'production.start',
@@ -271,6 +274,9 @@ export function createDomApp({ host }) {
             recordGameplayFeedback(result);
         } else if (intent === 'gathering.start') {
             result = startGatheringWork(state, payload.sourceId, { quantity: payload.quantity ?? 1 });
+            recordGameplayFeedback(result);
+        } else if (intent === 'research.start' || intent === 'research.cancel') {
+            result = intent === 'research.start' ? startResearch(state, payload) : cancelResearch(state, payload.taskId);
             recordGameplayFeedback(result);
         } else if (intent === 'recipe.examine') {
             const examined = discoverRecipeReference(state, payload.sourceId);

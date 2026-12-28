@@ -12,9 +12,13 @@ export function canConsultReferenceCollection(state, collection) {
         && getContextualPois(state).some(poi => poi.id === collection.poiId);
 }
 
-export function getAccessibleRecipeReferences(state) {
-    if (!state?.player || !state.activePoiId) return [];
+export function getAccessibleRecipeCollection(state) {
+    if (!state?.player || !state.activePoiId) return null;
     const poi = getContextualPois(state).find(entry => entry.id === state.activePoiId);
     const collection = getPoiReferenceCollection(poi);
-    return canConsultReferenceCollection(state, collection) ? collection.sources : [];
+    return canConsultReferenceCollection(state, collection) ? collection : null;
+}
+
+export function getAccessibleRecipeReferences(state) {
+    return getAccessibleRecipeCollection(state)?.sources ?? [];
 }

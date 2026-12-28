@@ -642,7 +642,12 @@ function renderCraftView(model, uiState = {}) {
         ${board.workshops.filter(shop => shop.action).map(shop =>
             `<div class="view-links"><small>${escapeHtml(shop.stationTags.map(formatType).join(' · '))}</small>${serviceActionButton(shop.action)}</div>`).join('')}
         <p class="muted">Select a recipe directly. Accessible references permit crafting without permanent knowledge.</p>
-        ${(board.references ?? []).length ? `<details><summary>Accessible references</summary>${board.references.map(entry => `<p>${serviceActionButton(entry.action)}</p>`).join('')}</details>` : ''}
+        ${board.research ? `<section aria-label="Research in progress"><h3>${escapeHtml(board.research.label)}</h3>
+            <p>${formatActivityDuration(board.research.remaining)} remaining. Cancelling gives no credit.</p>
+            ${serviceActionButton(board.research.finish)} ${serviceActionButton(board.research.cancel)}</section>` : ''}
+        ${board.references?.length ? `<details><summary>Accessible references</summary>
+            ${board.references.map(entry => `<p>${serviceActionButton(entry.action)}</p>
+                ${entry.units.map(renderResearchUnit).join('')}`).join('')}</details>` : ''}
         <details><summary>Optional study (legacy)</summary>
         ${books.map(entry => `<p>${serviceActionButton(entry.action)} <small>${entry.kind} · ${entry.recipes.length} recipes</small></p>`).join('')}
         ${patterns.length ? `<details><summary>Individual patterns (${patterns.length})</summary>${patterns.map(entry => serviceActionButton(entry.action)).join('')}</details>` : ''}
@@ -747,6 +752,15 @@ function renderTradeServices(trade, uiState) {
             ${scope !== 'buy' ? `<h3>Sell</h3><div class="nearby-list">${sell}</div>` : ''}
         </section>
     `;
+}
+
+function renderResearchUnit(unit) {
+    const status = unit.completed ? 'Completed' : !unit.gain ? 'Learning limit reached'
+        : '+' + unit.gain / 100 + ' points in ' + formatActivityDuration(unit.durationSeconds) + ' of world time';
+    return `<article class="nearby-card" data-research-unit="${escapeAttr(unit.target.unitId)}">
+        <strong>${escapeHtml(unit.title)}</strong>
+        <p>${escapeHtml(unit.subject)} · ${unit.score / 100}/100 (${unit.tier}) · ${status}</p>
+        ${serviceActionButton(unit.start)}</article>`;
 }
 
 function serviceActionButton(action) {

@@ -16,8 +16,8 @@ effort -> mastery -> efficiency -> capability -> larger ambition
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    24
-Data:          101
+Game State:    25
+Data:          102
 Benchmark:     3
 ```
 

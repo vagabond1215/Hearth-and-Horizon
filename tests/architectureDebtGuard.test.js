@@ -62,6 +62,7 @@ test('direct timed-task creation stays limited to audited domain owners with rel
         'js/text/systems/combatLoadoutEngine.js',
         'js/text/systems/localityEngine.js',
         'js/text/systems/projectEngine.js',
+        'js/text/systems/researchEngine.js',
         'js/text/systems/resourceOpportunityEngine.js',
         'js/text/systems/transportEngine.js',
         'js/text/systems/workTaskEngine.js',

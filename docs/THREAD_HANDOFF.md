@@ -2,25 +2,9 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: PSE-03E.6B (2026-12-27)
+## Active restart checkpoint: PSE-03E.6C (2026-12-27)
 
-Manufacturing persistence and five learning units published; all five hosted workflows green at 99984ce. E.6C numerical policy ready for native end-to-end implementation; see work order below. No live grants or phase change.
-
-### E.6C numerical policy and native implementation handoff (2026-12-27)
-
-All five hosted workflows green at 99984ce6cdee28a11f316c1d78b5df1cf5d0958a: Check 52210741638, R1 52210741560, R2 52210741619, Spatial 52210741609, Mistmere 52210741557. Owner continued after 0–100 numerical proposal. Working pilot policy and executable native work order recorded in MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md. No runtime changes this pass. Next action is native end-to-end research activity, not another connector scaffold; native checkout/execution unavailable in current chat. First Playable remains unaccepted.
-
-### E.6C pilot learning units (2026-12-27)
-
-Main 71accb2968e6203fd245cabcee9d411ddf2347cd: Check 52209911719, R1 52209911748, Spatial 52209911722, Mistmere 52209911692 passed; R2 52209911686 running. Owner added magic/spells/elements and adventuring knowledge (monsters/dungeons/loot) to deferred general design. Added five explicit learning units anchored to actual fixed editions or pattern membership, subject relationship validator and focused tests. Read-only source projection requires caller-authorized sources; no live access or grants. Depth descriptive only, duration unassigned. Next verify successor CI, then native research lifecycle with durable unit completion and reviewed timing policy. Preserve First Playable focus; no further disconnected scaffolding.
-
-### Owner direction: general knowledge and First Playable focus (2026-12-27)
-
-Main bff2ac2f6349934b8cefffbf1f94b26e8c5721cf: Check 52209273613, R1 52209273632, Spatial 52209273622 passed; R2 52209273577 and Mistmere 52209273593 running. Persistence f6b1039 R2/Mistmere cancelled, not failed. Owner directs general knowledge beyond crafting, deferred implementation, current pipeline continues; basic character/login/town/NPC/quest/hunt/gather/craft/trade loop is priority. Added GENERAL_CHARACTER_KNOWLEDGE.md and linked design authority. Advanced E.6C timing/repetition proposal: explicit learning units, no duplicate credit across copies/anchors, competence-relative fictional time; no numeric balance or runtime change. Next review pilot learning unit coverage and timing/repetition policy, then native research lifecycle; do not expand general knowledge now or make it a First Playable gate.
-
-### E.6C research activity contract (2026-12-27)
-
-Published persistence main f6b10395fb79a85dd27cc1686bac361cc424a42e verified. Check 52208985775, R1 52208985703, Spatial 52208985709 passed; R2 52208985705 and Mistmere 52208985711 running. Inspected activityAdvanceEngine, recipeKnowledge, recipeReferenceAccessEngine and manufacturingProgression. Documented explicit subject coverage, one-subject activity proposal, source/worker/location binding, exact own-task access exception, cancellation and shared completion ownership. No runtime or schema changes; no live awards. Next: owner review timing/repetition principles and initial subject coverage, then native implementation of research task and resolver with save/replay tests. No phase promotion.
+Five-unit research lifecycle complete locally. [Checkpoint and evidence](#checkpoint) supersede historical assignments. Stop here. The next proposal is ordinary First Playable evidence, subject to owner selection. No promotion or publication.
 
 ### Prior history (earlier next steps superseded)
 
@@ -283,30 +267,32 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Clean main fast-forwarded from 50fe3ed3b52a611442826eaad25246e6b6f3abe9 to verified origin/main 5c94efc77fdb56d750d3a5fd98ee14bdb4a7fcbe. No open PRs. Local evidence targets the implementation in this checkpoint. Hosted runs cover the parent only.
+Clean main fast-forwarded from f6b10395fb79a85dd27cc1686bac361cc424a42e to verified origin/main 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs. Local checks target the E.6C implementation on this parent. Resolve local HEAD before continuing.
 
-Hosted evidence: 5c94efc77fdb56d750d3a5fd98ee14bdb4a7fcbe | Check 52205782681 | Job 161437835305 | success
+Hosted evidence: 5ca3b9853a42ecad4da085b5bc7adc852b57f983 | Check 52213512534 | Job 161462702852 | success
 
-R1 52205782673, Spatial 52205782720 and Mistmere 52205782706 passed. R2 52205782634 job 161437999193 in progress at inspection.
+Parent only. R1 52213512514, R2 52213512468, Spatial 52213512501 and Mistmere 52213512463 passed.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    24
-Data:          101
+Game State:    25
+Data:          102
 Benchmark:     3
 ```
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.6B | complete-local
+Assignment: PSE-03E | PSE-03E.6C | complete-local
 
-State 24 requires manufacturingProgression v1. No State 23 migration or inferred credit. Account envelope, authored data format and benchmark protocol unchanged. First Playable unaccepted.
+Game State 25 requires manufacturingProgression v2 and validates pending research. Data 102 owns gain, cap and minutes. Account format unchanged. No State 24 migration. First Playable unaccepted.
 
 ## Validation
 
-Node 24.14.1 focused 46/46. Local npm run check passed including audit, tests, census and both benchmark modes. QA-off R1 passed 15/15 with bundled Playwright and installed Chrome 159, including fresh creation and reopen. One unlocated console 404. Ignored artifacts/browser-baseline/mfg24-5c94/report.json identifies the precommit parent. Browser and server exited. No independent human, hosted successor or advanced journey evidence.
+Node 24.14.1 focused 137/137 across 24 suites. Audit passed after synchronizing the activityAdvance catalog revision. Development full check passed 1259 tests, census and benchmarks before the extra copy test and final refinements. Exact implementation check pending.
+
+QA-off Chrome 159 with bundled Playwright and isolated profiles. R1 15/15. Brasshaven wire trade 18/18, 131 ordinary actions, cancellation and active/completed reopen, Metallurgy 0 to 4 to 9 and Edge geometry 4. Mistmere fishing 20/20, 189 actions, Food safety and Ingredient preparation 4 each, followed by successful cooking and reopen. One generic console 404 per run, no failing application HTTP diagnostics. Browser reports in ignored artifacts/browser-baseline/e6c-{baseline,smithing,cooking}/report.json name the precommit parent. These are working-tree probes during development, not hosted or exact-commit E3 runs. Integer ratio rounding and terminal release ordering were refined during the journey runs. Browser and temporary server exits verified in each processes.jsonl. No E4 evidence.
 
 ### Historical validation
 
@@ -320,7 +306,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-Character initialization, raw and live validation, production worker binding, direct operation and technique counts, derived ancestor coverage and read-only comprehension evidence. Round-tripped active, pending and claimed work through account storage. Preserved proficiency, discovery and familiarity. See [scope and IDs](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#state-24-implementation).
+Added [subject research](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementation-game-state-25-data-102) to Craft references and the existing hands-on activity system. Duration uses start Intelligence and subject score. Finish, manual waits and scheduled simulation share resolution. Access loss or cancellation releases the task without credit. Completion commits capped score, event count and durable unit ID once. Preserved recipe access, familiarity, discovery, work proficiency and practice. Added --research to the wire and Mistmere probes.
 
 ### Prior continuity
 
@@ -352,7 +338,7 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-No live selected-subject completion authority yet. Existing theory and legacy reference study remain separate. No assessment scale, delegated or batch credit, or manual outcome policy approved.
+No hosted validation of this local checkpoint or independent human acceptance. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 
 New furniture, satchel and land access require owner decisions on tenure, physical placement, container contents and conversion. No migration performed. A further 71 process classifications require review. Transport cargo derives from carried load. First-stack sale and transfer restrictions remain.
 
@@ -360,7 +346,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-On explicit selection, define the E.6C research activity contract for selected subject IDs, completion-time source access, cancellation and save/retry ownership in activityAdvanceEngine and recipeKnowledge. Stop before live grants without approved timing and repetition rules.
+On owner selection, assess the continuous ordinary First Playable path from creation and login through exploration, NPC interaction, quest, hunt, gather, craft and sale. Compare QA-off journey coverage against ROADMAP and record the first reproducible gap. Stop before expanding systems or promoting maturity.
 
 ## Deferred ecology
 
@@ -372,4 +358,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Await explicit selection of E.6C research design.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. E.6C is complete locally. Await selection of the First Playable evidence pass.

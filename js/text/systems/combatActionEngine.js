@@ -1,3 +1,4 @@
+import { reconcileResearch } from './researchEngine.js';
 import { formatCurrencyAmount } from '../data/currencyCatalog.js';
 import {
     appendBattleLog,
@@ -46,6 +47,7 @@ export function startEncounter(state, enemyId, options = {}) {
         combatants: state.activeBattle.combatants,
     });
     initializeCombatTimeline(state, state.activeBattle);
+    reconcileResearch(state);
     state.activeBattle.source = options.source ?? 'manual';
     state.activeBattle.sourceEnemyId = enemy.id;
     appendBattleLog(state.activeBattle, `${enemy.identity.name} engages you${options.reason ? `: ${options.reason}` : '.'}`);

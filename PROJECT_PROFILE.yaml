@@ -356,7 +356,7 @@ progression:
   completed_track_status: complete-a0-through-a6-production-and-workshop-tool-authority
   previous_completed_track: 0.9.300-advanced-combat-training
   previous_completed_track_status: complete-b1-through-b5-packets-1-through-8-and-maturity-reassessment
-  latest_bounded_unit: PSE-03E.6B
+  latest_bounded_unit: PSE-03E.6C
   latest_bounded_unit_status: complete-local
   last_journey_unit: FJ-06
   last_journey_unit_status: engineering-closeout-complete
@@ -474,8 +474,8 @@ quality:
   current_product_version: 0.1.4-prealpha
   current_package_version: 0.1.4-prealpha
   current_account_save: 5
-  current_game_state: 24
-  current_data_version: 101
+  current_game_state: 25
+  current_data_version: 102
   current_benchmark_version: 3
   current_codename: Ironspine Warden Trust Circuit
   local_knowledge_foundation:

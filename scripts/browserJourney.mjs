@@ -223,6 +223,39 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (await row.count() === 1 && await row.getAttribute('aria-pressed') !== 'true') await click(row);
         return page.locator('.craft-view [data-recipe-details]').filter({ has: page.getByText(name, { exact: true }) });
     }
+    async function researchUnit(id, score, gain, { cancel = false, reopen = false, workshop } = {}) {
+        const unit = () => page.locator('[data-research-unit="' + id + '"]');
+        const open = async () => {
+            if (!await unit().isVisible()) await click(page.getByText('Accessible references', { exact: true }));
+        };
+        const check = async (expected, detail) => {
+            await open();
+            const text = await unit().innerText();
+            if (!text.includes(' ' + expected + '/100') || !text.includes(detail)) throw new Error(id + ' incorrect evidence: ' + text);
+        };
+        await check(score, '+' + gain + ' points in');
+        if (cancel) {
+            await click(unit().getByRole('button'));
+            await click(page.getByRole('button', { name: 'Cancel research', exact: true }));
+            await check(score, '+' + gain + ' points in');
+        }
+        await click(unit().getByRole('button'));
+        if (reopen) {
+            await saveAndReopen();
+            await workshop();
+        }
+        await click(page.getByRole('button', { name: 'Finish research', exact: true }));
+        const feedback = await page.locator('.activity-feed-lines').innerText();
+        if (!feedback.includes('+' + gain + ' ') || !feedback.includes((score + gain) + '/100')) throw new Error(id + ' missing completion feedback');
+        await check(score + gain, 'Completed');
+        if (reopen) {
+            await saveAndReopen();
+            await workshop();
+            await check(score + gain, 'Completed');
+        }
+        if (await unit().getByRole('button').count()) throw new Error('Completed unit offered again: ' + id);
+        (report.journey.research ??= []).push({ id, score: score + gain, cancel, reopen });
+    }
     async function study(name) {
         const examine = page.getByRole('button', { name: 'Examine · ' + name, exact: true, includeHidden: true });
         const references = page.locator('.craft-view details').filter({ has: page.getByText('Accessible references', { exact: true }) });
@@ -759,6 +792,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             await stage('cook broth', async () => {
                 await craftSection('workshop');
                 await study('Basic Provisioning');
+                if (process.argv.includes('--research')) {
+                    await researchUnit('food-safety-stew-basics', 0, 4);
+                    await researchUnit('ingredient-preparation-fowl', 0, 4);
+                }
                 const recipe = await recipeDetails(recipeName);
                 if (await recipe.count() !== 1 || !/1 Bluekelp \(1 carried\)/.test(await recipe.innerText()) ||
                     !/1 Starfen Silverfin \(1 carried\)/.test(await recipe.innerText())) throw new Error('Actual ingredient counts not visible at kitchen');
@@ -908,6 +945,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await click(context().getByRole('button',{name:/^Finish ·/}));
                 if((await (await card()).getAttribute('class')).split(/\s+/).includes('status-active')) throw new Error('Wire work still active');
                 await wireQuantity(2);
+                if (process.argv.includes('--research')) {
+                    await workshopView();
+                    await researchUnit('metallurgy-metal-forming-basics', 0, 4, { cancel: true, reopen: true, workshop: workshopView });
+                    await researchUnit('metallurgy-silver-refining', 4, 5);
+                    await researchUnit('edge-geometry-sword-basics', 0, 4);
+                }
             });
             await stage('wire market sale',async()=>{
                 const leave=context().getByRole('button',{name:'Leave',exact:true});

@@ -6,16 +6,18 @@
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    24
-Data:          101
+Game State:    25
+Data:          102
 Benchmark:     3
 ```
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.6B | complete-local
+Assignment: PSE-03E | PSE-03E.6C | complete-local
 
-E.6B persistence published at f6b1039; hosted validation partial. State 24 stores direct character evidence. E.6C research activity contract documented; timing/repetition and source coverage review precede native activity integration. No live grants or comparison policy approved. Owner prioritizes ordinary First Playable character/login/town/NPC/quest/hunt/gather/craft/trade loop. [General knowledge expansion](GENERAL_CHARACTER_KNOWLEDGE.md) deferred; E.6C five learning units green at 99984ce; numerical pilot policy and native work order recorded. Next implement end-to-end timed research with durable unit completion, score and ordinary UI, not broad domain implementation.
+E.6C complete locally on the 5ca3b985 base. [Five pilot units](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementation-game-state-25-data-102) use existing public collections, fictional time and character-owned subject evidence. State 25 and Data 102. No migration, execution bonus, recipe grant or promotion. See [handoff](THREAD_HANDOFF.md#validation) for local evidence.
+
+Next on owner selection, check the remaining ordinary First Playable journey from fresh account through sign-in, exploration, NPC commitment, hunting, gathering, crafting and commerce. Use the existing QA-off browser journeys and record the first reproducible gap. Independent human evaluation and owner acceptance remain required. [Broader knowledge](GENERAL_CHARACTER_KNOWLEDGE.md), crafting outcomes and profession qualification stay deferred.
 
 ### Earlier sequencing (superseded by the assignment above)
 

@@ -35,7 +35,7 @@ function storedCharacterState() {
 
 test('current Game State raw payload does not require derived enemy encounter projection', () => {
     const state = createInitialState();
-    assert.equal(VERSION.gameState, 24);
+    assert.equal(VERSION.gameState, 25);
     delete state.enemies;
     delete state.log;
     assert.deepEqual(validateCurrentGameStateStructure(state), []);

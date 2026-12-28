@@ -23,8 +23,8 @@ No system is marked `balanced` merely because tests are green.
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    24
-Data:          101
+Game State:    25
+Data:          102
 Benchmark:     3
 ```
 
@@ -50,13 +50,13 @@ player.jobs and player.progression retain discipline XP. skillProgressionEngine 
 
 **0.2 review.** A numeric gain may go unnoticed. Have a player explain an earned change after reopening and use it.
 
-#### Simulation and timed work — `activityAdvance` 0.7.0
+#### Simulation and timed work — `activityAdvance` 0.8.0
 
 **Integrated** · E2 · [activeTaskPersistenceMatrix](../tests/activeTaskPersistenceMatrix.test.js)
 
 worldTime.totalSeconds supplies the clock. simulation holds controls and tasks retain deadlines. timedTaskEngine supplies task identity.
 
-[domApp](../js/text/ui/domApp.js) → [activityAdvanceEngine](../js/text/systems/activityAdvanceEngine.js). Finish advances to a work, travel or hands-on boundary via simulationInterruptEngine. The domain reconciles the result.
+[domApp](../js/text/ui/domApp.js) → [activityAdvanceEngine](../js/text/systems/activityAdvanceEngine.js). Finish advances to a work, travel or hands-on boundary via simulationInterruptEngine. The domain reconciles the result. [Research](../js/text/systems/researchEngine.js) binds public collection access to one subject task. Only successful resolution awards the unit and score.
 
 **0.2 review.** Boundary coverage varies by activity. Pause mid-work, reopen and finish once without time drift or a retained task.
 

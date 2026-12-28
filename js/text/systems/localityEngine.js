@@ -1,3 +1,4 @@
+import { reconcileResearch } from './researchEngine.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/pointsOfInterest.js';
 import { selectLocalityCheckpointEvent } from './activityCheckpointCatalog.js';
@@ -583,12 +584,13 @@ export function leaveLocalityPoi(state) {
     if (!poi) return fail('locality.poi-not-entered', 'You are not currently inside or engaged with a local point of interest.');
     const poiId = poi.id;
     state.activePoiId = null;
+    const research = reconcileResearch(state);
     setCurrentLocalAnchor(state, { type: 'poi', id: poi.id, placeId: state.currentPlaceId });
     const event = emitSemanticEvent(state, 'locality.poi-left', {
         placeId: state.currentPlaceId,
         poiId,
     }, { source: 'localityEngine' });
-    return ok('locality.poi-left', `You step away from ${getPlayerFacingPoiName(state, poi)}.`, { poiId, eventId: event.id });
+    return ok('locality.poi-left', `You step away from ${getPlayerFacingPoiName(state, poi)}.` + (research ? ' ' + research.display.text : ''), { poiId, eventId: event.id });
 }
 
 export function moveWithinLocality(state, destinationId) {

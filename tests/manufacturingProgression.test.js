@@ -12,6 +12,7 @@ import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { reconcileProductionWork, claimProductionOutputs } from '../js/text/systems/productionEngine.js';
 import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 
+const basics = ['metallurgy-metal-forming-basics', 'book-basic-smithing', 'craft-copper-trail-clasp'];
 const copper = 'process-redstone-copper-ingot';
 const stew = 'cook-silverfin-sweetroot-stew';
 const heat = 'smithing-thermal-control';
@@ -19,13 +20,13 @@ const heat = 'smithing-thermal-control';
 test('missing evidence is unavailable, initialized evidence is sparse and previews never award credit', () => {
     const state = createInitialState();
     const record = state.player.progression.manufacturingProgression;
-    assert.deepEqual(record, { version: 1, subjects: {}, specialties: {}, techniques: {} });
+    assert.deepEqual(record, { version: 2, subjects: {}, specialties: {}, techniques: {} });
     assert.equal(readManufacturingEvidence(undefined, copper), null);
     assert.equal(readManufacturingEvidence(record, copper).studies.metallurgy, 0);
-    const studied = afterSubjectStudy(record, copper, ['metallurgy', 'metallurgy'], ['metallurgy']);
-    assert.deepEqual(studied.subjects, { metallurgy: { completedStudies: 1 } });
-    assert.equal(afterSubjectStudy(record, copper, ['metallurgy'], []), null);
-    assert.equal(afterSubjectStudy(record, stew, ['metallurgy'], ['metallurgy']), null);
+    const studied = afterSubjectStudy(record, ...basics);
+    assert.deepEqual(studied.subjects, { metallurgy: { completedStudies: 1, score: 400, completedUnitIds: [basics[0]] } });
+    assert.equal(afterSubjectStudy(studied, ...basics), null);
+    assert.equal(afterSubjectStudy(record, basics[0], basics[1], stew), null);
     assert.deepEqual(record.subjects, {});
     state.player.progression.manufacturingProgression = afterManufacturingOperation(studied, copper);
     const before = JSON.stringify(state);
@@ -53,7 +54,7 @@ test('direct practice rolls up once, without granting theory or cross-trade tech
 test('reject malformed shapes, unstable IDs, invalid counters and unsafe ancestry', () => {
     const base = createManufacturingProgression();
     const max = Number.MAX_SAFE_INTEGER;
-    for (const invalid of [null, undefined, [], {}, { ...base, version: 2 }, { ...base, totals: {} },
+    for (const invalid of [null, undefined, [], {}, { ...base, version: 1 }, { ...base, totals: {} },
         { ...base, subjects: [] }, { ...base, subjects: { constructor: { completedStudies: 1 } } },
         { ...base, techniques: { 'thermal-control': { completedApplications: 1 } } },
         { ...base, techniques: { [heat]: { completedApplications: 1, xp: 2 } } },
@@ -61,7 +62,7 @@ test('reject malformed shapes, unstable IDs, invalid counters and unsafe ancestr
         { ...base, specialties: { cooking: { copper: { completedOperations: 1 } } } },
         { ...base, specialties: { smithing: { smelting: { completedOperations: max }, copper: { completedOperations: 1 } } } },
         ...[-1, 1.2, '1', null, Infinity, NaN, max + 1].map(completedStudies =>
-            ({ ...base, subjects: { metallurgy: { completedStudies } } }))]) {
+            ({ ...base, subjects: { metallurgy: { completedStudies, score: 0, completedUnitIds: [] } } }))]) {
         assert.ok(validateManufacturingProgression(invalid).length);
         assert.equal(readManufacturingEvidence(invalid, copper), null);
     }
@@ -80,7 +81,7 @@ test('worker identity, pending production and study persist across real save/loa
     assert.ok(createAccountWithPassword('Evidence', 'pwd', { persistentLogin: true }).ok);
     let state = createArtisanState({ nationId: 'brasshaven', name: 'Artisan' });
     const progress = () => state.player.progression.manufacturingProgression;
-    state.player.progression.manufacturingProgression = afterSubjectStudy(progress(), copper, ['metallurgy'], ['metallurgy']);
+    state.player.progression.manufacturingProgression = afterSubjectStudy(progress(), ...basics);
     assert.ok(addItemToContainer(state.player.inventoryState, 'inventory', { ...getResourceItem('item-redstone-copper-ore'), quantity: 2 }).ok);
     const started = startAtWorkshop(state, copper, 'forge');
     assert.ok(started.ok);

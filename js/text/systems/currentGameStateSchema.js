@@ -1,3 +1,4 @@
+import { validateResearchActivity } from './researchEngine.js';
 import { getPointOfInterest } from '../data/pointsOfInterest.js';
 import { VERSION } from '../version.js';
 import { validateAbilityRuntimeState } from './abilityEngine.js';
@@ -56,7 +57,11 @@ export function validateCurrentGameStateStructure(state, options = {}) {
 
     if (isObject(state.worldTime)) issues.push(...validateWorldTimeState(state.worldTime));
     if (isObject(state.simulation)) issues.push(...validateSimulationControlState(state.simulation));
-    if (isObject(state.tasks)) issues.push(...validateTimedTaskState(state.tasks));
+    if (isObject(state.tasks)) {
+        const taskIssues = validateTimedTaskState(state.tasks);
+        issues.push(...taskIssues);
+        if (!taskIssues.length) issues.push(...validateResearchActivity(state));
+    }
     if (isObject(state.abilities)) issues.push(...validateAbilityRuntimeState(state.abilities));
     if (isObject(state.party)) issues.push(...validatePartyState(state.party));
     if (isObject(state.projects)) issues.push(...validateProjectState(state.projects));

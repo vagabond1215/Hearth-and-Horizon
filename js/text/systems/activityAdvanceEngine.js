@@ -1,3 +1,4 @@
+import { currentResearch, reconcileResearch } from './researchEngine.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { reconcileCampaignRecoveries } from './campaignRecoveryEngine.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
@@ -13,9 +14,13 @@ import { advanceTravel } from './travelEngine.js';
 import { listWorkRecords, WORK_STATUSES } from './workTaskEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
 
-export const ACTIVITY_ADVANCE_VERSION = 7;
+export const ACTIVITY_ADVANCE_VERSION = 8;
 
 export function advanceActiveActivityToCompletion(state) {
+    if (state && currentResearch(state)) {
+        const result = reconcileResearch(state);
+        if (result) return result;
+    }
     if (state?.activeBattle?.phase === 'active') {
         return failure('activity.combat-active', 'Finish or leave the current battle before advancing another activity.');
     }
@@ -35,7 +40,7 @@ export function getActiveActivityTarget(state) {
         .sort((a, b) => a.startedAtWorldSeconds - b.startedAtWorldSeconds || a.id.localeCompare(b.id))[0];
     if (work) return { kind: 'work', work, task: findTimedTask(state, work.taskId), label: work.label };
     const task = getBlockingHandsOnTask(state);
-    if (task && (task.kind === 'resource.recovery' || task.kind.startsWith('recovery.') || task.kind === 'project.labor')) {
+    if (task && (task.kind === 'research.subject' || task.kind === 'resource.recovery' || task.kind.startsWith('recovery.') || task.kind === 'project.labor')) {
         return { kind: 'hands-on', task, label: task.label };
     }
     return null;
@@ -43,6 +48,7 @@ export function getActiveActivityTarget(state) {
 
 // Manual clock advancement resolves due activity without spending extra fictional time.
 export function reconcileDuePlayerActivity(state) {
+    if (currentResearch(state)) return reconcileResearch(state);
     const target = getActiveActivityTarget(state);
     if (!target?.task || target.kind === 'travel') return null;
     if (target.task.status !== 'completed' && target.task.completesAtWorldSeconds > ensureWorldTimeState(state).totalSeconds) return null;
@@ -80,6 +86,16 @@ function advanceStandaloneHandsOnTask(state, task) {
     const advance = advanceTaskToBoundary(state, task);
     if (!advance.ok) return advance;
 
+    if (task.kind === 'research.subject') {
+        const result = reconcileResearch(state);
+        return actionSuccess({
+            action: 'activity.advance-to-completion', code: result?.code ?? 'activity.advanced',
+            outcome: result?.outcome ?? 'advanced',
+            data: { kind: task.kind, taskId: task.id, secondsAdvanced: advance.data.secondsAdvanced,
+                interrupt: advance.data.interrupt, ...result?.data },
+            display: result?.display ?? { text: task.label + ' interrupted. You can resume or cancel.' },
+        });
+    }
     if (task.kind === 'resource.recovery') {
         const completed = reconcileCharacterResourceRecoveries(state);
         const result = completed.find((entry) => entry.opportunityId === task.data?.opportunityId && entry.actionId === task.data?.actionId) ?? completed[0] ?? null;

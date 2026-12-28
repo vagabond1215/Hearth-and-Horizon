@@ -1,3 +1,4 @@
+import { currentResearch, listResearchOptions } from './researchEngine.js';
 import { recipeTrade } from '../data/recipeTrades.js';
 import { listRecipeAwareness } from './recipeAvailabilityEngine.js';
 import { getAccessibleRecipeReferences } from './recipeReferenceAccessEngine.js';
@@ -23,7 +24,7 @@ import {
 } from './workstationEngine.js';
 import { workDurationForProficiency } from './workProficiencyEngine.js';
 
-export const SETTLEMENT_SERVICE_BOARD_VERSION = 4;
+export const SETTLEMENT_SERVICE_BOARD_VERSION = 5;
 
 export function createSettlementServiceBoard(state) {
     const placeId = state?.currentPlaceId ?? null;
@@ -86,10 +87,26 @@ export function createSettlementServiceBoard(state) {
             });
         });
 
+    const research = currentResearch(state);
+    const options = local ? listResearchOptions(state) : [];
+    let session = null;
+    if (research) {
+        const finish = createAction('research:finish:' + research.id, 'Finish research', 'activity.advanceToCompletion', {}, 'work');
+        const cancel = createAction('research:cancel:' + research.id, 'Cancel research', 'research.cancel', { taskId: research.id }, 'work');
+        actions.push(finish, cancel);
+        session = { label: research.label, remaining: Math.max(0, research.completesAtWorldSeconds - state.worldTime.totalSeconds), finish, cancel };
+    }
     const references = (local ? getAccessibleRecipeReferences(state) : []).map(source => {
         const action = createAction('examine:' + source.id, 'Examine · ' + source.name, 'recipe.examine', { sourceId: source.id }, 'work');
         actions.push(action);
-        return { id: source.id, name: source.name, kind: source.kind, action };
+        const units = options.filter(option => option.target.sourceId === source.id).map(option => {
+            const { unitId, recipeId } = option.target;
+            const start = option.gain ? createAction('research:' + option.target.poiId + ':' + source.id + ':' + recipeId + ':' + unitId,
+                'Research ' + option.title, 'research.start', option.target, 'work') : null;
+            if (start) actions.push(start);
+            return { ...option, start };
+        });
+        return { id: source.id, name: source.name, kind: source.kind, action, units };
     });
     const lessons = (local ? availableLessons(state) : []).map(source => {
         const action = createAction('study:' + source.id, 'Study · ' + source.name, 'recipe.study', { sourceId: source.id }, 'work');
@@ -114,6 +131,7 @@ export function createSettlementServiceBoard(state) {
         currentStationTags: Object.freeze(Array.from(currentStationTags)),
         homeWorkshop,
         workshops: Object.freeze(workshops),
+        research: session,
         references: Object.freeze(references),
         lessons,
         production: Object.freeze(production),

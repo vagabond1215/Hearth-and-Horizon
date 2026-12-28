@@ -47,12 +47,13 @@ This is deterministic state/lifecycle evidence, not a claim about process memory
 
 The generic timed-task authority exposes `releaseTimedTask(state, taskId)` for terminal tasks only. Releasing a terminal task removes the task record but never rewinds `nextSequence`; stable domain records/events may retain the old `taskId` as correlation.
 
-The eight direct timed-task owners are:
+The nine direct timed-task owners are:
 
 - `abilityEngine.js`;
 - `campaignRecoveryEngine.js`;
 - `combatLoadoutEngine.js`;
 - `localityEngine.js`;
+- `researchEngine.js` releases the character task on cancellation, access loss or successful study. Only subject evidence and completed unit IDs retain the award.
 - `projectEngine.js`;
 - `resourceOpportunityEngine.js`;
 - `transportEngine.js`;

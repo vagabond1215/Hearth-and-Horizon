@@ -1,3 +1,4 @@
+import { reconcileResearch } from './researchEngine.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { advanceWorldTime } from './worldTimeEngine.js';
@@ -104,6 +105,7 @@ export function createSimulationAdvanceDriver(driverOptions = {}) {
                 }, advanceResult?.display?.text ?? 'Simulation advancement failed.');
             }
 
+            const research = reconcileResearch(state);
             const secondsAdvanced = Number.isInteger(advanceResult.data?.secondsAdvanced)
                 ? advanceResult.data.secondsAdvanced
                 : requestedSimulationSeconds;
@@ -114,9 +116,10 @@ export function createSimulationAdvanceDriver(driverOptions = {}) {
                 requestedSimulationSeconds,
                 secondsAdvanced,
                 remainderMs,
+                ...(research ? { research } : {}),
                 worldTime: advanceResult.data,
                 interrupted,
-            }, advanceResult.display?.text ?? `Advanced ${secondsAdvanced}s.`);
+            }, research?.display?.text ?? advanceResult.display?.text ?? `Advanced ${secondsAdvanced}s.`);
         },
         resetRemainder() { remainderMs = 0; },
         get remainderMs() { return remainderMs; },
