@@ -999,8 +999,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await saveAndReopen();await wireQuantity(1);
                 if(!(await page.locator('.primary-view').innerText()).toLowerCase().includes('gear & training · '+afterSale+' coin')) throw new Error('Wire sale wallet not retained');
                 await view('Craft');
-                const rememberedWire = await recipeDetails(name);
-                if (await rememberedWire.count() !== 1 || !/Knowledge: Discovered/.test(await rememberedWire.innerText()) || !/Reference required for a new start/.test(await rememberedWire.innerText()) || await rememberedWire.getByRole('button', { name: 'Start · Draw Copper Wire', exact: true }).count()) throw new Error('Discovered wire recipe must persist without independent execution after leaving studio');
+                await click(page.locator('.craft-view [data-target-section="recipes"]'));
+                const rememberedWire = page.locator('.codex-view [data-codex-recipe]').filter({ has: page.getByText(name, { exact: true }) });
+                if (await rememberedWire.count() !== 1 || !/Discovered/.test(await rememberedWire.innerText()) || !/Reference required for a new start/.test(await rememberedWire.innerText()) || await rememberedWire.getByRole('button').count()) throw new Error('Discovered wire recipe must persist in Codex without independent execution after leaving studio');
                 await view('Journal');
                 if((await contract().innerText()).match(/credited|remembered/i)) throw new Error('Wire route unexpectedly delivered the copper commission');
                 if(report.journey.developerInterventions.length) throw new Error('Unassisted wire journey used developer interventions');
