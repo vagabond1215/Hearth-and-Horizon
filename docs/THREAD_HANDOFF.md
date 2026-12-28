@@ -83,6 +83,11 @@ Added settlementBoundaryReview.mjs, regression and brasshaven-boundary-provenanc
 
 Retained docs/map-pilots/brasshaven-combined-review.svg from exact source 6f6da3abad7c74fec6b6a095a53a419d48e19d78. Metric frame 960m square; cell corners for polygons, half-cell offset for road/structure/access samples. Layers: excluded mask (not exact water), sectors, reserves, staging, refined neighborhood polygons, plots, structures, primary roads and candidate access. Counts {"commercial":6,"residential":2,"unallocated":6,"industrial":3,"artisan":5}, 45 plots, 20 structures. No invented terrain or exact shoreline. Connector assembled SVG; native render and owner visual review outstanding. Exact 6f6da3a all five passed Check 52381373707/R1 52381373872/R2 52381373720/Spatial 52381373759/Mistmere 52381373762. Next review layout and scale with owner before live integration; no approval inferred. 
 
+
+### Geographic milestone 03f.2: quantitative layout review
+
+See map-pilots/BRASSHAVEN_LAYOUT_REVIEW.md. Source 92108927c139b7565668a92e57fe1a47e07dbf7c: residential 1800 m² before trims, staging alternatives 30000 m², 20 small structure candidates, not population-complete. Core expansion and civic/residential balance are next; no detailed gradient work. Next 03f.3 screen connected residential/civic expansion candidates using correct inland broad-bench terrain and protected masks; compare compact and separate neighborhood options. No canonical districts, occupancy or legal movement. Source Check/R1/Spatial passed, R2/Mistmere pending. Visual and owner review still outstanding.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
