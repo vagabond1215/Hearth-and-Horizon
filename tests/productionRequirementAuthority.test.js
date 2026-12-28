@@ -17,6 +17,7 @@ test('A6 centralizes the recognized production workstation authority', () => {
         'woodshop',
         'tannery',
         'workshop',
+        'food-preparation',
     ]);
 });
 

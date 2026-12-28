@@ -155,7 +155,7 @@ test('portable preparation distinguishes a carried knife from generic cutting to
     assert.equal(result.bindings[0].sourceType, 'inventory');
 });
 
-import { hasFoodPreparationSurface } from '../js/text/systems/workstationEngine.js';
+import { hasFoodPreparationSurface, hasWorkstationTags } from '../js/text/systems/workstationEngine.js';
 
 test('food preparation pilot requires actual entry to the authored culinary venue', () => {
     const state = createNewGameState();
@@ -166,6 +166,8 @@ test('food preparation pilot requires actual entry to the authored culinary venu
     assert.equal(hasFoodPreparationSurface(state), false);
     assert.equal(enterLocalityPoi(state, poi.id).ok, true);
     assert.equal(hasFoodPreparationSurface(state), true);
+    assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, true);
     assert.equal(leaveLocalityPoi(state).ok, true);
     assert.equal(hasFoodPreparationSurface(state), false);
+    assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, false);
 });

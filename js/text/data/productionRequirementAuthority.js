@@ -8,6 +8,7 @@ export const WORKSTATION_TAGS = Object.freeze([
     'woodshop',
     'tannery',
     'workshop',
+    'food-preparation',
 ]);
 
 export const CONTEXTUAL_PRODUCTION_TOOL_TAGS = Object.freeze([]);

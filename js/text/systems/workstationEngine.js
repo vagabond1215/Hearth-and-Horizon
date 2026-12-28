@@ -60,6 +60,7 @@ export function collectAvailableWorkstationTags(state, explicitTags = []) {
         for (const stationTag of getWorkstationTagsForPoi(poi)) tags.add(stationTag);
     }
     for (const stationTag of collectHomeWorkstationTags(state)) tags.add(stationTag);
+    if (hasFoodPreparationSurface(state)) tags.add('food-preparation');
     return Array.from(tags);
 }
 
