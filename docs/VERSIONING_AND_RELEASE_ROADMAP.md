@@ -4,7 +4,7 @@
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    23
+Game State:    24
 Data:          101
 Benchmark:     3
 ```
@@ -14,7 +14,7 @@ Benchmark:     3
 ## Version model
 Use three-part SemVer-compatible product/package labels with optional maturity suffix, e.g. 0.1.0-prealpha, 0.1.4-prealpha, 0.2.0-prealpha, 0.5.0-alpha, 0.8.0-beta, 0.9.0-rc.1, 1.0.0. The minor number identifies an accepted product-maturity milestone within major 0; patch increments identify coherent changes within that phase, not engineering packets. Product and package mirror each other. No promotion based on isolated systems or numerical targets; see [ROADMAP.md](ROADMAP.md). Rebaseline is an explicit one-time discontinuity, not a claim of SemVer monotonicity across the historical scheme. Git history is not rewritten; old versions are immutable historical labels. Use commit SHA for chronological identity across the reset, never compare legacy product numbers to current maturity numbers.
 
-The [runtime manifest](../js/text/version.js) owns the independent contracts. Product and package remain 0.1.4-prealpha, Account Save 5, Game State 23, Data 101 and Benchmark 3. Game State 23 requires the enemy encounter coinValue snapshot and has no State 22 migration. Ironspine Warden Trust Circuit is the retained engineering codename. Advance each contract only for a relevant change. Keep individual system revisions independent of the product-linked manifest label. Strict current-schema compatibility continues until an explicit supported-save decision.
+The [runtime manifest](../js/text/version.js) owns the independent contracts. Product and package remain 0.1.4-prealpha, Account Save 5, Game State 24, Data 101 and Benchmark 3. State 24 requires character manufacturing evidence and retains the encounter coinValue snapshot. State 23 saves are incompatible. No historical credit is inferred. Ironspine Warden Trust Circuit is the retained engineering codename. Advance each contract only for a relevant change. Keep individual system revisions independent of the product-linked manifest label. Strict current-schema compatibility continues until an explicit supported-save decision.
 
 ### Data 101 scope
 

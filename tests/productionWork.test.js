@@ -169,6 +169,9 @@ test('completed production persists pending outputs when storage is full and cla
     advanceWorldTime(state, started.data.task.durationSeconds);
     const [pending] = reconcileProductionWork(state);
     assert.equal(pending.code, 'production.output-pending');
+    const practice = () => state.player.progression.manufacturingProgression;
+    assert.deepEqual(practice().specialties, { smithing: { copper: { completedOperations: 1 } } });
+    assert.deepEqual(practice().subjects, {});
     assert.equal(state.player.inventory.some((item) => item.id === 'item-redstone-copper-ingot'), false);
     assert.equal(getWorkProficiency(state.player, 'metalworking'), 0);
     const evidence = () => state.player.progression.recipeFamiliarity['process-redstone-copper-ingot'].successfulExecutions;
@@ -183,6 +186,8 @@ test('completed production persists pending outputs when storage is full and cla
     assert.equal(state.player.inventory.filter((item) => item.id === 'item-redstone-copper-ingot').length, 1);
     assert.equal(getWorkProficiency(state.player, 'metalworking'), 2);
     assert.equal(claimProductionOutputs(state, started.data.work.id).ok, false);
+    assert.equal(practice().specialties.smithing.copper.completedOperations, 1);
+    assert.equal(practice().techniques['smithing-thermal-control'].completedApplications, 1);
     assert.equal(evidence(), 1);
 });
 
@@ -262,6 +267,7 @@ test('cancelled manufacturing does not award successful recipe execution evidenc
     assert.ok(started.ok);
     assert.equal(state.player.progression.recipeFamiliarity?.[id], undefined);
     cancelWorkTask(state, started.data.work.id);
+    assert.deepEqual(state.player.progression.manufacturingProgression.specialties, {});
     advanceWorldTime(state, started.data.task.durationSeconds);
     assert.deepEqual(reconcileProductionWork(state), []);
     assert.equal(state.player.progression.recipeFamiliarity?.[id], undefined);

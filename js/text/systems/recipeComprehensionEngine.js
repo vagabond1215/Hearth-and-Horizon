@@ -1,3 +1,4 @@
+import { readManufacturingEvidence } from './manufacturingProgression.js';
 import { projectRecipeCompetence } from './recipeCompetenceEngine.js';
 import { evaluateRecipeComprehension } from './recipeComprehensionPolicy.js';
 import { projectInstructionSourceEvidence } from '../data/manufacturingInstructionSources.js';
@@ -16,6 +17,7 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
     const definition = getProductionDefinition(recipeId);
     const relationship = getManufacturingRecipeRelationship(recipeId);
     const player = state.player;
+    const practice = readManufacturingEvidence(player.progression?.manufacturingProgression, recipeId);
     const profile = getManufacturingInstructionProfile(recipeId);
     // Stat synchronization assigns statState on its argument, not on nested records.
     const intelligence = calculateAttributes({ ...player }).int;
@@ -30,7 +32,9 @@ export function getRecipeComprehensionEvidence(state, recipeId) {
             id: tradeProficiencyId, value: getWorkProficiency(player, tradeProficiencyId, { readOnly: true }),
         }),
         // Missing models are unknown, not zero competence.
-        theoreticalKnowledge: null, specializationExperience: null,
+        theoreticalKnowledge: practice?.studies ?? null,
+        specializationExperience: practice?.operations ?? null,
+        techniqueExperience: practice?.applications ?? null,
         recipeComplexity: profile?.complexity ?? null,
         techniqueDemands: profile?.techniqueDemands ?? null,
         instructionQuality: null, // No aggregate across different sources.

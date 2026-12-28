@@ -1,3 +1,4 @@
+import { validateManufacturingProgression } from './manufacturingProgression.js';
 import { getExpToNextLevel } from '../data/expTables.js';
 import { JOB_DEFINITIONS } from '../data/jobs.js';
 import { SKILL_KEYS } from '../data/systemConstants.js';
@@ -24,6 +25,7 @@ export function validatePersistedPlayerProgression(player) {
     validateJobProgression(progression, jobs.jobLevels, unlockedJobs, mainJobId, jobs.level, levelCap, issues);
     validateCharacterProgression(progression.character, progression.jobProgression, jobs.level, issues);
     validateSkillState(progression.skills, issues);
+    issues.push(...validateManufacturingProgression(progression.manufacturingProgression).map(issue => `progression.manufacturingProgression.${issue}`));
     issues.push(...validateCharacterAffinityState(progression.affinities).map((issue) => `progression.${issue}`));
     issues.push(...validateWeaponKataConfiguration(progression.weaponKata).map((issue) => `progression.${issue}`));
 

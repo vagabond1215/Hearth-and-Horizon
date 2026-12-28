@@ -2,9 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: PSE-03E (2026-12-26)
+## Active restart checkpoint: PSE-03E.6B (2026-12-27)
 
-This section supersedes older assignment, publication and restart instructions below; retain historical evidence.
+Manufacturing persistence COMPLETE locally. See [checkpoint](#checkpoint). No publishing, balance, permission or phase change. On explicit selection, define the E.6C research activity contract for selected subject IDs, completion-time source access, cancellation and save/retry ownership in activityAdvanceEngine and recipeKnowledge. Stop before live grants without approved timing and repetition rules.
+
+### Prior history (earlier next steps superseded)
 
 PSE-03 published at a5d44d645ce84edfdd94b64abc75750ac3b69752. Connector classification commits 89adbb2, 23ce7e7, e592f13 and 2a14a86 refined 28 recipe labels; expected 296/345 classified, not runtime-censused. All five application push workflows passed at 2a14a866aacf8183dea47c0cd9504b71c742407c. f351f41 added Base Metals and Alloys fixed tome and retained legacy individual pattern knowledge; be5d944fc939e255944d1ba4e6bcac55c9934c0d added regression coverage. At be5d944 Check 51903095868, R1 51903095938, Spatial Preview 51903095901 and Mistmere 51903095976 passed; R2 51903095943 failed. Pages not verified here.
 
@@ -265,34 +267,32 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Evidence provenance: local checkpoint IDs from M2 onward in the package records refer to the original private history. The publication series preserves the same production sources. Historical test results belong to their recorded revisions. The original M6 tip was `afbcad0329aee972b55d31fae9cbb7e6fd33183d`. Only disclosure text and evidence labels changed. The published revision was checked independently below.
+Clean main fast-forwarded from 50fe3ed3b52a611442826eaad25246e6b6f3abe9 to verified origin/main 5c94efc77fdb56d750d3a5fd98ee14bdb4a7fcbe. No open PRs. Local evidence targets the implementation in this checkpoint. Hosted runs cover the parent only.
 
-2026-12-25. Started on clean synchronized main 701b267182249827eea710f25a2c4faede99b103 with no open PRs. Includes PSE-02 f39d2601 and narrative changes cb87e185 and 701b2671. The single local PSE-03 commit includes the implementation and this handoff. Preserve private recovery materials and independent locality branch e10a3e1008c9ee03958bed91c8cc71ba82349554.
+Hosted evidence: 5c94efc77fdb56d750d3a5fd98ee14bdb4a7fcbe | Check 52205782681 | Job 161437835305 | success
 
-Hosted evidence: 4fc810da487edfedfcd1e5b6ae6a8284698bb012 | Check 52042775796 | Job 160915156847 | success
-
-Successor cfdecab1bfb141c4c0b756e4aae2d0819d800b67 Check 52046403077 job 160926934516 failed repository audit before tests because this evidence line lacked the job identity and included trailing prose. Restore exact audited format. R1 and Spatial passed; R2 and Mistmere in progress at inspection. Corrected successor validation pending.
-
-R1 51738226530, Spatial Preview 51738226580, Mistmere 51738226541 and Pages 51738224987 passed at baseline. R2 51738226650 failed on wire trade. No hosted evidence for PSE-03.
+R1 52205782673, Spatial 52205782720 and Mistmere 52205782706 passed. R2 52205782634 job 161437999193 in progress at inspection.
 
 ```text
 Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
-Game State:    23
+Game State:    24
 Data:          101
 Benchmark:     3
 ```
 
-2026-12-19. FJ-04 integrated SHA e775a6496ef02bbd8ce58f32f3402e9ba9eef3e7, child of 69134a2faeb37c2548e3fe4e1d2624c7147e3881; confirmed main at inspection, no open PRs. FJ-06 connector-verified exact five push workflows. No gameplay/runtime or schema contract changes.
-
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.4 | active
+Assignment: PSE-03E | PSE-03E.6B | complete-local
 
-PSE-03 Crafting, Knowledge, Property and World Continuity complete locally within compatibility limits. READY_PARTIAL. Owner review pending. First Playable unaccepted, mechanics-scale NOT READY, Skydive inactive.
+State 24 requires manufacturingProgression v1. No State 23 migration or inferred credit. Account envelope, authored data format and benchmark protocol unchanged. First Playable unaccepted.
 
 ## Validation
+
+Node 24.14.1 focused 46/46. Local npm run check passed including audit, tests, census and both benchmark modes. QA-off R1 passed 15/15 with bundled Playwright and installed Chrome 159, including fresh creation and reopen. One unlocated console 404. Ignored artifacts/browser-baseline/mfg24-5c94/report.json identifies the precommit parent. Browser and server exited. No independent human, hosted successor or advanced journey evidence.
+
+### Historical validation
 
 PSE-03 local working tree. Focused tests 202/202. Local `npm run check` passed, 1213/1213 with no skips, audit, census and bundled benchmarks. After the QA harness study-order edit, browser syntax, pipeline and study tests passed 10/10. QA-disabled scripted Chromium passed R1 15/15, ordinary Brasshaven 17/17, Brush Hare 18/18, Thornwall trade 27/27, Mistmere 20/20 and wire trade 18/18 including active draw save, reopen, completion and sale. Advanced challenge verified defeat with 0 HP (25 steps passed, two not run). Tanning and delivery were not run on that path. No developer grants. QA-only subjourneys, broader hosted workflows and independent human review were not run.
 
@@ -303,6 +303,10 @@ R2 logs 51734248446 and 51738226650 showed repeated Observe despite known descri
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+Character initialization, raw and live validation, production worker binding, direct operation and technique counts, derived ancestor coverage and read-only comprehension evidence. Round-tripped active, pending and claimed work through account storage. Preserved proficiency, discovery and familiarity. See [scope and IDs](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#state-24-implementation).
+
+### Prior continuity
 
 Craft owns study, trade filters, work and claims. Recipe keys and real tools and facilities gate starts. Return locality no longer grants furniture or plots. Retain previous installed assets, old project contributions, work in progress and established cultivation. See [implementation and asset boundaries](TRADE_AND_WORKSHOP_ARCHITECTURE.md), [system catalog](SYSTEM_CATALOG.md) and [quality gates](QUALITY_GATES.md).
 
@@ -332,13 +336,15 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
+No live selected-subject completion authority yet. Existing theory and legacy reference study remain separate. No assessment scale, delegated or batch credit, or manual outcome policy approved.
+
 New furniture, satchel and land access require owner decisions on tenure, physical placement, container contents and conversion. No migration performed. A further 71 process classifications require review. Transport cargo derives from carried load. First-stack sale and transfer restrictions remain.
 
 Deferred outside PSE-03 are independent homeland and spawn choices, inherited unlocks, starting bundles, creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
 
-Owner review and separate publication authorization for the exact local PSE-03 checkpoint. After publication, verify the exact main SHA and existing CI before recording hosted results. No automatic push, further slice work or phase change authorized.
+On explicit selection, define the E.6C research activity contract for selected subject IDs, completion-time source access, cancellation and save/retry ownership in activityAdvanceEngine and recipeKnowledge. Stop before live grants without approved timing and repetition rules.
 
 ## Deferred ecology
 
@@ -350,4 +356,4 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips, PRs and exact checks. Local modernization is complete. Await a named order and do not resume the archived prompt. Preserve recovery materials, FJ-06 results, provisional Broad Bench, knowledge boundaries and phase gates.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Await explicit selection of E.6C research design.

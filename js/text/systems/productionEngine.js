@@ -1,3 +1,4 @@
+import { afterManufacturingOperation } from './manufacturingProgression.js';
 import { recordSuccessfulRecipeExecution } from './recipeFamiliarityEngine.js';
 import { listRecipeAvailability } from './recipeAvailabilityEngine.js';
 import { getProductionDefinition, getProductionInputItem, getProductionOutputItem, listProductionDefinitions } from '../data/productionCatalog.js';
@@ -67,6 +68,7 @@ export function startProductionWork(state, processId, options = {}) {
         data: {
             processId: definition.id,
             processKind: definition.kind,
+            workerId: state.player.id,
             containerId,
             startPlaceId: state.currentPlaceId ?? null,
             requiredStationTags: [...definition.requiredStationTags],
@@ -184,10 +186,17 @@ function resolveProductionOutput(state, workId, options = {}) {
         return actionSuccess({ action: 'production.resolve', code: 'production.already-resolved', outcome: 'unchanged', data: { work: record }, display: { text: `${record.label} is already resolved.` } });
     }
 
+    if (record.channel !== 'work:character' || !record.data.workerId || record.data.workerId !== state.player.id) {
+        return failure('production.worker-mismatch', { workId }, 'The original worker is required.');
+    }
     const outputs = definition.outputs.map((output) => buildRuntimeOutput(state, record, definition, output));
     // Pending outputs are the existing durable resolution boundary; claims do not resolve again.
     if (!(record.data.pendingOutputs?.length)) {
+        const progression = state.player.progression;
+        const next = afterManufacturingOperation(progression.manufacturingProgression, definition.id);
+        if (!next) return failure('production.invalid-progress', { workId }, 'Cannot record manufacturing evidence.');
         recordSuccessfulRecipeExecution(state, definition.id);
+        progression.manufacturingProgression = next;
     }
     record.data.pendingOutputs = outputs.map((item) => ({ ...item }));
     return materializePendingOutputs(state, record, options);

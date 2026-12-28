@@ -20,7 +20,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.product, PRODUCT_VERSION);
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
-    assert.equal(VERSION.gameState, 23);
+    assert.equal(VERSION.gameState, 24);
     assert.equal(VERSION.data, 101);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
@@ -177,7 +177,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.match(describeVersion(), /Product: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Package: 0\.1\.4-prealpha/);
     assert.match(describeVersion(), /Account Save: 5/);
-    assert.match(describeVersion(), /Game State: 23/);
+    assert.match(describeVersion(), /Game State: 24/);
     assert.match(describeVersion(), /Data: 101/);
     assert.match(describeVersion(), /Benchmark: 3/);
     assert.match(describeVersion(), /Codename: Ironspine Warden Trust Circuit/);

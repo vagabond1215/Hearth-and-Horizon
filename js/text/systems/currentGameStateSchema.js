@@ -162,6 +162,9 @@ function validateCurrentTaskOwnerLinks(state) {
         issues.push(...validateOwnerTask(state, { path: `project ${project.id}`, taskId: project.taskId, kind: 'project.labor', channel: `project:${project.id}`, data: { projectId: project.id } }));
     }
     for (const work of state.work?.records ?? []) {
+        if (work?.data?.processId && (work.channel !== 'work:character' || !work.data.workerId || work.data.workerId !== state.player?.id)) {
+            issues.push(`work ${work.id} must identify the participating character.`);
+        }
         if (work?.status !== 'active') continue;
         issues.push(...validateOwnerTask(state, { path: `work ${work.id}`, taskId: work.taskId, kind: `work.${work.kind}`, channel: work.channel, data: { workId: work.id } }));
     }

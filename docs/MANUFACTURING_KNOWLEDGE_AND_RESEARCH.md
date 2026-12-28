@@ -90,3 +90,11 @@ Use subject evidence once per relevant subject; use direct specialty evidence an
 ### Implementation acceptance and version boundary
 
 Before changing state, inspect player initialization, save validation/serialization, activity completion and production resolution, including automatic/manual paths. Introduce one canonical validator and read/write authority, explicit initialization, and the required Game State version bump under the release protocol; inspect Account Save and Data implications rather than assume they change. No migration from aggregate historical values. Tests must cover round-trip, invalid IDs/values, missing vs initialized records, shared subject deduplication, specialty ancestry, technique context, exactly-once completion, actual worker ownership, and read-only preview nonmutation. Use native repository execution for schema and production integration; connector-only publication of this proposal does not implement persistence or authorize balance.
+
+### State 24 implementation
+
+[Manufacturing progression](../js/text/systems/manufacturingProgression.js) owns the v1 counters above. One successful character work resolution is one operation for mapped recipes. The work record binds the player ID within that character save. The first pending output commits practice alongside familiarity. Storage and claims retain their existing proficiency boundary. The preview shows inclusive counts per specialty. Never sum overlapping rows.
+
+Explicit applications cover Redstone copper smelting (smithing-thermal-control), bronze sword forging (smithing-precision-shaping), Silverfin stew (cooking-thermal-control) and dressing and cooking Fen Duck (cooking-ingredient-preparation and cooking-thermal-control). Generic instruction labels grant nothing. Unmapped applications remain unavailable.
+
+The study transition takes selected and authorized subjects for one recipe and returns a proposed record without writing it. No current activity supplies this authorization. Existing reference study cannot stand in for completed subject research. Future research must recheck access and commit once under its own completion guard.

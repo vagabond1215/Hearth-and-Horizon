@@ -1,3 +1,4 @@
+import { createManufacturingProgression } from '../systems/manufacturingProgression.js';
 import { ENTITY_TYPES, EQUIPMENT_SLOTS, createZeroBlock } from '../data/systemConstants.js';
 import { getRace } from '../data/races.js';
 import { getJob } from '../data/jobs.js';
@@ -157,6 +158,7 @@ export function createProgression(overrides = {}) {
         unlockedSurvivalGuides: [],
         limitBreaks: [],
         merits: {},
+        manufacturingProgression: createManufacturingProgression(),
         jobPoints: {},
         affinities: createCharacterAffinityState(),
         weaponKata: createDefaultWeaponKataConfiguration(),

@@ -1,3 +1,4 @@
+import { validateManufacturingProgression } from './manufacturingProgression.js';
 import { validateCommitmentCatalog } from '../data/commitments.js';
 import { validateHomeInfrastructureCatalog } from '../data/homeInfrastructure.js';
 import { listGuildServices } from '../data/guildServices.js';
@@ -288,6 +289,7 @@ function validateProgression(progression) {
     }
 
     issues.push(...validateCharacterAffinityState(progression.affinities));
+    issues.push(...validateManufacturingProgression(progression.manufacturingProgression).map(issue => `manufacturingProgression.${issue}`));
     issues.push(...validateWeaponKataConfiguration(progression.weaponKata).map((issue) => `weaponKata.${issue}`));
 
     for (const [skillId, value] of Object.entries(progression.skills)) {

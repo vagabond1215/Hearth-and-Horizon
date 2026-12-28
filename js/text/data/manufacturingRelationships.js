@@ -82,7 +82,7 @@ export const MANUFACTURING_RELATIONSHIPS = freeze({
 
 const own = (record, id) => Object.hasOwn(record, id) ? record[id] : undefined;
 
-function lineage(trade, specialtyId) {
+export function lineage(trade, specialtyId) {
     const ids = [];
     let id = specialtyId;
     while (id !== null) {

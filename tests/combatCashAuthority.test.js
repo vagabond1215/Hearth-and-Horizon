@@ -123,7 +123,7 @@ for (const [id, authored, snapshot] of [
         assert.equal(createAccountWithPassword('Cash Authority', 'pwd', { persistentLogin: true }).ok, true);
         let state = createInitialState();
         state.player.identity.name = 'Cashkeeper';
-        assert.equal(VERSION.gameState, 23);
+        assert.equal(VERSION.gameState, 24);
         const seed = state.enemies.find(enemy => enemy.id === id);
         assert.equal(seed.coinValue, authored);
         // Last case simulates an encounter accepted under a different authored
