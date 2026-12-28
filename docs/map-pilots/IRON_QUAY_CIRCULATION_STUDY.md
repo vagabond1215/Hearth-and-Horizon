@@ -43,3 +43,7 @@ Owner direction: terracing or terraforming may later level ground. Keep natural-
 ## M2.3c.4 comparison
 
 Independent connector calculation of unreserved road-adjacent office squares (unconditioned land elevations; river carving affects river samples only) finds west 3 options, minimum origin1598 cut/fill646.56m3 each, max cut2.58m fill2.55m; east 5 options, minimum origin1794 cut/fill584.44m3 each, max cut2.21m fill2.13m. These are provisional nominal estimates before native suitability reproduction. Added comparison adapter retaining natural and prepared options separately, ranking within envelope by relief or cut respectively, no global selection. Regression checks east estimate and north count. Exact d291ee4 workflows all cancelled; parent 0aca510 checks running/pending. Next native evidence and continuous access/turning. No runtime changes.
+
+## M2.3c.5 staged development and access diagnostics
+
+Owner approved natural-ground infrastructure first, engineered expansion later; not site approval. Added continuous segment projection and existing freight corridor sampling for lowest-relief northern and lowest-cut eastern office footprints. Straight connectors are diagnostics only; no reserve crossing permission, junction turning clearance, ramp grading, or legal access inferred. Existing primary route preserved. Freight profile reused (3m corridor, 15% maximum grade, 12m preferred radius). Exact 14b90ee Check/R1/Spatial/Mistmere passed, R2 running. Native successor not run locally. Next retained output and swept junction/reserve screening.
