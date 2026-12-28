@@ -1,0 +1,23 @@
+{
+  "kind": "development-local-connection-screen",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "groups": [
+    {
+      "root": 2622,
+      "path": [],
+      "lengthMeters": null,
+      "status": "unresolved",
+      "legalEdge": false
+    },
+    {
+      "root": 3502,
+      "path": [],
+      "lengthMeters": null,
+      "status": "unresolved",
+      "legalEdge": false
+    }
+  ]
+}
