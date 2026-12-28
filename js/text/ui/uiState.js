@@ -36,7 +36,7 @@ export function matchesJournalSection(entry, sectionId) {
 export const VIEW_SECTIONS = Object.freeze({
     character: Object.freeze([['all', 'All'], ['gear', 'Gear & Stats'], ['inventory', 'Inventory'], ['skills', 'Skills & Training'], ['company', 'Company']].map(Object.freeze)),
     craft: Object.freeze([['all', 'All'], ['workshop', 'Workshop'], ['trade', 'Trade']].map(Object.freeze)),
-    codex: Object.freeze([['all', 'All'], ['maps', 'Maps'], ['places', 'Places'], ['contacts', 'Contacts']].map(Object.freeze)),
+    codex: Object.freeze([['all', 'All'], ['maps', 'Maps'], ['places', 'Places'], ['contacts', 'Contacts'], ['recipes', 'Recipes']].map(Object.freeze)),
 });
 
 export function normalizeViewSection(view, section) {

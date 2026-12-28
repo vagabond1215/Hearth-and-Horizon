@@ -28,3 +28,15 @@ test('non-Area views show the current action result without a Recent feed', () =
     assert.match(area, /aria-label="Recent events"/);
     assert.doesNotMatch(area, /aria-label="Action feedback"/);
 });
+
+test('Codex recipes section preserves known recipes independently of workplace access', () => {
+    const state = createInitialState();
+    const ui = { activeView: 'codex', viewSections: { codex: 'recipes' } };
+    const model = createGameViewModel(state, ui);
+    const html = renderGameScreen(model, ui);
+    assert.match(html, /aria-label="Known recipes"/);
+    for (const entry of model.settlementServices.production.filter(entry => entry.learned || entry.remembered || entry.referenceAvailable)) {
+        assert.ok(html.includes('data-codex-recipe="' + entry.id + '"'));
+    }
+    assert.doesNotMatch(html, /data-craft-recipe=/);
+});

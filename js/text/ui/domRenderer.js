@@ -591,6 +591,13 @@ function renderCodexView(model, uiState = {}) {
             </article>
         `).join('')}</div>` : `<p class="empty-note">Nothing you currently know, carry, or can act on matches “${escapeHtml(search.query)}”.</p>`}<div class="view-links"><button type="button" data-intent="ui.search.clear">Clear search</button></div></section>`
         : '';
+    const recipes = (model.settlementServices?.production ?? []).filter(entry => entry.learned || entry.remembered || entry.referenceAvailable);
+    const recipeContent = recipes.length ? recipes.map(entry => `<article class="nearby-card" data-codex-recipe="${escapeAttr(entry.id)}">
+        <div><strong>${escapeHtml(entry.name)}</strong><small>${entry.learned ? 'Learned' : entry.referenceAvailable ? 'Reference available' : 'Discovered'}</small></div>
+        <p>${escapeHtml(entry.requiredStationTags.join(', ') || 'No station needed')}${entry.tools.length ? ' · ' + escapeHtml(entry.tools.map(tool => tool.tag).join(', ')) : ''}</p>
+        ${entry.facilityRequirement ? `<p>${escapeHtml(entry.facilityRequirement)}</p>` : ''}
+        ${!entry.learned && !entry.referenceAvailable ? '<p>Reference required for a new start.</p>' : ''}
+    </article>`).join('') : '<p class="empty-note">You have not discovered any recipes yet.</p>';
     const maps = information?.knowledge?.maps?.length
         ? information.knowledge.maps.map((entry) => `<article class="nearby-card"><div><strong>${escapeHtml(entry.name)}</strong><small>${escapeHtml(entry.region)}</small></div></article>`).join('')
         : '<p class="empty-note">You have no maps yet.</p>';
@@ -604,6 +611,7 @@ function renderCodexView(model, uiState = {}) {
         <section class="panel primary-view codex-view compact-view" aria-label="Codex">
             ${renderSectionToolbar('codex', section)}
             ${searchContent}
+            ${show('recipes') ? `<section class="opportunity-group" aria-label="Known recipes"><h2>Recipes</h2><div class="nearby-list">${recipeContent}</div></section>` : ''}
             ${show('maps') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Maps</h2><small>${escapeHtml(information?.knowledge?.maps?.length ?? 0)}</small></div><div class="nearby-list">${maps}</div></section>` : ''}
             ${show('places') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Visited places</h2><small>${escapeHtml(information?.knowledge?.places?.length ?? 0)}</small></div><div class="nearby-list">${places}</div></section>` : ''}
             ${show('contacts') ? `<section class="opportunity-group"><div class="panel-heading opportunity-group-heading"><h2>Known contacts &amp; places</h2><small>${escapeHtml(information?.knowledge?.discoveredPois?.length ?? 0)}</small></div><div class="nearby-list">${contacts}</div></section>` : ''}

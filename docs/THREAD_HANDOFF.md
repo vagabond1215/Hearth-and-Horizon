@@ -375,6 +375,8 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
+Part 4b: add read-only Codex Recipes section from existing awareness-backed service board, including learned, remembered and accessible reference recipes; no new knowledge grants or execution actions. Update docs/research/NEW_THREAD_PROMPT.md to current restart priorities. Craft filtering remains deferred until ordinary workshop navigation and browser callers are reconciled. Parent b9a8ae545ad53b230ec1e2d523c772c25be44bf7 Check 52249694982, R1 52249694932, Spatial 52249694992, Mistmere 52249694947 passed; R2 52249694981 pending at inspection. New hosted validation pending; no local execution.
+
 Presentation cleanup parts 1–2 validated at 0afcf4d1b4a8f5b16e198fe329e9cc806bc364a4: Check 52238320104, Spatial 52238320088, R1 52238320166, Mistmere 52238320107, R2 52238320124 all passed. Wallet shared, learning help simplified, locality Observe/Wander Area-only.
 
 Part 3 validated at 063840fd56a54221e36f685a73b31c44af41c46c: Check 52246635850, R1 52246635790, Spatial 52246635875, Mistmere 52246636051, R2 52246635742 all passed.
