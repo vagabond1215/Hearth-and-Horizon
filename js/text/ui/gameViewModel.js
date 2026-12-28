@@ -463,6 +463,7 @@ function createCharacterModel(player, combat, activity) {
             stat('str', 'STR', a.str), stat('dex', 'DEX', a.dex), stat('vit', 'VIT', a.vit),
             stat('agi', 'AGI', a.agi), stat('int', 'INT', a.int), stat('mnd', 'MND', a.mnd), stat('chr', 'CHR', a.chr),
         ]),
+        walletCoin: player.wallet.coin,
         activityLabel: activity?.label ?? 'None',
     });
 }

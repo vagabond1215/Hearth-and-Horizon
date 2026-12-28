@@ -641,17 +641,17 @@ function renderCraftView(model, uiState = {}) {
     const production = `
         ${board.workshops.filter(shop => shop.action).map(shop =>
             `<div class="view-links"><small>${escapeHtml(shop.stationTags.map(formatType).join(' · '))}</small>${serviceActionButton(shop.action)}</div>`).join('')}
-        <p class="muted">Select a recipe directly. Accessible references permit crafting without permanent knowledge.</p>
+        <details><summary>Crafting help</summary><p>Accessible references permit crafting without permanent knowledge.</p></details>
         ${board.research ? `<section aria-label="Research in progress"><h3>${escapeHtml(board.research.label)}</h3>
             <p>${formatActivityDuration(board.research.remaining)} remaining. Cancelling gives no credit.</p>
             ${serviceActionButton(board.research.finish)} ${serviceActionButton(board.research.cancel)}</section>` : ''}
         ${board.references?.length ? `<details><summary>Accessible references</summary>
             ${board.references.map(entry => `<p>${serviceActionButton(entry.action)}</p>
                 ${entry.units.map(renderResearchUnit).join('')}`).join('')}</details>` : ''}
-        <details><summary>Optional study (legacy)</summary>
+        ${books.length || patterns.length ? `<details><summary>Learn recipes</summary>
         ${books.map(entry => `<p>${serviceActionButton(entry.action)} <small>${entry.kind} · ${entry.recipes.length} recipes</small></p>`).join('')}
         ${patterns.length ? `<details><summary>Individual patterns (${patterns.length})</summary>${patterns.map(entry => serviceActionButton(entry.action)).join('')}</details>` : ''}
-        </details>
+        </details>` : ''}
         ${filters('trade', 'All trades', trades, trade)}
         ${trade && specialties.length > 1 ? filters('specialty', 'All specialties', specialties, specialty) : ''}
         <div class="action-filters" role="group" aria-label="Recipe status">${statusOptions.map(([id, label]) => `<button type="button" class="quiet-button" data-craft-status="${id}" aria-pressed="${statuses.includes(id)}">${label}</button>`).join('')}</div>
@@ -662,7 +662,7 @@ function renderCraftView(model, uiState = {}) {
         </div>`;
     return `
         <section class="panel primary-view craft-view compact-view" aria-label="Craft">
-            ${renderSectionToolbar('craft', section, `<small class="compact-meta">${escapeHtml(formatCurrencyAmount(board.walletCoin))} on hand · ${escapeHtml(formatCurrencyBreakdown(board.walletCoin))}</small>`)}
+            ${renderSectionToolbar('craft', section)}
             ${show('workshop') ? `<section class="opportunity-group" aria-labelledby="craft-work-heading">
                 <div class="panel-heading opportunity-group-heading"><h2 id="craft-work-heading">Workshop work</h2><small>${escapeHtml(board.production.length)} recipes</small></div>
                 ${production}
@@ -951,6 +951,7 @@ function renderCharacterStatus(character, uiState = {}) {
                     </div>
                 `).join('')}
             </div>
+            ${character.walletCoin === undefined ? '' : `<p class="muted" aria-label="Wallet">${escapeHtml(formatCurrencyAmount(character.walletCoin))} · ${escapeHtml(formatCurrencyBreakdown(character.walletCoin))}</p>`}
             ${statsInMain ? '' : `<div class="attribute-grid">${character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>`}
         </section>
     `;

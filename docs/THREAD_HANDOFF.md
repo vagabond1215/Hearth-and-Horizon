@@ -364,6 +364,8 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
+Presentation cleanup part 1: moved Craft wallet to shared character status, collapsed reference help and renamed functional legacy study to Learn recipes (hidden when empty). Added focused DOM regression. Connector publication only; hosted checks pending, no local execution. Area-only Observe/Wander and Recent removal remain pending because existing browser journeys use context controls while on Craft and feedback must remain accessible; adapt callers and verify in next native unit. No schema changes.
+
 Owner first-entry feedback above selects presentation cleanup before remaining native crafting closure and continuous journey. Keep each subsequent UI/runtime unit bounded.
 
 Review minimum viable crafting closure for the provisional Brasshaven/Redstone Reach circuit using existing recipes, facilities and ordinary controls. Identify any blocker before the continuous fresh-character journey. Retain independent human review and explicit owner acceptance.
