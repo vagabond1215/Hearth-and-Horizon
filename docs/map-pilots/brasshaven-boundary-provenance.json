@@ -1,0 +1,6342 @@
+{
+  "kind": "development-boundary-provenance",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "areas": [
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:2638",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2542,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2543,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2544,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2641,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2737,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2833,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2929,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 3024,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2927,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2831,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2831,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2831,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2926,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2829,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2733,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2637,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 1
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:3215",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3119,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3120,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3217,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3313,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3409,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3504,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 3503,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 3502,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 3405,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 3309,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 3214,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 3214,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3021:3307",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3211,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3308,
+          "sources": [
+            "infrastructure-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3404,
+          "sources": [
+            "infrastructure-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3499,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3402,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3306,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2241",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2145,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2146,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2243,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2339,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2339,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2340,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2437,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2437,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2534,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2629,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2628,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2627,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2530,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2530,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2433,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2433,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 2336,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 2240,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 1
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2247",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2151,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2152,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2153,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2154,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2251,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2347,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2347,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2444,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2444,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2541,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2636,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2635,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2634,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2633,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2536,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2536,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 2439,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 2439,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 2342,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 2246,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 3
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2245:2630",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2534,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2631,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2726,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2629,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 1
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2632:2637",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2541,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2638,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2734,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2830,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2925,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2828,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2828,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2731,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2636,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2636,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 2
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2821:2627",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2531,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2532,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2629,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2724,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2724,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2820,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2820,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2821,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2918,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2918,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 3015,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 3015,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 3015,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2920,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2921,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 3018,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 3018,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 3115,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 3211,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 3307,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 3402,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 3401,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 3400,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 3399,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 24,
+          "neighborCell": 3302,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 25,
+          "neighborCell": 3302,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 26,
+          "neighborCell": 3301,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 27,
+          "neighborCell": 3204,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 28,
+          "neighborCell": 3204,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 29,
+          "neighborCell": 3107,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 30,
+          "neighborCell": 3107,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 31,
+          "neighborCell": 3010,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 32,
+          "neighborCell": 3010,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 33,
+          "neighborCell": 2913,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 34,
+          "neighborCell": 2913,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 35,
+          "neighborCell": 2816,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 36,
+          "neighborCell": 2721,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 37,
+          "neighborCell": 2721,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 38,
+          "neighborCell": 2626,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 39,
+          "neighborCell": 2626,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 1
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-2821:2726",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2630,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2631,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2728,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2823,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2822,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2725,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 1
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:2641",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2545,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2642,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2738,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2833,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2736,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2640,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:2643",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2547,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2548,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2549,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2550,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2551,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2552,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2649,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2745,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2841,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2937,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 3032,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 3031,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 3030,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 3029,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 3028,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 3027,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 2930,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 2834,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 2738,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 2642,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-market-ring-3025:3123",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3027,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3028,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3029,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3030,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3031,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3032,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 3129,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 3225,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 3321,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 3417,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 3512,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 3511,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 3510,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 3509,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 3508,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 3507,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 3506,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 3505,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 3408,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 3312,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 3216,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 3121,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 3122,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 3122,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1756:1274",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1178,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1275,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1275,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1276,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1277,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1278,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1279,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1280,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1377,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 1473,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1569,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 1665,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 1760,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 1759,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 1758,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 1661,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1565,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1565,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1565,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1660,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 1659,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 1658,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 1561,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 1465,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 24,
+          "neighborCell": 1369,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 25,
+          "neighborCell": 1273,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1756:1949",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1853,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1854,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1855,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1856,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1953,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2049,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2145,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2240,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2239,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2238,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2237,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2236,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2235,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2234,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2137,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2041,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1946,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1947,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1948,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1948,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1263:879",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 783,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 784,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 881,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 881,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 978,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 978,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1075,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1075,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1172,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 1268,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1364,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 1460,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 1555,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 1458,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 1458,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 1361,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1361,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1264,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1264,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1167,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 1071,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 1071,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 1071,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 1166,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 24,
+          "neighborCell": 1166,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 25,
+          "neighborCell": 1262,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 26,
+          "neighborCell": 1262,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 27,
+          "neighborCell": 1359,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 28,
+          "neighborCell": 1359,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 29,
+          "neighborCell": 1456,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 30,
+          "neighborCell": 1456,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 31,
+          "neighborCell": 1553,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 32,
+          "neighborCell": 1553,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 33,
+          "neighborCell": 1554,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 34,
+          "neighborCell": 1651,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 35,
+          "neighborCell": 1651,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 36,
+          "neighborCell": 1748,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 37,
+          "neighborCell": 1844,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 38,
+          "neighborCell": 1940,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 39,
+          "neighborCell": 2035,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 40,
+          "neighborCell": 2034,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 41,
+          "neighborCell": 1937,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 42,
+          "neighborCell": 1937,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 43,
+          "neighborCell": 1840,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 44,
+          "neighborCell": 1840,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 45,
+          "neighborCell": 1743,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 46,
+          "neighborCell": 1743,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 47,
+          "neighborCell": 1646,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 48,
+          "neighborCell": 1646,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 49,
+          "neighborCell": 1549,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 50,
+          "neighborCell": 1549,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 51,
+          "neighborCell": 1452,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 52,
+          "neighborCell": 1452,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 53,
+          "neighborCell": 1355,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 54,
+          "neighborCell": 1355,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 55,
+          "neighborCell": 1258,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 56,
+          "neighborCell": 1163,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 57,
+          "neighborCell": 1163,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 58,
+          "neighborCell": 1068,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 59,
+          "neighborCell": 1068,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 60,
+          "neighborCell": 973,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 61,
+          "neighborCell": 973,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 62,
+          "neighborCell": 878,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 63,
+          "neighborCell": 878,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 6
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1556:1172",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1076,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1077,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1174,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1174,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1175,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1176,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1177,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1274,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1370,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 1466,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1562,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 1657,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 1656,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 1655,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 1558,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 1558,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1461,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1365,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1365,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1364,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 1267,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 1171,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1556:1748",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1652,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1653,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1654,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1655,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1752,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1752,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1753,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1850,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1946,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2042,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2137,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2136,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2135,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2134,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2133,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2036,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 2036,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1939,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1843,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1747,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1761:1377",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1281,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1282,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1379,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1379,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1380,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1381,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1382,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1383,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1480,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 1576,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1672,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 1768,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 1863,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 1862,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 1765,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 1765,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1764,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1763,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 1666,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 1666,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 1569,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 1569,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 1472,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 1376,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1761:1955",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1859,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1860,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1861,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1862,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1959,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2054,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2053,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2053,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2148,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2148,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 2243,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2242,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2241,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2144,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2048,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 1953,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 1954,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 1954,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:1480",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1384,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1481,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1481,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1578,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1578,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1675,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1675,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 1772,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 1772,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 1869,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1965,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 2060,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 2060,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 2155,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 14,
+          "neighborCell": 2155,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 15,
+          "neighborCell": 2250,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 16,
+          "neighborCell": 2249,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 17,
+          "neighborCell": 2248,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 18,
+          "neighborCell": 2151,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 19,
+          "neighborCell": 2056,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 20,
+          "neighborCell": 2056,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 21,
+          "neighborCell": 1960,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 22,
+          "neighborCell": 1865,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 23,
+          "neighborCell": 1865,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 24,
+          "neighborCell": 1769,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 25,
+          "neighborCell": 1769,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 26,
+          "neighborCell": 1672,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 27,
+          "neighborCell": 1672,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 28,
+          "neighborCell": 1575,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 29,
+          "neighborCell": 1479,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:2053",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1957,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2054,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2149,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2052,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    },
+    {
+      "id": "neighborhood:sector-brasshaven-delvers-ward-1864:2148",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2052,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2149,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2244,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2147,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ],
+      "directionEdits": 0
+    }
+  ],
+  "plots": [
+    {
+      "id": "parcel-3015",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2919,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3016,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3111,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3014,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3116",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3020,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3117,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3213,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3308,
+          "sources": [
+            "infrastructure-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3307,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3210,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 3115,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 3115,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2930",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2931,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3026,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2929,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2833,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2737,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2641,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 2546,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2643,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2739,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2835,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2926",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2830,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2927,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3022,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2925,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1666",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1570,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1667,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1762,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1665,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1660",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1564,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1661,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1756,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1659,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1888",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1792,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1889,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1984,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1887,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3330",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3234,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3331,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3426,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3329,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3118",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3022,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3023,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3024,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3121,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3216,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3215,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 3215,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 3310,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 3213,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 3117,
+          "sources": [
+            "infrastructure-reserve",
+            "reserved-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1852",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1756,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1757,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1758,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1855,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1950,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1949,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 6,
+          "neighborCell": 1949,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 7,
+          "neighborCell": 2044,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 8,
+          "neighborCell": 2043,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 9,
+          "neighborCell": 2042,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 10,
+          "neighborCell": 1945,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 11,
+          "neighborCell": 1850,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 12,
+          "neighborCell": 1851,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 13,
+          "neighborCell": 1851,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3232",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3136,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3233,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3328,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3231,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2927",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2928,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3023,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2926,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2830,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2735,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2832,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3115",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3019,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3116,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3211,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3114,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2244",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2148,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2245,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2340,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2339,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2242,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2147,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2340",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2244,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2341,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2436,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2435,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2338,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2243,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2825",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2729,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2826,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2921,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2824,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2635",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2539,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2540,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2637,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2732,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2731,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2634,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2725",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2726,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2821,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2724,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2628,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2533,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2630,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2820",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2821,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2916,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2819,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2723,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2628,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2725,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2929",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2930,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3025,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2928,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2832,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2737,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 2834,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3121",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3025,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3026,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3123,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3218,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 3217,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 3120,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1661",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1662,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1757,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1660,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1564,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1469,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1566,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1851",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1755,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1852,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1947,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1946,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1849,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1754,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1167",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1168,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1263,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1166,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1070,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 975,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1072,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1262",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1263,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1358,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1261,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1165,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1070,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1167,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1460",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1461,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1556,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1459,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1363,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1268,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1365,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1461",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1462,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1557,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1460,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1364,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1269,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1366,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1665",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1666,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1761,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1664,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1568,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1473,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1570,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1953",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1857,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1858,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1955,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2050,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 2049,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1952,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1768",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1769,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1864,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1767,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1671,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1576,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1673,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1865",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1866,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1961,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1864,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1768,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 4,
+          "neighborCell": 1673,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 5,
+          "neighborCell": 1770,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3234",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3138,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3235,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3330,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3233,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-3519",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 3423,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 3520,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3615,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 3518,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-166",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 70,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 167,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 262,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 165,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-261",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 165,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 262,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 357,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 260,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-835",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 739,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 836,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 931,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 834,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1028",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 932,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1029,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1124,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1027,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1312",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1216,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1313,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1408,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1311,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-1314",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1218,
+          "sources": [
+            "road-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 1315,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 1410,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 1313,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2080",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1984,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2081,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2176,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2079,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2082",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 1986,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2083,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2178,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2081,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2848",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2752,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2849,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2944,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2847,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2850",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2754,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2851,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 2946,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2849,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2937",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2841,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2938,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3033,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2936,
+          "sources": [
+            "unclassified-land"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    },
+    {
+      "id": "parcel-2938",
+      "edges": [
+        {
+          "ring": 0,
+          "edge": 0,
+          "neighborCell": 2842,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 1,
+          "neighborCell": 2939,
+          "sources": [
+            "staging-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 2,
+          "neighborCell": 3034,
+          "sources": [
+            "road-reserve",
+            "access-reserve"
+          ],
+          "precision": "sample-edge"
+        },
+        {
+          "ring": 0,
+          "edge": 3,
+          "neighborCell": 2937,
+          "sources": [
+            "property"
+          ],
+          "precision": "sample-edge"
+        }
+      ]
+    }
+  ],
+  "featureStatus": {
+    "road": "reserve-and-direction-only",
+    "riverbank": "unresolved",
+    "shoreline": "unresolved",
+    "cliff": "unresolved"
+  }
+}
