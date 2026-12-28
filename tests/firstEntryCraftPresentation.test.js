@@ -59,3 +59,13 @@ test('Codex uses icon sections and only populated recipe categories', () => {
         assert.ok(html.includes('<h2>' + category + '</h2>'));
     }
 });
+
+test('wallet displays one numeric balance with collapsed equivalent denominations', () => {
+    const state = createInitialState();
+    const ui = { activeView: 'craft' };
+    const model = createGameViewModel(state, ui);
+    const html = renderGameScreen({ ...model, character: { ...model.character, walletCoin: 57 } }, ui);
+    assert.match(html, /<details class="wallet-disclosure" aria-label="Wallet"><summary/);
+    assert.match(html, /data-wallet-total="57">57<\/span>/);
+    assert.match(html, /Equivalent denominations: 1 Silver, 1 Brass, 2 Cold Iron/);
+});

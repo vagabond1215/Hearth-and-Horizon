@@ -1497,3 +1497,9 @@ p {
 .codex-recipe-category + .codex-recipe-category { margin-top: 0.8rem; }
 .codex-recipe-category h2 { margin-bottom: 0.4rem; }
 .codex-recipe-card .codex-recipe-status { display: block; overflow-wrap: normal; }
+
+.wallet-disclosure { margin: 0.45rem 0; }
+.wallet-disclosure summary { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; list-style: none; width: fit-content; font-variant-numeric: tabular-nums; }
+.wallet-disclosure summary::-webkit-details-marker { display: none; }
+.wallet-disclosure summary svg { color: #c5a66a; flex: none; }
+.wallet-disclosure p { margin: 0.3rem 0 0; }

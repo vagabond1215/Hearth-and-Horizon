@@ -975,7 +975,7 @@ function renderCharacterStatus(character, uiState = {}) {
                     </div>
                 `).join('')}
             </div>
-            ${character.walletCoin === undefined ? '' : `<p class="muted" aria-label="Wallet">${escapeHtml(formatCurrencyAmount(character.walletCoin))} · ${escapeHtml(formatCurrencyBreakdown(character.walletCoin))}</p>`}
+            ${character.walletCoin === undefined ? '' : `<details class="wallet-disclosure" aria-label="Wallet"><summary title="Show carried Coin breakdown" aria-label="${escapeAttr(character.walletCoin.toLocaleString('en-US') + ' Coin; show denomination breakdown')}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 8v8M10 10l2-2"/></svg><span data-wallet-total="${escapeAttr(character.walletCoin)}">${escapeHtml(character.walletCoin.toLocaleString('en-US'))}</span></summary><p class="muted">Equivalent denominations: ${escapeHtml(formatCurrencyBreakdown(character.walletCoin))}</p></details>`}
             ${statsInMain ? '' : `<div class="attribute-grid">${character.attributes.map((item) => `<div><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.value)}</strong></div>`).join('')}</div>`}
         </section>
     `;

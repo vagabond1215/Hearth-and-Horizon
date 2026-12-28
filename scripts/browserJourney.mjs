@@ -676,7 +676,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 return Number(m[1]);
             }
             async function wallet() {
-                const m = (await page.locator('[aria-label="Wallet"]').innerText()).match(/(\d+) Coin/i);
+                const m = (await page.locator('[data-wallet-total]').getAttribute('data-wallet-total')).match(/^(\d+)$/);
                 if (!m) throw new Error('Visible trade wallet unavailable');
                 return Number(m[1]);
             }
@@ -914,7 +914,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if(await tab.count()===1 && await tab.getAttribute('aria-pressed')!=='true') await click(tab);
             }
             async function wallet() {
-                const match=(await page.locator('[aria-label="Wallet"]').innerText()).match(/(\d+) Coin/i);
+                const match=(await page.locator('[data-wallet-total]').getAttribute('data-wallet-total')).match(/^(\d+)$/);
                 if(!match) throw new Error('Visible settlement wallet unavailable');
                 return Number(match[1]);
             }
@@ -1247,8 +1247,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             });
             await stage('post-combat save and reopen', async () => {
                 await view('Craft');
-                const wallet = await page.locator('[aria-label="Wallet"]').innerText();
-                if (!/20 Coin/i.test(wallet)) throw new Error('Expected credited delivery without wildlife cash: 20 Coin');
+                const wallet = await page.locator('[data-wallet-total]').getAttribute('data-wallet-total');
+                if (wallet !== '20') throw new Error('Expected credited delivery without wildlife cash: 20 Coin');
                 const previousLocation = await place();
                 const previousTime = await page.locator('.time-status').innerText();
                 const previousHp = await hp();
@@ -1256,7 +1256,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== previousLocation || await page.locator('.time-status').innerText() !== previousTime) throw new Error('Location or time did not persist after combat');
                 if (JSON.stringify(await hp()) !== JSON.stringify(previousHp)) throw new Error('HP did not persist after combat and recovery');
                 await view('Craft');
-                if (!/20 Coin/i.test(await page.locator('[aria-label="Wallet"]').innerText())) throw new Error('Wallet did not persist after combat');
+                if (await page.locator('[data-wallet-total]').getAttribute('data-wallet-total') !== '20') throw new Error('Wallet did not persist after combat');
                 await view('Character');
                 const character = await page.locator('.primary-view').innerText();
                 if (!/Amber Resin/i.test(character) || !/Field Knife/i.test(character)) throw new Error('Post-combat materials or equipment missing after reopen');
@@ -1267,7 +1267,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             let tradeWallet = null;
             const tradeSection = () => page.locator('.primary-view section[aria-labelledby="craft-trade-heading"]');
             async function wallet() {
-                const match = (await page.locator('[aria-label="Wallet"]').innerText()).match(/(\d+) Coin/i);
+                const match = (await page.locator('[data-wallet-total]').getAttribute('data-wallet-total')).match(/^(\d+)$/);
                 if (!match) throw new Error('Visible settlement wallet unavailable');
                 return Number(match[1]);
             }
