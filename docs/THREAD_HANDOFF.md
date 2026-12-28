@@ -48,6 +48,11 @@ Added scripts/settlementReferenceIndex.mjs and tests/settlementReferenceIndex.te
 
 Added settlementPlotPilot.mjs, regression and retained brasshaven-plot-candidates.json. Coarse connected sample envelopes expand existing reservations by intended use within sector, excluding road/access/infrastructure reserves, excluded terrain and all Iron Quay staging envelopes. No occupancy or new buildings. Connector execution: 45 plots, 76 unique cells, 22 expanded, 17 space-limited. Target sizes provisional; cell envelope area not surveyed property area. Exact 794f535 Check 52363207765/R1 52363207801/Spatial 52363207894/Mistmere 52363207697 passed, R2 52363207839 running. Native successor pending. Next 03b review actual envelopes and generate differentiated structure candidates without assigning tenancy; preserve open spaces. No runtime adoption.
 
+
+### Geographic milestone 03b: structure candidates
+
+Added settlementStructurePilot.mjs, regression and brasshaven-structure-candidates.json. Connector execution produced 20 unbuilt, unoccupied footprint candidates and 25 plots without proposed structures. Preserve source entrance midpoint and stay inside original parcel cell; expanded envelope remains available, not surveyed yard area. Commercial/workshop/unassigned shell only; service and threshold sites remain unresolved/open. Provisional dimensions, no occupancy or runtime changes. Exact 126b28e Check 52364284801/R1 52364284815/Spatial 52364284922/Mistmere 52364285007 passed; R2 52364284824 running. Native successor pending. Next 03c consolidated plot/structure visual review and reference integration; no runtime adoption before owner approval.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.

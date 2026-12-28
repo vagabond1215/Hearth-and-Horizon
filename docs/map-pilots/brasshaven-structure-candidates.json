@@ -1,0 +1,721 @@
+{
+  "kind": "development-settlement-structures",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "frame": {
+    "width": 96,
+    "height": 96,
+    "cellMeters": 10
+  },
+  "structures": [
+    {
+      "id": "candidate-structure:parcel-3116",
+      "plotId": "parcel-3116",
+      "entranceId": "candidate-entrance:parcel-3116",
+      "use": "commercial",
+      "footprint": [
+        [
+          43.6,
+          32
+        ],
+        [
+          44.4,
+          32
+        ],
+        [
+          44.4,
+          32.38
+        ],
+        [
+          43.6,
+          32.38
+        ]
+      ],
+      "areaM2": 30.4,
+      "remainingEnvelopeM2": 269.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2930",
+      "plotId": "parcel-2930",
+      "entranceId": "candidate-entrance:parcel-2930",
+      "use": "workshop-commercial",
+      "footprint": [
+        [
+          49.6,
+          30
+        ],
+        [
+          50.4,
+          30
+        ],
+        [
+          50.4,
+          29.58
+        ],
+        [
+          49.6,
+          29.58
+        ]
+      ],
+      "areaM2": 33.6,
+      "remainingEnvelopeM2": 366.4,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-3330",
+      "plotId": "parcel-3330",
+      "entranceId": "candidate-entrance:parcel-3330",
+      "use": "commercial",
+      "footprint": [
+        [
+          66,
+          33.6
+        ],
+        [
+          66,
+          34.4
+        ],
+        [
+          66.38,
+          34.4
+        ],
+        [
+          66.38,
+          33.6
+        ]
+      ],
+      "areaM2": 30.4,
+      "remainingEnvelopeM2": 69.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2927",
+      "plotId": "parcel-2927",
+      "entranceId": "candidate-entrance:parcel-2927",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          46.7,
+          30
+        ],
+        [
+          47.3,
+          30
+        ],
+        [
+          47.3,
+          29.66
+        ],
+        [
+          46.7,
+          29.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2244",
+      "plotId": "parcel-2244",
+      "entranceId": "candidate-entrance:parcel-2244",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          36,
+          22.7
+        ],
+        [
+          36,
+          23.3
+        ],
+        [
+          35.66,
+          23.3
+        ],
+        [
+          35.66,
+          22.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2825",
+      "plotId": "parcel-2825",
+      "entranceId": "candidate-entrance:parcel-2825",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          40.7,
+          29
+        ],
+        [
+          41.3,
+          29
+        ],
+        [
+          41.3,
+          29.34
+        ],
+        [
+          40.7,
+          29.34
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2725",
+      "plotId": "parcel-2725",
+      "entranceId": "candidate-entrance:parcel-2725",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          36.7,
+          28
+        ],
+        [
+          37.3,
+          28
+        ],
+        [
+          37.3,
+          27.66
+        ],
+        [
+          36.7,
+          27.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2929",
+      "plotId": "parcel-2929",
+      "entranceId": "candidate-entrance:parcel-2929",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          48.7,
+          30
+        ],
+        [
+          49.3,
+          30
+        ],
+        [
+          49.3,
+          29.66
+        ],
+        [
+          48.7,
+          29.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1661",
+      "plotId": "parcel-1661",
+      "entranceId": "candidate-entrance:parcel-1661",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          28.7,
+          17
+        ],
+        [
+          29.3,
+          17
+        ],
+        [
+          29.3,
+          16.66
+        ],
+        [
+          28.7,
+          16.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1167",
+      "plotId": "parcel-1167",
+      "entranceId": "candidate-entrance:parcel-1167",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          14.7,
+          12
+        ],
+        [
+          15.3,
+          12
+        ],
+        [
+          15.3,
+          11.66
+        ],
+        [
+          14.7,
+          11.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1460",
+      "plotId": "parcel-1460",
+      "entranceId": "candidate-entrance:parcel-1460",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          19.7,
+          15
+        ],
+        [
+          20.3,
+          15
+        ],
+        [
+          20.3,
+          14.66
+        ],
+        [
+          19.7,
+          14.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1665",
+      "plotId": "parcel-1665",
+      "entranceId": "candidate-entrance:parcel-1665",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          32.7,
+          17
+        ],
+        [
+          33.3,
+          17
+        ],
+        [
+          33.3,
+          16.66
+        ],
+        [
+          32.7,
+          16.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1768",
+      "plotId": "parcel-1768",
+      "entranceId": "candidate-entrance:parcel-1768",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          39.7,
+          18
+        ],
+        [
+          40.3,
+          18
+        ],
+        [
+          40.3,
+          17.66
+        ],
+        [
+          39.7,
+          17.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 179.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-3234",
+      "plotId": "parcel-3234",
+      "entranceId": "candidate-entrance:parcel-3234",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          66,
+          32.7
+        ],
+        [
+          66,
+          33.3
+        ],
+        [
+          66.34,
+          33.3
+        ],
+        [
+          66.34,
+          32.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-166",
+      "plotId": "parcel-166",
+      "entranceId": "candidate-entrance:parcel-166",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          69.7,
+          1
+        ],
+        [
+          70.3,
+          1
+        ],
+        [
+          70.3,
+          0.66
+        ],
+        [
+          69.7,
+          0.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-835",
+      "plotId": "parcel-835",
+      "entranceId": "candidate-entrance:parcel-835",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          67,
+          7.7
+        ],
+        [
+          67,
+          8.3
+        ],
+        [
+          66.66,
+          8.3
+        ],
+        [
+          66.66,
+          7.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-1312",
+      "plotId": "parcel-1312",
+      "entranceId": "candidate-entrance:parcel-1312",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          64,
+          12.7
+        ],
+        [
+          64,
+          13.3
+        ],
+        [
+          63.66,
+          13.3
+        ],
+        [
+          63.66,
+          12.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2080",
+      "plotId": "parcel-2080",
+      "entranceId": "candidate-entrance:parcel-2080",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          64,
+          20.7
+        ],
+        [
+          64,
+          21.3
+        ],
+        [
+          63.66,
+          21.3
+        ],
+        [
+          63.66,
+          20.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2848",
+      "plotId": "parcel-2848",
+      "entranceId": "candidate-entrance:parcel-2848",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          64,
+          28.7
+        ],
+        [
+          64,
+          29.3
+        ],
+        [
+          63.66,
+          29.3
+        ],
+        [
+          63.66,
+          28.7
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    },
+    {
+      "id": "candidate-structure:parcel-2937",
+      "plotId": "parcel-2937",
+      "entranceId": "candidate-entrance:parcel-2937",
+      "use": "building-use-unassigned",
+      "footprint": [
+        [
+          56.7,
+          30
+        ],
+        [
+          57.3,
+          30
+        ],
+        [
+          57.3,
+          29.66
+        ],
+        [
+          56.7,
+          29.66
+        ]
+      ],
+      "areaM2": 20.4,
+      "remainingEnvelopeM2": 79.6,
+      "occupancy": "unassigned",
+      "construction": "unbuilt-candidate",
+      "legalEdge": false
+    }
+  ],
+  "openPlots": [
+    {
+      "plotId": "parcel-3015",
+      "use": "service-unresolved",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2926",
+      "use": "service-unresolved",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1666",
+      "use": "threshold-forecourt",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1660",
+      "use": "service-unresolved",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1888",
+      "use": "service-unresolved",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-3118",
+      "use": "market-open-space",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1852",
+      "use": "industrial-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-3232",
+      "use": "freight-staging-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-3115",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2340",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2635",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2820",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-3121",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1851",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1262",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1461",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1953",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1865",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-3519",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-261",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1028",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-1314",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2082",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2850",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    },
+    {
+      "plotId": "parcel-2938",
+      "use": "open-yard",
+      "status": "no-structure-proposed"
+    }
+  ]
+}
