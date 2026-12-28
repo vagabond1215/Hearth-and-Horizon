@@ -12,7 +12,7 @@ import { listShopCatalogs } from '../js/text/data/shopCatalogs.js';
 import { createNewGameState } from '../js/text/gameState.js';
 import { canUseCapability, grantCapability } from '../js/text/systems/capabilityEngine.js';
 import { harvestGatheringSource } from '../js/text/systems/ecologyEngine.js';
-import { collectEquippedItemTags } from '../js/text/systems/equipmentToolEngine.js';
+import { collectEquippedItemTags, resolveRequiredToolBindings } from '../js/text/systems/equipmentToolEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
 import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
@@ -139,4 +139,18 @@ test('shop purchases use canonical item kind and commerce provenance instead of 
     assert.equal(purchased.provenance[0].type, 'commerce');
     assert.equal(purchased.provenance[0].sourceId, 'poi-lantern-sump-exchange');
     assert.equal(purchased.provenance[0].action, 'purchase');
+});
+
+
+test('portable preparation distinguishes a carried knife from generic cutting tools', () => {
+    const state = createNewGameState();
+    state.player.equipment = {};
+    addCatalogEquipment(state, 'reed-sickle');
+    assert.equal(resolveRequiredToolBindings(state.player, ['cutting']).ok, true);
+    assert.equal(resolveRequiredToolBindings(state.player, ['knife']).ok, false);
+    addCatalogEquipment(state, 'field-knife');
+    const result = resolveRequiredToolBindings(state.player, ['knife']);
+    assert.equal(result.ok, true);
+    assert.equal(result.bindings[0].itemId, 'field-knife');
+    assert.equal(result.bindings[0].sourceType, 'inventory');
 });
