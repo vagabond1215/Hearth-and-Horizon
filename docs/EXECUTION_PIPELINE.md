@@ -15,6 +15,18 @@ Benchmark:     3
 
 Do not create scheduled tasks, automated monitoring, reminders or recurring GitHub status checks unless the owner explicitly requests them. Inspect hosted validation at normal development checkpoints, not through scheduled polling. Pending validation is evidence outstanding, not a confirmed failure or blanket development blocker. Continue productive bounded work while checks run: source inspection, implementation preparation, design documentation, dependency analysis and independent authorized changes that do not compromise pending evidence or conflict with runtime work. If a runtime change genuinely depends on a pending result, record the specific dependency and select the next independent authorized task. Diagnose confirmed failures according to their scope; preserve exact-SHA evidence and distinguish pending, failed, passed and not-run checks. Do not repeatedly end a development pass solely because CI is running. Existing acceptance gates, session budgets and coordinated-edit rules remain in force.
 
+
+### Owner-approved geographic consolidation sequence (2026-12-28)
+
+1. Consolidate Brasshaven (coarse staged Iron Quay layout, primary roads, district relationships).
+2. Establish unified stable geographic references for terrain, roads, sectors, plots, structures and entrances.
+3. Complete differentiated settlement plots, buildings, public spaces and vacant land.
+4. Integrate approved physical map with knowledge, position and existing movement.
+5. Generalize settlement generation across scales and economic roles.
+6. Integrate regional generation, resources, routes and persistent worlds.
+
+This is a parallel geographic sequence, not a First Playable prerequisite or authorization to bypass review gates. Detailed gradient/vehicle engineering deferred. Current bounded unit: retained consolidated source-coordinate candidate JSON/SVG; initial north and future office staging remain unselected and access unresolved. Next stable geographic reference and address mapping review. No runtime adoption until explicit approval.
+
 ## Current assignment
 
 Assignment: PSE-03E | PSE-03E.6C | complete-local

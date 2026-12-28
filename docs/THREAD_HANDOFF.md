@@ -19,6 +19,20 @@ Owner-approved development-only study. [Study](map-pilots/IRON_QUAY_CIRCULATION_
 
 Terrain gradients should support believable geography and meaningful gameplay, not detailed civil engineering. Retain elevation, coarse slope/suitability, flood and water barriers, broad route accessibility and site preparation. Existing detailed gradient, cut/fill, fillet and ramp diagnostics are optional development references, not runtime dependencies or acceptance gates. Stop further fine-grained ramp, swept-path and gradient studies unless a concrete gameplay blocker warrants them. Future leveling/terracing remains a possible mechanic; use coarse effort/material categories rather than exact soil volumes by default. Preserve canonical movement and knowledge authority, protected land, primary approaches and owner approval gates. Next bounded map unit: consolidate a coarse staged Iron Quay layout with natural northern staging and future office terrace, mark unresolved access honestly, and prepare stable address mapping review. Do not promote or integrate physical navigation without approval.
 
+
+### Owner-approved geographic consolidation sequence (2026-12-28)
+
+1. Consolidate Brasshaven (coarse staged Iron Quay layout, primary roads, district relationships).
+2. Establish unified stable geographic references for terrain, roads, sectors, plots, structures and entrances.
+3. Complete differentiated settlement plots, buildings, public spaces and vacant land.
+4. Integrate approved physical map with knowledge, position and existing movement.
+5. Generalize settlement generation across scales and economic roles.
+6. Integrate regional generation, resources, routes and persistent worlds.
+
+This is a parallel geographic sequence, not a First Playable prerequisite or authorization to bypass review gates. Detailed gradient/vehicle engineering deferred. Current bounded unit: retained consolidated source-coordinate candidate JSON/SVG; initial north and future office staging remain unselected and access unresolved. Next stable geographic reference and address mapping review. No runtime adoption until explicit approval.
+
+Exact 40827f1 Check 52359540894/R1 52359540779/Spatial 52359540705/Mistmere 52359540798 passed; R2 52359540778 running. Consolidated artifacts are connector-derived, not native generator output or visually approved.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
