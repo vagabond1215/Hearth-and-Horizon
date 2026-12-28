@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
+import { useKnownPoi, reachPoi } from './helpers/localKnowledgeTestSupport.js';
 
 import { getCanonicalItem } from '../js/text/data/canonicalItemRegistry.js';
 import {
@@ -15,7 +15,7 @@ import { harvestGatheringSource } from '../js/text/systems/ecologyEngine.js';
 import { collectEquippedItemTags, resolveRequiredToolBindings } from '../js/text/systems/equipmentToolEngine.js';
 import { equipItem } from '../js/text/systems/equipmentEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
-import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
+import { performLocalityPoiAction, enterLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { buyFromCurrentShop } from '../js/text/systems/shopEngine.js';
 
 const ORIGINAL_UNRESTRICTED_IDS = [
@@ -153,4 +153,19 @@ test('portable preparation distinguishes a carried knife from generic cutting to
     assert.equal(result.ok, true);
     assert.equal(result.bindings[0].itemId, 'field-knife');
     assert.equal(result.bindings[0].sourceType, 'inventory');
+});
+
+import { hasFoodPreparationSurface } from '../js/text/systems/workstationEngine.js';
+
+test('food preparation pilot requires actual entry to the authored culinary venue', () => {
+    const state = createNewGameState();
+    assert.equal(hasFoodPreparationSurface(state), false);
+    state.currentPlaceId = 'mistmere-canal-ward';
+    state.location = 'Mistmere Canal Ward';
+    const poi = reachPoi(state, 'poi-waters-chomo-jinjahl');
+    assert.equal(hasFoodPreparationSurface(state), false);
+    assert.equal(enterLocalityPoi(state, poi.id).ok, true);
+    assert.equal(hasFoodPreparationSurface(state), true);
+    assert.equal(leaveLocalityPoi(state).ok, true);
+    assert.equal(hasFoodPreparationSurface(state), false);
 });
