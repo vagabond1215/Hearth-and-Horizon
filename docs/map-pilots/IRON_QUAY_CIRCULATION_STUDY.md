@@ -23,3 +23,7 @@ A: shared staging near Transit Office, separate route identifiers and departure 
 
 ## Next executable native unit
 Implement deterministic development-only staging candidate adapter using existing terrain, spatial and frontage owners; reproduce component inventory; screen continuous polygons, grades, flood/reserves, access paths and freight turning envelopes with explicit provisional vehicle profile. Compare A/B/C with rejected reasons, no forced acceptance. Generate review SVG/JSON with source revisions and canonical:false/legalEdge:false. Tests: reserve union, row boundary, disconnected components, invalid frames, no canonical mutations, repeatability and primary alignment preservation. Use existing road-network and corridor helpers; do not use shortcut savings as sole destination access criterion. Run focused tests and npm check in native checkout. No native execution performed in this screening pass. Owner review required before selecting geometry or assigning stops.
+
+## M2.3b raster envelope checkpoint
+
+Added scripts/ironQuayStagingPilot.mjs and retained iron-quay-staging.json/svg. Equivalent connector-side calculation produced 14 components / 300 cells. Native module and regression not executed; exact reproduction test added. This is raster envelope geometry only, not continuous yard polygons, terrain or freight clearance. Next native verification and engineering screening. Parent 06e19c8 Check/R1/Spatial passed; R2/Mistmere pending.

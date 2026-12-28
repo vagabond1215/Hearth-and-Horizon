@@ -12,7 +12,7 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 ### Parallel map checkpoint: Iron Quay circulation (2026-12-28)
 
-Owner approved development-only circulation study. [Study and next native unit](map-pilots/IRON_QUAY_CIRCULATION_STUDY.md) records reserve-subtracted raster screening and three staging alternatives. Inspected 8ed94d7b026b160db322a434aeb01b39e597944a: Check 52326331408, Spatial 52326331339, R2 52326331226, Mistmere 52326331249 passed; R1 52326331263 cancelled, not failed. No open PRs. No runtime changes or native tests this pass; contracts unchanged. Next implement deterministic candidate screening adapter and review artifacts in native checkout, preserving canonical travel and all primary alignments. No final geometry or runtime approval. Crafting assignment below remains independent.
+Owner approved development-only circulation study. [Study and next native unit](map-pilots/IRON_QUAY_CIRCULATION_STUDY.md) records reserve-subtracted raster screening and three staging alternatives. Inspected 8ed94d7b026b160db322a434aeb01b39e597944a: Check 52326331408, Spatial 52326331339, R2 52326331226, Mistmere 52326331249 passed; R1 52326331263 cancelled, not failed. No open PRs. No runtime changes or native tests this pass; contracts unchanged. M2.3b raster envelope adapter and retained JSON/SVG published; equivalent connector-side calculation performed, native test not run. Next native verification and continuous freight/terrain screening, preserving canonical travel and primary alignments. No final geometry or runtime approval. Crafting assignment below remains independent.
 
 ### Current crafting checkpoint: Part 4e (2026-12-28)
 
