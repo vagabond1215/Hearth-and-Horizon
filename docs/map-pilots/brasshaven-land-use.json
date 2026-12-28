@@ -1,0 +1,580 @@
+{
+  "kind": "development-settlement-land-use",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "profiles": [
+    {
+      "districtId": "brasshaven-market-ring",
+      "primary": "commercial",
+      "secondary": [
+        "civic",
+        "residential",
+        "artisan",
+        "public-space"
+      ],
+      "status": "proposed"
+    },
+    {
+      "districtId": "brasshaven-delvers-ward",
+      "primary": "industrial",
+      "secondary": [
+        "residential",
+        "artisan",
+        "storage",
+        "public-space"
+      ],
+      "status": "proposed"
+    },
+    {
+      "districtId": "brasshaven-iron-quay",
+      "primary": "transportation",
+      "secondary": [
+        "commercial",
+        "storage",
+        "artisan",
+        "residential"
+      ],
+      "status": "proposed"
+    }
+  ],
+  "plots": [
+    {
+      "plotId": "parcel-3015",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        3015
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3116",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": "commercial",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        3116,
+        3212,
+        3211
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2930",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": "artisan",
+      "secondary": [
+        "commercial"
+      ],
+      "status": "source-supported-candidate",
+      "cells": [
+        2930,
+        2834,
+        2738,
+        2642
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2926",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2926
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1666",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "primary": "public-space",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        1666
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1660",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1660
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1888",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1888
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3330",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "primary": "commercial",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        3330
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3118",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": "public-space",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        3118,
+        3119,
+        3120,
+        3214
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1852",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": "industrial",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        1852,
+        1853,
+        1854,
+        1948,
+        1947,
+        1946
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3232",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "primary": "transportation",
+      "secondary": [],
+      "status": "source-supported-candidate",
+      "cells": [
+        3232
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2927",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2927,
+        2831
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3115",
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        3115
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2244",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2244,
+        2243
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2340",
+      "sectorId": "sector-brasshaven-market-ring-2245",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2340,
+        2339
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2825",
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2825
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2635",
+      "sectorId": "sector-brasshaven-market-ring-2632",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2635,
+        2636
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2725",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2725,
+        2629
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2820",
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2820,
+        2724
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2929",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2929,
+        2833
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3121",
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        3121,
+        3122
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1661",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1661,
+        1565
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1851",
+      "sectorId": "sector-brasshaven-delvers-ward-1756",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1851,
+        1850
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1167",
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1167,
+        1071
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1262",
+      "sectorId": "sector-brasshaven-delvers-ward-1263",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1262,
+        1166
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1460",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1460,
+        1364
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1461",
+      "sectorId": "sector-brasshaven-delvers-ward-1556",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1461,
+        1365
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1665",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1665,
+        1569
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1953",
+      "sectorId": "sector-brasshaven-delvers-ward-1761",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1953,
+        1954
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1768",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1768,
+        1672
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1865",
+      "sectorId": "sector-brasshaven-delvers-ward-1864",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1865,
+        1769
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3234",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        3234
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-3519",
+      "sectorId": "sector-brasshaven-iron-quay-3425",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        3519
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-166",
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        166
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-261",
+      "sectorId": "sector-brasshaven-iron-quay-262",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        261
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-835",
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        835
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1028",
+      "sectorId": "sector-brasshaven-iron-quay-836",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1028
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1312",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1312
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-1314",
+      "sectorId": "sector-brasshaven-iron-quay-1313",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        1314
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2080",
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2080
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2082",
+      "sectorId": "sector-brasshaven-iron-quay-2081",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2082
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2848",
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2848
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2850",
+      "sectorId": "sector-brasshaven-iron-quay-2849",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2850
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2937",
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2937
+      ],
+      "legalEdge": false
+    },
+    {
+      "plotId": "parcel-2938",
+      "sectorId": "sector-brasshaven-iron-quay-3033",
+      "primary": null,
+      "secondary": [],
+      "status": "unassigned",
+      "cells": [
+        2938
+      ],
+      "legalEdge": false
+    }
+  ],
+  "agriculture": {
+    "status": "unresolved",
+    "reason": "Dry land alone does not establish farm suitability or ownership"
+  },
+  "interiors": {
+    "status": "separate",
+    "reason": "Foundry Hall is not an outdoor district"
+  }
+}
