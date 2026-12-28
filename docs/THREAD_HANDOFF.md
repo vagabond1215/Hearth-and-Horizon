@@ -271,6 +271,8 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
+Hosted exact merged SHA 5235fab9acc7ae9e6c6784e05ecbca30346fde5d: Check 52221750032, R1 52221749927, R2 52221749893, Spatial 52221749942 and Mistmere 52221749921 all PASS. R2 job 161489091439 confirms scripted journey, locality, introductory natural hunt, unassisted trade and natural wire steps passed; assisted lanes are not E3, and advanced Barkboar is nonblocking (raw outcome not independently verified). No open PRs. Connector source review confirms production accepts learned OR accessible reference, with ordinary tool, facility, material and proficiency requirements; recipeKnowledge regression explicitly tests no compulsory study. Existing hosted wire scenario passes, including reference-backed production and sale. No confirmed minimum crafting blocker from this review. Do not add comprehension gates or outcome modifiers. Native closure review should verify remaining player-facing blocker clarity and then proceed to continuous fresh-character journey if no defect. Independent human evidence and native artifact inspection remain outstanding. No runtime or version changes.
+
 Implementation 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff and remote planning commit 91108926c2dfd779ac9cc863794c5c8205efdfec share base 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs at reconciliation. Remote planning Check 52221245733, R1 52221245627 and Spatial 52221245705 passed. R2 52221245746 and Mistmere 52221245631 were pending. Verify hosted results for the actual merged SHA separately.
 
 Hosted evidence: 5ca3b9853a42ecad4da085b5bc7adc852b57f983 | Check 52213512534 | Job 161462702852 | success
@@ -314,7 +316,7 @@ Added [subject research](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementat
 
 ### Prior continuity
 
-Craft owns study, trade filters, work and claims. Recipe keys and real tools and facilities gate starts. Return locality no longer grants furniture or plots. Retain previous installed assets, old project contributions, work in progress and established cultivation. See [implementation and asset boundaries](TRADE_AND_WORKSHOP_ARCHITECTURE.md), [system catalog](SYSTEM_CATALOG.md) and [quality gates](QUALITY_GATES.md).
+Craft owns study, trade filters, work and claims. Learned recipes or accessible references, real tools and facilities gate starts. Return locality no longer grants furniture or plots. Retain previous installed assets, old project contributions, work in progress and established cultivation. See [implementation and asset boundaries](TRADE_AND_WORKSHOP_ARCHITECTURE.md), [system catalog](SYSTEM_CATALOG.md) and [quality gates](QUALITY_GATES.md).
 
 ### Package B history
 
@@ -342,7 +344,7 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-No hosted validation of this local checkpoint or independent human acceptance. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
+Merged runtime hosted validation passed as recorded above; independent human acceptance remains outstanding. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 
 New furniture, satchel and land access require owner decisions on tenure, physical placement, container contents and conversion. No migration performed. A further 71 process classifications require review. Transport cargo derives from carried load. First-stack sale and transfer restrictions remain.
 
