@@ -55,3 +55,7 @@ Reuse roundRoad and inspectCorridor for both primary-segment approach directions
 ## M2.3c.7 review preview
 
 Retained iron-quay-access-review.svg/json from actual source cells and primary road coordinates, using natural origin167 (lowest relief from independent screen) and prepared origin1794 (lowest nominal cut). Blue lines are nearest-road diagnostics only, not accepted turns. Native export: node scripts/exportIronQuayJunctionReview.mjs writes full junction JSON; not executed here. Parent b5ac545 Check/R1/Spatial/Mistmere passed, R2 running. Next native output and alternative entrance/ramp investigation. No runtime change.
+
+## M2.3c.8 extended entrances
+
+Extend straight frontage connector into collinear interior pad samples, preserving primary road. Reuse 12m fillet diagnostic for each endpoint and both directions. Nominal ramp run = absolute elevation difference / grade fraction, preferred 8%, maximum 15%; only exact road sample coordinates evaluated, no interpolation claim. Ramp run is a lower bound before vertical transitions, retaining structures and drainage. Internal circulation and reserve conflicts remain unresolved. Exact aa048b1 Check/R1/Spatial/Mistmere passed, R2 running. Native successor not executed locally.
