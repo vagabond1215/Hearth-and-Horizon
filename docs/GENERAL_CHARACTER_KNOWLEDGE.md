@@ -15,3 +15,5 @@ Deferred expansion after the current manufacturing research work and basic playe
 ## Magic and adventuring knowledge (owner addition)
 
 Include arcane theory, spell knowledge, elemental interactions, bestiary, dungeon lore, treasure/artifact lore and expedition knowledge. Knowledge of a spell is separate from learned casting capability, preparation, resources and aptitude. Monster behavior, habitats, vulnerabilities and possible material rewards may become known through observation, instruction or research; preserve perception and discovery limits, never expose hidden exact stats, loot tables or undiscovered locations by default. Dungeon knowledge can reveal historically or observationally supported clues, not automatic map omniscience. Distinguish factual knowledge, rumor and uncertainty. Deferred; no new magic rules, content or permissions selected.
+
+General subject score working model: 0–100 per subject, fractional precision, descriptive tiers independent of occupational rank. See [manufacturing pilot policy](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#numerical-research-pilot-working-policy-2026-12-27). Broader implementation deferred.

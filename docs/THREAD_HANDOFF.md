@@ -4,7 +4,11 @@
 
 ## Active restart checkpoint: PSE-03E.6B (2026-12-27)
 
-Manufacturing persistence published at f6b1039; hosted validation partial. E.6C research activity contract documented below. Next review timing/repetition and source coverage before native activity integration; no live grants or phase change.
+Manufacturing persistence and five learning units published; all five hosted workflows green at 99984ce. E.6C numerical policy ready for native end-to-end implementation; see work order below. No live grants or phase change.
+
+### E.6C numerical policy and native implementation handoff (2026-12-27)
+
+All five hosted workflows green at 99984ce6cdee28a11f316c1d78b5df1cf5d0958a: Check 52210741638, R1 52210741560, R2 52210741619, Spatial 52210741609, Mistmere 52210741557. Owner continued after 0–100 numerical proposal. Working pilot policy and executable native work order recorded in MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md. No runtime changes this pass. Next action is native end-to-end research activity, not another connector scaffold; native checkout/execution unavailable in current chat. First Playable remains unaccepted.
 
 ### E.6C pilot learning units (2026-12-27)
 
