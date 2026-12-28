@@ -16,3 +16,13 @@ test('yard screening uses conditioned Broad Bench and preserves envelopes',()=>{
  assert.deepEqual(screenStaging(m),r);
  assert.throws(()=>screenStaging({...m,alignment:'southern-bend'}));
 });
+
+test('eight percent grade excludes steep office envelopes and retains northern options',()=>{
+ const m=JSON.parse(readFileSync(new URL('../docs/map-pilots/iron-quay-staging.json',import.meta.url),'utf8'));
+ const r=screenStaging(m),count=id=>r.results.find(e=>e.id===id).squares.filter(s=>s.frontageContact).length;
+ assert.equal(count('staging-1313-1309'),0);
+ assert.equal(count('staging-1313-1315'),0);
+ assert.equal(count('staging-262-68'),5);
+ assert.equal(count('staging-3033-3225'),1);
+ assert.equal(r.assumptions.maxGradePercent,8);
+});
