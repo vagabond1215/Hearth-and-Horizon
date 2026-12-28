@@ -54,7 +54,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
                 ${!sceneActive && model.activity?.canAdvance ? renderContextActions(nonAreaMenu, uiState) : ''}
                 ${renderPrimaryView(model, uiState.activeView ?? 'scene', uiState)}
                 ${!sceneActive && !model.activity?.canAdvance ? renderContextActions(nonAreaMenu, uiState) : ''}
-                ${sceneActive ? '' : renderActivityFeed(model.scene.recent)}
+                ${sceneActive ? '' : renderActionFeedback(model.scene.recent)}
             </section>
 
             <aside class="status-column" aria-label="Character status">
@@ -980,6 +980,15 @@ function renderHistory(history, expanded = false) {
         <button type="button" class="quiet-button" data-history-toggle aria-expanded="${expanded}" aria-controls="scene-history"><span aria-hidden="true">${expanded ? '▾' : '▸'}</span> Historical Log</button>
         <div id="scene-history" ${expanded ? '' : 'hidden'}>${expanded ? entries || '<p>No earlier events yet.</p>' : ''}</div>
     </section>`;
+}
+
+// The latest gameplay output range is one action result, not the historical log.
+// Preserve every line of that result (including errors and multi-part rewards).
+function renderActionFeedback(lines) {
+    if (!lines?.length) return '';
+    return `<div class="action-feedback" role="status" aria-label="Action feedback">
+        <div class="activity-feed-lines">${lines.map(line => `<p>${escapeHtml(line)}</p>`).join('')}</div>
+    </div>`;
 }
 
 function renderActivityFeed(lines, narrative = false) {

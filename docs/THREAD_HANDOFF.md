@@ -375,9 +375,9 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-Presentation cleanup part 2: parent 42d59c39adbbb0838f3f8d8873df43112930ab5b passed Check 52234005423, R1 52234005362, R2 52234005380, Mistmere 52234005323, Spatial 52234005377. Restrict locality.look and locality.explore rendering to Area; retain other context actions and feedback. Adapt browser journey discovery callers to switch to Area and return. Hosted validation pending; no local execution. Next reconcile exact checks, then replace persistent non-Area Recent with contextual feedback and history access. No schema changes.
+Presentation cleanup parts 1–2 validated at 0afcf4d1b4a8f5b16e198fe329e9cc806bc364a4: Check 52238320104, Spatial 52238320088, R1 52238320166, Mistmere 52238320107, R2 52238320124 all passed. Wallet shared, learning help simplified, locality Observe/Wander Area-only.
 
-Presentation cleanup part 1: moved Craft wallet to shared character status, collapsed reference help and renamed functional legacy study to Learn recipes (hidden when empty). Added focused DOM regression. Connector publication only; hosted checks pending, no local execution. Area-only Observe/Wander and Recent removal remain pending because existing browser journeys use context controls while on Craft and feedback must remain accessible; adapt callers and verify in next native unit. No schema changes.
+Part 3: replace non-Area Recent panel with latest action-result status, retaining all lines of the existing current gameplay output range and existing browser feedback selector. Area retains current narrative and historical log. This is not a new event classifier or Chronicle; latest output may persist across view switches. Added focused rendering regression. No state, timing, schema or history authority changes. Hosted validation pending, local execution not performed. Next reconcile exact checks, then inspect canonical context-compatible crafting and portable preparation requirements before changes.
 
 Owner first-entry feedback above selects presentation cleanup before remaining native crafting closure and continuous journey. Keep each subsequent UI/runtime unit bounded.
 
