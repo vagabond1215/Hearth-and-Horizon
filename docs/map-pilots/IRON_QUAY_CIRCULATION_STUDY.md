@@ -1,0 +1,25 @@
+# Iron Quay destination-driven circulation study
+
+Owner authorized 2026-12-28. Development-only, E0 screening. Source main 8ed94d7b026b160db322a434aeb01b39e597944a; Broad Bench retained spatial projection and frontage detail. No canonical or runtime adoption.
+
+## Destination and reserve inventory
+Existing north-south freight spine, Market gateway cell 3033, northern exit 262, Transit Office logical (3,2) cell 1889 and frontage reservation 1888, Exchange (2,2) cell 3425 and reservation 3330, waterfront roadhead 3713. Two caravan stop coordinates remain null. Preserve all five primary alignments and ten directional links.
+
+## Raster screening
+Subtract union of roadReserveCells, infrastructureReserveCells, accessReserveCells and parcel cells from each Iron Quay sector. Four-neighbor components within each sector, no wrap across rows. Adjacent road counts are component cells touching that sector's routeCells, not validated entrances. Each sample cell represents 100 square metres nominal area; no slope, clearance, flood or construction inference.
+
+| Sector root | Total | Unreserved | Component sizes (road-adjacent counts) |
+|---|---:|---:|---|
+| 262 | 82 | 70 | 70 (11) |
+| 836 | 34 | 22 | 19 (4), 3 (0) |
+| 1313 | 72 | 61 | 31 (7), 30 (6) |
+| 2081 | 72 | 62 | 31 (7), 31 (7) |
+| 2849 | 24 | 19 | 11 (2), 8 (2) |
+| 3425 | 45 | 32 | 20 (2), 10 (2), 2 (1) |
+| 3033 | 50 | 34 | 17 (2), 17 (2) |
+
+## Candidate alternatives
+A: shared staging near Transit Office, separate route identifiers and departure references. Compare component seeds 1315 and 1309. B: split staging, Transit Office vicinity and central corridor (seeds 2077/2083), distinct approach references. C: northern exit staging (seed 68) with separate pedestrian access to office; compare travel burden and conflicts. No selected site or assigned stop coordinate. Preserve exchange access and waterfront reserve. Do not invent a port.
+
+## Next executable native unit
+Implement deterministic development-only staging candidate adapter using existing terrain, spatial and frontage owners; reproduce component inventory; screen continuous polygons, grades, flood/reserves, access paths and freight turning envelopes with explicit provisional vehicle profile. Compare A/B/C with rejected reasons, no forced acceptance. Generate review SVG/JSON with source revisions and canonical:false/legalEdge:false. Tests: reserve union, row boundary, disconnected components, invalid frames, no canonical mutations, repeatability and primary alignment preservation. Use existing road-network and corridor helpers; do not use shortcut savings as sole destination access criterion. Run focused tests and npm check in native checkout. No native execution performed in this screening pass. Owner review required before selecting geometry or assigning stops.
