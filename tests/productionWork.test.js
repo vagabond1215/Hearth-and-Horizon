@@ -272,3 +272,33 @@ test('cancelled manufacturing does not award successful recipe execution evidenc
     assert.deepEqual(reconcileProductionWork(state), []);
     assert.equal(state.player.progression.recipeFamiliarity?.[id], undefined);
 });
+
+
+test('Silverfin preparation retains both outputs atomically when only one inventory slot is free', () => {
+    const state = createArtisanState({ nationId: 'mistmere' });
+    addEquipment(state, 'field-knife');
+    addItem(state, getCanonicalResourceItem('item-starfen-silverfin'));
+    const items = state.player.inventoryState.containers.inventory.items;
+    for (let index = items.length; index < 30; index += 1) {
+        items.push({ id: 'fish-filler-' + index, name: 'Filler ' + index, kind: 'misc', stackable: false, quantity: 1 });
+    }
+    const started = startAtWorkshop(state, 'process-starfen-clean-silverfin', 'kitchen');
+    assert.equal(started.ok, true);
+    assert.equal(state.player.inventory.length, 29);
+    advanceWorldTime(state, started.data.task.durationSeconds);
+    const [pending] = reconcileProductionWork(state);
+    assert.equal(pending.code, 'production.output-pending');
+    const quantity = id => state.player.inventory.filter(item => item.id === id).reduce((sum, item) => sum + item.quantity, 0);
+    const fish = 'item-starfen-cleaned-silverfin';
+    const trimmings = 'item-starfen-fish-trimmings';
+    assert.equal(quantity(fish), 0);
+    assert.equal(quantity(trimmings), 0);
+    assert.equal(claimProductionOutputs(state, started.data.work.id).code, 'production.output-pending');
+    state.player.inventoryState.containers.inventory.items.pop();
+    assert.equal(claimProductionOutputs(state, started.data.work.id).code, 'production.completed');
+    assert.equal(quantity(fish), 1);
+    assert.equal(quantity(trimmings), 1);
+    assert.equal(claimProductionOutputs(state, started.data.work.id).ok, false);
+    assert.equal(quantity(fish), 1);
+    assert.equal(quantity(trimmings), 1);
+});
