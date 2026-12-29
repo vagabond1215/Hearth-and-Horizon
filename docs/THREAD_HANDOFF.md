@@ -4,15 +4,15 @@
 
 ## Active restart checkpoint: Geography 04a (2026-12-29)
 
-Read-only map presentation complete locally. Earlier geography assignments are superseded. Preserve concurrent non-geographic work and First Playable gates.
+Read-only map presentation published on main. The complete-local assignment records engineering completion under the existing profile vocabulary. Earlier geography assignments are superseded. Preserve concurrent non-geographic work and First Playable gates.
 
 ### Owner operating policy (2026-12-28)
 
 Do not create scheduled tasks, automated monitoring, reminders or recurring GitHub status checks unless the owner explicitly requests them. Inspect hosted validation at normal development checkpoints, not through scheduled polling. Pending validation is evidence outstanding, not a confirmed failure or blanket development blocker. Continue productive bounded work while checks run: source inspection, implementation preparation, design documentation, dependency analysis and independent authorized changes that do not compromise pending evidence or conflict with runtime work. If a runtime change genuinely depends on a pending result, record the specific dependency and select the next independent authorized task. Diagnose confirmed failures according to their scope; preserve exact-SHA evidence and distinguish pending, failed, passed and not-run checks. Do not repeatedly end a development pass solely because CI is running. Existing acceptance gates, session budgets and coordinated-edit rules remain in force.
 
-### Geographic checkpoint 04a (2026-12-29) — complete locally
+### Geographic checkpoint 04a (2026-12-29) — published on main
 
-[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Independent visual review is outstanding. No 04b, 04c or phase promotion authorized.
+[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Stop at 04a. No 04b, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
@@ -481,11 +481,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Verified main and origin/main at 153066885a9dfabb00a6fcc83376460e9e33ca4e before edits. Clean fast-forward from 5235fab9. No open PRs. Hosted evidence covers the parent only.
+Refreshed origin/main at 153066885a9dfabb00a6fcc83376460e9e33ca4e. No incoming commits or open PRs. A normal fast-forward push preserved implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 and evidence 3d44da76542b730367220ab411fa594f08edd04a. Verified the latter directly on remote main. This closeout successor changes documentation only.
 
-Hosted evidence: 153066885a9dfabb00a6fcc83376460e9e33ca4e | Check 52477617578 | Job 162344110022 | success
+Hosted evidence: 3d44da76542b730367220ab411fa594f08edd04a | Check 52532222405 | Job 162528336392 | success
 
-R1 52477617458, R2 52477617537, Spatial 52477617721 and Mistmere 52477617551 passed.
+Spatial 52532222352 passed. R1 52532222559, R2 52532222397 and Mistmere 52532222341 were running at inspection. These runs target the published evidence commit only.
 
 ```text
 Product:       0.1.4-prealpha
@@ -510,7 +510,9 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 
-QA-disabled Chrome 159 with bundled Playwright. R1 passed 15/15 during development. Exact implementation locality journey passed 10/10 in 51 ordinary actions, zero developer interventions. Market Ring arrival and Delvers' Ward each showed one current marker. Returning and leaving the guild showed four markers, with an unidentified current POI. Foundry Hall used the schematic after save/reopen. Inspecting the map preserved district and time. Only console diagnostic was a missing favicon. Evidence in ignored artifacts/browser-baseline/map04a-39d5f100/report.json and local-map-*.png, with the check log in map04a-baseline/check-39d5f100.log. All three browser and server pairs exited. Independent visual review and hosted successor checks remain outstanding. The evidence follow-up changes documentation only.
+QA-disabled Chrome 159 with bundled Playwright. R1 passed 15/15 during development. Exact implementation locality journey passed 10/10 in 51 ordinary actions, zero developer interventions. Market Ring arrival and Delvers' Ward each showed one current marker. Returning and leaving the guild showed four markers, with an unidentified current POI. Foundry Hall used the schematic after save/reopen. Inspecting the map preserved district and time. Only console diagnostic was a missing favicon. Evidence in ignored artifacts/browser-baseline/map04a-39d5f100/report.json and local-map-*.png, with the check log in map04a-baseline/check-39d5f100.log. All three browser and server pairs exited. The published evidence commit changed only the handoff and pipeline.
+
+At 3d44da76542b730367220ab411fa594f08edd04a, node --test on minimapGridRendering, settlementAddressMapRendering, spatialKnowledgeProjection and repositoryContractAudit passed 41/41 with zero skipped. A separate AI review of the four implementation PNGs checked the visible legend, marker contrast and separation, current ring, unidentified title in the report and unringed Foundry fallback. Market Ring and Ward each have a centered ring. Guild marker centers measured approximately (168,228), (329,260), (361,260) and (522,260) pixels. Relative offsets match revision 1 cells 2919, 3020, 3021 and 3026 at about 32 pixels per grid step, with east right and south down. Cell 3026 has five logical addresses and one visible current ring. The projection tests verify co-location in either visit order. No confirmed 04a defect. This comparison reused the QA-off captures and does not count as independent human acceptance.
 
 ### Historical E.6C evidence
 
@@ -529,6 +531,10 @@ R2 logs 51734248446 and 51738226650 showed repeated Observe despite known descri
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+Published both original commits without rewriting history. Compared rendered markers with the approved reference and updated the handoff, pipeline and restart prompt. No runtime repair was needed.
+
+### Implementation summary
 
 Added brasshavenPhysicalMap, the optional locality view model and visible-only marker fitting. Extended three test files and the existing locality journey. The approved subset has 75 addresses on 39 outdoor cells. All 16 interior addresses fall back. No runtime dependency, generated asset edits, schema or version changes.
 
@@ -566,7 +572,7 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Independent visual acceptance and hosted checks for the new commit remain open. The full development geography stays outside player presentation.
+Independent human visual acceptance remains open. Check the documentation successor separately at the next authorized checkpoint. The full development geography stays outside player presentation.
 
 Merged runtime hosted validation passed as recorded above; independent human acceptance remains outstanding. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 
@@ -576,7 +582,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-Geography stops at 04a. On selection, independently review arrival, shared markers, guild knowledge and interior fallback against the approved mapping. Record discrepancies before any separate 04b or 04c decision.
+Geography stops at 04a. Independent human reviewer to inspect the four local-map captures or replay the QA-off locality journey, check readability, shared positions and interior fallback, and record discrepancies. Keep further milestones and maturity changes gated.
 
 ### Earlier and parallel work
 
@@ -623,7 +629,7 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Geography 04a is complete locally. Do not resume earlier map proposals or advance without a named order.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Geography 04a is published. Independent human review remains open. Do not resume earlier map proposals or advance without a named order.
 
 
 ### Geographic checkpoint 03g.2

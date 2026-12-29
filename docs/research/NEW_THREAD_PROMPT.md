@@ -2,11 +2,11 @@
 
 Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md, docs/DEVELOPMENT_DIRECTION.md, docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md, docs/ROADMAP.md and docs/VERSIONING_AND_RELEASE_ROADMAP.md in that order. Refresh actual head, recent changes, open PRs and exact hosted checks; the rolling handoff supersedes this prompt. Execute only the immediate authorized bounded unit, coordinate parallel edits, prefer native Codex for substantial runtime work. Ask only for necessary owner decisions or authorization.
 
-## Current restart context (2026-12-28)
+## Current restart context (2026-12-29)
 
-### Geographic checkpoint 04a (2026-12-29) — complete locally
+### Geographic checkpoint 04a (2026-12-29) — published on main
 
-[Read-only presentation](../map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Independent visual review is outstanding. No 04b, 04c or phase promotion authorized.
+[Read-only presentation](../map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Stop at 04a. No 04b, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
