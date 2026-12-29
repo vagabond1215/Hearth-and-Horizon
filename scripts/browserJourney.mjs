@@ -1,3 +1,4 @@
+import { runVillageJourney } from './browserVillageJourney.mjs';
 // Scripted player journey only: progression uses ordinary rendered controls or public gameplay commands, never domain APIs.
 // Re-read the Journal and live context after every ordinary interaction.
 // Discovery can succeed on search eight. Approach, talk and shop have their own budget.
@@ -85,17 +86,25 @@ export const MISTMERE_FISHING_STEPS = [
     'return to culinary guild', 'cook broth', 'fishing save and reopen',
 ];
 
+export const VILLAGE_JOURNEY_STEPS = [
+    ...MISTMERE_FISHING_STEPS.slice(0, 7),
+    'earn village travel funds', 'ferry to Merewatch', 'Merewatch commerce and shore access',
+    'packet to Tideglass and reopen', 'Tideglass commerce and coast access',
+    'return by packet and ferry', 'village save and reopen',
+];
+
 export const WIRE_TRADE_STEPS = [...JOURNEY_STEPS.slice(0,8), 'draw copper wire', 'wire market sale', 'wire trade save and reopen'];
 
-export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false, wireTrade = false, basicHunt = false, localityRepair = false, mistmereFishing = false }) {
-    const region = mistmereFishing ? 'Starfen' : thornwall ? 'Elderwood' : 'Redstone Reach';
-    const destination = mistmereFishing ? 'West Starfen' : thornwall ? 'West Elderwood' : 'South Redstone Reach';
-    const home = mistmereFishing ? 'Mistmere Canal Ward' : thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
-    const guide = mistmereFishing ? 'Reader Soli Venn' : thornwall ? 'Sera Talwin' : 'Varric';
-    const contractName = mistmereFishing ? 'Marrowleaf for the Ward' : thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
+export async function assessJourney({ page, report, checkpoint, shot, reopen, thornwall = false, qa = false, trade = false, wireTrade = false, basicHunt = false, localityRepair = false, mistmereFishing = false, villageJourney = false }) {
+    const mistmereOrigin = mistmereFishing || villageJourney;
+    const region = mistmereOrigin ? 'Starfen' : thornwall ? 'Elderwood' : 'Redstone Reach';
+    const destination = mistmereOrigin ? 'West Starfen' : thornwall ? 'West Elderwood' : 'South Redstone Reach';
+    const home = mistmereOrigin ? 'Mistmere Canal Ward' : thornwall ? 'Thornwall Southgate' : 'Brasshaven Market Ring';
+    const guide = mistmereOrigin ? 'Reader Soli Venn' : thornwall ? 'Sera Talwin' : 'Varric';
+    const contractName = mistmereOrigin ? 'Marrowleaf for the Ward' : thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const copperQa = qa && !thornwall;
-    const steps = mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: mistmereFishing ? 'Ordinary Mistmere fishing and cooking (scripted E3 probe)' : localityRepair ? 'R4 free locality navigation regression (scripted E3)' : basicHunt ? 'R2 introductory population hunt and raw material recovery (scripted E3)' : wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    const steps = villageJourney ? VILLAGE_JOURNEY_STEPS : mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
+    report.journey = { kind: villageJourney ? 'Ordinary Mistmere village travel and trade (scripted E3 probe)' : mistmereFishing ? 'Ordinary Mistmere fishing and cooking (scripted E3 probe)' : localityRepair ? 'R4 free locality navigation regression (scripted E3)' : basicHunt ? 'R2 introductory population hunt and raw material recovery (scripted E3)' : wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -635,7 +644,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const leave = context().getByRole('button', { name: 'Leave', exact: true });
             if (await leave.count() === 1) await click(leave);
         });
-        if (mistmereFishing) {
+        if (mistmereOrigin) {
             const reedport = 'Mistmere Reedport';
             const recipeName = 'Cook Bluekelp Silverfin Broth';
             const brothName = 'Bluekelp Silverfin Broth';
@@ -643,14 +652,18 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const tradeSection = () => page.locator('.craft-view section[aria-labelledby="craft-trade-heading"]');
             const field = name => cards().filter({ has: page.locator('strong').filter({ hasText: new RegExp('^' + name + '$') }) });
             const worldCard = pattern => page.locator('.world-view .nearby-card').filter({ hasText: pattern });
-            const proof = report.journey.mistmereFishing = { outcome: 'NOT RUN', waitHours: 0, gatheringJobs: 0, sales: [], route: [], developerInterventions: 0 };
+            const proof = report.journey[villageJourney ? 'villageJourney' : 'mistmereFishing'] = { outcome: 'NOT RUN', waitHours: 0, gatheringJobs: 0, sales: [], route: [], developerInterventions: 0 };
             async function leave() {
                 const exit = context().getByRole('button', { name: 'Leave', exact: true });
                 if (await exit.count() === 1) await click(exit);
             }
             async function playerCommand(command) {
                 // Public gameplay commands only; no direct state or simulated clock access.
-                if (!/^\/(?:wait \d+|travel Mistmere Reedport)$/.test(command)) throw new Error('Unexpected fishing journey command: ' + command);
+                const villageCommands = new Set(['/travel Great Mere Westshore', '/travel Merewatch Landing',
+                    '/travel Starfen Brackish Coast', '/travel Tideglass Landing', '/buy Lake Cress', '/sell Lake Cress',
+                    '/buy Flask of Water', '/sell Flask of Water']);
+                if (!/^\/(?:wait \d+|travel Mistmere Reedport)$/.test(command) &&
+                    !(villageJourney && villageCommands.has(command))) throw new Error('Unexpected ordinary journey command: ' + command);
                 const input = page.locator('#omnibox-input');
                 if (!await input.isVisible() || !await input.isEnabled()) throw new Error('Ordinary command input unavailable');
                 report.journey.actions.push({ phase, label: command, before: await place() });
@@ -799,7 +812,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await characterWallet() !== 24 || await quantity('Marrowleaf') !== 0) throw new Error('Commission reward or consumed ingredients inconsistent');
                 proof.commissionCoin = 24;
             });
-            await stage('earn and purchase fishing rod', async () => {
+            await stage(villageJourney ? 'earn village travel funds' : 'earn and purchase fishing rod', async () => {
                 await reachVenue(/Regional vendor for Starfen goods|Pelu Senn/i);
                 for (let i = 0; i < 24; i++) {
                     const browse = context().getByRole('button', { name: /^Browse wares with / });
@@ -812,7 +825,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const rodCard = tradeSection().locator('.nearby-card').filter({ has: page.locator('strong').filter({ hasText: /^Marsh Fishing Rod$/ }) });
                 if (await rodCard.count() !== 1 || !/105 Coin/.test(await rodCard.innerText()) ||
                     await rodCard.getByRole('button', { name: 'Buy · Marsh Fishing Rod', exact: true }).count()) throw new Error('Rod should cost 105 Coin and initially be unaffordable');
-                for (let i = 0; i < 21; i++) {
+                for (let i = 0; i < (villageJourney ? 22 : 21); i++) {
                     const sale = tradeSection().getByRole('button', { name: 'Sell 1 · Bluekelp', exact: true });
                     if (!await sale.count()) throw new Error('No visible Bluekelp sale at unit ' + i);
                     const price = (await sale.first().locator('xpath=ancestor::article[1]').innerText()).match(/(\d+) Coin each/i);
@@ -822,6 +835,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await wallet() !== before + 4) throw new Error('Sale did not credit displayed price');
                     proof.sales.push({ before, after: before + 4, unitPrice: 4 });
                 }
+                if (villageJourney) {
+                    if (await wallet() !== 112) throw new Error('Expected 112 earned Coin for travel and trade');
+                    proof.earnedCoin = 112;
+                    await leave();
+                    return;
+                }
                 if (await wallet() !== 108) throw new Error('Expected 108 earned Coin');
                 await click(rodCard.getByRole('button', { name: 'Buy · Marsh Fishing Rod', exact: true }));
                 if (await wallet() !== 3) throw new Error('Rod purchase did not debit 105 Coin');
@@ -830,6 +849,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 // Keep the sickle equipped for the existing ordinary outward livelihood lead.
                 await leave();
             });
+            if (villageJourney) {
+                await runVillageJourney({ getPage: () => page, report, proof, stage, view, click, context, place, activity,
+                    observe, cross, reachVenue, characterWallet, quantity, playerCommand, waitHour, saveAndReopen, assertScene });
+                return;
+            }
             await stage('return to fishing grounds', async () => {
                 await outbound();
                 await view('Journal');
