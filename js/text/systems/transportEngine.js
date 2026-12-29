@@ -11,6 +11,8 @@ import { syncActivePartyLocation } from './partyEngine.js';
 import { cancelTimedTask, findTimedTask, reconcileTimedTasks, releaseTimedTask, startTimedTask, TIMED_TASK_STATUSES } from './timedTaskEngine.js';
 import { advanceWorldTime, ensureWorldTimeState } from './worldTimeEngine.js';
 
+import { evaluateVillagePassengerAccess, usesVillagePassengerAccess } from './villagePassengerAccessEngine.js';
+
 export const TRAVEL_STATE_VERSION = 2;
 export const TRAVEL_KINDS = Object.freeze({ ROUTE: 'route', SCHEDULED: 'scheduled' });
 export const TRAVEL_STATUSES = Object.freeze({ WAITING: 'waiting', IN_TRANSIT: 'inTransit' });
@@ -45,6 +47,11 @@ export function startScheduledTransport(state, serviceId, destinationPlaceId, op
     const from = state.currentPlaceId;
     const journey = getServiceJourney(service.id, from, destinationPlaceId);
     if (!journey) return failure('transport.invalid-journey', { serviceId, from, to: destinationPlaceId }, `${service.name} does not serve that journey from the current place.`);
+
+    if (usesVillagePassengerAccess(from)) {
+        const access = evaluateVillagePassengerAccess(state, service.id, from);
+        if (!access.ok) return failure(access.code, { serviceId, from }, access.reason);
+    }
 
     const cargoUnits = getCarriedCargoUnits(state);
     if (cargoUnits > service.cargoAllowanceUnits) {
