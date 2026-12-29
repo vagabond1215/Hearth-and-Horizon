@@ -1,0 +1,133 @@
+{
+  "kind": "development-brasshaven-circulation-comparison",
+  "canonical": false,
+  "legalEdge": false,
+  "sourceRevision": "a8eb391adbc26bbe37ab400d76abe19dee74ac02",
+  "sourceCommits": [
+    "ca296cd040c0b433444027bb6aada2f8e33b7f2b",
+    "432ce38c99ac22fd38ae8a72566497e45e06d6f1"
+  ],
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "coverage": "partial",
+  "policy": {
+    "minSavingsMeters": 10,
+    "minSavingsFraction": 0.15,
+    "maxParallelDegrees": 15,
+    "minOverlapMeters": 10
+  },
+  "scopePolicy": "Raw metrics are geometric diagnostics only. Scoped metrics retain district-crossing primary approaches; interior/mine/regional approaches and all unreviewed secondary links are excluded. Not a complete public-street network.",
+  "primarySources": [
+    {
+      "id": "brasshaven-market-ring->brasshaven-delvers-ward",
+      "kind": "district-crossing"
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-iron-quay",
+      "kind": "district-crossing"
+    },
+    {
+      "id": "brasshaven-market-ring->brasshaven-foundry-hall",
+      "kind": "interior-threshold"
+    },
+    {
+      "id": "brasshaven-iron-quay->north-redstone-reach",
+      "kind": "regional-exit"
+    },
+    {
+      "id": "brasshaven-delvers-ward->deepvein-mine",
+      "kind": "mine-threshold"
+    }
+  ],
+  "primary": {
+    "raw": {
+      "junctions": 1,
+      "independentLoops": 0,
+      "components": 1,
+      "deadEnds": 3,
+      "simplifiedLinks": 3,
+      "lengthMeters": 1068.649638,
+      "streetCount": null,
+      "density": null,
+      "measuredSegments": 37
+    },
+    "scoped": {
+      "junctions": 0,
+      "independentLoops": 0,
+      "components": 1,
+      "deadEnds": 2,
+      "simplifiedLinks": 1,
+      "lengthMeters": 494.366398,
+      "streetCount": null,
+      "density": null,
+      "measuredSegments": 11
+    },
+    "diagnostics": []
+  },
+  "expanded": {
+    "raw": {
+      "junctions": 2,
+      "independentLoops": 1,
+      "components": 1,
+      "deadEnds": 2,
+      "simplifiedLinks": 4,
+      "lengthMeters": 1118.649638,
+      "streetCount": null,
+      "density": null,
+      "measuredSegments": 38
+    },
+    "scoped": {
+      "junctions": 0,
+      "independentLoops": 0,
+      "components": 1,
+      "deadEnds": 2,
+      "simplifiedLinks": 1,
+      "lengthMeters": 494.366398,
+      "streetCount": null,
+      "density": null,
+      "measuredSegments": 11
+    },
+    "diagnostics": []
+  },
+  "secondary": [
+    {
+      "id": "secondary:brasshaven-market-ring:0",
+      "districtId": "brasshaven-market-ring",
+      "endpoints": [
+        {
+          "pointMeters": [
+            375,
+            245
+          ],
+          "primarySources": [
+            {
+              "id": "brasshaven-market-ring->brasshaven-delvers-ward",
+              "kind": "district-crossing"
+            }
+          ]
+        },
+        {
+          "pointMeters": [
+            375,
+            295
+          ],
+          "primarySources": [
+            {
+              "id": "brasshaven-market-ring->brasshaven-foundry-hall",
+              "kind": "interior-threshold"
+            }
+          ]
+        }
+      ],
+      "lengthMeters": 50,
+      "priorGeometricPathMeters": 188.763571,
+      "geometricSavingsMeters": 138.763571,
+      "geometricSavingsFraction": 0.735118,
+      "reviewStatus": "endpoint-outside-district-approach-scope",
+      "legalEdge": false
+    }
+  ],
+  "rejectionCounts": {
+    "redundant-corridor": 6
+  }
+}
