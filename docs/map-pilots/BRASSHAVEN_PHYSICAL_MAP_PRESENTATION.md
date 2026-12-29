@@ -1,6 +1,6 @@
 # Brasshaven physical map presentation contract (04a preparation)
 
-Source 6134175ed9717a40a90d6672878b8394c84e7ba0. Design only, no runtime adoption. Candidate: brasshaven-shared-street-review.svg. Mapping approval and independent visual review outstanding.
+Source 6134175ed9717a40a90d6672878b8394c84e7ba0. Design only, no runtime adoption. Candidate: brasshaven-shared-street-review.svg. Owner approved provisional mapping for read-only 04a on 2026-12-29; independent visual review outstanding.
 
 ## Actual production seam
 
@@ -16,6 +16,10 @@ Use an explicitly approved revision of the reference index, not the entire devel
 ## Acceptance after approval
 
 Extend tests/spatialKnowledgeProjection.test.js, tests/settlementAddressMapRendering.test.js and tests/minimapGridRendering.test.js for arrival, explored addresses, duplicate physical cells, interior fallback, invalid mapping, unknown POI, other-place knowledge isolation, unchanged state and no movement controls. Verify actual browser map at arrival and after ordinary movement; compare current marker, known labels and fallback. Existing tests must remain green. Keep full candidate visual review developer-only. Later 04b property associations and 04c movement require separate bounded authorization. No phase promotion.
+
+### Current geographic checkpoint: 04a authorized (2026-12-29)
+
+Owner explicitly approved the shared-street Brasshaven candidate as provisional physical geography for initial read-only presentation, retaining existing movement and discovery. This supersedes the mapping approval hold for 04a only; independent visual/browser evidence remains outstanding. No approval of physical navigation, property ownership, new canonical destinations or maturity promotion. Source e0e2537667f40db35102b5b0c2e3b15d079c93e4: Check 52457983146, R1 52457983245 and Spatial 52457983227 passed; R2 52457983179 and Mistmere 52457983178 in progress. Next bounded implementation follows BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md: native Codex preferred, approved reference revision, knowledge-filtered physical markers, schematic fallback, focused tests and browser review. No native execution available in this connector session; approval recorded without runtime changes.
 
 ### Current geographic checkpoint: 04a preparation (2026-12-29)
 
