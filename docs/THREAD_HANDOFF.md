@@ -560,3 +560,8 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 ## Standard Restart
 
 Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. E.6C is complete locally. Resume only the next authorized crafting closure review.
+
+
+### Geographic checkpoint 03g.2
+
+See docs/map-pilots/BRASSHAVEN_ACCESS_PUBLIC_SPACE.md. Source 146a81e all five hosted checks passed. Coarse dry sample review and two 200 m² public-space reservations proposed. Compact A junction gap and Foundry constraint remain; Compact C centerline contact only. Next 03g.3 consolidated visual review, remaining civic connectivity and owner approval. No runtime adoption. Native parity pending.

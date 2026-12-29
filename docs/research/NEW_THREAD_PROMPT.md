@@ -13,3 +13,8 @@ Owner-approved combat direction: Momentum replaces player-facing TP, combat-cont
 ## Operating policy
 
 No scheduled tasks, automated monitoring, reminders or recurring GitHub checks unless explicitly requested. Check hosted validation at ordinary development checkpoints. Pending CI is not a blanket blocker; continue independent authorized work without compromising pending evidence. Distinguish failures, pending, cancelled and not-run. Preserve exact SHA evidence. No maturity promotion without independent human evidence and owner acceptance. No external execution, installation, source copying or private data transfer without authorization. Update rolling handoff, pipeline when dependencies change, and this restart prompt when stale. Verify publication, report limitations and stop at bounded unit.
+
+
+### Geographic checkpoint 03g.2
+
+See docs/map-pilots/BRASSHAVEN_ACCESS_PUBLIC_SPACE.md. Source 146a81e all five hosted checks passed. Coarse dry sample review and two 200 m² public-space reservations proposed. Compact A junction gap and Foundry constraint remain; Compact C centerline contact only. Next 03g.3 consolidated visual review, remaining civic connectivity and owner approval. No runtime adoption. Native parity pending.
