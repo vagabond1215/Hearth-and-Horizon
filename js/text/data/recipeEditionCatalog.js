@@ -10,6 +10,7 @@ const volumes = Object.freeze([
     ['leather-patterns', 'Leather Armor Patterns', 'tannery', ['craft-leather-vest', 'craft-leather-trousers', 'craft-elderwood-waywarden-mantle'], 'Specialty tome'],
     ['basic-wood', 'Basic Woodworking', 'woodshop', ['craft-elderwood-resin-board', 'process-elderwood-resin-pitch', 'craft-elderwood-trail-repair-bundle', 'craft-elderwood-hunters-bracer']],
     ['basic-provisions', 'Basic Provisioning', 'kitchen', ['cook-starfen-bluekelp-broth', 'cook-silverfin-sweetroot-stew']],
+    ['fish-preparation', 'Fish Preparation', 'kitchen', ['process-starfen-clean-silverfin', 'cook-starfen-cleaned-silverfin-broth']],
     ['base-metal-alloys', 'Base Metals and Alloys', 'forge', ['process-material-tin-ingot', 'process-material-lead-ingot', 'process-material-bronze-ingot', 'process-material-pewter-ingot', 'process-material-solder-bar'], 'Specialty tome'],
 ].map(([id, name, station, recipes, kind = 'Trade book']) => Object.freeze({
     id: 'book-' + id, name, station, recipes: Object.freeze(recipes), kind,

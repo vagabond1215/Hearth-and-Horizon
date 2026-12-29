@@ -25,7 +25,7 @@ test('A6 proves every current portable production-tool requirement has a canonic
     const definitions = listProductionDefinitions();
     const requiredToolTags = [...new Set(definitions.flatMap((definition) => definition.requiredToolTags))].sort();
 
-    assert.deepEqual(requiredToolTags, ['cutting', 'woodcutting']);
+    assert.deepEqual(requiredToolTags, ['cutting', 'knife', 'woodcutting']);
     assert.deepEqual(CONTEXTUAL_PRODUCTION_TOOL_TAGS, []);
 
     const providers = listCanonicalPortableToolTagProviders();
