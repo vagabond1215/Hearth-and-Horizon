@@ -19,6 +19,8 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 ### Geographic checkpoint 04a (2026-12-29) — complete locally
 
+Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed the full check with 1311 tests and the QA-off locality journey 10/10. See [handoff](THREAD_HANDOFF.md#validation) for evidence and remaining gates.
+
 [Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Independent visual review is outstanding. No 04b, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)

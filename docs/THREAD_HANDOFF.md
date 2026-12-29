@@ -508,7 +508,9 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-04a development checks passed 26/26 focused, R1 15/15 and locality 10/10 with QA off. Final implementation evidence pending.
+Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
+
+QA-disabled Chrome 159 with bundled Playwright. R1 passed 15/15 during development. Exact implementation locality journey passed 10/10 in 51 ordinary actions, zero developer interventions. Market Ring arrival and Delvers' Ward each showed one current marker. Returning and leaving the guild showed four markers, with an unidentified current POI. Foundry Hall used the schematic after save/reopen. Inspecting the map preserved district and time. Only console diagnostic was a missing favicon. Evidence in ignored artifacts/browser-baseline/map04a-39d5f100/report.json and local-map-*.png, with the check log in map04a-baseline/check-39d5f100.log. All three browser and server pairs exited. Independent visual review and hosted successor checks remain outstanding. The evidence follow-up changes documentation only.
 
 ### Historical E.6C evidence
 
