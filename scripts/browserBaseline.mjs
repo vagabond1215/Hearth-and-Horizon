@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { VERSION } from '../js/text/version.js';
 
-import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, BASIC_HUNT_STEPS, LOCALITY_REPAIR_STEPS, T2B_QA_STEP, T2C_QA_STEP, COPPER_QA_STEPS, WIRE_TRADE_STEPS, MISTMERE_FISHING_STEPS } from './browserJourney.mjs';
+import { assessJourney, JOURNEY_STEPS, THORNWALL_STEPS, BASIC_HUNT_STEPS, LOCALITY_REPAIR_STEPS, T2B_QA_STEP, T2C_QA_STEP, COPPER_QA_STEPS, WIRE_TRADE_STEPS, MISTMERE_FISHING_STEPS, VILLAGE_JOURNEY_STEPS } from './browserJourney.mjs';
 
 const journey = process.argv.includes('--journey');
 const thornwall = process.argv.includes('--thornwall');
@@ -21,18 +21,21 @@ if (qa && !journey) throw new Error('--qa requires --journey');
 const copperQa = qa && !thornwall;
 const wireTrade = process.argv.includes('--wire-trade');
 const mistmereFishing = process.argv.includes('--mistmere-fishing');
+const villageJourney = process.argv.includes('--mistmere-villages');
+if (villageJourney && (!journey || mistmereFishing || thornwall || qa || trade || basicHunt || localityRepair || wireTrade))
+    throw new Error('--mistmere-villages requires an ordinary independent journey');
 if (mistmereFishing && (!journey || thornwall || qa || trade || basicHunt || localityRepair || wireTrade)) throw new Error('--mistmere-fishing requires an ordinary independent journey');
 if (wireTrade && (!journey || thornwall || qa || trade)) throw new Error('--wire-trade requires normal Brasshaven --journey');
 const characterName = journey ? 'R2 Wayfarer' : 'R1 Wayfarer';
-const out = resolve(journey ? (mistmereFishing ? 'artifacts/browser-mistmere-fishing' : localityRepair ? 'artifacts/browser-locality-repair' : thornwall ? (basicHunt ? 'artifacts/browser-basic-hunt' : qa ? 'artifacts/browser-thornwall-qa' : trade ? 'artifacts/browser-thornwall-trade' : 'artifacts/browser-thornwall') : copperQa ? 'artifacts/browser-brasshaven-copper-qa' : wireTrade ? 'artifacts/browser-brasshaven-wire-trade' : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
+const out = resolve(journey ? (villageJourney ? 'artifacts/browser-mistmere-villages' : mistmereFishing ? 'artifacts/browser-mistmere-fishing' : localityRepair ? 'artifacts/browser-locality-repair' : thornwall ? (basicHunt ? 'artifacts/browser-basic-hunt' : qa ? 'artifacts/browser-thornwall-qa' : trade ? 'artifacts/browser-thornwall-trade' : 'artifacts/browser-thornwall') : copperQa ? 'artifacts/browser-brasshaven-copper-qa' : wireTrade ? 'artifacts/browser-brasshaven-wire-trade' : 'artifacts/browser-journey') : 'artifacts/browser-baseline');
 await mkdir(out, { recursive: true });
 const report = {
-    scope: mistmereFishing ? 'Fresh Mistmere natural fishing and cooking; scripted E3 probe, not human playtest' : localityRepair ? 'R4 free locality navigation regression; scripted E3, not human playtest' : basicHunt ? 'R2 natural Brush Hare population hunt and raw recovery; scripted E3, not human playtest' : wireTrade ? 'T2e natural Brasshaven copper wire and trade; scripted E3, not human playtest' : copperQa ? 'T2d Brasshaven raw-material-assisted copperworking and recycling; NOT E3' : trade ? 'T2a unassisted trade and manufacturing; scripted E3, not human playtest' : qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
+    scope: villageJourney ? 'Fresh Mistmere village travel and trade; scripted E3 probe, not human playtest' : mistmereFishing ? 'Fresh Mistmere natural fishing and cooking; scripted E3 probe, not human playtest' : localityRepair ? 'R4 free locality navigation regression; scripted E3, not human playtest' : basicHunt ? 'R2 natural Brush Hare population hunt and raw recovery; scripted E3, not human playtest' : wireTrade ? 'T2e natural Brasshaven copper wire and trade; scripted E3, not human playtest' : copperQa ? 'T2d Brasshaven raw-material-assisted copperworking and recycling; NOT E3' : trade ? 'T2a unassisted trade and manufacturing; scripted E3, not human playtest' : qa ? 'DEV1 assisted integrated browser mechanics; NOT E3 reachability' : journey ? 'R2 scripted fresh-character reachability; not human playtest' : 'R1 browser startup and continuity smoke; not First Playable acceptance',
     commit: process.env.GITHUB_SHA || execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     version: VERSION, node: process.version, platform: process.platform,
     browser: null, steps: [], diagnostics: [], viewports: [], storageKeys: [],
 };
-const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'locality decision pause and reopen', 'narrow viewport'])];
+const steps = ['runtime', 'serve', 'fresh landing', 'local profile', 'character creation', 'game shell', 'primary navigation', ...(journey ? (villageJourney ? VILLAGE_JOURNEY_STEPS : mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS) : ['journal sections', 'compact views', 'adaptive scene', 'paced locality search', 'save and reopen', 'locality decision pause and reopen', 'narrow viewport'])];
 if (!journey) steps.splice(steps.indexOf('journal sections'), 0, 'modal interaction');
 for (const name of steps) report.steps.push({ name, status: 'NOT RUN' });
 let server, browser, context, page, active, origin;
@@ -126,7 +129,7 @@ try {
     await checkpoint('character creation', async () => {
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
         await visible(screen('creator'));
-        await page.locator('[data-creator-choice="nation"][data-value="' + (mistmereFishing ? 'mistmere' : thornwall ? 'thornwall' : 'brasshaven') + '"]').click();
+        await page.locator('[data-creator-choice="nation"][data-value="' + ((mistmereFishing || villageJourney) ? 'mistmere' : thornwall ? 'thornwall' : 'brasshaven') + '"]').click();
         await page.getByLabel('Name', { exact: true }).fill(characterName);
         await shot('03-creator');
         await page.getByRole('button', { name: 'Create Character', exact: true }).click();
@@ -144,7 +147,7 @@ try {
         await visible(page.locator('.scene-view'));
         await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
         place = await page.locator('.place-heading strong').innerText();
-        assert.match(place, mistmereFishing ? /Mistmere/i : thornwall ? /Thornwall/i : /Brasshaven/i);
+        assert.match(place, (mistmereFishing || villageJourney) ? /Mistmere/i : thornwall ? /Thornwall/i : /Brasshaven/i);
         assert.doesNotMatch(await page.locator('.scene-view').innerText(), /storage chest|joiner's workbench|field satchel|Sweetroot bed|Start · (Smelt|Craft|Make)/i);
         report.startingPlace = place;
         await metrics('desktop');
@@ -382,7 +385,7 @@ try {
         });
     }
     if (journey) {
-        await assessJourney({ page, report, checkpoint, shot, thornwall, qa, trade, wireTrade, basicHunt, localityRepair, mistmereFishing, reopen: async () => {
+        await assessJourney({ page, report, checkpoint, shot, thornwall, qa, trade, wireTrade, basicHunt, localityRepair, mistmereFishing, villageJourney, reopen: async () => {
             await page.close();
             page = await context.newPage();
             page.setDefaultTimeout(12000);
