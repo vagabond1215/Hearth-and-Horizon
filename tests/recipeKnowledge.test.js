@@ -584,7 +584,7 @@ test('Silverfin preparation is learned at the culinary guild and retains both ou
     assert.equal(knowsRecipe(state, clean), true);
     assert.equal(knowsRecipe(state, cook), true);
     const ui = createUiState({ screen: 'game', activeView: 'character', viewSections: { character: 'inventory' } });
-    const actionId = 'information:production:clean-silverfin';
+    const actionId = 'information:production:process-starfen-clean-silverfin';
     const projected = () => createGameViewModel(state, ui).information.actions.find(action => action.id === actionId);
     const visible = () => renderGameScreen(createGameViewModel(state, ui), ui).includes('data-information-action="' + actionId + '"');
     add('item-starfen-silverfin');

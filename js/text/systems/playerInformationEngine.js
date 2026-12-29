@@ -1,4 +1,5 @@
 import { getContainerDefinition, listContainerDefinitions } from '../data/inventoryContainers.js';
+import { listProductionDefinitions } from '../data/productionCatalog.js';
 import { checkProductionRequirements } from './productionEngine.js';
 import { describeItemConsumption } from '../data/itemSchema.js';
 import { getMap } from '../data/maps.js';
@@ -13,6 +14,15 @@ import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, local
 import { listEffectiveSkillsForCurrentJob } from './skillProgressionEngine.js';
 
 export const PLAYER_INFORMATION_VERSION = 1;
+
+// Static catalog index: only direct single-input processing and salvage.
+const contextualProcessesByInput = new Map();
+for (const definition of listProductionDefinitions()) {
+    if (!['processing', 'salvage'].includes(definition.kind) || definition.inputs.length !== 1) continue;
+    const id = definition.inputs[0].itemId;
+    if (!contextualProcessesByInput.has(id)) contextualProcessesByInput.set(id, []);
+    contextualProcessesByInput.get(id).push(definition);
+}
 
 const LOCALITY_ACTION_PRIORITY = Object.freeze(['shop', 'guild', 'quest', 'storage', 'companion', 'inspect', 'travel', 'talk']);
 
@@ -99,15 +109,16 @@ function toCarriedItem(state, item, containerId, index, accessible) {
                 payload: Object.freeze({ command: `transfer ${item.id} from ${containerId} to ${to.id}` }),
             })) : [];
     const contextualActions = [];
-    if (containerId === 'inventory' && item.id === 'item-starfen-silverfin'
-        && findItemInContainer(inventory, containerId, item.id).index === index
-        && checkProductionRequirements(state, 'process-starfen-clean-silverfin').ok) {
-        contextualActions.push(Object.freeze({
-            id: 'information:production:clean-silverfin',
-            label: 'Clean Silverfin',
-            intent: 'production.start',
-            payload: Object.freeze({ processId: 'process-starfen-clean-silverfin', containerId }),
-        }));
+    if (containerId === 'inventory' && findItemInContainer(inventory, containerId, item.id).index === index) {
+        for (const definition of contextualProcessesByInput.get(item.id) ?? []) {
+            if (!checkProductionRequirements(state, definition).ok) continue;
+            contextualActions.push(Object.freeze({
+                id: 'information:production:' + definition.id,
+                label: definition.name,
+                intent: 'production.start',
+                payload: Object.freeze({ processId: definition.id, containerId }),
+            }));
+        }
     }
     const slot = inferEquipmentSlot(item);
     const eligibility = slot ? validateEquipmentEligibility(state, item, slot) : null;
