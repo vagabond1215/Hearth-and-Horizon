@@ -1,3 +1,4 @@
+import { evaluateVillageMerchantAccess, usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import { isSceneryPoint } from './localityNarrative.js';
 import {
     describeAllPoisSummary,
@@ -100,6 +101,12 @@ export function talkAtCurrentGrid(state, query = '') {
 
 export function performPoiAction(state, action, query = '') {
     const canonicalAction = canonicalizePoiAction(action);
+    if (canonicalAction === 'shop' && usesVillageMerchantAccess(state?.currentPlaceId)) {
+        const access = evaluateVillageMerchantAccess(state, query);
+        if (!access.ok) return access.reason;
+        // Do not fall back to a different point sharing this coordinate.
+        query = access.poi.id;
+    }
     if (canonicalAction === 'companion') {
         const definition = findCompanionDefinition(query);
         if (definition) {
@@ -125,6 +132,10 @@ export function performPoiAction(state, action, query = '') {
 }
 
 export function describePoiInteraction(state, poi, action) {
+    if (canonicalizePoiAction(action) === 'shop' && usesVillageMerchantAccess(state?.currentPlaceId)) {
+        const access = evaluateVillageMerchantAccess(state, poi?.id);
+        if (!access.ok || access.poi.id !== poi?.id) return access.ok ? 'There is no matching merchant here.' : access.reason;
+    }
     const availability = getPoiScheduleStatus(state, poi);
     if (availability.scheduled && !availability.available) {
         if (availability.npcId) return describeNpcScheduleStatus(availability);
