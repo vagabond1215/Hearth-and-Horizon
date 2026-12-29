@@ -1,6 +1,9 @@
 import { coordinateKey, isTopologyPlace, normalizeCoordinate } from './coordinates.js';
 import { getConnectionsFrom, getPlace, listPlaces } from './places.js';
 
+import { listVillageLandApproaches } from './villageLandApproachCatalog.js';
+import { isSettlementLocality } from '../systems/localityClassificationEngine.js';
+
 export const POI_TYPES = Object.freeze({
     NPC: 'npc',
     VENDOR: 'vendor',
@@ -132,11 +135,16 @@ const POI_SEEDS = [
     poi('poi-heavens-tower-mission-desk', 'mistmere-observatory', 'Observatory Civic Desk', POI_TYPES.MISSION, 'H-6', ['mission', 'mistmere'], 'Mistmere civic commission desk'),
 ];
 
-export const POINTS_OF_INTEREST = Object.freeze(POI_SEEDS.map((item) => Object.freeze({
-    ...item,
-    coordinate: mapSourcePositionToGrid(item.placeId, item.sourcePosition),
-    actions: inferActions(item),
-})));
+// Until the canonical classifier adopts a village, its derived approach is
+// not part of the active POI catalog (including ordinary exploration).
+export const POINTS_OF_INTEREST = Object.freeze([
+    ...POI_SEEDS.map((item) => Object.freeze({
+        ...item,
+        coordinate: mapSourcePositionToGrid(item.placeId, item.sourcePosition),
+        actions: inferActions(item),
+    })),
+    ...listVillageLandApproaches().filter(approach => isSettlementLocality(approach.placeId)),
+]);
 
 export function listPointsOfInterest() {
     return POINTS_OF_INTEREST;
