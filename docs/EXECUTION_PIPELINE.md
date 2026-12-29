@@ -17,11 +17,15 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 
 
+### Geographic checkpoint 04b preparation (2026-12-29)
+
+Owner selected design preparation only. [Property association contract](map-pilots/BRASSHAVEN_PROPERTY_ASSOCIATION_PREPARATION.md) retains eight outdoor candidate associations (15 POIs), two unassociated interior groups (four POIs), and no ownership, occupancy or legal access. Exact inspected main df284127b601a187221ab6cd6074338a5f138e36 passed all five hosted workflows. Source-only audit and one owner Market Ring screenshot; no native tests or runtime changes. Next review proposed associations and canonical POI parity, identify existing property authority if applicable, and obtain separate explicit approval before implementing. 04a human acceptance, 04c and phase promotion remain gated.
+
 ### Geographic checkpoint 04a (2026-12-29) — published on main
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed the full check with 1311 tests and the QA-off locality journey 10/10. See [handoff](THREAD_HANDOFF.md#validation) for evidence and remaining gates.
 
-[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Stop at 04a. No 04b, 04c or phase promotion authorized.
+[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Runtime stops at 04a. 04b preparation only; no 04b implementation, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
