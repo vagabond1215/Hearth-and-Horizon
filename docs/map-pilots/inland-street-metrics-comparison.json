@@ -1,0 +1,250 @@
+{
+  "kind": "development-inland-street-comparison",
+  "canonical": false,
+  "legalEdge": false,
+  "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+  "seed": 5905836,
+  "scopePolicy": "Both endpoints in G4b nonregional functional sectors (including agricultural); mixed boundaries unresolved; regional-only links excluded. Sample-center lengths; no named street or occupancy evidence. All metrics partial.",
+  "rows": [
+    {
+      "scale": "homestead",
+      "sourceCounts": {
+        "candidateLots": 1,
+        "candidateFields": 2,
+        "routeSamples": 122,
+        "sourceEdges": 121,
+        "localEdges": 23,
+        "excludedRegionalEdges": 96,
+        "unresolvedBoundaryEdges": 2,
+        "sourceSectors": 12,
+        "sourceAreas": 5,
+        "nonregionalAreas": 2,
+        "includedBridgeEdges": 0
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-homestead",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 1,
+          "deadEnds": 3,
+          "components": 1,
+          "independentLoops": 0,
+          "simplifiedLinks": 3,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 230,
+          "extent": {
+            "widthMeters": 150,
+            "heightMeters": 80,
+            "diagonalMeters": 170
+          }
+        },
+        "density": null
+      }
+    },
+    {
+      "scale": "hamlet",
+      "sourceCounts": {
+        "candidateLots": 8,
+        "candidateFields": 3,
+        "routeSamples": 126,
+        "sourceEdges": 125,
+        "localEdges": 36,
+        "excludedRegionalEdges": 87,
+        "unresolvedBoundaryEdges": 2,
+        "sourceSectors": 13,
+        "sourceAreas": 7,
+        "nonregionalAreas": 4,
+        "includedBridgeEdges": 0
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-hamlet",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 4,
+          "deadEnds": 6,
+          "components": 1,
+          "independentLoops": 0,
+          "simplifiedLinks": 9,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 360,
+          "extent": {
+            "widthMeters": 150,
+            "heightMeters": 170,
+            "diagonalMeters": 226.71568097509265
+          }
+        },
+        "density": null
+      }
+    },
+    {
+      "scale": "village",
+      "sourceCounts": {
+        "candidateLots": 34,
+        "candidateFields": 8,
+        "routeSamples": 153,
+        "sourceEdges": 152,
+        "localEdges": 87,
+        "excludedRegionalEdges": 61,
+        "unresolvedBoundaryEdges": 4,
+        "sourceSectors": 19,
+        "sourceAreas": 10,
+        "nonregionalAreas": 8,
+        "includedBridgeEdges": 0
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-village",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 13,
+          "deadEnds": 19,
+          "components": 2,
+          "independentLoops": 0,
+          "simplifiedLinks": 30,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 870,
+          "extent": {
+            "widthMeters": 180,
+            "heightMeters": 410,
+            "diagonalMeters": 447.77226354476227
+          }
+        },
+        "density": null
+      }
+    },
+    {
+      "scale": "town",
+      "sourceCounts": {
+        "candidateLots": 78,
+        "candidateFields": 6,
+        "routeSamples": 218,
+        "sourceEdges": 217,
+        "localEdges": 168,
+        "excludedRegionalEdges": 47,
+        "unresolvedBoundaryEdges": 2,
+        "sourceSectors": 31,
+        "sourceAreas": 13,
+        "nonregionalAreas": 12,
+        "includedBridgeEdges": 1
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-town",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 29,
+          "deadEnds": 39,
+          "components": 2,
+          "independentLoops": 0,
+          "simplifiedLinks": 66,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 1790,
+          "extent": {
+            "widthMeters": 220,
+            "heightMeters": 530,
+            "diagonalMeters": 573.8466694161428
+          }
+        },
+        "density": null
+      }
+    },
+    {
+      "scale": "city",
+      "sourceCounts": {
+        "candidateLots": 160,
+        "candidateFields": 4,
+        "routeSamples": 362,
+        "sourceEdges": 361,
+        "localEdges": 325,
+        "excludedRegionalEdges": 35,
+        "unresolvedBoundaryEdges": 1,
+        "sourceSectors": 58,
+        "sourceAreas": 14,
+        "nonregionalAreas": 13,
+        "includedBridgeEdges": 1
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-city",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 62,
+          "deadEnds": 75,
+          "components": 1,
+          "independentLoops": 0,
+          "simplifiedLinks": 136,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 3360,
+          "extent": {
+            "widthMeters": 280,
+            "heightMeters": 630,
+            "diagonalMeters": 689.4200461257274
+          }
+        },
+        "density": null
+      }
+    },
+    {
+      "scale": "capital",
+      "sourceCounts": {
+        "candidateLots": 233,
+        "candidateFields": 4,
+        "routeSamples": 498,
+        "sourceEdges": 497,
+        "localEdges": 443,
+        "excludedRegionalEdges": 46,
+        "unresolvedBoundaryEdges": 8,
+        "sourceSectors": 81,
+        "sourceAreas": 18,
+        "nonregionalAreas": 16,
+        "includedBridgeEdges": 1
+      },
+      "metrics": {
+        "kind": "development-settlement-street-metrics",
+        "canonical": false,
+        "legalEdge": false,
+        "scopeId": "inland-capital",
+        "sourceRevision": "cac61c83d3983270069509f8b00b1eff208a0d6d",
+        "coverage": "partial",
+        "measured": {
+          "junctions": 76,
+          "deadEnds": 108,
+          "components": 7,
+          "independentLoops": 0,
+          "simplifiedLinks": 177,
+          "knownStreetCount": 0,
+          "streetCount": null,
+          "lengthMeters": 4540,
+          "extent": {
+            "widthMeters": 340,
+            "heightMeters": 630,
+            "diagonalMeters": 715.8910531638177
+          }
+        },
+        "density": null
+      }
+    }
+  ]
+}
