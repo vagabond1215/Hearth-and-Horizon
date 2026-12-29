@@ -17,6 +17,10 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 
 
+### Current geographic checkpoint: 03g.3 (2026-12-29)
+
+Consolidated shared-street review candidate: docs/map-pilots/brasshaven-shared-street-review.svg and BRASSHAVEN_SHARED_STREET_REVIEW.md. Both public-space pairs are connected and street-facing; remaining civic land stays connected and retains frontage (2 and 6 samples respectively, subject to recorded exact data). Source 6a40a12d593d15b43e87855307718c9786b03b88: Check 52457387355, R1 52457387340, Spatial 52457387321 passed; Mistmere 52457387310 and R2 52457387374 in progress at inspection. No open PRs. No new engineering gate. Next owner visual/mapping review; prepare read-only integration plan independently if needed, no live adoption without explicit approval. Foundry interior and legal access remain protected. Native render not performed; no runtime change.
+
 ### Current geographic checkpoint: 03g.2 scope correction (2026-12-29)
 
 Owner approved shared streets and optional sidewalks; see docs/GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md and docs/DEVELOPMENT_DIRECTION.md. This supersedes earlier engineering-oriented next-work requirements, not historical evidence. Source aeedd84d8609b031c7848149fb3cf44e5c4986bf: Check 52428497250, R1 52428497226, R2 52428497307, Spatial 52428497277, Mistmere 52428497236 all passed; no open PRs. 03g.2 dry sample review and 400 m² public-space candidates retained. Next bounded unit 03g.3: consolidate public-space overlay, check remaining civic block connectivity and plausible shared-street access, prepare owner visual review. Compact A gap is a diagnostic, not an exact-radius engineering gate; preserve Foundry interior constraint and do not claim access if unresolved. Compact C geometric contact is not legal access. No further detailed road studies unless a specific gameplay obstruction warrants them. Live adoption still requires explicit owner mapping approval. First Playable and parallel crafting priorities unchanged. Documentation-only successor validation pending.
