@@ -4,6 +4,10 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-28)
 
+### Current geographic checkpoint: 04a preparation (2026-12-29)
+
+Read-only physical map integration contract prepared in docs/map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md. Existing atlasEngine, spatialKnowledgeProjection, minimapModel, gameViewModel and domRenderer remain unchanged. Source 6134175ed9717a40a90d6672878b8394c84e7ba0: R1 52457692722 and Spatial 52457692769 passed; Check 52457692724, R2 52457692776 and Mistmere 52457692768 in progress at inspection; no open PRs. Next: owner visual/mapping approval of shared-street candidate, then separately authorized 04a presentation-only implementation. Do not start live adoption without approval. No new road engineering, save changes or movement permissions. Documentation-only validation pending.
+
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
 Consolidated shared-street review candidate: docs/map-pilots/brasshaven-shared-street-review.svg and BRASSHAVEN_SHARED_STREET_REVIEW.md. Both public-space pairs are connected and street-facing; remaining civic land stays connected and retains frontage (2 and 6 samples respectively, subject to recorded exact data). Source 6a40a12d593d15b43e87855307718c9786b03b88: Check 52457387355, R1 52457387340, Spatial 52457387321 passed; Mistmere 52457387310 and R2 52457387374 in progress at inspection. No open PRs. No new engineering gate. Next owner visual/mapping review; prepare read-only integration plan independently if needed, no live adoption without explicit approval. Foundry interior and legal access remain protected. Native render not performed; no runtime change.
