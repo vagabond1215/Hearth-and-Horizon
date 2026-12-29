@@ -11,6 +11,7 @@ import {
     listContainerDefinitions,
     listWardrobeContainerIds,
 } from '../data/inventoryContainers.js';
+import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { describeActiveWorkToolBinding } from './workToolBindingEngine.js';
 import {
     calculateFurnitureStorageCapacity,
@@ -382,6 +383,7 @@ export function discardCarriedByproduct(state, itemId, quantity) {
     if (itemId !== 'item-starfen-fish-trimmings') return { ok: false, reason: 'This item is not eligible for disposal.' };
     if (!Number.isSafeInteger(quantity) || quantity < 1) return { ok: false, reason: 'Choose a positive whole quantity.' };
     if (state?.activeBattle?.phase === 'active' || state?.travel?.active) return { ok: false, reason: 'Cannot discard while fighting or travelling.' };
+    if (getBlockingHandsOnTask(state)) return { ok: false, reason: 'Finish your current activity first.' };
     const inventory = state?.player?.inventoryState;
     if (!inventory) return { ok: false, reason: 'Inventory unavailable.' };
     return removeItemQuantityFromContainer(inventory, 'inventory', itemId, quantity);
