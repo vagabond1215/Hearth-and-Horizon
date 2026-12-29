@@ -302,3 +302,21 @@ test('Silverfin preparation retains both outputs atomically when only one invent
     assert.equal(quantity(fish), 1);
     assert.equal(quantity(trimmings), 1);
 });
+
+
+import { createPlayerInformationModel } from '../js/text/systems/playerInformationEngine.js';
+
+test('catalog-driven inventory salvage follows actual forge access', () => {
+    const state = createArtisanState({ nationId: 'brasshaven' });
+    const recipe = 'salvage-copper-trail-clasp';
+    const id = 'information:production:' + recipe;
+    const projected = () => createPlayerInformationModel(state).actions.find(action => action.id === id);
+    addItem(state, getProductionItem('item-copper-trail-clasp'));
+    assert.equal(projected(), undefined);
+    enterCopperStudio(state);
+    const action = projected();
+    assert.equal(action?.intent, 'production.start');
+    assert.deepEqual(action.payload, { processId: recipe, containerId: 'inventory' });
+    assert.equal(startProductionWork(state, action.payload.processId, { containerId: action.payload.containerId }).ok, true);
+    assert.equal(projected(), undefined);
+});
