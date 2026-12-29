@@ -17,6 +17,7 @@ import { isSettlementLocality } from './localityEngine.js';
 import { checkProductionRequirements } from './productionEngine.js';
 import { getPoiScheduleStatus } from './npcScheduleEngine.js';
 import { findCurrentShopPoi } from './shopEngine.js';
+import { usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import {
     collectAvailableWorkstationTags,
     collectHomeWorkstationTags,
@@ -42,11 +43,15 @@ export function createSettlementServiceBoard(state) {
     const currentStationTags = new Set(collectAvailableWorkstationTags(state));
     const homeStationTags = new Set(collectHomeWorkstationTags(state));
     const merchant = local && findCurrentShopPoi(state);
-    const schedule = merchant && getPoiScheduleStatus(state, merchant);
-    const currentShopPoi = merchant && localPois.some(poi => poi.id === merchant.id)
+    const contextualVillage = usesVillageMerchantAccess(placeId);
+    const schedule = !contextualVillage && merchant && getPoiScheduleStatus(state, merchant);
+    // The adopted village lookup has already applied the transaction's exact
+    // access rule. Other settlements retain their existing presentation policy.
+    const currentShopPoi = contextualVillage ? (merchant || null) : (
+        merchant && localPois.some(poi => poi.id === merchant.id)
         && (!schedule.scheduled || schedule.available)
         && (!schedule.npcId || state.npcs.some(npc => npc.id === schedule.npcId && npc.identity.locationId === placeId))
-        ? merchant : null;
+        ? merchant : null);
     const currentShopCatalog = currentShopPoi ? getShopCatalogForPoi(currentShopPoi.id) : null;
 
     const workshops = workshopPois.map(({ poi, stationTags }) => {
