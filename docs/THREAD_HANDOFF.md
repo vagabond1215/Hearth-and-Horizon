@@ -138,6 +138,10 @@ Added settlementExpansionBlocks.mjs, retained JSON and regression. Deterministic
 
 Retained map-pilots/brasshaven-expanded-review.svg and BRASSHAVEN_EXPANDED_REVIEW.md. Overlay actual block and connector samples; checked disjoint partition, protected masks, staging, parcel avoidance, entry continuity and reserve endpoint. 8600 residential mixed, 3000 civic mixed, 2600 internal street reserve m². No new plots/buildings, explicit public space still unresolved. Source Check/R1/Spatial/Mistmere passed, R2 pending. Native render and owner review outstanding. Next coarse access/public space review and stable address integration contract; no live adoption without explicit approval.
 
+### Contextual validation and consumption review (2026-12-29)
+
+Exact 2808a3182e27d393818f132c8658d9416dbe68d2: Spatial 52476428887, R1 52476429080, Mistmere 52476428879 passed; R2 52476428963 running; Check 52476428993 failed stale /Data: 102/ display assertion, corrected to 103. Consumption metadata and labels exist; no consumption command found in commandRouter review. Consult ITEM_CONSUMPTION_SAFETY and inspect combat/item-use authorities before claiming absence or adding actions. Preserve raw hazard distinctions and no unsupported executable actions. Next reconcile remaining versions and verify exact SHA. No owner input.
+
 ### Catalog-driven contextual item actions (2026-12-29)
 
 2e637fb4a7ac4c5e723cfd5db845db7bd0cca852 replaces hardcoded Silverfin with static input index of single-input processing/salvage recipes, main inventory first matching stack, canonical production check, stable recipe-based action IDs. Corrects stale productionCatalog/productionItems pipeline assertions. Added second-family copper clasp salvage projection regression (artisan fixture, actual forge entry, canonical start, disappearance). No new recipe or save schema. Exact 2e637fb checks running at inspection. Next validate, inspect UI density and performance, reconcile workstation/system versions, and audit other item action authorities. Do not expand unsupported bait/compost actions into UI. No owner input required.
