@@ -18,6 +18,7 @@ import {
     TRAVEL_STATUSES,
 } from './transportEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
+import { evaluateVillageLandDeparture, usesVillageLandApproach } from './villageLandApproachEngine.js';
 
 export { provideTravelInterrupts, reconcileTravelJourney };
 
@@ -73,7 +74,9 @@ export function findTravelRoute(state, destinationQuery, options = {}) {
 
     const canonicalLeg = findRouteLeg(from, destination.id, { mode: options.mode ?? 'walk' });
     if (canonicalLeg) {
-        const departureCheck = requireRouteStopPosition(state, canonicalLeg.fromStop);
+        const departureCheck = usesVillageLandApproach(from)
+            ? evaluateVillageLandDeparture(state, canonicalLeg)
+            : requireRouteStopPosition(state, canonicalLeg.fromStop);
         if (!departureCheck.ok) return { ...departureCheck, from, to: destination.id };
         const placeRestriction = findBlockingRestriction(state, destination.restrictions);
         if (placeRestriction) {
