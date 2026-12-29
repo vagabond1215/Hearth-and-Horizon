@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: Geography 04a (2026-12-29)
+## Active restart checkpoint: Geography 04b preparation (2026-12-29)
+
+Owner selected preparation only. [Property association contract](map-pilots/BRASSHAVEN_PROPERTY_ASSOCIATION_PREPARATION.md) records the revision 1 review: eight outdoor groups/15 POIs have eight distinct candidate parcels; two interior groups/four POIs remain unassociated; 37 reservations have no POI group. Three associated plots have separate unbuilt shell candidates, not occupancy. Exact inspected main df284127b601a187221ab6cd6074338a5f138e36 passed Check 52532578983, R1 52532578964, R2 52532578908, Spatial 52532578848 and Mistmere 52532578890; no open PRs. Owner screenshot shows one Market Ring state, Kerris Anvil approach, ring/visited square and disclaimer; no full human acceptance. Source review only, no native tests run or runtime/schema change. Preparation document commit d4c2a3546723076fbd504760b2c9e53624aa1921. Next bounded action: review candidate associations and actual canonical POI address parity, identify existing property authority if applicable, then obtain separate approval before implementation. Keep 04c, ownership and phase promotion gated.
+
+### Retained 04a checkpoint
 
 Read-only map presentation published on main. The complete-local assignment records engineering completion under the existing profile vocabulary. Earlier geography assignments are superseded. Preserve concurrent non-geographic work and First Playable gates.
 
@@ -582,7 +586,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-Geography stops at 04a. Independent human reviewer to inspect the four local-map captures or replay the QA-off locality journey, check readability, shared positions and interior fallback, and record discrepancies. Keep further milestones and maturity changes gated.
+04b preparation is documented above; runtime geography stops at 04a. Independent human reviewer to inspect the four local-map captures or replay the QA-off locality journey, check readability, shared positions and interior fallback, and record discrepancies. Keep further milestones and maturity changes gated.
 
 ### Earlier and parallel work
 
@@ -629,7 +633,7 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Geography 04a is published. Independent human review remains open. Do not resume earlier map proposals or advance without a named order.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Geography 04a is published; 04b preparation is documented. Independent human review remains open. Do not resume earlier map proposals or implement 04b/04c without a named order.
 
 
 ### Geographic checkpoint 03g.2
