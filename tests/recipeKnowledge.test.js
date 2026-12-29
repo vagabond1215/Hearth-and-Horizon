@@ -277,6 +277,11 @@ test('fixed edition catalog preserves unique canonical membership and immutable 
         "cook-silverfin-sweetroot-stew"
     ],
     [
+        "book-fish-preparation",
+        "process-starfen-clean-silverfin",
+        "cook-starfen-cleaned-silverfin-broth"
+    ],
+    [
         "book-base-metal-alloys",
         "process-material-tin-ingot",
         "process-material-lead-ingot",
@@ -288,7 +293,7 @@ test('fixed edition catalog preserves unique canonical membership and immutable 
     assert.deepEqual(editions.map(book => [book.id, ...book.recipes]), expected);
     assert.equal(new Set(editions.map(book => book.id)).size, editions.length);
     const members = editions.flatMap(book => book.recipes);
-    assert.equal(members.length, 28);
+    assert.equal(members.length, 30);
     assert.equal(new Set(members).size, members.length);
     for (const book of editions) {
         assert.ok(Object.isFrozen(book));
@@ -561,4 +566,37 @@ test('theoretical study records discovery and evidence without granting permanen
     assert.ok(!studyRecipeTheory(state, id).ok);
     assert.ok(!knowsRecipe(state, draw));
     assert.ok(knowsRecipe(state, smelt));
+});
+
+
+test('Silverfin preparation is learned at the culinary guild and retains both outputs', () => {
+    const state = createNewGameState({ nationId: 'mistmere' });
+    const clean = 'process-starfen-clean-silverfin';
+    const cook = 'cook-starfen-cleaned-silverfin-broth';
+    const qty = id => getContainerItemQuantity(state.player.inventoryState, 'inventory', id);
+    const add = id => assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', { ...getCanonicalItem(id), quantity: 1 }).ok, true);
+    assert.equal(knowsRecipe(state, clean), false);
+    assert.equal(studyRecipeSource(state, 'book-fish-preparation').ok, false);
+    setPositionAndDiscover(state, 'mistmere-canal-ward', getPlace('mistmere-canal-ward').coordinateSystem.start);
+    const poi = reachPoi(state, 'poi-waters-chomo-jinjahl');
+    assert.equal(enterLocalityPoi(state, poi.id).ok, true);
+    assert.equal(studyRecipeSource(state, 'book-fish-preparation').ok, true);
+    assert.equal(knowsRecipe(state, clean), true);
+    assert.equal(knowsRecipe(state, cook), true);
+    add('item-starfen-silverfin');
+    add('reed-sickle');
+    assert.equal(startProductionWork(state, clean).ok, false);
+    assert.equal(qty('item-starfen-silverfin'), 1);
+    add('field-knife');
+    assert.equal(startProductionWork(state, clean).ok, true);
+    assert.equal(qty('item-starfen-silverfin'), 0);
+    advanceActiveActivityToCompletion(state);
+    assert.equal(qty('item-starfen-cleaned-silverfin'), 1);
+    assert.equal(qty('item-starfen-fish-trimmings'), 1);
+    add('item-starfen-bluekelp');
+    assert.equal(startProductionWork(state, cook).ok, true);
+    advanceActiveActivityToCompletion(state);
+    assert.equal(qty('item-starfen-cleaned-silverfin'), 0);
+    assert.equal(qty('item-starfen-bluekelp-broth'), 2);
+    assert.equal(qty('item-starfen-fish-trimmings'), 1);
 });
