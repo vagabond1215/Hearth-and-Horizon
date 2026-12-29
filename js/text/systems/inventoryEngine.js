@@ -375,3 +375,14 @@ export function planContainerInputs(inventoryState, containerId, inputs, context
     }
     return { ok: missing.length === 0, missing, removals: missing.length ? [] : removals };
 }
+
+
+// Narrow explicit disposal pilot. Never operate on pending outputs or other containers.
+export function discardCarriedByproduct(state, itemId, quantity) {
+    if (itemId !== 'item-starfen-fish-trimmings') return { ok: false, reason: 'This item is not eligible for disposal.' };
+    if (!Number.isSafeInteger(quantity) || quantity < 1) return { ok: false, reason: 'Choose a positive whole quantity.' };
+    if (state?.activeBattle?.phase === 'active' || state?.activeTravel) return { ok: false, reason: 'Cannot discard while fighting or travelling.' };
+    const inventory = state?.player?.inventoryState;
+    if (!inventory) return { ok: false, reason: 'Inventory unavailable.' };
+    return removeItemQuantityFromContainer(inventory, 'inventory', itemId, quantity);
+}

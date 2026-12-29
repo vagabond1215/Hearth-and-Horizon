@@ -130,3 +130,18 @@ test('router home command exposes canonical storage wording', () => {
     assert.match(router('containers'), /Home Safe.*accessible/s);
     assert.doesNotMatch(router('containers'), /mogHouse/);
 });
+
+
+import { discardCarriedByproduct } from '../js/text/systems/inventoryEngine.js';
+
+test('explicit fish byproduct disposal rejects invalid quantities and unrelated items', () => {
+    const inventoryState = createInventoryState();
+    const state = { player: { inventoryState } };
+    const item = { id: 'item-starfen-fish-trimmings', name: 'Fish Trimmings', kind: 'material', stackable: true, quantity: 3 };
+    assert.equal(addItemToContainer(inventoryState, 'inventory', item).ok, true);
+    for (const amount of [0, -1, 1.5, '1', 4]) assert.equal(discardCarriedByproduct(state, item.id, amount).ok, false);
+    assert.equal(discardCarriedByproduct(state, 'item-starfen-cleaned-silverfin', 1).ok, false);
+    assert.equal(discardCarriedByproduct(state, item.id, 2).remaining, 1);
+    assert.equal(discardCarriedByproduct(state, item.id, 1).ok, true);
+    assert.equal(discardCarriedByproduct(state, item.id, 1).ok, false);
+});
