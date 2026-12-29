@@ -21,7 +21,7 @@ test('version manifest separates product package persistence data and scale-cont
     assert.equal(VERSION.package, PACKAGE_VERSION);
     assert.equal(VERSION.accountSave, 5);
     assert.equal(VERSION.gameState, 25);
-    assert.equal(VERSION.data, 102);
+    assert.equal(VERSION.data, 103);
     assert.equal(VERSION.benchmark, 3);
     assert.equal(Object.hasOwn(VERSION, 'app'), false);
     assert.equal(Object.hasOwn(VERSION, 'save'), false);

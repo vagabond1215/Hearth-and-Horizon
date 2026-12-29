@@ -600,3 +600,27 @@ test('Silverfin preparation is learned at the culinary guild and retains both ou
     assert.equal(qty('item-starfen-bluekelp-broth'), 2);
     assert.equal(qty('item-starfen-fish-trimmings'), 1);
 });
+
+
+test('learned fish preparation works at Westshore but not at an adjacent unapproved coordinate', () => {
+    const state = createNewGameState({ nationId: 'mistmere' });
+    const clean = 'process-starfen-clean-silverfin';
+    const qty = id => getContainerItemQuantity(state.player.inventoryState, 'inventory', id);
+    setPositionAndDiscover(state, 'mistmere-canal-ward', getPlace('mistmere-canal-ward').coordinateSystem.start);
+    const poi = reachPoi(state, 'poi-waters-chomo-jinjahl');
+    assert.equal(enterLocalityPoi(state, poi.id).ok, true);
+    assert.equal(studyRecipeSource(state, 'book-fish-preparation').ok, true);
+    assert.equal(leaveLocalityPoi(state).ok, true);
+    for (const id of ['field-knife', 'item-starfen-silverfin']) {
+        assert.equal(addItemToContainer(state.player.inventoryState, 'inventory', { ...getCanonicalItem(id), quantity: 1 }).ok, true);
+    }
+    assert.equal(setPositionAndDiscover(state, 'great-mere-westshore', { x: 1, y: 4 }).ok, true);
+    assert.equal(startProductionWork(state, clean).ok, false);
+    assert.equal(qty('item-starfen-silverfin'), 1);
+    assert.equal(setPositionAndDiscover(state, 'great-mere-westshore', { x: 0, y: 4 }).ok, true);
+    assert.equal(startProductionWork(state, clean).ok, true);
+    advanceActiveActivityToCompletion(state);
+    assert.equal(qty('item-starfen-silverfin'), 0);
+    assert.equal(qty('item-starfen-cleaned-silverfin'), 1);
+    assert.equal(qty('item-starfen-fish-trimmings'), 1);
+});
