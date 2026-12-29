@@ -10,6 +10,7 @@ import { getCompanionDefinition } from '../data/companions.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
 import { getJob } from '../data/jobs.js';
 import { findTravelRoute } from '../systems/travelEngine.js';
+import { listReachedVillageLandDestinations, usesVillageLandApproach } from '../systems/villageLandApproachEngine.js';
 import { getPlace } from '../data/places.js';
 import { listAbilityAvailability } from '../systems/abilityEngine.js';
 import { getActiveActivityTarget } from '../systems/activityAdvanceEngine.js';
@@ -254,8 +255,18 @@ export function createContextualActions(state, nearby = null, opportunities = nu
         actions.push(directAction('context:look', 'World & Nearby', 'ui.view.open', { view: 'world' }, 'world'));
     }
 
+    // The reached village signpost exposes its actual land destinations even
+    // on a first visit. The canonical travel engine rechecks departure and entry.
+    const villageApproach = locality && usesVillageLandApproach(state.currentPlaceId);
+    if (villageApproach) {
+        for (const id of listReachedVillageLandDestinations(state)) {
+            const route = findTravelRoute(state, id);
+            if (route.ok) actions.push(directAction(`context:journey:${id}`, `Travel to ${route.destination.name}`, 'travel.start', { destinationId: id }, 'routes'));
+        }
+    }
+
     // Remembered places never imply knowledge of a new settlement crossing.
-    if (!present) {
+    if (!present && !villageApproach) {
         for (const id of Object.keys(state.atlas ?? {})) {
             if (id === state.currentPlaceId || (locality && isSettlementLocality(id))) continue;
             const route = findTravelRoute(state, id);
