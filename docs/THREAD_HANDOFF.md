@@ -138,6 +138,10 @@ Added settlementExpansionBlocks.mjs, retained JSON and regression. Deterministic
 
 Retained map-pilots/brasshaven-expanded-review.svg and BRASSHAVEN_EXPANDED_REVIEW.md. Overlay actual block and connector samples; checked disjoint partition, protected masks, staging, parcel avoidance, entry continuity and reserve endpoint. 8600 residential mixed, 3000 civic mixed, 2600 internal street reserve m². No new plots/buildings, explicit public space still unresolved. Source Check/R1/Spatial/Mistmere passed, R2 pending. Native render and owner review outstanding. Next coarse access/public space review and stable address integration contract; no live adoption without explicit approval.
 
+### Current crafting checkpoint: Part 4g Silverfin pilot (2026-12-29)
+
+Runtime and content: 4285554 preparation surface, 4e73f48 location test, 0aca510 canonical workstation integration, 8cf71a0 knife subtype authority, 8d5f308 cleaning and prepared broth recipes plus fixed Fish Preparation edition, bb4fbe7 ordinary study and execution regression. Exact bb4fbe78dd29785328b8bd1f27ded6c59e94ce09 passed Check 52458860927, R1 52458860890 and Spatial 52458860943; R2 52458860911 and Mistmere 52458860972 running at inspection. a5a65a2feb91351de1206dd77df11c4285a5f22f adds two-output atomic storage regression; not yet validated. Preserve independent map work. Whole-fish cooking remains unchanged. Initial pilot requires entered Tavi Meren venue and carried/equipped knife, produces cleaned raw fish and retained trimmings. No automatic disposal. Next reconcile data/system version manifest and audit, then inspect traversable shore authority for bounded outdoor extension. First Playable not accepted. No owner decision or scheduled monitoring required.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
