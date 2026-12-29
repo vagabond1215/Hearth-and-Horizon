@@ -140,6 +140,8 @@ Retained map-pilots/brasshaven-expanded-review.svg and BRASSHAVEN_EXPANDED_REVIE
 
 ### Current crafting checkpoint: Part 4g Silverfin pilot (2026-12-29)
 
+Exact 587dc481182e2f6e07754cc1a0ec049a22011e01 passed Check 52459101236, R1 52459101218, R2 52459101231, Spatial 52459101217 and Mistmere 52459101174. Indoor pilot and atomic storage regression validated. Data 103 records the new content; state/account/product unchanged. Next inspect outdoor tile authority.
+
 Runtime and content: 4285554 preparation surface, 4e73f48 location test, 0aca510 canonical workstation integration, 8cf71a0 knife subtype authority, 8d5f308 cleaning and prepared broth recipes plus fixed Fish Preparation edition, bb4fbe7 ordinary study and execution regression. Exact bb4fbe78dd29785328b8bd1f27ded6c59e94ce09 passed Check 52458860927, R1 52458860890 and Spatial 52458860943; R2 52458860911 and Mistmere 52458860972 running at inspection. a5a65a2feb91351de1206dd77df11c4285a5f22f adds two-output atomic storage regression; not yet validated. Preserve independent map work. Whole-fish cooking remains unchanged. Initial pilot requires entered Tavi Meren venue and carried/equipped knife, produces cleaned raw fish and retained trimmings. No automatic disposal. Next reconcile data/system version manifest and audit, then inspect traversable shore authority for bounded outdoor extension. First Playable not accepted. No owner decision or scheduled monitoring required.
 
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
@@ -468,7 +470,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    25
-Data:          102
+Data:          103
 Benchmark:     3
 ```
 
