@@ -1,3 +1,4 @@
+import { evaluateVillageMerchantAccess, usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import { reconcileResearch } from './researchEngine.js';
 import { getConnectionsFrom, getPlace } from '../data/places.js';
 import { getPointOfInterest, getPoisAtGrid, getPoisForPlace } from '../data/pointsOfInterest.js';
@@ -682,6 +683,10 @@ export function performLocalityPoiAction(state, poiId, action = 'talk') {
         return ok('locality.poi-inspected', `You take a closer look at ${getPlayerFacingPoiName(state, poi)}. ${poi.notes}`, { poiId: poi.id, action: 'inspect' });
     }
     if (!poi.actions.includes(canonicalAction)) return fail('locality.poi-action-unsupported', 'That action is not available here.');
+    if (canonicalAction === 'shop' && usesVillageMerchantAccess(state.currentPlaceId)) {
+        const access = evaluateVillageMerchantAccess(state, poi.id);
+        if (!access.ok) return fail(access.code, access.reason);
+    }
     if (availability.scheduled && !availability.available) {
         return fail('locality.poi-unavailable-now', describeUnavailablePoi(availability), {
             poiId: poi.id,
