@@ -1,6 +1,6 @@
 import { listEquipmentCatalogEntries } from './equipmentCatalog.js';
 
-export const PRODUCTION_REQUIREMENT_AUTHORITY_VERSION = 1;
+export const PRODUCTION_REQUIREMENT_AUTHORITY_VERSION = 2;
 
 export const WORKSTATION_TAGS = Object.freeze([
     'forge',
@@ -23,7 +23,8 @@ export function listCanonicalPortableToolTagProviders() {
         const portableTool = entry?.family === 'tool' || tags.has('tool');
         if (!portableTool || entry?.kind !== 'equipment') continue;
 
-        for (const tag of tags) {
+        // Match the canonical portable-tool subtype accepted by the runtime binding resolver.
+        for (const tag of [...tags, entry.subtype]) {
             const normalized = String(tag ?? '').trim();
             if (!normalized || GENERIC_TOOL_TAGS.has(normalized)) continue;
             if (!providers.has(normalized)) providers.set(normalized, []);
