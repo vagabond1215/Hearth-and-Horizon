@@ -39,3 +39,24 @@ test('current marker exposes only the projected POI label in its tooltip', () =>
  assert.equal((html.match(/map-current/g)||[]).length,1);
  assert.doesNotMatch(html,/<button|data-intent=/);
 });
+
+test('physical markers fit only visible positions with equal scale and an escaped current label', () => {
+    const render = (x,y) => renderSettlementAddressMap({
+        mode: 'physical', currentPoi: { label: 'Forge <hall>' },
+        cells: [{ x, y, current: false }, { x: x + 20, y: y + 10, current: true }],
+    });
+    const html = render(455,315);
+    assert.equal(html, render(0,0));
+    assert.match(html, /Approximate positions/);
+    assert.match(html, /You are here: Forge &lt;hall&gt;/);
+    assert.match(html, /<rect class="map-cell" x="13" y="15"/);
+    assert.match(html, /map-current" cx="224" cy="122"/);
+    assert.doesNotMatch(html, /<line|<path|<button|<a |data-intent|onclick|sector|parcel|addressKey|brasshaven|455|315/);
+});
+
+test('one physical location stays centered regardless of the unseen district extent', () => {
+    const html = renderSettlementAddressMap({ mode: 'physical', cells: [{ x: 455, y: 315, current: true }] });
+    assert.match(html, /map-current" cx="120" cy="70"/);
+    assert.match(html, /<title>You are here<\/title>/);
+    assert.doesNotMatch(html, /455|315|<button|data-move/);
+});

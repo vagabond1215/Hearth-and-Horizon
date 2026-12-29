@@ -4,13 +4,9 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-28)
 
-### Current geographic checkpoint: 04a authorized (2026-12-29)
+### Geographic checkpoint 04a (2026-12-29) — complete locally
 
-Owner explicitly approved the shared-street Brasshaven candidate as provisional physical geography for initial read-only presentation, retaining existing movement and discovery. This supersedes the mapping approval hold for 04a only; independent visual/browser evidence remains outstanding. No approval of physical navigation, property ownership, new canonical destinations or maturity promotion. Source e0e2537667f40db35102b5b0c2e3b15d079c93e4: Check 52457983146, R1 52457983245 and Spatial 52457983227 passed; R2 52457983179 and Mistmere 52457983178 in progress. Next bounded implementation follows BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md: native Codex preferred, approved reference revision, knowledge-filtered physical markers, schematic fallback, focused tests and browser review. No native execution available in this connector session; approval recorded without runtime changes.
-
-### Current geographic checkpoint: 04a preparation (2026-12-29)
-
-Read-only physical map integration contract prepared in docs/map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md. Existing atlasEngine, spatialKnowledgeProjection, minimapModel, gameViewModel and domRenderer remain unchanged. Source 6134175ed9717a40a90d6672878b8394c84e7ba0: R1 52457692722 and Spatial 52457692769 passed; Check 52457692724, R2 52457692776 and Mistmere 52457692768 in progress at inspection; no open PRs. Next: owner visual/mapping approval of shared-street candidate, then separately authorized 04a presentation-only implementation. Do not start live adoption without approval. No new road engineering, save changes or movement permissions. Documentation-only validation pending.
+[Read-only presentation](../map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Independent visual review is outstanding. No 04b, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 

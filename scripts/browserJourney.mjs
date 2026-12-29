@@ -389,6 +389,27 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const market = 'Brasshaven Market Ring';
             const ward = 'Brasshaven Delvers’ Ward';
             const foundry = 'Brasshaven Foundry Hall';
+            async function checkLocalMap(stage, physical) {
+                const before = await page.locator('.time-status').innerText();
+                const district = await place();
+                await view('Area');
+                const map = page.locator('.settlement-address-map');
+                const current = map.locator('.map-current');
+                if (await current.count() !== 1 || await map.locator('line, path, button, a, [data-intent]').count()) {
+                    throw new Error('Expected a read-only map with one current marker');
+                }
+                const note = await map.locator('.address-map-note').innerText();
+                if (!note.includes(physical ? 'Approximate positions' : 'physical layout not mapped')) throw new Error('Wrong map at ' + stage);
+                const title = await current.locator('title').textContent();
+                if (/poi-|sector-|parcel-|brasshaven-/.test(await map.innerHTML())) throw new Error('Internal map identity exposed');
+                const markers = await map.locator('.map-cell').count();
+                if (stage === 'arrival' && (markers !== 1 || title !== 'You are here')) throw new Error('Unexpected arrival knowledge');
+                if (stage === 'guild' && (markers < 2 || !/^You are here: .+/.test(title))) throw new Error('Missing visited marker or current knowledge label');
+                (report.journey.localMaps ??= []).push({ stage, district, markers, title, note });
+                await shot('local-map-' + stage);
+                await view('World');
+                if (await place() !== district || await page.locator('.time-status').innerText() !== before) throw new Error('Map inspection advanced play');
+            }
             async function findCard(card, description) {
                 await view('World');
                 for (let i = 0; i < 32 && await card().count() === 0; i++) {
@@ -428,8 +449,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             }
             await stage('discover remembered district crossings', async () => {
                 if (await place() !== market) throw new Error('Expected fresh Market Ring start');
+                await checkLocalMap('arrival', true);
                 // Go to the ward and return by ordinary discovery/crossing controls.
                 await cross(ward);
+                await checkLocalMap('ward', true);
                 await cross(market);
                 await findCard(() => route(foundry), foundry);
                 await findCard(guild, 'goldsmithing guild');
@@ -446,6 +469,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await route(foundry).count() !== 1 || await routeButton(foundry).count()) throw new Error('Inside guild route should be remembered but crossing blocked');
                 await click(context().getByRole('button', { name: 'Leave', exact: true }));
                 if (await routeButton(foundry).count() !== 1 || !/^Retrace your steps toward /.test(await routeButton(foundry).innerText())) throw new Error('Remembered Foundry crossing not recoverable after leaving guild');
+                await checkLocalMap('guild', true);
             });
             await stage('return to remembered district and reopen', async () => {
                 const before = await page.locator('.time-status').innerText();
@@ -459,6 +483,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 if (await place() !== foundry) throw new Error('Did not reach Foundry Hall');
                 await saveAndReopen();
                 if (await place() !== foundry) throw new Error('District crossing did not persist');
+                await checkLocalMap('foundry', false);
                 await view('World');
                 const network = world().locator('.locality-network');
                 const marketNode = network.locator('[data-network-node="brasshaven-market-ring"]');

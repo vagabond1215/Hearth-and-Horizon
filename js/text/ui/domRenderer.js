@@ -331,22 +331,40 @@ function renderSceneView(model, uiState = {}) {
 
 // Settlement addresses are remembered locations, not a physical road survey.
 export function renderSettlementAddressMap(map) {
-    // Logical addresses only: no inferred streets, facing, or undiscovered geometry.
-    const cells = ['grid', 'topology'].includes(map?.mode) ? map.cells ?? [] : [];
+    const physical = map?.mode === 'physical';
+    const cells = ['grid', 'topology', 'physical'].includes(map?.mode) ? map.cells ?? [] : [];
     const width = Math.max(1, map?.width ?? 1);
     const height = Math.max(1, map?.height ?? 1);
-    const svgWidth = Math.max(160, width * 20 + 20);
-    const svgHeight = Math.max(100, height * 20 + 20);
+    const svgWidth = physical ? 240 : Math.max(160, width * 20 + 20);
+    const svgHeight = physical ? 140 : Math.max(100, height * 20 + 20);
     const offsetX = (svgWidth - width * 20) / 2;
     const offsetY = (svgHeight - height * 20) / 2;
+    const fit = physical && cells.length ? fitPhysicalMarkers(cells, svgWidth, svgHeight) : null;
     const markers = cells.map(cell => {
-        const x = offsetX + (cell.x + .5) * 20;
-        const y = offsetY + (cell.y + .5) * 20;
-        return cell.current
-            ? `<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>${escapeHtml(map.currentPoi?.label ? `You are here: ${map.currentPoi.label}` : 'You are here')}</title></circle>`
-            : `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6"><title>Remembered location</title></rect>`;
+        const { x, y } = fit ? fit(cell) : { x: offsetX + (cell.x + .5) * 20, y: offsetY + (cell.y + .5) * 20 };
+        if (!cell.current) return `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6"><title>Remembered location</title></rect>`;
+        const title = map.currentPoi?.label ? 'You are here: ' + map.currentPoi.label : 'You are here';
+        const ring = physical ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="var(--accent-strong)" aria-hidden="true"/>` : '';
+        return `${ring}<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>${escapeHtml(title)}</title></circle>`;
     }).join('');
-    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers}</svg><div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Visited</span></div><p class="address-map-note">Known addresses only · physical layout not mapped</p>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
+    const note = physical ? 'Approximate positions · Nearby addresses may share a marker' : 'Known addresses only · physical layout not mapped';
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers}</svg><div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Visited</span></div><p class="address-map-note">${note}</p>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
+}
+
+// Preserve east/south orientation and equal scale on both axes. Only the
+// visible samples determine the bounds, including a lone point at the center.
+function fitPhysicalMarkers(cells, width, height) {
+    const xs = cells.map(cell => cell.x);
+    const ys = cells.map(cell => cell.y);
+    const left = Math.min(...xs);
+    const top = Math.min(...ys);
+    const dx = Math.max(...xs) - left;
+    const dy = Math.max(...ys) - top;
+    const scale = Math.min((width - 32) / Math.max(dx, 1), (height - 32) / Math.max(dy, 1));
+    return cell => ({
+        x: width / 2 + (cell.x - left - dx / 2) * scale,
+        y: height / 2 + (cell.y - top - dy / 2) * scale,
+    });
 }
 
 function renderSceneCombat(combat) {

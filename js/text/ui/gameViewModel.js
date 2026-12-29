@@ -46,6 +46,7 @@ import { getTimedTaskProgress, listTimedTasks } from '../systems/timedTaskEngine
 import { createTransportServiceBoard } from '../systems/transportServiceBoardEngine.js';
 import { getBackstory } from '../data/characterCreationContent.js';
 import { describeWorldTime, ensureWorldTimeState } from '../systems/worldTimeEngine.js';
+import { createPhysicalMap } from './brasshavenPhysicalMap.js';
 import { createMinimapModel } from './minimapModel.js';
 import { createScenePresentation } from './scenePresentation.js';
 import { localityEntryLabel, localityApproachLabel, localityCrossingLabel, localityInteractionLabel } from '../systems/localityNarrative.js';
@@ -121,7 +122,7 @@ export function createGameViewModel(state, uiState = {}) {
         contextualActions,
         actionMenu: groupContextActions(contextualActions),
         localityDirectory: createLocalityDirectoryModel(state),
-        localityMap: navigationMode === 'locality' ? createMinimapModel(state) : null,
+        localityMap: navigationMode === 'locality' ? (createPhysicalMap(state) ?? createMinimapModel(state)) : null,
         transportDesk,
         settlementServices,
         spellbook,

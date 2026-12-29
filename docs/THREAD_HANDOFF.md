@@ -2,21 +2,17 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: PSE-03E.6C (2026-12-27)
+## Active restart checkpoint: Geography 04a (2026-12-29)
 
-Five-unit research lifecycle complete. [Checkpoint and evidence](#checkpoint) supersede historical assignments. First Playable remains unaccepted.
+Read-only map presentation complete locally. Earlier geography assignments are superseded. Preserve concurrent non-geographic work and First Playable gates.
 
 ### Owner operating policy (2026-12-28)
 
 Do not create scheduled tasks, automated monitoring, reminders or recurring GitHub status checks unless the owner explicitly requests them. Inspect hosted validation at normal development checkpoints, not through scheduled polling. Pending validation is evidence outstanding, not a confirmed failure or blanket development blocker. Continue productive bounded work while checks run: source inspection, implementation preparation, design documentation, dependency analysis and independent authorized changes that do not compromise pending evidence or conflict with runtime work. If a runtime change genuinely depends on a pending result, record the specific dependency and select the next independent authorized task. Diagnose confirmed failures according to their scope; preserve exact-SHA evidence and distinguish pending, failed, passed and not-run checks. Do not repeatedly end a development pass solely because CI is running. Existing acceptance gates, session budgets and coordinated-edit rules remain in force.
 
-### Current geographic checkpoint: 04a authorized (2026-12-29)
+### Geographic checkpoint 04a (2026-12-29) — complete locally
 
-Owner explicitly approved the shared-street Brasshaven candidate as provisional physical geography for initial read-only presentation, retaining existing movement and discovery. This supersedes the mapping approval hold for 04a only; independent visual/browser evidence remains outstanding. No approval of physical navigation, property ownership, new canonical destinations or maturity promotion. Source e0e2537667f40db35102b5b0c2e3b15d079c93e4: Check 52457983146, R1 52457983245 and Spatial 52457983227 passed; R2 52457983179 and Mistmere 52457983178 in progress. Next bounded implementation follows BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md: native Codex preferred, approved reference revision, knowledge-filtered physical markers, schematic fallback, focused tests and browser review. No native execution available in this connector session; approval recorded without runtime changes.
-
-### Current geographic checkpoint: 04a preparation (2026-12-29)
-
-Read-only physical map integration contract prepared in docs/map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md. Existing atlasEngine, spatialKnowledgeProjection, minimapModel, gameViewModel and domRenderer remain unchanged. Source 6134175ed9717a40a90d6672878b8394c84e7ba0: R1 52457692722 and Spatial 52457692769 passed; Check 52457692724, R2 52457692776 and Mistmere 52457692768 in progress at inspection; no open PRs. Next: owner visual/mapping approval of shared-street candidate, then separately authorized 04a presentation-only implementation. Do not start live adoption without approval. No new road engineering, save changes or movement permissions. Documentation-only validation pending.
+[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Independent visual review is outstanding. No 04b, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
@@ -485,13 +481,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Hosted exact merged SHA 5235fab9acc7ae9e6c6784e05ecbca30346fde5d: Check 52221750032, R1 52221749927, R2 52221749893, Spatial 52221749942 and Mistmere 52221749921 all PASS. R2 job 161489091439 confirms scripted journey, locality, introductory natural hunt, unassisted trade and natural wire steps passed; assisted lanes are not E3, and advanced Barkboar is nonblocking (raw outcome not independently verified). No open PRs. Connector source review confirms production accepts learned OR accessible reference, with ordinary tool, facility, material and proficiency requirements; recipeKnowledge regression explicitly tests no compulsory study. Existing hosted wire scenario passes, including reference-backed production and sale. No confirmed minimum crafting blocker from this review. Do not add comprehension gates or outcome modifiers. Native closure review should verify remaining player-facing blocker clarity and then proceed to continuous fresh-character journey if no defect. Independent human evidence and native artifact inspection remain outstanding. No runtime or version changes.
+Verified main and origin/main at 153066885a9dfabb00a6fcc83376460e9e33ca4e before edits. Clean fast-forward from 5235fab9. No open PRs. Hosted evidence covers the parent only.
 
-Implementation 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff and remote planning commit 91108926c2dfd779ac9cc863794c5c8205efdfec share base 5ca3b9853a42ecad4da085b5bc7adc852b57f983. No open PRs at reconciliation. Remote planning Check 52221245733, R1 52221245627 and Spatial 52221245705 passed. R2 52221245746 and Mistmere 52221245631 were pending. Verify hosted results for the actual merged SHA separately.
+Hosted evidence: 153066885a9dfabb00a6fcc83376460e9e33ca4e | Check 52477617578 | Job 162344110022 | success
 
-Hosted evidence: 5ca3b9853a42ecad4da085b5bc7adc852b57f983 | Check 52213512534 | Job 161462702852 | success
-
-Shared base only. R1 52213512514, R2 52213512468, Spatial 52213512501 and Mistmere 52213512463 passed.
+R1 52477617458, R2 52477617537, Spatial 52477617721 and Mistmere 52477617551 passed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -504,11 +498,19 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PSE-03E | PSE-03E.6C | complete-local
+Assignment: Geography | Geography.04a | complete-local
+
+See the 04a checkpoint above. Retain parallel crafting and First Playable work separately.
+
+### Earlier manufacturing assignment
 
 Game State 25 requires manufacturingProgression v2 and validates pending research. Data 102 owns gain, cap and minutes. Account format unchanged. No State 24 migration. First Playable unaccepted.
 
 ## Validation
+
+04a development checks passed 26/26 focused, R1 15/15 and locality 10/10 with QA off. Final implementation evidence pending.
+
+### Historical E.6C evidence
 
 Node 24.14.1 focused tests passed 137/137 across 24 files. At 43f77fbf9fdadf2e09d5bbf4558c3b76304254ff, npm run check passed repository audit, 1260/1260 tests (zero skips), census, benchmark and three-sample benchmark. QA-off R1 rerun passed 15/15 on this SHA. Additional console location logging identified the baseline 404 as /favicon.ico. Local evidence under artifacts/browser-baseline/e6c-wire/check-43f77fbf.log and e6c-r1-43f77fbf/report.json.
 
@@ -525,6 +527,10 @@ R2 logs 51734248446 and 51738226650 showed repeated Observe despite known descri
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+Added brasshavenPhysicalMap, the optional locality view model and visible-only marker fitting. Extended three test files and the existing locality journey. The approved subset has 75 addresses on 39 outdoor cells. All 16 interior addresses fall back. No runtime dependency, generated asset edits, schema or version changes.
+
+### Prior work
 
 Added [subject research](MANUFACTURING_KNOWLEDGE_AND_RESEARCH.md#e6c-implementation-game-state-25-data-102) to Craft references and the existing hands-on activity system. Duration uses start Intelligence and subject score. Finish, manual waits and scheduled simulation share resolution. Access loss or cancellation releases the task without credit. Completion commits capped score, event count and durable unit ID once. Preserved recipe access, familiarity, discovery, work proficiency and practice. Added --research to the wire and Mistmere probes.
 
@@ -558,6 +564,8 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
+Independent visual acceptance and hosted checks for the new commit remain open. The full development geography stays outside player presentation.
+
 Merged runtime hosted validation passed as recorded above; independent human acceptance remains outstanding. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 
 New furniture, satchel and land access require owner decisions on tenure, physical placement, container contents and conversion. No migration performed. A further 71 process classifications require review. Transport cargo derives from carried load. First-stack sale and transfer restrictions remain.
@@ -565,6 +573,10 @@ New furniture, satchel and land access require owner decisions on tenure, physic
 Deferred outside PSE-03 are independent homeland and spawn choices, inherited unlocks, starting bundles, creator length, Journal guidance versus suggested projects, combat message prioritization, broader identity replacement, physical-device usability, screen-reader evaluation and independent human acceptance. Preserve the existing Light and Dark palette contract. Former Pages links and private integrations remain operational debt. CP-02 and R3b require separate authorization. First Playable remains unaccepted pending a continuous ordinary fresh-profile journey, independent human evidence and user approval. Turning clearance unresolved. Greedy distance order, conservative bounds and provisional thresholds limit the search. No useful Iron Quay alternative found within those limits. Human physical map approval remains required.
 
 ## Next bounded action
+
+Geography stops at 04a. On selection, independently review arrival, shared markers, guild knowledge and interior fallback against the approved mapping. Record discrepancies before any separate 04b or 04c decision.
+
+### Earlier and parallel work
 
 Immediate blocker: regression repair for the approved Codex navigation; successor hosted validation pending. Inspected main d8511232a1073213d716c85f77ce50c8467b7678; no open PRs. Check 52257492903 (job 161603034427) audit passed, 1265/1266 tests passed, one failure at tests/playerPointOfViewPresentation.test.js:42 expecting the contacts heading on the default Maps section; census and benchmarks skipped. R1 52257492960 (job 161603034978) failed compact views waiting for the deliberately removed Codex All button; downstream steps not run. Same failures confirmed on 7903ec91c20a1e034bc70e5de3577c57ce0a575d (Check 52255493198, R1 52255493249; Spatial 52255493138 passed; R2 52255493697 and Mistmere 52255493407 cancelled). Wallet parent cc934f4ff926294e1dbfaa3f4fc0e3adb824107a Check 52255918610 and R1 52255918701 failed, Mistmere 52255918697 and Spatial 52255918599 passed, R2 52255918551 cancelled. Starting-head Spatial 52257492932 passed; R2 52257492917 and Mistmere 52257492980 running at inspection.
 
@@ -609,7 +621,7 @@ AGENTS, DEVELOPMENT_DIRECTION, WORLD_IDENTITY_AND_CONTENT_POLICY, ROADMAP, VERSI
 
 ## Standard Restart
 
-Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. E.6C is complete locally. Resume only the next authorized crafting closure review.
+Read AGENTS and current authorities. Refresh both tips and checks. Preserve recovery material, knowledge boundaries and phase gates. Geography 04a is complete locally. Do not resume earlier map proposals or advance without a named order.
 
 
 ### Geographic checkpoint 03g.2
