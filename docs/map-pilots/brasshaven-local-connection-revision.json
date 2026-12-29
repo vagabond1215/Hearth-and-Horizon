@@ -1,0 +1,36 @@
+{
+  "kind": "development-local-connection-revision",
+  "canonical": false,
+  "legalEdge": false,
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "groups": [
+    {
+      "root": 2622,
+      "path": [
+        3302,
+        3206,
+        3110,
+        3014,
+        2918
+      ],
+      "lengthMeters": 40,
+      "status": "reserve-endpoint-candidate",
+      "legalEdge": false
+    },
+    {
+      "root": 3502,
+      "path": [
+        3507,
+        3411,
+        3315,
+        3219,
+        3123,
+        3027
+      ],
+      "lengthMeters": 50,
+      "status": "reserve-endpoint-candidate",
+      "legalEdge": false
+    }
+  ]
+}

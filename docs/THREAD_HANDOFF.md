@@ -103,6 +103,11 @@ Retained brasshaven-expansion-candidates.json and brasshaven-expansion-review.sv
 
 Added settlementLocalConnections.mjs and retained candidate JSON with regression. Compact roots 2622 and 3502 screened using deterministic four-neighbor search across unassigned dry samples, avoiding other expansion envelopes and protected cells except existing road reserve endpoint. Results [{"root":2622,"path":[],"lengthMeters":null,"status":"unresolved","legalEdge":false},{"root":3502,"path":[],"lengthMeters":null,"status":"unresolved","legalEdge":false}]. Road reserve endpoint is not a verified centerline junction; no grade, actual access or legal edge inferred. Next inspect endpoint and coarse terrain suitability, then allocate local street and civic/residential blocks. Exact 063645d Check 52404708161/R1 52404708112/Spatial 52404708108/Mistmere 52404708143 passed; R2 52404708141 running. Connector execution only, native successor pending. No runtime adoption.
 
+
+### Geographic milestone 03f.4b: revised corridor screening
+
+Added settlementLocalConnectionRevision.mjs and retained JSON, regression. Allows unallocated neighborhood sample envelopes inside districts, protects all staging, parcels, access/infrastructure and excluded/reserved masks including endpoints. Results [{"root":2622,"path":[3302,3206,3110,3014,2918],"lengthMeters":40,"status":"reserve-endpoint-candidate","legalEdge":false},{"root":3502,"path":[3507,3411,3315,3219,3123,3027],"lengthMeters":50,"status":"reserve-endpoint-candidate","legalEdge":false}]. Road reserve contact only, no actual junction or terrain clearance established. Exact 9527fd6 all five passed Check 52407110227/R1 52407110273/Spatial 52407110222/Mistmere 52407110244/R2 52407110330. Connector executed; native successor pending. Next inspect remaining obstacles or successful endpoint and allocate preliminary blocks only where justified. No runtime adoption.
+
 ### Current crafting checkpoint: Part 4g location contract (2026-12-28)
 
 Portable tool test 3ee3d71ce49443944c086b77af241a7d0cb07d73 passed Check 52345412854, R1 52345412893 and Spatial 52345413002; R2 52345412895 and Mistmere 52345412923 cancelled, not failed. Current parent d291ee484c7cf8bf70d4078883d81bb055d17893 is independent terrain planning; preserve it. No push workflows returned for that exact parent at inspection.
