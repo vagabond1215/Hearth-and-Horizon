@@ -1,3 +1,4 @@
+import { evaluateVillageMerchantAccess, usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import { planCoinCredit, planCoinDebit } from './walletEngine.js';
 import { formatCurrencyAmount, formatCurrencyBalance } from '../data/currencyCatalog.js';
 import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
@@ -16,8 +17,9 @@ export function buyFromCurrentShop(state, itemQuery = '', shopQuery = '') {
 }
 
 export function buyFromCurrentShopAction(state, itemQuery = '', shopQuery = '') {
-    const shopPoi = findCurrentShopPoi(state, shopQuery);
-    if (!shopPoi) return failure('shop.not-found', 'There is no matching shop at this coordinate.', { itemQuery, shopQuery });
+    const access = resolveCurrentShopAccess(state, shopQuery);
+    if (!access.ok) return failure(access.code, access.reason, { itemQuery, shopQuery });
+    const shopPoi = access.poi;
 
     const catalog = getShopCatalogForPoi(shopPoi.id);
     if (!catalog) return failure('shop.catalog-missing', `${shopPoi.name} has no shop catalog yet.`, { shopPoiId: shopPoi.id });
@@ -85,8 +87,9 @@ export function sellToCurrentShop(state, itemQuery = '', shopQuery = '') {
 }
 
 export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
-    const shopPoi = findCurrentShopPoi(state, shopQuery);
-    if (!shopPoi) return failure('shop.not-found', 'There is no matching shop at this coordinate.', { itemQuery, shopQuery });
+    const access = resolveCurrentShopAccess(state, shopQuery);
+    if (!access.ok) return failure(access.code, access.reason, { itemQuery, shopQuery });
+    const shopPoi = access.poi;
 
     const catalog = getShopCatalogForPoi(shopPoi.id);
     if (!catalog) return failure('shop.catalog-missing', `${shopPoi.name} has no shop catalog yet.`, { shopPoiId: shopPoi.id });
@@ -148,6 +151,16 @@ export function sellToCurrentShopAction(state, itemQuery = '', shopQuery = '') {
 }
 
 export function findCurrentShopPoi(state, shopQuery = '') {
+    return resolveCurrentShopAccess(state, shopQuery).poi;
+}
+
+function resolveCurrentShopAccess(state, shopQuery) {
+    if (usesVillageMerchantAccess(state?.currentPlaceId)) return evaluateVillageMerchantAccess(state, shopQuery);
+    const poi = findLegacyContextualShop(state, shopQuery);
+    return poi ? { ok: true, poi } : { ok: false, poi: null, code: 'shop.not-found', reason: 'There is no matching shop at this coordinate.' };
+}
+
+function findLegacyContextualShop(state, shopQuery) {
     const pois = getContextualPois(state).filter((poi) => poi.actions.includes('shop'));
     if (!shopQuery) return pois.find((poi) => poi.id === state.activePoiId) ?? pois[0] ?? null;
     const normalized = normalize(shopQuery);
