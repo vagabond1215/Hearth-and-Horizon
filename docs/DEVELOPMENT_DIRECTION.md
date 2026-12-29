@@ -1,5 +1,12 @@
 # Development Direction
 
+## Owner-approved fantasy-first transportation policy (2026-12-29)
+
+Shared streets are the default: pedestrians, horses, pack animals and occasional wagons share dirt, gravel, cobbled or paved routes. Sidewalks are not a standard generated layer or a required property-access feature. Raised walks, arcades, steps and dedicated footpaths are optional local architectural or functional features. Use inns, shops, yards, stables, markets and organic settlement growth as the design context, not modern motor traffic or zoning standards.
+
+Generate approximate route geometry, width or capacity class, surface, supported modes, broad terrain difficulty, obstacles and destination connections. Use lightweight generation-time suitability; do not require exact junction radii, swept paths, continuous grade optimization, curbs, lane separation, traffic simulation or detailed earthworks. Retain existing engineering pilots as optional diagnostics, not integration gates. Investigate specific physical obstructions only when they affect believable access or gameplay. Preserve water crossings, protected land, irregular terrain-following property boundaries, distinct indoor/outdoor topology, canonical movement authority and character knowledge. Land use describes function and compatible mixed uses, not mandatory modern zoning. No new runtime simulation or schema change authorized by this policy.
+
+
 This document is the design north star for the project. It defines the product laws that should survive implementation changes and the architectural direction that future work should follow.
 
 The project is an **original text-first persistent fantasy life RPG**, currently using the working title **Hearth & Horizon**. Earlier FFXI-derived code and data remain useful research/reference material, but inherited world identity, proper nouns, class terminology, and content catalogs are not the target product.

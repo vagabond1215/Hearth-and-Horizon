@@ -1,4 +1,11 @@
 # Native geographic contracts and consolidation (L4g.2a)
+
+## Owner-approved fantasy-first transportation policy (2026-12-29)
+
+Shared streets are the default: pedestrians, horses, pack animals and occasional wagons share dirt, gravel, cobbled or paved routes. Sidewalks are not a standard generated layer or a required property-access feature. Raised walks, arcades, steps and dedicated footpaths are optional local architectural or functional features. Use inns, shops, yards, stables, markets and organic settlement growth as the design context, not modern motor traffic or zoning standards.
+
+Generate approximate route geometry, width or capacity class, surface, supported modes, broad terrain difficulty, obstacles and destination connections. Use lightweight generation-time suitability; do not require exact junction radii, swept paths, continuous grade optimization, curbs, lane separation, traffic simulation or detailed earthworks. Retain existing engineering pilots as optional diagnostics, not integration gates. Investigate specific physical obstructions only when they affect believable access or gameplay. Preserve water crossings, protected land, irregular terrain-following property boundaries, distinct indoor/outdoor topology, canonical movement authority and character knowledge. Land use describes function and compatible mixed uses, not mandatory modern zoning. No new runtime simulation or schema change authorized by this policy.
+
 Status: E0 design contract; no runtime adoption. Broad Bench provisional. Existing geography and settlement plans remain authoritative. This document consolidates external research into native implementation boundaries, not new canonical data.
 ## Existing owners and adapters
 - geographyProfilePilot.mjs supplies terrain to brasshavenApproachPilot.mjs; preserve terrain and screened five approach relationships. practicalRoadPilot.mjs owns freight/local/pack physical profiles (3/2/1m candidate widths); engineeredRoadPilot.mjs owns continuous search, rounding and corridor screening. Do not duplicate grade policy.
