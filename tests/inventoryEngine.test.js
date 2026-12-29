@@ -132,7 +132,7 @@ test('router home command exposes canonical storage wording', () => {
 });
 
 
-import { discardCarriedByproduct } from '../js/text/systems/inventoryEngine.js';
+import { createInventoryState, discardCarriedByproduct } from '../js/text/systems/inventoryEngine.js';
 
 test('explicit fish byproduct disposal rejects invalid quantities and unrelated items', () => {
     const inventoryState = createInventoryState();
@@ -141,6 +141,12 @@ test('explicit fish byproduct disposal rejects invalid quantities and unrelated 
     assert.equal(addItemToContainer(inventoryState, 'inventory', item).ok, true);
     for (const amount of [0, -1, 1.5, '1', 4]) assert.equal(discardCarriedByproduct(state, item.id, amount).ok, false);
     assert.equal(discardCarriedByproduct(state, 'item-starfen-cleaned-silverfin', 1).ok, false);
+    state.travel = { active: true };
+    assert.equal(discardCarriedByproduct(state, item.id, 1).ok, false);
+    state.travel.active = false;
+    state.activeBattle = { phase: 'active' };
+    assert.equal(discardCarriedByproduct(state, item.id, 1).ok, false);
+    state.activeBattle = null;
     assert.equal(discardCarriedByproduct(state, item.id, 2).remaining, 1);
     assert.equal(discardCarriedByproduct(state, item.id, 1).ok, true);
     assert.equal(discardCarriedByproduct(state, item.id, 1).ok, false);
