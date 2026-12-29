@@ -171,3 +171,17 @@ test('food preparation pilot requires actual entry to the authored culinary venu
     assert.equal(hasFoodPreparationSurface(state), false);
     assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, false);
 });
+
+
+test('outdoor food preparation is restricted to the authored Westshore land stop', () => {
+    const state = createNewGameState();
+    state.currentPlaceId = 'great-mere-westshore';
+    state.position = { placeId: state.currentPlaceId, x: 0, y: 4 };
+    assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, true);
+    assert.equal(hasWorkstationTags(state, ['kitchen']).ok, false);
+    state.position.x = 1;
+    assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, false);
+    state.position.x = 0;
+    state.currentPlaceId = 'reedcrown-isle';
+    assert.equal(hasWorkstationTags(state, ['food-preparation']).ok, false);
+});

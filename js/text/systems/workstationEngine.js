@@ -75,7 +75,16 @@ export function hasWorkstationTags(state, requiredTags = [], explicitTags = []) 
 // settlement, merchant, or outdoor workstation grant.
 const FOOD_PREPARATION_POIS = Object.freeze(['poi-waters-chomo-jinjahl']);
 
+// Authored firm-ground pilot at the East Fen Shore Track land-route stop.
+export function hasOutdoorFoodPreparationSurface(state) {
+    return state?.currentPlaceId === 'great-mere-westshore'
+        && !state.activePoiId
+        && state.position?.x === 0
+        && state.position?.y === 4;
+}
+
 export function hasFoodPreparationSurface(state) {
+    if (hasOutdoorFoodPreparationSurface(state)) return true;
     return getContextualPois(state).some(poi =>
         FOOD_PREPARATION_POIS.includes(poi.id)
         && state.activePoiId === poi.id);
