@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: Geography 04b preparation (2026-12-29)
+## Active restart checkpoint: Geography 04b.2 preparation (2026-12-29)
+
+[Authority and parity audit](map-pilots/BRASSHAVEN_PROPERTY_ASSOCIATION_PREPARATION.md#04b2-canonical-address-and-existing-authority-audit-2026-12-29) complete as source review at 35e8a503f85a27b5269d8ffdbd260c91a3b9aab4. Connector calculation matches all 19 authored POI addresses, no mismatches. Native import regression not run. Check 52546631906, R1 52546631679, Spatial 52546631728 and Mistmere 52546631790 passed; R2 52546631882 running at inspection, no open PRs. Inspected locality, shop, facility, production, reference, inventory, projects, home infrastructure, cultivation and persistence boundaries. No general tenure owner identified in inspected sources. Recommend three group-level candidate associations (Market Ring 2,3 and 3,2; Iron Quay 2,2; 7 POIs); other five outdoor groups stay development-only and both Foundry groups null. Recommendation is not approval. Existing services remain POI-scoped; low-level shop coordinate fallback requires caller verification, not a confirmed exposed defect. Runtime adoption requires owner subset approval and independent 04a human review; native parity, no-service-leakage and unchanged-state tests upon authorization. No property, movement, schema/version or phase changes. Audit document commit db95b16e58760fa01a9a7347679e18d2f6725c5a. Next bounded gate: owner review and separate implementation order; do not begin 04c.
+
+### Retained 04b preparation checkpoint (2026-12-29)
 
 Owner selected preparation only. [Property association contract](map-pilots/BRASSHAVEN_PROPERTY_ASSOCIATION_PREPARATION.md) records the revision 1 review: eight outdoor groups/15 POIs have eight distinct candidate parcels; two interior groups/four POIs remain unassociated; 37 reservations have no POI group. Three associated plots have separate unbuilt shell candidates, not occupancy. Exact inspected main df284127b601a187221ab6cd6074338a5f138e36 passed Check 52532578983, R1 52532578964, R2 52532578908, Spatial 52532578848 and Mistmere 52532578890; no open PRs. Owner screenshot shows one Market Ring state, Kerris Anvil approach, ring/visited square and disclaimer; no full human acceptance. Source review only, no native tests run or runtime/schema change. Preparation document commit d4c2a3546723076fbd504760b2c9e53624aa1921. Next bounded action: review candidate associations and actual canonical POI address parity, identify existing property authority if applicable, then obtain separate approval before implementation. Keep 04c, ownership and phase promotion gated.
 
@@ -16,7 +20,7 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 ### Geographic checkpoint 04a (2026-12-29) — published on main
 
-[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Stop at 04a. No 04b, 04c or phase promotion authorized.
+[Read-only presentation](map-pilots/BRASSHAVEN_PHYSICAL_MAP_PRESENTATION.md) uses the approved revision 1 shared-street address samples. Market Ring, Delvers' Ward and Iron Quay display only known outdoor locations. The current marker wins at shared positions. Foundry Hall and unsupported mappings retain the schematic. The renderer has no authority over movement, discovery, time, saves, buildings, properties or routes. Published at 3d44da76542b730367220ab411fa594f08edd04a with both local commits intact. The screenshot and reference comparison found no map defect. Independent human review of legibility and shared positions remains open. See the handoff for exact validation. Refresh the live tip and its checks before resuming. Runtime stops at 04a. 04b preparation only; no 04b implementation, 04c or phase promotion authorized.
 
 ### Current geographic checkpoint: 03g.3 (2026-12-29)
 
@@ -586,7 +590,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-04b preparation is documented above; runtime geography stops at 04a. Independent human reviewer to inspect the four local-map captures or replay the QA-off locality journey, check readability, shared positions and interior fallback, and record discrepancies. Keep further milestones and maturity changes gated.
+04b.2 preparation and proposed subset are documented above; runtime geography stops at 04a. Independent human reviewer to inspect the four local-map captures or replay the QA-off locality journey, check readability, shared positions and interior fallback, and record discrepancies. Keep further milestones and maturity changes gated.
 
 ### Earlier and parallel work
 
