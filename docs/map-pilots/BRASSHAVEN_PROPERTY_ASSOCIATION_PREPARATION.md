@@ -38,6 +38,45 @@ Remaining 37 reservations lack a group association. The separate 20 shells are u
 
 Native Codex preferred. Verify exact reference parity and live canonical POI address parity (not executed here); validate all 10 groups, 19 POIs, 8 candidate associations, both interior nulls, all unassociated plots, duplicate/missing/incorrect-revision refs, shared marker isolation, and candidate-only statuses. Test current/visited/unknown/sighted/named/other district contexts, repeated reads and unchanged state, no new affordance or knowledge grants, unchanged fallback, existing services, save/reopen and ordinary QA-off locality/browser journeys. Run focused tests and npm run check; retain exact hosted evidence. Independent human 04a review and separate explicit approval of association subset before runtime adoption. No 04c or maturity promotion follows automatically.
 
-## Next bounded action
+## Earlier preparation next action (superseded by 04b.2 below)
 
 Review the eight proposed associations with owner, including shared vendor group and unresolved services/thresholds; inspect actual current POI address parity and any existing property-state authority in a native repository-capable session. Select only associations whose intended gameplay meaning is explicit; resolve or leave null. Human map acceptance remains separate. No need to redesign the map merely because the fresh player sees few known markers.
+
+## 04b.2: canonical address and existing authority audit (2026-12-29)
+
+Source main 35e8a503f85a27b5269d8ffdbd260c91a3b9aab4; no open PRs. Exact Check 52546631906, R1 52546631679, Spatial 52546631728 and Mistmere 52546631790 succeeded; R2 52546631882 running at inspection. No native execution. Connector-side calculation extracted the actual Brasshaven POI seeds and grid dimensions from pointsOfInterest.js and places.js and reproduced mapSourcePositionToGrid's rounding/clamping formula for their numeric grids. All 19 authored seed IDs match the reference address IDs (Market Ring 11, Ward 2, Quay 2, Foundry 4); no missing or extra authored Brasshaven seeds. This does not replace a native import parity regression.
+
+### Existing authorities (source inspection)
+
+| Responsibility | Actual owner and boundary |
+|---|---|
+| Locality reach/entry/interaction | localityEngine.js: visit/enter/leave, actual current anchor, canonical coordinate and activePoiId. performLocalityPoiAction requires active POI and checks schedule/availability. localKnowledgeEngine.js controls familiar navigation and sighted/named contacts. |
+| Contextual services | pointsOfInterest.js getContextualPois reads canonical current place/position. settlementServiceBoardEngine.js uses remembered/known POIs and routes actions through approach, retrace, enter or leave. |
+| Commercial stock | shopCatalogs.js holds POI-keyed catalogs; shopEngine.js owns transactions. Its low-level findCurrentShopPoi uses contextual coordinates and prefers activePoiId but permits same-coordinate fallback/query. Trace ordinary UI/command callers before asserting this is an exposed bypass; do not expand it via a parcel join. |
+| Classified workshops | tradeWorkshopCatalog.js defines stable facility IDs, grades and capabilities; facilityEngine.js requires contextual active POI (or existing installed home furniture at return locality). Selka Aurum owns the *catalog association* to facility-market-ring-fine-metal; Master Engineer Caldris to facility-foundry-hall-metallurgy. No physical title is implied. |
+| Generic stations / production | workstationEngine.js uses contextual station tags, entry where required and existing furniture. productionEngine.js separately checks recipe access, tools/materials, proficiency and classified facility or station. |
+| Instruction | recipeReferenceCatalog.js defines POI-scoped collections; recipeReferenceAccessEngine.js requires entered-public-consultation at contextual active POI and rejects travel, battle and blocking hands-on work. Selka's authored collection is distinct from the facility itself. |
+| Furnishing/storage | inventoryEngine.js stores installed furniture and legacy home storage context. setHomeAccess requires existing assets at the return locality; homeFurnishings.js gives new characters no placed furniture. |
+| Construction | projectEngine.js owns materials, labor and project status. homeInfrastructureEngine.js deliberately rejects new legacy installations with home.placement-required, while reconciling existing completions once. Site tenure and placement are not implemented by these legacy projects. |
+| Cultivation | cultivationEngine.js owns existing Sweetroot bed, crop, time and delegated tending. Access requires existing garden key or established work/crop/history; a new unprepared plot record is not permission. |
+| Persistence | currentGameStateSchema.js validates existing projects, cultivation, inventory, atlas, locality and active POI. No general parcel/structure/tenure authority was identified in this inspected envelope or engines. Do not claim exhaustive repository absence; future durable rights need deliberate ownership/schema design. |
+
+### Candidate disposition for owner review (not approved)
+
+| Group | Actual authored function | Proposed disposition |
+|---|---|---|
+| Market Ring 1,3 / 3015 | Marshal Varric Stone, Perrin Coil, Clerk Merrow | Hold: travel, supplies and civic contact are not one proven establishment. |
+| Market Ring 2,3 / 3116 | Dessa Rivet, Tessa Rook, Joren Flint, Kerris Anvil; four vendor contacts, two authored shop catalogs in the inspected catalog | Candidate commercial *group* association only; never merge shop stock, infer tenancy or grant sibling services. |
+| Market Ring 3,2 / 2930 | Mae Oris general goods and Selka Aurum guild, classified studio and authored reference shelf | Candidate mixed workshop/commercial group; Selka is an explicit facility anchor, not proof of a shared building with Mae. |
+| Market Ring 2,2 / 2926 | Brann Coil guild vendor, Oda Chart map vendor | Hold: distinct services, physical premises unresolved. |
+| Delvers' Ward 3,2 / 1666 | Deepvein Mine Gate | Hold as threshold/open forecourt, not a commercial building or alternate mine entrance; canonical portal is separately authored. |
+| Delvers' Ward 2,2 / 1660 | Delvers' Ward Watch | Hold: no confirmed premises or access rights. |
+| Iron Quay 3,2 / 1888 | Iron Quay Transit Office | Hold pending site/access decision; no route or office construction grant. |
+| Iron Quay 2,2 / 3330 | Iron Quay Exchange / existing Iron Quay Chandlery catalog | Candidate commercial association, no inferred proprietor or shell construction. |
+| Foundry Hall two groups | Four authored interior contacts, including Caldris's existing metallurgy facility | Remain null for outdoor parcels; no fallback to Market Ring or outdoor geometry. |
+
+Recommend a first bounded association resolver for the **three commercial/mixed groups only**, with other five candidate associations retained development-only. This is a proposed conservative scope, not owner approval. The three groups contain 7 authored POIs (4 + 2 + 1). Keep them group-level geographic references, not new service, title, occupancy, building or access records; unknown/unapproved returns null. No reason to expose parcel labels/geometry in 04b until a player-facing knowledge and meaning contract is approved. Preserve existing facility and shop identities; the two co-located Market Ring contacts need not share facilities. Existing home return points, legacy installed assets and cultivation must not be attached to candidate plots automatically.
+
+### Next gate and acceptance
+
+Preparation is ready for owner review of proposed three-group subset versus all eight associations as non-authoritative references. Before runtime adoption, complete independent 04a human review and obtain explicit separate authorization. Native implementation should prove exact source-import parity for all 19 POIs, pure lookup on approved logical address/POI, negative cases including same physical cell with different logical address and all unselected groups, no change to local services, knowledge, active POI, time, property rights, storage, crops, projects, saves or DOM. Retest co-located vendor selection through ordinary controls; investigate low-level shop fallback only if actual caller evidence establishes unintended access, as a separate bounded repair. No 04c or First Playable promotion. No schema/version/runtime changes in this pass.
