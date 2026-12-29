@@ -9,6 +9,7 @@
     "browser:baseline": "node scripts/browserBaseline.mjs",
     "browser:journey": "node scripts/browserBaseline.mjs --journey",
     "browser:mistmere:fishing": "node scripts/browserBaseline.mjs --journey --mistmere-fishing",
+    "browser:mistmere:villages": "node scripts/browserBaseline.mjs --journey --mistmere-villages",
     "browser:locality": "node scripts/browserBaseline.mjs --journey --locality-repair",
     "browser:thornwall": "node scripts/browserBaseline.mjs --journey --thornwall",
     "browser:thornwall:hunt": "node scripts/browserBaseline.mjs --journey --thornwall --basic-hunt",
