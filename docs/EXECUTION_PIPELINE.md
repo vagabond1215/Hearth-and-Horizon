@@ -17,6 +17,10 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 
 
+### Current geographic restart checkpoint: 03g.1 (2026-12-28)
+
+03f expanded review is complete as a development candidate. Exact parent 9f7544e94a2cab18c9b0f34f63bde5dae16f9402: all five hosted workflows passed (Check 52417673124, R1 52417673071, R2 52417673059, Spatial 52417673040, Mistmere 52417673079). See [expanded map](map-pilots/brasshaven-expanded-review.svg) and [review](map-pilots/BRASSHAVEN_EXPANDED_REVIEW.md). 14,200 m² expansion: 8,600 residential mixed, 3,000 civic mixed, 2,600 internal street reservation. 40m and 50m external candidate corridors. Coarse endpoint review: root 2622 ends at sample [38,30], nearest Market Ring–Foundry Hall centerline [38.17647,29.29412], 7.28m away; root 3502 ends at [51,31], on Market Ring–Iron Quay centerline. Neither is verified legal access; Foundry interior transition must not become outdoor shortcut. See [integration preparation](map-pilots/BRASSHAVEN_INTEGRATION_PREPARATION.md). Next bounded map unit: coarse terrain and junction review, reserve explicit public space without inventing services, then owner visual review. Preserve stable address keys and canonical movement/knowledge. No runtime adoption or phase promotion. Current crafting track remains independent. Successor documentation validation pending; no native execution.
+
 ### Geographic milestone 03c: land use and irregular boundary direction
 
 Owner approved land-use-first sequence and geography-following boundaries. Added development land-use classifier and retained candidate data, with source-supported uses only; district preferences provisional, unassigned plots stay unassigned. Boundary contract in map-pilots/LAND_USE_AND_BOUNDARIES.md. Exact a50786e Check 52366795821/R1 52366795853/Spatial 52366795943/Mistmere 52366795848 passed; R2 52366795987 running. Connector JS executed classifier; native tests not run. Next 03d connected neighborhood allocation and polygon outline extraction, then 03e feature alignment and property refinement, 03f review. No runtime adoption.
