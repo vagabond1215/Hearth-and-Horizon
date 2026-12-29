@@ -398,6 +398,7 @@ function renderCharacterView(model, uiState = {}) {
                         ${item.blocker ? `<p class="muted">${escapeHtml(item.blocker)}</p>` : ''}
                         ${informationActionButton(item.action)}
                         ${item.transfers.map(informationActionButton).join('')}
+                        ${(item.contextualActions ?? []).map(informationActionButton).join('')}
                     </article>
                 `).join('') : '<p class="empty-note">Nothing here.</p>'}</div>
             </section>

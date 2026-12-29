@@ -1,4 +1,5 @@
 import { getContainerDefinition, listContainerDefinitions } from '../data/inventoryContainers.js';
+import { checkProductionRequirements } from './productionEngine.js';
 import { describeItemConsumption } from '../data/itemSchema.js';
 import { getMap } from '../data/maps.js';
 import { getPlace } from '../data/places.js';
@@ -97,6 +98,17 @@ function toCarriedItem(state, item, containerId, index, accessible) {
                 intent: 'command.route',
                 payload: Object.freeze({ command: `transfer ${item.id} from ${containerId} to ${to.id}` }),
             })) : [];
+    const contextualActions = [];
+    if (containerId === 'inventory' && item.id === 'item-starfen-silverfin'
+        && findItemInContainer(inventory, containerId, item.id).index === index
+        && checkProductionRequirements(state, 'process-starfen-clean-silverfin').ok) {
+        contextualActions.push(Object.freeze({
+            id: 'information:production:clean-silverfin',
+            label: 'Clean Silverfin',
+            intent: 'production.start',
+            payload: Object.freeze({ processId: 'process-starfen-clean-silverfin', containerId }),
+        }));
+    }
     const slot = inferEquipmentSlot(item);
     const eligibility = slot ? validateEquipmentEligibility(state, item, slot) : null;
     const action = slot && eligibility?.ok
@@ -117,6 +129,7 @@ function toCarriedItem(state, item, containerId, index, accessible) {
         containerLabel: getContainerDefinition(containerId)?.label ?? 'Inventory',
         slot,
         transfers: Object.freeze(transfers),
+        contextualActions: Object.freeze(contextualActions),
         equipReady: Boolean(action),
         blocker: slot && !eligibility?.ok ? eligibility?.reason ?? 'Cannot equip now.' : null,
         consumptionLabel: item.consumption?.explicit ? describeItemConsumption(item) : null,
@@ -367,7 +380,7 @@ function collectActions(model) {
     for (const entry of model.preparation.equipment) if (entry.action) actions.push(entry.action);
     for (const container of model.preparation.containers) for (const entry of container.items) {
         if (entry.action) actions.push(entry.action);
-        actions.push(...entry.transfers);
+        actions.push(...entry.transfers, ...entry.contextualActions);
     }
     for (const entry of model.abilities.entries) if (entry.action) actions.push(entry.action);
     for (const entry of model.local.points) if (entry.action) actions.push(entry.action);
