@@ -12,11 +12,15 @@ import { getCarriedCargoUnits } from './carriedLoadEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
 
+import { evaluateVillagePassengerAccess, usesVillagePassengerAccess } from './villagePassengerAccessEngine.js';
+
 export const TRANSPORT_SERVICE_BOARD_VERSION = 2;
 
 export function createTransportServiceBoard(state, options = {}) {
     const fromPlaceId = options.placeId ?? state?.currentPlaceId ?? null;
-    if (state?.localKnowledge && options.ignoreLocalKnowledge !== true) {
+    const contextualVillage = usesVillagePassengerAccess(fromPlaceId);
+    if (contextualVillage && state?.currentPlaceId !== fromPlaceId) return emptyBoard(state, fromPlaceId);
+    if (!contextualVillage && state?.localKnowledge && options.ignoreLocalKnowledge !== true) {
         const hasKnownTravelPoint = getKnownPoisForPlace(state, fromPlaceId)
             .some((poi) => poi.actions?.includes('travel'));
         const placeFamiliar = getPlaceKnowledge(state, fromPlaceId)?.knowledgeState === KNOWLEDGE_STATES.FAMILIAR;
@@ -27,6 +31,7 @@ export function createTransportServiceBoard(state, options = {}) {
     const entries = [];
 
     for (const service of listTransportServices()) {
+        if (contextualVillage && !evaluateVillagePassengerAccess(state, service.id, fromPlaceId).ok) continue;
         const route = getRoute(service.routeId);
         if (!route) continue;
         const servedStops = service.stopIds
