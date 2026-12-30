@@ -8,6 +8,7 @@ import {
     normalizePositionForPlace,
 } from '../data/coordinates.js';
 import { getPlace } from '../data/places.js';
+import { usesVillageLocalityMovement } from './localityClassificationEngine.js';
 import { setPositionAndDiscover } from './atlasEngine.js';
 import { describeBlockingHandsOnTask, isCharacterHandsOnBusy } from './characterActivityEngine.js';
 import { syncActivePartyLocation } from './partyEngine.js';
@@ -24,6 +25,7 @@ export function getAvailableDirections(state) {
 }
 
 export function getMovementEdge(state, direction) {
+    if (usesVillageLocalityMovement(state?.currentPlaceId)) return null;
     const normalizedDirection = normalizeDirection(direction);
     if (!normalizedDirection) return null;
 
@@ -56,6 +58,9 @@ export function getMovementEdge(state, direction) {
 export function moveInDirection(state, direction) {
     if (state?.activeBattle?.phase === 'active') return { ok: false, reason: 'You cannot move while engaged in battle.' };
     if (isCharacterHandsOnBusy(state)) return { ok: false, reason: describeBlockingHandsOnTask(state) };
+    if (usesVillageLocalityMovement(state?.currentPlaceId)) {
+        return { ok: false, reason: 'Use local observation, wandering or a known destination to move through this village.' };
+    }
 
     const normalizedDirection = normalizeDirection(direction);
     if (!normalizedDirection) return { ok: false, reason: `Unknown direction: ${direction}. Use n, ne, e, se, s, sw, w, or nw.` };
