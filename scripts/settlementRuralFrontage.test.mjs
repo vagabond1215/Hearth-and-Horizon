@@ -23,4 +23,18 @@ for(const seed of [5905836,2026])for(const alignment of ['reference','broad-benc
   assert.equal(validateSettlementScalePilot(protectedModel),true);
  }
 }
+// Regression controls for these exact matched fixtures, not a universal rule.
+for(const row of rows){
+ assert.equal(row.frontage.lots,row.control.lots);
+ assert.ok(row.frontage.fields>=row.control.fields);
+ assert.ok(row.frontage.directLots>row.control.directLots);
+ assert.ok(row.frontage.directFields>row.control.directFields);
+ assert.ok(row.frontage.accessCells<row.control.accessCells);
+}
+const total=(policy,key)=>rows.reduce((sum,r)=>sum+r[policy][key],0);
+assert.equal(rows.length,6);
+assert.equal(total('control','directLots'),91);
+assert.equal(total('frontage','directLots'),166);
+assert.equal(total('control','accessCells'),225);
+assert.equal(total('frontage','accessCells'),76);
 console.log(JSON.stringify(rows));
