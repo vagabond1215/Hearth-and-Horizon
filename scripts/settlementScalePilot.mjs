@@ -22,9 +22,12 @@ function boundary(cells){const edges=new Map();for(const i of cells){const [x,y]
 function approach(t,start,goals,blocked,max){const q=[[start]],seen=new Set([start]);for(let k=0;k<q.length;k++){const p=q[k],i=p.at(-1);if(goals.has(i))return p;if(p.length>max)continue;for(const j of near(i))if(!seen.has(j)&&!blocked.has(j)&&dry(t.cells[j])){seen.add(j);q.push([...p,j])}}return null}
 function shape(seed,i,kind){const [x,y]=xy(i),w=kind==='workshop'?.78:kind==='shop'?.7:.48+random(seed,i,20)*.18,h=.47+random(seed,i,21)*.24;const a=.5-w/2,b=.5-h/2;const cut=.06+random(seed,i,22)*.08;return [[x+a+cut,y+b],[x+a+w,y+b],[x+a+w,y+b+h-cut],[x+a+w-cut,y+b+h],[x+a,y+b+h],[x+a,y+b+cut]].map(p=>p.map(v=>+v.toFixed(4)))}
 function distToRoad(i,goals){let best=Infinity;for(const j of goals){best=Math.min(best,distance(i,j));if(best<=5)break}return best}
-export function generateSettlementScalePilot(seed=5905836,scale='village'){
+export function generateSettlementScalePilot(seed=5905836,scale='village',siteTerrain=null){
     if(!Object.hasOwn(settlementProfiles,scale))throw Error('Unknown settlement scale');
-    const config=settlementProfiles[scale],terrain=generateProfilePilot(seed,'inland-valley'),road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])));
+    const config=settlementProfiles[scale],terrain=siteTerrain??generateProfilePilot(seed,'inland-valley');
+    validateProfilePilot(terrain);
+    if(terrain.profileId!=='inland-valley'||terrain.seed!==seed||!terrain.network)throw Error('Unsupported settlement site terrain');
+    const road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])));
     const market=terrain.network.anchors.find(a=>a.id==='market').cell,farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
     const reserves=new Set(terrain.cells.map((c,i)=>c.kind==='woodland'&&distToRoad(i,goals)>5?i:-1).filter(i=>i>=0));
     const civic=terrain.cells.map((c,i)=>i).filter(i=>dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=3).sort((a,b)=>distance(a,market)-distance(b,market)||a-b).slice(0,scale==='homestead'?0:scale==='hamlet'?1:4);
