@@ -1,3 +1,4 @@
+import { getVillageFieldContextBlocker } from './villageFieldContextEngine.js';
 import { getCanonicalItem } from '../data/canonicalItemRegistry.js';
 import { getLootTable } from '../data/lootTables.js';
 import { addItemToContainer } from './inventoryEngine.js';
@@ -107,6 +108,8 @@ export function createDefeatedEnemyResourceOpportunity(state, enemy, options = {
 export function startResourceRecovery(state, opportunityId, actionId, options = {}) {
     const opportunity = findResourceOpportunity(state, opportunityId);
     if (!opportunity) return failure('resource.not-found', { opportunityId }, `Unknown resource opportunity: ${opportunityId}`);
+    const villageBlocker = getVillageFieldContextBlocker(state, opportunity.placeId);
+    if (villageBlocker) return failure('resource.field-context', { opportunityId }, villageBlocker);
     if (opportunity.status !== RESOURCE_OPPORTUNITY_STATUSES.AVAILABLE) {
         return failure('resource.exhausted', { opportunityId }, `${opportunity.sourceName} has no remaining recoverable resources.`);
     }
