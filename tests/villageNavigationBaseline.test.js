@@ -5,12 +5,12 @@ import { createIsolatedTestState } from './helpers/createTestState.js';
 import { getPointOfInterest } from '../js/text/data/pointsOfInterest.js';
 import { EQUIPMENT_CATALOG } from '../js/text/data/equipmentCatalog.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
-import { getNavigationMode } from '../js/text/systems/localityEngine.js';
+import { visitLocalityPoi, leaveLocalityPoi, getNavigationMode } from '../js/text/systems/localityEngine.js';
 import { moveInDirection } from '../js/text/systems/navigationEngine.js';
 import { findTravelRoute, startTravel, advanceTravel } from '../js/text/systems/travelEngine.js';
 import { startScheduledTransport } from '../js/text/systems/transportEngine.js';
 import { createTransportServiceBoard } from '../js/text/systems/transportServiceBoardEngine.js';
-import { getPoiKnowledge, getPoiFamiliarityThreshold } from '../js/text/systems/localKnowledgeEngine.js';
+import { getPoiKnowledge, getPoiFamiliarityThreshold, recordPoiExposure, setCurrentLocalAnchor } from '../js/text/systems/localKnowledgeEngine.js';
 import { talkAtCurrentGrid } from '../js/text/systems/poiEngine.js';
 import { getPoiScheduleStatus } from '../js/text/systems/npcScheduleEngine.js';
 import { buyFromCurrentShopAction, sellToCurrentShopAction } from '../js/text/systems/shopEngine.js';
@@ -39,14 +39,20 @@ function position(state, placeId, coordinate) {
     assert.deepEqual(state.position, { placeId, ...coordinate });
 }
 
-// Baseline assertions intentionally describe the existing exploration policy;
-// do not treat them as the desired future village-classification behavior.
-test('villages retain directional approach, land departure gate and canonical return', () => {
+// Pre-adoption assertions are retained in commit 98de83a. These cases
+// exercise the adopted locality contract with controlled native fixtures.
+function approach(state, poiId) {
+    recordPoiExposure(state, poiId, { points: 1 });
+    setCurrentLocalAnchor(state, { type: 'poi', id: poiId, placeId: state.currentPlaceId });
+    assert.equal(visitLocalityPoi(state, poiId).ok, true);
+}
+test('villages use contextual land approach, departure gate and canonical return', () => {
     for (const v of villages) {
         const state = at(v.placeId, v.start);
-        assert.equal(getNavigationMode(state), 'exploration');
+        assert.equal(getNavigationMode(state), 'locality');
         assert.equal(findTravelRoute(state, v.other).code, 'departure-position-required');
-        for (const direction of v.steps) assert.equal(moveInDirection(state, direction).ok, true);
+        for (const direction of v.steps) assert.equal(moveInDirection(state, direction).ok, false);
+        approach(state, v.placeId === 'merewatch-landing' ? 'poi-stop-merewatch-shore-track' : 'poi-stop-tideglass-coast-track');
         position(state, v.placeId, v.stop);
         assert.equal(findTravelRoute(state, v.other).ok, true);
         assert.equal(startTravel(state, v.other).ok, true);
@@ -63,10 +69,10 @@ test('village commerce is contextual; successful purchase and sale debit and cre
     for (const v of villages) {
         const state = at(v.placeId, { x: 0, y: 0 }, { startWorldTimeSeconds: 8 * 3600 });
         state.player.wallet.coin = 200;
-        assert.equal(buyFromCurrentShopAction(state, 'Marsh Fishing Rod', v.vendor).code, 'shop.not-found');
+        assert.equal(buyFromCurrentShopAction(state, 'Marsh Fishing Rod', v.vendor).code, 'shop.merchant-not-reached');
         assert.equal(state.player.wallet.coin, 200);
         const vendor = getPointOfInterest(v.vendor);
-        assert.equal(setPositionAndDiscover(state, v.placeId, vendor.coordinate).ok, true);
+        approach(state, v.vendor);
         assert.equal(getPoiScheduleStatus(state, vendor).available, true);
         talkAtCurrentGrid(state, v.vendor);
         assert.equal(getPoiKnowledge(state, v.vendor).learnedName, true);
@@ -87,16 +93,19 @@ test('village commerce is contextual; successful purchase and sale debit and cre
     }
 });
 
-test('current village point learning remains point-based; remembered ferry becomes visible on board', () => {
+test('first reached ferry is usable without same-day route mastery', () => {
     for (const v of villages) {
         const poi = getPointOfInterest(v.travel);
         const state = at(v.placeId, poi.coordinate, { startWorldTimeSeconds: 8 * 3600 });
         assert.equal(createTransportServiceBoard(state).entries.length, 0);
+        approach(state, poi.id);
+        const initialBoard = createTransportServiceBoard(state);
+        assert.ok(initialBoard.entries.length > 0);
         for (let i = 0; i < getPoiFamiliarityThreshold(poi); i++) talkAtCurrentGrid(state, poi.id);
         const knowledge = getPoiKnowledge(state, poi.id);
-        assert.equal(knowledge.knowledgeState, 'familiar');
+        assert.notEqual(knowledge.knowledgeState, 'familiar');
         assert.equal(knowledge.learnedName, true);
-        assert.equal(Object.hasOwn(knowledge, 'routeMemory'), false);
+        assert.equal(knowledge.routeMemory.visitDays, 1);
         const board = createTransportServiceBoard(state);
         assert.equal(board.entries.length, v.placeId === 'merewatch-landing' ? 4 : 2);
         assert.ok(board.entries.every(entry => entry.mode === 'ferry'));
@@ -107,6 +116,7 @@ test('current village point learning remains point-based; remembered ferry becom
 
 test('village ferry booking rejects invalid journey, insufficient fare and excess cargo without debit', () => {
     const state = at('merewatch-landing', { x: 4, y: 3 });
+    approach(state, 'poi-great-mere-ferry-landing');
     state.player.wallet.coin = 0;
     assert.equal(startScheduledTransport(state, 'service-great-mere-ferry', 'tideglass-landing').code, 'transport.invalid-journey');
     assert.equal(startScheduledTransport(state, 'service-mere-delta-packet', 'tideglass-landing').code, 'transport.fare-required');
@@ -133,6 +143,7 @@ test('village packet preserves booking and arrival through actual current-schema
     try {
         assert.equal(createAccountWithPassword('Village Regression Account', 'pwd', { persistentLogin: true }).ok, true);
         let state = at('merewatch-landing', { x: 4, y: 3 });
+        approach(state, 'poi-great-mere-ferry-landing');
         state.player.identity.name = 'VillageWayfarer';
         state.player.wallet.coin = 100;
         const booking = startScheduledTransport(state, 'service-mere-delta-packet', 'tideglass-landing');

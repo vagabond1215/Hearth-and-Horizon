@@ -114,19 +114,20 @@ test('V1a: combat, active travel and invalid time cannot grant contextual access
     check(state, FERRY, 'transport.desk-time-unavailable');
 });
 
-test('V1a: current classifier and ordinary exploration booking remain unchanged', () => {
-    for (const id of [MERE, TIDE, 'mistmere-reedport', 'brasshaven-market-ring', 'great-mere-westshore']) {
-        assert.equal(usesVillagePassengerAccess(id), false);
-    }
-    const state = createIsolatedTestState({ startWorldTimeSeconds: 8 * 3600 });
-    assert.equal(setPositionAndDiscover(state, MERE, { x: 4, y: 3 }).ok, true);
+test('V1c.1: adopted passenger desk guards actual quotes and booking before debit', () => {
+    for (const id of [MERE, TIDE]) assert.equal(usesVillagePassengerAccess(id), true);
+    for (const id of ['mistmere-reedport', 'brasshaven-market-ring', 'great-mere-westshore']) assert.equal(usesVillagePassengerAccess(id), false);
+    const state = atDesk(desks[0]);
     state.player.wallet.coin = 100;
-    assert.equal(getNavigationMode(state), 'exploration');
-    assert.equal(createTransportServiceBoard(state).entries.length, 0);
-    const quote = createTransportServiceBoard(state, { ignoreLocalKnowledge: true }).entries.find(entry => entry.serviceId === PACKET && entry.destinationPlaceId === TIDE);
+    assert.equal(getNavigationMode(state), 'locality');
+    const quote = createTransportServiceBoard(state).entries.find(entry => entry.serviceId === PACKET && entry.destinationPlaceId === TIDE);
     assert.equal(quote.fareAmount, 24);
     assert.equal(quote.available, true);
-    // Existing exploration mode is unchanged; no override is used to book.
+    state.activePoiId = null;
+    assert.equal(createTransportServiceBoard(state, { ignoreLocalKnowledge: true }).entries.length, 0);
+    assert.equal(startScheduledTransport(state, PACKET, TIDE).code, 'transport.desk-not-reached');
+    assert.equal(state.player.wallet.coin, 100);
+    state.activePoiId = desks[0][1];
     assert.equal(startScheduledTransport(state, PACKET, TIDE).ok, true);
     assert.equal(state.player.wallet.coin, 76);
     assert.equal(state.travel.fromStopId, 'stop-merewatch-delta-packet');

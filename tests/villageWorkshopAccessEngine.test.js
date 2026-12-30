@@ -97,16 +97,21 @@ test('V1b.3a: generic village station tags do not create classified facilities o
     }
 });
 
-test('V1b.3a: existing exploration and actual production station requirements remain unchanged', () => {
+test('V1b.3a: adopted workshop identities control actual production station requirements', () => {
     for (const id of ['merewatch-landing','tideglass-landing','brasshaven-market-ring','great-mere-westshore','toString']) {
-        assert.equal(usesVillageWorkshopAccess(id), false);
+        assert.equal(usesVillageWorkshopAccess(id), ['merewatch-landing','tideglass-landing'].includes(id));
     }
     const state = atPoi(HALL);
-    assert.equal(getNavigationMode(state), 'exploration');
-    // Preserve the pre-adoption baseline: the shared cell still has a kitchen.
+    assert.equal(getNavigationMode(state), 'locality');
+    assert.deepEqual(collectAvailableWorkstationTags(state), []);
+    state.activePoiId = HALL;
+    assert.deepEqual(collectAvailableWorkstationTags(state), ['workshop']);
+    assert.equal(checkProductionRequirements(state, 'process-great-mere-clean-perch').workplaceCompatible, false);
+    state.activePoiId = SMOKE;
     assert.deepEqual(collectAvailableWorkstationTags(state).sort(), ['kitchen','workshop']);
     assert.equal(checkProductionRequirements(state, 'process-great-mere-clean-perch').workplaceCompatible, true);
     const yard = atPoi(YARD);
+    yard.activePoiId = YARD;
     assert.equal(hasWorkstationTags(yard, ['workshop']).ok, true);
     assert.equal(checkProductionRequirements(yard, 'process-delta-clean-eel').workplaceCompatible, false);
 });

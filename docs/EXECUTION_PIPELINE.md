@@ -7,7 +7,7 @@ Product:       0.1.4-prealpha
 Package:       0.1.4-prealpha
 Account Save:  5
 Game State:    25
-Data:          103
+Data:          104
 Benchmark:     3
 ```
 
@@ -16,6 +16,10 @@ Benchmark:     3
 Do not create scheduled tasks, automated monitoring, reminders or recurring GitHub status checks unless the owner explicitly requests them. Inspect hosted validation at normal development checkpoints, not through scheduled polling. Pending validation is evidence outstanding, not a confirmed failure or blanket development blocker. Continue productive bounded work while checks run: source inspection, implementation preparation, design documentation, dependency analysis and independent authorized changes that do not compromise pending evidence or conflict with runtime work. If a runtime change genuinely depends on a pending result, record the specific dependency and select the next independent authorized task. Diagnose confirmed failures according to their scope; preserve exact-SHA evidence and distinguish pending, failed, passed and not-run checks. Do not repeatedly end a development pass solely because CI is running. Existing acceptance gates, session budgets and coordinated-edit rules remain in force.
 
 
+
+### Geographic checkpoint: V1c.1 village adoption (2026-12-29)
+
+Reviewed village adoption V1c.1: Merewatch Landing and Tideglass Landing only, via the existing safe settlement classifier; danger and external-placeholder exclusions retained. Two derived landmark IDs (poi-stop-merewatch-shore-track, poi-stop-tideglass-coast-track) enter the active POI catalog from existing canonical stops. Data 104; Product/Package 0.1.4-prealpha, Account Save 5, Game State 25, Benchmark 3 unchanged. Reconciled nine village native regression files to the adopted mode, retaining the immutable pre-adoption source at 98de83a25f3f67df7c18461406356217335b76cc and E3 browser run 52621424582 at 866248fb0c7a82ee04b8d648065fda0f11faaafe. Parent movement Check 52647689557 job 162925111485 passed 1381/1381 (all five V1b.3d), R1 52647689466 and Spatial 52647689586 passed, R2/Mistmere cancelled; no open PRs. Current adopted native Check not yet confirmed; check exact published adoption SHA and fix confirmed stale assertions or real regressions. Existing old exploration browser script is historical and must not be represented as adopted-mode evidence. Next V1c.2 implement dedicated ordinary adopted-mode browser journey: observation/wandering/approach and entry, first-approach ferry, land markers, rendered merchant cards, field/rest and workshop separation, save/reopen, no developer grants or hidden coordinates. No broad village adoption, numeric RNG tuning, physical geometry, property or maturity changes. Independent human review and 04a/04b gates separate.
 
 ### Geographic checkpoint: V1b.3d public movement parity (2026-12-29)
 

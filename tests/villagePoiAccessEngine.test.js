@@ -1,10 +1,11 @@
+import { listSemanticEvents } from '../js/text/systems/semanticEventEngine.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createIsolatedTestState } from './helpers/createTestState.js';
 import { getPointOfInterest } from '../js/text/data/pointsOfInterest.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
-import { getPoiKnowledge, setCurrentLocalAnchor } from '../js/text/systems/localKnowledgeEngine.js';
+import { getPoiKnowledge, getNpcKnowledge, setCurrentLocalAnchor } from '../js/text/systems/localKnowledgeEngine.js';
 import { evaluateVillagePoiAccess, usesVillagePoiAccess } from '../js/text/systems/villagePoiAccessEngine.js';
 import { performPoiAction, performVillagePoiInteraction, talkAtCurrentGrid } from '../js/text/systems/poiEngine.js';
 import { performLocalityPoiAction } from '../js/text/systems/localityEngine.js';
@@ -109,19 +110,27 @@ test('V1b.3c: stale positions, combat, travel, hands-on work and missing time bl
     assert.equal(check(noTime, 'talk', id, false).code, 'locality.poi-time-unavailable');
 });
 
-test('V1b.3c: activation remains dormant and current exploration command interactions are unchanged', () => {
-    for (const id of ['merewatch-landing', 'tideglass-landing', 'mistmere-reedport', 'brasshaven-market-ring', 'toString']) {
-        assert.equal(usesVillagePoiAccess(id), false);
+test('V1c.1: actual typed and semantic service interactions record exactly once each', () => {
+    for (const id of ['merewatch-landing', 'tideglass-landing']) assert.equal(usesVillagePoiAccess(id), true);
+    for (const id of ['mistmere-reedport', 'brasshaven-market-ring', 'toString']) assert.equal(usesVillagePoiAccess(id), false);
+    for (const [id, npcId] of contacts) {
+        const state = atPoi(id);
+        const before = structuredClone(state);
+        const wrong = contacts.find(entry => entry[0] !== id)[0];
+        assert.equal(performLocalityPoiAction(state, wrong, 'talk').ok, false);
+        assert.deepEqual(state, before);
+        assert.equal(typeof talkAtCurrentGrid(state, id), 'string');
+        assert.equal(getPoiKnowledge(state, id).interactionCount, 1);
+        assert.equal(getNpcKnowledge(state, npcId).familiarityPoints, 1);
+        assert.equal(performLocalityPoiAction(state, id, 'talk').ok, true);
+        assert.equal(getPoiKnowledge(state, id).interactionCount, 2);
+        assert.equal(getNpcKnowledge(state, npcId).familiarityPoints, 2);
+        assert.equal(listSemanticEvents(state, { type: 'locality.poi-used' }).length, 2);
+        assert.equal(getPoiKnowledge(state, id).routeMemory, undefined);
+        assert.equal(state.worldTime.totalSeconds, 8 * 3600);
+        state.activePoiId = null;
+        const blocked = structuredClone(state);
+        assert.equal(performVillagePoiInteraction(state, 'talk', id).ok, false);
+        assert.deepEqual(state, blocked);
     }
-    const [id] = contacts[0];
-    const state = atPoi(id);
-    const before = structuredClone(state);
-    assert.equal(performVillagePoiInteraction(state, 'talk', id).code, 'locality.poi-unavailable');
-    assert.equal(performLocalityPoiAction(state, id, 'talk').code, 'locality.poi-unavailable');
-    assert.deepEqual(state, before);
-    state.activePoiId = null;
-    assert.match(talkAtCurrentGrid(state, id), /Essel Wren/);
-    assert.equal(getPoiKnowledge(state, id).interactionCount, 1);
-    assert.match(performPoiAction(state, 'shop', id), /Lake Cress/);
-    assert.equal(getPoiKnowledge(state, id).interactionCount, 2);
 });

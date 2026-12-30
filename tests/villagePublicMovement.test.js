@@ -23,26 +23,29 @@ function at(placeId, coordinate = { x: 3, y: 3 }) {
     return state;
 }
 function familiarize(state, poiId) {
-    recordPoiExposure(state, poiId, { points: getPoiFamiliarityThreshold(poiId), learnedName: true });
+    recordPoiExposure(state, poiId, { points: getPoiFamiliarityThreshold(poiId), learnedName: true, grantFamiliarity: true });
     assert.equal(getPoiKnowledge(state, poiId).knowledgeState, 'familiar');
 }
 
-test('V1b.3d: directional movement policy remains dormant until reviewed village adoption', () => {
+test('V1b.3d: directional movement policy blocks reviewed adopted villages', () => {
     for (const [id] of villages) {
         const state = at(id);
-        assert.equal(usesVillageLocalityMovement(id), false);
-        assert.ok(getAvailableDirections(state).includes('west'));
-        assert.equal(canMoveDirection(state, 'west'), true);
-        assert.deepEqual(getMovementEdge(state, 'west').to, { x: 2, y: 3 });
-        assert.equal(moveInDirection(state, 'west').ok, true);
-        assert.deepEqual(state.position, { placeId: id, x: 2, y: 3 });
+        assert.equal(usesVillageLocalityMovement(id), true);
+        const before = structuredClone(state);
+        assert.deepEqual(getAvailableDirections(state), []);
+        for (const dir of ['n','ne','e','se','s','sw','w','nw']) {
+            assert.equal(canMoveDirection(state, dir), false);
+            assert.equal(getMovementEdge(state, dir), null);
+            assert.equal(moveInDirection(state, dir).ok, false);
+        }
+        assert.deepEqual(state, before);
     }
     for (const id of ['thornwall-southgate','brasshaven-market-ring','mistmere-reedport','great-mere-westshore','starfen-brackish-coast','toString']) {
         assert.equal(usesVillageLocalityMovement(id), false);
     }
 });
 
-test('V1b.3d: existing exploration shortcuts still require genuine familiarity, not a sighted anchor', () => {
+test('V1b.3d: adopted locality shortcuts require genuine familiarity, not a sighted anchor', () => {
     for (const [id, , vendor] of villages) {
         const state = at(id);
         const unknown = structuredClone(state);
@@ -54,10 +57,10 @@ test('V1b.3d: existing exploration shortcuts still require genuine familiarity, 
         assert.match(fastTravelToPoi(state, vendor), /do not yet know/);
         assert.deepEqual(state, sighted);
         familiarize(state, vendor);
-        assert.match(fastTravelToPoi(state, vendor), /Went directly/);
+        assert.match(fastTravelToPoi(state, vendor), /approach/i);
         assert.equal(state.activePoiId, vendor);
         assert.deepEqual(state.position, { placeId: id, ...getPointOfInterest(vendor).coordinate });
-        assert.equal(listSemanticEvents(state, { type: 'locality.poi-reached' }).length, 0);
+        assert.equal(listSemanticEvents(state, { type: 'locality.poi-reached' }).length, 1);
     }
 });
 
@@ -65,26 +68,27 @@ test('V1b.3d: familiar guild shortcut preserves the separate entry boundary', ()
     const [id, hall] = villages[0];
     const state = at(id);
     familiarize(state, hall);
-    assert.match(fastTravelToPoi(state, hall), /Entering is still your choice/);
+    assert.match(fastTravelToPoi(state, hall), /entering is still your choice/i);
     assert.equal(state.activePoiId, null);
     assert.equal(state.localKnowledge.currentAnchor.id, hall);
     assert.deepEqual(state.position, { placeId: id, ...getPointOfInterest(hall).coordinate });
 });
 
-test('V1b.3d: exploration auto-run and cooldown remain available in current village mode', () => {
+test('V1b.3d: adopted village auto-run clears stale motion before cooldown', () => {
     for (const [id] of villages) {
         const state = at(id);
-        const uiState = createCanvasUiState({ screen: 'game', autoRunEnabled: true });
+        const uiState = createCanvasUiState({ screen: 'game', autoRunEnabled: true, activeAutoRunDirection: 'west', heldDirection: 'west', nextMoveAt: 2000 });
         const dispatch = (direction, source, nowMs) => dispatchUiIntent({ intent: 'navigation.move',
             payload: { direction, source, nowMs }, state, uiState });
-        const first = dispatch('west', 'keyboard', 1000);
-        assert.equal(first.movement.ok, true);
-        assert.equal(uiState.activeAutoRunDirection, 'west');
         const before = structuredClone(state);
-        assert.equal(dispatch('west','autoRun',1001).cooldown, true);
+        const first = dispatch('west', 'autoRun', 1000);
+        assert.equal(first.movement.ok, false);
+        assert.equal(uiState.activeAutoRunDirection, null);
+        assert.equal(uiState.heldDirection, null);
+        assert.equal(uiState.nextMoveAt, null);
+        assert.equal(uiState.autoRunEnabled, true);
+        assert.equal(dispatch('west', 'keyboard', 1001).movement.ok, false);
         assert.deepEqual(state, before);
-        assert.equal(dispatch('west','autoRun',uiState.nextMoveAt).movement.ok, true);
-        assert.deepEqual(state.position, { placeId: id, x: 1, y: 3 });
     }
 });
 

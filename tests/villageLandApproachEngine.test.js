@@ -48,10 +48,10 @@ test('V1b.1: projected approach identity and geometry derive only from the revie
         assert.deepEqual(approach.coordinate, v.coordinate);
         assert.deepEqual(approach.actions, ['talk']);
         assert.equal(Object.isFrozen(approach), true);
-        assert.equal(getPointOfInterest(approach.id), null);
-        assert.equal(getPoisForPlace(v.placeId).length, 4);
+        assert.equal(getPointOfInterest(approach.id), approach);
+        assert.equal(getPoisForPlace(v.placeId).length, 5);
         assert.deepEqual(getConnectionsFrom(v.placeId), []);
-        assert.equal(usesVillageLandApproach(v.placeId), false);
+        assert.equal(usesVillageLandApproach(v.placeId), true);
     }
     assert.equal(getVillageLandApproach('great-mere-westshore'), null);
     assert.equal(usesVillageLandApproach('brasshaven-market-ring'), false);
@@ -126,10 +126,10 @@ test('V1b.1: combat and active journeys prevent departure projection', () => {
     }
 });
 
-test('V1b.1: current exploration travel remains under the existing coordinate gate', () => {
+test('V1b.1: adopted locality travel retains strict canonical coordinate gate', () => {
     for (const v of villages) {
         const state = atStop(v);
-        assert.equal(getNavigationMode(state), 'exploration');
+        assert.equal(getNavigationMode(state), 'locality');
         assert.equal(findTravelRoute(state, v.target).ok, true);
         state.position.x = 0;
         assert.equal(findTravelRoute(state, v.target).code, 'departure-position-required');

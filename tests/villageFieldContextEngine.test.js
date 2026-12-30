@@ -73,15 +73,15 @@ test('V1b.3b: indoor or unrelated active venues, invalid position, combat and tr
     }
 });
 
-test('V1b.3b: dormant policy preserves existing classifier and recovery mode', () => {
+test('V1b.3b: adopted policy uses settlement recovery and outdoor field gate', () => {
     for (const [id, venueId, shore] of villages) {
         const state = at(id, getPointOfInterest(venueId).coordinate);
-        assert.equal(usesVillageFieldContext(id), false);
-        assert.equal(getNavigationMode(state), 'exploration');
-        assert.equal(createCampaignRecoveryModel(state).mode, 'recovery.field');
+        assert.equal(usesVillageFieldContext(id), true);
+        assert.equal(getNavigationMode(state), 'locality');
+        assert.equal(createCampaignRecoveryModel(state).mode, 'recovery.settlement');
         state.activePoiId = venueId;
-        assert.equal(getVillageFieldContextBlocker(state, id), null);
-        assert.equal(getVillageFieldContextBlocker(state, shore), null);
+        assert.ok(getVillageFieldContextBlocker(state, id));
+        assert.ok(getVillageFieldContextBlocker(state, shore));
     }
     for (const id of ['brasshaven-market-ring', 'great-mere-westshore', 'starfen-brackish-coast', 'toString']) {
         assert.equal(usesVillageFieldContext(id), false);
@@ -111,6 +111,8 @@ test('V1b.3b: current village field actions use only existing local ecology and 
         const recovery = fieldActions(state).filter(action => action.intent === 'resource.recovery.start');
         assert.ok(recovery.some(action => action.payload.opportunityId === local.data.opportunity.id));
         assert.equal(recovery.some(action => action.payload.opportunityId === remote.data.opportunity.id), false);
+        state.activePoiId = villages.find(v => v[0] === id)[1];
+        assert.equal(fieldActions(state).length, 0);
     }
 });
 

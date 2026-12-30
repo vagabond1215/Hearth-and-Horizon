@@ -13,16 +13,16 @@ function registerCatalogTests(test, assert, api) {
         { id: 'tideglass-landing', start: { x: 2, y: 3 }, other: 'starfen-brackish-coast', stop: { x: 5, y: 3 }, otherStop: { x: 0, y: 4 }, duration: 2400, route: 'route-tideglass-brackish-coast-track',
             pois: [['poi-tideglass-exchange','vendor',3,2],['poi-tideglass-pilot-house','travel',3,3],['poi-tideglass-smokehouse','landmark',2,2],['poi-tideglass-tideworks','landmark',1,2]] },
     ];
-    test('village baseline: safe village classification and canonical contextual points', () => {
+    test('village adoption: safe village classification and canonical contextual points', () => {
         for (const v of villages) {
             const place = api.getPlace(v.id);
             assert.equal(place.type, 'village');
             assert.equal(place.dangerLevel, 0);
-            assert.equal(api.isSettlementLocality(place), false);
+            assert.equal(api.isSettlementLocality(place), true);
             assert.equal(place.coordinateSystem.width, 6);
             assert.equal(place.coordinateSystem.height, 6);
             assert.deepEqual(place.coordinateSystem.start, v.start);
-            assert.deepEqual(api.getPoisForPlace(v.id).map(p => [p.id,p.type,p.coordinate.x,p.coordinate.y]).sort(), [...v.pois].sort());
+            assert.deepEqual(api.getPoisForPlace(v.id).map(p => [p.id,p.type,p.coordinate.x,p.coordinate.y]).sort(), [...v.pois, [v.id === 'merewatch-landing' ? 'poi-stop-merewatch-shore-track' : 'poi-stop-tideglass-coast-track', 'landmark', v.stop.x, v.stop.y]].sort());
             assert.deepEqual(api.getConnectionsFrom(v.id), []);
         }
     });
@@ -75,3 +75,12 @@ function registerCatalogTests(test, assert, api) {
 }
 
 registerCatalogTests(test, assert, { getPlace, getConnectionsFrom, getPoisForPlace, findRouteLeg, getServiceJourney, getNextServiceDeparture, getNpcScheduleByPoiId, isSettlementLocality });
+
+test('V1c.1: village classifier is reviewed-ID scoped and preserves safety exclusions', () => {
+    assert.equal(isSettlementLocality({ id: 'unreviewed-village', type: 'village', dangerLevel: 0 }), false);
+    for (const id of ['merewatch-landing', 'tideglass-landing']) {
+        const place = getPlace(id);
+        assert.equal(isSettlementLocality({ ...place, dangerLevel: 1 }), false);
+        assert.equal(isSettlementLocality({ ...place, flags: { externalPlaceholder: true } }), false);
+    }
+});

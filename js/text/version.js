@@ -6,7 +6,7 @@ export const VERSION = Object.freeze({
     package: PACKAGE_VERSION,
     accountSave: 5,
     gameState: 25,
-    data: 103,
+    data: 104,
     benchmark: 3,
     codename: 'Ironspine Warden Trust Circuit',
     compatibility: 'pre-release-current-schema',

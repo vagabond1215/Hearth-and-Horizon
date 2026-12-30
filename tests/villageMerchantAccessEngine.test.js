@@ -104,16 +104,19 @@ test('V1b.2: combat, active travel, hands-on work and invalid time block trade',
     }
 });
 
-test('V1b.2: policy activation remains limited and existing exploration trade uses canonical pricing and events', () => {
+test('V1b.2: policy activation remains limited and adopted trade uses canonical pricing and events', () => {
     for (const id of [...villages.map(v => v.placeId), 'mistmere-reedport', 'brasshaven-market-ring', 'great-mere-westshore', 'toString']) {
-        assert.equal(usesVillageMerchantAccess(id), false);
+        assert.equal(usesVillageMerchantAccess(id), villages.some(v => v.placeId === id));
     }
     for (const v of villages) {
         const state = atMerchant(v);
         state.activePoiId = null;
-        assert.equal(getNavigationMode(state), 'exploration');
-        assert.equal(findCurrentShopPoi(state).id, v.poiId);
+        assert.equal(getNavigationMode(state), 'locality');
+        assert.equal(findCurrentShopPoi(state), null);
         assert.equal(createSettlementServiceBoard(state).trade.currentShop, null);
+        state.activePoiId = v.poiId;
+        assert.equal(findCurrentShopPoi(state).id, v.poiId);
+        assert.equal(createSettlementServiceBoard(state).trade.currentShop.poiId, v.poiId);
         assert.match(performPoiAction(state, 'shop', v.name), new RegExp(v.item));
         const purchased = buyFromCurrentShopAction(state, v.item, v.poiId);
         assert.equal(purchased.ok, true);
@@ -134,8 +137,8 @@ test('V1b.2: current-mode nonlocal purchase and sale leave wallet, inventory and
         assert.equal(buyFromCurrentShopAction(state, v.item, v.poiId).ok, true);
         assert.equal(setPositionAndDiscover(state, v.placeId, { x: 0, y: 0 }).ok, true);
         const before = structuredClone(state);
-        assert.equal(buyFromCurrentShopAction(state, v.item, v.poiId).code, 'shop.not-found');
-        assert.equal(sellToCurrentShopAction(state, v.item, v.poiId).code, 'shop.not-found');
+        assert.equal(buyFromCurrentShopAction(state, v.item, v.poiId ).code, 'shop.merchant-not-reached');
+        assert.equal(sellToCurrentShopAction(state, v.item, v.poiId ).code, 'shop.merchant-not-reached');
         assert.deepEqual(state, before);
     }
 });
