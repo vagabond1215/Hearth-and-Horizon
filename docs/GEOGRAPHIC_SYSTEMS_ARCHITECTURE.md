@@ -172,3 +172,25 @@ Six matched village pairs (G2a seeds/alignments), 204 properties per placement p
 Exact G2b 1bd3fe42db83b8c3eb9280e8f04e8bcc315e2797 Check 52849028452/job 163601804241 Node24 1396/1396 passed; exact G2c 53e86818ba181264c62d30f6e28fa8451fd5b41a Check 52849627059/job 163603826672 Node24 1397/1397 passed, including gate/parcel tests. d26d653814ba1e0f782a1ed1d89cb3f3516390aa adds settlementRuralLivelihoods.mjs; 03c515dbe53e42284e272bf0219e45b8b429d8ea adds 115 isolated source assertions, all passed. Derive from validated scale/frontage fixture: use explicit ordered native road cell links only (no adjacent-cell snapping), explicit bridge span only when G1 crossing candidate supported; distance along candidate road graph plus each property's recorded access path. This is road-mediated distance, not a shortest route across shared local strips, travel time, or legal access. Residential lots are candidate pool, optionally restricted by explicit IDs; no farm building role, household, labor, production, storage or ownership inferred. Field area retained; feasible/unreachable candidates and exact distance ties retained, assignedHouseId:null/ownerId:null. Empty pool unresolved; invalid nonhouse candidate, tampered ownership, blocked approach rejected. Missing crossing evidence disconnects bridge endpoints even though diagnostic terrain road remains.
 
 Six matched village pairs (same G2a sites): hybrid control/frontage-first fields 43/44, all have reachable residential candidate, feasible field-house pairs 1247/1276, tied nearest 12/17, aggregate minimum road-mediated distance 2340/1710 m (mean 54.42/38.86 m). Nearest distance is comparative only, not farm assignment; all fields unassigned. No forced assignment or new road. Existing G2c parcel masks not changed. Current successor native CI outstanding. Next G2e bounded closeout: actual native rendered comparison of roads, gates, parcels and fields, compare access, area, unmet targets and livelihood candidates across matched sites; audit negative controls and explicitly retain unmodeled rural functions and continuous geometry. No product maturity change.
+
+
+### G2e bounded rural comparative closeout (2026-12-30)
+
+Exact G2d parent 46824c0b7c6f26de172ef418818fc751d313677a Check 52851469437/job 163610022267 native Node24 1398/1398 pass including rural livelihood tests; R1 52851469383, Spatial 52851469441, Mistmere 52851469391 passed, R2 52851469537 pending at inspection. 1726bed60cace7a82f8935fc8083b6835ab3af2e adds settlementRuralComparison.mjs integrated metric/actual vector renderer; 5cdbca4599f1156c83d56d6ac88ef6c521852486 adds tests. 98 isolated native-source assertions passed across all six matched pairs: deterministic SVG, no source mutation, all eight actual geometry layers, unchanged prior aggregate counts, unmatched context rejected. Two retained generated comparisons: [reference seed 5905836](figures/g2-rural-reference-5905836.svg) (e1e4d78d3e1c7cd8db570248fb7d517782dbb0b2) and [southern-bend seed 2026](figures/g2-rural-southern-bend-2026.svg) (05a3b51161c93f6e44c8562d631675d4e1db56c4). Reference SVG geometry rasterized in isolated JS for visual inspection (labels omitted; not browser screenshot); sparse roadside settlement and separated agricultural cluster visible, frontage-first visibly concentrates houses closer to the existing road. Southern-bend vector generated and retained; not independently raster-reviewed. Renderer shows diagnostic bridge geometry, not legal passage. Successor native CI outstanding.
+
+| Measure | Hybrid | Frontage-first |
+| --- | ---: | ---: |
+| Lots | 204 | 204 |
+| Fields / requested 48 | 43 | 44 |
+| Direct lots | 91 | 166 |
+| Direct field gates | 23 | 35 |
+| Intermediate access cells | 225 | 76 |
+| Field area (m2) | 45500 | 49900 |
+| Parcel cells / requested 1020 | 848 | 822 |
+| Partial parcel targets | 62 | 62 |
+| Reachable fields | 43 | 44 |
+| Mean nearest road-mediated meters | 54.42 | 38.86 |
+| Tied nearest candidates | 12 | 17 |
+| Assigned fields | 0 | 0 |
+
+G2 COMPLETE at bounded native inland research scope, not general rural generator acceptance. Frontage-first remains opt-in, improved access in all six pairs but reduced parcel capacity overall; shared approaches remain valid, no mandatory frontage or forced fill. Retain missing-crossing, protected-land, shared-strip and ambiguous ownership controls; no livestock, actual farm role, household, economic output, continuous parcel polygons or property rights claimed. No imported external code, canonical changes, runtime, RNG, save/version or maturity change. G3 next: inspect existing native urban block/district/portal pilot and retained Watabou/Azgaar/Settlemaker evidence; choose one matched urban block/road-frontage experiment preserving district identity and existing access, with explicit unresolved geometry rather than forcing continuous layout. G4-G6 deferred.
