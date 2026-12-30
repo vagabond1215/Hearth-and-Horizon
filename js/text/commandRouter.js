@@ -116,7 +116,7 @@ const HELP_TEXT = [
     '  quest [name]         Use quest/commission action at this coordinate where supported.',
     '  companion [name]     Interact with a companion/recruitment contact where supported.',
     '  discovered           List discovered POIs in this place.',
-    '  fastpoi <name>       Fast travel to a discovered POI in this same place.',
+    '  fastpoi <name>       Approach a familiar POI in this same place.',
     '  exits                List known usable exits from the current place.',
     '  character            Show the current character summary.',
     '  stats                Show attributes and derived combat stats.',
