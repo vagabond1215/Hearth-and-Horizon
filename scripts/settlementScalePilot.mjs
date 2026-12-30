@@ -1,4 +1,6 @@
 import {generateProfilePilot,validateProfilePilot,renderProfilePilot} from './geographyProfilePilot.mjs';
+import {adaptInlandProfileSite} from './settlementSiteNativeAdapter.mjs';
+import {selectSiteMorphology} from './settlementSiteMorphology.mjs';
 // G3b: connected field masks, distinct development budgets, protected land.
 const N=96;
 export const settlementProfiles=Object.freeze({
@@ -22,19 +24,37 @@ function boundary(cells){const edges=new Map();for(const i of cells){const [x,y]
 function approach(t,start,goals,blocked,max){const q=[[start]],seen=new Set([start]);for(let k=0;k<q.length;k++){const p=q[k],i=p.at(-1);if(goals.has(i))return p;if(p.length>max)continue;for(const j of near(i))if(!seen.has(j)&&!blocked.has(j)&&dry(t.cells[j])){seen.add(j);q.push([...p,j])}}return null}
 function shape(seed,i,kind){const [x,y]=xy(i),w=kind==='workshop'?.78:kind==='shop'?.7:.48+random(seed,i,20)*.18,h=.47+random(seed,i,21)*.24;const a=.5-w/2,b=.5-h/2;const cut=.06+random(seed,i,22)*.08;return [[x+a+cut,y+b],[x+a+w,y+b],[x+a+w,y+b+h-cut],[x+a+w-cut,y+b+h],[x+a,y+b+h],[x+a,y+b+cut]].map(p=>p.map(v=>+v.toFixed(4)))}
 function distToRoad(i,goals){let best=Infinity;for(const j of goals){best=Math.min(best,distance(i,j));if(best<=5)break}return best}
-export function generateSettlementScalePilot(seed=5905836,scale='village',siteTerrain=null){
+// Experimental policy: supported crossing focuses development at its native endpoint.
+function sitePlacement(terrain,context){
+ const site=adaptInlandProfileSite(terrain,context),e=selectSiteMorphology(site);
+ if(e.status==='invalid')throw Error('Invalid site opportunity evidence');
+ const crossing=e.candidates.some(c=>c.family==='river-crossing');
+ const focus=crossing?terrain.network.bridge.from:terrain.network.anchors.find(a=>a.id==='market').cell;
+ const bank=e.components.find(c=>c.includes(focus));
+ if(!bank)throw Error('No buildable development focus');
+ const allowed=new Set(bank);
+ if(crossing)for(const i of e.components.find(c=>c.includes(terrain.network.bridge.to))??[])allowed.add(i);
+ const reserved=new Set([...site.protected,...site.anchors].map(a=>a.cell)),road=roads(terrain);
+ if([...reserved].some(i=>road.has(i)))throw Error('Protected feature conflicts with native road candidate');
+ return {allowed,reserved,focus,summary:{family:crossing?'river-crossing':'market-bank-control',focus,siteId:site.siteId,sourceRevision:site.sourceRevision,canonical:false,legalEdge:false}};
+}
+export function generateSettlementScalePilot(seed=5905836,scale='village',siteTerrain=null,siteContext=null){
     if(!Object.hasOwn(settlementProfiles,scale))throw Error('Unknown settlement scale');
     const config=settlementProfiles[scale],terrain=siteTerrain??generateProfilePilot(seed,'inland-valley');
     validateProfilePilot(terrain);
     if(terrain.profileId!=='inland-valley'||terrain.seed!==seed||!terrain.network)throw Error('Unsupported settlement site terrain');
-    const road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])));
-    const market=terrain.network.anchors.find(a=>a.id==='market').cell,farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
-    const reserves=new Set(terrain.cells.map((c,i)=>c.kind==='woodland'&&distToRoad(i,goals)>5?i:-1).filter(i=>i>=0));
-    const civic=terrain.cells.map((c,i)=>i).filter(i=>dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=3).sort((a,b)=>distance(a,market)-distance(b,market)||a-b).slice(0,scale==='homestead'?0:scale==='hamlet'?1:4);
+    const placement=siteContext===null?null:sitePlacement(terrain,siteContext);
+    const eligible=i=>!placement||placement.allowed.has(i);
+    const excluded=placement?terrain.cells.flatMap((c,i)=>eligible(i)?[]:[i]):[];
+    const road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])&&eligible(i)));
+    const market=placement?.focus??terrain.network.anchors.find(a=>a.id==='market').cell,farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
+    const reserves=new Set(terrain.cells.map((c,i)=>c.kind==='woodland'&&(!placement||!road.has(i))&&distToRoad(i,goals)>5?i:-1).filter(i=>i>=0));
+    for(const i of placement?.reserved??[])reserves.add(i);
+    const civic=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=3).sort((a,b)=>distance(a,market)-distance(b,market)||a-b).slice(0,scale==='homestead'?0:scale==='hamlet'?1:4);
     for(const i of civic)reserves.add(i);
     const occupied=new Set(),access=new Set(),lots=[],fields=[];
-    const candidates=terrain.cells.map((c,i)=>i).filter(i=>dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=config.radius);
-    function place(i,kind,phase){if(occupied.has(i)||access.has(i))return false;const path=approach(terrain,i,goals,new Set([...occupied,...reserves]),config.access);if(!path||path.length<2)return false;lots.push({id:'lot-'+i,cell:i,kind,phase,access:path,polygon:shape(seed,i,kind)});occupied.add(i);for(const j of path.slice(1,-1))access.add(j);return true}
+    const candidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=config.radius);
+    function place(i,kind,phase){if(occupied.has(i)||access.has(i))return false;const path=approach(terrain,i,goals,new Set([...occupied,...reserves,...excluded]),config.access);if(!path||path.length<2)return false;lots.push({id:'lot-'+i,cell:i,kind,phase,access:path,polygon:shape(seed,i,kind)});occupied.add(i);for(const j of path.slice(1,-1))access.add(j);return true}
     const coreRadius=Math.max(3,Math.sqrt(config.core)*1.6);
     const core=candidates.filter(i=>distance(i,market)<=coreRadius).sort((a,b)=>distance(a,market)-distance(b,market)||random(seed,a,1)-random(seed,b,1)||a-b);
     for(const i of core){if(lots.length>=config.core)break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,lots.length<config.shops?'shop':lots.length<config.shops+config.workshops?'workshop':'house','core')}
@@ -42,20 +62,24 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
     const outer=candidates.filter(i=>distance(i,market)>coreRadius&&distance(i,farm)>2).sort((a,b)=>random(seed,a,3)-random(seed,b,3)||a-b);
     for(const i of outer){if(lots.length-coreCount>=config.outer)break;if(lots.some(l=>distance(l.cell,i)<config.spacing))continue;if(random(seed,i,4)<.12)continue;place(i,'house','outer')}
     if(!lots.length)throw Error('No viable settlement');
-    const fieldUsed=new Set(),fieldCandidates=terrain.cells.map((c,i)=>i).filter(i=>arable(terrain.cells[i])&&distance(i,farm)<20).sort((a,b)=>distance(a,farm)-distance(b,farm)||random(seed,a,5)-random(seed,b,5)||a-b);
+    const fieldUsed=new Set(),fieldCandidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&arable(terrain.cells[i])&&distance(i,farm)<20).sort((a,b)=>distance(a,farm)-distance(b,farm)||random(seed,a,5)-random(seed,b,5)||a-b);
     for(const gate of fieldCandidates){
         if(fields.length>=config.fields)break;
-        const blocked=new Set([...occupied,...reserves,...fieldUsed]);
+        const blocked=new Set([...occupied,...reserves,...fieldUsed,...excluded]);
         if(blocked.has(gate)||access.has(gate)||road.has(gate))continue;
         const path=approach(terrain,gate,goals,blocked,6);if(!path||path.length<2)continue;
         const pathSet=new Set(path.slice(1)),cells=[gate],own=new Set(cells),target=7+Math.floor(random(seed,gate,6)*11);
         while(cells.length<target){const fringe=[...new Set(cells.flatMap(near))].filter(i=>!own.has(i)&&!blocked.has(i)&&!access.has(i)&&!pathSet.has(i)&&!road.has(i)&&arable(terrain.cells[i])&&distance(i,gate)<=4);if(!fringe.length)break;fringe.sort((a,b)=>distance(a,gate)*.5+random(seed,a,gate)-distance(b,gate)*.5-random(seed,b,gate)||a-b);own.add(fringe[0]);cells.push(fringe[0])}
         if(cells.length<6)continue;fields.push({id:'field-'+gate,gate,cells,access:path,boundary:boundary(cells)});for(const i of cells)fieldUsed.add(i);for(const i of path.slice(1,-1))access.add(i);
     }
-    const m={version:1,kind:'development-scale-fixture',seed,scale,terrain,lots,fields,reserves:[...reserves].sort((a,b)=>a-b),civic,accessCells:[...access].sort((a,b)=>a-b)};validateSettlementScalePilot(m);return m;
+    const m={version:1,kind:'development-scale-fixture',seed,scale,terrain,lots,fields,reserves:[...reserves].sort((a,b)=>a-b),civic,accessCells:[...access].sort((a,b)=>a-b)};if(placement){m.siteContext=JSON.parse(JSON.stringify(siteContext));m.sitePlacement=placement.summary;}validateSettlementScalePilot(m);return m;
 }
 export function validateSettlementScalePilot(m){
     validateProfilePilot(m.terrain);const cfg=settlementProfiles[m.scale],t=m.terrain,road=roads(t),bridge=new Set(t.network.bridge.cells),reserves=new Set(m.reserves),used=new Set(),ids=new Set(),access=new Set();
+    if(m.siteContext!==undefined){
+        const p=sitePlacement(t,m.siteContext);
+        if(JSON.stringify(p.summary)!==JSON.stringify(m.sitePlacement)||[...p.reserved].some(i=>!reserves.has(i))||[...m.lots.flatMap(l=>[l.cell,...l.access]),...m.fields.flatMap(f=>[...f.cells,...f.access]),...m.civic].some(i=>!p.allowed.has(i)))throw Error('Invalid site placement');
+    }else if(m.sitePlacement!==undefined)throw Error('Missing site context');
     if(!cfg||!m.lots.length||m.lots.filter(l=>l.phase==='core').length>cfg.core||m.lots.filter(l=>l.phase==='outer').length>cfg.outer||m.fields.length>cfg.fields||m.reserves.length!==reserves.size)throw Error('Invalid scale budget');
     if(m.civic.some(i=>!reserves.has(i))||m.reserves.some(i=>!t.cells[i]||road.has(i)))throw Error('Invalid reserve');
     for(const l of m.lots){if(ids.has(l.id)||used.has(l.cell)||road.has(l.cell)||reserves.has(l.cell)||!dry(t.cells[l.cell])||!['house','shop','workshop'].includes(l.kind)||!['core','outer'].includes(l.phase))throw Error('Invalid lot');ids.add(l.id);used.add(l.cell);const [x,y]=xy(l.cell);if(l.polygon.length!==6||l.polygon.some(p=>!p.every(Number.isFinite)||p[0]<=x||p[0]>=x+1||p[1]<=y||p[1]>=y+1))throw Error('Invalid footprint')}
