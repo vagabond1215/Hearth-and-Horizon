@@ -22,3 +22,12 @@ s=base();s.crossings={};assert.equal(selectSiteMorphology(s).status,'invalid');
 s=base();s.landings=null;assert.equal(selectSiteMorphology(s).status,'invalid');
 s=base();s.junctions=[{id:'a'}];assert.equal(selectSiteMorphology(s).status,'invalid');
 s=base();s.junctions=[{id:'j',cell:12,paths:[null,null]}];assert.equal(selectSiteMorphology(s).rejected.length,1);
+
+s=base();s.water=[{id:'river',kind:'river',cells:[2,7,12,17,22]}];
+for(const i of [1,6,11,16,21]){s.cells[i].flood=true;s.cells[i].kind='lowland'}
+s.crossings=[{id:'span',waterId:'river',cells:[10,11,12,13],evidence:'native-pilot-candidate'}];
+assert.equal(has(s,'river-crossing'),true);
+assert.deepEqual(selectSiteMorphology(s).waterIds,['river']);
+s.cells[11].valid=false;assert.equal(has(s,'river-crossing'),false);
+s.cells[11].valid=true;s.cells[11].kind='cliff';assert.equal(has(s,'river-crossing'),false);
+s.cells[11].kind='lowland';s.water.push({id:'lake',kind:'lake',cells:[11]});assert.equal(has(s,'river-crossing'),false);
