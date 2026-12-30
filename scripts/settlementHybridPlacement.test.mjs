@@ -15,6 +15,10 @@ for(const alignment of ['reference','broad-bench','southern-bend']){
  assert.equal(validateSettlementScalePilot(hybrid),true);
  assert.equal(hybrid.sitePlacement.legalEdge,false);
  assert.equal(hybrid.terrain,t);
+ assert.equal(hybrid.lots.length,34);
+ assert.equal(hybrid.fields.length,8);
+ assert.equal(hybrid.lots.filter(l=>l.kind!=='house').length,5);
+ assert.ok(stats(hybrid,t).meanCommercialDistance<stats(control,t).meanCommercialDistance);
  assert.deepEqual(hybrid,generateSettlementScalePilot(seed,'village',t,{...ctx,placementPolicy:'hybrid-crossing'}));
  const missing=generateSettlementScalePilot(seed,'village',t,{...ctx,crossingId:undefined,placementPolicy:'hybrid-crossing'});
  assert.deepEqual(missing.lots,control.lots);
@@ -27,6 +31,8 @@ for(const alignment of ['reference','broad-bench','southern-bend']){
   assert.equal(restricted.lots.some(l=>l.cell===cell||l.access.includes(cell)),false);
   assert.equal(restricted.fields.some(f=>f.cells.includes(cell)||f.access.includes(cell)),false);
   assert.equal(validateSettlementScalePilot(restricted),true);
+  assert.equal(restricted.lots.length,34);
+  assert.equal(restricted.fields.length,8);
   result.push({alignment:'reference-protected',hybrid:stats(restricted,t)});
  }
 }
