@@ -1,3 +1,4 @@
+import { listReachedVillageWorkshopPois, usesVillageWorkshopAccess } from './villageWorkshopAccessEngine.js';
 import { currentResearch, listResearchOptions } from './researchEngine.js';
 import { recipeTrade } from '../data/recipeTrades.js';
 import { listRecipeAwareness } from './recipeAvailabilityEngine.js';
@@ -41,6 +42,9 @@ export function createSettlementServiceBoard(state) {
         .filter((entry) => entry.stationTags.length > 0);
     const accessibleFacilities = collectAccessibleFacilities(state);
     const currentStationTags = new Set(collectAvailableWorkstationTags(state));
+    const contextualVillageWorkshop = usesVillageWorkshopAccess(placeId);
+    const reachedWorkshopIds = contextualVillageWorkshop
+        ? new Set(listReachedVillageWorkshopPois(state).map(poi => poi.id)) : null;
     const homeStationTags = new Set(collectHomeWorkstationTags(state));
     const merchant = local && findCurrentShopPoi(state);
     const contextualVillage = usesVillageMerchantAccess(placeId);
@@ -61,7 +65,9 @@ export function createSettlementServiceBoard(state) {
             poiId: poi.id,
             name: poi.name,
             stationTags: Object.freeze([...stationTags]),
-            current: getPoiFacility(poi.id) ? accessibleFacilities.some(entry => entry.poiId === poi.id) : stationTags.some((tag) => currentStationTags.has(tag)),
+            current: getPoiFacility(poi.id) ? accessibleFacilities.some(entry => entry.poiId === poi.id)
+                : contextualVillageWorkshop ? reachedWorkshopIds.has(poi.id)
+                    : stationTags.some((tag) => currentStationTags.has(tag)),
             facility: getPoiFacility(poi.id),
             action,
         });
