@@ -1,3 +1,4 @@
+import { listReachedVillageWorkshopPois, usesVillageWorkshopAccess } from './villageWorkshopAccessEngine.js';
 import { FACILITY_CAPABILITIES, FACILITY_GRADES, facilityMatchesOperation, getFurnitureFacility, getPoiFacility } from '../data/tradeWorkshopCatalog.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
 
@@ -6,7 +7,9 @@ import { getContextualPois } from '../data/pointsOfInterest.js';
 export function collectAccessibleFacilities(state) {
     if (!state?.player || state.travel?.active) return [];
     const facilities = [];
-    for (const poi of getContextualPois(state)) {
+    const pois = usesVillageWorkshopAccess(state.currentPlaceId)
+        ? listReachedVillageWorkshopPois(state) : getContextualPois(state);
+    for (const poi of pois) {
         if (state.activePoiId !== poi.id) continue;
         const facility = getPoiFacility(poi.id);
         if (facility) facilities.push({ ...facility, poiId: poi.id, placeId: poi.placeId });
