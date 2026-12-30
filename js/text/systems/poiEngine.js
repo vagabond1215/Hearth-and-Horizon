@@ -1,3 +1,5 @@
+import { evaluateVillagePoiAccess, usesVillagePoiAccess } from './villagePoiAccessEngine.js';
+import { emitSemanticEvent } from './semanticEventEngine.js';
 import { evaluateVillageMerchantAccess, usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import { isSceneryPoint } from './localityNarrative.js';
 import {
@@ -78,6 +80,7 @@ export function describeCurrentPois(state) {
 }
 
 export function talkAtCurrentGrid(state, query = '') {
+    if (usesVillagePoiAccess(state?.currentPlaceId)) return performVillagePoiInteraction(state, 'talk', query).message;
     const pois = getContextualPois(state);
     if (!pois.length) return 'There is no one or nothing notable to interact with here.';
 
@@ -100,6 +103,7 @@ export function talkAtCurrentGrid(state, query = '') {
 }
 
 export function performPoiAction(state, action, query = '') {
+    if (usesVillagePoiAccess(state?.currentPlaceId)) return performVillagePoiInteraction(state, action, query).message;
     const canonicalAction = canonicalizePoiAction(action);
     if (canonicalAction === 'shop' && usesVillageMerchantAccess(state?.currentPlaceId)) {
         const access = evaluateVillageMerchantAccess(state, query);
@@ -129,6 +133,30 @@ export function performPoiAction(state, action, query = '') {
     const availability = getPoiScheduleStatus(state, poi);
     if (availability.npcId) identifyNpc(state, availability.npcId, { points: 1 });
     return describePoiInteraction(state, poi, canonicalAction);
+}
+
+// One mutation path for typed commands and semantic locality actions.
+export function performVillagePoiInteraction(state, action, query = '') {
+    if (!usesVillagePoiAccess(state?.currentPlaceId)) return { ok: false, code: 'locality.poi-unavailable', message: 'Village locality interaction is not active.', data: {} };
+    const access = evaluateVillagePoiAccess(state, action, query);
+    if (!access.ok) return access;
+    const { poi, action: canonicalAction, npcId } = access;
+    if (canonicalAction === 'inspect') {
+        learnPoiName(state, poi);
+        return { ok: true, code: 'locality.poi-inspected', message: `You take a closer look at ${getPlayerFacingPoiName(state, poi)}. ${poi.notes}`, data: { poiId: poi.id, action: 'inspect' } };
+    }
+    // Reviewed village POIs do not grant companion recruitment. Keep that
+    // authority separate from ordinary service interaction.
+    if (canonicalAction === 'companion') return { ok: false, code: 'locality.poi-action-unsupported', message: 'That action is not available here.', data: {} };
+    recordPoiInteraction(state, poi, { points: 1, learnedName: true });
+    learnPoiName(state, poi);
+    identifyNpc(state, npcId, { points: 1 });
+    if (canonicalAction === 'talk') applyOriginGuideReferral(state, poi);
+    const message = describePoiInteraction(state, poi, canonicalAction);
+    const event = emitSemanticEvent(state, 'locality.poi-used', {
+        placeId: state.currentPlaceId, poiId: poi.id, action: canonicalAction,
+    }, { source: 'localityEngine' });
+    return { ok: true, code: 'locality.poi-used', message, data: { poiId: poi.id, action: canonicalAction, eventId: event.id } };
 }
 
 export function describePoiInteraction(state, poi, action) {
