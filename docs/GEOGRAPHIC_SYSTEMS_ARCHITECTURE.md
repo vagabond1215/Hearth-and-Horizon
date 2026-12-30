@@ -194,3 +194,21 @@ Exact G2d parent 46824c0b7c6f26de172ef418818fc751d313677a Check 52851469437/job 
 | Assigned fields | 0 | 0 |
 
 G2 COMPLETE at bounded native inland research scope, not general rural generator acceptance. Frontage-first remains opt-in, improved access in all six pairs but reduced parcel capacity overall; shared approaches remain valid, no mandatory frontage or forced fill. Retain missing-crossing, protected-land, shared-strip and ambiguous ownership controls; no livestock, actual farm role, household, economic output, continuous parcel polygons or property rights claimed. No imported external code, canonical changes, runtime, RNG, save/version or maturity change. G3 next: inspect existing native urban block/district/portal pilot and retained Watabou/Azgaar/Settlemaker evidence; choose one matched urban block/road-frontage experiment preserving district identity and existing access, with explicit unresolved geometry rather than forcing continuous layout. G4-G6 deferred.
+
+
+## G3a urban blocks: district continuity versus sector cuts (2026-12-30)
+
+Exact G2e parent 460aad13fe0bc82994f7764a8ab6f4ad7e89cb3e Check 52854538827/job 163620440020 Node24 1399/1399 passed including rural comparison. Existing Brasshaven spatial pilot owns district/sector and portal/address projection; detail pilot owns screened continuous frontage, road/infrastructure/access reservations and 45 existing candidate parcels. The retained Watabou patch/ward and Settlemaker road-first research motivates separating physical land blocks from address subdivisions, not importing external algorithms. cd2a4199cd246a7b5fa57ef4aeaf69a640ce5de5 adds settlementUrbanBlocks.mjs; db6cfe8db164cc5ca7fb42c07908e443d8145599 adds tests. 24 isolated assertions passed executing actual native dependency sources and repository canonical/service constraint snapshots. Same Broad Bench seed 5905836, exact same detail fixture, compare sector-cut components to district-continuous components of suitable land after excluding road and infrastructure reserves. Access reservations retained as nonoccupiable cells within block masks. Existing parcel frontage references retain candidate source route IDs, but adjacent road reserve edges have routeId:null; not continuous frontage or public street evidence. All source district/sector/POI/portal identities and routes untouched.
+
+| Measure | Sector-cut control | District-continuous |
+| --- | ---: | ---: |
+| Connected land components | 35 | 7 |
+| Eligible cells | 703 | 703 |
+| Components crossing sector boundaries | 0 | 6 |
+| Components with existing candidate parcel frontage | 29 | 7 |
+| Road-reserve adjacency only | 6 | 0 |
+| No frontage or adjacency evidence | 0 | 0 |
+| Largest component (cells) | 72 | 289 |
+| Existing candidate parcels retained | 45 | 45 |
+
+Sector boundaries fragment otherwise connected land; removing those artificial cuts exposes the opposite issue: 289-cell (2.89 ha) component is not necessarily a usable urban block. No claim of actual street-enclosed blocks or comprehensive frontage. Next G3b: bounded subdivision of oversized connected land components around existing frontage and protected access, compare connected capacity/size/access without generating new roads or changing canonical district or address IDs; retain interior/unserved areas explicitly. Single native fixture, not generalized policy. Successor native CI outstanding. No runtime, content, schema, version or maturity changes.
