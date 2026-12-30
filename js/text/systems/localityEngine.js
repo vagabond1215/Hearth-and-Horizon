@@ -31,7 +31,8 @@ import {
 } from './localKnowledgeEngine.js';
 import { describeNpcScheduleStatus, getPoiScheduleStatus } from './npcScheduleEngine.js';
 import { recruitCompanion, syncActivePartyLocation } from './partyEngine.js';
-import { performPoiAction, talkAtCurrentGrid } from './poiEngine.js';
+import { performPoiAction, performVillagePoiInteraction, talkAtCurrentGrid } from './poiEngine.js';
+import { usesVillagePoiAccess } from './villagePoiAccessEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { advanceSimulationUntilInterrupt } from './simulationInterruptEngine.js';
 import { ensureWorldTimeState } from './worldTimeEngine.js';
@@ -666,6 +667,11 @@ export function moveWithinLocality(state, destinationId) {
 }
 
 export function performLocalityPoiAction(state, poiId, action = 'talk') {
+    if (usesVillagePoiAccess(state?.currentPlaceId)) {
+        // Semantic payloads are exact identities, unlike optional text queries.
+        if (!poiId || poiId !== state.activePoiId) return fail('locality.poi-not-present', 'Reach or enter that local point before interacting.');
+        return performVillagePoiInteraction(state, action, poiId);
+    }
     if (!isSettlementLocality(state?.currentPlaceId)) return fail('locality.poi-unavailable', 'Locality actions are only available in safe settlement areas.');
     if (isCharacterHandsOnBusy(state)) return fail('locality.work-active', describeBlockingHandsOnTask(state));
     const poi = getPointOfInterest(poiId);
