@@ -1,3 +1,4 @@
+import { listReachedVillageWorkshopPois, usesVillageWorkshopAccess } from './villageWorkshopAccessEngine.js';
 import { WORKSTATION_TAGS } from '../data/productionRequirementAuthority.js';
 import { getFurniture } from '../data/homeFurnishings.js';
 import { getContextualPois } from '../data/pointsOfInterest.js';
@@ -55,7 +56,9 @@ export function collectHomeWorkstationTags(state) {
 
 export function collectAvailableWorkstationTags(state, explicitTags = []) {
     const tags = new Set((explicitTags ?? []).map(String));
-    for (const poi of getContextualPois(state)) {
+    const contextualVillage = usesVillageWorkshopAccess(state?.currentPlaceId);
+    const pois = contextualVillage ? listReachedVillageWorkshopPois(state) : getContextualPois(state);
+    for (const poi of pois) {
         if (requiresPoiEntryTransition(poi) && state?.activePoiId !== poi.id) continue;
         for (const stationTag of getWorkstationTagsForPoi(poi)) tags.add(stationTag);
     }
