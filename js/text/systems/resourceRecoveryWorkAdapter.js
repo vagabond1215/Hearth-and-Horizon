@@ -1,3 +1,4 @@
+import { getVillageFieldContextBlocker } from './villageFieldContextEngine.js';
 import { getCanonicalResourceItem } from '../data/resourceItemRegistry.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
 import { collectAvailableToolTags } from './equipmentToolEngine.js';
@@ -24,6 +25,8 @@ export function checkCharacterResourceRecovery(state, opportunityId, actionId, o
 
     const opportunity = findResourceOpportunity(state, opportunityId);
     if (!opportunity) return blocked('resource.not-found', 'Those materials are no longer available.');
+    const villageBlocker = getVillageFieldContextBlocker(state, opportunity.placeId);
+    if (villageBlocker) return blocked('resource.field-context', villageBlocker);
     if (opportunity.status !== RESOURCE_OPPORTUNITY_STATUSES.AVAILABLE) return blocked('resource.exhausted', `${opportunity.sourceName} has no remaining recoverable resources.`);
     const action = opportunity.actions.find((candidate) => candidate.id === String(actionId ?? '').trim().toLowerCase());
     if (!action) return blocked('resource.action-unsupported', `You cannot recover materials from ${opportunity.sourceName} that way.`);
