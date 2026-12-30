@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {validateSiteInput,deriveSiteEvidence} from './settlementSiteInput.mjs';
+const base=()=>({regionId:'r',siteId:'s',sourceRevision:'fixture-v1',generatorRevision:'g1a',seed:5905836,frame:{originMeters:[0,0],cellMeters:10,width:5,height:5,axis:'x-east-y-south',sampleConvention:'cell-center'},cells:Array.from({length:25},()=>({valid:true,elevation:20,slope:2,moisture:.5,suitability:80,flood:false,kind:'grass'})),water:[],approaches:[{id:'a',routeId:'route',cell:10,mode:'land'}],protected:[],anchors:[],requestedPopulation:300,purpose:'farming'});
+let s=base();assert.equal(validateSiteInput(s).valid,true);assert.equal(deriveSiteEvidence(s).buildable.length,25);
+s.water=[{id:'river',kind:'river',cells:[2,7,12,17,22]}];assert.equal(deriveSiteEvidence(s).components.length,2);assert.equal(deriveSiteEvidence(s).buildable.length,20);
+s.protected=[{id:'p',cell:0}];s.anchors=[{id:'existing',cell:1}];assert.equal(deriveSiteEvidence(s).buildable.length,18);assert.deepEqual(deriveSiteEvidence(s).anchorIds,['existing']);
+assert.deepEqual(deriveSiteEvidence(s),deriveSiteEvidence(s));assert.equal(deriveSiteEvidence(s).legalEdge,false);
+s.approaches[0].mode='unknown';assert.equal(deriveSiteEvidence(s).approaches[0].status,'unresolved');
+s.water[0].cells.push(2);assert.equal(validateSiteInput(s).valid,false);
+s=base();s.cells.pop();assert.equal(deriveSiteEvidence(s).status,'invalid');
+s=base();s.approaches[0].cell=12;assert.equal(validateSiteInput(s).valid,false);
+s=base();s.cells[0].flood=true;assert.equal(deriveSiteEvidence(s).buildable.length,24);
+console.log('13 G1a assertions passed');
