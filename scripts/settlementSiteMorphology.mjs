@@ -19,7 +19,7 @@ export function selectSiteMorphology(site){
  }
  for(const c of site.crossings??[]){
   const feature=water.get(c.waterId),p=c.cells;
-  if(feature?.kind!=='river'||!Array.isArray(p)||p.length<3||new Set(p).size!==p.length||!land.has(p[0])||!land.has(p.at(-1))||component(p[0])===component(p.at(-1))||!p.slice(1,-1).every(i=>feature.cells.includes(i))||!p.slice(1).every((i,k)=>adjacent(p[k],i))||p.some(i=>site.protected.some(v=>v.cell===i)||site.anchors.some(v=>v.cell===i))||c.evidence!=='surveyed-candidate'){
+  if(feature?.kind!=='river'||!Array.isArray(p)||p.length<3||new Set(p).size!==p.length||!land.has(p[0])||!land.has(p.at(-1))||component(p[0])===component(p.at(-1))||!p.slice(1,-1).some(i=>feature.cells.includes(i))||!p.slice(1,-1).every(i=>feature.cells.includes(i)||(site.cells[i]?.valid&&site.cells[i].flood&&['wetland','lowland','woodland','upland','hillside'].includes(site.cells[i].kind)&&!site.water.some(v=>v.cells.includes(i))))||!p.slice(1).every((i,k)=>adjacent(p[k],i))||p.some(i=>site.protected.some(v=>v.cell===i)||site.anchors.some(v=>v.cell===i))||!['surveyed-candidate','native-pilot-candidate'].includes(c.evidence)){
    reject(c.id,'crossing evidence insufficient');continue;
   }
   add('river-crossing',[c.id,c.waterId]);
