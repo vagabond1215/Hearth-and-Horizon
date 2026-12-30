@@ -2,6 +2,8 @@ import { evaluateVillagePoiAccess, usesVillagePoiAccess } from './villagePoiAcce
 import { emitSemanticEvent } from './semanticEventEngine.js';
 import { evaluateVillageMerchantAccess, usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import { isSceneryPoint } from './localityNarrative.js';
+import { usesVillageLocalityMovement } from './localityClassificationEngine.js';
+import { visitLocalityPoi } from './localityEngine.js';
 import {
     describeAllPoisSummary,
     findPoiInPlace,
@@ -241,6 +243,10 @@ export function fastTravelToPoi(state, query) {
     if (!canDirectlyNavigateToPoi(state, poi.id)) {
         return `You recognize ${getPlayerFacingPoiName(state, poi)}, but do not yet know the locality well enough to go there directly.`;
     }
+
+    // Keep the familiar-only shortcut, but let the canonical approach action
+    // own position, activity guards, entry boundaries and visit accounting.
+    if (usesVillageLocalityMovement(currentPlaceId)) return visitLocalityPoi(state, poi.id).message;
 
     const result = setPositionAndDiscover(state, currentPlaceId, poi.coordinate, { important: [`Returned to familiar POI ${poi.id}`] });
     if (!result.ok) return result.reason;
