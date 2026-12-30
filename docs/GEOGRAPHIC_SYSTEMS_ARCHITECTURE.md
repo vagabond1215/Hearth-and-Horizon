@@ -109,3 +109,18 @@ Selection: validate prerequisites and frame; derive connected buildable areas an
 Matched fixture specifications (unexecuted, neutral synthetic IDs, seed 5905836, same 300 requested residents where applicable, not canonical population): S1 open plain vs narrow valley with identical two approach IDs; S2 one through route vs two crossing routes on identical terrain; S3 same coast with explicit sheltered landing vs exposed/no landing; S4 same river with approved candidate crossing evidence vs absent crossing; S5 same terrain and approaches with farming vs mining purpose; S6 same site with increasing requested budget and protected existing anchors; S7 duplicate/overlapping coastline points, missing prerequisite coverage and unknown approach as separate negative cases. Record feasible area, inherited IDs, candidate family/evidence, rejected proposals, connectivity, achieved capacity, deterministic replay and no protected overlap. Missing crossing must not create land connectivity; missing landing must not create a port. No external code/import/execution. These are experiment specifications, not executed generator results.
 
 Next bounded action: implement development-only SiteInput validation and matched native fixtures, then verify native execution before G2. Preserve B1/B2 unknown attachments, 04a independent visual and 04b/04c gates; no runtime, content, RNG, save/schema/version or maturity changes.
+
+
+### G1d matched inland robustness evidence (2026-12-30)
+
+Development-only evidence, not adopted generation policy. Native matrix in scripts/settlementGeographyRobustness.test.mjs (5e12659a9c634169a0125de0d36fb0adf62a822e). Seeds 5905836, 17, 2026 × reference, broad-bench, southern-bend × hamlet, village, town × market-bank control, crossing-only, opt-in hybrid-crossing: 81 settlements, 27 matched cases per policy. 255 isolated source assertions passed; exact successor native CI outstanding. Previous caf1bcdc0cff8e9ff1d4829a32da45c6a933d247 Check 52843478705/job 163582766862 confirms 1392/1392 native tests including hybrid tests.
+
+| Policy | Full lot/field/commercial budget | Lot shortfall | Field shortfall | Commercial shortfall |
+| --- | ---: | ---: | ---: | ---: |
+| Market control | 20/27 | 6 | 11 | 0 |
+| Crossing-only | 14/27 | 127 | 58 | 0 |
+| Hybrid | 24/27 | 0 | 7 | 0 |
+
+Hybrid commercial proximity improved relative to control in 21, tied in six; no worse cases. Full budget by scale (control/single/hybrid): hamlet 9/6/9, village 3/4/7, town 8/4/8 (nine cases each). Remaining hybrid shortfalls all seed 2026: broad-bench village 6/8 fields, southern-bend village 5/8, southern-bend town 4/6. No forced fill, no additional infrastructure. Missing crossing and approaches produce no linear/crossroads/crossing candidate; unknown approach modes remain unresolved. Protected bridge-endpoint conflict rejected explicitly. Native diagnostic roads retained even when regional evidence absent; not canonical connectivity.
+
+Decision: retain hybrid as opt-in inland comparison, not default. Separate functional development foci and buildable components from candidate road connections; preserve partial budgets as results. Matrix does not establish population mapping, continuous geometry, coastal network, mining-specific morphology or global ranking. No player-facing maturity change. Remaining G1 closeout: explicit achieved/requested/unresolved output and remaining matched input controls, with coastal placement explicitly deferred until network evidence exists; do not tune away agricultural shortfalls merely to hit counts.
