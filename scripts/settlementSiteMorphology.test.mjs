@@ -17,3 +17,8 @@ s.landings=[{id:'dock',waterId:'sea',landCell:13,waterCell:14,sheltered:true,evi
 s.landings[0].sheltered=false;assert.equal(has(s,'waterfront'),false);
 assert.equal(has(s,'dispersed-agricultural'),true);s.purpose='mining';assert.equal(has(s,'dispersed-agricultural'),false);
 assert.deepEqual(selectSiteMorphology(s),selectSiteMorphology(s));assert.equal(selectSiteMorphology(s).legalEdge,false);
+
+s=base();s.crossings={};assert.equal(selectSiteMorphology(s).status,'invalid');
+s=base();s.landings=null;assert.equal(selectSiteMorphology(s).status,'invalid');
+s=base();s.junctions=[{id:'a'}];assert.equal(selectSiteMorphology(s).status,'invalid');
+s=base();s.junctions=[{id:'j',cell:12,paths:[null,null]}];assert.equal(selectSiteMorphology(s).rejected.length,1);
