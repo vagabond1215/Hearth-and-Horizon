@@ -1,3 +1,4 @@
+import { getVillageFieldContextBlocker } from './villageFieldContextEngine.js';
 import {
     getCanonicalSpecies,
     listCanonicalPopulations,
@@ -73,6 +74,9 @@ export function startPopulationEncounter(state, query, options = {}) {
             currentPlaceId: state.currentPlaceId ?? null,
         }, `${species.name} is not a local population in the current place.`);
     }
+
+    const villageBlocker = getVillageFieldContextBlocker(state, population.placeId);
+    if (villageBlocker) return failure('population-encounter.field-context', { populationId: population.id }, villageBlocker);
 
     if ((species.deliberateHunt || species.namedHuntOnly) && !normalize(query)) return failure('population-encounter.explicit-target-required', { populationId: population.id }, 'Name this dangerous hunt explicitly.');
     const availability = getPopulationAvailability(state, population.id);
