@@ -6,7 +6,19 @@ on:
       - main
     paths:
       - '.github/workflows/mistmere-villages.yml'
-      - 'scripts/browserVillageJourney.mjs'
+      - 'scripts/browserVillageAdoptedJourney.mjs'
+      - 'js/text/systems/village*Engine.js'
+      - 'js/text/systems/locality*Engine.js'
+      - 'js/text/systems/poiEngine.js'
+      - 'js/text/systems/navigationEngine.js'
+      - 'js/text/systems/transport*Engine.js'
+      - 'js/text/systems/travelEngine.js'
+      - 'js/text/systems/shopEngine.js'
+      - 'js/text/systems/workstationEngine.js'
+      - 'js/text/systems/settlementServiceBoardEngine.js'
+      - 'js/text/ui/gameViewModel.js'
+      - 'js/text/ui/domRenderer.js'
+      - 'js/text/data/villageLandApproachCatalog.js'
       - 'scripts/browserJourney.mjs'
       - 'scripts/browserBaseline.mjs'
   workflow_dispatch:
@@ -32,7 +44,7 @@ jobs:
         run: npm install --no-save --package-lock=false playwright@1.56.1
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Ordinary village travel and trade
+      - name: Ordinary adopted village travel and trade
         run: npm run browser:mistmere:villages
       - name: Upload village journey evidence
         if: always()

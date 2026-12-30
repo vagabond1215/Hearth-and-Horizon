@@ -1,4 +1,4 @@
-import { runVillageJourney } from './browserVillageJourney.mjs';
+import { runAdoptedVillageJourney } from './browserVillageAdoptedJourney.mjs';
 // Scripted player journey only: progression uses ordinary rendered controls or public gameplay commands, never domain APIs.
 // Re-read the Journal and live context after every ordinary interaction.
 // Discovery can succeed on search eight. Approach, talk and shop have their own budget.
@@ -104,7 +104,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     const contractName = mistmereOrigin ? 'Marrowleaf for the Ward' : thornwall ? 'Sweetroot for Southgate' : 'Copper for the Ring';
     const copperQa = qa && !thornwall;
     const steps = villageJourney ? VILLAGE_JOURNEY_STEPS : mistmereFishing ? MISTMERE_FISHING_STEPS : localityRepair ? LOCALITY_REPAIR_STEPS : basicHunt ? BASIC_HUNT_STEPS : thornwall ? [...THORNWALL_STEPS, ...(qa ? [T2B_QA_STEP,T2C_QA_STEP] : [])] : copperQa ? COPPER_QA_STEPS : wireTrade ? WIRE_TRADE_STEPS : JOURNEY_STEPS;
-    report.journey = { kind: villageJourney ? 'Ordinary Mistmere village travel and trade (scripted E3 probe)' : mistmereFishing ? 'Ordinary Mistmere fishing and cooking (scripted E3 probe)' : localityRepair ? 'R4 free locality navigation regression (scripted E3)' : basicHunt ? 'R2 introductory population hunt and raw material recovery (scripted E3)' : wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
+    report.journey = { kind: villageJourney ? 'Ordinary Mistmere adopted village travel and trade (scripted E3 probe)' : mistmereFishing ? 'Ordinary Mistmere fishing and cooking (scripted E3 probe)' : localityRepair ? 'R4 free locality navigation regression (scripted E3)' : basicHunt ? 'R2 introductory population hunt and raw material recovery (scripted E3)' : wireTrade ? 'T2e unassisted copper wire production and trade (scripted E3)' : copperQa ? 'T2d Brasshaven raw-material-assisted mechanics (not E3)' : trade ? 'unassisted trade and manufacturing (scripted E3)' : qa ? 'QA-assisted integrated browser mechanics (not E3)' : 'scripted E3 reachability probe', developerInterventions: [], actions: [], observations: [], humanPlaytest: 'NOT RUN', maxDiscoveryActions: 16, maxTravelActions: 8, maxCombatActions: 80 };
     let phase = '';
     report.journey.sceneModes = [];
     const capturedSceneModes = new Set();
@@ -850,7 +850,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await leave();
             });
             if (villageJourney) {
-                await runVillageJourney({ getPage: () => page, report, proof, stage, view, click, context, place, activity,
+                await runAdoptedVillageJourney({ getPage: () => page, report, proof, stage, view, click, context, place, activity,
                     observe, cross, reachVenue, characterWallet, quantity, playerCommand, waitHour, saveAndReopen, assertScene });
                 return;
             }
