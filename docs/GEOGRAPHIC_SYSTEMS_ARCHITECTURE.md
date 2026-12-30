@@ -226,3 +226,22 @@ Exact G3a parent 82f656a92bfa295da571ba922ccc6c0ae0f2e21f Check 52855333780/job 
 | 24 / 4 | 554 | 45 | 22 | 149 | 29 |
 
 No universal optimum: simultaneous size/depth changes are sensitivity settings, not independent effect estimates. Larger reservations reduce unresolved land but can absorb land that might suit independent small urban properties or shared courtyards. Equal target sizes deliberately uncalibrated; 16/3 is a comparison default, not adopted city standard. Unmet targets reflect this bounded greedy allocation, not measured maximum physical capacity. All 45 candidate seeds retained, exclusive connected regions, exact eligible cell coverage, district identity/sector references preserved, no source mutation; tampered route, occupied access and invalid limits rejected. Successor native CI outstanding. Next G3c: derive functional mixed-use reservation candidates from existing parcel kinds and authored destination groups, compare uniform versus function-sensitive budgets and proximity constraints while preserving source identities, unassigned occupancy and unresolved interiors. Do not invent tenants, services, economic output or modern zoning. G4-G6 deferred.
+
+
+### G3c function-sensitive urban reservation budgets (2026-12-30)
+
+Exact G3b parent 88efe4d7aae4fd5604818048c2a6f147ea0e4e20 Check 52856520580/job 163627173110 native Node24 1401/1401 passed including subdivision; R1 52856520600, Spatial 52856520531, Mistmere 52856520610 passed, R2 52856520688 running at inspection. c062fbae40ef134341af517df0958e54a6cd66da extends existing subdivision with optional explicit per-seed targets, validates complete target coverage and preserves default output; 58da6c82d03958f4cfa396445ec9108af1011c4b adds settlementUrbanFunctions.mjs; 0d3a96a5cf373c222d0acfca605a794df9c7e25d adds tests. 35 new and 520 prior subdivision isolated assertions passed executing actual native sources and constraint snapshots. Same Broad Bench 5905836, 45 seed properties, 703 eligible cells; equal 360 requested cells and maxDepth 3, unchanged seed order and exclusions. Uniform 8 cells per seed vs experimental function targets: service-bearing address 12 (3), other authored address 6 (4), threshold 7 (1), market/industrial/freight yard 24 (one each), unassigned shell 5 (17), unassigned yard 8 (17). No residential function inferred for shell; existing co-located shop/facility/guild/POI arrays retained; two interior groups remain separate, no new tenancy or service, no zoning or relocation. Only common depth and inherited frontage constraints applied; additional function-specific proximity/access suitability untested.
+
+| Function | Count | Uniform requested/achieved cells | Function-sensitive requested/achieved cells |
+| --- | ---: | ---: | ---: |
+| Service-bearing address | 3 | 24/18 | 36/23 |
+| Other authored address | 4 | 32/29 | 24/24 |
+| Threshold forecourt | 1 | 8/8 | 7/7 |
+| Market open space | 1 | 8/8 | 24/8 |
+| Industrial yard | 1 | 8/8 | 24/9 |
+| Freight staging yard | 1 | 8/6 | 24/6 |
+| Unassigned building shell | 17 | 136/116 | 85/79 |
+| Unassigned yard | 17 | 136/136 | 136/136 |
+| Total | 45 | 360/329 | 360/292 |
+
+Both nine partial regions; unresolved cells 374/411, components 39/42. Function-sensitive reduced total allocation by 37 cells but service-bearing addresses gained five; larger yard targets collectively gained only one cell. Negative result retained: uniform area attainment not economic adequacy, function-specific targets uncalibrated, fixed seed placement and greedy growth constrain both; no claim maximum possible capacity or causal geographic bottleneck beyond this experiment. No forced fill or automatic adoption. Exact successor native CI outstanding. Next G3d: evaluate functional destination connections using explicit native route segments/portals and existing screened frontage; report candidate distance, unknown attachment/route scope, interior thresholds, missing paths and ambiguity separately, no canonical traversal or new infrastructure. Preserve both G3c policies. G4-G6 deferred.
