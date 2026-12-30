@@ -1,3 +1,4 @@
+import { getVillageFieldContextBlocker } from './villageFieldContextEngine.js';
 import {
     getCanonicalGatheringSource as getGatheringSource,
     getCanonicalPopulation as getPopulation,
@@ -84,6 +85,8 @@ export function getGatheringSourceAvailability(state, sourceId) {
 export function harvestGatheringSource(state, sourceId, options = {}) {
     const definition = getGatheringSource(sourceId);
     if (!definition) return failure('ecology.source-not-found', { sourceId }, `Unknown gathering source: ${sourceId}`);
+    const villageBlocker = getVillageFieldContextBlocker(state, definition.placeId);
+    if (villageBlocker) return failure('ecology.field-context', { sourceId }, villageBlocker);
     if (!options.ignorePlace && state.currentPlaceId !== definition.placeId) {
         return failure('ecology.source-wrong-place', { sourceId, requiredPlaceId: definition.placeId, currentPlaceId: state.currentPlaceId ?? null }, `${definition.name} is not available in the current place.`);
     }
