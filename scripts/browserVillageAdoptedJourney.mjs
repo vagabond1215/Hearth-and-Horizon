@@ -107,7 +107,7 @@ export async function runAdoptedVillageJourney({ getPage, report, proof, stage, 
         await reachVenue(pattern);
         if (hours) await awaitOpen(...hours);
         await interact(action);
-        const open = await contextButton('Open Craft', 'Work');
+        const open = await contextButton('Open Craft', 'Workshop');
         if (await open.count() !== 1 || !await open.isEnabled()) throw new Error('Reached workshop lacks contextual Craft control: ' + label);
         await click(open);
         proof.workshopContexts.push({ label, observation: await observe('reached workshop: ' + label) });
