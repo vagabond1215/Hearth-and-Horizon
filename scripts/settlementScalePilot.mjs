@@ -29,14 +29,36 @@ function sitePlacement(terrain,context){
  const site=adaptInlandProfileSite(terrain,context),e=selectSiteMorphology(site);
  if(e.status==='invalid')throw Error('Invalid site opportunity evidence');
  const crossing=e.candidates.some(c=>c.family==='river-crossing');
+ if(context.placementPolicy!==undefined&&context.placementPolicy!=='hybrid-crossing')throw Error('Unknown experimental placement policy');
+ const hybrid=crossing&&context.placementPolicy==='hybrid-crossing';
+ const market=terrain.network.anchors.find(a=>a.id==='market').cell;
+ const farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
  const focus=crossing?terrain.network.bridge.from:terrain.network.anchors.find(a=>a.id==='market').cell;
  const bank=e.components.find(c=>c.includes(focus));
  if(!bank)throw Error('No buildable development focus');
  const allowed=new Set(bank);
  if(crossing)for(const i of e.components.find(c=>c.includes(terrain.network.bridge.to))??[])allowed.add(i);
+ // Only admit the existing market and farm components through explicit
+ // validated native routes. Roads can traverse non-buildable land; they
+ // do not make it buildable. No new roads or crossings are created.
+ if(hybrid){
+  const north=terrain.network.roads.find(r=>r.to==='north-exit')?.cells??[];
+  const endpoint=north.indexOf(focus);
+  const marketPath=endpoint>=0?north.slice(0,endpoint+1):[];
+  const farmPath=terrain.network.roads.find(r=>r.to==='farm')?.cells??[];
+  const contiguous=path=>path.length>0&&path.slice(1).every((i,k)=>near(path[k]).includes(i));
+  if(marketPath[0]!==market||!contiguous(marketPath)||farmPath[0]!==market||farmPath.at(-1)!==farm||!contiguous(farmPath))throw Error('Missing native hybrid service connection');
+  for(const anchor of [market,farm]){
+   const part=e.components.find(c=>c.includes(anchor));
+   if(!part)throw Error('No buildable hybrid service area');
+   for(const i of part)allowed.add(i);
+  }
+ }
  const reserved=new Set([...site.protected,...site.anchors].map(a=>a.cell)),road=roads(terrain);
  if([...reserved].some(i=>road.has(i)))throw Error('Protected feature conflicts with native road candidate');
- return {allowed,reserved,focus,summary:{family:crossing?'river-crossing':'market-bank-control',focus,siteId:site.siteId,sourceRevision:site.sourceRevision,canonical:false,legalEdge:false}};
+ const summary={family:hybrid?'hybrid-crossing':crossing?'river-crossing':'market-bank-control',focus,siteId:site.siteId,sourceRevision:site.sourceRevision,canonical:false,legalEdge:false};
+ if(hybrid)Object.assign(summary,{residentialFocus:market,agriculturalFocus:farm});
+ return {allowed,reserved,focus,hybrid,summary};
 }
 export function generateSettlementScalePilot(seed=5905836,scale='village',siteTerrain=null,siteContext=null){
     if(!Object.hasOwn(settlementProfiles,scale))throw Error('Unknown settlement scale');
@@ -47,19 +69,23 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
     const eligible=i=>!placement||placement.allowed.has(i);
     const excluded=placement?terrain.cells.flatMap((c,i)=>eligible(i)?[]:[i]):[];
     const road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])&&eligible(i)));
-    const market=placement?.focus??terrain.network.anchors.find(a=>a.id==='market').cell,farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
+    const market=placement?.focus??terrain.network.anchors.find(a=>a.id==='market').cell,residential=placement?.summary.residentialFocus??market,farm=terrain.network.anchors.find(a=>a.id==='farm').cell;
     const reserves=new Set(terrain.cells.map((c,i)=>c.kind==='woodland'&&(!placement||!road.has(i))&&distToRoad(i,goals)>5?i:-1).filter(i=>i>=0));
     for(const i of placement?.reserved??[])reserves.add(i);
-    const civic=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=3).sort((a,b)=>distance(a,market)-distance(b,market)||a-b).slice(0,scale==='homestead'?0:scale==='hamlet'?1:4);
+    const civic=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,residential)<=3).sort((a,b)=>distance(a,residential)-distance(b,residential)||a-b).slice(0,scale==='homestead'?0:scale==='hamlet'?1:4);
     for(const i of civic)reserves.add(i);
     const occupied=new Set(),access=new Set(),lots=[],fields=[];
-    const candidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&distance(i,market)<=config.radius);
+    const candidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&Math.min(distance(i,market),distance(i,residential))<=config.radius);
     function place(i,kind,phase){if(occupied.has(i)||access.has(i))return false;const path=approach(terrain,i,goals,new Set([...occupied,...reserves,...excluded]),config.access);if(!path||path.length<2)return false;lots.push({id:'lot-'+i,cell:i,kind,phase,access:path,polygon:shape(seed,i,kind)});occupied.add(i);for(const j of path.slice(1,-1))access.add(j);return true}
     const coreRadius=Math.max(3,Math.sqrt(config.core)*1.6);
     const core=candidates.filter(i=>distance(i,market)<=coreRadius).sort((a,b)=>distance(a,market)-distance(b,market)||random(seed,a,1)-random(seed,b,1)||a-b);
-    for(const i of core){if(lots.length>=config.core)break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,lots.length<config.shops?'shop':lots.length<config.shops+config.workshops?'workshop':'house','core')}
+    for(const i of core){if(lots.length>=(placement?.hybrid?Math.min(config.core,config.shops+config.workshops):config.core))break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,lots.length<config.shops?'shop':lots.length<config.shops+config.workshops?'workshop':'house','core')}
+    if(placement?.hybrid){
+      const homes=candidates.filter(i=>distance(i,residential)<=coreRadius).sort((a,b)=>distance(a,residential)-distance(b,residential)||random(seed,a,1)-random(seed,b,1)||a-b);
+      for(const i of homes){if(lots.length>=config.core)break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,'house','core')}
+    }
     const coreCount=lots.length;
-    const outer=candidates.filter(i=>distance(i,market)>coreRadius&&distance(i,farm)>2).sort((a,b)=>random(seed,a,3)-random(seed,b,3)||a-b);
+    const outer=candidates.filter(i=>distance(i,residential)>coreRadius&&(!placement?.hybrid||distance(i,residential)<=config.radius)&&distance(i,farm)>2).sort((a,b)=>random(seed,a,3)-random(seed,b,3)||a-b);
     for(const i of outer){if(lots.length-coreCount>=config.outer)break;if(lots.some(l=>distance(l.cell,i)<config.spacing))continue;if(random(seed,i,4)<.12)continue;place(i,'house','outer')}
     if(!lots.length)throw Error('No viable settlement');
     const fieldUsed=new Set(),fieldCandidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&arable(terrain.cells[i])&&distance(i,farm)<20).sort((a,b)=>distance(a,farm)-distance(b,farm)||random(seed,a,5)-random(seed,b,5)||a-b);
