@@ -58,7 +58,23 @@ function sitePlacement(terrain,context){
  if([...reserved].some(i=>road.has(i)))throw Error('Protected feature conflicts with native road candidate');
  const summary={family:hybrid?'hybrid-crossing':crossing?'river-crossing':'market-bank-control',focus,siteId:site.siteId,sourceRevision:site.sourceRevision,canonical:false,legalEdge:false};
  if(hybrid)Object.assign(summary,{residentialFocus:market,agriculturalFocus:farm});
- return {allowed,reserved,focus,hybrid,summary};
+ return {allowed,reserved,focus,hybrid,summary,evidence:e};
+}
+// Report achieved development without implying that a lot is a resident
+// or attributing a shortfall to an unmeasured physical cause.
+function placementDiagnostics(m,p){
+ const cfg=settlementProfiles[m.scale],e=p.evidence,context=m.siteContext;
+ const requested={coreLots:cfg.core,outerLots:cfg.outer,fields:cfg.fields,shops:cfg.shops,workshops:cfg.workshops};
+ const achieved={coreLots:m.lots.filter(l=>l.phase==='core').length,outerLots:m.lots.filter(l=>l.phase==='outer').length,fields:m.fields.length,shops:m.lots.filter(l=>l.kind==='shop').length,workshops:m.lots.filter(l=>l.kind==='workshop').length};
+ const unmet=Object.fromEntries(Object.keys(requested).map(k=>[k,Math.max(0,requested[k]-achieved[k])]));
+ const unresolved=[];
+ if(!context.approaches.length)unresolved.push({kind:'missing-approaches'});
+ for(const a of e.approaches)if(a.status==='unresolved')unresolved.push({kind:'unresolved-approach',id:a.id});
+ if(!e.candidates.some(c=>c.family==='river-crossing'))unresolved.push({kind:'no-supported-crossing'});
+ for(const item of e.rejected)unresolved.push({kind:'rejected-opportunity',...item});
+ if(context.purpose!=='farming')unresolved.push({kind:'purpose-specific-placement-not-modeled',purpose:context.purpose});
+ unresolved.push({kind:'population-mapping-not-modeled'});
+ return {status:Object.values(unmet).some(Boolean)?'partial':'budget-met',requested,achieved,unmet,requestedPopulation:context.requestedPopulation,achievedPopulation:null,eligibleCells:p.allowed.size,protectedOrAnchorCells:p.reserved.size,candidates:e.candidates,unresolved,canonical:false,legalEdge:false};
 }
 export function generateSettlementScalePilot(seed=5905836,scale='village',siteTerrain=null,siteContext=null){
     if(!Object.hasOwn(settlementProfiles,scale))throw Error('Unknown settlement scale');
@@ -98,14 +114,14 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
         while(cells.length<target){const fringe=[...new Set(cells.flatMap(near))].filter(i=>!own.has(i)&&!blocked.has(i)&&!access.has(i)&&!pathSet.has(i)&&!road.has(i)&&arable(terrain.cells[i])&&distance(i,gate)<=4);if(!fringe.length)break;fringe.sort((a,b)=>distance(a,gate)*.5+random(seed,a,gate)-distance(b,gate)*.5-random(seed,b,gate)||a-b);own.add(fringe[0]);cells.push(fringe[0])}
         if(cells.length<6)continue;fields.push({id:'field-'+gate,gate,cells,access:path,boundary:boundary(cells)});for(const i of cells)fieldUsed.add(i);for(const i of path.slice(1,-1))access.add(i);
     }
-    const m={version:1,kind:'development-scale-fixture',seed,scale,terrain,lots,fields,reserves:[...reserves].sort((a,b)=>a-b),civic,accessCells:[...access].sort((a,b)=>a-b)};if(placement){m.siteContext=JSON.parse(JSON.stringify(siteContext));m.sitePlacement=placement.summary;}validateSettlementScalePilot(m);return m;
+    const m={version:1,kind:'development-scale-fixture',seed,scale,terrain,lots,fields,reserves:[...reserves].sort((a,b)=>a-b),civic,accessCells:[...access].sort((a,b)=>a-b)};if(placement){m.siteContext=JSON.parse(JSON.stringify(siteContext));m.sitePlacement=placement.summary;m.siteDiagnostics=placementDiagnostics(m,placement);}validateSettlementScalePilot(m);return m;
 }
 export function validateSettlementScalePilot(m){
     validateProfilePilot(m.terrain);const cfg=settlementProfiles[m.scale],t=m.terrain,road=roads(t),bridge=new Set(t.network.bridge.cells),reserves=new Set(m.reserves),used=new Set(),ids=new Set(),access=new Set();
     if(m.siteContext!==undefined){
         const p=sitePlacement(t,m.siteContext);
-        if(JSON.stringify(p.summary)!==JSON.stringify(m.sitePlacement)||[...p.reserved].some(i=>!reserves.has(i))||[...m.lots.flatMap(l=>[l.cell,...l.access]),...m.fields.flatMap(f=>[...f.cells,...f.access]),...m.civic].some(i=>!p.allowed.has(i)))throw Error('Invalid site placement');
-    }else if(m.sitePlacement!==undefined)throw Error('Missing site context');
+        if(JSON.stringify(p.summary)!==JSON.stringify(m.sitePlacement)||JSON.stringify(placementDiagnostics(m,p))!==JSON.stringify(m.siteDiagnostics)||[...p.reserved].some(i=>!reserves.has(i))||[...m.lots.flatMap(l=>[l.cell,...l.access]),...m.fields.flatMap(f=>[...f.cells,...f.access]),...m.civic].some(i=>!p.allowed.has(i)))throw Error('Invalid site placement');
+    }else if(m.sitePlacement!==undefined||m.siteDiagnostics!==undefined)throw Error('Missing site context');
     if(!cfg||!m.lots.length||m.lots.filter(l=>l.phase==='core').length>cfg.core||m.lots.filter(l=>l.phase==='outer').length>cfg.outer||m.fields.length>cfg.fields||m.reserves.length!==reserves.size)throw Error('Invalid scale budget');
     if(m.civic.some(i=>!reserves.has(i))||m.reserves.some(i=>!t.cells[i]||road.has(i)))throw Error('Invalid reserve');
     for(const l of m.lots){if(ids.has(l.id)||used.has(l.cell)||road.has(l.cell)||reserves.has(l.cell)||!dry(t.cells[l.cell])||!['house','shop','workshop'].includes(l.kind)||!['core','outer'].includes(l.phase))throw Error('Invalid lot');ids.add(l.id);used.add(l.cell);const [x,y]=xy(l.cell);if(l.polygon.length!==6||l.polygon.some(p=>!p.every(Number.isFinite)||p[0]<=x||p[0]>=x+1||p[1]<=y||p[1]>=y+1))throw Error('Invalid footprint')}
