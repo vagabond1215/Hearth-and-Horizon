@@ -1,4 +1,5 @@
 import { listCanonicalGatheringSources } from '../data/ecologyRegistry.js';
+import { isVillageOutdoorFieldContext, usesVillageFieldContext } from '../systems/villageFieldContextEngine.js';
 import { checkGatheringWorkRequirements } from '../systems/gatheringWorkEngine.js';
 import { listPopulationEncounterOptions } from '../systems/populationEncounterEngine.js';
 import { listResourceOpportunities, RESOURCE_OPPORTUNITY_STATUSES, RESOURCE_RECOVERY_STATUSES } from '../systems/resourceOpportunityEngine.js';
@@ -253,6 +254,12 @@ export function createContextualActions(state, nearby = null, opportunities = nu
             }
         }
         actions.push(directAction('context:look', 'World & Nearby', 'ui.view.open', { view: 'world' }, 'world'));
+    }
+
+    // Field ecology is independent of navigation mode. Adopted villages
+    // reuse the same source and opportunity checks only in outdoor contexts.
+    if (locality && usesVillageFieldContext(state.currentPlaceId) && isVillageOutdoorFieldContext(state)) {
+        actions.push(...fieldActions(state));
     }
 
     // The reached village signpost exposes its actual land destinations even
