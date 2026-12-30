@@ -44,6 +44,7 @@ import {
     startHomeInfrastructureLabor,
 } from '../systems/homeInfrastructureEngine.js';
 import { moveInDirection, stopTravel } from '../systems/navigationEngine.js';
+import { usesVillageLocalityMovement } from '../systems/localityClassificationEngine.js';
 import {
     enterLocalityPoi,
     startPacedLocalitySearch,
@@ -85,6 +86,9 @@ const DST_MODES = Object.freeze(['auto', 'on', 'off']);
 
 export function dispatchUiIntent(request = {}) {
     const context = createDispatchContext(request);
+    // Clear carried-over held/queued/auto-run movement before any pending
+    // search or cooldown can defer it in a reviewed adopted village.
+    if (context.uiState && usesVillageLocalityMovement(context.state?.currentPlaceId)) stopUiMovement(context.uiState);
     if (context.uiState?.screen === 'game' && getPendingLocalitySearch(context.state) &&
         !/^(ui\.|settings\.)/.test(context.intent) &&
         !(context.intent === 'command.route' && /^\/?save$/i.test(String(context.payload.command ?? '').trim()))) {
@@ -387,7 +391,7 @@ function moveNavigation(context) {
     if (['autoRun', 'held'].includes(source) && isMovementOnCooldown(context.uiState, nowMs)) {
         return ok(context, { cooldown: true, nextMoveAt: context.uiState.nextMoveAt });
     }
-    if (context.uiState.autoRunEnabled && source !== 'autoRun') {
+    if (!usesVillageLocalityMovement(context.state?.currentPlaceId) && context.uiState.autoRunEnabled && source !== 'autoRun') {
         if (context.uiState.activeAutoRunDirection === direction) {
             stopUiMovement(context.uiState);
             setActiveFeedback(context.uiState, 'Auto Run stopped.');
@@ -422,6 +426,10 @@ function stopNavigation(context) {
 }
 
 function toggleAutoRun(context) {
+    if (usesVillageLocalityMovement(context.state?.currentPlaceId)) {
+        stopUiMovement(context.uiState);
+        return feedback(context, 'Auto Run is unavailable in village locality navigation.');
+    }
     const enabled = setAutoRunEnabled(context.uiState, !context.uiState.autoRunEnabled);
     const message = `Auto Run ${enabled ? 'on' : 'off'}.`;
     setActiveFeedback(context.uiState, message);
