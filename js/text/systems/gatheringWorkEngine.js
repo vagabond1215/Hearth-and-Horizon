@@ -1,3 +1,4 @@
+import { getVillageFieldContextBlocker } from './villageFieldContextEngine.js';
 import { getCanonicalGatheringSource as getGatheringSource } from '../data/ecologyRegistry.js';
 import { actionFailure, actionSuccess } from './actionResult.js';
 import { getBlockingHandsOnTask } from './characterActivityEngine.js';
@@ -32,6 +33,8 @@ export function checkGatheringWorkRequirements(state, sourceId, options = {}) {
     const definition = getGatheringSource(sourceId);
     if (!definition) return { ok: false, code: 'gathering.source-not-found', blockers: [`Unknown gathering source: ${sourceId}`] };
     const blockers = [];
+    const villageBlocker = getVillageFieldContextBlocker(state, definition.placeId);
+    if (villageBlocker) blockers.push(villageBlocker);
     if (state.activeBattle?.phase === 'active') blockers.push('Gathering cannot start during combat.');
     if (state.travel?.active) blockers.push('Gathering cannot start during active travel.');
     const blockingTask = getBlockingHandsOnTask(state);
