@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {generateBrasshavenDetail} from '../scripts/brasshavenDetailPilot.mjs';
+import {deriveUrbanBlocks,validateUrbanBlocks} from '../scripts/settlementUrbanBlocks.mjs';
+const read=n=>JSON.parse(readFileSync(new URL('../docs/map-pilots/'+n,import.meta.url),'utf8'));
+const detail=generateBrasshavenDetail(read('brasshaven-canonical-constraints.json'),read('brasshaven-service-constraints.json'));
+const snapshot=JSON.stringify(detail);
+const control=deriveUrbanBlocks(detail,{respectSectors:true}),continuity=deriveUrbanBlocks(detail);
+const covered=p=>p.blocks.flatMap(b=>b.cells).sort((a,b)=>a-b);
+assert.equal(validateUrbanBlocks(detail,control),true);
+assert.equal(validateUrbanBlocks(detail,continuity),true);
+assert.deepEqual(covered(control),covered(continuity));
+assert.equal(new Set(covered(continuity)).size,covered(continuity).length);
+assert.ok(continuity.blocks.length<=control.blocks.length);
+assert.ok(continuity.blocks.some(b=>b.sectorIds.length>1));
+assert.ok(control.blocks.every(b=>b.sectorIds.length===1));
+const owner=new Map(detail.spatial.districts.flatMap(d=>d.cells.map(i=>[i,d.id])));
+const excluded=new Set([...detail.roadReserveCells,...detail.infrastructureReserveCells]);
+for(const p of [control,continuity]){
+ assert.ok(p.blocks.every(b=>b.cells.every(i=>owner.get(i)===b.districtId&&!excluded.has(i))));
+ assert.deepEqual(p.blocks.flatMap(b=>b.parcelIds).sort(),detail.parcels.map(v=>v.id).sort());
+ assert.ok(p.blocks.every(b=>b.roadBoundary.every(e=>e.routeId===null&&!e.legalEdge)));
+ assert.ok(p.blocks.every(b=>b.frontages.every(f=>detail.parcels.some(v=>v.id===f.parcelId&&v.access.routeId===f.sourceRouteId))));
+ assert.ok(p.blocks.every(b=>!b.canonical&&!b.legalEdge));
+ assert.ok(p.blocks.every(b=>{const cells=new Set(b.cells),seen=new Set([b.cells[0]]),q=[b.cells[0]],w=detail.spatial.terrain.width;for(let k=0;k<q.length;k++){const i=q[k];for(const j of [i%w>0?i-1:-1,i%w<w-1?i+1:-1,i-w,i+w])if(cells.has(j)&&!seen.has(j)){seen.add(j);q.push(j)}}return seen.size===cells.size}));
+}
+assert.equal(JSON.stringify(detail),snapshot);
+assert.deepEqual(deriveUrbanBlocks(detail),continuity);
+const tampered=JSON.parse(JSON.stringify(continuity));tampered.blocks[0].districtId='invented';
+assert.throws(()=>validateUrbanBlocks(detail,tampered),/Urban block evidence mismatch/);
+const frontage=JSON.parse(JSON.stringify(continuity));frontage.blocks.find(b=>b.roadBoundary.length).roadBoundary[0].routeId='invented';
+assert.throws(()=>validateUrbanBlocks(detail,frontage),/Urban block evidence mismatch/);
+const blocked=JSON.parse(JSON.stringify(detail));blocked.infrastructureReserveCells.push(blocked.parcels[0].cell);
+assert.throws(()=>deriveUrbanBlocks(blocked),/Invalid parcel occupation/);
+const stats=p=>({blocks:p.blocks.length,cells:covered(p).length,multiSector:p.blocks.filter(b=>b.sectorIds.length>1).length,frontage:p.blocks.filter(b=>b.status==='existing-candidate-frontage').length,adjacency:p.blocks.filter(b=>b.status==='road-adjacency-only').length,unresolved:p.blocks.filter(b=>b.status==='frontage-unresolved').length,largest:Math.max(...p.blocks.map(b=>b.cells.length)),parcels:p.blocks.reduce((n,b)=>n+b.parcelIds.length,0)});
+console.log(JSON.stringify({control:stats(control),continuity:stats(continuity)}));
