@@ -3,6 +3,8 @@ import {deriveSiteEvidence} from './settlementSiteInput.mjs';
 export function selectSiteMorphology(site){
  const e=deriveSiteEvidence(site);
  if(e.status==='invalid')return e;
+ const invalid=reason=>({...e,status:'invalid',errors:[reason]});
+ for(const key of ['crossings','landings','junctions'])if(site[key]!==undefined&&!Array.isArray(site[key]))return invalid('invalid '+key);
  const land=new Set(e.buildable), w=site.frame.width;
  const adjacent=(a,b)=>Math.abs(a%w-b%w)+Math.abs(Math.floor(a/w)-Math.floor(b/w))===1;
  const water=new Map(site.water.map(v=>[v.id,v]));
@@ -10,7 +12,7 @@ export function selectSiteMorphology(site){
  const add=(family,ids)=>candidates.push({family,evidenceIds:ids});
  const reject=(id,reason)=>rejected.push({id,reason});
  const component=i=>e.components.findIndex(c=>c.includes(i));
- const ids=new Set();
+ const ids=new Set([...site.water,...site.approaches,...site.protected,...site.anchors].map(v=>v.id));
  for(const v of [...(site.crossings??[]),...(site.landings??[]),...(site.junctions??[])]){
   if(!v||typeof v.id!=='string'||!v.id.trim()||ids.has(v.id))return {...e,status:'invalid',errors:['invalid or duplicate opportunity ID']};
   ids.add(v.id);
@@ -32,7 +34,7 @@ export function selectSiteMorphology(site){
  const approaches=new Map(site.approaches.filter(a=>e.approaches.some(b=>b.id===a.id&&b.status==='candidate')).map(a=>[a.id,a]));
  for(const j of site.junctions??[]){
   const paths=j.paths;
-  if(!land.has(j.cell)||!Array.isArray(paths)||paths.length<2||!paths.every(p=>approaches.has(p.approachId)&&Array.isArray(p.cells)&&p.cells[0]===approaches.get(p.approachId).cell&&p.cells.at(-1)===j.cell&&p.cells.every(i=>land.has(i))&&p.cells.slice(1).every((i,k)=>adjacent(p.cells[k],i)))||new Set(paths.map(p=>approaches.get(p.approachId).routeId)).size<2){
+  if(!land.has(j.cell)||!Array.isArray(paths)||paths.length<2||!paths.every(p=>p&&approaches.has(p.approachId)&&Array.isArray(p.cells)&&p.cells[0]===approaches.get(p.approachId).cell&&p.cells.at(-1)===j.cell&&p.cells.every(i=>land.has(i))&&p.cells.slice(1).every((i,k)=>adjacent(p.cells[k],i)))||new Set(paths.map(p=>approaches.get(p.approachId).routeId)).size<2){
    reject(j.id,'junction evidence insufficient');continue;
   }
   add('crossroads',[j.id,...paths.map(p=>p.approachId)]);
