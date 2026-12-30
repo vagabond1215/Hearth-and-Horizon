@@ -1,3 +1,4 @@
+import { evaluateVillagePoiAccess, usesVillagePoiAccess } from '../systems/villagePoiAccessEngine.js';
 import { listCanonicalGatheringSources } from '../data/ecologyRegistry.js';
 import { isVillageOutdoorFieldContext, usesVillageFieldContext } from '../systems/villageFieldContextEngine.js';
 import { checkGatheringWorkRequirements } from '../systems/gatheringWorkEngine.js';
@@ -201,8 +202,11 @@ export function createContextualActions(state, nearby = null, opportunities = nu
                 if (!here && action !== 'inspect') continue;
                 const option = directAction(`context:locality-poi:${present.id}:${action}`, localityInteractionLabel(present, action),
                     'locality.poi', { poiId: present.id, action }, 'social');
-                const blocked = action === 'companion' && !canRecruitCompanion(state, present.name).ok;
-                actions.push(blocked ? { ...option, blocker: 'Recruitment unavailable.' } : option);
+                const villageAccess = usesVillagePoiAccess(state.currentPlaceId)
+                    ? evaluateVillagePoiAccess(state, action, present.id) : null;
+                const blocker = villageAccess && !villageAccess.ok ? villageAccess.message
+                    : action === 'companion' && !canRecruitCompanion(state, present.name).ok ? 'Recruitment unavailable.' : '';
+                actions.push(blocker ? { ...option, blocker } : option);
             }
             if (here && present.actions.includes('training')) {
                 for (const option of listTrainingOptionsAtPoi(state, present.id)) {
