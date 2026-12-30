@@ -9,3 +9,10 @@ export function isSettlementLocality(placeOrId) {
         && SETTLEMENT_LOCALITY_TYPES.includes(place.type)
         && !place.flags?.externalPlaceholder);
 }
+
+// Public coordinate movement is replaced only in the two reviewed village
+// localities, once their canonical classifier is enabled. This does not itself
+// adopt villages or change the existing city/topology movement policy.
+export function usesVillageLocalityMovement(placeId) {
+    return (placeId === 'merewatch-landing' || placeId === 'tideglass-landing') && isSettlementLocality(placeId);
+}
