@@ -12,6 +12,7 @@ assert.deepEqual(m.uniform,{allocated:329,unresolved:374,reserved:0,partial:9,re
 assert.deepEqual(m.functional,{allocated:292,unresolved:411,reserved:0,partial:9,requested:360});
 assert.deepEqual(m.circulation,{destinations:14,pairs:91,raw:91,scoped:10,turns:77,interiorUnknown:2});
 assert.equal(svg,renderUrbanComparison(detail));
+assert.equal(svg,readFileSync(new URL('../docs/figures/g3-brasshaven-comparison.svg',import.meta.url),'utf8'));
 assert.equal(JSON.stringify(detail),before);
 for(const name of ['terrain','districts','sector-boundaries','reservations','routes','frontage','destinations','anchors'])assert.equal(svg.split('data-layer="'+name+'"').length-1,6);
 for(const [name,count] of [['blocks',2],['regions',3],['unresolved',3]])assert.equal(svg.split('data-layer="'+name+'"').length-1,count);
