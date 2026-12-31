@@ -795,3 +795,5 @@ Environmental HUD polish: removed numerical clock and speed from header only; re
 Resource HUD icon polish: blood drop for HP, lightning bolt for stamina, double forward chevrons for momentum; mana and resource mechanics unchanged.
 
 Toolbar surface polish: unified theme panel background across header and rail, removed parent header bottom border and duplicate HUD borders; single resource bottom seam and continuous rail edge.
+
+Toolbar junction follow-up: resource strip centered at 75% available width on desktop (full width on narrow screens), continuous panel background, no internal borders; outer gameplay seam only.

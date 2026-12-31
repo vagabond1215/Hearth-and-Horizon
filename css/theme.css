@@ -329,6 +329,9 @@ html[data-theme="light"] .scene-description {
 /* One continuous toolbar surface; each seam has exactly one owner. */
 .game-header.unified-header { background: var(--panel); border: 0; box-shadow: none; backdrop-filter: none; padding: 0; gap: 0; }
 .game-header.unified-header .corner-menu, .game-header.unified-header::after { background: transparent; box-shadow: none; }
-.game-header.unified-header::after { border-right: 1px solid var(--border); }
-.game-header.unified-header .resource-hud { background: color-mix(in srgb, var(--panel) 85%, var(--theme-header)); border: 0; border-bottom: 1px solid var(--border); align-self: stretch; }
+.game-header.unified-header::after { border: 0; }
+.game-header.unified-header .resource-hud { background: transparent; border: 0; align-self: stretch; justify-self: center; width: 75%; box-sizing: border-box; }
+.game-header.unified-header { box-shadow: inset 0 -1px var(--border); }
+.game-header.unified-header::after { background: var(--panel); position: relative; z-index: 1; }
+@media (max-width: 760px) { .game-header.unified-header .resource-hud { width: 100%; } }
 .game-workspace .game-rail { background: var(--panel); border-top: 0; border-right: 1px solid var(--border); box-shadow: none; }
