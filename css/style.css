@@ -1515,3 +1515,26 @@ p {
 .account-indicator { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: .3rem .5rem; }
 @media (min-width: 761px) { .game-content .omnibox { left: calc(50% + 1.5rem); max-width: calc(100% - 4rem); } }
 @media (max-width: 760px) { .game-content .omnibox { width: calc(100% - 1rem); } .game-header .place-heading strong { white-space: nowrap; } .account-indicator { max-width: 5rem; } }
+
+/* Unified L-shaped gameplay toolbar. */
+.unified-header { --rail-width: 3rem; height: 5rem; grid-template-columns: var(--rail-width) minmax(0,1fr) minmax(0,1fr) auto auto; grid-template-rows: minmax(0,1fr) 1.55rem; padding: 0 .55rem 0 0; gap: 0 .5rem; background: var(--panel); }
+.unified-header .corner-menu { grid-row: 1 / 3; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; font-size: 1.4rem; }
+.header-disclosure { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; border: 0; background: transparent; padding: .15rem; overflow: hidden; }
+.header-disclosure strong { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.character-heading small { color: #c5a66a; }
+.resource-hud { grid-column: 2 / -1; display: flex; gap: .75rem; align-items: center; min-width: 0; }
+.hud-resource { display: flex; align-items: center; gap: .3rem; flex: 1; min-width: 0; position: relative; color: var(--text); }
+.hud-hp { color: #b91c35; } .hud-mp { color: #818cf8; } .hud-st { color: #32934d; } .hud-tp { color: #efa522; }
+.hud-meter { flex: 1; min-width: 0; height: 7px; background: var(--border); border-radius: 3px; position: relative; overflow: hidden; }
+.hud-meter > span { display: block; height: 100%; background: currentColor; }
+.hud-inside .hud-meter { height: 18px; } .hud-meter b { position: absolute; inset: 0; text-align: center; color: white; font-size: 11px; text-shadow: 0 1px 2px black; }
+.hud-resource small { font-size: 10px; color: var(--text); white-space: nowrap; }
+.hud-tooltip { display: none; position: absolute; top: 100%; left: 0; z-index: 40; background: var(--panel-raised); color: var(--text); padding: .3rem; border: 1px solid var(--border); white-space: nowrap; }
+.hud-resource:hover .hud-tooltip, .hud-resource:focus .hud-tooltip { display: block; }
+.game-workspace { min-height: calc(100dvh - 5rem); } .game-rail { top: 5rem; height: calc(100dvh - 5rem); border-top: 0; } .game-rail .primary-nav { border-top: 0; padding-top: 0; }
+.game-content .game-layout { grid-template-columns: minmax(0, 1fr); max-width: none; } .game-content .game-layout:has(.map-column) { grid-template-columns: minmax(170px, 230px) minmax(0,1fr); } .game-content .scene-column { grid-column: auto; } .game-activity { grid-column: 1 / -1; }
+.system-drawer, .character-drawer { align-items: flex-start; justify-content: flex-start; padding: 5rem 0 0 3rem; background: transparent; }
+.system-drawer .modal-card { width: min(15rem,calc(100vw - 3rem)); border-radius: 0; animation: drawer-in .16s ease-out; }
+.character-drawer { justify-content: flex-end; padding-right: 1rem; } .character-drawer .modal-card { animation: dropdown-in .16s ease-out; }
+@keyframes drawer-in { from { transform: translateX(-1rem); opacity: 0; } } @keyframes dropdown-in { from { transform: translateY(-.5rem); opacity: 0; } }
+@media(max-width:760px) { .unified-header { gap: 0 .2rem; grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) auto auto; } .resource-hud { gap: .25rem; } .hud-resource svg { width: 14px; } .hud-resource small { font-size: 9px; } }

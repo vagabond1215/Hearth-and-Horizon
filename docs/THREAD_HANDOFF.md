@@ -779,3 +779,7 @@ Read AGENTS and current authorities. Refresh both tips and checks. Preserve reco
 ### Geographic checkpoint 03g.2
 
 See docs/map-pilots/BRASSHAVEN_ACCESS_PUBLIC_SPACE.md. Source 146a81e all five hosted checks passed. Coarse dry sample review and two 200 m² public-space reservations proposed. Compact A junction gap and Foundry constraint remain; Compact C centerline contact only. Next 03g.3 consolidated visual review, remaining civic connectivity and owner approval. No runtime adoption. Native parity pending.
+
+
+### UI toolbar follow-up
+Unified header/rail, resource HUD account preference, character details drawer and known-area map entry implemented via connector. Geographic level navigation and stamina authority remain pending; no simulation changes. Hosted validation pending; pre-existing settlement economy and copper wire failures remain outside this UI scope.

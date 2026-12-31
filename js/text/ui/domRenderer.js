@@ -34,7 +34,7 @@ export function renderDomApp({ state, uiState, session }) {
     else content = renderMenuScreen(session, uiState);
 
     if (uiState.modal) content = `<div inert>${content}</div>`;
-    return `<div class="hh-app">${DEVELOPER_MODE ? '<div class="qa-mode-banner" role="status">DEV / QA MODE · isolated test saves · /dev help</div>' : ''}${content}${renderModal(session, uiState)}</div>`;
+    return `<div class="hh-app">${DEVELOPER_MODE ? '<div class="qa-mode-banner" role="status">DEV / QA MODE · isolated test saves · /dev help</div>' : ''}${content}${renderModal(session, uiState, screen === 'game' ? createGameViewModel(state, uiState) : null)}</div>`;
 }
 
 export function renderGameScreen(model, uiState = {}, session = {}) {
@@ -60,10 +60,7 @@ export function renderGameScreen(model, uiState = {}, session = {}) {
                 ${sceneActive ? '' : renderActionFeedback(model.scene.recent)}
             </section>
 
-            <aside class="status-column" aria-label="Character status">
-                ${renderCharacterStatus(model.character, uiState)}
-                ${sceneActive ? '' : renderActivityStatus(model.activity)}
-            </aside>
+            ${!sceneActive && model.activity ? `<section class="game-activity">${renderActivityStatus(model.activity)}</section>` : ''}
         </main>
         ${renderOmnibox(model.information?.search?.query ?? '')}
         </div></div>
@@ -220,24 +217,32 @@ export function renderMinimap(map, compact = false) {
 
 function renderHeader(model, uiState, session) {
     return `
-        <header class="game-header">
-            <div class="place-heading">
+        <header class="game-header unified-header">
+            <button type="button" class="menu-button corner-menu" aria-label="Open menu" title="Menu" data-intent="ui.menu.open">☰</button>
+            <button type="button" class="place-heading header-disclosure" data-intent="ui.map.open" aria-label="Open known area map">
                 <strong>${escapeHtml(model.header.placeName)}</strong>
                 ${model.header.region && model.header.region !== model.header.placeName ? `<span>${escapeHtml(model.header.region)}</span>` : ''}
-            </div>
+            </button>
+            <button type="button" class="header-disclosure character-heading" data-intent="ui.character.open"><strong>${escapeHtml(model.character.name)} ▾</strong><small data-wallet-total="${escapeAttr(model.character.walletCoin ?? 0)}">◉ ${escapeHtml((model.character.walletCoin ?? 0).toLocaleString("en-US"))}</small></button>
             <div class="time-status">
                 <strong>${escapeHtml(model.header.worldTime)}</strong>
                 <span>${model.header.paused ? 'Paused' : `${escapeHtml(model.header.speedMultiplier)}×`}</span>
 
             </div>
             ${session?.displayName ? `<button type="button" class="account-indicator" data-intent="ui.account.open" aria-label="Account: ${escapeAttr(session.displayName)}" title="Account information">${escapeHtml(session.displayName)}</button>` : ''}
+            ${renderResourceHud(model.character, session?.settings?.resourceHud)}
         </header>
     `;
 }
 
+function renderResourceHud(character, mode = "hidden") {
+    const icons = {hp: '<path d="M12 21S2 14 2 7a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 7-10 14-10 14z"/>',mp: '<path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>',tp: '<path d="M13 2c2 7-5 8-3 13 2-1 4-3 4-6 8 8 3 13-2 13S2 18 6 11z"/>',st: '<path d="M4 17l5-8 4 4 7-9M13 13l-4 8M9 9l-6 3"/>'};
+    return `<div class="resource-hud hud-${escapeAttr(mode)}">${character.resources.map(item => { const name = ({hp:"Health",mp:"Mana",tp:"Momentum",st:"Stamina"})[item.id] ?? item.label; const value = `${item.current}/${item.max}`; return `<div class="hud-resource hud-${escapeAttr(item.id)}" tabindex="0" aria-label="${escapeAttr(name + ": " + value)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icons[item.id] ?? ""}</svg><div class="hud-meter" role="meter" aria-label="${escapeAttr(name)}" aria-valuemin="0" aria-valuemax="${escapeAttr(item.max)}" aria-valuenow="${escapeAttr(item.current)}"><span style="width:${Math.max(0,Math.min(100,item.ratio*100))}%"></span>${mode === "inside" ? `<b>${escapeHtml(value)}</b>` : ""}</div>${mode === "beside" ? `<small>${escapeHtml(value)}</small>` : ""}<span class="hud-tooltip">${escapeHtml(name + ": " + value)}</span></div>`; }).join("")}</div>`;
+}
+
 function renderNavigationRail(uiState) {
     const icons = { scene: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/>', character: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/>', spellbook: '<path d="M3 4h7l2 2 2-2h7v16h-7l-2 2-2-2H3zM12 6v16M6 9h3M15 9h3"/>', journal: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>', codex: '<path d="M3 4h5v16H3zM10 4h5v16h-5zM17 5l3-1 3 15-3 1z"/>', craft: '<path d="M4 4l5-2 7 7-4 4-7-7zM12 13l8 8 2-2-8-8"/>', world: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>' };
-    return `<aside class="game-rail"><button type="button" class="menu-button" aria-label="Open menu" title="Menu" data-intent="ui.menu.open">☰</button><nav class="primary-nav" aria-label="Game views">${PRIMARY_NAV.map(([id, label]) => {
+    return `<aside class="game-rail"><nav class="primary-nav" aria-label="Game views">${PRIMARY_NAV.map(([id, label]) => {
         const current = (uiState.activeView ?? "scene") === id;
         return `<button type="button" data-view="${id}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}" class="${current ? "selected" : ""}"${current ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[id]}</svg></button>`;
     }).join("")}</nav></aside>`;
@@ -1107,7 +1112,7 @@ function renderAccountLanding(session) {
     `;
 }
 
-function renderModal(session, uiState) {
+function renderModal(session, uiState, model) {
     if (!uiState.modal) return '';
     const modal = uiState.modal;
     let body = '';
@@ -1131,6 +1136,10 @@ function renderModal(session, uiState) {
             <label>Passphrase<input type="password" data-modal-field="password" autocomplete="current-password" value="${escapeAttr(uiState.modalInputs?.password ?? '')}"></label>
             <button type="button" class="primary-button" data-menu-action="confirmLogin">Login</button>
         `;
+    } else if (modal === 'characterInfo' && model) {
+        body = `<h2 id="modal-title">Character details</h2>${renderCharacterStatus(model.character, {})}`;
+    } else if (modal === 'knownMap' && model) {
+        body = `<h2 id="modal-title">Known area map</h2>${renderWorldView(model)}`;
     } else if (modal === 'accountInfo') {
         body = `<h2 id="modal-title">Account</h2><p>${escapeHtml(session.displayName ?? 'Unknown')}</p><p class="muted">Local account</p><p>Characters: ${escapeHtml(session.characterCount ?? 0)}</p><p>Persistent login: ${session.persistentLogin ? 'Enabled' : 'Disabled'}</p>`;
     } else if (modal === 'settings') {
@@ -1149,7 +1158,7 @@ function renderModal(session, uiState) {
     }
 
     return `
-        <div class="modal-backdrop" role="presentation">
+        <div class="modal-backdrop ${uiState.screen === "game" && modal === "mainMenu" ? "system-drawer" : modal === "characterInfo" ? "character-drawer" : ""}" role="presentation">
             <section class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
                 <button type="button" class="modal-close" aria-label="Close" data-intent="ui.modal.close">×</button>
                 ${body}

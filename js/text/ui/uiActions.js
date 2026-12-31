@@ -164,7 +164,6 @@ function createMainMenuActions(session) {
     return [
         uiAction('settings', 'Settings', 'settings.open'),
         uiAction('characterSelect', 'Character Select', 'character.selection.open'),
-        uiAction('account', 'Account', 'ui.account.open'),
         uiAction('logout', 'Logout', 'account.logout'),
     ];
 }
@@ -186,6 +185,7 @@ function createSettingsActions(session, modalPage) {
             uiAction('uiScale', `Page scale: ${settings.uiScale ?? 'auto'}`, 'settings.cycleUiScale'),
             uiAction('layoutMode', `Layout: ${settings.layoutMode ?? 'auto'}`, 'settings.cycleLayoutMode'),
             uiAction('layoutProportion', `Proportion: ${settings.layoutProportion ?? 'standard'}`, 'settings.cycleLayoutProportion'),
+            uiAction('resourceHud', `Resource values: ${settings.resourceHud ?? 'hidden'}`, 'settings.cycleResourceHud'),
             uiAction('clockPage', 'Clock', 'settings.page.clock'),
         ];
     }

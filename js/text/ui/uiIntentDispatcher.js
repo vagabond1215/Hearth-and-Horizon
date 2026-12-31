@@ -96,6 +96,9 @@ export function dispatchUiIntent(request = {}) {
     }
     switch (context.intent) {
         case 'ui.menu.open': return openTopMenu(context);
+        case 'ui.map.open': setCanvasModal(context.uiState, 'knownMap'); return ok(context);
+        case 'ui.character.open': setCanvasModal(context.uiState, 'characterInfo'); return ok(context);
+        case 'settings.cycleResourceHud': return updateSetting(context, { resourceHud: nextValue(context.session.settings?.resourceHud, ['hidden', 'inside', 'beside']) });
         case 'ui.account.open':
             refreshSession(context);
             setCanvasModal(context.uiState, 'accountInfo');
