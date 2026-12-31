@@ -86,6 +86,15 @@ const height = 96;
 const cellMeters = 10;
 const [originX, originY] = [0, 0];
 
+// Stable display extent from the approved outdoor sample frame. Bounds are
+// framing only, not a disclosure of unseen POIs, roads or legal connections.
+function districtFrame(placeId) {
+    const cells = Object.entries(samples).filter(([key]) => key.startsWith(placeId + ':')).map(([, cell]) => cell);
+    const xs = cells.map(cell => (cell % width + 0.5) * cellMeters + originX);
+    const ys = cells.map(cell => (Math.floor(cell / width) + 0.5) * cellMeters + originY);
+    return Object.freeze({ left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) });
+}
+
 export function createPhysicalMap(state) {
     if (typeof state?.currentPlaceId !== 'string' || !state.currentPlaceId.startsWith('brasshaven-')) return null;
     const addresses = projectKnownGridAddresses(state);
@@ -108,6 +117,7 @@ export function createPhysicalMap(state) {
     cells.sort((a, b) => Number(a.current) - Number(b.current));
     return Object.freeze({
         mode: 'physical',
+        frame: districtFrame(state.currentPlaceId),
         cells: Object.freeze(cells),
         currentPoi: Object.freeze(projectCurrentAddressPoi(state) ?? {}),
     });

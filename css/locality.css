@@ -7,8 +7,8 @@
 #app[data-navigation-mode="locality"] .game-layout,
 #app[data-navigation-mode="route"] .game-layout,
 #app[data-navigation-mode="combat"] .game-layout {
-    grid-template-columns: minmax(420px, 1fr) minmax(195px, 245px);
-    max-width: 1280px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
 }
 
 #app[data-navigation-mode="locality"] .place-heading span {
@@ -40,7 +40,7 @@
 .scene-view .area-story-feed .activity-feed-lines { max-height: none; overflow: visible; font-family: inherit; font-size: .9rem; line-height: 1.55; gap: .45rem; }
 
 @media (min-width: 761px) {
-    #app .game-layout.area-desktop-layout { grid-template-columns: minmax(0, 1fr) minmax(195px, 245px); max-width: 1280px; }
+    #app .game-layout.area-desktop-layout { grid-template-columns: minmax(0, 1fr); max-width: none; }
 }
 
 /* Qualitative locality pacing; no numeric time or completion claim before resolution. */
@@ -68,20 +68,6 @@
 .current-situation .context-bar button { max-width: 100%; white-space: normal; }
 .current-situation .activity-panel { position: static; }
 
-@media (min-width: 761px) and (max-width: 1080px) {
-    /* Without an exploration column, reserve the second track for the status rail. */
-    #app .game-layout.area-desktop-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(195px, 225px);
-    }
-    #app:is([data-navigation-mode="locality"], [data-navigation-mode="route"], [data-navigation-mode="combat"]) .status-column,
-    .area-desktop-layout .status-column {
-        grid-column: 2;
-        grid-row: 1;
-        grid-template-columns: minmax(0, 1fr);
-    }
-    .status-panel .attribute-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
 @media (max-width: 760px) {
     .scene-view .area-story-feed { padding-block: var(--space-sm) 0; }
     .current-situation { gap: var(--space-sm); }
@@ -100,9 +86,17 @@
 .action-quantity input { width: 5rem; }
 .action-choice select { max-width: 100%; }
 
-/* Address schematic: stable minimum extent, compact when knowledge is sparse. */
+/* Settlement map: one responsive viewport independent of discovery count. */
 .scene-map-layout .settlement-address-map { aspect-ratio: auto; background: transparent; }
-.scene-map-layout .settlement-address-map svg { height: auto; max-height: 15rem; background: var(--bg); }
-.scene-map-layout .settlement-address-map[data-address-count="1"] svg { max-height: 8rem; }
-.settlement-address-map .map-legend { margin-top: .35rem; }
-.address-map-note { color: var(--muted); font-size: .7rem; margin: .25rem 0 0; }
+.scene-map-layout .settlement-address-map svg { width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: none; background: var(--bg); }
+.settlement-address-map .map-current { fill: var(--panel-raised); stroke: var(--accent-strong); stroke-width: 2; }
+.settlement-address-map .legend-current { border-radius: 2px; background: transparent; border: 1px solid var(--accent-strong); }
+.settlement-address-map .map-legend { margin-top: .45rem; font-size: .72rem; }
+.address-map-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem .6rem; margin-bottom: .45rem; color: var(--text); }
+.address-map-heading small, .address-map-note { color: var(--muted); font-size: .72rem; }
+.address-map-note, .address-map-location { margin: .35rem 0 0; overflow-wrap: anywhere; }
+.address-map-location { color: var(--text); font-size: .82rem; }
+.address-map-empty { fill: var(--muted); font-size: 9px; }
+@media (min-width: 761px) {
+    .scene-map-layout:has(> .settlement-address-map) { grid-template-columns: min(640px, 62%) minmax(0, 1fr); }
+}

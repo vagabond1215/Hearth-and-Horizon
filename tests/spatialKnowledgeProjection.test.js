@@ -109,3 +109,17 @@ test('04a co-location never transfers a known name to another logical address', 
     state.position = { x: 3, y: 0 };
     assert.deepEqual(createPhysicalMap(state).currentPoi, {});
 });
+
+
+test('approved physical district frame is stable across additional visited addresses and excludes unseen markers', () => {
+    const placeId = 'brasshaven-market-ring';
+    const state = { currentPlaceId: placeId, position: {x:2,y:2}, atlas: {[placeId]:{visited:{'2,2':{}}}} };
+    const before = createPhysicalMap(state);
+    assert.equal(before.cells.length, 1);
+    state.atlas[placeId].visited['3,2'] = {};
+    const after = createPhysicalMap(state);
+    assert.equal(after.cells.length, 2);
+    assert.deepEqual(after.frame, before.frame);
+    assert.ok(after.frame.left <= before.cells[0].x && before.cells[0].x <= after.frame.right);
+    assert.ok(after.frame.top <= before.cells[0].y && before.cells[0].y <= after.frame.bottom);
+});

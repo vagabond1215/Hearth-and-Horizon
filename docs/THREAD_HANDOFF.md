@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: PS2.b contact/service evidence and transaction guard (2026-12-31)
+## Active UI pause checkpoint: stable current-area map (2026-12-31)
+
+Owner paused PS2 after PS2.b for UI and contextual spatial locality design. Inspected owner shell main 382d5c5ccddc86364272213607bcfc992b6caa2e, no open PRs. Header resource HUD and left icon rail replace right status pane. Exact Check 53038974102/job 164233575995 audit passed, tests 1405/1417 passed, 12 failed (including older shell/status, wallet, menu and scene assertions); later census/benchmark skipped. R1 53038974189/job 164233491677 failed at game shell waiting for removed .status-panel heading; Spatial 53038974093 passed; other workflows pending at inspection. This pass corrects only map viewport and empty right-pane grid track, not wholesale HUD regression cleanup. Settlement map now 240x160 logical viewport, responsive 3:2, larger desktop map column, no sparse shrink; stable approved physical district framing, known address marks only, current area square instead of exact character dot, escaped known current POI label when available. Fallback uses known-only schematic. No drawn roads/buildings, hidden knowledge, navigation grants, geometry adoption or save changes. Focused renderer/projection tests and shared browser startup selector/map bounds assertion updated. Native/browser successor not executed here; hosted pending. Existing broader UI test failures remain separately scoped; baseline may encounter additional stale selectors (time-status, icon-only nav text, wallet). PS2.c remains paused. Owner-approved future design: connected areas, eight fixed directional intention arrows plus central vicinity exploration, no blocked-state button hints, contextual outcomes/obstruction feedback and later consequences, LoS/remembered geometry without drawing unseen content, per-object examine/approach actions, preserve X/Y and distinct-day mastery. No fabricated connectivity or automatic Codex/Work. Next: owner review of map display and successor validation; separately select directional pilot only after lawful connectivity and perception inputs. No version or product promotion.
+
+## Retained restart checkpoint: PS2.b contact/service evidence and transaction guard (2026-12-31)
 
 Inspected main 461dc661cd2fa6b94c3c58739ff2e1333fabac9c, no open PRs. Check 52998713005/job 164099215574 passed audit 1414/1414 native tests zero failed/skipped census/benchmarks. R1 52998712969/job 164099215548 15/15 zero diagnostics, credential warning validated. Mistmere fishing 52998712945, Spatial 52998713028, Pages 52998710941 passed; R2 52998713029/job 164099390526 running, ordinary Brasshaven/R4/hare stages passed; Mistmere Village 52998712975 running. Parent 4c8d7121 R2 52996874136/job 164093071756 cancelled at T2a; exact ordinary 17/17, R4 10/10, hare18/18 passed, later T2e skipped. Earlier 1b2b3b67 R2 52930068181/job 163870429791 T2e18/18 actual Mae sale16 and reopen. [PS2.b evidence](PS2_B_CONTACT_SERVICE_EVIDENCE.md) COMPLETE-LOCAL: Varric discovery and commitment delivery/Chronicle, Selka actual forge, prior Mae ordinary commerce; Tessa knife purchase actual E3 NOT RUN. Confirmed legacy/non-village transaction schedule and shared-coordinate identity mismatch: guard exact active point when set, scheduled closed/absent merchant before mutation; Trade reached closure blocker, focused E2 tests for Mae/Tessa/Selka and presentation. Preserve village evaluator and coordinate-only legacy callers without active point; legacy command interaction-before-schedule debt recorded, no wholesale authority redesign. No local execution, exact successor validation pending. **Next PS2.c only on owner continuation: reuse R4 ordinary remembered crossings; inspect learned locality, X/Y search/mastery, distinct-day credit, guidance, direct familiar approach and map nonmutation, repair only observed blocker.** Refresh checks first; if native Codex/Work necessary persist bounded prompt and return it, no automatic escalation. No new content/geometry/state/version/price changes. G1–G6 preserved, M1/T1 parked, B1/B2 null, B3 excluded, 04a/b/c retained. Product/package 0.1.4-prealpha Account5 State25 Data104 Benchmark3. Unified E3 and independent E4 NOT RUN, no P0/P1 clearance, 0.2 unaccepted. No scheduled monitoring.
 
@@ -621,11 +625,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Inspected main 461dc661cd2fa6b94c3c58739ff2e1333fabac9c, no open PRs. PS2.b contact/service review and bounded transaction guard; successor validation outstanding.
+Inspected owner UI main 382d5c5ccddc86364272213607bcfc992b6caa2e, no open PRs. Current-area map refinement during PS2.c pause; successor validation outstanding.
 
-Hosted evidence: 461dc661cd2fa6b94c3c58739ff2e1333fabac9c | Check 52998713005 | Job 164099215574 | success
+Hosted evidence: 382d5c5ccddc86364272213607bcfc992b6caa2e | Check 53038974102 | Job 164233575995 | failure
 
-Audit, 1414/1414 native tests zero failed/skipped, census/benchmarks passed. R1 52998712969, Mistmere 52998712945, Spatial 52998713028, Pages 52998710941 passed; R2 52998713029 and Mistmere Village 52998712975 in progress at inspection. Ordinary R2 scripted journey passed.
+Audit passed; 1405/1417 tests passed, 12 failed; census and benchmarks skipped. R1 53038974189 failed stale status-pane selector; Spatial 53038974093 passed. Prior PS2.b evidence retained above.
 
 ```text
 Product:       0.1.4-prealpha
@@ -640,7 +644,7 @@ Benchmark:     3
 
 Assignment: PlayableSlice | PS2.b | complete-local
 
-PS2.a/b COMPLETE-LOCAL; PS2.c is the single next bounded action. Follow primary dashboard and selected circuit. Geography.04a retained historical evidence, not active.
+PS2.a/b COMPLETE-LOCAL; PS2.c paused for owner-directed UI work. Resume only after explicit selection, with revised contextual spatial locality direction. Geography.04a retained historical evidence, not active.
 
 ### Earlier manufacturing assignment
 
@@ -648,7 +652,7 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-Current exact baseline in Checkpoint and PS2.b contact/service evidence. Credential warning validated. Existing E3 reused; transaction guard and focused tests not executed locally; successor validation outstanding. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
+Current exact baseline in Checkpoint: owner shell regression failures before map change; successor focused map and browser validation outstanding. Prior PS2.b evidence retained. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 
@@ -726,7 +730,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-PS2.c only: refresh successor checks, reuse R4, review learned locality, X/Y mastery/search, distinct-day credit, guidance, direct familiar approach, actual district transition and map nonmutation. Repair only observed blockers. If native Codex needed persist task and commands and return prompt; no automatic switch. PS3.a separately authorized. No new geography.
+Owner UI pause: review current-area map display and exact successor validation; address confirmed map defects. Broader shell regression reconciliation and connected-area pilot separately authorized. PS2.c remains pending; preserve R4, X/Y, distinct-day credit, guidance and lawful transitions. If native execution needed persist bounded Codex prompt; no automatic switch. No new geography.
 
 ### Earlier and parallel work
 

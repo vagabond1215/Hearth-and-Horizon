@@ -351,34 +351,37 @@ function renderSceneView(model, uiState = {}) {
 export function renderSettlementAddressMap(map) {
     const physical = map?.mode === 'physical';
     const cells = ['grid', 'topology', 'physical'].includes(map?.mode) ? map.cells ?? [] : [];
-    const width = Math.max(1, map?.width ?? 1);
-    const height = Math.max(1, map?.height ?? 1);
-    const svgWidth = physical ? 240 : Math.max(160, width * 20 + 20);
-    const svgHeight = physical ? 140 : Math.max(100, height * 20 + 20);
-    const offsetX = (svgWidth - width * 20) / 2;
-    const offsetY = (svgHeight - height * 20) / 2;
-    const fit = physical && cells.length ? fitPhysicalMarkers(cells, svgWidth, svgHeight) : null;
-    const markers = cells.map(cell => {
-        const { x, y } = fit ? fit(cell) : { x: offsetX + (cell.x + .5) * 20, y: offsetY + (cell.y + .5) * 20 };
-        if (!cell.current) return `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6"><title>Remembered location</title></rect>`;
-        const title = map.currentPoi?.label ? 'You are here: ' + map.currentPoi.label : 'You are here';
-        const ring = physical ? `<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="var(--accent-strong)" aria-hidden="true"/>` : '';
-        return `${ring}<circle class="map-cell map-current" cx="${x}" cy="${y}" r="3.5"><title>${escapeHtml(title)}</title></circle>`;
+    const svgWidth = 240;
+    const svgHeight = 160;
+    const fit = cells.length ? fitAddressMarkers(cells, svgWidth, svgHeight, physical ? map.frame : null, physical ? 1 : 20) : null;
+    const markers = [...cells].sort((a,b) => Number(a.current) - Number(b.current)).map(cell => {
+        const { x, y } = fit(cell);
+        if (!cell.current) return `<rect class="map-cell" x="${x-3}" y="${y-3}" width="6" height="6" rx="1"><title>Remembered location</title></rect>`;
+        const title = map.currentPoi?.label ? 'Current area: ' + map.currentPoi.label : 'Current area';
+        return `<rect class="map-cell map-current" x="${x-6}" y="${y-6}" width="12" height="12" rx="2"><title>${escapeHtml(title)}</title></rect>`;
     }).join('');
     const note = physical ? 'Approximate positions · Nearby addresses may share a marker' : 'Known addresses only · physical layout not mapped';
-    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">${cells.length ? `<svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers}</svg><div class="map-legend"><span><b class="legend-current"></b> You</span><span><b class="legend-known"></b> Visited</span></div><p class="address-map-note">${note}</p>` : '<p class="empty-note">No local address map available.</p>'}</aside>`;
+    const label = map?.currentPoi?.label;
+    return `<aside class="area-minimap settlement-address-map" aria-label="Local minimap" data-address-count="${cells.length}">
+        <div class="address-map-heading"><strong>Local map</strong><small>${cells.length} known ${cells.length === 1 ? 'location' : 'locations'}</small></div>
+        <svg viewBox="0 0 ${svgWidth} ${svgHeight}" role="img" aria-label="Remembered local addresses">${markers || '<text x="120" y="80" text-anchor="middle" class="address-map-empty">No local address map available.</text>'}</svg>
+        <div class="map-legend"><span><b class="legend-current"></b> Current area</span><span><b class="legend-known"></b> Visited</span></div>
+        ${label ? `<p class="address-map-location">${escapeHtml(label)}</p>` : ''}
+        <p class="address-map-note">${note}</p>
+    </aside>`;
 }
 
-// Preserve east/south orientation and equal scale on both axes. Only the
-// visible samples determine the bounds, including a lone point at the center.
-function fitPhysicalMarkers(cells, width, height) {
+// Equal scale, north up. Physical samples use a fixed approved district extent;
+// schematic fallback fits only its projected known addresses. Neither grants
+// discovery, interprets lines as roads, nor supplies a movement target.
+function fitAddressMarkers(cells, width, height, frame, maxScale) {
     const xs = cells.map(cell => cell.x);
     const ys = cells.map(cell => cell.y);
-    const left = Math.min(...xs);
-    const top = Math.min(...ys);
-    const dx = Math.max(...xs) - left;
-    const dy = Math.max(...ys) - top;
-    const scale = Math.min((width - 32) / Math.max(dx, 1), (height - 32) / Math.max(dy, 1));
+    const left = frame?.left ?? Math.min(...xs);
+    const top = frame?.top ?? Math.min(...ys);
+    const dx = (frame?.right ?? Math.max(...xs)) - left;
+    const dy = (frame?.bottom ?? Math.max(...ys)) - top;
+    const scale = Math.min(maxScale, (width - 32) / Math.max(dx, 1), (height - 32) / Math.max(dy, 1));
     return cell => ({
         x: width / 2 + (cell.x - left - dx / 2) * scale,
         y: height / 2 + (cell.y - top - dy / 2) * scale,

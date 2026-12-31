@@ -147,7 +147,7 @@ try {
     await checkpoint('game shell', async () => {
         await visible(screen('game'));
         await visible(page.locator('.scene-view'));
-        await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
+        await visible(page.locator('.character-heading strong').filter({ hasText: characterName }));
         place = await page.locator('.place-heading strong').innerText();
         assert.match(place, (mistmereFishing || villageJourney) ? /Mistmere/i : thornwall ? /Thornwall/i : /Brasshaven/i);
         assert.doesNotMatch(await page.locator('.scene-view').innerText(), /storage chest|joiner's workbench|field satchel|Sweetroot bed|Start · (Smelt|Craft|Make)/i);
@@ -284,16 +284,25 @@ try {
             assert.equal(await page.locator('.minimap').count(), 0);
             const addressMap = page.locator('.settlement-address-map');
             await visible(addressMap);
-            assert.equal(await addressMap.locator('.map-current').count(),1);
+            assert.equal(await addressMap.locator('rect.map-current').count(),1);
+            assert.equal(await addressMap.locator('circle').count(),0);
             assert.equal(await addressMap.locator('line, button').count(),0);
             assert.equal(await addressMap.locator('.immediate-location').count(), 0);
-            assert.equal(await addressMap.locator('svg').evaluate(el => {
-                const bounds = el.getBoundingClientRect();
-                const count = Number(el.closest('.settlement-address-map').dataset.addressCount);
-                return bounds.width > 0 && bounds.height > 0
-                    && bounds.height <= (count === 1 ? 128 : 240) + 1
-                    && bounds.width <= el.closest('.settlement-address-map').clientWidth + 1;
-            }), true, 'Address schematic must fit its compact viewport');
+            const checkMapViewport = async () => {
+                assert.equal(await addressMap.locator('svg').getAttribute('viewBox'), '0 0 240 160');
+                assert.equal(await addressMap.locator('svg').evaluate(el => {
+                    const bounds = el.getBoundingClientRect();
+                    const layout = el.closest('.game-layout');
+                    return bounds.width > 0 && bounds.height > 0
+                        && Math.abs(bounds.width / bounds.height - 1.5) < .04
+                        && bounds.width <= el.closest('.settlement-address-map').clientWidth + 1
+                        && getComputedStyle(layout).gridTemplateColumns.split(' ').length === 1;
+                }), true, 'Settlement map must have a stable 3:2 viewport and no empty status track');
+            };
+            await checkMapViewport();
+            await page.setViewportSize({width:390,height:844});
+            await checkMapViewport();
+            await page.setViewportSize({width:1440,height:900});
             const directory = scene.getByRole('region', { name: 'Local directory' });
             await visible(directory);
             const nearbyTab = directory.getByRole('button', { name: 'Nearby', exact: true });
@@ -409,7 +418,7 @@ try {
         attachDiagnostics(page);
         await page.goto(origin, { waitUntil: 'load' });
         await visible(screen('game'));
-        await visible(page.locator('.status-panel').getByRole('heading', { name: characterName, exact: true }));
+        await visible(page.locator('.character-heading strong').filter({ hasText: characterName }));
         assert.equal(await page.locator('.place-heading strong').innerText(), place);
         await shot('06-reopened');
     });

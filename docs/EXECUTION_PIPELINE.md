@@ -54,6 +54,8 @@ Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0
 
 ### PS2 - Opening, locality and commitments
 
+**Owner UI pause (2026-12-31):** PS2.c remains pending while the owner refines the shell and Area map. Adopt direction at design level only: connected areas, fixed eight directional intentions plus vicinity exploration, contextual per-object examine/approach, visible/remembered geography without unseen identities, context-specific obstruction feedback and later escalation. Current stable address viewport is a presentation bridge, not a physical connectivity or LoS implementation. See active handoff; review map and exact validation before selecting the pilot. Preserve X/Y, daily credit, lawful transitions, G1–G6 and existing authority. No automatic resume or phase promotion.
+
 Entry: PS1 circuit and gaps established. Only repair observed missing or confusing links.
 
 - PS2.a **COMPLETE-LOCAL:** [Opening evidence and credential warning](PS2_A_OPENING_EVIDENCE.md). Existing R1/R2 fresh opening E3 sufficient for bounded reachability; local-profile warning validated at 461dc661 Check 1414/1414 and R1 15/15; independent comprehension E4 NOT RUN.
