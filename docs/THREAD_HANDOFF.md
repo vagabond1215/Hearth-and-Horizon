@@ -791,3 +791,5 @@ Header polish: flat center-aligned location/character pair, single HUD separator
 Environmental HUD follow-up: account identity and Account action in system menu; live solar/lunar arc from world time; unknown weather and temperature slots pending authoritative simulation. Fixed 06:00/18:00 day/night boundaries are provisional display conventions.
 
 Environmental HUD polish: removed numerical clock and speed from header only; replaced thermometer outline with vertical cold-to-hot scale, unknown marker retained pending temperature authority.
+
+Resource HUD icon polish: blood drop for HP, lightning bolt for stamina, double forward chevrons for momentum; mana and resource mechanics unchanged.
