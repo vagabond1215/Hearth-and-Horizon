@@ -163,7 +163,8 @@ function createMainMenuActions(session) {
     }
     return [
         uiAction('settings', 'Settings', 'settings.open'),
-        commandAction('account', 'Account', '/account'),
+        uiAction('characterSelect', 'Character Select', 'character.selection.open'),
+        uiAction('account', 'Account', 'ui.account.open'),
         uiAction('logout', 'Logout', 'account.logout'),
     ];
 }

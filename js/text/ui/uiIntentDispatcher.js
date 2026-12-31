@@ -96,6 +96,11 @@ export function dispatchUiIntent(request = {}) {
     }
     switch (context.intent) {
         case 'ui.menu.open': return openTopMenu(context);
+        case 'ui.account.open':
+            refreshSession(context);
+            setCanvasModal(context.uiState, 'accountInfo');
+            return ok(context);
+        case 'character.selection.open': return openCharacterSelection(context);
         case 'ui.modal.close': return closeModal(context);
         case 'ui.actions.openCategory': return openActionCategory(context);
         case 'ui.actions.closeCategory': return closeActionCategory(context);
@@ -271,6 +276,21 @@ function logout(context) {
     resetGameplayOutput(context.uiState);
     setActiveFeedback(context.uiState, 'Logged out.');
     appendOutput(context.uiState, 'Logged out.');
+    return ok(context);
+}
+
+function openCharacterSelection(context) {
+    if (!context.session.loggedIn || context.uiState.screen !== 'game') return fail(context, 'No active character.');
+    if (!context.services.saveGame?.(context.state)) {
+        setCanvasModal(context.uiState, null);
+        return feedback(context, 'Unable to save character. Character selection cancelled.');
+    }
+    refreshSession(context);
+    setCanvasModal(context.uiState, null);
+    setCanvasScreen(context.uiState, 'menu');
+    resetGameplayOutput(context.uiState);
+    context.uiState.activeView = 'scene';
+    context.uiState.informationQuery = '';
     return ok(context);
 }
 
