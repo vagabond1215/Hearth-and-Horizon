@@ -4,7 +4,7 @@
 
 ## Active checkpoint: revised PS2.c.0 and parallel resource boundary (2026-12-31)
 
-Owner authorized revised PS2.c and concurrent backend-only Momentum/Stamina lane. [Contextual Spatial Locality](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md) controls PS2.c.0–.6; last completed assignment remains PS2.b. Inspected e5f8f7137e380b411811deaa88f0638e5af42f94, no PRs. Check 53039533997/job 164235311945 1406/1418 tests passed, 12 failures; R1 53039534015/job 164235311775 adaptive map viewport assertion failed; R2 53039534085, Mistmere fishing 53039534018 and village 53039533975 stale right-rail layout checks failed; Spatial 53039533977, Pages 53039532484 passed. This pass restores exact fictional time as environmental tooltip/accessible label, updates browser HUD/nav/layout/clock and map checks, updates stale native presentation assertions, corrects two fixture economy flows to actually reach open merchant and maintain production venue. No resource computations, schema, map geometry or navigation changes. Native/browser successor NOT RUN here; hosted validation outstanding. Preserve resource thread changes; coordinate shared world time, activity, action dispatch, HUD/view model, schema and common documentation seams; compare-and-swap main, no force. Next on owner continuation: reconcile exact successor PS2.c.0 checks and visual map/ordinary journey evidence; only then select PS2.c.1 minimal Market Ring connected geography. If native browser repair required persist bounded Codex prompt and return, no automatic Codex/Work. No scheduled monitoring or promotion. G1–G6 preserved, B1/B2 unknown and no unapproved geometry adoption. E4 NOT RUN.
+At f229722bae2e350a95cbc7cb5a85fa8d010a9031, Check 53040459274/job 164238364035 passed 1418/1418, zero failed/skipped; R1 53040459263/job 164238363747 passed 15/15; Spatial 53040459327 and Pages 53040457815 passed. R2 53040459433/job 164238363973, Mistmere fishing 53040459342/job 164238364234 and village 53040459284/job 164238364227 all failed waiting for a Game views button with empty accessible name. Source: assertScene and fishing discover captured selected icon-only button innerText instead of aria-label, then attempted view restoration. Correct both captures and action log label; keep actual view restoration and all layout/gameplay assertions. No runtime changes. Successor hosted execution pending; actual screenshot review not performed. PS2.c.0 remains active; resource lane and no automatic Codex/Work unchanged. Next reconcile successor journeys and actual visual evidence before PS2.c.1. E4 NOT RUN.
 
 ## Retained UI pause checkpoint: stable current-area map (2026-12-31)
 
@@ -629,11 +629,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Inspected e5f8f7137e380b411811deaa88f0638e5af42f94, no open PRs. Revised PS2.c.0 active; current correction validation pending.
+Inspected f229722bae2e350a95cbc7cb5a85fa8d010a9031, no open PRs. PS2.c.0 active; journey selector correction pending validation.
 
-Hosted evidence: e5f8f7137e380b411811deaa88f0638e5af42f94 | Check 53039533997 | Job 164235311945 | failure
+Hosted evidence: f229722bae2e350a95cbc7cb5a85fa8d010a9031 | Check 53040459274 | Job 164238364035 | success
 
-1406/1418 native tests passed, 12 failed; R1 adaptive viewport, R2/Mistmere old shell assertions failed; Spatial and Pages passed. Prior evidence retained above.
+At f229722bae2e350a95cbc7cb5a85fa8d010a9031, Check 53040459274/job 164238364035 passed 1418/1418, zero failed/skipped; R1 53040459263/job 164238363747 passed 15/15; Spatial 53040459327 and Pages 53040457815 passed. R2 53040459433/job 164238363973, Mistmere fishing 53040459342/job 164238364234 and village 53040459284/job 164238364227 all failed waiting for a Game views button with empty accessible name. Source: assertScene and fishing discover captured selected icon-only button innerText instead of aria-label, then attempted view restoration. Correct both captures and action log label; keep actual view restoration and all layout/gameplay assertions. No runtime changes. Successor hosted execution pending; actual screenshot review not performed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -656,7 +656,7 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-Current exact baseline in Checkpoint; focused presentation and fixture corrections not executed locally, successor hosted validation outstanding. Prior PS2.b evidence retained. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
+Current exact baseline in Checkpoint; native Check and R1 passed, journey selector correction not executed locally, successor hosted validation outstanding. Prior PS2.b evidence retained. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 
@@ -724,7 +724,7 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Current blockers: successor transaction guard validation outstanding; actual Tessa ordinary knife purchase and combined economy/hunt/reopen E3 NOT RUN. Legacy no-active-coordinate and command interaction schedule debt retained, old-save refusal P2 and prototype credential limitation remain. Independent E4 NOT RUN, no P0/P1 clearance. Geographic visual acceptance deferred.
+Current blockers: successor ordinary journey and visual validation outstanding; actual Tessa ordinary knife purchase and combined economy/hunt/reopen E3 NOT RUN. Legacy no-active-coordinate and command interaction schedule debt retained, old-save refusal P2 and prototype credential limitation remain. Independent E4 NOT RUN, no P0/P1 clearance. Geographic visual acceptance deferred.
 
 Merged runtime hosted validation passed as recorded above; independent human acceptance remains outstanding. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 

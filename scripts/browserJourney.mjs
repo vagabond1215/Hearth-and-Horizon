@@ -132,7 +132,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (await locator.count() !== 1 || !await locator.isVisible() || !await locator.isEnabled()) {
             throw new Error('Expected one enabled visible player action; found ' + await locator.count());
         }
-        const label = (await locator.innerText()).trim();
+        const label = (await locator.getAttribute('aria-label')) || (await locator.innerText()).trim();
         report.journey.actions.push({ phase, label, before: await place() });
         await locator.click();
         // Real browser pacing is part of the ordinary action, not a test bypass.
@@ -146,7 +146,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     }
     // Only change primary views; never inject state, bypass time, or force a context.
     async function assertScene(expected) {
-        const previous = (await page.getByRole('navigation', { name: 'Game views' }).locator('button.selected').innerText()).trim();
+        const previous = await page.getByRole('navigation', { name: 'Game views' }).locator('button.selected').getAttribute('aria-label');
+        if (!previous) throw new Error('Selected game view lacks an accessible name');
         await view('Area');
         const scene = page.locator('.scene-view');
         const actual = await scene.getAttribute('data-scene-mode');
@@ -681,7 +682,8 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 proof.waitHours++;
             }
             async function discover(attempt) {
-                const previous = await page.locator('.primary-nav .selected').innerText();
+                const previous = await page.locator('.primary-nav .selected').getAttribute('aria-label');
+                if (!previous) throw new Error('Selected game view lacks an accessible name');
                 await view('Area');
                 const labels = attempt < 18 ? ['Observe', 'Keep Wandering', 'Wander'] : ['Keep Wandering', 'Wander', 'Observe'];
                 for (const label of labels) {
