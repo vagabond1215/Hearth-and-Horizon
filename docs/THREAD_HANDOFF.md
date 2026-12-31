@@ -801,3 +801,5 @@ Toolbar junction follow-up: resource strip centered at 75% available width on de
 Character drawer anchored below resource strip at character heading, removed visible redundant title and heading chevron; retained accessible dialog name. Removed scene metadata/guide row from active Area view.
 
 Resource HUD now displays current-only numerical values between icon and meter in all legacy display modes; maximum values remain in tooltips. Unavailable stamina shows a dash. Legacy preference retained for compatibility pending settings cleanup.
+
+Resource meter thickness increased by 20% (7px to 8.4px); header geometry unchanged.

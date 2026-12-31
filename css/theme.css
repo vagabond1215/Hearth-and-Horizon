@@ -346,5 +346,5 @@ html[data-theme="light"] .scene-description {
 
 /* Compact current-only resource readouts. */
 .unified-header .hud-current { font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; font-size: .7rem; line-height: 1; color: var(--text); }
-.unified-header .hud-inside .hud-meter { height: 7px; }
+.unified-header .hud-inside .hud-meter { height: 8.4px; }
 @media (max-width: 760px) { .unified-header .hud-current { font-size: .6rem; min-width: 3ch; } }

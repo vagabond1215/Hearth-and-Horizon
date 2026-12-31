@@ -1525,7 +1525,7 @@ p {
 .resource-hud { grid-column: 2 / -1; display: flex; gap: .75rem; align-items: center; min-width: 0; }
 .hud-resource { display: flex; align-items: center; gap: .3rem; flex: 1; min-width: 0; position: relative; color: var(--text); }
 .hud-hp { color: #b91c35; } .hud-mp { color: #818cf8; } .hud-st { color: #32934d; } .hud-tp { color: #efa522; }
-.hud-meter { flex: 1; min-width: 0; height: 7px; background: var(--border); border-radius: 3px; position: relative; overflow: hidden; }
+.hud-meter { flex: 1; min-width: 0; height: 8.4px; background: var(--border); border-radius: 3px; position: relative; overflow: hidden; }
 .hud-meter > span { display: block; height: 100%; background: currentColor; }
 .hud-inside .hud-meter { height: 18px; } .hud-meter b { position: absolute; inset: 0; text-align: center; color: white; font-size: 11px; text-shadow: 0 1px 2px black; }
 .hud-resource small { font-size: 10px; color: var(--text); white-space: nowrap; }
