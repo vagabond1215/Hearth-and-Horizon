@@ -4,7 +4,7 @@
 
 ## Active checkpoint: revised PS2.c.0 and parallel resource boundary (2026-12-31)
 
-At f229722bae2e350a95cbc7cb5a85fa8d010a9031, Check 53040459274/job 164238364035 passed 1418/1418, zero failed/skipped; R1 53040459263/job 164238363747 passed 15/15; Spatial 53040459327 and Pages 53040457815 passed. R2 53040459433/job 164238363973, Mistmere fishing 53040459342/job 164238364234 and village 53040459284/job 164238364227 all failed waiting for a Game views button with empty accessible name. Source: assertScene and fishing discover captured selected icon-only button innerText instead of aria-label, then attempted view restoration. Correct both captures and action log label; keep actual view restoration and all layout/gameplay assertions. No runtime changes. Successor hosted execution pending; actual screenshot review not performed. PS2.c.0 remains active; resource lane and no automatic Codex/Work unchanged. Next reconcile successor journeys and actual visual evidence before PS2.c.1. E4 NOT RUN.
+At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 
 ## Retained UI pause checkpoint: stable current-area map (2026-12-31)
 
@@ -629,11 +629,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Inspected f229722bae2e350a95cbc7cb5a85fa8d010a9031, no open PRs. PS2.c.0 active; journey selector correction pending validation.
+Inspected 025aed1994da55d602a896374c417ac797fb5bdb, no open PRs. PS2.c.0 active; village clock selector correction pending validation.
 
-Hosted evidence: f229722bae2e350a95cbc7cb5a85fa8d010a9031 | Check 53040459274 | Job 164238364035 | success
+Hosted evidence: 025aed1994da55d602a896374c417ac797fb5bdb | Check 53041541493 | Job 164241934203 | success
 
-At f229722bae2e350a95cbc7cb5a85fa8d010a9031, Check 53040459274/job 164238364035 passed 1418/1418, zero failed/skipped; R1 53040459263/job 164238363747 passed 15/15; Spatial 53040459327 and Pages 53040457815 passed. R2 53040459433/job 164238363973, Mistmere fishing 53040459342/job 164238364234 and village 53040459284/job 164238364227 all failed waiting for a Game views button with empty accessible name. Source: assertScene and fishing discover captured selected icon-only button innerText instead of aria-label, then attempted view restoration. Correct both captures and action log label; keep actual view restoration and all layout/gameplay assertions. No runtime changes. Successor hosted execution pending; actual screenshot review not performed.
+At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 
 ```text
 Product:       0.1.4-prealpha

@@ -30,7 +30,7 @@ export async function runAdoptedVillageJourney({ getPage, report, proof, stage, 
     }
     async function awaitOpen(start, end) {
         for (let i = 0; i <= 24; i++) {
-            const clock = (await page().locator('.time-status strong').innerText()).match(/,\s*(\d{2}):/);
+            const clock = (await page().locator('[data-world-time]').getAttribute('data-world-time')).match(/,\s*(\d{2}):/);
             if (!clock) throw new Error('Visible world clock unavailable');
             const hour = Number(clock[1]);
             if (hour >= start && hour < end) return;
