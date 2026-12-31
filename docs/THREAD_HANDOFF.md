@@ -4,7 +4,7 @@
 
 ## Active checkpoint: revised PS2.c.0 and parallel resource boundary (2026-12-31)
 
-At c7db9c2d58470c2399194963ff1733c0fa9a7a40, Check 53042474913/job 164245002381 passed; R1 53042474866, Spatial 53042474852, Pages 53042473599, Mistmere fishing 53042474844 and village 53042474803 passed. R2 53042474795/job 164245182117 failed repeated shared travel helper reads of absent .activity-panel. Renderer intentionally omits idle panel in Journal and Area; helper now accepts zero panels as idle except visible travel scene, rejects duplicate panels, reads actual active panel otherwise. Departure, completion, destination and scene checks retained. No runtime changes. Successor execution and visual review outstanding. PS2.c.0 remains active; independent PS2.c.1 preparation may proceed using approved read-only address samples, not candidate legalEdge:false roads. No resource/schema edits or automatic Codex/Work. E4 NOT RUN.
+At 496c4a2febb58e5e01073ab66de79d77bccb53e3, Check 53045954866/job 164256520824, R1 53045954887, Spatial 53045954923, Mistmere fishing 53045954873, village 53045954909 and R2 53045954838 all passed. No open PRs. Independent PS2.c.1 preparation persisted in [Market Ring candidate](map-pilots/PS2_C1_MARKET_RING_CONNECTED_AREA.md): four outdoor sample groups, eleven unique authored POIs, three proposed nonlegal passages. Runtime normalized associations, road review, boundaries and legal edges unresolved. PS2.c.0 visual review outstanding; E4 NOT RUN. No runtime/resource/schema changes or automatic Codex/Work.
 
 ## Retained UI pause checkpoint: stable current-area map (2026-12-31)
 
@@ -631,7 +631,7 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 Inspected 025aed1994da55d602a896374c417ac797fb5bdb, no open PRs. PS2.c.0 active; village clock selector correction pending validation.
 
-Hosted evidence: c7db9c2d58470c2399194963ff1733c0fa9a7a40 | Check 53042474913 | Job 164245002381 | success
+Hosted evidence: 496c4a2febb58e5e01073ab66de79d77bccb53e3 | Check 53045954866 | Job 164256520824 | success
 
 At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 
@@ -734,7 +734,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-PS2.c.0 only next: reconcile exact successor validation, inspect actual browser layout and ordinary journeys; if relevant failures need native execution persist bounded Codex prompt, no automatic switch. After baseline clear, PS2.c.1 minimal lawful connected Market Ring geography separately authorized. Preserve resource lane, R4, X/Y, distinct-day credit, guidance and lawful transitions.
+Review actual PS2.c.0 browser evidence and the persisted PS2.c.1 candidate against approved road overlay and normalized runtime addresses; resolve explicit public passages before canonical adoption. Preserve resource lane and existing locality authority. No automatic mode switch.
 
 ### Earlier and parallel work
 

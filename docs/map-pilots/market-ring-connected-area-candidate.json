@@ -1,0 +1,120 @@
+{
+  "kind": "development-connected-area-preparation",
+  "canonical": false,
+  "legalEdge": false,
+  "source": {
+    "referenceRevision": 1,
+    "referenceBlob": "f28e2b0b518615eb3fc8149e723ea55716ed3c3b",
+    "runtimeCommit": "496c4a2febb58e5e01073ab66de79d77bccb53e3"
+  },
+  "placeId": "brasshaven-market-ring",
+  "startAreaId": "market-ring-approach-3021",
+  "areas": [
+    {
+      "id": "market-ring-approach-2919",
+      "addressId": "brasshaven-market-ring:1,3",
+      "coordinate": {
+        "x": 1,
+        "y": 3
+      },
+      "cell": 2919,
+      "sectorId": "sector-brasshaven-market-ring-2821",
+      "centerMeters": [
+        395,
+        305
+      ],
+      "poiIds": [
+        "poi-bastok-markets-rabid-wolf",
+        "poi-bastok-markets-olwyn",
+        "poi-bastok-markets-cleades"
+      ],
+      "structureId": null,
+      "boundary": null
+    },
+    {
+      "id": "market-ring-approach-3020",
+      "addressId": "brasshaven-market-ring:2,3",
+      "coordinate": {
+        "x": 2,
+        "y": 3
+      },
+      "cell": 3020,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "centerMeters": [
+        445,
+        315
+      ],
+      "poiIds": [
+        "poi-bastok-markets-brunhilde",
+        "poi-bastok-markets-ciqala",
+        "poi-bastok-markets-peritrage",
+        "poi-bastok-markets-zhikkom"
+      ],
+      "structureId": null,
+      "boundary": null
+    },
+    {
+      "id": "market-ring-approach-3021",
+      "addressId": "brasshaven-market-ring:2,2",
+      "coordinate": {
+        "x": 2,
+        "y": 2
+      },
+      "cell": 3021,
+      "sectorId": "sector-brasshaven-market-ring-3021",
+      "centerMeters": [
+        455,
+        315
+      ],
+      "poiIds": [
+        "poi-bastok-markets-teerth",
+        "poi-bastok-markets-karine"
+      ],
+      "structureId": null,
+      "boundary": null
+    },
+    {
+      "id": "market-ring-approach-3026",
+      "addressId": "brasshaven-market-ring:3,2",
+      "coordinate": {
+        "x": 3,
+        "y": 2
+      },
+      "cell": 3026,
+      "sectorId": "sector-brasshaven-market-ring-3025",
+      "centerMeters": [
+        505,
+        315
+      ],
+      "poiIds": [
+        "poi-bastok-markets-carmelide",
+        "poi-bastok-markets-reinberta"
+      ],
+      "structureId": null,
+      "boundary": null
+    }
+  ],
+  "links": [
+    {
+      "from": "market-ring-approach-2919",
+      "to": "market-ring-approach-3020",
+      "status": "proposed-semantic-public-passage",
+      "legalEdge": false,
+      "geometry": null
+    },
+    {
+      "from": "market-ring-approach-3020",
+      "to": "market-ring-approach-3021",
+      "status": "proposed-semantic-public-passage",
+      "legalEdge": false,
+      "geometry": null
+    },
+    {
+      "from": "market-ring-approach-3021",
+      "to": "market-ring-approach-3026",
+      "status": "proposed-semantic-public-passage",
+      "legalEdge": false,
+      "geometry": null
+    }
+  ]
+}
