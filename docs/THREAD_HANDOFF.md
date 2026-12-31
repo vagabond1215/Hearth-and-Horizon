@@ -793,3 +793,5 @@ Environmental HUD follow-up: account identity and Account action in system menu;
 Environmental HUD polish: removed numerical clock and speed from header only; replaced thermometer outline with vertical cold-to-hot scale, unknown marker retained pending temperature authority.
 
 Resource HUD icon polish: blood drop for HP, lightning bolt for stamina, double forward chevrons for momentum; mana and resource mechanics unchanged.
+
+Toolbar surface polish: unified theme panel background across header and rail, removed parent header bottom border and duplicate HUD borders; single resource bottom seam and continuous rail edge.

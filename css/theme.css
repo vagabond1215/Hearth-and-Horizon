@@ -307,7 +307,7 @@ html[data-theme="light"] .scene-description {
 .unified-header button.header-disclosure:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .unified-header .time-status { position: absolute; right: 5.5rem; top: .25rem; background: transparent; min-width: 0; }
 .unified-header .account-indicator { position: absolute; right: .25rem; top: .25rem; max-width: 5rem; }
-.unified-header .resource-hud { grid-column: 2 / -1; border: 0; border-bottom: 1px solid var(--border); box-shadow: none; }
+.unified-header .resource-hud { grid-column: 2 / -1; border: 0; box-shadow: none; }
 .unified-header .hud-meter { border: 0; box-shadow: none; background: rgba(128,140,150,.16); }
 .unified-header .hud-resource svg { flex-shrink: 0; stroke-linecap: round; stroke-linejoin: round; }
 @media(max-width:760px) { .game-header.unified-header { grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) 3rem; } .unified-header .time-status { display: none; } .unified-header .account-indicator { max-width: 2.8rem; } .unified-header .character-heading { padding-right: 2.8rem; } }
@@ -325,3 +325,10 @@ html[data-theme="light"] .scene-description {
 /* Compact environmental indicators, without numerical clock chrome. */
 .unified-header .environment-hud { gap: .65rem; }
 .unified-header .environment-indicator:last-child svg { width: 16px; height: 30px; }
+
+/* One continuous toolbar surface; each seam has exactly one owner. */
+.game-header.unified-header { background: var(--panel); border: 0; box-shadow: none; backdrop-filter: none; padding: 0; gap: 0; }
+.game-header.unified-header .corner-menu, .game-header.unified-header::after { background: transparent; box-shadow: none; }
+.game-header.unified-header::after { border-right: 1px solid var(--border); }
+.game-header.unified-header .resource-hud { background: color-mix(in srgb, var(--panel) 85%, var(--theme-header)); border: 0; border-bottom: 1px solid var(--border); align-self: stretch; }
+.game-workspace .game-rail { background: var(--panel); border-top: 0; border-right: 1px solid var(--border); box-shadow: none; }
