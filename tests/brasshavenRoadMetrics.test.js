@@ -31,6 +31,8 @@ assert.throws(()=>deriveBrasshavenRoadMetrics({...source,frame:{...source.frame,
 assert.throws(()=>deriveBrasshavenRoadMetrics({...source,primaryRoads:source.primaryRoads.slice(1)}),/Unreviewed district corridor/);
 const invalid=JSON.parse(before);invalid.primaryRoads[0].legalEdge=true;
 assert.throws(()=>deriveBrasshavenRoadMetrics(invalid),/Unreviewed district corridor/);
+const moved=JSON.parse(before);moved.primaryRoads[0].points[1][0]+=.1;
+assert.throws(()=>deriveBrasshavenRoadMetrics(moved),/Unreviewed district corridor/);
 const roles=p.graph.segments.map(s=>({segmentId:s.id,kind:s.kind,evidenceRef:s.evidenceRef}));
 const options={scopeId:p.graph.scopeId,sourceRevision:p.sourceRevision,coverage:'partial',classifications:roles};
 assert.throws(()=>adaptRoadNetwork(p.network,{...options,classifications:[...roles,{segmentId:'invented',kind:'public-street',evidenceRef:'none'}]}),/Unknown classified segment/);
