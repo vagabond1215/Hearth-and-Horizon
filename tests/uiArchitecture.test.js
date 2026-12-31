@@ -31,6 +31,15 @@ test('DOM dialogs are named siblings of the inert screen and keep account fields
     }
 });
 
+test('local account creation warns against real passwords before entry', () => {
+    const state = createNewGameState();
+    const uiState = createUiState({ screen: 'menu', modal: 'createAccount' });
+    const html = renderDomApp({ state, uiState, session: { loggedIn: false, accounts: [] } });
+    assert.match(html, /id="local-account-warning"[^>]*>This pre-alpha local profile is not secure authentication\. Use a throwaway passphrase, never a real password\./);
+    assert.match(html, /<input[^>]*data-modal-field="password"[^>]*aria-describedby="local-account-warning"/);
+    assert.ok(html.indexOf('id="local-account-warning"') < html.indexOf('data-modal-field="password"'));
+});
+
 test('semantic game view model presents safe settlement locality status and context without parsing command prose', () => {
     const state = createNewGameState({ name: 'Lark' });
     const uiState = createUiState({

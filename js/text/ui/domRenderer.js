@@ -1109,8 +1109,9 @@ function renderModal(session, uiState) {
     if (modal === 'createAccount') {
         body = `
             <h2 id="modal-title">Create Local Account</h2>
+            <p id="local-account-warning" class="muted">This pre-alpha local profile is not secure authentication. Use a throwaway passphrase, never a real password.</p>
             <label>Account name<input data-modal-field="accountName" autocomplete="username" value="${escapeAttr(uiState.modalInputs?.accountName ?? '')}"></label>
-            <label>Passphrase<input type="password" data-modal-field="password" autocomplete="new-password" value="${escapeAttr(uiState.modalInputs?.password ?? '')}"></label>
+            <label>Passphrase<input type="password" data-modal-field="password" autocomplete="new-password" aria-describedby="local-account-warning" value="${escapeAttr(uiState.modalInputs?.password ?? '')}"></label>
             <button type="button" class="primary-button" data-menu-action="confirmCreateAccount">Create Account</button>
         `;
     } else if (modal === 'login') {

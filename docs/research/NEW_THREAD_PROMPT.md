@@ -4,7 +4,7 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-31)
 
-PS1 complete: [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Follow [current handoff](../THREAD_HANDOFF.md) and [primary pipeline](../EXECUTION_PIPELINE.md), not retained geography. Next PS2.a only: fresh profile/character opening, context, first goal, controls and feedback; reuse current E3 and record human evidence outstanding. Connector only; no automatic Codex/Work/allowance escalation. If native execution necessary, update handoff and return bounded Codex prompt. G1–G6 parked; no new geography without concrete dependency; no phase promotion.
+PS2.a complete-local: [opening evidence](../PS2_A_OPENING_EVIDENCE.md). Follow [current handoff](../THREAD_HANDOFF.md), [pipeline](../EXECUTION_PIPELINE.md) and [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Next PS2.b only: refresh exact successor warning validation, verify ordinary Varric contact, commission and service access, closed-service/unknown-route feedback. Use connector only; no automatic Codex/Work/allowance escalation. If native execution needed update handoff and return prompt. G1–G6 parked; no new geography or phase promotion.
 
 ## Retained restart context (2026-12-29)
 

@@ -115,6 +115,8 @@ try {
     await checkpoint('local profile', async () => {
         await page.getByRole('button', { name: 'Create Local Account', exact: true }).click();
         await assertFocused(page.getByLabel('Account name', { exact: true }));
+        await visible(page.getByText('This pre-alpha local profile is not secure authentication. Use a throwaway passphrase, never a real password.', { exact: true }));
+        assert.equal(await page.getByLabel('Passphrase', { exact: true }).getAttribute('aria-describedby'), 'local-account-warning');
         await page.getByLabel('Account name', { exact: true }).fill(journey ? 'R2 Disposable' : 'R1 Disposable');
         await page.getByLabel('Passphrase', { exact: true }).fill('test-only-not-a-real-password');
         await page.getByRole('button', { name: 'Create Account', exact: true }).click();

@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: PS1.b circuit selected (2026-12-31)
+## Active restart checkpoint: PS2.a opening evidence and local-profile warning (2026-12-31)
+
+Inspected main 4c8d7121483a1ece636ac21ed1ad286be5da9b82, no open PRs. Exact Check 52996874234/job 164093071509 passed audit, 1413/1413 native tests zero failed/skipped, census/benchmark/sample; prior assignment correction verified. R1 52996874051/job 164093071608 exact report 15/15 PASS, zero diagnostics/overflow at 1440x900 and 390x844; artifact 18342901629 not opened. R2 52996874136/job 164093071756 running at inspection; ordinary scripted journey/locality/basic hunt steps passed, overall pending; prior 1b2b3b67 R2 52930068181/job 163870429791 ordinary Brasshaven 17/17. Mistmere 52996874087, Spatial 52996874062, Pages 52996872257 passed. [PS2.a opening evidence](PS2_A_OPENING_EVIDENCE.md) COMPLETE-LOCAL: fresh disposable profile, character, intro preserved in Area, legitimate named first contact/Journal, primary controls and current-schema reopen evidenced; human comprehension NOT RUN. Confirmed missing credential warning: save.js uses reversible base64 salt/passphrase; add concise pre-alpha throwaway-passphrase warning with accessible description in account creation dialog, focused UI test and shared ordinary browser startup assertion. No authentication/security claim, save/schema/content/version changes; only UI copy and regression. No native/browser execution on successor yet, hosted validation outstanding. Prior owner locality issues routed PS2.b/c; old Bram cause unknown, generic load-refusal feedback P2 retained for PS5.b if relevant, no migration. **Next bounded action PS2.b on owner continuation: reconcile ordinary Varric discovery/contact, commission and service/merchant access (Tessa/Mae/Selka), actionable closed-service/unknown-route feedback; reuse exact R2 evidence, repair only observed blockers.** Refresh successor validation first. No automatic Codex/Work/allowance escalation; if necessary persist bounded prompt. G1–G6 retained, M1/T1 parked, B1/B2 null, B3 excluded, 04a/b/c gates unchanged. Product/package 0.1.4-prealpha Account5 State25 Data104 Benchmark3. No P0/P1 clearance, E4 NOT RUN, 0.2 unaccepted. No scheduled monitoring.
+
+## Retained restart checkpoint: PS1.b circuit selected (2026-12-31)
 
 PS1 COMPLETE source/evidence selection. [Selected Brasshaven circuit and verification queue](PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Inspected 1b2b3b671562bfd6bef0cc7c082e1675b9529ddc, no open PRs. Check 52930068355/job 163870430390 failed repository audit only (stale handoff assignment PS0 after PS1.a); native tests/census/benchmarks skipped. Synchronize Current assignment in profile, pipeline and handoff and refresh Checkpoint/Validation without weakening audit. Last green full Check 3af82b8d4e8205d2fa729d8f3e2b0dc8fd9919c2/52925002159/job 163853887389 1413/1413. Exact inspected R1 52930068254, R2 52930068181/job 163870429791, Mistmere 52930068279, Spatial 52930068220, Pages 52930067268 passed; advanced Barkboar HP0, production NOT RUN. Source-confirmed passive local Redstone Burrower population, body extract with equipped cutting tool, Worm Segment trade sink; actual binding/hunt/recovery NOT RUN. Provisional five ore (source capacity5), deliver one ingot36, draw/sell two wires32, sell one raw8 =76, buy Field Knife74 from Tessa Rook, retain2; candidate only, actual extra ore/sale/purchase/hunt/reopen outstanding. Varric next-day clasp/reed ambition already authored, no mandatory cross-region travel. No confirmed runtime defect, no P0/P1 clearance, E4 NOT RUN. No new execution or runtime/content/RNG/schema/version changes; product/package 0.1.4-prealpha Account5 State25 Data104 Benchmark3. Successor CI pending. **Next bounded action: PS2.a fresh profile/character opening, goal and ordinary controls/feedback. Reuse exact existing R1/R2 E3, inspect current opening UI and prior concrete owner friction, close with sufficient evidence or smallest observed blocker, retain independent comprehension E4 outstanding.** Do not start PS2.b or later without another continuation. Connector only; if native Codex/Work needed, update handoff and return bounded prompt; never invoke automatically. G1–G6 preserved, M1/T1 parked, B1/B2 null, B3 excluded, 04a/b/c and phase gates retained. No scheduled monitoring. Restart: read seven authorities, refresh main/PRs/checks, PS2.a only.
 
@@ -613,11 +617,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Inspected main 1b2b3b671562bfd6bef0cc7c082e1675b9529ddc, no open PRs. PS1.b source/evidence selection and assignment correction only; successor validation outstanding.
+Inspected main 4c8d7121483a1ece636ac21ed1ad286be5da9b82, no open PRs. PS2.a opening review and bounded credential-warning UI correction; successor validation outstanding.
 
-Hosted evidence: 1b2b3b671562bfd6bef0cc7c082e1675b9529ddc | Check 52930068355 | Job 163870430390 | failure
+Hosted evidence: 4c8d7121483a1ece636ac21ed1ad286be5da9b82 | Check 52996874234 | Job 164093071509 | success
 
-Repository audit inconsistent handoff assignment; native tests/census/benchmarks skipped. Last successful full Check 3af82b8d4e8205d2fa729d8f3e2b0dc8fd9919c2 / 52925002159 / 163853887389, 1413/1413. Exact inspected R1 52930068254, R2 52930068181, Mistmere 52930068279, Spatial 52930068220, Pages 52930067268 passed.
+Audit, 1413/1413 native tests zero failed/skipped, census and benchmarks passed. R1 52996874051, Mistmere 52996874087, Spatial 52996874062, Pages 52996872257 passed; R2 52996874136 in progress, relevant ordinary opening step passed.
 
 ```text
 Product:       0.1.4-prealpha
@@ -630,9 +634,9 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS1.b | complete-local
+Assignment: PlayableSlice | PS2.a | complete-local
 
-PS1 COMPLETE evidence/selection; PS2.a is the single next bounded action on owner continuation. Follow the primary dashboard and selected circuit. Geography.04a is retained historical evidence, not active.
+PS2.a COMPLETE-LOCAL opening evidence and credential warning; PS2.b is the single next bounded action. Follow primary dashboard and selected circuit. Geography.04a retained historical evidence, not active.
 
 ### Earlier manufacturing assignment
 
@@ -640,7 +644,7 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-Current exact baseline recorded in Checkpoint above and PS1.b selection record. No new native/browser execution or human session in PS1.b. Successor Check outstanding; source inspection only. The following is retained 04a and earlier evidence, not current assignment.
+Current exact baseline in Checkpoint and PS2.a opening evidence. Existing E3 reused; new UI warning and assertions not executed locally; successor Check/R1/R2 outstanding. Human E4 NOT RUN. Following is retained 04a and earlier evidence, not current assignment.
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 
@@ -666,7 +670,7 @@ Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 l
 
 ## Completed this pass
 
-Selected existing Brasshaven/South Redstone circuit; traced material, income, tool and deliberate population hunt links; recorded ordered verification queue. Corrected stale handoff assignment, synchronized pipeline/profile/restart prompt. No runtime repair or phase promotion.
+Reviewed existing fresh opening evidence and prior owner feedback; added accessible pre-alpha credential warning and focused/native and browser assertions; synchronized current assignment and handoff. No authentication, save, schema, content, version or phase change.
 
 Historical 04a publication: published both original commits without rewriting history, compared rendered markers with approved reference and updated handoff, pipeline and restart prompt.
 
@@ -708,7 +712,7 @@ References: https://github.com/recastnavigation/recastnavigation and https://git
 
 ## Open blockers
 
-Current blockers: successor Check not yet verified after assignment correction; unified E3 route, extra ore/wire/knife commerce, Redstone hunt/extraction, comprehensive progression/reopen and independent E4 NOT RUN. No confirmed current P0/P1 runtime defect, no clearance. Independent geographic visual acceptance remains deferred; full development geography outside player presentation.
+Current blockers: successor warning validation outstanding; prototype local authentication remains insecure (throwaway credentials only), generic old-save refusal retained P2, no fresh opening P1 confirmed. Unified route, extra ore/wire/knife commerce, Redstone hunt/extraction, progression/reopen and independent E4 NOT RUN. No P0/P1 clearance. Geographic visual acceptance deferred.
 
 Merged runtime hosted validation passed as recorded above; independent human acceptance remains outstanding. Broader knowledge, crafting outcomes, qualification and batch or delegated credit remain deferred.
 
@@ -718,7 +722,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-PS2.a only: verify opening/profile/character, context, first goal, controls and feedback against exact existing R1/R2 evidence and prior owner observation. Use disposable profile if browser execution elected, no real credentials. Close with evidence or narrow observed blocker; if native Codex required persist task/commands and return prompt, do not automatically switch mode. PS2.b separately authorized. Historical 04b.2 preparation is parked; no new geography.
+PS2.b only: refresh successor checks; verify ordinary Varric discovery/contact, commission and merchant/service access Tessa/Mae/Selka, actionable closed-service/unknown-route feedback. Reuse evidence, repair only observed blockers. If native Codex needed persist task and commands and return prompt; no automatic switch. PS2.c separately authorized. No new geography.
 
 ### Earlier and parallel work
 
