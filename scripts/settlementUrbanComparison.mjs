@@ -27,14 +27,15 @@ function perimeter(cells,w){
 export function renderUrbanComparison(detail){
  const c=urbanComparison(detail),s=detail.spatial,t=s.terrain,w=t.width;
  const xy=i=>[i%w,Math.floor(i/w)];
- const coords=[...s.districts.flatMap(d=>d.cells.map(xy)),...s.routes.flatMap(r=>r.points),...detail.infrastructureReserveCells.map(xy),...detail.accessReserveCells.map(xy)];
+ const coords=[...s.districts.flatMap(d=>d.cells.map(xy)),...s.routes.flatMap(r=>r.points)];
  const xmin=Math.max(0,Math.floor(Math.min(...coords.map(p=>p[0])))-2),xmax=Math.min(w-1,Math.ceil(Math.max(...coords.map(p=>p[0])))+2),ymin=Math.max(0,Math.floor(Math.min(...coords.map(p=>p[1])))-2),ymax=Math.min(t.height-1,Math.ceil(Math.max(...coords.map(p=>p[1])))+2);
  const scale=Math.min(6,400/(xmax-xmin+1),340/(ymax-ymin+1)),pw=440,ph=420;
  const terrain=new Map();
- for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){const i=y*w+x,k=t.cells[i].kind;if(!terrain.has(k))terrain.set(k,[]);terrain.get(k).push(i)}
- const base=layer('terrain',[...terrain].map(([k,v])=>path(cellPath(v,w),terrainColors[k]??'#ddd')).join(''))+
+ for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;){const k=t.cells[y*w+x].kind;let end=x+1;while(end<=xmax&&t.cells[y*w+end].kind===k)end++;const n=end-x;terrain.set(k,(terrain.get(k)??'')+'M'+(x-.5)+','+(y-.5)+'h'+n+'v1h-'+n+'z');x=end;}
+ const visible=cells=>cells.filter(i=>i%w>=xmin&&i%w<=xmax&&Math.floor(i/w)>=ymin&&Math.floor(i/w)<=ymax);
+ const base=layer('terrain',[...terrain].map(([k,v])=>path(v,terrainColors[k]??'#ddd')).join(''))+
  layer('districts',s.districts.map(d=>path(cellPath(d.cells,w),districtColors[d.id])+path(perimeter(d.cells,w),'none','#736e61',.15)).join(''));
- const reserves=layer('reservations',path(cellPath(detail.roadReserveCells,w),'#b5aa91')+path(cellPath(detail.infrastructureReserveCells,w),'#bb896f')+path(cellPath(detail.accessReserveCells,w),'#e5c68a'));
+ const reserves=layer('reservations',path(cellPath(visible(detail.roadReserveCells),w),'#b5aa91')+path(cellPath(visible(detail.infrastructureReserveCells),w),'#bb896f')+path(cellPath(visible(detail.accessReserveCells),w),'#e5c68a'));
  const roads=layer('routes',s.routes.map(r=>{const p=s.portals.find(v=>v.id===r.id),scoped=p.kind==='district-crossing';return path(line(r.points),'none',scoped?'#426d62':'#8e6a42',.55,scoped?'':'1 .6')}).join(''));
  const seeds=layer('frontage',detail.parcels.map(p=>path(line(p.polygon)+'z','#f1d9a9','#625447',.12)+(p.footprint?path(line(p.footprint)+'z','#574c42'):'' )+path(line(p.access.points),'none','#254c73',.18)).join(''));
  const marks=layer('destinations',c.circulation.destinations.map(d=>{const p=detail.parcels.find(p=>p.id===d.id),a=s.anchors.find(a=>'threshold:'+a.id===d.id),v=p?xy(p.cell):xy(a.cell);return '<circle cx="'+v[0]+'" cy="'+v[1]+'" r=".33" fill="#263e55" stroke="#fff" stroke-width=".08"/>'}).join(''));
@@ -51,5 +52,5 @@ export function renderUrbanComparison(detail){
  ['Candidate circulation scope','',c.metrics.circulation.raw+' raw pairs | '+c.metrics.circulation.scoped+' district-scope pairs']
  ];
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 928" width="1320" height="928" font-family="sans-serif"><rect width="1320" height="928" fill="#f4f1e8"/>'+text(18,25,'Brasshaven | G3 comparative geometry | seed '+s.seed,20)+panels.map(([title,overlay,caption],i)=>'<g transform="translate('+(i%3*pw)+' '+(36+Math.floor(i/3)*ph)+')">'+text(14,22,title,17)+'<g transform="translate(14 32) scale('+scale+') translate('+(.5-xmin)+' '+(.5-ymin)+')" stroke-linejoin="round" stroke-linecap="round">'+base+overlay+boundaries+reserves+roads+seeds+marks+labels+'</g>'+text(14,394,caption)+'</g>').join('')+
- [['#426d62','District route'],['#8e6a42','Other approach'],['#254c73','Local frontage'],['#c0c9bd','Unresolved land'],['#bb896f','Infrastructure'],['#a95e46','Service address'],['#789967','Market space'],['#9b829f','Industrial yard'],['#709bb1','Freight yard'],['#e5c68a','Access reserve']].map(([color,label],i)=>'<rect x="'+(18+(i%5)*260)+'" y="'+(878+Math.floor(i/5)*18)+'" width="12" height="12" fill="'+color+'"/>'+text(35+(i%5)*260,889+Math.floor(i/5)*18,label,12)).join('')+text(18,923,'Same native terrain and 45 seed parcels throughout | 10 m cells | candidate geometry only; not legal movement or property rights',11)+'</svg>';
+ [['#426d62','District route'],['#8e6a42','Other approach'],['#254c73','Local frontage'],['#c0c9bd','Unresolved land'],['#bb896f','Infrastructure'],['#a95e46','Service address'],['#789967','Market space'],['#9b829f','Industrial yard'],['#709bb1','Freight yard'],['#e5c68a','Access reserve']].map(([color,label],i)=>'<rect x="'+(18+(i%5)*260)+'" y="'+(878+Math.floor(i/5)*18)+'" width="12" height="12" fill="'+color+'"/>'+text(35+(i%5)*260,889+Math.floor(i/5)*18,label,12)).join('')+text(18,923,'Same urban extent and 45 seed parcels throughout | 10 m cells | distant reservations omitted from view | noncanonical',11)+'</svg>';
 }
