@@ -298,3 +298,16 @@ html[data-theme="light"] .scene-description {
         grid-template-columns: 1fr;
     }
 }
+
+/* Flat central header pair and restrained HUD separation. */
+.game-header.unified-header { grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) 3rem; position: sticky; }
+.unified-header .place-heading { grid-column: 2; grid-row: 1; align-items: flex-end; text-align: right; padding: 0 .4rem 0 0; }
+.unified-header .character-heading { grid-column: 3; grid-row: 1; align-items: flex-start; text-align: left; padding: 0 0 0 .4rem; }
+.unified-header button.header-disclosure, .unified-header button.header-disclosure:hover, .unified-header button.header-disclosure:active { border: 0; border-radius: 0; box-shadow: none; background: transparent; outline-offset: -3px; }
+.unified-header button.header-disclosure:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.unified-header .time-status { position: absolute; right: 5.5rem; top: .25rem; background: transparent; min-width: 0; }
+.unified-header .account-indicator { position: absolute; right: .25rem; top: .25rem; max-width: 5rem; }
+.unified-header .resource-hud { grid-column: 2 / -1; border: 0; border-bottom: 1px solid var(--border); box-shadow: none; }
+.unified-header .hud-meter { border: 0; box-shadow: none; background: rgba(128,140,150,.16); }
+.unified-header .hud-resource svg { flex-shrink: 0; stroke-linecap: round; stroke-linejoin: round; }
+@media(max-width:760px) { .game-header.unified-header { grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) 3rem; } .unified-header .time-status { display: none; } .unified-header .account-indicator { max-width: 2.8rem; } .unified-header .character-heading { padding-right: 2.8rem; } }
