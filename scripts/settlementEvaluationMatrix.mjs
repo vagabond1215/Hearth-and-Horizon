@@ -1,6 +1,7 @@
 import {generateProfilePilot} from './geographyProfilePilot.mjs';
 import {generateSettlementScalePilot} from './settlementScalePilot.mjs';
 import {ruralComparisonMetrics} from './settlementRuralComparison.mjs';
+import {generateBrasshavenDetail} from './brasshavenDetailPilot.mjs';
 import {urbanComparison} from './settlementUrbanComparison.mjs';
 import {structuralComparison} from './settlementStructuralComparison.mjs';
 // Development evidence only. Compare policies on identical inputs within
@@ -36,5 +37,10 @@ export function ruralEvaluationMatrix(){
 }
 export function urbanEvaluationCase(detail,source){
  const u=urbanComparison(detail),s=structuralComparison(detail,source);
- return {schema:'development-urban-evaluation-v1',seed:detail.seed,alignment:detail.alignment,metrics:u.metrics,structuralRows:s.rows,classifications:s.classifications,context:{groups:s.contexts.length,pois:s.contexts.flatMap(g=>g.contacts).length,unattachedGroups:s.unattachedContextGroupIds.length,actionIds:s.actionIds,actualAvailability:'runtime-resolved'},coverage:{fixture:'Brasshaven',status:'single-fixture',continuousPropertyGeometry:'unmodeled',legalCirculation:'unresolved'},canonical:false,legalEdge:false};
+ return {schema:'development-urban-evaluation-v1',seed:detail.seed,alignment:detail.alignment,metrics:u.metrics,functionBudgetMatch:u.metrics.uniform.requested===u.metrics.functional.requested,structuralRows:s.rows,classifications:s.classifications,context:{groups:s.contexts.length,pois:s.contexts.flatMap(g=>g.contacts).length,unattachedGroups:s.unattachedContextGroupIds.length,actionIds:s.actionIds,actualAvailability:'runtime-resolved'},coverage:{fixture:'Brasshaven',status:'one-seed-of-native-fixture',continuousPropertyGeometry:'unmodeled',legalCirculation:'unresolved'},canonical:false,legalEdge:false};
+}
+
+export function urbanEvaluationMatrix(canonical,services,source){
+ const cases=[5905836,2026,17].map(seed=>urbanEvaluationCase(generateBrasshavenDetail(canonical,services,seed),source));
+ return {schema:'development-urban-evaluation-matrix-v1',cases,coverage:{fixture:'Brasshaven',alignment:'broad-bench',seeds:cases.map(c=>c.seed),distinctAuthoredSettlements:1,otherAlignments:'not-supported-by-native-detail-generator',otherSettlements:'not-tested'},canonical:false,legalEdge:false};
 }
