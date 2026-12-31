@@ -2,9 +2,9 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active restart checkpoint: geography/locality and delivery sanity check (2026-12-31)
+## Active restart checkpoint: primary playable-slice pipeline (2026-12-31)
 
-Owner requested intent/current-state/gap audit, not M1/T1 sketches. Inspected parent c837f05bb65ec86bd58e362c670061ab429ec213, no open PRs. Exact Check 52920663053/job 163839775359 passed 1413/1413 native tests incl G6 and G5; R1 52920663080, Spatial 52920663101, Mistmere 52920663093 passed, R2 52920663167 in progress at inspection. Prior G6b R2 52916337980/job 163825682554 passed multiple separately labeled journeys, not full continuous acceptance. Historical adopted village E3 52652236740 21/21, 319 ordinary actions zero interventions; independent human not run. 9fe758c5fea0972736989386408f8749a52dc072 adds docs/GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md; pipeline recommendations recorded. Documentation-only, no new executable/browser run. G1-G6 complete bounded research, not shipped generator; M1/T1 source review complete, actual paths/visibility/geometry null, current live abstract locality behavior valid fallback. Original intent geography-first functional settlements, meaningful discovery/familiarity, persistent adventure/livelihood; exact streets/floor plans unnecessary for text-first. Procedural geography explicitly not First Playable prerequisite (owner 2026-12-27). Scope drift risk: further map research/sketches without consumer integration or player benefit. **Owner selection required. Recommended next bounded action: resume conclusive First Playable sequence, reconcile exact current R2 ordinary/assisted/nonblocking journey reports and existing minimum crafting access against roadmap capability list; identify smallest missing continuous Brasshaven/Redstone journey step or confirmed complete scripted coverage, no broad repair/phase promotion.** If owner explicitly selects geography instead: one supported inland site-to-functional-settlement candidate manifest and focused existing-consumer contract proof, no live adoption, no manual map per POI, no unsupported coastal generator. M1/T1 semantic sketches optional deferred controls, not mandatory; B1/B2 physical attachments null, B3 outdoor exclusion. Recommendations not authorization; preserve prior gates, X/Y separation, earned familiarity and distinct-day credit, lightweight interiors, 04a/04b/04c and independent human acceptance. No runtime, RNG, content, save/schema/version or maturity change. Product/package 0.1.4-prealpha Account5 State25 Data104 Benchmark3.
+Owner requested a primary pipeline with milestone subsections toward the first meaningful playable slice. Inspected parent 0348c6ab659bbd8254a6285d9e962f4172489061, no open PRs. Check 52922292302/job 163845140466 passed 1413/1413 native tests; R1 52922292563, Spatial 52922292348 and Mistmere fishing 52922292345 passed; R2 52922292425 in progress at inspection. PS0 COMPLETE planning only. [Primary pipeline](EXECUTION_PIPELINE.md#primary-pipeline-first-meaningful-playable-slice) controls forward sequencing: PS1 evidence/circuit; PS2 opening/locality/commitments; PS3 preparation/travel/danger/recovery; PS4 livelihood/craft/trade; PS5 continuous journey/persistence; PS6 First Playable (0.2) gate; PS7–PS8 separately gated 0.3 representative slice/two paths/polish/acceptance. Updated synchronized profile and Current assignment to PlayableSlice | PS0 | complete-local; no product phase promotion. All queued units can close with existing sufficient evidence; no mandatory implementation for already working systems. **Next bounded action on owner continuation: PS1.a reconcile exact current R2 ordinary, assisted, nonblocking and separate natural journey reports against owner-selected First Playable capabilities; inspect minimum crafting access and feedback; produce capability/evidence matrix with exact SHA, origin, continuity, E-level and statuses, identify smallest missing ordinary link or confirmed full scripted coverage.** If report unavailable, record missing evidence; do not invent success. PS1.b circuit selection and subsequent repairs separately bounded. 0.2 E3+E4, independent 60–120min uncoached study, no P0/P1, explicit owner acceptance; 0.3 two paths and independent 2–4h study only after acceptance and separate selection. Existing provisional Brasshaven/Redstone Reach circuit, no compulsory new geography/content, no new scope solely for checklist. G1–G6 bounded research complete, M1/T1 sketches optional parked, B1/B2 actual attachments null B3 excluded; maintain 04a/04b/04c gates, earned familiarity, X/Y separation, lightweight interiors, E.6C and all retained design evidence. No runtime, RNG, content, persistence or version changes; no new executable/browser/human tests in documentation pass. Product/package 0.1.4-prealpha Account5 State25 Data104 Benchmark3. Successor Check outstanding.
 
 ## Retained restart checkpoint: development road metrics adapter implemented (2026-12-30)
 
@@ -605,11 +605,11 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Refreshed origin/main at 153066885a9dfabb00a6fcc83376460e9e33ca4e. No incoming commits or open PRs. A normal fast-forward push preserved implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 and evidence 3d44da76542b730367220ab411fa594f08edd04a. Verified the latter directly on remote main. This closeout successor changes documentation only.
+Inspected main 0348c6ab659bbd8254a6285d9e962f4172489061, no open PRs. Primary pipeline planning and synchronized assignment are documentation-only; exact successor validation outstanding.
 
-Hosted evidence: 3d44da76542b730367220ab411fa594f08edd04a | Check 52532222405 | Job 162528336392 | success
+Hosted evidence: 0348c6ab659bbd8254a6285d9e962f4172489061 | Check 52922292302 | Job 163845140466 | success
 
-Spatial 52532222352 passed. R1 52532222559, R2 52532222397 and Mistmere 52532222341 were running at inspection. These runs target the published evidence commit only.
+1413/1413 native tests passed. R1 52922292563, Spatial 52922292348, Mistmere fishing 52922292345 passed; R2 52922292425 in progress at inspection. Historical 04a evidence retained below.
 
 ```text
 Product:       0.1.4-prealpha
@@ -622,15 +622,17 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: Geography | Geography.04a | complete-local
+Assignment: PlayableSlice | PS0 | complete-local
 
-See the 04a checkpoint above. Retain parallel crafting and First Playable work separately.
+Primary pipeline planning is complete; PS1.a is the single next bounded action on owner continuation. Follow the primary milestone dashboard above. Geography.04a is retained historical evidence, not the active assignment.
 
 ### Earlier manufacturing assignment
 
 Game State 25 requires manufacturingProgression v2 and validates pending research. Data 102 owns gain, cap and minutes. Account format unchanged. No State 24 migration. First Playable unaccepted.
 
 ## Validation
+
+Current exact baseline is recorded in Checkpoint above. No new execution or human session in PS0. The following is retained 04a and earlier evidence, not current assignment.
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 

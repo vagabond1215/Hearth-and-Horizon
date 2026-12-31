@@ -17,9 +17,130 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 
 
+## Primary pipeline: first meaningful playable slice
+
+Owner-selected 2026-12-31. This is the controlling forward execution sequence, superseding earlier next-work suggestions in retained checkpoints below. [ROADMAP.md](ROADMAP.md) remains the sole product acceptance authority; [THREAD_HANDOFF.md](THREAD_HANDOFF.md) owns the current bounded action and exact validation. PS identifiers are execution milestones, not product versions or replacements for R/F/V evidence. The current target is **0.2 First Playable**; after explicit acceptance, **0.3 Representative Vertical Slice** is the next target, not automatic implementation.
+
+**Player outcome:** a fresh character in the original world can understand their surroundings, choose a goal, learn and use services, prepare for travel, overcome or recover from danger, personally acquire materials, perform useful work, trade, resolve a commitment, see durable progress, and return to play with another ambition. Existing authored Brasshaven / Redstone Reach is the provisional circuit; validate it before adding content or selecting an alternative. The game remains text-first, fictional-time based, and player-directed. No mandatory walkthrough, forced combat for every livelihood, or forced crafting for every adventurer.
+
+### Primary milestone dashboard
+
+| Milestone | Product gate | Status | Exit outcome |
+| --- | --- | --- | --- |
+| PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
+| PS1 Evidence and circuit selection | 0.1 -> 0.2 | NEXT: PS1.a | Exact evidence matrix, minimal circuit and prioritized missing links |
+| PS2 Opening, locality and commitments | 0.1 -> 0.2 | QUEUED | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+| PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
+| PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
+| PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |
+| PS6 Experience, balance and First Playable gate | 0.2 | QUEUED | E3 + E4, no blocking P0/P1, owner acceptance decision |
+| PS7 Representative regional slice and two paths | 0.3 | DEFERRED until 0.2 accepted and selected | Two viable meaningful approaches in a compact regional circuit |
+| PS8 Slice polish, replay and acceptance | 0.3 | DEFERRED until PS7 and separate selection | Polished replayable experience, sustained fictional days, E3/E4 owner decision |
+
+Status is not a percentage or a claim that every queued subsystem lacks implementation. Reuse passing evidence when exact scope and current behavior support it; mark criteria satisfied rather than automatically creating work. Later milestones may expose a blocker in an earlier one; route only the specific repair back through that milestone.
+
+### PS0 - Primary pipeline and scope (COMPLETE, planning)
+
+Deliverable: this sequence, synchronized profile/assignment and handoff, evidence rules and parked work. No executable or product phase change. Baseline main 0348c6ab659bbd8254a6285d9e962f4172489061: Check 52922292302/job 163845140466 native Node 24 1413/1413 passed; R1 52922292563, Spatial 52922292348 and Mistmere fishing 52922292345 passed; R2 52922292425 in progress at inspection. No open PRs. [Sanity check](GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md) supplies scope rationale.
+
+### PS1 - Evidence and circuit selection (NEXT)
+
+Entry: refresh exact main, hosted reports and prior retained journey evidence. Do not mistake the overall R2 workflow success for one complete continuous journey: assisted steps and nonblocking advanced diagnostics have different dispositions.
+
+- PS1.a **Next bounded action:** reconcile existing R2 ordinary, assisted, nonblocking and separate natural trade/hunt/fishing/manufacturing reports against every capability in the owner-selected [First Playable contract](ROADMAP.md#owner-selected-conclusive-first-playable-goal-2026-12-27). Inspect minimum crafting access/feedback and existing recipe/facility/source relationships. Produce a capability matrix with exact SHA/run, origin, ordinary-vs-assisted, single-character continuity, PASS/FAIL/NOT RUN/BLOCKED and evidence level. Identify the smallest missing ordinary link, or confirm full scripted coverage. If hosted report unavailable, record missing evidence and use retained reports; do not invent a pass.
+- PS1.b Select the provisional one-character circuit, existing commitments and viable resource/work/trade links; identify optional branches and one follow-on goal. Reuse the existing harness where sufficient. Produce a bounded ordered repair/verification queue, not a new content quota. No mandatory new gameplay if PS1.a evidence closes the question.
+
+Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0–P3), selected next repair or validation. Sources: [R2 journey ledger](R2_FRESH_CHARACTER_JOURNEY.md), [system inventory](SYSTEM_CATALOG.md), E.6C and existing hosted reports. Do not perform PS2–PS8 automatically.
+
+### PS2 - Opening, locality and commitments
+
+Entry: PS1 circuit and gaps established. Only repair observed missing or confusing links.
+
+- PS2.a Fresh local profile/character creation, opening context, controls, first goal and feedback. Use throwaway credentials; preserve real saves and note prototype account limitations.
+- PS2.b Observation/exploration, leads, NPC introduction, meaningful context, merchant/service access, quest offer and Journal requirements. Closed services and unknown routes must give actionable explanations.
+- PS2.c Learned locality navigation, guidance, direct familiar approach, map knowledge, lawful district transitions and route discovery; preserve independent X mastery/Y search, distinct-day credit and already learned familiarity. Use existing abstract navigation. No full physical map, geometry-driven probability or speculative M1/T1 sketch unless a concrete observed blocker requires a separately scoped remedy.
+
+Exit: a fresh player can understand available choices, reach a relevant contact and accept/track a legitimate commitment through ordinary UI; contextual actions and blockers legible; no new authority bypass. E3 evidence and focused regression for any fixes.
+
+### PS3 - Preparation, travel, danger and recovery
+
+Entry: chosen circuit and prerequisites; relevant PS2 access verified.
+
+- PS3.a Obtain/equip necessary tools, gear, food and supplies through lawful existing means; distinguish unavailable tool from unsupported activity.
+- PS3.b Travel out and return through valid route/stop/mode; fictional time, costs, interruptions and arrival clear. No fast-travel or hidden coordinate workaround.
+- PS3.c Fight with existing combat/readiness/Momentum/Stamina mechanics, readable decisions and consequences; recover from injury, defeat or interrupted activity with ordinary options. Do not tune RNG or force victory to satisfy a harness.
+
+Exit: the player can prepare, travel, face danger and recover without debugging or unexplained essential blockers; regression preserves task/clock ownership. Advanced combat, new magic and difficult optional hunts are not required unless the selected circuit depends on them. Genuine defeat is an outcome, not automatically a bug.
+
+### PS4 - Livelihood, crafting and trade
+
+Entry: relevant PS2 access and PS3 travel/preparation verified, PS1 minimum crafting evidence available.
+
+- PS4.a Personally hunt and harvest/recover materials from real source; separately gather appropriate regional resources using existing tools, population/quota, timing and provenance. Commercial hides or seeded inventory do not substitute for personal hunt proof.
+- PS4.b Minimum useful recipe/facility/portable-work execution; inspect known requirements and existing E.6C/recipe reference path, complete useful goods with actual acquired inputs. Study only what the player needs, not all research/mastery depth.
+- PS4.c Buy and sell lawfully, confirm schedules, available stock, payment and actual material flow; link production or acquisition to a meaningful use, sale or commitment. No disconnected economy filler.
+
+Exit: required basic livelihood capabilities demonstrated through ordinary controls with real source-to-use evidence, understandable missing-input/tool/time feedback and correct wallet/inventory/task behavior. Separate ordinary E3 demonstrations are useful evidence but do not replace PS5 continuity. E.6C research is complete; advanced mastery, workforce and industrial simulation deferred.
+
+### PS5 - Continuous journey and persistent progress
+
+Entry: PS2–PS4 relevant P0/P1 gaps resolved, evidence retained; reuse existing scripted journey if it already meets full scope.
+
+- PS5.a One fresh ordinary character: orientation, discovered service/commitment, preparation, travel, combat/recovery, personal hunt/harvest, gathering, useful processing/crafting, commerce and resolution. Verify all named basic capabilities; one connected adventure/livelihood loop with actual material/knowledge/commitment continuity, not forced every activity in every playstyle or several isolated sessions relabeled as one. Record reasons to act, choices and any downstream unrun steps.
+- PS5.b Verify persistent capability/equipment/reputation or other durable progression, one actionable next ambition, and exact current-schema identity, inventory, time, knowledge, task and commitment continuity across save, close and reopen. Include recoverable mistakes (wrong tool, closed service, failed action, interrupted work, insufficient funds, defeat where applicable).
+
+Exit: full scripted E3 fresh-profile circuit with no developer intervention, seeded items/known POIs, direct domain calls or storage writes; evidence shows meaningful consequences and follow-on ambition. Stop acceptance on P0/P1; select the smallest repair and retest the downstream path.
+
+### PS6 - Experience, balance and First Playable gate (0.2)
+
+Entry: PS5 E3 circuit and blocker ledger. Scope repair to observed player needs, not all historical feature debt.
+
+- PS6.a Evaluate observed action/time effort, repeated discovery, meaningful decisions, preparation/risk/reward, income/prices, tools, recovery and information clarity. Use initial bounded calibration only where evidence identifies a need; compare before/after and preserve deterministic/state ownership. Record P2/P3 dispositions.
+- PS6.b Fresh-browser regression, keyboard/narrow-screen checks, save/reopen and independent uncoached 60–120 minute study through ordinary UI (E4). Record active minutes, fictional days, choices, confusion, backtracks, losses, recovery, progress and motivation; early stop is valid evidence, not a pass. No developer hints or real passwords.
+- PS6.c Written acceptance review against all [0.1 -> 0.2 criteria](ROADMAP.md#first-playable-entryexit-contract-01---02); no unresolved P0/P1 affecting the candidate experience, E3 + E4, explicit owner acceptance and agreed next scope. Owner may reject or request repairs. Only an explicit approval authorizes version/phase promotion under the version protocol.
+
+Exit: accepted 0.2 First Playable. Human evidence and phase acceptance cannot be supplied by automated tests; stop and request the relevant review rather than start 0.3 independently.
+
+### PS7 - Representative regional slice and two paths (0.3, deferred)
+
+Entry: explicit 0.2 acceptance and separate owner selection. Confirm representative compact hub/wilderness/service circuit and goal. Reuse accepted content first.
+
+- PS7.a Select two meaningfully different viable approaches (for example preparation/trade/craft versus adventure/training), with different costs, risks, schedules and consequences. An alternate origin/route is subject to the roadmap, not a requirement to populate the entire world.
+- PS7.b Integrate only needed gaps in existing regional activities, services, commitments, recovery and optional social/companion choices. Preserve one persistent character; no new subsystem for its own sake.
+
+Exit: two genuinely viable ordinary paths demonstrated, meaningful decisions, resource consequences and continuity across fictional days; scope suitable for representative replay.
+
+### PS8 - Slice polish, replay and acceptance (0.3, deferred)
+
+Entry: PS7 two-path evidence, separately selected work.
+
+- PS8.a Refine information hierarchy, contextual narrative, feedback, map readability, accessibility, keyboard and responsive UI, pacing and recovery based on observed friction.
+- PS8.b Fresh ordinary regression and independent 2–4 hour study/replay with alternative paths, persistence and continued ambition. Record comparison, tradeoffs, unresolved scope and blocker dispositions.
+- PS8.c Written 0.3 evidence review and explicit owner decision. No promotion from test count; no automatic 0.4 expansion.
+
+Exit: [0.3 Representative Vertical Slice](ROADMAP.md#03--representative-vertical-slice) accepted; stop at the decision gate.
+
+### Evidence and scope control
+
+For every subunit retain: milestone/subunit; scope/ordinary player outcome; entry dependencies; exact inspected and evidence SHA; test/browser/human evidence and E-level; criterion PASS/FAIL/NOT RUN/BLOCKED; first reproducible blocker, severity, owner and smallest repair; decisions made, exclusions and next bounded action. Separate ordinary/assisted/nonblocking reports, exact current/past evidence and missing/unknown from failed. Follow AGENTS.md session and repository rules. Pending CI is not itself a blocker to unrelated authorized work; do not schedule monitoring. Keep dashboard status and active handoff synchronized. A bare continuation selects only the one named next bounded unit, not the entire pipeline. Do not fill every subsection merely to check a box: close it with evidence if already satisfied. New research/content requires a concrete player-facing dependency, a separately selected scope, or owner direction.
+
+### Parked work and re-entry conditions
+
+| Track | Retained state | Re-enter only when |
+| --- | --- | --- |
+| Geography / procedural settlements | G1–G6 bounded research complete; M1/T1 source review complete; next meaningful candidate manifest/consumer proof specified in sanity check | Owner selects geography separately or a specific gameplay blocker requires a narrow repair; no general generator prerequisite |
+| Physical settlement presentation and properties | 04a independent visual review, 04b commercial subset approval, 04c gates remain; B1/B2 actual attachments null, B3 outdoor exclusion | Separate approval and real dependency; never infer legal movement/ownership |
+| Knowledge/manufacturing expansion | E.6C existing five pilot units validated; broader memory/mastery, worker/industrial/facility/property systems retained | Needed to close a chosen playable loop or later selected |
+| World, ecology, economy, social and content breadth | Existing packs, original IDs, provenance, advanced combat/magic, Q2 and regional plans retained | Observed slice gap or later product phase, not numeric content targets |
+| Infrastructure, publication and recovery | Existing coordination, deployment, save compatibility, security and recovery gates | Explicit selection or relevant blocker; no unauthorized publication/recovery integration |
+
+Do not silently replace long-term intent. Keep completed research, native tests, negative controls, owner lightweight interiors/shared-streets and original-world policy. Optional generated starting worlds, population-driven settlement allocation, coastal and independent urban coverage remain longer-term. All legacy subsections below are retained evidence and options, not competing active queues.
+
+## Retained domain checkpoints and prior sequences
+
 ### Settlement morphology research and representative application (2026-12-31)
 
-G1-G6 COMPLETE at bounded research scope; M1/T1 source review complete, actual physical approaches remain missing. [Conditional generation guidance](SETTLEMENT_GENERATION_SYNTHESIS.md), [locality learning decision packet](LOCALITY_LEARNING_APPLICATION_REVIEW.md), [M1/T1 evidence](M1_T1_APPROACH_EVIDENCE_REVIEW.md). Owner requested a system-intent sanity check rather than the next sketch. [Sanity check and delivery recommendations](GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md) distinguishes long-term geography, existing locality gameplay and First Playable. Recommend pause speculative sketches and select the existing conclusive First Playable sequence: reconcile current ordinary journey coverage with roadmap capability list and identify the smallest missing continuous-circuit step. If owner instead selects geography, recommend one supported inland site-to-functional-settlement candidate manifest and consumer/validation proof, not another broad morphology comparison or named-locality metric sketch. These are proposed next selections, not automatic authorization; existing roadmap and gates unchanged. M1/T1 sketches retained as optional deferred controls, B1/B2 actual attachments null, B3 excluded. No canonical/runtime adoption or live tuning. Preserve earned familiarity, daily credit, X/Y separation, lightweight interiors, 04a/04b/04c and independent human acceptance. Coastal, continuous geometry, population/purpose-specific placement, economic output, ownership and legal urban circulation unresolved.
+G1-G6 COMPLETE at bounded research scope; M1/T1 source review complete, actual physical approaches remain missing. [Conditional generation guidance](SETTLEMENT_GENERATION_SYNTHESIS.md), [locality learning decision packet](LOCALITY_LEARNING_APPLICATION_REVIEW.md), [M1/T1 evidence](M1_T1_APPROACH_EVIDENCE_REVIEW.md). Owner requested a system-intent sanity check rather than the next sketch. [Sanity check and delivery recommendations](GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md) distinguishes long-term geography, existing locality gameplay and First Playable. Recommend pause speculative sketches and select the existing conclusive First Playable sequence: reconcile current ordinary journey coverage with roadmap capability list and identify the smallest missing continuous-circuit step. If owner instead selects geography, recommend one supported inland site-to-functional-settlement candidate manifest and consumer/validation proof, not another broad morphology comparison or named-locality metric sketch. The primary pipeline above now controls forward work; this historical recommendation is retained for rationale, not a competing next selection. Existing roadmap and gates unchanged. M1/T1 sketches retained as optional deferred controls, B1/B2 actual attachments null, B3 excluded. No canonical/runtime adoption or live tuning. Preserve earned familiarity, daily credit, X/Y separation, lightweight interiors, 04a/04b/04c and independent human acceptance. Coastal, continuous geometry, population/purpose-specific placement, economic output, ownership and legal urban circulation unresolved.
 
 ### Geographic checkpoint: V1c.2 validated; learning readiness next (2026-12-29)
 
@@ -148,9 +269,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: Geography | Geography.04a | complete-local
+Assignment: PlayableSlice | PS0 | complete-local
 
-See the 04a checkpoint above. Retain parallel crafting and First Playable work separately.
+Primary pipeline planning is complete; PS1.a is the single next bounded action on owner continuation. Follow the primary milestone dashboard above. Geography.04a is retained historical evidence, not the active assignment.
 
 ### Earlier manufacturing assignment
 
