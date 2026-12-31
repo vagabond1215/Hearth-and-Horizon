@@ -223,7 +223,7 @@ function renderHeader(model, uiState, session) {
                 <strong>${escapeHtml(model.header.placeName)}</strong>
                 ${model.header.region && model.header.region !== model.header.placeName ? `<span>${escapeHtml(model.header.region)}</span>` : ''}
             </button>
-            <button type="button" class="header-disclosure character-heading" data-intent="ui.character.open"><strong>${escapeHtml(model.character.name)} ▾</strong><small data-wallet-total="${escapeAttr(model.character.walletCoin ?? 0)}">◉ ${escapeHtml((model.character.walletCoin ?? 0).toLocaleString("en-US"))}</small></button>
+            <button type="button" class="header-disclosure character-heading" data-intent="ui.character.open"><strong>${escapeHtml(model.character.name)}</strong><small data-wallet-total="${escapeAttr(model.character.walletCoin ?? 0)}">◉ ${escapeHtml((model.character.walletCoin ?? 0).toLocaleString("en-US"))}</small></button>
             ${renderEnvironmentHud(model.header)}
             ${renderResourceHud(model.character, session?.settings?.resourceHud)}
         </header>
@@ -291,8 +291,6 @@ function renderSceneView(model, uiState = {}) {
     const mode = presentation.mode ?? 'settlement';
     const activity = mode === 'travel' || mode === 'activity';
     const calm = !activity && mode !== 'combat';
-    const guide = calm && uiState.journalGuideTips !== false && presentation.guide
-        ? `<details class="scene-guide"><summary>Guide tip</summary><p>${escapeHtml(presentation.guide)}</p></details>` : '';
     const venue = presentation.venue;
     const surroundings = `<p class="scene-description">${escapeHtml(scene.description)}</p>`;
     let focal = surroundings;
@@ -335,7 +333,6 @@ function renderSceneView(model, uiState = {}) {
     const navigation = calm ? `${field ? renderMovementPad(model.movement) : ''}${directory}${nearby}` : '';
     return `
         <section class="panel primary-view scene-view compact-view" aria-label="Area" data-scene-mode="${escapeAttr(mode)}">
-            <div class="scene-meta"><span>${escapeHtml(presentation.timeOfDay ?? '')} · ${escapeHtml(formatDanger(scene.dangerLevel))}</span>${guide}</div>
             ${map ? `<div class="scene-map-layout">${map}<div class="scene-controls">${actions}${navigation}</div></div>` : ''}
             <section class="current-situation" aria-label="Current Situation">
                 <h2>Current Situation</h2>
@@ -1147,7 +1144,7 @@ function renderModal(session, uiState, model) {
             <button type="button" class="primary-button" data-menu-action="confirmLogin">Login</button>
         `;
     } else if (modal === 'characterInfo' && model) {
-        body = `<h2 id="modal-title">Character details</h2>${renderCharacterStatus(model.character, {})}`;
+        body = renderCharacterStatus(model.character, {});
     } else if (modal === 'knownMap' && model) {
         body = `<h2 id="modal-title">Known area map</h2>${renderWorldView(model)}`;
     } else if (modal === 'accountInfo') {
@@ -1170,7 +1167,7 @@ function renderModal(session, uiState, model) {
 
     return `
         <div class="modal-backdrop ${uiState.screen === "game" && modal === "mainMenu" ? "system-drawer" : modal === "characterInfo" ? "character-drawer" : ""}" role="presentation">
-            <section class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <section class="modal-card panel" role="dialog" aria-modal="true" ${modal === "characterInfo" ? 'aria-label="Character details"' : 'aria-labelledby="modal-title"'}>
                 <button type="button" class="modal-close" aria-label="Close" data-intent="ui.modal.close">×</button>
                 ${body}
             </section>

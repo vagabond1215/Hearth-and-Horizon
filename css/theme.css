@@ -335,3 +335,11 @@ html[data-theme="light"] .scene-description {
 .game-header.unified-header::after { background: var(--panel); position: relative; z-index: 1; }
 @media (max-width: 760px) { .game-header.unified-header .resource-hud { width: 100%; } }
 .game-workspace .game-rail { background: var(--panel); border-top: 0; border-right: 1px solid var(--border); box-shadow: none; }
+
+/* Character disclosure emerges below the shared header, aligned to its name. */
+.modal-backdrop.character-drawer { display: block; padding: 0; background: transparent; }
+.character-drawer .modal-card { position: absolute; top: 4.55rem; left: calc(50% + .4rem); right: auto; width: min(16rem, calc(50vw - 1rem)); max-height: calc(100dvh - 5rem); padding: .5rem; border-top: 0; border-radius: 0 0 .45rem .45rem; animation: character-reveal .18s ease-out; }
+.character-drawer .modal-close { z-index: 1; }
+@keyframes character-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@media (max-width: 600px) { .character-drawer .modal-card { left: auto; right: .5rem; width: min(16rem, calc(100vw - 4rem)); } }
+@media (prefers-reduced-motion: reduce) { .character-drawer .modal-card { animation: none; } }
