@@ -164,6 +164,7 @@ function createMainMenuActions(session) {
     return [
         uiAction('settings', 'Settings', 'settings.open'),
         uiAction('characterSelect', 'Character Select', 'character.selection.open'),
+        uiAction('account', 'Account', 'ui.account.open'),
         uiAction('logout', 'Logout', 'account.logout'),
     ];
 }

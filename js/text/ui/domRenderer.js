@@ -229,10 +229,25 @@ function renderHeader(model, uiState, session) {
                 <span>${model.header.paused ? 'Paused' : `${escapeHtml(model.header.speedMultiplier)}×`}</span>
 
             </div>
-            ${session?.displayName ? `<button type="button" class="account-indicator" data-intent="ui.account.open" aria-label="Account: ${escapeAttr(session.displayName)}" title="Account information">${escapeHtml(session.displayName)}</button>` : ''}
+            ${renderEnvironmentHud(model.header)}
             ${renderResourceHud(model.character, session?.settings?.resourceHud)}
         </header>
     `;
+}
+
+function renderEnvironmentHud(header) {
+    const hour = (header.secondsOfDay ?? 0) / 3600;
+    const night = hour < 6 || hour >= 18;
+    const stage = hour < 5 ? 'Night' : hour < 7 ? 'Sunrise' : hour < 11 ? 'Morning' : hour < 13 ? 'Noon' : hour < 17 ? 'Afternoon' : hour < 19 ? 'Sunset' : 'Night';
+    const progress = night ? ((hour + 6) % 24) / 12 : (hour - 6) / 12;
+    const angle = Math.PI * Math.max(0, Math.min(1, progress));
+    const x = 18 - 13 * Math.cos(angle), y = 19 - 13 * Math.sin(angle);
+    const celestial = night ? '<path d="M1 -4a4.5 4.5 0 1 0 4 6A4 4 0 0 1 1 -4Z" fill="#b9c9ef"/>' : '<circle r="3.5" fill="#e9b653"/>';
+    return `<div class="environment-hud" aria-label="Environmental conditions">
+        <span class="environment-indicator" tabindex="0" title="${escapeAttr(stage)}" aria-label="${escapeAttr(stage)}"><svg viewBox="0 0 36 24" width="36" height="24" aria-hidden="true"><path d="M5 19a13 13 0 0 1 26 0M2 19h32" fill="none" stroke="currentColor" stroke-width="1" opacity=".65"/><g transform="translate(${x} ${y})">${celestial}</g></svg><span class="environment-tip">${escapeHtml(stage)}</span></span>
+        <span class="environment-indicator environment-unknown" tabindex="0" title="Weather unknown" aria-label="Weather unknown"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 17a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 1 9H6Z"/><path d="M11 10q2-2 3 0t-2 3M12 15v.5"/></svg><span class="environment-tip">Weather unknown</span></span>
+        <span class="environment-indicator environment-unknown" tabindex="0" title="Daily temperature unknown" aria-label="Daily temperature unknown"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M5 6v9a4 4 0 1 0 5 0V6a2.5 2.5 0 0 0-5 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15 8h5" stroke="#559ce8" stroke-width="3"/><path d="M20 8h5" stroke="#c8b06a" stroke-width="3"/><path d="M25 8h5" stroke="#d85d4b" stroke-width="3"/><text x="22" y="20" fill="currentColor" font-size="10" text-anchor="middle">?</text></svg><span class="environment-tip">Daily temperature unknown</span></span>
+    </div>`;
 }
 
 function renderResourceHud(character, mode = "hidden") {
@@ -1150,6 +1165,7 @@ function renderModal(session, uiState, model) {
     } else {
         body = `
             <h2 id="modal-title">Menu</h2>
+            ${session?.displayName ? `<p class="system-account-name">${escapeHtml(session.displayName)}</p>` : ''}
             <div class="modal-action-list">
                 ${uiState.screen === 'game' ? '<button type="button" data-command="save">Save</button>' : ''}
                 ${createMenuActionList(session, 'mainMenu').filter(action => action.id !== 'characterSelect' || uiState.screen === 'game').map(renderMenuAction).join('')}

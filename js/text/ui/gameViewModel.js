@@ -48,7 +48,7 @@ import { validateRangedLoadout } from '../systems/weaponCadenceEngine.js';
 import { getTimedTaskProgress, listTimedTasks } from '../systems/timedTaskEngine.js';
 import { createTransportServiceBoard } from '../systems/transportServiceBoardEngine.js';
 import { getBackstory } from '../data/characterCreationContent.js';
-import { describeWorldTime, ensureWorldTimeState } from '../systems/worldTimeEngine.js';
+import { describeWorldTime, ensureWorldTimeState, getWorldTimeParts } from '../systems/worldTimeEngine.js';
 import { createPhysicalMap } from './brasshavenPhysicalMap.js';
 import { createMinimapModel } from './minimapModel.js';
 import { createScenePresentation } from './scenePresentation.js';
@@ -100,6 +100,7 @@ export function createGameViewModel(state, uiState = {}) {
             region: place?.region ?? '',
             coordinate: coordinateLabel,
             worldTime: describeWorldTime(ensureWorldTimeState(state)),
+            secondsOfDay: getWorldTimeParts(state).secondsOfDay,
             paused: Boolean(state.simulation?.paused),
             speedMultiplier: state.simulation?.speedMultiplier ?? 1,
         }),

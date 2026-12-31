@@ -311,3 +311,13 @@ html[data-theme="light"] .scene-description {
 .unified-header .hud-meter { border: 0; box-shadow: none; background: rgba(128,140,150,.16); }
 .unified-header .hud-resource svg { flex-shrink: 0; stroke-linecap: round; stroke-linejoin: round; }
 @media(max-width:760px) { .game-header.unified-header { grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) 3rem; } .unified-header .time-status { display: none; } .unified-header .account-indicator { max-width: 2.8rem; } .unified-header .character-heading { padding-right: 2.8rem; } }
+
+/* Environmental HUD replaces the right-side account control. */
+.unified-header .environment-hud { position: absolute; right: .6rem; top: 0; height: 3rem; display: flex; align-items: center; gap: .65rem; background: transparent; }
+.unified-header .time-status { right: 9rem; top: .35rem; }
+.environment-indicator { position: relative; display: inline-flex; align-items: center; color: var(--text, #c5cdd5); cursor: help; }
+.environment-unknown { opacity: .72; }
+.environment-tip { display: none; position: absolute; top: 100%; right: 0; padding: .35rem .5rem; white-space: nowrap; background: var(--panel-raised, #252c33); border: 1px solid var(--border); color: var(--text, #c5cdd5); z-index: 50; font-size: .75rem; }
+.environment-indicator:hover .environment-tip, .environment-indicator:focus .environment-tip { display: block; }
+.system-account-name { margin: 0 0 .6rem; color: var(--muted, #aab6c2); overflow-wrap: anywhere; }
+@media(max-width:760px) { .unified-header .environment-hud { gap: .2rem; right: .2rem; } .environment-indicator svg { width: 19px; } .unified-header .character-heading { padding-right: 4rem; } }
