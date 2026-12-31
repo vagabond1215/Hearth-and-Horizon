@@ -17,9 +17,9 @@ Do not create scheduled tasks, automated monitoring, reminders or recurring GitH
 
 
 
-### Settlement morphology research sequence (2026-12-30)
+### Settlement morphology research sequence (2026-12-31)
 
-G1-G4 complete at bounded native-validated research scope (G4e exact Check 52903842394). Owner directs lightweight contextual interiors only; no exhaustive floor plans. G5 ACTIVE: G5a matched inland rural matrix and three-seed same-authored-settlement urban comparison implemented; final native CI outstanding. See [G5a evidence](GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md#g5a-matched-generation-matrix-and-coverage-audit-2026-12-30). G5b next: verify exact G5a Check; investigate the observed town frontage/field loss and unequal urban functional budgets with narrowly matched controls, preserve negative cases and unmodeled coverage; no forced fill, composite ranking or automatic policy adoption. Broader G5 synthesis and G6 candidate application/learning calibration deferred. Coastal network, continuous geometry, population mapping, economic output, ownership and legal urban circulation unresolved. Research sequence does not replace historical geography packets or maturity gates; no canonical/runtime integration or external dependency authorization.
+G1-G4 complete at bounded native-validated research scope. Owner directs lightweight contextual interiors only; no exhaustive floor plans. G5 ACTIVE: G5a matched matrix native validated (Check 52906582420); G5b optional field-reservation/gate-order mitigation and matched urban budgets implemented, final native CI outstanding. See [G5b evidence](GEOGRAPHIC_SYSTEMS_ARCHITECTURE.md#g5b-negative-case-mitigation-and-matched-urban-budgets-2026-12-31). G5c next: verify exact G5b Check and synthesize bounded G1-G5 evidence into conditional candidate selection guidance and explicit coverage gaps, retain negative cases and no universal composite ranking or automatic policy adoption. G6 candidate application/learning calibration deferred. Coastal network, continuous geometry, population mapping, economic output, ownership and legal urban circulation unresolved. Research sequence does not replace historical geography packets or maturity gates; no canonical/runtime integration or external dependency authorization.
 
 ### Geographic checkpoint: V1c.2 validated; learning readiness next (2026-12-29)
 
