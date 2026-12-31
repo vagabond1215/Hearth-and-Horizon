@@ -7,9 +7,10 @@ import {measureSettlementStreets,measureStreetApproach} from './settlementStreet
 const sourceRevision='40827f10bf71b5cad32773f2357dd3dd46188468';
 const evidenceRef='docs/PLAYER_INFORMATION_AND_LOCALITY_DISCOVERY.md#brasshaven-b1b2-scoped-candidate-graph-review-2026-12-29';
 const market='brasshaven-market-ring';
+// Pin the reviewed polylines, so a stale sourceCommit label cannot authorize changed geometry.
 const reviewed=[
- {id:market+'->brasshaven-delvers-ward',to:'brasshaven-delvers-ward',end:[28,18]},
- {id:market+'->brasshaven-iron-quay',to:'brasshaven-iron-quay',end:[65,35]}
+ {id:market+'->brasshaven-delvers-ward',to:'brasshaven-delvers-ward',points:[[45,31],[37,24],[40,19],[28,18]]},
+ {id:market+'->brasshaven-iron-quay',to:'brasshaven-iron-quay',points:[[45,31],[56.716718,31],[56.809356,31.003581],[56.90144,31.014303],[56.992422,31.032101],[57.081758,31.05687],[57.168916,31.088462],[57.253375,31.126687],[65,35]]}
 ];
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export function deriveBrasshavenRoadMetrics(consolidated){
@@ -18,7 +19,7 @@ export function deriveBrasshavenRoadMetrics(consolidated){
  const frame={width:f.width,height:f.height,cellMeters:f.cellMeters,originMeters:[0,0],convention:'center'};
  const routes=reviewed.map(v=>{
   const found=consolidated.primaryRoads.filter(p=>p.id===v.id),p=found[0];
-  if(found.length!==1||p.from!==market||p.to!==v.to||p.status!=='development-candidate'||p.legalEdge!==false||p.roadClass!=='freight'||!Array.isArray(p.points)||p.points.length<2||!p.points.every(q=>Array.isArray(q)&&q.length===2&&q.every((n,i)=>Number.isFinite(n)&&n>=0&&n<(i===0?f.width:f.height)))||!equal(p.points[0],[45,31])||!equal(p.points.at(-1),v.end))throw Error('Unreviewed district corridor');
+  if(found.length!==1||p.from!==market||p.to!==v.to||p.status!=='development-candidate'||p.legalEdge!==false||p.roadClass!=='freight'||!Array.isArray(p.points)||p.points.length<2||!p.points.every(q=>Array.isArray(q)&&q.length===2&&q.every((n,i)=>Number.isFinite(n)&&n>=0&&n<(i===0?f.width:f.height)))||!equal(p.points,v.points))throw Error('Unreviewed district corridor');
   return {id:p.id,roadClass:p.roadClass,level:'candidate-ground',points:p.points.map(q=>metricPoint(frame,q))};
  });
  const network=buildRoadNetwork(routes);
