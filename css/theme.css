@@ -343,3 +343,8 @@ html[data-theme="light"] .scene-description {
 @keyframes character-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @media (max-width: 600px) { .character-drawer .modal-card { left: auto; right: .5rem; width: min(16rem, calc(100vw - 4rem)); } }
 @media (prefers-reduced-motion: reduce) { .character-drawer .modal-card { animation: none; } }
+
+/* Compact current-only resource readouts. */
+.unified-header .hud-current { font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; font-size: .7rem; line-height: 1; color: var(--text); }
+.unified-header .hud-inside .hud-meter { height: 7px; }
+@media (max-width: 760px) { .unified-header .hud-current { font-size: .6rem; min-width: 3ch; } }

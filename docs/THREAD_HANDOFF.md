@@ -799,3 +799,5 @@ Toolbar surface polish: unified theme panel background across header and rail, r
 Toolbar junction follow-up: resource strip centered at 75% available width on desktop (full width on narrow screens), continuous panel background, no internal borders; outer gameplay seam only.
 
 Character drawer anchored below resource strip at character heading, removed visible redundant title and heading chevron; retained accessible dialog name. Removed scene metadata/guide row from active Area view.
+
+Resource HUD now displays current-only numerical values between icon and meter in all legacy display modes; maximum values remain in tooltips. Unavailable stamina shows a dash. Legacy preference retained for compatibility pending settings cleanup.
