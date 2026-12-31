@@ -28,8 +28,8 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | Milestone | Product gate | Status | Exit outcome |
 | --- | --- | --- | --- |
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
-| PS1 Evidence and circuit selection | 0.1 -> 0.2 | PS1.a COMPLETE; NEXT: PS1.b | Exact evidence matrix, minimal circuit and prioritized missing links |
-| PS2 Opening, locality and commitments | 0.1 -> 0.2 | QUEUED | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+| PS1 Evidence and circuit selection | 0.1 -> 0.2 | COMPLETE (selection/evidence) | Exact evidence matrix, minimal circuit and prioritized missing links |
+| PS2 Opening, locality and commitments | 0.1 -> 0.2 | NEXT: PS2.a | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
 | PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |
@@ -43,12 +43,12 @@ Status is not a percentage or a claim that every queued subsystem lacks implemen
 
 Deliverable: this sequence, synchronized profile/assignment and handoff, evidence rules and parked work. No executable or product phase change. Baseline main 0348c6ab659bbd8254a6285d9e962f4172489061: Check 52922292302/job 163845140466 native Node 24 1413/1413 passed; R1 52922292563, Spatial 52922292348 and Mistmere fishing 52922292345 passed; R2 52922292425 in progress at inspection. No open PRs. [Sanity check](GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md) supplies scope rationale.
 
-### PS1 - Evidence and circuit selection (PS1.a COMPLETE; PS1.b NEXT)
+### PS1 - Evidence and circuit selection (COMPLETE)
 
 Entry: refresh exact main, hosted reports and prior retained journey evidence. Do not mistake the overall R2 workflow success for one complete continuous journey: assisted steps and nonblocking advanced diagnostics have different dispositions.
 
 - PS1.a **COMPLETE (evidence only):** [Exact capability and evidence audit](PS1_A_CAPABILITY_EVIDENCE_AUDIT.md) reconciles ordinary/assisted/diagnostic lanes, crafting access, missing continuity and prioritized completion queue. Main 3af82b8d, all six hosted workflows passed; Check 1413/1413. No confirmed minimum crafting blocker; no unified E3 journey or E4.
-- PS1.b **Next bounded action:** Select the provisional one-character circuit, existing commitments and viable resource/work/trade links; identify optional branches and one follow-on goal. Reuse the existing harness where sufficient. Produce a bounded ordered repair/verification queue, not a new content quota. No mandatory new gameplay if PS1.a evidence closes the question.
+- PS1.b **COMPLETE (source selection):** [Selected Brasshaven circuit and ordered queue](PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Five natural ore can provisionally fund the Field Knife through one commission, two wire sales and one raw sale; deliberate Redstone Burrower hunt/extraction and unified continuity NOT RUN. No new runtime content required by source review.
 
 Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0–P3), selected next repair or validation. Sources: [R2 journey ledger](R2_FRESH_CHARACTER_JOURNEY.md), [system inventory](SYSTEM_CATALOG.md), E.6C and existing hosted reports. Do not perform PS2–PS8 automatically.
 
@@ -56,7 +56,7 @@ Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0
 
 Entry: PS1 circuit and gaps established. Only repair observed missing or confusing links.
 
-- PS2.a Fresh local profile/character creation, opening context, controls, first goal and feedback. Use throwaway credentials; preserve real saves and note prototype account limitations.
+- PS2.a **Next bounded action:** Fresh local profile/character creation, opening context, controls, first goal and feedback. Use throwaway credentials; preserve real saves and note prototype account limitations.
 - PS2.b Observation/exploration, leads, NPC introduction, meaningful context, merchant/service access, quest offer and Journal requirements. Closed services and unknown routes must give actionable explanations.
 - PS2.c Learned locality navigation, guidance, direct familiar approach, map knowledge, lawful district transitions and route discovery; preserve independent X mastery/Y search, distinct-day credit and already learned familiarity. Use existing abstract navigation. No full physical map, geometry-driven probability or speculative M1/T1 sketch unless a concrete observed blocker requires a separately scoped remedy.
 
@@ -269,9 +269,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS1.a | complete-local
+Assignment: PlayableSlice | PS1.b | complete-local
 
-PS1.a evidence audit is complete; PS1.b is the single next bounded action on owner continuation. Use the [audit queue](PS1_A_CAPABILITY_EVIDENCE_AUDIT.md#prioritized-completion-queue-audit-recommendations-ps1b-owns-selection); confirm actual hunt/tool/supply links and choose one circuit before runtime repairs. Follow the primary milestone dashboard above. Geography.04a is retained historical evidence, not the active assignment.
+PS1 complete (evidence/selection only); PS2.a is the single next bounded action on owner continuation. Use [selected circuit](PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Reuse existing E3 scope and diagnose only actual opening blockers. Geography.04a is retained historical evidence, not active assignment.
 
 ### Earlier manufacturing assignment
 

@@ -4,7 +4,7 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-31)
 
-PS1.a evidence audit complete. Follow [current handoff](../THREAD_HANDOFF.md) and [primary execution pipeline](../EXECUTION_PIPELINE.md), not the older geographic checkpoints below. Next PS1.b only: select the minimal existing one-character circuit and trace hunt/tool/supply/material/commitment links using [audit](../PS1_A_CAPABILITY_EVIDENCE_AUDIT.md). Use connected GitHub only in this thread; do not automatically switch to Codex, Work or increased allowance/effort. If native execution is needed, update handoff with precise task and validation and return a Codex prompt for owner selection. G1–G6 parked; no new geography without concrete dependency; no phase promotion.
+PS1 complete: [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Follow [current handoff](../THREAD_HANDOFF.md) and [primary pipeline](../EXECUTION_PIPELINE.md), not retained geography. Next PS2.a only: fresh profile/character opening, context, first goal, controls and feedback; reuse current E3 and record human evidence outstanding. Connector only; no automatic Codex/Work/allowance escalation. If native execution necessary, update handoff and return bounded Codex prompt. G1–G6 parked; no new geography without concrete dependency; no phase promotion.
 
 ## Retained restart context (2026-12-29)
 
