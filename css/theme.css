@@ -321,3 +321,7 @@ html[data-theme="light"] .scene-description {
 .environment-indicator:hover .environment-tip, .environment-indicator:focus .environment-tip { display: block; }
 .system-account-name { margin: 0 0 .6rem; color: var(--muted, #aab6c2); overflow-wrap: anywhere; }
 @media(max-width:760px) { .unified-header .environment-hud { gap: .2rem; right: .2rem; } .environment-indicator svg { width: 19px; } .unified-header .character-heading { padding-right: 4rem; } }
+
+/* Compact environmental indicators, without numerical clock chrome. */
+.unified-header .environment-hud { gap: .65rem; }
+.unified-header .environment-indicator:last-child svg { width: 16px; height: 30px; }

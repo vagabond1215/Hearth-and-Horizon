@@ -224,11 +224,6 @@ function renderHeader(model, uiState, session) {
                 ${model.header.region && model.header.region !== model.header.placeName ? `<span>${escapeHtml(model.header.region)}</span>` : ''}
             </button>
             <button type="button" class="header-disclosure character-heading" data-intent="ui.character.open"><strong>${escapeHtml(model.character.name)} ▾</strong><small data-wallet-total="${escapeAttr(model.character.walletCoin ?? 0)}">◉ ${escapeHtml((model.character.walletCoin ?? 0).toLocaleString("en-US"))}</small></button>
-            <div class="time-status">
-                <strong>${escapeHtml(model.header.worldTime)}</strong>
-                <span>${model.header.paused ? 'Paused' : `${escapeHtml(model.header.speedMultiplier)}×`}</span>
-
-            </div>
             ${renderEnvironmentHud(model.header)}
             ${renderResourceHud(model.character, session?.settings?.resourceHud)}
         </header>
@@ -246,7 +241,7 @@ function renderEnvironmentHud(header) {
     return `<div class="environment-hud" aria-label="Environmental conditions">
         <span class="environment-indicator" tabindex="0" title="${escapeAttr(stage)}" aria-label="${escapeAttr(stage)}"><svg viewBox="0 0 36 24" width="36" height="24" aria-hidden="true"><path d="M5 19a13 13 0 0 1 26 0M2 19h32" fill="none" stroke="currentColor" stroke-width="1" opacity=".65"/><g transform="translate(${x} ${y})">${celestial}</g></svg><span class="environment-tip">${escapeHtml(stage)}</span></span>
         <span class="environment-indicator environment-unknown" tabindex="0" title="Weather unknown" aria-label="Weather unknown"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 17a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 0 1 1 9H6Z"/><path d="M11 10q2-2 3 0t-2 3M12 15v.5"/></svg><span class="environment-tip">Weather unknown</span></span>
-        <span class="environment-indicator environment-unknown" tabindex="0" title="Daily temperature unknown" aria-label="Daily temperature unknown"><svg viewBox="0 0 34 24" width="34" height="24" aria-hidden="true"><path d="M5 6v9a4 4 0 1 0 5 0V6a2.5 2.5 0 0 0-5 0Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15 8h5" stroke="#559ce8" stroke-width="3"/><path d="M20 8h5" stroke="#c8b06a" stroke-width="3"/><path d="M25 8h5" stroke="#d85d4b" stroke-width="3"/><text x="22" y="20" fill="currentColor" font-size="10" text-anchor="middle">?</text></svg><span class="environment-tip">Daily temperature unknown</span></span>
+        <span class="environment-indicator environment-unknown" tabindex="0" title="Daily temperature unknown" aria-label="Daily temperature unknown"><svg viewBox="0 0 16 30" width="16" height="30" aria-hidden="true"><defs><linearGradient id="daily-thermal-scale" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#416cce"/><stop offset="25%" stop-color="#67b9dc"/><stop offset="50%" stop-color="#8ca878"/><stop offset="75%" stop-color="#e5ad4c"/><stop offset="100%" stop-color="#c94437"/></linearGradient></defs><rect x="2" y="2" width="6" height="26" rx="3" fill="url(#daily-thermal-scale)"/><text x="12" y="18" fill="currentColor" font-size="9" text-anchor="middle">?</text></svg><span class="environment-tip">Daily temperature unknown</span></span>
     </div>`;
 }
 

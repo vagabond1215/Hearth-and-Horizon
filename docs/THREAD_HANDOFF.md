@@ -789,3 +789,5 @@ Toolbar geometry follow-up: square 3rem corner, distinct resource strip, stamina
 Header polish: flat center-aligned location/character pair, single HUD separator and running figure stamina icon. Stamina remains unavailable pending runtime authority.
 
 Environmental HUD follow-up: account identity and Account action in system menu; live solar/lunar arc from world time; unknown weather and temperature slots pending authoritative simulation. Fixed 06:00/18:00 day/night boundaries are provisional display conventions.
+
+Environmental HUD polish: removed numerical clock and speed from header only; replaced thermometer outline with vertical cold-to-hot scale, unknown marker retained pending temperature authority.
