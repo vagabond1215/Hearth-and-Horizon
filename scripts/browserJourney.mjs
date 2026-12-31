@@ -114,7 +114,18 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     const byCategory = category => cards().filter({ has: page.locator('small').filter({ hasText: new RegExp('^' + category + ' ·', 'i') }) });
     const contract = () => cards().filter({ hasText: contractName });
     const place = () => page.locator('.place-heading strong').innerText();
-    const activity = () => page.locator('.activity-panel').innerText();
+    const activity = async () => {
+        const panel = page.locator('.activity-panel');
+        const count = await panel.count();
+        if (count > 1) throw new Error('Multiple activity panels in the current view');
+        if (count === 1) return panel.innerText();
+        // The unified shell omits the idle panel. A visible travel scene must
+        // still expose active activity, rather than being treated as idle.
+        if (await page.locator('[data-scene-mode="travel"]').count()) {
+            throw new Error('Travel scene has no activity panel');
+        }
+        return '';
+    };
     async function observe(note) {
         const data = await page.evaluate(() => ({
             location: document.querySelector('.place-heading')?.innerText || '',
