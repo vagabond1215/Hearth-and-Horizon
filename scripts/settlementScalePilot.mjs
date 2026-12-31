@@ -84,6 +84,8 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
     const placement=siteContext===null?null:sitePlacement(terrain,siteContext);
     if(siteContext?.ruralPolicy!==undefined&&siteContext.ruralPolicy!=='frontage-first')throw Error('Unknown rural placement policy');
     const frontageFirst=siteContext?.ruralPolicy==='frontage-first';
+    const earlyFields=siteContext?.fieldReservation==='before-outer';
+    if(siteContext?.fieldReservation!==undefined&&(!earlyFields||!frontageFirst))throw Error('Invalid field reservation policy');
     const eligible=i=>!placement||placement.allowed.has(i);
     const excluded=placement?terrain.cells.flatMap((c,i)=>eligible(i)?[]:[i]):[];
     const road=roads(terrain),bridge=new Set(terrain.network.bridge.cells),goals=new Set([...road].filter(i=>!bridge.has(i)&&dry(terrain.cells[i])&&eligible(i)));
@@ -103,9 +105,9 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
         }
     }
     const byFrontage=(a,b)=>frontageFirst?(frontage.get(a)??N*N)-(frontage.get(b)??N*N):0;
-    const occupied=new Set(),access=new Set(),lots=[],fields=[];
+    const occupied=new Set(),access=new Set(),lots=[],fields=[],fieldUsed=new Set();
     const candidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&dry(terrain.cells[i])&&!road.has(i)&&!reserves.has(i)&&Math.min(distance(i,market),distance(i,residential))<=config.radius);
-    function place(i,kind,phase){if(occupied.has(i)||access.has(i))return false;const path=approach(terrain,i,goals,new Set([...occupied,...reserves,...excluded]),config.access);if(!path||path.length<2)return false;lots.push({id:'lot-'+i,cell:i,kind,phase,access:path,polygon:shape(seed,i,kind)});occupied.add(i);for(const j of path.slice(1,-1))access.add(j);return true}
+    function place(i,kind,phase){if(occupied.has(i)||access.has(i)||fieldUsed.has(i))return false;const path=approach(terrain,i,goals,new Set([...occupied,...reserves,...excluded,...fieldUsed]),config.access);if(!path||path.length<2)return false;lots.push({id:'lot-'+i,cell:i,kind,phase,access:path,polygon:shape(seed,i,kind)});occupied.add(i);for(const j of path.slice(1,-1))access.add(j);return true}
     const coreRadius=Math.max(3,Math.sqrt(config.core)*1.6);
     const core=candidates.filter(i=>distance(i,market)<=coreRadius).sort((a,b)=>byFrontage(a,b)||distance(a,market)-distance(b,market)||random(seed,a,1)-random(seed,b,1)||a-b);
     for(const i of core){if(lots.length>=(placement?.hybrid?Math.min(config.core,config.shops+config.workshops):config.core))break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,lots.length<config.shops?'shop':lots.length<config.shops+config.workshops?'workshop':'house','core')}
@@ -113,11 +115,8 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
       const homes=candidates.filter(i=>distance(i,residential)<=coreRadius).sort((a,b)=>byFrontage(a,b)||distance(a,residential)-distance(b,residential)||random(seed,a,1)-random(seed,b,1)||a-b);
       for(const i of homes){if(lots.length>=config.core)break;if(scale==='homestead'||random(seed,i,2)>.1)place(i,'house','core')}
     }
-    const coreCount=lots.length;
-    const outer=candidates.filter(i=>distance(i,residential)>coreRadius&&(!placement?.hybrid||distance(i,residential)<=config.radius)&&distance(i,farm)>2).sort((a,b)=>byFrontage(a,b)||random(seed,a,3)-random(seed,b,3)||a-b);
-    for(const i of outer){if(lots.length-coreCount>=config.outer)break;if(lots.some(l=>distance(l.cell,i)<config.spacing))continue;if(random(seed,i,4)<.12)continue;place(i,'house','outer')}
-    if(!lots.length)throw Error('No viable settlement');
-    const fieldUsed=new Set(),fieldCandidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&arable(terrain.cells[i])&&distance(i,farm)<20).sort((a,b)=>byFrontage(a,b)||distance(a,farm)-distance(b,farm)||random(seed,a,5)-random(seed,b,5)||a-b);
+    function placeFields(){
+    const fieldCandidates=terrain.cells.map((c,i)=>i).filter(i=>eligible(i)&&arable(terrain.cells[i])&&distance(i,farm)<20).sort((a,b)=>byFrontage(a,b)||distance(a,farm)-distance(b,farm)||random(seed,a,5)-random(seed,b,5)||a-b);
     for(const gate of fieldCandidates){
         if(fields.length>=config.fields)break;
         const blocked=new Set([...occupied,...reserves,...fieldUsed,...excluded]);
@@ -127,9 +126,17 @@ export function generateSettlementScalePilot(seed=5905836,scale='village',siteTe
         while(cells.length<target){const fringe=[...new Set(cells.flatMap(near))].filter(i=>!own.has(i)&&!blocked.has(i)&&!access.has(i)&&!pathSet.has(i)&&!road.has(i)&&arable(terrain.cells[i])&&distance(i,gate)<=4);if(!fringe.length)break;fringe.sort((a,b)=>distance(a,gate)*.5+random(seed,a,gate)-distance(b,gate)*.5-random(seed,b,gate)||a-b);own.add(fringe[0]);cells.push(fringe[0])}
         if(cells.length<6)continue;fields.push({id:'field-'+gate,gate,cells,access:path,boundary:boundary(cells)});for(const i of cells)fieldUsed.add(i);for(const i of path.slice(1,-1))access.add(i);
     }
+    }
+    if(earlyFields)placeFields();
+    const coreCount=lots.length;
+    const outer=candidates.filter(i=>distance(i,residential)>coreRadius&&(!placement?.hybrid||distance(i,residential)<=config.radius)&&distance(i,farm)>2).sort((a,b)=>byFrontage(a,b)||random(seed,a,3)-random(seed,b,3)||a-b);
+    for(const i of outer){if(lots.length-coreCount>=config.outer)break;if(lots.some(l=>distance(l.cell,i)<config.spacing))continue;if(random(seed,i,4)<.12)continue;place(i,'house','outer')}
+    if(!lots.length)throw Error('No viable settlement');
+    if(!earlyFields)placeFields();
     const m={version:1,kind:'development-scale-fixture',seed,scale,terrain,lots,fields,reserves:[...reserves].sort((a,b)=>a-b),civic,accessCells:[...access].sort((a,b)=>a-b)};if(placement){m.siteContext=JSON.parse(JSON.stringify(siteContext));m.sitePlacement=placement.summary;m.siteDiagnostics=placementDiagnostics(m,placement);}validateSettlementScalePilot(m);return m;
 }
 export function validateSettlementScalePilot(m){
+    if(m.siteContext?.fieldReservation!==undefined&&(m.siteContext.fieldReservation!=='before-outer'||m.siteContext.ruralPolicy!=='frontage-first'))throw Error('Invalid field reservation policy');
     validateProfilePilot(m.terrain);const cfg=settlementProfiles[m.scale],t=m.terrain,road=roads(t),bridge=new Set(t.network.bridge.cells),reserves=new Set(m.reserves),used=new Set(),ids=new Set(),access=new Set();
     if(m.siteContext!==undefined){
         const p=sitePlacement(t,m.siteContext);
