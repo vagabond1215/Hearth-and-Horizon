@@ -1,5 +1,9 @@
 # Development Direction
 
+## Owner-directed lightweight functional interiors (2026-12-30)
+
+For the text-first game, interior detail exists to support contextual actions, NPC/service contacts, and meaningful location choices, not exhaustive floor plans. Use a single functional space where sufficient; represent additional rooms, upper floors, basements, stairs and passages only when they serve gameplay or explicit authored relationships (for example, an inn's common room and rentable guest rooms). A scenic building need not have a simulated interior. Do not automatically generate every room, furniture layout, wall or detailed walking path. Exterior footprints and screened approaches are distinct from interior semantic topology; a logical address or exterior threshold does not prove a physical attachment. Preserve unknown versus explicitly absent floors/rooms. Resolve available actions, NPC presence, discovery, service and travel authority through their existing runtime owners, not geometry or candidate topology. Explicit new spaces and links are development candidates until reviewed/adopted; do not infer NPCs, services, access rights or construction. This supersedes the detailed floor-plan emphasis in earlier G4 research descriptions.
+
 ## Owner-approved fantasy-first transportation policy (2026-12-29)
 
 Shared streets are the default: pedestrians, horses, pack animals and occasional wagons share dirt, gravel, cobbled or paved routes. Sidewalks are not a standard generated layer or a required property-access feature. Raised walks, arcades, steps and dedicated footpaths are optional local architectural or functional features. Use inns, shops, yards, stables, markets and organic settlement growth as the design context, not modern motor traffic or zoning standards.
