@@ -2,7 +2,11 @@
 
 Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGENTS.md, docs/THREAD_HANDOFF.md, docs/EXECUTION_PIPELINE.md, docs/DEVELOPMENT_DIRECTION.md, docs/WORLD_IDENTITY_AND_CONTENT_POLICY.md, docs/ROADMAP.md and docs/VERSIONING_AND_RELEASE_ROADMAP.md in that order. Refresh actual head, recent changes, open PRs and exact hosted checks; the rolling handoff supersedes this prompt. Execute only the immediate authorized bounded unit, coordinate parallel edits, prefer native Codex for substantial runtime work. Ask only for necessary owner decisions or authorization.
 
-## Current restart context (2026-12-29)
+## Current restart context (2026-12-31)
+
+PS1.a evidence audit complete. Follow [current handoff](../THREAD_HANDOFF.md) and [primary execution pipeline](../EXECUTION_PIPELINE.md), not the older geographic checkpoints below. Next PS1.b only: select the minimal existing one-character circuit and trace hunt/tool/supply/material/commitment links using [audit](../PS1_A_CAPABILITY_EVIDENCE_AUDIT.md). Use connected GitHub only in this thread; do not automatically switch to Codex, Work or increased allowance/effort. If native execution is needed, update handoff with precise task and validation and return a Codex prompt for owner selection. G1–G6 parked; no new geography without concrete dependency; no phase promotion.
+
+## Retained restart context (2026-12-29)
 
 ### Geographic checkpoint: V1c.2 validated; learning readiness next (2026-12-29)
 

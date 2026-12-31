@@ -28,7 +28,7 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | Milestone | Product gate | Status | Exit outcome |
 | --- | --- | --- | --- |
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
-| PS1 Evidence and circuit selection | 0.1 -> 0.2 | NEXT: PS1.a | Exact evidence matrix, minimal circuit and prioritized missing links |
+| PS1 Evidence and circuit selection | 0.1 -> 0.2 | PS1.a COMPLETE; NEXT: PS1.b | Exact evidence matrix, minimal circuit and prioritized missing links |
 | PS2 Opening, locality and commitments | 0.1 -> 0.2 | QUEUED | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
@@ -43,12 +43,12 @@ Status is not a percentage or a claim that every queued subsystem lacks implemen
 
 Deliverable: this sequence, synchronized profile/assignment and handoff, evidence rules and parked work. No executable or product phase change. Baseline main 0348c6ab659bbd8254a6285d9e962f4172489061: Check 52922292302/job 163845140466 native Node 24 1413/1413 passed; R1 52922292563, Spatial 52922292348 and Mistmere fishing 52922292345 passed; R2 52922292425 in progress at inspection. No open PRs. [Sanity check](GEOGRAPHY_LOCALITY_DELIVERY_SANITY_CHECK.md) supplies scope rationale.
 
-### PS1 - Evidence and circuit selection (NEXT)
+### PS1 - Evidence and circuit selection (PS1.a COMPLETE; PS1.b NEXT)
 
 Entry: refresh exact main, hosted reports and prior retained journey evidence. Do not mistake the overall R2 workflow success for one complete continuous journey: assisted steps and nonblocking advanced diagnostics have different dispositions.
 
-- PS1.a **Next bounded action:** reconcile existing R2 ordinary, assisted, nonblocking and separate natural trade/hunt/fishing/manufacturing reports against every capability in the owner-selected [First Playable contract](ROADMAP.md#owner-selected-conclusive-first-playable-goal-2026-12-27). Inspect minimum crafting access/feedback and existing recipe/facility/source relationships. Produce a capability matrix with exact SHA/run, origin, ordinary-vs-assisted, single-character continuity, PASS/FAIL/NOT RUN/BLOCKED and evidence level. Identify the smallest missing ordinary link, or confirm full scripted coverage. If hosted report unavailable, record missing evidence and use retained reports; do not invent a pass.
-- PS1.b Select the provisional one-character circuit, existing commitments and viable resource/work/trade links; identify optional branches and one follow-on goal. Reuse the existing harness where sufficient. Produce a bounded ordered repair/verification queue, not a new content quota. No mandatory new gameplay if PS1.a evidence closes the question.
+- PS1.a **COMPLETE (evidence only):** [Exact capability and evidence audit](PS1_A_CAPABILITY_EVIDENCE_AUDIT.md) reconciles ordinary/assisted/diagnostic lanes, crafting access, missing continuity and prioritized completion queue. Main 3af82b8d, all six hosted workflows passed; Check 1413/1413. No confirmed minimum crafting blocker; no unified E3 journey or E4.
+- PS1.b **Next bounded action:** Select the provisional one-character circuit, existing commitments and viable resource/work/trade links; identify optional branches and one follow-on goal. Reuse the existing harness where sufficient. Produce a bounded ordered repair/verification queue, not a new content quota. No mandatory new gameplay if PS1.a evidence closes the question.
 
 Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0–P3), selected next repair or validation. Sources: [R2 journey ledger](R2_FRESH_CHARACTER_JOURNEY.md), [system inventory](SYSTEM_CATALOG.md), E.6C and existing hosted reports. Do not perform PS2–PS8 automatically.
 
@@ -269,9 +269,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS0 | complete-local
+Assignment: PlayableSlice | PS1.a | complete-local
 
-Primary pipeline planning is complete; PS1.a is the single next bounded action on owner continuation. Follow the primary milestone dashboard above. Geography.04a is retained historical evidence, not the active assignment.
+PS1.a evidence audit is complete; PS1.b is the single next bounded action on owner continuation. Use the [audit queue](PS1_A_CAPABILITY_EVIDENCE_AUDIT.md#prioritized-completion-queue-audit-recommendations-ps1b-owns-selection); confirm actual hunt/tool/supply links and choose one circuit before runtime repairs. Follow the primary milestone dashboard above. Geography.04a is retained historical evidence, not the active assignment.
 
 ### Earlier manufacturing assignment
 
