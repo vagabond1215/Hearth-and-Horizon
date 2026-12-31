@@ -1538,3 +1538,12 @@ p {
 .character-drawer { justify-content: flex-end; padding-right: 1rem; } .character-drawer .modal-card { animation: dropdown-in .16s ease-out; }
 @keyframes drawer-in { from { transform: translateX(-1rem); opacity: 0; } } @keyframes dropdown-in { from { transform: translateY(-.5rem); opacity: 0; } }
 @media(max-width:760px) { .unified-header { gap: 0 .2rem; grid-template-columns: 3rem minmax(0,1fr) minmax(0,1fr) auto auto; } .resource-hud { gap: .25rem; } .hud-resource svg { width: 14px; } .hud-resource small { font-size: 9px; } }
+
+/* Square toolbar intersection; independent resource strip. */
+.unified-header { --rail-width: 3rem; height: 4.55rem; grid-template-rows: 3rem 1.55rem; background: transparent; padding-right: 0; column-gap: 0; }
+.unified-header > :not(.resource-hud) { background-color: var(--panel); align-self: stretch; }
+.unified-header .corner-menu { grid-row: 1; grid-column: 1; width: 3rem; height: 3rem; background: var(--panel); }
+.unified-header::after { content: ''; grid-column: 1; grid-row: 2; background: var(--panel); align-self: stretch; }
+.unified-header .resource-hud { grid-row: 2; padding: 0 .55rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: var(--panel-raised, #20262d); }
+.game-workspace { min-height: calc(100dvh - 4.55rem); } .game-rail { top: 4.55rem; height: calc(100dvh - 4.55rem); }
+.system-drawer, .character-drawer { padding-top: 3rem; } .hud-unavailable .hud-meter { opacity: .5; } .hud-unavailable .hud-meter > span { width: 0; } 

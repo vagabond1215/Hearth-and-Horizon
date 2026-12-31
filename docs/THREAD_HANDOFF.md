@@ -783,3 +783,5 @@ See docs/map-pilots/BRASSHAVEN_ACCESS_PUBLIC_SPACE.md. Source 146a81e all five h
 
 ### UI toolbar follow-up
 Unified header/rail, resource HUD account preference, character details drawer and known-area map entry implemented via connector. Geographic level navigation and stamina authority remain pending; no simulation changes. Hosted validation pending; pre-existing settlement economy and copper wire failures remain outside this UI scope.
+
+Toolbar geometry follow-up: square 3rem corner, distinct resource strip, stamina placeholder explicitly unavailable until simulation authority exists.
