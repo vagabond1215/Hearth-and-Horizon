@@ -31,6 +31,8 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 ## Geography and settlement generation
 
+Owner-directed 2026-12-31: [Integrated regional world and settlement generation](INTEGRATED_WORLD_GENERATION_PLAN.md) is the forward architecture and staged plan. Regional geography, overlapping polity/culture, ecology/resources, demography and economy feed settlement requirements and the existing physical map engine; contextual naming and functional content follow. Population and district density drive housing, sprawl, roads and infrastructure; local exceptions to regional influence are expected. Preserve original ancestries, mixed capitals, aggregate population, deterministic adopted geography and existing runtime authorities. Brasshaven is the first bounded integration; full coupled simulation is deferred, not a First Playable prerequisite.
+
 [Geography-first settlement generation and starting-world options](GEOGRAPHY_AND_STARTING_WORLD_PLAN.md) establishes terrain and hydrology as the constraints for urban growth, with unbuilt land as a first-class feature and visual geometry separate from legal navigation and player knowledge. Generated starting-world mode is a proposal, not a shipped capability. The [procedural geography reference ledger](PROCEDURAL_GEOGRAPHY_REFERENCES.md) preserves the region-to-room architecture and reference provenance.
 
 ## Product identity

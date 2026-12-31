@@ -29,7 +29,7 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | --- | --- | --- | --- |
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
 | PS1 Evidence and circuit selection | 0.1 -> 0.2 | COMPLETE (selection/evidence) | Exact evidence matrix, minimal circuit and prioritized missing links |
-| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; PS2.c.0 stabilization | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; PS2.c.1a.1 preparation | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
 | PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |
@@ -54,13 +54,13 @@ Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0
 
 ### PS2 - Opening, locality and commitments
 
-**Owner-selected revision (2026-12-31):** [Contextual Spatial Locality](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md) is the controlling PS2.c sequence. Resume with PS2.c.0 UI/map baseline reconciliation, then small lawful Market Ring pilot, visibility, fixed directional intentions, context cards, familiarity and ordinary integration. Resource backend thread may proceed concurrently within the recorded ownership boundaries.
+**Owner-selected revision (2026-12-31):** [Contextual Spatial Locality](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md) is the controlling PS2.c sequence. Resume with PS2.c.0 UI/map baseline reconciliation, then existing map-engine Brasshaven integration ([detailed generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md), PS2.c.1a.1–.1d), bounded lawful Market Ring adoption, visibility, fixed directional intentions, context cards, familiarity and ordinary integration. Resource backend thread may proceed concurrently within the recorded ownership boundaries.
 
 Entry: PS1 circuit and gaps established. Only repair observed missing or confusing links.
 
 - PS2.a **COMPLETE-LOCAL:** [Opening evidence and credential warning](PS2_A_OPENING_EVIDENCE.md). Existing R1/R2 fresh opening E3 sufficient for bounded reachability; local-profile warning validated at 461dc661 Check 1414/1414 and R1 15/15; independent comprehension E4 NOT RUN.
 - PS2.b **COMPLETE-LOCAL:** [Contact/service evidence and transaction guard](PS2_B_CONTACT_SERVICE_EVIDENCE.md). Ordinary Varric/commitment/Selka and prior Mae trade evidence reused; correct non-village active-point and scheduled merchant transaction mismatch, closed feedback; successor validation pending. Tessa actual ordinary knife purchase remains PS3.a/PS4.c/PS5.
-- PS2.c **ACTIVE: PS2.c.0 stabilization** (source and fixture corrections committed; validation outstanding). PS2.c.1 geographic foundation next only after baseline reconciled, then .2 perception, .3 direction, .4 context cards, .5 familiarity, .6 integrated ordinary journey. [Detailed sequence and concurrency contract](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Preserve G1–G6, lawful access and X/Y; no unbounded geography.
+- PS2.c **ACTIVE: PS2.c.1a.1 source baseline preparation**; exact hosted PS2.c.0 checks passed, actual visual review outstanding before dependent runtime adoption. PS2.c.1a.1–.1d reuse existing map engine and regional/settlement requirements, naming, attachments and bounded adoption; then .2 perception, .3 direction, .4 context cards, .5 familiarity, .6 integrated ordinary journey. [Integrated generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md): WG1–WG7 deferred, separately selected. [Detailed sequence and concurrency contract](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Preserve G1–G6, lawful access and X/Y; no unbounded geography.
 
 Exit: a fresh player can understand available choices, reach a relevant contact and accept/track a legitimate commitment through ordinary UI; contextual actions and blockers legible; no new authority bypass. E3 evidence and focused regression for any fixes.
 
@@ -273,7 +273,7 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 Assignment: PlayableSlice | PS2.b | complete-local
 
-PS2.a/b complete-local (last completed assignment). Owner-selected revised PS2.c.0 stabilization active; reconcile exact successor validation before PS2.c.1. See [Contextual Spatial Locality](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Geography.04a retained, not active.
+PS2.a/b complete-local (last completed assignment). Owner-selected PS2.c.1a.1 source baseline preparation next; hosted PS2.c.0 green, actual visual review outstanding before dependent adoption. See [Contextual Spatial Locality](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Geography.04a retained, not active.
 
 ### Earlier manufacturing assignment
 

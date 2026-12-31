@@ -2,9 +2,9 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: revised PS2.c.0 and parallel resource boundary (2026-12-31)
+## Active checkpoint: integrated world generation direction (2026-12-31)
 
-At 496c4a2febb58e5e01073ab66de79d77bccb53e3, Check 53045954866/job 164256520824, R1 53045954887, Spatial 53045954923, Mistmere fishing 53045954873, village 53045954909 and R2 53045954838 all passed. No open PRs. Independent PS2.c.1 preparation persisted in [Market Ring candidate](map-pilots/PS2_C1_MARKET_RING_CONNECTED_AREA.md): four outdoor sample groups, eleven unique authored POIs, three proposed nonlegal passages. Runtime normalized associations, road review, boundaries and legal edges unresolved. PS2.c.0 visual review outstanding; E4 NOT RUN. No runtime/resource/schema changes or automatic Codex/Work.
+Owner selected existing map-engine Brasshaven integration with regional culture/polity, population/density, ecology/resources, economy and contextual naming. [Detailed plan](INTEGRATED_WORLD_GENERATION_PLAN.md) governs PS2.c.1a.1–.1d and deferred WG1–WG7. Existing four-area candidate retained as POI reference only. Exact e815f345 Check 53048182906/job 164263810759, R1 53048182972, Spatial 53048182915, R2 53048182955, fishing 53048182940 and Pages 53048181303 passed; no open PRs. Actual visual review and E4 NOT RUN; exact village workflow not listed. Documentation only, no runtime/schema/resource changes or automatic mode switch.
 
 ## Retained UI pause checkpoint: stable current-area map (2026-12-31)
 
@@ -629,9 +629,9 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 ## Checkpoint
 
-Inspected 025aed1994da55d602a896374c417ac797fb5bdb, no open PRs. PS2.c.0 active; village clock selector correction pending validation.
+Inspected e815f3454280f40ac7e6174382c9edc1d67fc531, no open PRs. PS2.c.1a.1 source baseline preparation selected; PS2.c.0 hosted checks green, visual review outstanding.
 
-Hosted evidence: 496c4a2febb58e5e01073ab66de79d77bccb53e3 | Check 53045954866 | Job 164256520824 | success
+Hosted evidence: e815f3454280f40ac7e6174382c9edc1d67fc531 | Check 53048182906 | Job 164263810759 | success
 
 At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 
@@ -648,7 +648,7 @@ Benchmark:     3
 
 Assignment: PlayableSlice | PS2.b | complete-local
 
-PS2.a/b COMPLETE-LOCAL (last completed assignment); owner selected revised PS2.c.0 stabilization, successor validation outstanding. [New sequence and parallel boundary](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Geography.04a retained historical evidence, not active.
+PS2.a/b COMPLETE-LOCAL (last completed assignment); owner selected PS2.c.1a.1 existing map-engine baseline preparation; visual review outstanding before runtime adoption. [New sequence and parallel boundary](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Geography.04a retained historical evidence, not active.
 
 ### Earlier manufacturing assignment
 
@@ -656,7 +656,7 @@ Game State 25 requires manufacturingProgression v2 and validates pending researc
 
 ## Validation
 
-Current exact baseline in Checkpoint; native Check and R1 passed, journey selector correction not executed locally, successor hosted validation outstanding. Prior PS2.b evidence retained. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
+Current exact baseline in Checkpoint and active checkpoint; hosted Check/R1/R2/Spatial/fishing/Pages passed. No native execution in this documentation pass; actual visual review outstanding. Prior PS2.b evidence retained. Human E4 NOT RUN. Following is retained 04a and earlier evidence.
 
 Implementation 39d5f1005d96cb33391c04f3f8fb0cc88d42d866 passed npm run check including audit, 1311/1311 tests (zero skipped), census and both benchmark modes. Focused precommit map and governance checks passed 53/53. Approved e0e25376 index and local index share Git blob f28e2b0b518615eb3fc8149e723ea55716ed3c3b. Native parity tests cover all 91 addresses, co-location, knowledge, invalid position, nonmutation and fallback.
 
@@ -681,6 +681,8 @@ R2 logs 51734248446 and 51738226650 showed repeated Observe despite known descri
 Both standalone sources and retained diff matched the FJ-02 manifest per FJ-04 local report; focused tests 6/6 and whitespace passed locally. GitHub connector independently verified exact integrated SHA e775a649 and five completed successful automatic push workflows: Check 50432315547; R1 Browser Baseline 50432315567; R2 Fresh Character Journey 50432315507 (job 155608574877); Spatial Preview Browser 50432315510; Mistmere Natural Fishing Journey 50432315518. In R2 job, introductory natural hunt, DEV1 assisted manufacturing, T2a unassisted trade, scripted journey, locality, T2d copper and T2e wire stages all succeeded; advanced Barkboar challenge recorded as diagnostic nonblocking with legitimate defeat per FJ-04 report. DEV1 artifact 17287925100; natural hunt 17286719977; trade 17287652452; scripted journey 17286874576; locality 17287323152; advanced 17287687269; copper 17287263482; wire 17287622639. Artifact presence checked via GitHub; this closeout did not independently read ZIP content. No human acceptance implied.
 
 ## Completed this pass
+
+Updated design direction, identity policy, PS2.c sequence and execution pipeline; added integrated regional world-generation architecture and bounded plan. No runtime or canonical data changes.
 
 Reviewed contact/commitment and merchant links, corrected active-point and scheduled merchant transaction mismatch, added Trade closure feedback and focused E2 tests. Synchronized assignment and handoff. No schema/content/version/price or phase change.
 
@@ -734,7 +736,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-Review actual PS2.c.0 browser evidence and the persisted PS2.c.1 candidate against approved road overlay and normalized runtime addresses; resolve explicit public passages before canonical adoption. Preserve resource lane and existing locality authority. No automatic mode switch.
+PS2.c.1a.1: inspect existing Brasshaven generator entrypoints, scale/land-use/regional economy pilots and reference index; select coherent frame/seed/revision, source manifest and reproducibility commands, identify supported demographic/ecological/economic inputs and gaps. See [detailed plan](INTEGRATED_WORLD_GENERATION_PLAN.md). Review actual PS2.c.0 screenshots before dependent runtime adoption. Preserve resource lane and existing locality authority. No automatic mode switch.
 
 ### Earlier and parallel work
 

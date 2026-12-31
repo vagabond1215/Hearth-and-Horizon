@@ -8,12 +8,16 @@ Geography is canonical; visibility/perception, acquired knowledge, and action re
 
 Eight fixed directional arrows with neutral accessible names and central vicinity exploration. Always represent intention, not predicted success; do not disable or recolor blocked/unknown arrows, rename them Attempt, or disclose hidden obstacles before input. Resolve visible/known legal crossing deterministically; unresolved direction selects lawful local directional search pool; no movement through wall or diagonal corner cutting. Actual obstruction returns local context feedback; repeat variation/escalation only with meaningful action and existing world authorities, no automatic punitive injury/arrest from clicks. Later tone variants alter prose only. Center general search uses existing weighted discovery/time; targeted examination reveals only perceptible facts. Preserve independent X mastery/Y search, deterministic RNG domains, distinct-day credit, guidance, learned routes, save integrity; no render-side mutation or grant. Familiar shortcuts follow actual lawful routes.
 
+## Owner-selected geographic revision (2026-12-31)
+
+[Integrated regional world and settlement generation](INTEGRATED_WORLD_GENERATION_PLAN.md) controls PS2.c.1a.1–.1d. Reuse existing map engine, regional/cultural/demographic/ecological/economic inputs and contextual naming; four-area candidate is reference only, not selected topology. First playable adoption remains Market Ring; broader WG1–WG7 deferred. Existing .2–.6 and resource boundary unchanged.
+
 ## Bounded sequence
 
 | Unit | Scope | Exit |
 | --- | --- | --- |
 | PS2.c.0 | Stable map and current HUD regression reconciliation | Focused map tests, ordinary shared browser baseline, exact relevant journeys; distinguish old expectations from defects |
-| PS2.c.1 | Minimum playable Market Ring geographic foundation | Adopt small explicit connected-area fixture from approved existing evidence; lawful bidirectional passages or authored one-way restrictions; stable ids and POI attachment; no guessed physical metric or generator expansion |
+| PS2.c.1 | Minimum playable Market Ring geographic foundation | Materialize existing Brasshaven map engine, regional/settlement requirements, contextual naming and POI attachment; adopt bounded generated-road Market Ring graph via .1a.1–.1d; no guessed access or broad generator expansion |
 | PS2.c.2 | Perception projection | Visible/remembered road and structural segments, recognizable landmarks and unknown names concealed; map stable, nonmutating; narrow and desktop |
 | PS2.c.3 | Directional intent | 3x3 arrows/center, contextual deterministic movement or local search, obstruction feedback, no access bypass; existing paths preserved outside pilot |
 | PS2.c.4 | Context cards | Targeted examine/approach with accessible icons, legitimate entry and service actions; no duplicate action bars or leaked hidden identity |

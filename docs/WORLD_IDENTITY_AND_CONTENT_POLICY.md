@@ -4,6 +4,10 @@
 
 This document is authoritative for setting identity, content provenance, naming, and the order in which new gameplay data is authored.
 
+## Regional cultural identity and naming (2026-12-31)
+
+Use original cultural/language naming packs with geography, function and historical layers; preserve existing canonical names and mixed political capitals. Regional cultural influence is weighted, not compulsory; local demographics, governing policy and individual attitudes are independent. No ancestry-based occupation, capability or hostility defaults. See [integrated generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md) for generation and adoption boundaries.
+
 ## Product identity
 
 The project is an original text-first persistent fantasy life RPG. Its working product identity is **Hearth & Horizon** until a later title review deliberately replaces it.
