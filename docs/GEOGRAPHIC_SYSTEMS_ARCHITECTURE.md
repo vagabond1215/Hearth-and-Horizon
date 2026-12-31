@@ -259,3 +259,22 @@ Exact G3c parent da4db36d131bc1b3d64d5f5cf0e7ddb4cea8a231 Check 52858197538/job 
 | Freight yard to regional outdoor exit | 337.63 | outside |
 
 Source detail unchanged; tampered legal edge, altered interior attachment and invalid approach rejected. Same Broad Bench seed 5905836, no general urban network acceptance. Existing mixed-use/area comparison unchanged. Successor native CI outstanding. Next G3e: integrated native rendered urban comparison of district/sector cuts, bounded subdivision and equal-budget functional policies; include preserved frontage/approach evidence and circulation scope diagnostics, reconcile exact counts and retain unfavorable outcomes; visually inspect representative geometry and close G3 at bounded research scope only, not canonical access or product maturity. G4 structures/public spaces next only after owner continuation.
+
+
+### G3e bounded urban comparative closeout (2026-12-30)
+
+Exact G3d parent 48906a65c41bf3218dfd59d895e81dbdb43eea13 Check 52872381070/job 163680868872 native Node24 1403/1403 passed including urban circulation; Spatial 52872381123, R1 52872381149, Mistmere 52872381220, R2 52872381111 all passed. 0d0012a03bf432101f263a4f2be0eb5302af6e1c adds integrated comparison renderer, 223658e7aab13c12f96f5aa709529a7ffbe8acf0 tests; 22 isolated source assertions passed with native dependencies and constraint snapshots; repeated after urban extent correction. Initial figure 2fa8e7d8307f561b59f69ac6b4fc76e8f348e71a included distant reservations, making urban geometry too small; f43628837b4b28718a019db93e17c7b22ca788e0 and 9da88f7b516bd00fe8f5d9e28ebc7e565f4135f4 crop view (not model) to shared urban district/route extent and compact terrain runs. Approximate raster inspection of six-panel geometry (not browser screenshot; no text or dash styling) confirms actual source shapes, fragmentation, oversized continuous components and unresolved patches. 373e4b778a560fa67c181b5974c7943e0c917341 tightens vertical spacing only; ad2fd0552b763ef02b7e0b610c19e48898e2531d retains final [six-panel SVG](figures/g3-brasshaven-comparison.svg), 527480 ASCII characters, 1320x726; exact match independently regenerated from committed sources and fetched asset. Final spacing not separately raster-reviewed. 39519a989c03801493b5f3ffe412305a5a96bed6 adds native exact figure snapshot check. Successor native CI outstanding.
+
+| Measure | Control | Alternative |
+| --- | ---: | ---: |
+| Sector-cut vs district-continuous components | 35 | 7 |
+| Largest connected area (cells) | 72 | 289 |
+| Eligible land (cells) | 703 | 703 |
+| Bounded 16/3 allocated / unresolved (cells) | 449 | 254 |
+| Equal-budget uniform vs function-sensitive allocated (cells) | 329 | 292 |
+| Equal-budget unresolved (cells) | 374 | 411 |
+| Equal-budget partial regions | 9 | 9 |
+| Existing candidate parcels | 45 | 45 |
+| Raw vs district-scope outdoor pairs | 91 | 10 |
+
+G3 COMPLETE at bounded single-fixture urban research scope only. Neither sector cuts nor continuous components alone define usable street-enclosed blocks. Bounded growth preserves seed access and leaves unresolved interiors; function-sensitive targets reduce total attainment while supporting some service addresses, not a universal optimum. Preserve both policies and negative yard-capacity evidence; do not force fill. Existing scoped circulation covers only 10 of 91 outdoor pairs; 81 outside scope, 77 raw route changes turning unresolved, two indoor group attachments null. No citywide legal access, continuous parcel polygons, newly sited destinations, physical gate dimensions, freight suitability, ownership or economic output inferred. No runtime, schema, RNG, content or maturity change. G4 next: inspect existing native building/interior/public-space and authored threshold evidence, retain relevant external structure/ward research, then implement one bounded matched building-footprint/entrance or public-space geometry experiment preserving explicit access and interior/outdoor distinction. No inferred indoor connection, new canonical location or runtime construction. G5-G6 deferred.
