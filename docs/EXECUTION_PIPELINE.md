@@ -29,7 +29,7 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | --- | --- | --- | --- |
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
 | PS1 Evidence and circuit selection | 0.1 -> 0.2 | COMPLETE (selection/evidence) | Exact evidence matrix, minimal circuit and prioritized missing links |
-| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a COMPLETE-LOCAL; NEXT: PS2.b | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; NEXT: PS2.c | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
 | PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |
@@ -56,9 +56,9 @@ Exit: current capability matrix, minimal circuit, prioritized blocker ledger (P0
 
 Entry: PS1 circuit and gaps established. Only repair observed missing or confusing links.
 
-- PS2.a **COMPLETE-LOCAL:** [Opening evidence and credential warning](PS2_A_OPENING_EVIDENCE.md). Existing R1/R2 fresh opening E3 sufficient for bounded reachability; concise local-profile warning added, successor validation outstanding; independent comprehension E4 NOT RUN.
-- PS2.b **Next bounded action:** Observation/exploration, leads, NPC introduction, meaningful context, merchant/service access, quest offer and Journal requirements. Closed services and unknown routes must give actionable explanations.
-- PS2.c Learned locality navigation, guidance, direct familiar approach, map knowledge, lawful district transitions and route discovery; preserve independent X mastery/Y search, distinct-day credit and already learned familiarity. Use existing abstract navigation. No full physical map, geometry-driven probability or speculative M1/T1 sketch unless a concrete observed blocker requires a separately scoped remedy.
+- PS2.a **COMPLETE-LOCAL:** [Opening evidence and credential warning](PS2_A_OPENING_EVIDENCE.md). Existing R1/R2 fresh opening E3 sufficient for bounded reachability; local-profile warning validated at 461dc661 Check 1414/1414 and R1 15/15; independent comprehension E4 NOT RUN.
+- PS2.b **COMPLETE-LOCAL:** [Contact/service evidence and transaction guard](PS2_B_CONTACT_SERVICE_EVIDENCE.md). Ordinary Varric/commitment/Selka and prior Mae trade evidence reused; correct non-village active-point and scheduled merchant transaction mismatch, closed feedback; successor validation pending. Tessa actual ordinary knife purchase remains PS3.a/PS4.c/PS5.
+- PS2.c **Next bounded action:** Learned locality navigation, guidance, direct familiar approach, map knowledge, lawful district transitions and route discovery; preserve independent X mastery/Y search, distinct-day credit and already learned familiarity. Use existing abstract navigation. No full physical map, geometry-driven probability or speculative M1/T1 sketch unless a concrete observed blocker requires a separately scoped remedy.
 
 Exit: a fresh player can understand available choices, reach a relevant contact and accept/track a legitimate commitment through ordinary UI; contextual actions and blockers legible; no new authority bypass. E3 evidence and focused regression for any fixes.
 
@@ -269,9 +269,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS2.a | complete-local
+Assignment: PlayableSlice | PS2.b | complete-local
 
-PS2.a complete-local; PS2.b is the single next bounded action on owner continuation. Use [opening evidence](PS2_A_OPENING_EVIDENCE.md) and [selected circuit](PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Refresh exact successor validation and diagnose confirmed relevant failures. Geography.04a retained, not active.
+PS2.a/b complete-local; PS2.c is the single next bounded action on owner continuation. Use [contact/service evidence](PS2_B_CONTACT_SERVICE_EVIDENCE.md) and selected circuit. Refresh exact successor validation and diagnose relevant failures; reuse R4 learned locality evidence. Geography.04a retained, not active.
 
 ### Earlier manufacturing assignment
 

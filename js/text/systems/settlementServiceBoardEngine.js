@@ -16,7 +16,7 @@ import { createCampaignRecoveryModel } from './campaignRecoveryEngine.js';
 import { calculateSellValue, canSellItem } from './itemBehaviorEngine.js';
 import { isSettlementLocality } from './localityEngine.js';
 import { checkProductionRequirements } from './productionEngine.js';
-import { getPoiScheduleStatus } from './npcScheduleEngine.js';
+import { describeNpcScheduleStatus, getPoiScheduleStatus } from './npcScheduleEngine.js';
 import { findCurrentShopPoi } from './shopEngine.js';
 import { usesVillageMerchantAccess } from './villageMerchantAccessEngine.js';
 import {
@@ -87,6 +87,12 @@ export function createSettlementServiceBoard(state) {
         .map((poi) => {
             const catalog = getShopCatalogForPoi(poi.id);
             const current = currentShopPoi?.id === poi.id;
+            const reached = state.activePoiId === poi.id;
+            const availability = reached ? getPoiScheduleStatus(state, poi) : null;
+            const blocker = availability?.scheduled && !availability.available
+                ? describeNpcScheduleStatus(availability)
+                : availability?.npcId && !(state.npcs ?? []).some(npc => npc.id === availability.npcId && npc.identity?.locationId === placeId)
+                    ? 'The merchant is not currently here.' : null;
             const action = current ? null : createVenueAccessAction(state, poi, `settlement:shop:${poi.id}`, 'trade');
             if (action) actions.push(action);
             return Object.freeze({
@@ -94,6 +100,7 @@ export function createSettlementServiceBoard(state) {
                 name: poi.name,
                 catalogName: catalog.name,
                 current,
+                blocker,
                 action,
             });
         });

@@ -762,7 +762,7 @@ function renderTradeServices(trade, uiState) {
     if (!trade) return '';
     if (!trade.currentShop) {
         const shops = trade.localShops?.length
-            ? `<div class="view-links">${trade.localShops.map((shop) => serviceActionButton(shop.action)).join('')}</div>`
+            ? `<div class="view-links">${trade.localShops.map((shop) => shop.blocker ? `<p class="empty-note">${escapeHtml(shop.blocker)}</p>` : serviceActionButton(shop.action)).join('')}</div>`
             : '<p class="empty-note">No merchant is known here yet. Explore to discover local suppliers.</p>';
         return `
             <section class="opportunity-group" aria-labelledby="craft-trade-heading">

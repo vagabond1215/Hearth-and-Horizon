@@ -115,3 +115,19 @@ test('Nessa offers existing supplies and buys gathered resin using the canonical
     assert.ok(html.includes('Gear &amp; training · ' + state.player.wallet.coin + ' Coin'));
     assert.deepEqual(validateCurrentGameStateStructure(state), []);
 });
+
+
+test('Trade view explains a reached scheduled merchant’s closure without showing transaction buttons', async () => {
+    const { reachPoi } = await import('./helpers/localKnowledgeTestSupport.js');
+    const { createGameViewModel } = await import('../js/text/ui/gameViewModel.js');
+    const { renderGameScreen } = await import('../js/text/ui/domRenderer.js');
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds: 8 * 3600 });
+    reachPoi(state, 'poi-bastok-markets-carmelide');
+    const ui = { activeView: 'craft', viewSections: { craft: 'trade' } };
+    const model = createGameViewModel(state, ui);
+    const html = renderGameScreen(model, ui);
+    assert.match(html, /returns 11:00/);
+    assert.equal(model.settlementServices.trade.currentShop, null);
+    assert.equal(model.settlementServices.trade.buyOffers.length, 0);
+    assert.equal(model.settlementServices.trade.sellOffers.length, 0);
+});

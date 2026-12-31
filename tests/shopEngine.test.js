@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 import { createCommandRouter } from '../js/text/commandRouter.js';
-import { createInitialState } from '../js/text/gameState.js';
+import { createInitialState, createNewGameState } from '../js/text/gameState.js';
+import { reachPoi, useKnownPoi } from './helpers/localKnowledgeTestSupport.js';
+import { advanceWorldTime, SECONDS_PER_HOUR } from '../js/text/systems/worldTimeEngine.js';
+import { createSettlementServiceBoard } from '../js/text/systems/settlementServiceBoardEngine.js';
 import { getPoisForPlace } from '../js/text/data/pointsOfInterest.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
 import { addItemToContainer } from '../js/text/systems/inventoryEngine.js';
-import { buyFromCurrentShop, sellToCurrentShop } from '../js/text/systems/shopEngine.js';
+import { buyFromCurrentShop, sellToCurrentShop, buyFromCurrentShopAction, sellToCurrentShopAction, findCurrentShopPoi } from '../js/text/systems/shopEngine.js';
 
 function moveToSellaThorn(state) {
     const vendor = getPoisForPlace('thornwall-southgate').find((poi) => poi.name === 'Sella Thorn');
@@ -285,4 +288,57 @@ test('an invalid Coin balance cannot buy merchandise', () => {
     assert.match(buyFromCurrentShop(state, 'Bronze Sword'), /Not enough money/);
     assert.equal(JSON.stringify(state.player.inventoryState), before);
     assert.ok(Number.isNaN(state.player.wallet.coin));
+});
+
+
+test('Market Ring transactions obey Mae’s opening hours and do not mutate stock or wallet while closed', () => {
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds: 8 * SECONDS_PER_HOUR });
+    const mae = 'poi-bastok-markets-carmelide';
+    reachPoi(state, mae);
+    state.player.wallet.coin = 80;
+    addItemToContainer(state.player.inventoryState, 'inventory', {
+        id: 'wild-rabbit-hide', name: 'Wild Rabbit Hide', kind: 'material', quantity: 1, valueCoin: 8,
+    });
+    const before = structuredClone(state.player.inventoryState);
+    for (const result of [buyFromCurrentShopAction(state, 'flask-of-water', mae), sellToCurrentShopAction(state, 'wild-rabbit-hide', mae)]) {
+        assert.equal(result.ok, false);
+        assert.equal(result.code, 'shop.merchant-closed');
+        assert.match(result.display.text, /returns 11:00/i);
+    }
+    assert.deepEqual(state.player.inventoryState, before);
+    assert.equal(state.player.wallet.coin, 80);
+    assert.equal(findCurrentShopPoi(state, mae), null);
+    let board = createSettlementServiceBoard(state);
+    assert.equal(board.trade.currentShop, null);
+    assert.match(board.trade.localShops.find(entry => entry.poiId === mae).blocker, /returns 11:00/i);
+    assert.equal(board.trade.buyOffers.length, 0);
+    assert.equal(board.trade.sellOffers.length, 0);
+    assert.equal(advanceWorldTime(state, 3 * SECONDS_PER_HOUR).ok, true);
+    board = createSettlementServiceBoard(state);
+    assert.equal(board.trade.currentShop.poiId, mae);
+    assert.equal(buyFromCurrentShopAction(state, 'flask-of-water', mae).ok, true);
+    assert.equal(state.player.wallet.coin, 72);
+    assert.equal(sellToCurrentShopAction(state, 'wild-rabbit-hide', mae).ok, true);
+    assert.equal(state.player.wallet.coin, 76);
+});
+
+test('Market Ring reached identity separates the guild and co-located merchants', () => {
+    const state = createNewGameState({ nationId: 'brasshaven', startWorldTimeSeconds: 12 * SECONDS_PER_HOUR });
+    const mae = 'poi-bastok-markets-carmelide';
+    const tessa = 'poi-bastok-markets-ciqala';
+    const guild = 'poi-bastok-markets-reinberta';
+    state.player.wallet.coin = 80;
+    useKnownPoi(state, guild, 'talk');
+    assert.equal(findCurrentShopPoi(state), null);
+    assert.equal(buyFromCurrentShopAction(state, 'flask-of-water', mae).ok, false);
+    assert.equal(state.player.wallet.coin, 80);
+    useKnownPoi(state, tessa, 'shop');
+    assert.equal(findCurrentShopPoi(state).id, tessa);
+    assert.equal(findCurrentShopPoi(state, 'poi-bastok-markets-brunhilde'), null);
+    const board = createSettlementServiceBoard(state);
+    assert.equal(board.trade.currentShop.poiId, tessa);
+    assert.equal(board.trade.buyOffers.find(offer => offer.itemId === 'field-knife').priceCoin, 74);
+    assert.equal(buyFromCurrentShopAction(state, 'field-knife', tessa).ok, true);
+    assert.equal(state.player.wallet.coin, 6);
+    assert.ok(state.player.inventory.some(item => item.id === 'field-knife'));
 });

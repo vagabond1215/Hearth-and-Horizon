@@ -4,7 +4,7 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-31)
 
-PS2.a complete-local: [opening evidence](../PS2_A_OPENING_EVIDENCE.md). Follow [current handoff](../THREAD_HANDOFF.md), [pipeline](../EXECUTION_PIPELINE.md) and [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Next PS2.b only: refresh exact successor warning validation, verify ordinary Varric contact, commission and service access, closed-service/unknown-route feedback. Use connector only; no automatic Codex/Work/allowance escalation. If native execution needed update handoff and return prompt. G1–G6 parked; no new geography or phase promotion.
+PS2.a/b complete-local: [contact/service evidence](../PS2_B_CONTACT_SERVICE_EVIDENCE.md). Follow [current handoff](../THREAD_HANDOFF.md), [pipeline](../EXECUTION_PIPELINE.md), [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Next PS2.c only: refresh exact successor transaction validation; reuse R4, review learned locality and X/Y familiarity/search, distinct-day credit, guidance, lawful crossing and map nonmutation. Connector only; no automatic Codex/Work/allowance escalation. If native needed update handoff and return prompt. G1–G6 parked, no new geography or phase promotion.
 
 ## Retained restart context (2026-12-29)
 

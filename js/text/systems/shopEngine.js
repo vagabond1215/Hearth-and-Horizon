@@ -10,6 +10,7 @@ import { canSellItem } from './itemBehaviorEngine.js';
 import { addItemToContainer, findItemInContainer, removeItemQuantityFromContainer } from './inventoryEngine.js';
 import { discoverPoi } from './poiEngine.js';
 import { emitSemanticEvent } from './semanticEventEngine.js';
+import { describeNpcScheduleStatus, getPoiScheduleStatus } from './npcScheduleEngine.js';
 import { describeActiveWorkToolBinding } from './workToolBindingEngine.js';
 
 export function buyFromCurrentShop(state, itemQuery = '', shopQuery = '') {
@@ -157,12 +158,23 @@ export function findCurrentShopPoi(state, shopQuery = '') {
 function resolveCurrentShopAccess(state, shopQuery) {
     if (usesVillageMerchantAccess(state?.currentPlaceId)) return evaluateVillageMerchantAccess(state, shopQuery);
     const poi = findLegacyContextualShop(state, shopQuery);
-    return poi ? { ok: true, poi } : { ok: false, poi: null, code: 'shop.not-found', reason: 'There is no matching shop at this coordinate.' };
+    if (!poi) return { ok: false, poi: null, code: 'shop.not-found', reason: 'There is no matching shop at this coordinate. Approach the merchant first.' };
+    const schedule = getPoiScheduleStatus(state, poi);
+    if (schedule.scheduled && !schedule.available) {
+        return { ok: false, poi: null, code: 'shop.merchant-closed', reason: describeNpcScheduleStatus(schedule) };
+    }
+    if (schedule.npcId && !(state.npcs ?? []).some(npc => npc.id === schedule.npcId && npc.identity?.locationId === state.currentPlaceId)) {
+        return { ok: false, poi: null, code: 'shop.merchant-absent', reason: 'The merchant is not currently here.' };
+    }
+    return { ok: true, poi };
 }
 
 function findLegacyContextualShop(state, shopQuery) {
-    const pois = getContextualPois(state).filter((poi) => poi.actions.includes('shop'));
-    if (!shopQuery) return pois.find((poi) => poi.id === state.activePoiId) ?? pois[0] ?? null;
+    const pois = getContextualPois(state).filter((poi) => poi.actions.includes('shop')
+        && (!state.activePoiId || poi.id === state.activePoiId));
+    // Sharing an address does not mean sharing an engaged contact or venue.
+    // Preserve coordinate-only callers when there is no active locality point.
+    if (!shopQuery) return pois[0] ?? null;
     const normalized = normalize(shopQuery);
     return pois.find((poi) => normalize(poi.name).includes(normalized) || normalize(poi.id).includes(normalized)) ?? null;
 }
