@@ -423,7 +423,7 @@ test('canvas main menu shows account actions after login', () => {
 
     assert.equal(findActionById('settings', mainMenu).label, 'Settings');
     assert.equal(findActionById('settings', mainMenu).intent, 'settings.open');
-    assert.equal(findActionById('account', mainMenu).payload.command, '/account');
+    assert.equal(findActionById('account', mainMenu).intent, 'ui.account.open');
     assert.equal(findActionById('logout', mainMenu).intent, 'account.logout');
 });
 

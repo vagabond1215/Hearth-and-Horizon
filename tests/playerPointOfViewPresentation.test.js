@@ -47,7 +47,7 @@ test('ordinary browser surfaces stay inside what the character sees, knows, carr
     }
 
     const scene = render(state, 'scene');
-    assert.match(scene, /Safe/);
+    assert.match(scene, /data-scene-mode="settlement"/);
     assert.doesNotMatch(scene, /danger\s+0/i);
 
     const character = render(state, 'character');

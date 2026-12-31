@@ -118,9 +118,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
     async function observe(note) {
         const data = await page.evaluate(() => ({
             location: document.querySelector('.place-heading')?.innerText || '',
-            time: document.querySelector('.time-status')?.innerText || '',
+            time: document.querySelector('[data-world-time]')?.getAttribute('data-world-time') || '',
             activity: document.querySelector('.activity-panel')?.innerText || '',
-            character: document.querySelector('.status-panel')?.innerText || '',
+            character: [document.querySelector('.character-heading')?.innerText, ...[...document.querySelectorAll('.resource-hud [role="meter"]')].map(m => m.getAttribute('aria-label') + ' ' + m.getAttribute('aria-valuenow') + '/' + m.getAttribute('aria-valuemax'))].filter(Boolean).join('\n'),
             view: document.querySelector('.primary-view')?.innerText?.slice(0, 9000) || '',
             events: document.querySelector('.activity-feed-lines')?.innerText?.slice(-2000) || '',
             controls: [...document.querySelectorAll('.context-bar button, .primary-view button')].filter(b => !b.disabled && b.getClientRects().length).map(b => b.innerText).slice(0, 50),
@@ -169,33 +169,34 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         }
         const layout = await scene.evaluate(area => {
             const shell = area.closest('.game-layout');
-            const [workspace, rail] = shell.children;
-            if (shell.children.length !== 2 || !workspace.matches('.scene-column') || !workspace.contains(area)
-                || !rail.matches('.status-column') || !rail.querySelector('.status-panel')
+            const [workspace] = shell.children;
+            const rail = shell.closest('.game-workspace')?.querySelector('.game-rail');
+            const header = document.querySelector('.unified-header');
+            if (shell.children.length !== 1 || !workspace.matches('.scene-column') || !workspace.contains(area)
+                || !rail?.querySelector('[aria-label="Game views"]') || !header?.querySelector('.character-heading')
+                || shell.querySelector('.status-column')
                 || rail.querySelector('.scene-observations, .scene-map-layout, .pursuit-panel, [data-move]')) return false;
             if (innerWidth <= 760) return true;
             const left = area.getBoundingClientRect();
-            const right = rail.getBoundingClientRect();
+            const shellBounds = shell.getBoundingClientRect();
+            const railBounds = rail.getBoundingClientRect();
             const situation = area.querySelector('.current-situation').getBoundingClientRect();
             const map = area.querySelector('.scene-map-layout svg');
             if (map) {
                 const viewport = map.getBoundingClientRect();
                 const bar = area.querySelector('.context-bar');
                 const addressMap = map.closest('.settlement-address-map');
-                const compactHeight = Number(addressMap?.dataset.addressCount) === 1 ? 128 : 240;
-                const invalidSize = addressMap
-                    ? viewport.width <= 0 || viewport.height <= 0 || viewport.height > compactHeight + 1
-                        || viewport.width > addressMap.clientWidth + 1
-                    : Math.abs(viewport.width / viewport.height - 1.5) > 0.01
-                        || (innerWidth >= 1280 && (viewport.width !== 480 || viewport.height !== 320));
+                const invalidSize = viewport.width <= 0 || viewport.height <= 0
+                    || Math.abs(viewport.width / viewport.height - 1.5) > .04
+                    || (addressMap && (map.getAttribute('viewBox') !== '0 0 240 160' || viewport.width > addressMap.clientWidth + 1));
                 if (invalidSize
                     || viewport.right > bar.getBoundingClientRect().left || viewport.bottom > situation.top
                     || getComputedStyle(bar).flexDirection !== 'column') return false;
             }
             if (area.querySelector('.locality-directory h2') || !area.querySelector('[data-history-toggle]')) return false;
-            return left.right <= right.left && left.top === right.top && situation.width > left.width * 0.9;
+            return left.left >= railBounds.right - 1 && left.right <= shellBounds.right + 1 && situation.width > left.width * 0.9;
         });
-        if (!layout) throw new Error('Expected one integrated Area workspace and character rail: ' + expected);
+        if (!layout) throw new Error('Expected one integrated Area workspace with header and left navigation: ' + expected);
         if (!capturedSceneModes.has(expected)) {
             const measure = () => page.evaluate(() => ({ width: innerWidth, height: innerHeight, horizontalOverflow: Math.max(0, document.documentElement.scrollWidth - innerWidth) }));
             const checkReachability = async () => {
@@ -376,7 +377,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (/Save failed/i.test(await page.locator('.activity-feed-lines').innerText())) throw new Error('Save refused by the live application');
         if (report.diagnostics.some(d => /Refusing to save|Unable to save local game/i.test(d.message))) throw new Error('Save emitted a validation or storage warning');
         page = await reopen();
-        await page.locator('.status-panel').getByRole('heading', { name: 'R2 Wayfarer', exact: true }).waitFor();
+        await page.locator('.character-heading strong').filter({hasText:'R2 Wayfarer'}).waitFor();
     }
     async function equip(name) {
         await view('Character');
@@ -385,9 +386,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
         if (!(await equipped.innerText()).includes(name)) throw new Error('Equipment not present in equipped list: ' + name);
     }
     async function hp() {
-        const match = (await page.locator('.status-panel').innerText()).match(/HP\s+(\d+)\/(\d+)/);
-        if (!match) throw new Error('Visible HP unavailable');
-        return { current: Number(match[1]), max: Number(match[2]) };
+        const meter = page.getByRole('meter', { name: 'Health', exact: true });
+        const current = await meter.getAttribute('aria-valuenow');
+        const max = await meter.getAttribute('aria-valuemax');
+        if (!/^\d+$/.test(current ?? '') || !/^\d+$/.test(max ?? '')) throw new Error('Visible HP unavailable');
+        return { current: Number(current), max: Number(max) };
     }
     try {
         if (localityRepair) {
@@ -399,7 +402,7 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
             const ward = 'Brasshaven Delvers’ Ward';
             const foundry = 'Brasshaven Foundry Hall';
             async function checkLocalMap(stage, physical) {
-                const before = await page.locator('.time-status').innerText();
+                const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
                 const district = await place();
                 await view('Area');
                 const map = page.locator('.settlement-address-map');
@@ -412,12 +415,12 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const title = await current.locator('title').textContent();
                 if (/poi-|sector-|parcel-|brasshaven-/.test(await map.innerHTML())) throw new Error('Internal map identity exposed');
                 const markers = await map.locator('.map-cell').count();
-                if (stage === 'arrival' && (markers !== 1 || title !== 'You are here')) throw new Error('Unexpected arrival knowledge');
-                if (stage === 'guild' && (markers < 2 || !/^You are here: .+/.test(title))) throw new Error('Missing visited marker or current knowledge label');
+                if (stage === 'arrival' && (markers !== 1 || title !== 'Current area')) throw new Error('Unexpected arrival knowledge');
+                if (stage === 'guild' && (markers < 2 || !/^Current area: .+/.test(title))) throw new Error('Missing visited marker or current knowledge label');
                 (report.journey.localMaps ??= []).push({ stage, district, markers, title, note });
                 await shot('local-map-' + stage);
                 await view('World');
-                if (await place() !== district || await page.locator('.time-status').innerText() !== before) throw new Error('Map inspection advanced play');
+                if (await place() !== district || await page.locator('[data-world-time]').getAttribute('data-world-time') !== before) throw new Error('Map inspection advanced play');
             }
             async function findCard(card, description) {
                 await view('World');
@@ -439,11 +442,11 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                     if (await button.count() !== 1) throw new Error('Missing remembered action for ' + description);
                     if (!/^Retrace your steps toward /.test(await button.innerText())) return;
                     const beforePlace = await place();
-                    const beforeTime = await page.locator('.time-status').innerText();
+                    const beforeTime = await page.locator('[data-world-time]').getAttribute('data-world-time');
                     await click(button);
                     retraceAttempts++;
                     if (await place() !== beforePlace) throw new Error('Retrace crossed district without separate action');
-                    if (await page.locator('.time-status').innerText() === beforeTime) throw new Error('Retrace did not spend fictional time');
+                    if (await page.locator('[data-world-time]').getAttribute('data-world-time') === beforeTime) throw new Error('Retrace did not spend fictional time');
                     if (/^Retrace your steps toward /.test(await button.innerText())) retraceMisses++;
                 }
                 throw new Error('Ordinary retrace observation budget exhausted for ' + description);
@@ -481,9 +484,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await checkLocalMap('guild', true);
             });
             await stage('return to remembered district and reopen', async () => {
-                const before = await page.locator('.time-status').innerText();
+                const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
                 await retrace(routeButton(foundry), foundry);
-                if (await place() !== market || await page.locator('.time-status').innerText() === before) throw new Error('Re-find must spend ordinary fictional time without crossing');
+                if (await place() !== market || await page.locator('[data-world-time]').getAttribute('data-world-time') === before) throw new Error('Re-find must spend ordinary fictional time without crossing');
                 if (!/^Follow the way into /.test(await routeButton(foundry).innerText())) throw new Error('Re-found crossing does not expose separate entry');
                 await saveAndReopen();
                 await view('World');
@@ -672,9 +675,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 await observe('after ' + command);
             }
             async function waitHour() {
-                const before = await page.locator('.time-status strong').innerText();
+                const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
                 await playerCommand('/wait 3600');
-                if (await page.locator('.time-status strong').innerText() === before) throw new Error('Ordinary wait did not advance fictional time');
+                if (await page.locator('[data-world-time]').getAttribute('data-world-time') === before) throw new Error('Ordinary wait did not advance fictional time');
                 proof.waitHours++;
             }
             async function discover(attempt) {
@@ -1343,10 +1346,10 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                 const wallet = await page.locator('[data-wallet-total]').getAttribute('data-wallet-total');
                 if (wallet !== '20') throw new Error('Expected credited delivery without wildlife cash: 20 Coin');
                 const previousLocation = await place();
-                const previousTime = await page.locator('.time-status').innerText();
+                const previousTime = await page.locator('[data-world-time]').getAttribute('data-world-time');
                 const previousHp = await hp();
                 await saveAndReopen();
-                if (await place() !== previousLocation || await page.locator('.time-status').innerText() !== previousTime) throw new Error('Location or time did not persist after combat');
+                if (await place() !== previousLocation || await page.locator('[data-world-time]').getAttribute('data-world-time') !== previousTime) throw new Error('Location or time did not persist after combat');
                 if (JSON.stringify(await hp()) !== JSON.stringify(previousHp)) throw new Error('HP did not persist after combat and recovery');
                 await view('Craft');
                 if (await page.locator('[data-wallet-total]').getAttribute('data-wallet-total') !== '20') throw new Error('Wallet did not persist after combat');
@@ -1411,9 +1414,9 @@ export async function assessJourney({ page, report, checkpoint, shot, reopen, th
                             const wait = gloves().getByRole('button', { name: /^Wait · / });
                             if (await wait.count() !== 1) break;
                             if (!(await gloves().innerText()).includes('18:00–24:00')) throw new Error('Duskcap schedule not visible');
-                            const before = await page.locator('.time-status').innerText();
+                            const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
                             await click(wait);
-                            if (await page.locator('.time-status').innerText() === before) throw new Error('Ordinary wait did not advance the world clock');
+                            if (await page.locator('[data-world-time]').getAttribute('data-world-time') === before) throw new Error('Ordinary wait did not advance the world clock');
                         }
                     }
                     await action(gloves(), new RegExp('^Forage · ' + source + '$', 'i'));

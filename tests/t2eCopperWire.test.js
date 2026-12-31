@@ -9,6 +9,8 @@ import { getProductionDefinition } from '../js/text/data/productionCatalog.js';
 import { getProductionTradeOperation, getPoiFacility, facilityMatchesOperation } from '../js/text/data/tradeWorkshopCatalog.js';
 import { addItemToContainer, getContainerItemQuantity } from '../js/text/systems/inventoryEngine.js';
 import { setPositionAndDiscover } from '../js/text/systems/atlasEngine.js';
+import { getPoiScheduleStatus } from '../js/text/systems/npcScheduleEngine.js';
+import { advanceWorldTime } from '../js/text/systems/worldTimeEngine.js';
 import { referencePoi } from '../js/text/systems/localKnowledgeEngine.js';
 import { enterLocalityPoi, visitLocalityPoi, leaveLocalityPoi } from '../js/text/systems/localityEngine.js';
 import { startProductionWork, checkProductionRequirements, reconcileProductionWork } from '../js/text/systems/productionEngine.js';
@@ -91,6 +93,8 @@ test('T2e raw ore earns wire skill, preserves nested ancestry through active-wor
     assert.deepEqual(reconcileProductionWork(state),[]);
     assert.equal(leaveLocalityPoi(state).ok,true);
     sight(state,shop);assert.equal(visitLocalityPoi(state,shop).ok,true);
+    const hours=getPoiScheduleStatus(state,shop);
+    if (!hours.available) assert.equal(advanceWorldTime(state,hours.nextAvailableInSeconds).ok,true);
     const before=state.player.wallet.coin;
     assert.equal(sellToCurrentShopAction(state,wire,shop).ok,true);
     assert.equal(state.player.wallet.coin,before+16);assert.equal(count(state,wire),1);

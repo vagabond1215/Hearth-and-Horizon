@@ -32,12 +32,14 @@ test('Game views expose one current page and preserve the character resource pro
         const nav = html.match(/<nav class="primary-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
         assert.deepEqual([...nav.matchAll(/data-view="([^"]+)"/g)].map(match => match[1]), views);
         assert.equal(count(nav, /aria-current="page"/g), 1);
-        assert.ok(nav.includes(`data-view="${activeView}" class="selected" aria-current="page"`));
-        const status = html.match(/<section class="panel status-panel">([\s\S]*?)<\/section>/)[1];
-        assert.equal(count(status, /class="resource-row /g), view.character.resources.length);
-        for (const { label, current, max } of view.character.resources) {
-            assert.ok(status.includes(`<span>${label}</span><strong>${current}/${max}</strong>`));
+        assert.match(nav, new RegExp(`data-view="${activeView}"[^>]*class="selected" aria-current="page"`));
+        const status = html.match(/<header class="game-header unified-header">([\s\S]*?)<\/header>/)[1];
+        for (const { id, current, max } of view.character.resources) {
+            const name = {hp:'Health',mp:'Mana',tp:'Momentum',st:'Stamina'}[id];
+            if (current == null || max == null) continue;
+            assert.ok(status.includes(`role="meter" aria-label="${name}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${current}"`));
         }
+        assert.doesNotMatch(html, /class="status-column"/);
     }
 });
 
@@ -46,7 +48,7 @@ test('Scene follows actual locality, journey, wilderness, work and combat withou
     assert.equal(mode(state), 'settlement');
     let html = render(state);
     assert.equal(count(html, /class="context-bar"/g), 1);
-    assert.match(html, /data-view="scene"[^>]*>Area<\/button>/);
+    assert.match(html, /data-view="scene" aria-label="Area"/);
     assert.match(html, /aria-label="Area"/);
     assert.match(html, /class="area-minimap settlement-address-map"/);
     assert.doesNotMatch(html, /data-view="world">World map<\/button>|>Known Places<\/button>|You are here · schematic/);
@@ -184,15 +186,16 @@ test('Area places map and actions before Current Situation and separated history
     assert.ok(html.includes(model(state).scene.description));
     assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="current-situation"'));
     assert.ok(html.indexOf('class="context-bar"') < html.indexOf('class="scene-focal"'));
-    const workspace = html.slice(html.indexOf('<section class="scene-column"'), html.indexOf('<aside class="status-column"'));
-    const rail = html.slice(html.indexOf('<aside class="status-column"'), html.indexOf('</main>'));
+    const workspace = html.slice(html.indexOf('<section class="scene-column"'), html.indexOf('</main>'));
+    const rail = html.slice(html.indexOf('<aside class="game-rail"'), html.indexOf('<div class="game-content"'));
     assert.doesNotMatch(html, /area-log-column|area-command-column|class="map-column"/);
     assert.equal(count(html, /class="activity-feed-lines"/g), 1);
     assert.match(workspace, /class="scene-map-layout".*class="context-bar".*class="locality-directory".*class="current-situation".*You look around the streets\./s);
     assert.equal(count(workspace, /class="area-minimap settlement-address-map"/g), 1);
     assert.ok(workspace.indexOf('Historical Log') > workspace.indexOf('You look around the streets.'));
     assert.match(workspace, /data-history-toggle aria-expanded="false" aria-controls="scene-history"/);
-    assert.match(rail, /class="panel status-panel"/);
+    assert.match(rail, /aria-label="Game views"/);
+    assert.doesNotMatch(html, /class="status-column"/);
     assert.doesNotMatch(rail, /minimap|movement-pad|locality-directory|context-bar|scene-observations|pursuit-panel/);
 });
 

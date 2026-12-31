@@ -4,7 +4,7 @@ Continue development of vagabond1215/Hearth-and-Horizon only, on main. Read AGEN
 
 ## Current restart context (2026-12-31)
 
-PS2.a/b complete-local: [contact/service evidence](../PS2_B_CONTACT_SERVICE_EVIDENCE.md). Follow [current handoff](../THREAD_HANDOFF.md), [pipeline](../EXECUTION_PIPELINE.md), [selected Brasshaven circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Next PS2.c only: refresh exact successor transaction validation; reuse R4, review learned locality and X/Y familiarity/search, distinct-day credit, guidance, lawful crossing and map nonmutation. Connector only; no automatic Codex/Work/allowance escalation. If native needed update handoff and return prompt. G1–G6 parked, no new geography or phase promotion.
+PS2.a/b complete-local. Owner-selected [PS2.c contextual spatial locality](../PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md) active: PS2.c.0 stabilization, refresh exact successor UI/fixture validation; after clear, next PS2.c.1 minimum lawful Market Ring connected geography on continuation. Backend Momentum/Stamina concurrent separate owner lane; coordinate shared seams, exact expected-SHA writes, no resource logic edits here. Follow [handoff](../THREAD_HANDOFF.md), [pipeline](../EXECUTION_PIPELINE.md), [selected circuit](../PS1_B_SELECTED_PLAYABLE_CIRCUIT.md). Connector only, no automatic Codex/Work/allowance escalation. No broad geography, no phase promotion.
 
 ## Retained restart context (2026-12-29)
 

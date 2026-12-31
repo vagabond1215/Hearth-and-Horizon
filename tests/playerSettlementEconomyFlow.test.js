@@ -86,12 +86,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(board.trade.currentShop, null, 'known shared coordinates cannot bypass a closed stall');
     advanceWorldTime(state, merchant.nextAvailableInSeconds);
     board = createSettlementServiceBoard(state);
-    assert.equal(board.trade.currentShop.poiId, 'poi-bastok-markets-carmelide', 'the I-8 workshop coordinate should also expose the real Mae Oris merchant');
-    const unaffordableWater = board.trade.buyOffers.find((offer) => offer.itemId === 'flask-of-water');
-    assert.ok(unaffordableWater, 'current merchant should expose real stock even when the player cannot afford it yet');
-    assert.equal(unaffordableWater.affordable, false);
-    assert.equal(unaffordableWater.action, null);
-    assert.match(unaffordableWater.blocker, /Needs 8 Coin more/);
+    assert.equal(board.trade.currentShop, null, 'opening hours do not grant access from a different venue at the same address');
 
     const beforeWork = state.worldTime.totalSeconds;
     const started = startProductionWork(state, smelt.action.payload.processId, { containerId: smelt.action.payload.containerId });
@@ -109,7 +104,14 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.ok(ingot.provenance.some((entry) => entry.sourceId === 'process-redstone-copper-ingot'));
     assert.ok(ingot.provenance[0].data.inputSources.some((entry) => entry.itemId === 'item-redstone-copper-ore'));
 
+    assert.equal(useKnownPoi(state, 'poi-bastok-markets-carmelide', 'shop').ok, true);
     board = createSettlementServiceBoard(state);
+    assert.equal(board.trade.currentShop.poiId, 'poi-bastok-markets-carmelide');
+    const unaffordableWater = board.trade.buyOffers.find((offer) => offer.itemId === 'flask-of-water');
+    assert.ok(unaffordableWater);
+    assert.equal(unaffordableWater.affordable, false);
+    assert.equal(unaffordableWater.action, null);
+    assert.match(unaffordableWater.blocker, /Needs 8 Coin more/);
     const ingotOffer = board.trade.sellOffers.find((offer) => offer.itemId === 'item-redstone-copper-ingot');
     assert.ok(ingotOffer);
     assert.equal(ingotOffer.unitPriceCoin, 22);
@@ -152,6 +154,7 @@ test('0.7.200 settlement loop turns regional material into a semantic work-or-tr
     assert.equal(state.worldTime.totalSeconds - recoveryStartedAt, 3600);
     assert.equal(state.player.resources.hp, createSettlementServiceBoard(state).recovery.maxHp);
 
+    assert.equal(useKnownPoi(state, 'poi-bastok-markets-reinberta', 'guild').ok, true);
     const uiState = createUiState({ screen: 'game', activeView: 'craft' });
     const listHtml = renderGameScreen(createGameViewModel(state, uiState), uiState);
     assert.match(listHtml, /Smelt Redstone Copper/);

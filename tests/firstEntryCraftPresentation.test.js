@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createInitialState } from '../js/text/gameState.js';
-import { renderGameScreen } from '../js/text/ui/domRenderer.js';
+import { renderGameScreen, renderDomApp } from '../js/text/ui/domRenderer.js';
 import { createGameViewModel } from '../js/text/ui/gameViewModel.js';
 
 test('craft puts currency in shared status and hides empty recipe learning controls', () => {
@@ -10,7 +10,7 @@ test('craft puts currency in shared status and hides empty recipe learning contr
     const model = createGameViewModel(state, ui);
     const html = renderGameScreen(model, ui);
     assert.equal(model.character.walletCoin, state.player.wallet.coin);
-    assert.match(html, /class="status-column"[\s\S]*aria-label="Wallet"/);
+    assert.match(html, /class="header-disclosure character-heading"[\s\S]*data-wallet-total=/);
     assert.doesNotMatch(html, /Optional study \(legacy\)|Select a recipe directly\.|on hand ·/);
     if (!(model.settlementServices.lessons ?? []).length) assert.doesNotMatch(html, /<summary>Learn recipes<\/summary>/);
 });
@@ -65,9 +65,12 @@ test('wallet displays one numeric balance with collapsed equivalent denomination
     const ui = { activeView: 'craft' };
     const model = createGameViewModel(state, ui);
     const html = renderGameScreen({ ...model, character: { ...model.character, walletCoin: 57 } }, ui);
-    assert.match(html, /<details class="wallet-disclosure" aria-label="Wallet"><summary/);
-    assert.match(html, /data-wallet-total="57">57<\/span>/);
-    assert.match(html, /Equivalent denominations: 1 Silver, 1 Brass, 2 Cold Iron/);
+    assert.match(html, /data-wallet-total="57">◉ 57<\/small>/);
+    assert.equal((html.match(/data-wallet-total=/g) ?? []).length, 1);
+    state.player.wallet.coin = 57;
+    const drawer = renderDomApp({state, uiState:{screen:'game',activeView:'craft',modal:'characterInfo'}, session:{loggedIn:true}});
+    assert.match(drawer, /<details class="wallet-disclosure" aria-label="Wallet"><summary/);
+    assert.match(drawer, /Equivalent denominations: 1 Silver, 1 Brass, 2 Cold Iron/);
 });
 
 

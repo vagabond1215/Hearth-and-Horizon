@@ -21,7 +21,7 @@ test('DOM dialogs are named siblings of the inert screen and keep account fields
         const uiState = createUiState({ screen, modal });
         const html = renderDomApp({ state, uiState, session });
         assert.ok(html.includes('<div inert>'));
-        assert.match(html, /<\/div>\s*<div class="modal-backdrop"/);
+        assert.match(html, /<\/div>\s*<div class="modal-backdrop(?: [^"]*)?"/);
         assert.ok(html.includes('role="dialog" aria-modal="true" aria-labelledby="modal-title"'));
         assert.ok(html.includes(`<h2 id="modal-title">${title}</h2>`));
         assert.ok(html.includes('data-intent="ui.modal.close"'));
@@ -112,7 +112,8 @@ test('DOM game shell omits exploration map and compass in safe settlement locali
     assert.match(html, /Thornwall Southgate/);
     assert.match(html, /aria-label="Context actions"/);
     assert.match(html, /Search what you know or can do/);
-    assert.match(html, /aria-label="Character status"/);
+    assert.match(html, /class="header-disclosure character-heading"/);
+    assert.doesNotMatch(html, /class="status-column"/);
     assert.doesNotMatch(html, /Local Map/);
     assert.doesNotMatch(html, /<svg class="minimap"/);
     assert.doesNotMatch(html, /aria-label="Movement controls"/);
@@ -126,9 +127,11 @@ test('DOM game shell retains discovery-safe map and movement controls in wildern
     const uiState = createUiState({ screen: 'game', activeView: 'scene' });
     const html = renderGameScreen(createGameViewModel(state, uiState), uiState, { displayName: 'Local Player' });
 
-    const [workspace, rail] = html.split('<aside class="status-column"');
+    const workspace = html.slice(html.indexOf('<div class="game-content"'));
+    const rail = html.slice(html.indexOf('<aside class="game-rail"'), html.indexOf('<div class="game-content"'));
     assert.match(workspace, /data-scene-mode="wilderness".*class="scene-map-layout".*class="area-field-minimap".*class="context-bar".*class="movement-pad".*class="current-situation".*Historical Log/s);
-    assert.match(rail, /class="panel status-panel"/);
+    assert.match(rail, /aria-label="Game views"/);
+    assert.doesNotMatch(html, /class="status-column"/);
     assert.doesNotMatch(rail, /minimap|data-move|locality-directory|context-bar|scene-observations/);
     assert.match(html, /class="area-field-minimap" aria-label="Local minimap"/);
     assert.match(html, /<svg class="minimap"/);

@@ -296,7 +296,9 @@ try {
                     return bounds.width > 0 && bounds.height > 0
                         && Math.abs(bounds.width / bounds.height - 1.5) < .04
                         && bounds.width <= el.closest('.settlement-address-map').clientWidth + 1
-                        && getComputedStyle(layout).gridTemplateColumns.split(' ').length === 1;
+                        && layout.children.length === 1
+                        && !layout.querySelector('.status-column')
+                        && (getComputedStyle(layout).display !== 'grid' || getComputedStyle(layout).gridTemplateColumns.split(' ').length === 1);
                 }), true, 'Settlement map must have a stable 3:2 viewport and no empty status track');
             };
             await checkMapViewport();
@@ -307,7 +309,7 @@ try {
             await visible(directory);
             const nearbyTab = directory.getByRole('button', { name: 'Nearby', exact: true });
             const areaTab = directory.getByRole('button', { name: 'Area', exact: true });
-            const beforeDirectoryTime = await page.locator('.time-status').innerText();
+            const beforeDirectoryTime = await page.locator('[data-world-time]').getAttribute('data-world-time');
             const beforeDirectoryActions = await scene.locator('.context-bar').innerText();
             assert.equal(await scene.getByRole('heading', {name:'Places',exact:true}).count(),0);
             const navigationRows = scene.locator('.scene-observations .scene-observation-row');
@@ -323,7 +325,7 @@ try {
             await nearbyTab.click();
             assert.equal(await nearbyTab.getAttribute('aria-pressed'), 'true');
             assert.equal(await directory.getByRole('list', {name:'Nearby known points'}).count(), 1);
-            assert.equal(await page.locator('.time-status').innerText(), beforeDirectoryTime);
+            assert.equal(await page.locator('[data-world-time]').getAttribute('data-world-time'), beforeDirectoryTime);
             assert.equal(await scene.locator('.context-bar').innerText(), beforeDirectoryActions);
             await shot('05-directory-nearby');
             await page.setViewportSize({width:390,height:844});
@@ -355,7 +357,7 @@ try {
         await checkpoint('paced locality search', async () => {
             const contextActions = page.getByRole('region', { name: 'Context actions' });
             const look = contextActions.getByRole('button', { name: 'Observe', exact: true });
-            const before = await page.locator('.time-status').innerText();
+            const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
             await look.click();
             const pending = page.locator('[data-locality-search]').first();
             await visible(pending);
@@ -375,7 +377,7 @@ try {
             assert.equal(await page.locator('[data-context-action]:not([disabled])').count(), 0);
             await shot('05-paced-locality-search');
             await pending.waitFor({ state: 'detached', timeout: 15000 });
-            assert.notEqual(await page.locator('.time-status').innerText(), before);
+            assert.notEqual(await page.locator('[data-world-time]').getAttribute('data-world-time'), before);
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'settlement');
             const current = page.locator('.current-situation .activity-feed-lines');
             const navigation = await page.locator('.scene-controls [data-context-action], .scene-controls [data-information-action]').allInnerTexts();
@@ -427,18 +429,18 @@ try {
         await nav.getByRole('button', { name: 'Area', exact: true }).click();
         const wander = () => page.getByRole('region', { name: 'Context actions' }).getByRole('button', { name: /^(Wander|Keep Wandering)$/ });
         for (const choice of ['continue', 'stop']) {
-            const before = await page.locator('.time-status').innerText();
+            const before = await page.locator('[data-world-time]').getAttribute('data-world-time');
             await wander().click();
             await page.getByRole('button', { name: 'Pause at next observation', exact: true }).click();
             const decision = page.locator('[data-locality-choice="continue"]');
             await visible(decision);
             const token = await decision.getAttribute('data-decision-token');
-            const frozenTime = await page.locator('.time-status').innerText();
+            const frozenTime = await page.locator('[data-world-time]').getAttribute('data-world-time');
             assert.notEqual(frozenTime, before);
             const arc = page.locator('[data-locality-search] .locality-progress-arc');
             const frozenOffset = await arc.getAttribute('stroke-dashoffset');
             await page.waitForTimeout(1100);
-            assert.equal(await page.locator('.time-status').innerText(), frozenTime);
+            assert.equal(await page.locator('[data-world-time]').getAttribute('data-world-time'), frozenTime);
             assert.equal(await arc.getAttribute('stroke-dashoffset'), frozenOffset);
             if (choice === 'continue') {
                 await shot('06-locality-decision');
@@ -452,13 +454,13 @@ try {
                 await visible(screen('game'));
                 await visible(page.locator('[data-locality-choice="continue"]'));
                 assert.equal(await page.locator('[data-locality-choice="continue"]').getAttribute('data-decision-token'), token);
-                assert.equal(await page.locator('.time-status').innerText(), frozenTime);
+                assert.equal(await page.locator('[data-world-time]').getAttribute('data-world-time'), frozenTime);
                 assert.equal(await page.locator('[data-locality-search] .locality-progress-arc').getAttribute('stroke-dashoffset'), frozenOffset);
             }
             await page.locator('[data-locality-choice="' + choice + '"]').click();
             await page.locator('[data-locality-search]').first().waitFor({ state: 'detached', timeout: 15000 });
-            if (choice === 'stop') assert.equal(await page.locator('.time-status').innerText(), frozenTime);
-            else assert.notEqual(await page.locator('.time-status').innerText(), frozenTime);
+            if (choice === 'stop') assert.equal(await page.locator('[data-world-time]').getAttribute('data-world-time'), frozenTime);
+            else assert.notEqual(await page.locator('[data-world-time]').getAttribute('data-world-time'), frozenTime);
             assert.equal(await page.locator('.scene-view').getAttribute('data-scene-mode'), 'settlement');
         }
     });
@@ -467,11 +469,11 @@ try {
         const nav = page.getByRole('navigation', { name: 'Game views' });
         await visible(nav);
         const labels = ['Area', 'Character', 'Spellbook', 'Journal', 'Codex', 'Craft', 'World'];
-        assert.deepEqual(await nav.getByRole('button').allTextContents(), labels);
+        assert.deepEqual(await nav.getByRole('button').evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-label'))), labels);
         for (const [index, label] of labels.entries()) {
             const button = nav.getByRole('button', { name: label, exact: true });
             await button.press(index % 2 ? 'Enter' : 'Space');
-            assert.equal(await nav.locator('[aria-current="page"]').innerText(), label);
+            assert.equal(await nav.locator('[aria-current="page"]').getAttribute('aria-label'), label);
             assert.ok(await button.evaluate(el => el === document.activeElement
                 && el.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none'), label + ' lost keyboard focus');
             assert.ok(await nav.evaluate(row => {
