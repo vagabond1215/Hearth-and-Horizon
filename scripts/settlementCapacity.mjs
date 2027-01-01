@@ -17,5 +17,5 @@ export function assessSettlementCapacity({layout,population,densityPeoplePerKm2,
   return {id:d.id,eligibleCells:eligible,eligibleAreaKm2:areaKm2,estimatedResidentialAreaKm2:areaKm2*residentialShare,estimatedCapacity:Math.floor(targets.reduce((n,v)=>n+v.densityPeoplePerKm2,0)*t.cellMeters**2/1e6*residentialShare),...(densityPolicy?{densityTargets:targets}:{})};
  });
  const estimatedCapacity=districts.reduce((n,d)=>n+d.estimatedCapacity,0);
- return {revision:1,canonical:false,legalEdge:false,requestedPopulation:population,densityPeoplePerKm2,residentialShare,...(densityPolicy?{densityPolicy:structuredClone(densityPolicy),distanceMetric:'euclidean-meters'}:{}),estimatedCapacity,unmetPopulation:Math.max(0,population-estimatedCapacity),status:estimatedCapacity>=population?'target-within-estimated-capacity':'target-exceeds-estimated-capacity',districts};
+ return {revision:1,canonical:false,legalEdge:false,requestedPopulation:population,densityPeoplePerKm2,residentialShare,...(densityPolicy?{densityPolicy:structuredClone(densityPolicy),distanceMetric:densityPolicy.distanceMetric??'euclidean-meters'}:{}),estimatedCapacity,unmetPopulation:Math.max(0,population-estimatedCapacity),status:estimatedCapacity>=population?'target-within-estimated-capacity':'target-exceeds-estimated-capacity',districts};
 }
