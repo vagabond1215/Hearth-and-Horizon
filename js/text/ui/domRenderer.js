@@ -23,6 +23,8 @@ const PRIMARY_NAV = Object.freeze([
     ['world', 'World'],
 ]);
 
+import { DEFAULT_GENERATOR_CONFIG, GENERATOR_OPTIONS } from './developerGeneratorWorkspace.js';
+import { SETTLEMENT_GENERATION_PROFILES } from '../data/settlementGenerationProfiles.js';
 import { DEVELOPER_DATABASE_FILES } from './developerDatabaseFiles.js';
 import { DEVELOPER_MODE } from '../developerMode.js';
 
@@ -175,10 +177,30 @@ function renderDeveloperToolsScreen(uiState) {
         <section class="developer-content panel">
             ${database ? `<h2>Database Files</h2>
                 <p class="muted">Read-only authored data modules. Open a file to view its source in a separate browser tab. Account and character saves are excluded.</p>
-                <ul class="developer-file-list">${DEVELOPER_DATABASE_FILES.map(file => `<li><a href="js/text/data/${escapeAttr(file)}" target="_blank" rel="noopener noreferrer">${escapeHtml(file)}</a></li>`).join('')}</ul>` : `<h2>World Builder</h2>
-                <p class="landing-copy">World, region, settlement and local site generators will be connected here as they become available. No generator is connected yet. This workspace does not modify character saves or canonical geography.</p>`}
+                <ul class="developer-file-list">${DEVELOPER_DATABASE_FILES.map(file => `<li><a href="js/text/data/${escapeAttr(file)}" target="_blank" rel="noopener noreferrer">${escapeHtml(file)}</a></li>`).join('')}</ul>` : renderGeneratorWorkspace(uiState)}
         </section>
     </section>`;
+}
+
+function renderGeneratorWorkspace(uiState) {
+    const config=uiState.developerGeneratorConfig ?? DEFAULT_GENERATOR_CONFIG;
+    const report=uiState.developerGeneratorReport;
+    return `<h2>World Builder</h2>
+        <p class="muted">Configure and inspect candidate inputs. No generator is connected yet. No character saves or canonical geography are modified.</p>
+        <form id="developer-generator-form" class="developer-generator-form">
+            <label>Generator <select name="generator">${GENERATOR_OPTIONS.map(id=>`<option value="${id}" ${config.generator===id?'selected':''}>${id[0].toUpperCase()+id.slice(1)}</option>`).join('')}</select></label>
+            <label>Settlement profile (city/village only) <select name="profileId">${SETTLEMENT_GENERATION_PROFILES.map(p=>`<option value="${escapeAttr(p.id)}" ${config.profileId===p.id?'selected':''}>${escapeHtml(p.id)} · revision ${p.revision}</option>`).join('')}</select></label>
+            <label>Local seed <input name="seed" inputmode="numeric" maxlength="10" value="${escapeAttr(config.seed)}"></label>
+            <button type="submit" class="primary-button">Inspect Configuration</button>
+            <button type="button" disabled>Generate Candidate (adapter unavailable)</button>
+        </form>
+        ${report?`<section aria-live="polite" tabindex="-1" id="developer-generator-report">
+            <h3>Configuration diagnostics</h3>
+            <p>${report.errors.length?'Invalid configuration':'Valid request format; generation unavailable'}</p>
+            <ul>${[...report.errors,...report.unresolved].map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>
+            ${report.suitability?`<p>Site eligibility: ${report.suitability.eligible?'eligible':'unresolved or incompatible'}</p><p>Missing requirements: ${escapeHtml(report.suitability.missing.join(', '))}</p>`:''}
+            <h3>Derived domain seeds</h3><dl>${Object.entries(report.domainSeeds).map(([key,value])=>`<dt>${escapeHtml(key)}</dt><dd>${value}</dd>`).join('')}</dl>
+        </section>`:''}`;
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {

@@ -1,3 +1,4 @@
+import { inspectGeneratorConfig } from './developerGeneratorWorkspace.js';
 import { startResearch, cancelResearch } from '../systems/researchEngine.js';
 import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
 import { getProductionDefinition } from '../data/productionCatalog.js';
@@ -163,13 +164,15 @@ export function createDomApp({ host }) {
             const opening = intent === 'ui.developerTools.open' && uiState.screen === 'menu' && !session.loggedIn && !uiState.modal;
             const closing = intent === 'ui.developerTools.close' && uiState.screen === 'developerTools';
             const switching = uiState.screen === 'developerTools' && ['ui.developerTools.generators', 'ui.developerTools.database'].includes(intent);
-            if (!opening && !closing && !switching) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
+            const inspecting = uiState.screen === 'developerTools' && uiState.developerToolsTab === 'generators' && intent === 'ui.developerTools.inspect';
+            if (!opening && !closing && !switching && !inspecting) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
             if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
-            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; }
+            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; }
+            if (inspecting) { uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; }
             if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
-                host.querySelector(opening ? '#developer-tools-title' : switching ? '[data-intent="' + intent + '"]' : '[data-intent="ui.developerTools.open"]')?.focus();
+                host.querySelector(opening ? '#developer-tools-title' : switching ? '[data-intent="' + intent + '"]' : inspecting ? '#developer-generator-report' : '[data-intent="ui.developerTools.open"]')?.focus();
             }
             return { ok: true };
         }
@@ -646,6 +649,12 @@ export function createDomApp({ host }) {
     }
 
     function handleSubmit(event) {
+        if (event.target.id === 'developer-generator-form') {
+            event.preventDefault();
+            const data = new FormData(event.target);
+            dispatch('ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed') });
+            return;
+        }
         if (event.target.id !== 'omnibox-form') return;
         event.preventDefault();
         if (uiState.modal) return;

@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: PS2.c.1a.2 settlement input contracts (2026-12-31)
+## Active checkpoint: DEV.WG.1b generator configuration (2026-12-31)
+
+Implemented isolated generator form, profile/seed validation, candidate request contract, pinned Brasshaven diagnostics and domain seeds. Generate disabled until actual adapter. Config/report ephemeral, cleared on close; no save or runtime mutation. Parent 09fc918b733f961da80e1cb6d657dfa502c4678b Check 53064510069/job 164317167328, R1 53064510077, R2 53064510201, Spatial 53064510133, fishing 53064510034 and Pages 53064508413 passed. No open PRs. Native tests/browser NOT RUN for successor. Next DEV.WG.2: connect existing Brasshaven generator via pure browser-compatible adapter, preserve exact legacy seed and snapshots, validate deterministic candidate output; no fake maps.
+
+### Prior settlement input checkpoint
 
 Implemented development-only reusable profiles, pinned Brasshaven instance, independent domain seed helper, suitability and input validation, focused tests and database file index. Unknown population, density, capacity, biome and waterfront remain explicit; no new runtime authority. Parent 133730bbb8d451983427f801766a0f6f99ffeb5b Spatial 53064331971 success; Check 53064332161 and other workflows pending at inspection; retain last successful hosted Check evidence. Native tests NOT RUN. Next DEV.WG.1b.
 
@@ -647,7 +651,7 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 Inspected 90fcb4c09182adaf98f1f8da6dea7ec54d86a84a, no open PRs. PS2.c.1a.1 source baseline complete-local; .1a.2 next; visual review outstanding.
 
-Hosted evidence: c1c259cc0ef360c7f10037c5fecadb0104089fd6 | Check 53062531509 | Job 164310717046 | success
+Hosted evidence: 09fc918b733f961da80e1cb6d657dfa502c4678b | Check 53064510069 | Job 164317167328 | success
 
 At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 
@@ -754,7 +758,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-DEV.WG.1b: implement isolated generator interface and adapter contract using settlementGenerationProfiles.js; expose only supported inputs, explicit unavailable capabilities and candidate diagnostics. Then DEV.WG.2 existing Brasshaven adapter before PS2.c.1a.3 native generation. No invented population or access; preserve resource lane and no automatic mode switch.
+DEV.WG.2: connect existing Brasshaven spatial generator through browser-compatible pure adapter; inspect dependency graph and snapshot loading, retain pinned seed and frame, candidate-only output and explicit errors. Native deterministic validation required in .1a.3. No runtime adoption or automatic mode switch.
 
 ### Earlier and parallel work
 

@@ -77,6 +77,9 @@ WG1–WG7 are deferred selectable world-generation work, not automatically autho
 
 ## Immediate next action and evidence
 
+DEV.WG.1b implemented configuration inspection and candidate request contract in developerGeneratorWorkspace.js. Generator execution remains disabled; DEV.WG.2 connects the real Brasshaven adapter next. No generated geometry or save writes.
+
+
 PS2.c.1a.2 implemented development-only [profile contracts](../js/text/data/settlementGenerationProfiles.js). Two reusable profile examples, pinned Brasshaven candidate, explicit null unknowns, independent local domain seeds and hard requirement screening. Existing pilot seed unchanged; world seed unknown. No canonical population or physical adoption. Profile selection remains incomplete (regional allocation and weighted selection deferred); authored pin does not satisfy missing freshwater evidence. DEV.WG.1b: implement isolated generator interface and adapter contract using settlementGenerationProfiles.js; expose only supported inputs, explicit unavailable capabilities and candidate diagnostics. Then DEV.WG.2 existing Brasshaven adapter before PS2.c.1a.3 native generation. No invented population or access; preserve resource lane and no automatic mode switch.
 
 

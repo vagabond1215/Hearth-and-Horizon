@@ -1557,3 +1557,7 @@ p {
 .developer-content { padding: 1rem; min-width: 0; }
 .developer-file-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .5rem; list-style: none; padding: 0; margin-top: 1rem; }
 .developer-file-list a { display: block; padding: .5rem; color: var(--accent-strong); overflow-wrap: anywhere; }
+
+.developer-generator-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .75rem; margin: 1rem 0; align-items: end; }
+.developer-generator-form label { display: grid; gap: .3rem; }
+#developer-generator-report dl { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; max-width: 32rem; }
