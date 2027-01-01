@@ -1,4 +1,4 @@
-// G5c4a: spatial projection of the screened Broad Bench candidate.
+// Generic candidate spatial projection of screened settlement approaches.
 // Raster cells are ownership/index samples, not a replacement road alignment.
 // No new runtime movement edges, facilities, buildings, or resource grants.
 import {assessLandUse} from './regionalLandEconomyPilot.mjs';
@@ -8,8 +8,9 @@ const key=(a,b)=>a<b?a+':'+b:b+':'+a;
 const addr=c=>c.x+','+c.y;
 const near=(t,i)=>{const [x,y]=xy(t,i);return [[x-1,y],[x+1,y],[x,y-1],[x,y+1]].filter(([a,b])=>a>=0&&a<t.width&&b>=0&&b<t.height).map(([a,b])=>b*t.width+a);};
 export function raster(t,points){
+ if(!Array.isArray(points)||!points.length||points.some(p=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)))throw Error('Invalid raster points');
  const cells=[];
- function add(x,y){const i=y*t.width+x,prev=cells.at(-1);if(i===prev)return;if(!dry(t.cells[i]))throw Error('Unsafe raster sample');if(prev!==undefined&&!near(t,prev).includes(i)){const [a,b]=xy(t,prev);const mid=[b*t.width+x,y*t.width+a].filter(j=>near(t,prev).includes(j)&&near(t,j).includes(i)&&dry(t.cells[j])).sort((a,b)=>a-b)[0];if(mid===undefined)throw Error('No dry raster connector');cells.push(mid);}cells.push(i);}
+ function add(x,y){if(x<0||y<0||x>=t.width||y>=t.height)throw Error('Raster outside terrain');const i=y*t.width+x,prev=cells.at(-1);if(i===prev)return;if(!dry(t.cells[i]))throw Error('Unsafe raster sample');if(prev!==undefined&&!near(t,prev).includes(i)){const [a,b]=xy(t,prev);const mid=[b*t.width+x,y*t.width+a].filter(j=>near(t,prev).includes(j)&&near(t,j).includes(i)&&dry(t.cells[j])).sort((a,b)=>a-b)[0];if(mid===undefined)throw Error('No dry raster connector');cells.push(mid);}cells.push(i);}
  for(let k=1;k<points.length;k++){const [x,y]=points[k-1],[a,b]=points[k],n=Math.max(1,Math.ceil(Math.hypot(a-x,b-y)*8));for(let j=0;j<=n;j++)add(Math.round(x+(a-x)*j/n),Math.round(y+(b-y)*j/n));}
  if(points.length===1)add(...points[0]);return cells;
 }
@@ -20,20 +21,23 @@ function connected(t,cells,root){const own=new Set(cells),seen=new Set([root]),q
 export function projectSettlementSpatial({canonical,services,seed,approach:m,summary,config}){
  const t=m.terrain,ids=config.districtIds;
  if(config.revision!==1||!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width<1||t.height<1||!Number.isFinite(t.cellMeters)||t.cellMeters<=0||t.cells.length!==t.width*t.height)throw Error('Invalid spatial input');
+ for(const [i,c] of t.cells.entries())if(!c||c.x!==i%t.width||c.y!==Math.floor(i/t.width)||![c.elevation,c.slope,c.moisture,c.suitability].every(Number.isFinite)||c.slope<0||c.suitability<0||c.suitability>100||typeof c.flood!=='boolean'||typeof c.kind!=='string'||!c.kind)throw Error('Unknown or invalid terrain sample '+i);
+ if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!id)||!Number.isInteger(config.expansionDepth)||config.expansionDepth<0||!Number.isInteger(config.sectorRoadBudget)||config.sectorRoadBudget<1||!Number.isFinite(config.minimumSuitability)||config.minimumSuitability<0||config.minimumSuitability>100)throw Error('Invalid projection configuration');
  const anchors=new Map(m.anchors.map(a=>[a.id,a.cell])),owner=new Map(),edges=new Map(),portals=[],routes=[];
  const claim=(i,id)=>{if(owner.has(i)&&owner.get(i)!==id)throw Error('Conflicting road ownership');owner.set(i,id);};
  for(const r of m.routes){
-  if(r.status!=='development-candidate')throw Error('Missing screened road');
+  if(r.status!=='development-candidate'||r.legalEdge!==false||!ids.includes(r.from)||!anchors.has(r.to))throw Error('Missing screened road');
   const path=raster(t,r.points),isDistrict=ids.includes(r.to),cut=isDistrict?Math.floor(path.length/2):path.length;
   const routeId=r.from+'->'+r.to;
   for(let k=0;k<path.length;k++)claim(path[k],k<cut?r.from:r.to);
   for(let k=1;k<path.length;k++){const a=path[k-1],b=path[k],id=key(a,b);if(!edges.has(id))edges.set(id,{a:Math.min(a,b),b:Math.max(a,b),routeIds:[],legalEdge:false});const e=edges.get(id);if(!e.routeIds.includes(routeId))e.routeIds.push(routeId);}
   const fromCell=isDistrict?path[cut-1]:path.at(-1),toCell=isDistrict?path[cut]:null;
   portals.push({id:routeId,from:r.from,to:r.to,fromCell,toCell,kind:isDistrict?'district-crossing':config.thresholdKinds[r.to]??'regional-exit',legalEdge:false});
-  routes.push({...summary.routes.find(v=>v.from===r.from&&v.to===r.to),id:routeId,indexCells:path});
+  routes.push({...summary.routes.find(v=>v.from===r.from&&v.to===r.to),id:routeId,indexCells:path,legalEdge:false});
  }
  const reserved=new Set(config.reservedCells);
  if([...reserved].some(i=>!Number.isInteger(i)||i<0||i>=t.cells.length))throw Error('Invalid reserved cell');
+ for(const id of ids){const i=anchors.get(id);if(!Number.isInteger(i)||!dry(t.cells[i])||reserved.has(i)&&!owner.has(i))throw Error('Infeasible district anchor '+id);claim(i,id);}
  const roadOwner=new Map(owner);
  // Flood expansion from existing owned centerlines, only across dry four-neighbor
  // samples. Keep a small development envelope and reserve other terrain.

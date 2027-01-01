@@ -843,3 +843,6 @@ Resource meter thickness increased by 20% (7px to 8.4px); header geometry unchan
 
 ### DEV.WG.2a extraction checkpoint (validation pending)
 Generic spatial projection extracted into `scripts/settlementSpatialProjection.mjs`; Brasshaven retains its wrapper, reserved-corridor construction and renderer. Existing algorithms and output shape retained by design, not yet proven by native regression. Next: focused generic fixtures, terrain validation, profile/provenance contract and pinned parity. Do not advance DEV.WG.2b. No runtime authority change.
+
+
+DEV.WG.2a hardening checkpoint: prior extraction hosted Check 53075153114 and all four browser workflows passed, including exact pinned JSON/SVG parity. Added generic inland and single-anchor fixtures, finite terrain validation, raster bounds and route authority checks. New commit CI pending; profile/provenance contract and reserved-road overlap policy remain open. No promotion.
