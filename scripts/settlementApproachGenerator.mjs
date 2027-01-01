@@ -12,7 +12,7 @@ export function generateSettlementApproach({terrain,seed,context,config}){
  const routes=connectApproachAnchors(terrain,anchors,config.connections);
  const regionalApproaches=config.regionalApproaches.map(r=>{
   const fromCell=cell(r.from),toCell=cell(r.to);
-  if(r.crossingPolicy&&r.crossingPolicy.orientation!=='north-south')return {id:r.id,from:r.from,to:r.to,approach:{status:'crossing-orientation-unresolved',legalEdge:false},crossingScreen:null};
+  if(r.crossingPolicy&&!['north-south','east-west','auto'].includes(r.crossingPolicy.orientation))return {id:r.id,from:r.from,to:r.to,approach:{status:'crossing-orientation-unresolved',legalEdge:false},crossingScreen:null};
   return {id:r.id,from:r.from,to:r.to,...screenRegionalApproach(terrain,{fromCell,toCell,identity:{routeId:r.id,destination:r.destination??null},policy:r.crossingPolicy??null})};
  });
  const waterfronts=config.waterfronts.map(w=>{

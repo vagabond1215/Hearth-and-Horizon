@@ -70,12 +70,35 @@ export function landing(t,river,quay){
  const approach=shortRoad(t,quay,bank.a);
  return {status:ok(approach)?'roadhead-candidate-landing-unresolved':'roadhead-unresolved',fromCell:quay,bankCell:bank.a,waterCell,approach:roadSummary(approach),shoreRunMeters:distance(t,bank.a,waterCell),bankAboveConditionedHead:round(t.cells[bank.a].elevation-head),navigation:'not-established',floodClearance:'not-established',legalEdge:false,built:false};
 }
+// Transpose the screening frame only; road solving stays in original terrain.
+export function transposeCrossingFrame(t){
+ const toOriginal=i=>(i%t.height)*t.width+Math.floor(i/t.height);
+ const toTransposed=i=>(i%t.width)*t.height+Math.floor(i/t.width);
+ const terrain={...t,width:t.height,height:t.width,cells:Array.from({length:t.cells.length},(_,i)=>{const c=t.cells[toOriginal(i)];return {...c,x:c.y,y:c.x};}),river:t.river?.map(r=>({...r,cell:toTransposed(r.cell)}))};
+ return {terrain,toOriginal,toTransposed};
+}
+export function orientedCrossingCandidates(t,from,to,policy){
+ const orientation=policy.orientation??'north-south';
+ if(!['north-south','east-west','auto'].includes(orientation))throw Error('Unsupported crossing orientation');
+ const result=[];
+ for(const axis of orientation==='auto'?['north-south','east-west']:[orientation]){
+  const frame=axis==='east-west'?transposeCrossingFrame(t):{terrain:t,toOriginal:i=>i,toTransposed:i=>i};
+  const a=frame.toTransposed(from),b=frame.toTransposed(to),reverse=Math.floor(a/frame.terrain.width)>Math.floor(b/frame.terrain.width);
+  const ramp=r=>r&&({...r,groundCell:frame.toOriginal(r.groundCell),abutmentCell:frame.toOriginal(r.abutmentCell)});
+  for(const c of crossingCandidates(frame.terrain,bankColumns(frame.terrain),reverse?b:a,reverse?a:b,policy)){
+   const first=reverse?c.southRamp:c.northRamp,last=reverse?c.northRamp:c.southRamp;
+   result.push({...c,orientation:axis,northCell:frame.toOriginal(reverse?c.southCell:c.northCell),southCell:frame.toOriginal(reverse?c.northCell:c.southCell),spanCells:(reverse?[...c.spanCells].reverse():c.spanCells).map(frame.toOriginal),northRamp:ramp(first),southRamp:ramp(last)});
+  }
+ }
+ return result.sort((a,b)=>Number(b.screened)-Number(a.screened)||a.score-b.score||a.northCell-b.northCell||a.southCell-b.southCell);
+}
+
 export function screenRegionalApproach(t,{fromCell:market,toCell:south,identity={},policy=null,maxEvaluations=4}){
  if(!dry(t.cells[market])||!dry(t.cells[south]))throw Error('Infeasible regional approach endpoints');
  if(!Number.isInteger(maxEvaluations)||maxEvaluations<0)throw Error('Invalid crossing evaluation budget');
  const river=bankColumns(t);
  const direct=shortRoad(t,market,south);
- const crossingOptions=policy===null?[]:crossingCandidates(t,river,market,south,policy);
+ const crossingOptions=policy===null?[]:policy.orientation?orientedCrossingCandidates(t,market,south,policy):crossingCandidates(t,river,market,south,policy);
  const evaluated=[];let crossing=null;
  if(!ok(direct))for(const c of crossingOptions.filter(v=>v.screened).slice(0,maxEvaluations)){
   const before=shortRoad(t,market,c.northRamp.groundCell),after=shortRoad(t,c.southRamp.groundCell,south);

@@ -867,3 +867,6 @@ DEV.WG.2b assembly checkpoint: 50b5afeb02e4b23b71b18af8396adb7a312ecc1e all five
 
 
 DEV.WG.2b coastal checkpoint: b6ac560f8a1f24da20eab255b535585ea796ac54 Check 53107369896, Spatial 53107369910 and R1 53107370018 passed; R2 and fishing running at inspection. Added deterministic cardinal coastal roadhead screening, bounded eight candidate road attempts, no navigation or flood authority; generic assembly invokes it. Arbitrary crossing orientation remains unresolved; next extract orientation-neutral crossing geometry and test parity. Successor CI pending.
+
+
+DEV.WG.2b orientation checkpoint: f47caa06afa3eac6100e3e1b16db19eaaf86ff80 all five hosted workflows passed (Check 53107910058). Added north-south/east-west/auto cardinal crossing screening via reversible rectangular terrain frame, reverse travel endpoint handling, original-frame road solving and fixture. Legacy no-orientation policy unchanged for pinned parity. Diagonal spans not implemented; generic oriented outputs retain legacy northCell/southCell names as from/to fields, requiring normalization before downstream use. Successor CI pending; next adapter parity and integration contract. No runtime authority.
