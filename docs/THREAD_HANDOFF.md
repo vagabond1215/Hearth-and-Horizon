@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: Developer Tools tabs and file browser (2026-12-31)
+## Active checkpoint: PS2.c.1a.2 settlement input contracts (2026-12-31)
+
+Implemented development-only reusable profiles, pinned Brasshaven instance, independent domain seed helper, suitability and input validation, focused tests and database file index. Unknown population, density, capacity, biome and waterfront remain explicit; no new runtime authority. Parent 133730bbb8d451983427f801766a0f6f99ffeb5b Spatial 53064331971 success; Check 53064332161 and other workflows pending at inspection; retain last successful hosted Check evidence. Native tests NOT RUN. Next DEV.WG.1b.
+
+### Prior Developer Tools checkpoint
 
 Owner requested top Generators and Database Files tabs and Close Dev Tools. Implemented responsive workspace, read-only source links for 131 shipped top-level data modules, focus restoration and isolated tab state. No save or account files; no editing or generator execution. Static file index must be refreshed when data modules are added/removed; future generated manifest may automate this. Removed landing-card classes from sandbox so onboarding reset control cannot attach. Native/browser execution NOT RUN for this change. Parent c1c259cc0ef360c7f10037c5fecadb0104089fd6 Check 53062531509/job 164310717046, R1 53062531476, Spatial 53062531461, fishing 53062531486, village 53062531458 and Pages 53062529925 passed; R2 53062531546 pending at inspection. Next PS2.c.1a.2 unchanged.
 
@@ -750,7 +754,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-PS2.c.1a.2: define minimal reusable settlement profile and actual Brasshaven instance input contract, pinned seed/revisions, regional constraints and unknowns; inspect existing scale/site/economy inputs and preserve canonical anchors. Use [source manifest](map-pilots/brasshaven-generation-source-manifest.json) and [baseline report](map-pilots/PS2_C1A1_GENERATION_BASELINE.md). No invented population or access. Native rerun in .1a.3; actual PS2.c.0 screenshot review before dependent runtime adoption. Preserve resource lane; no automatic mode switch.
+DEV.WG.1b: implement isolated generator interface and adapter contract using settlementGenerationProfiles.js; expose only supported inputs, explicit unavailable capabilities and candidate diagnostics. Then DEV.WG.2 existing Brasshaven adapter before PS2.c.1a.3 native generation. No invented population or access; preserve resource lane and no automatic mode switch.
 
 ### Earlier and parallel work
 

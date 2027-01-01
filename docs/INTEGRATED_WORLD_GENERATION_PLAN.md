@@ -77,6 +77,9 @@ WG1–WG7 are deferred selectable world-generation work, not automatically autho
 
 ## Immediate next action and evidence
 
+PS2.c.1a.2 implemented development-only [profile contracts](../js/text/data/settlementGenerationProfiles.js). Two reusable profile examples, pinned Brasshaven candidate, explicit null unknowns, independent local domain seeds and hard requirement screening. Existing pilot seed unchanged; world seed unknown. No canonical population or physical adoption. Profile selection remains incomplete (regional allocation and weighted selection deferred); authored pin does not satisfy missing freshwater evidence. DEV.WG.1b: implement isolated generator interface and adapter contract using settlementGenerationProfiles.js; expose only supported inputs, explicit unavailable capabilities and candidate diagnostics. Then DEV.WG.2 existing Brasshaven adapter before PS2.c.1a.3 native generation. No invented population or access; preserve resource lane and no automatic mode switch.
+
+
 PS2.c.1a.1 source inspection complete-local at 90fcb4c09182adaf98f1f8da6dea7ec54d86a84a; [manifest](map-pilots/brasshaven-generation-source-manifest.json) and [report](map-pilots/PS2_C1A1_GENERATION_BASELINE.md). PS2.c.1a.2: define minimal reusable settlement profile and actual Brasshaven instance input contract, pinned seed/revisions, regional constraints and unknowns; inspect existing scale/site/economy inputs and preserve canonical anchors. Use [source manifest](map-pilots/brasshaven-generation-source-manifest.json) and [baseline report](map-pilots/PS2_C1A1_GENERATION_BASELINE.md). No invented population or access. Native rerun in .1a.3; actual PS2.c.0 screenshot review before dependent runtime adoption. Preserve resource lane; no automatic mode switch.
 
 Historical initial instruction:

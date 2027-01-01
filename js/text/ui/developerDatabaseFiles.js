@@ -110,6 +110,7 @@ export const DEVELOPER_DATABASE_FILES = Object.freeze([
     "sandoriaCityMaps.js",
     "seedEntities.js",
     "settlementAddressRegistry.js",
+    "settlementGenerationProfiles.js",
     "shopCatalogs.js",
     "skillCaps.js",
     "socialRequirements.js",
