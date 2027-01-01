@@ -32,3 +32,29 @@ test('generic inland assembly needs neither waterfront nor regional connections'
  assert.equal(generateSettlementApproach(input).waterfronts[0].status,'no-coastal-bank-candidate');
  delete terrain.cells[0].elevation;assert.throws(()=>generateSettlementApproach(input),/Unknown or invalid approach terrain/);
 });
+
+test('contrasting agricultural and compact profiles produce distinct physical development',()=>{
+ const terrain={width:4,height:4,cellMeters:10,cells:Array.from({length:16},(_,i)=>({x:i%4,y:Math.floor(i/4),elevation:10,slope:0,suitability:90,moisture:30,flood:false,kind:'lowland'}))};
+ const context={revision:1,canonical:false,legalEdge:false,localSeed:12,profiles:[{id:'village-agricultural',revision:1}],frame:{id:'fixture',width:4,height:4,cellMeters:10,originMeters:[0,0],axis:'x-east-y-south',sampleConvention:'cell-center'},terrainSource:{mode:'independent-seeded',id:'fixture',revision:1,provenance:'test'},region:null,population:null,densityPeoplePerKm2:null,industry:null,landUse:null,authoredConstraints:null};
+ const config={revision:1,anchors:[{id:'farm',kind:'outdoor',target:[1,1]}],connections:[],regionalApproaches:[],waterfronts:[]};
+ const input={terrain,seed:12,context,config},a=generateSettlementApproach(input);
+ assert.deepEqual(a,generateSettlementApproach(input));assert.equal(a.canonical,false);assert.deepEqual(a.waterfronts,[]);
+ const projection={revision:1,districtIds:['farm'],expansionDepth:1,sectorRoadBudget:4,minimumSuitability:45,reservedCells:[0],thresholdKinds:{},placeSpaces:{},poiThresholds:{}};
+ const canonical={places:[{id:'farm',width:1,height:1,start:{x:0,y:0}}],links:[],pois:[],sourceCommit:'fixture'};
+ const services={facilities:[],shops:[],guilds:[],regionalStops:[],sourceCommit:'fixture'};
+
+ const common={approach:a,canonical,services,config:{...projection,expansionDepth:3},maximumFootprintCells:16};
+ const agriculture={plotsPerSide:1,coverage:0,setbackMeters:0,floors:1,requireStreetFrontage:false};
+ const sparse={...common,landPolicy:{population:0,densityPeoplePerKm2:1000,shares:{residential:.4,commercial:0,industrial:0,agricultural:.6,civic:0,open:0}},parcelPolicy:{minimumPlotMeters:5,maximumCoverage:.25,minimumSetbackMeters:1,maximumFloors:1,floorAreaPerPerson:40},nonresidentialPolicies:{agricultural:agriculture}};
+ const dense={...common,landPolicy:{population:0,densityPeoplePerKm2:20000,shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}},parcelPolicy:{minimumPlotMeters:5,maximumCoverage:.64,minimumSetbackMeters:1,maximumFloors:3,floorAreaPerPerson:20},nonresidentialPolicies:{agricultural:agriculture}};
+ const rural=generateSettlementDetail(sparse),urban=generateSettlementDetail(dense);
+ assert.ok(rural.candidate.nonresidential.metrics.agricultural.plotAreaM2>0);
+ assert.equal(urban.candidate.nonresidential.metrics.agricultural.plotAreaM2,0);
+ assert.ok(urban.candidate.parcels.estimatedOccupancy>rural.candidate.parcels.estimatedOccupancy);
+ for(const [input,result] of [[sparse,rural],[dense,urban]]){
+  assert.deepEqual(result,generateSettlementDetail(input));
+  assert.equal(result.canonical,false);assert.equal(result.legalEdge,false);
+  const cells=result.candidate.land.assignments.map(v=>v.cell);
+  assert.equal(new Set(cells).size,cells.length);assert.ok(!cells.includes(0));
+ }
+});
