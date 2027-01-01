@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: DEV.WG.1b generator configuration (2026-12-31)
+## Active checkpoint: generic terrain-aware settlement direction (2026-12-31)
+
+Owner selected generic settlement engine with local topography as primary input. Revised DEV.WG.2a–e in integrated plan, direction, policy, pipeline and PS2.c. No generator refactor executed yet. Parent 49393b5e715ccbd7fdd4cbfea3fb51d4232b32f5 Check 53068700785/job 164330878062 failed 2/1424 tests (overescaped seed regex rejects valid seeds); corrected regex in this checkpoint, successor validation pending. R1 53068700844, R2 53068700875, Spatial 53068700849, fishing 53068700916, village 53068700834, Pages 53068699692 passed. No open PRs. Last successful Check remains 09fc918. No native execution or browser review in connector. Next DEV.WG.2a only; preserve resource lane and candidate authority.
+
+### Prior generator configuration checkpoint
 
 Implemented isolated generator form, profile/seed validation, candidate request contract, pinned Brasshaven diagnostics and domain seeds. Generate disabled until actual adapter. Config/report ephemeral, cleared on close; no save or runtime mutation. Parent 09fc918b733f961da80e1cb6d657dfa502c4678b Check 53064510069/job 164317167328, R1 53064510077, R2 53064510201, Spatial 53064510133, fishing 53064510034 and Pages 53064508413 passed. No open PRs. Native tests/browser NOT RUN for successor. Next DEV.WG.2: connect existing Brasshaven generator via pure browser-compatible adapter, preserve exact legacy seed and snapshots, validate deterministic candidate output; no fake maps.
 
@@ -758,7 +762,7 @@ Deferred outside PSE-03 are independent homeland and spawn choices, inherited un
 
 ## Next bounded action
 
-DEV.WG.2: connect existing Brasshaven spatial generator through browser-compatible pure adapter; inspect dependency graph and snapshot loading, retain pinned seed and frame, candidate-only output and explicit errors. Native deterministic validation required in .1a.3. No runtime adoption or automatic mode switch.
+DEV.WG.2a: reconcile successor seed-validation Check, inspect full brasshavenSpatialPilot.mjs and its approach/summary dependencies, extract generic spatial projection with explicit metric terrain, screened approaches, district/threshold roles, reservations and authored constraints. Keep Brasshaven thin wrapper and pinned manifest parity; test contrasting IDs and terrain rejection. Do not implement .2b–e yet. If native execution is needed, persist precise Codex handoff and return prompt; no automatic mode switch. See integrated generation plan.
 
 ### Earlier and parallel work
 

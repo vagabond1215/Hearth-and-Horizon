@@ -51,3 +51,7 @@ At c7db9c2d58470c2399194963ff1733c0fa9a7a40, Check 53042474913/job 164245002381 
 ### PS2.c.1 independent preparation
 
 At 496c4a2febb58e5e01073ab66de79d77bccb53e3, Check 53045954866/job 164256520824, R1 53045954887, Spatial 53045954923, Mistmere fishing 53045954873, village 53045954909 and R2 53045954838 all passed. No open PRs. Independent PS2.c.1 preparation persisted in [Market Ring candidate](map-pilots/PS2_C1_MARKET_RING_CONNECTED_AREA.md): four outdoor sample groups, eleven unique authored POIs, three proposed nonlegal passages. Runtime normalized associations, road review, boundaries and legal edges unresolved. PS2.c.0 visual review outstanding; E4 NOT RUN. No runtime/resource/schema changes or automatic Codex/Work.
+
+## Owner refinement: generic terrain-aware generation dependency
+
+Before PS2.c.1a.3, execute DEV.WG.2a–e as defined in the integrated generation plan: spatial core, approach core, detail/land use, deterministic contrasting fixtures, browser adapter. Local metric topography is a mandatory input. Brasshaven remains the pinned regression instance; no change to .1b–.1d adoption gates or later locality work.

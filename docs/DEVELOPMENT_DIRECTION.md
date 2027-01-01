@@ -31,6 +31,8 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 ## Geography and settlement generation
 
+Owner direction: one reusable terrain-aware settlement engine, with Brasshaven as a pinned instance. Local metric topography and hydrology constrain district placement, roads, land use and structures before geometry is produced. Profiles express requirements, not guaranteed footprints; infeasible or unknown requirements remain explicit. Inherited, seeded and reference terrain modes support controlled comparisons. See integrated generation plan DEV.WG.2a–e; preserve G1–G6 and candidate-only authority.
+
 Developer Tools is accessible from the logged-out landing page as a separate World Builder workspace. Candidate generation and inspection are isolated from character saves, QA grants and canonical adoption; see integrated plan for staged tooling.
 
 Owner-selected refinement: use a seeded world/continent foundation, regional inventory, reusable composable settlement profiles, world integration coordinator and specialized on-demand local generators. Establish world relationships before detailed geometry; persist adopted results and independent domain seeds/revisions. Existing authored world and Brasshaven remain pinned inputs. See [integrated generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md#seeded-hierarchical-generation-and-profile-driven-integration-owner-selected).

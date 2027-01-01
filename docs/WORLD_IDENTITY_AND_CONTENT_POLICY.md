@@ -285,3 +285,7 @@ If the answer to several of these is no, the content is not ready to become cano
 
 
 **Current monetary revision (Data92):** Coin is the unit of account (one 3g Cold Iron coin); Brass5, Silver50, Rose Gold500, Gold Finger10000 (20 Rose Gold), Mythril Crown5000000 (500 Fingers). Commercial display uses Coin below 10000 and Fingers plus remainder Coin above; Crown reserved for institutional/equivalent denomination breakdown. This supersedes Data91's 50000/12500000 CI values without changing numeric prices/balances. Gold finger75g is a conditional bullion estimate only. [Monetary authority](MONETARY_SYSTEM.md).
+
+## Generic settlement generation boundary (2026-12-31)
+
+Settlement profiles and generated local terrain are development inputs, not canonical identities or legal access. Shared terrain-aware algorithms must preserve authored anchors, parent geography and original-world naming; unsupported or infeasible requirements remain explicit. No terrain alteration, population invention or adoption by implication. See INTEGRATED_WORLD_GENERATION_PLAN.md DEV.WG.2a–e.
