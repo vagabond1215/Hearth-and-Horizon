@@ -1,6 +1,7 @@
 // Generic candidate spatial projection of screened settlement approaches.
 // Raster cells are ownership/index samples, not a replacement road alignment.
 // No new runtime movement edges, facilities, buildings, or resource grants.
+import {validateSpatialContext} from './settlementSpatialContext.mjs';
 import {assessLandUse} from './regionalLandEconomyPilot.mjs';
 const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','wetland','cliff'].includes(c.kind);
 const xy=(t,i)=>[i%t.width,Math.floor(i/t.width)];
@@ -18,11 +19,12 @@ function boundary(t,cells){
  const e=new Map();for(const i of cells){const [x,y]=xy(t,i),p=[[x,y],[x+1,y],[x+1,y+1],[x,y+1]];for(let k=0;k<4;k++){const a=p[k],b=p[(k+1)%4],s=a.join(',')+';'+b.join(','),r=b.join(',')+';'+a.join(',');if(e.has(r))e.delete(r);else e.set(s,[a,b]);}}return [...e.values()];
 }
 function connected(t,cells,root){const own=new Set(cells),seen=new Set([root]),q=[root];if(!own.has(root))return false;for(let k=0;k<q.length;k++)for(const j of near(t,q[k]))if(own.has(j)&&!seen.has(j)){seen.add(j);q.push(j);}return seen.size===own.size;}
-export function projectSettlementSpatial({canonical,services,seed,approach:m,summary,config}){
+export function projectSettlementSpatial({canonical,services,seed,approach:m,summary,config,context}){
  const t=m.terrain,ids=config.districtIds;
  if(config.revision!==1||!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width<1||t.height<1||!Number.isFinite(t.cellMeters)||t.cellMeters<=0||t.cells.length!==t.width*t.height)throw Error('Invalid spatial input');
  for(const [i,c] of t.cells.entries())if(!c||c.x!==i%t.width||c.y!==Math.floor(i/t.width)||![c.elevation,c.slope,c.moisture,c.suitability].every(Number.isFinite)||c.slope<0||c.suitability<0||c.suitability>100||typeof c.flood!=='boolean'||typeof c.kind!=='string'||!c.kind)throw Error('Unknown or invalid terrain sample '+i);
  if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>typeof id!=='string'||!id)||!Number.isInteger(config.expansionDepth)||config.expansionDepth<0||!Number.isInteger(config.sectorRoadBudget)||config.sectorRoadBudget<1||!Number.isFinite(config.minimumSuitability)||config.minimumSuitability<0||config.minimumSuitability>100)throw Error('Invalid projection configuration');
+ validateSpatialContext(context,t,seed);
  const anchors=new Map(m.anchors.map(a=>[a.id,a.cell])),owner=new Map(),edges=new Map(),portals=[],routes=[];
  const claim=(i,id)=>{if(owner.has(i)&&owner.get(i)!==id)throw Error('Conflicting road ownership');owner.set(i,id);};
  for(const r of m.routes){
@@ -38,6 +40,8 @@ export function projectSettlementSpatial({canonical,services,seed,approach:m,sum
  const reserved=new Set(config.reservedCells);
  if([...reserved].some(i=>!Number.isInteger(i)||i<0||i>=t.cells.length))throw Error('Invalid reserved cell');
  for(const id of ids){const i=anchors.get(id);if(!Number.isInteger(i)||!dry(t.cells[i])||reserved.has(i)&&!owner.has(i))throw Error('Infeasible district anchor '+id);claim(i,id);}
+ const shared=new Set(config.sharedReservedRoadCells??[]);
+ if([...shared].some(i=>!reserved.has(i)||!owner.has(i))||[...reserved].some(i=>owner.has(i)&&!shared.has(i)))throw Error('Unauthorized reserved road overlap');
  const roadOwner=new Map(owner);
  // Flood expansion from existing owned centerlines, only across dry four-neighbor
  // samples. Keep a small development envelope and reserve other terrain.
@@ -94,5 +98,5 @@ export function projectSettlementSpatial({canonical,services,seed,approach:m,sum
  }
  const layout={kind:config.kind??'development-settlement-spatial-projection',seed,alignment:m.alignment,canonical:false,terrain:t,anchors:m.anchors,routes,districts,sectors,roadEdges,portals,sectorPortals,grid,pois,connections,stops,masks,waterfront:summary.waterfront,southApproach:summary.southApproach,sourceCommits:[canonical.sourceCommit,services.sourceCommit]};
  if(grid.length!==canonical.places.reduce((n,p)=>n+p.width*p.height,0)||pois.length!==canonical.pois.length||connections.length!==canonical.links.length||stops.length!==services.regionalStops.length||sectorOwner.size!==owner.size)throw Error('Incomplete projection');
- return layout;
+ return {...layout,spatialContext:structuredClone(context)};
 }

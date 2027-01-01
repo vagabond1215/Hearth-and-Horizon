@@ -846,3 +846,6 @@ Generic spatial projection extracted into `scripts/settlementSpatialProjection.m
 
 
 DEV.WG.2a hardening checkpoint: prior extraction hosted Check 53075153114 and all four browser workflows passed, including exact pinned JSON/SVG parity. Added generic inland and single-anchor fixtures, finite terrain validation, raster bounds and route authority checks. New commit CI pending; profile/provenance contract and reserved-road overlap policy remain open. No promotion.
+
+
+DEV.WG.2a context checkpoint: versioned profile references, metric frame, terrain source mode/provenance, local seed and explicit nullable regional/demographic/industry/land-use/authored context now validated and returned by generic core. Legacy Brasshaven wrapper strips additive context to preserve exact reference exports; existing shared road/corridor intersections are explicitly enumerated by adapter from screened routes. Generic overlap rejects by default. Context is metadata, not yet a population or industry allocation algorithm. Hosted validation pending; do not promote.
