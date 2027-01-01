@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {allocateSettlementLand} from '../scripts/settlementLandAllocation.mjs';
+test('land allocation preserves reservations and reports infeasible industrial quota',()=>{
+ const layout={canonical:false,terrain:{width:4,height:2,cellMeters:100,cells:Array.from({length:8},(_,i)=>({x:i%4,y:Math.floor(i/4),kind:'lowland',suitability:90,slope:0,moisture:40,flood:i===7}))},masks:{reserved:[6]},roadEdges:[],districts:[{id:'town',cells:[0,1,2,3,4,5,6,7]}]};
+ const input={layout,population:100,densityPeoplePerKm2:5000,shares:{residential:.5,commercial:0,industrial:.5,agricultural:0,civic:0,open:0}};
+ const a=allocateSettlementLand(input);
+ assert.equal(a.assignments.length,6);assert.equal(a.realized.residential,3);assert.equal(a.unmet.industrial,3);assert.equal(a.estimatedCapacity,150);assert.equal(a.assignments.filter(v=>v.use==='unallocated').length,3);assert.deepEqual(a,allocateSettlementLand(input));
+});
