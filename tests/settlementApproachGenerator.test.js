@@ -8,6 +8,6 @@ test('generic inland assembly needs neither waterfront nor regional connections'
  const input={terrain,seed:12,context,config},a=generateSettlementApproach(input);
  assert.deepEqual(a,generateSettlementApproach(input));assert.equal(a.canonical,false);assert.deepEqual(a.waterfronts,[]);
  config.waterfronts.push({id:'shore',from:'farm',kind:'coastal'});
- assert.equal(generateSettlementApproach(input).waterfronts[0].status,'shore-policy-unresolved');
+ assert.equal(generateSettlementApproach(input).waterfronts[0].status,'no-coastal-bank-candidate');
  delete terrain.cells[0].elevation;assert.throws(()=>generateSettlementApproach(input),/Unknown or invalid approach terrain/);
 });

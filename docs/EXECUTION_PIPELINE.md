@@ -552,3 +552,6 @@ DEV.WG.2b infrastructure checkpoint: initial anchor extraction 3757f102afbe4d403
 
 
 DEV.WG.2b assembly checkpoint: 50b5afeb02e4b23b71b18af8396adb7a312ecc1e all five hosted workflows passed (Check 53099829009). Added generic versioned approach assembly with supplied terrain, anchor/connection specifications, optional regional and waterfront requests, candidate authority and explicit unsupported orientation/coastal diagnostics. Inland fixture added. No arbitrary orientation solver or coastal engineering yet; do not claim those supported. Next finish orientation handling and adapter parity. Successor native execution not run, CI pending.
+
+
+DEV.WG.2b coastal checkpoint: b6ac560f8a1f24da20eab255b535585ea796ac54 Check 53107369896, Spatial 53107369910 and R1 53107370018 passed; R2 and fishing running at inspection. Added deterministic cardinal coastal roadhead screening, bounded eight candidate road attempts, no navigation or flood authority; generic assembly invokes it. Arbitrary crossing orientation remains unresolved; next extract orientation-neutral crossing geometry and test parity. Successor CI pending.

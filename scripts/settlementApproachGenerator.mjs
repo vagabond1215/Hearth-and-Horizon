@@ -1,6 +1,7 @@
 // Development-only assembly. Terrain is supplied, never fabricated.
 import {selectApproachAnchors,connectApproachAnchors} from './settlementApproachCore.mjs';
 import {bankColumns,landing,screenRegionalApproach} from './settlementInfrastructureScreen.mjs';
+import {screenCoastalRoadhead} from './settlementCoastalScreen.mjs';
 import {validateSpatialContext} from './settlementSpatialContext.mjs';
 export function generateSettlementApproach({terrain,seed,context,config}){
  validateSpatialContext(context,terrain,seed);
@@ -16,6 +17,7 @@ export function generateSettlementApproach({terrain,seed,context,config}){
  });
  const waterfronts=config.waterfronts.map(w=>{
   const fromCell=cell(w.from);
+  if(w.kind==='coastal')return {id:w.id,...screenCoastalRoadhead(terrain,fromCell)};
   if(w.kind==='river'&&w.orientation==='north-bank')return {id:w.id,...landing(terrain,bankColumns(terrain),fromCell)};
   return {id:w.id,fromCell,status:'shore-policy-unresolved',navigation:'not-established',legalEdge:false,built:false};
  });
