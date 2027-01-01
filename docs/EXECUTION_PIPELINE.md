@@ -30,6 +30,8 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
 | PS1 Evidence and circuit selection | 0.1 -> 0.2 | COMPLETE (selection/evidence) | Exact evidence matrix, minimal circuit and prioritized missing links |
 | PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; PS2.c.1a.2 input contracts implemented; DEV.WG.2a next | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+
+DEV.WG.2a complete-local: generic spatial projection, terrain screening, versioned context and reserved corridor policy implemented. Exact 0bc78a484525781e6cef862f33baf35cec3c5277 Check 53087030904, Spatial 53087030936, R1 53087030910, fishing 53087030913 passed; R2 53087030920 running at closeout. Pinned JSON/SVG parity and generic fixtures passed hosted Check. Context demographic/industry fields remain metadata; no runtime authority or native visual acceptance. Next bounded unit DEV.WG.2b only: extract configurable approach anchor/route selection while preserving pinned Broad Bench. Momentum/Stamina untouched.
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
 | PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |

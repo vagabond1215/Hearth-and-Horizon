@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: generic terrain-aware settlement direction (2026-12-31)
+## Active checkpoint: DEV.WG.2a complete-local (2026-12-31)
+
+DEV.WG.2a complete-local: generic spatial projection, terrain screening, versioned context and reserved corridor policy implemented. Exact 0bc78a484525781e6cef862f33baf35cec3c5277 Check 53087030904, Spatial 53087030936, R1 53087030910, fishing 53087030913 passed; R2 53087030920 running at closeout. Pinned JSON/SVG parity and generic fixtures passed hosted Check. Context demographic/industry fields remain metadata; no runtime authority or native visual acceptance. Next bounded unit DEV.WG.2b only: extract configurable approach anchor/route selection while preserving pinned Broad Bench. Momentum/Stamina untouched.
+
+## Retained pre-extraction checkpoint
 
 Owner selected generic settlement engine with local topography as primary input. Revised DEV.WG.2a–e in integrated plan, direction, policy, pipeline and PS2.c. No generator refactor executed yet. Parent 49393b5e715ccbd7fdd4cbfea3fb51d4232b32f5 Check 53068700785/job 164330878062 failed 2/1424 tests (overescaped seed regex rejects valid seeds); corrected regex in this checkpoint, successor validation pending. R1 53068700844, R2 53068700875, Spatial 53068700849, fishing 53068700916, village 53068700834, Pages 53068699692 passed. No open PRs. Last successful Check remains 09fc918. No native execution or browser review in connector. Next DEV.WG.2a only; preserve resource lane and candidate authority.
 
