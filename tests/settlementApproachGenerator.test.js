@@ -21,6 +21,11 @@ test('generic inland assembly needs neither waterfront nor regional connections'
  assert.ok(detail.candidate.land.estimatedCapacity>=4);
  assert.ok(detail.candidate.land.assignments.every(v=>v.cell!==0&&v.use==='residential'));
  assert.deepEqual(detail,generateSettlementDetail(detailInput));
+ const physical=generateSettlementDetail({...detailInput,parcelPolicy:{minimumPlotMeters:5,maximumCoverage:.5,minimumSetbackMeters:1,maximumFloors:2,floorAreaPerPerson:20}});
+ assert.equal(physical.status,'population-target-met');
+ assert.ok(physical.candidate.parcels.parcels.length>0);
+ assert.ok(physical.candidate.parcels.parcels.every(v=>v.cell!==0&&v.legalEdge===false));
+ assert.equal(generateSettlementDetail({...detailInput,parcelPolicy:{minimumPlotMeters:5,maximumCoverage:.5,minimumSetbackMeters:1,maximumFloors:2,floorAreaPerPerson:20,requireStreetFrontage:true}}).candidate.parcels.estimatedOccupancy,0);
  const limited=generateSettlementDetail({...detailInput,maximumFootprintCells:1});
  assert.equal(limited.status,'initial-footprint-exceeds-limit');assert.equal(limited.candidate,null);
  config.waterfronts.push({id:'shore',from:'farm',kind:'coastal'});

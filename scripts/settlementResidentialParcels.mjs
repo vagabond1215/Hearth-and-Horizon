@@ -4,7 +4,11 @@ export function generateResidentialParcels({layout,land,policy}){
  const {minimumPlotMeters,maximumCoverage,minimumSetbackMeters,maximumFloors,floorAreaPerPerson}=policy;
  if(layout.canonical!==false||land.canonical!==false||!Number.isFinite(m)||m<=0||!Number.isFinite(minimumPlotMeters)||minimumPlotMeters<=0||!Number.isFinite(maximumCoverage)||maximumCoverage<=0||maximumCoverage>1||!Number.isFinite(minimumSetbackMeters)||minimumSetbackMeters<0||!Number.isInteger(maximumFloors)||maximumFloors<1||maximumFloors>20||!Number.isFinite(floorAreaPerPerson)||floorAreaPerPerson<=0)throw Error('Invalid parcel policy');
  const parcels=[],unrealizedCells=[],seen=new Set();let targetOccupancy=0,estimatedOccupancy=0;
- const reserved=new Set([...layout.masks.reserved,...layout.roadEdges.flatMap(e=>[e.a,e.b])]);
+ const roadCells=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b]));
+ const reserved=new Set([...layout.masks.reserved,...roadCells]);
+ const frontageRequired=policy.requireStreetFrontage??false;
+ if(typeof frontageRequired!=='boolean'||(frontageRequired&&(!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width*t.height!==t.cells.length)))throw Error('Invalid frontage policy');
+ let frontageOccupancy=0;
  for(const a of land.assignments.filter(v=>v.use==='residential')){
   const c=t.cells[a.cell];
   if(!c||seen.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||!Number.isFinite(a.density)||a.density<0||c.flood||c.slope>=22||c.suitability<=0||['sea','river','wetland','cliff'].includes(c.kind))throw Error('Invalid residential cell');
@@ -18,12 +22,17 @@ export function generateResidentialParcels({layout,land,policy}){
   if(buildingSide<=0){unrealizedCells.push(a.cell);continue;}
   const floors=Math.min(maximumFloors,Math.max(1,Math.ceil(target*floorAreaPerPerson/(n*n*buildingSide**2))));
   const occupancy=Math.min(target,n*n*buildingSide**2*floors/floorAreaPerPerson);
-  estimatedOccupancy+=occupancy;
-  if(occupancy+1e-9<target)unrealizedCells.push(a.cell);
+  let realized=0;
+  const neighbors=Number.isInteger(t.width)?{north:c.y>0?a.cell-t.width:-1,south:c.y<t.height-1?a.cell+t.width:-1,west:c.x>0?a.cell-1:-1,east:c.x<t.width-1?a.cell+1:-1}:{};
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
    const px=c.x*m+x*side,py=c.y*m+y*side,offset=(side-buildingSide)/2;
-   parcels.push({id:'parcel-'+a.cell+'-'+y+'-'+x,cell:a.cell,districtId:a.districtId,plot:{x:px,y:py,width:side,height:side},building:{x:px+offset,y:py+offset,width:buildingSide,height:buildingSide,floors},estimatedOccupancy:occupancy/(n*n),legalEdge:false});
+   const frontage=Object.entries(neighbors).filter(([direction,i])=>roadCells.has(i)&&({north:y===0,south:y===n-1,west:x===0,east:x===n-1})[direction]).map(([direction,roadCell])=>({direction,roadCell}));
+   const potential=occupancy/(n*n);
+   const occupied=frontageRequired&&!frontage.length?0:potential;
+   realized+=occupied;if(frontage.length)frontageOccupancy+=potential;
+   parcels.push({frontage,accessStatus:frontage.length?'street-adjacent-candidate':'access-unresolved',id:'parcel-'+a.cell+'-'+y+'-'+x,cell:a.cell,districtId:a.districtId,plot:{x:px,y:py,width:side,height:side},building:{x:px+offset,y:py+offset,width:buildingSide,height:buildingSide,floors},estimatedOccupancy:occupied,legalEdge:false});
   }
+  estimatedOccupancy+=realized;if(realized+1e-9<target)unrealizedCells.push(a.cell);
  }
- return {revision:1,canonical:false,legalEdge:false,coordinateSpace:'frame-local-meters',parcels,targetOccupancy,estimatedOccupancy:Math.floor(estimatedOccupancy+1e-9),unrealizedCells};
+ return {revision:1,canonical:false,legalEdge:false,coordinateSpace:'frame-local-meters',parcels,targetOccupancy,frontageOccupancy:Math.floor(frontageOccupancy+1e-9),estimatedOccupancy:Math.floor(estimatedOccupancy+1e-9),unrealizedCells};
 }
