@@ -29,6 +29,7 @@ export function renderDomApp({ state, uiState, session }) {
     const screen = uiState.screen ?? 'menu';
     let content = '';
     if (screen === 'game') content = renderGameScreen(createGameViewModel(state, uiState), uiState, session);
+    else if (screen === 'developerTools') content = renderDeveloperToolsScreen();
     else if (screen === 'creator') content = renderCreatorScreen(uiState, session);
     else if (screen === 'creatorIntro') content = renderCreatorIntro(state, uiState, session);
     else content = renderMenuScreen(session, uiState);
@@ -153,9 +154,20 @@ export function renderMenuScreen(session = {}, uiState = {}) {
                 <p class="landing-copy">Build one life across settlements, roads, wild country, work, craft, relationships, danger, and discovery.</p>
                 ${uiState.activeFeedback ? `<p class="landing-feedback" role="status">${escapeHtml(uiState.activeFeedback)}</p>` : ''}
                 ${loggedIn ? renderCharacterSelection(session, characters) : renderAccountLanding(session)}
+                ${!loggedIn ? '<div class="landing-actions"><button type="button" class="quiet-button" data-intent="ui.developerTools.open">Developer Tools</button></div>' : ''}
             </section>
         </main>
     `;
+}
+
+function renderDeveloperToolsScreen() {
+    return `<main class="landing-screen"><section class="landing-card panel" aria-labelledby="developer-tools-title">
+        <p class="eyebrow">Development sandbox</p>
+        <h1 id="developer-tools-title" tabindex="-1">Developer Tools</h1>
+        <h2>World Builder</h2>
+        <p class="landing-copy">World, region, settlement and local site generators will be connected here as they become available. No generator is connected yet. This workspace does not modify character saves or canonical geography.</p>
+        <div class="landing-actions"><button type="button" class="quiet-button" data-intent="ui.developerTools.close">Back to Login</button></div>
+    </section></main>`;
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {

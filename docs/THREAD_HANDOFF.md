@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: seeded profile-driven generation and PS2.c.1a.1 (2026-12-31)
+## Active checkpoint: login Developer Tools shell (2026-12-31)
+
+Owner requested login-page Developer Tools button. Implemented DEV.WG.1a isolated screen with World Builder availability message and Back to Login; no generator adapter, save mutation, QA grant, timer or schema change. Added renderer regression test; native/browser execution NOT RUN in connector. Parent 7c6f444fee3aa22d0e5dd2e0789aadb28f58628c Check 53059631088/job 164301187930 and R1 53059631191, R2 53059631062, Spatial 53059631080, fishing 53059631075, Pages 53059629241 passed; no open PRs. Next PS2.c.1a.2 unchanged. DEV.WG.1b/2 follow profile contract. Browser acceptance: fresh and existing logged-out profiles, click Developer Tools, verify focus/title and no account/game actions, return focus to opener, login/create flow unaffected; compare local storage before/after. No automatic mode switch.
+
+### Prior seeded profile-driven checkpoint
 
 Owner refined design to seeded macro world, reusable profiles, integration coordinator and specialized lazy local generators. PS2.c.1a.1 source baseline complete-local: Broad Bench seed 5905836, 96x96 10m cells; exact persisted road geometry, IDs and 91 address associations reconcile across selected sources. [Manifest](map-pilots/brasshaven-generation-source-manifest.json), [report](map-pilots/PS2_C1A1_GENERATION_BASELINE.md). Native rerun NOT RUN; no runtime adoption. Next .1a.2. Parent 90fcb4c Check 53050371646/job 164270981842, R1 53050371633, R2 53050371616, Spatial 53050371643, fishing 53050371627 and Pages 53050370411 success; no open PRs. Actual screenshot review/E4 NOT RUN; village not listed. No resource/schema changes.
 
@@ -635,7 +639,7 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 Inspected 90fcb4c09182adaf98f1f8da6dea7ec54d86a84a, no open PRs. PS2.c.1a.1 source baseline complete-local; .1a.2 next; visual review outstanding.
 
-Hosted evidence: 90fcb4c09182adaf98f1f8da6dea7ec54d86a84a | Check 53050371646 | Job 164270981842 | success
+Hosted evidence: 7c6f444fee3aa22d0e5dd2e0789aadb28f58628c | Check 53059631088 | Job 164301187930 | success
 
 At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 

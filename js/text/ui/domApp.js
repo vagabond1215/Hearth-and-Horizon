@@ -158,6 +158,18 @@ export function createDomApp({ host }) {
     };
 
     function dispatch(intent, payload = {}, options = {}) {
+        // Login-only sandbox navigation: no account, save or gameplay dispatch.
+        if (intent === 'ui.developerTools.open' || intent === 'ui.developerTools.close' || uiState.screen === 'developerTools') {
+            const opening = intent === 'ui.developerTools.open' && uiState.screen === 'menu' && !session.loggedIn && !uiState.modal;
+            const closing = intent === 'ui.developerTools.close' && uiState.screen === 'developerTools';
+            if (!opening && !closing) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
+            uiState.screen = opening ? 'developerTools' : 'menu';
+            if (options.render !== false) {
+                render();
+                host.querySelector(opening ? '#developer-tools-title' : '[data-intent="ui.developerTools.open"]')?.focus();
+            }
+            return { ok: true };
+        }
         let result;
         if (getPendingLocalitySearch(state) && uiState.screen === 'game' &&
             !/^(ui\.|settings\.)/.test(intent) &&

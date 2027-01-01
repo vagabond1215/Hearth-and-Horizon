@@ -16,6 +16,10 @@ Derive independent deterministic seed domains from world seed, stable continent/
 
 Deferred sequence refinement: WG1 includes world seed/coordinator, authored-versus-seeded macro adapter and regional inventory; WG2 includes composable profile library and suitability/placement allocation; WG3/WG4 feed regional ecological/economic constraints; WG5 integrates regional connections and lazy local generator dispatch; WG6 validates persistence, order independence and profile revision pinning; WG7 remains dynamic simulation. No full-world generation prerequisite for PS2.c. Brasshaven .1a.2 defines minimal profile/instance distinction and seed metadata using existing inputs; .1a.3 materializes existing map engine, not a new world generator.
 
+## Developer Tools workspace
+
+Owner selected a login-page Developer Tools entry, independent of character creation and gameplay. DEV.WG.1a implements the isolated shell first; DEV.WG.1b follows PS2.c.1a.2 with generator controls and adapter contract; DEV.WG.2 connects the existing Brasshaven generator for .1a.3; DEV.WG.3 layers/diagnostics/seed comparison; DEV.WG.4 profile editor/import/export; DEV.WG.5 isolated test-play and explicit adoption. Only expose implemented capabilities; no fake generation, save writes, canonical mutation or automatic QA mode. Separate pure generation from Node filesystem/CLI operations before browser use. No new timers or workers without lifecycle ownership. Other generators connect as WG1–WG7 mature.
+
 ## Module contracts and ownership
 
 | Module | Inputs | Outputs / consumers |

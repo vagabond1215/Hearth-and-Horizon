@@ -31,6 +31,8 @@ The project is an **original text-first persistent fantasy life RPG**, currently
 
 ## Geography and settlement generation
 
+Developer Tools is accessible from the logged-out landing page as a separate World Builder workspace. Candidate generation and inspection are isolated from character saves, QA grants and canonical adoption; see integrated plan for staged tooling.
+
 Owner-selected refinement: use a seeded world/continent foundation, regional inventory, reusable composable settlement profiles, world integration coordinator and specialized on-demand local generators. Establish world relationships before detailed geometry; persist adopted results and independent domain seeds/revisions. Existing authored world and Brasshaven remain pinned inputs. See [integrated generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md#seeded-hierarchical-generation-and-profile-driven-integration-owner-selected).
 
 Owner-directed 2026-12-31: [Integrated regional world and settlement generation](INTEGRATED_WORLD_GENERATION_PLAN.md) is the forward architecture and staged plan. Regional geography, overlapping polity/culture, ecology/resources, demography and economy feed settlement requirements and the existing physical map engine; contextual naming and functional content follow. Population and district density drive housing, sprawl, roads and infrastructure; local exceptions to regional influence are expected. Preserve original ancestries, mixed capitals, aggregate population, deterministic adopted geography and existing runtime authorities. Brasshaven is the first bounded integration; full coupled simulation is deferred, not a First Playable prerequisite.

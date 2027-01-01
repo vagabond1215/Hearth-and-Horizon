@@ -167,3 +167,21 @@ test('DOM creator descriptions are native wrapping content rather than pre-trunc
     assert.doesNotMatch(html, /\.\.\.<\/p>/);
     assert.match(html, /does not erase or forbid capabilities|found throughout|opening circumstances/i);
 });
+
+
+test('logged-out landing exposes isolated Developer Tools workspace and return control', () => {
+    const state = createNewGameState();
+    const before = JSON.stringify(state);
+    for (const accounts of [[], [{ id: 'local', displayName: 'Local' }]]) {
+        const session = { loggedIn: false, accounts };
+        const uiState = createUiState({ screen: 'menu' });
+        assert.match(renderDomApp({ state, uiState, session }), /data-intent="ui.developerTools.open">Developer Tools/);
+        const tools = renderDomApp({ state, uiState: { ...uiState, screen: 'developerTools' }, session });
+        assert.match(tools, /id="developer-tools-title"[^>]*>Developer Tools/);
+        assert.match(tools, /No generator is connected yet/);
+        assert.match(tools, /data-intent="ui.developerTools.close">Back to Login/);
+        assert.doesNotMatch(tools, /data-intent="account\.|data-intent="creator\./);
+        assert.doesNotMatch(renderDomApp({ state, uiState, session: { ...session, loggedIn: true } }), /data-intent="ui.developerTools.open"/);
+    }
+    assert.equal(JSON.stringify(state), before);
+});
