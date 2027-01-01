@@ -159,14 +159,17 @@ export function createDomApp({ host }) {
 
     function dispatch(intent, payload = {}, options = {}) {
         // Login-only sandbox navigation: no account, save or gameplay dispatch.
-        if (intent === 'ui.developerTools.open' || intent === 'ui.developerTools.close' || uiState.screen === 'developerTools') {
+        if (intent.startsWith('ui.developerTools.') || uiState.screen === 'developerTools') {
             const opening = intent === 'ui.developerTools.open' && uiState.screen === 'menu' && !session.loggedIn && !uiState.modal;
             const closing = intent === 'ui.developerTools.close' && uiState.screen === 'developerTools';
-            if (!opening && !closing) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
-            uiState.screen = opening ? 'developerTools' : 'menu';
+            const switching = uiState.screen === 'developerTools' && ['ui.developerTools.generators', 'ui.developerTools.database'].includes(intent);
+            if (!opening && !closing && !switching) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
+            if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
+            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; }
+            if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
-                host.querySelector(opening ? '#developer-tools-title' : '[data-intent="ui.developerTools.open"]')?.focus();
+                host.querySelector(opening ? '#developer-tools-title' : switching ? '[data-intent="' + intent + '"]' : '[data-intent="ui.developerTools.open"]')?.focus();
             }
             return { ok: true };
         }

@@ -2,7 +2,11 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: login Developer Tools shell (2026-12-31)
+## Active checkpoint: Developer Tools tabs and file browser (2026-12-31)
+
+Owner requested top Generators and Database Files tabs and Close Dev Tools. Implemented responsive workspace, read-only source links for 131 shipped top-level data modules, focus restoration and isolated tab state. No save or account files; no editing or generator execution. Static file index must be refreshed when data modules are added/removed; future generated manifest may automate this. Removed landing-card classes from sandbox so onboarding reset control cannot attach. Native/browser execution NOT RUN for this change. Parent c1c259cc0ef360c7f10037c5fecadb0104089fd6 Check 53062531509/job 164310717046, R1 53062531476, Spatial 53062531461, fishing 53062531486, village 53062531458 and Pages 53062529925 passed; R2 53062531546 pending at inspection. Next PS2.c.1a.2 unchanged.
+
+### Prior login shell checkpoint
 
 Owner requested login-page Developer Tools button. Implemented DEV.WG.1a isolated screen with World Builder availability message and Back to Login; no generator adapter, save mutation, QA grant, timer or schema change. Added renderer regression test; native/browser execution NOT RUN in connector. Parent 7c6f444fee3aa22d0e5dd2e0789aadb28f58628c Check 53059631088/job 164301187930 and R1 53059631191, R2 53059631062, Spatial 53059631080, fishing 53059631075, Pages 53059629241 passed; no open PRs. Next PS2.c.1a.2 unchanged. DEV.WG.1b/2 follow profile contract. Browser acceptance: fresh and existing logged-out profiles, click Developer Tools, verify focus/title and no account/game actions, return focus to opener, login/create flow unaffected; compare local storage before/after. No automatic mode switch.
 
@@ -639,7 +643,7 @@ Preserve desktop-first shared UI, Craft ownership of manufacturing, no automatic
 
 Inspected 90fcb4c09182adaf98f1f8da6dea7ec54d86a84a, no open PRs. PS2.c.1a.1 source baseline complete-local; .1a.2 next; visual review outstanding.
 
-Hosted evidence: 7c6f444fee3aa22d0e5dd2e0789aadb28f58628c | Check 53059631088 | Job 164301187930 | success
+Hosted evidence: c1c259cc0ef360c7f10037c5fecadb0104089fd6 | Check 53062531509 | Job 164310717046 | success
 
 At 025aed1994da55d602a896374c417ac797fb5bdb, Check 53041541493/job 164241934203 passed 1418/1418, zero failures/skips; R1 53041541512/job 164241934828, Spatial 53041541464, Pages 53041539901 and ordinary Mistmere fishing 53041541513/job 164241934476 passed. R2 53041541499/job 164241933968 in progress at inspection. Village 53041541458/job 164241934040 passed opening, commitment, gathering, trade and ferry steps, failed Merewatch commerce and shore access on removed .time-status strong. Both village helper scripts now read rendered data-world-time; preserve existing hour parsing and wait checks. No runtime edits; successor not executed locally, actual screenshots not reviewed. PS2.c.0 remains active pending relevant journey evidence; next reconcile and prepare minimal approved Market Ring connected-area pilot, no new geography research or resource changes. E4 NOT RUN.
 

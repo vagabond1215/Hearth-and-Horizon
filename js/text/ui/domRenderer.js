@@ -23,13 +23,14 @@ const PRIMARY_NAV = Object.freeze([
     ['world', 'World'],
 ]);
 
+import { DEVELOPER_DATABASE_FILES } from './developerDatabaseFiles.js';
 import { DEVELOPER_MODE } from '../developerMode.js';
 
 export function renderDomApp({ state, uiState, session }) {
     const screen = uiState.screen ?? 'menu';
     let content = '';
     if (screen === 'game') content = renderGameScreen(createGameViewModel(state, uiState), uiState, session);
-    else if (screen === 'developerTools') content = renderDeveloperToolsScreen();
+    else if (screen === 'developerTools') content = renderDeveloperToolsScreen(uiState);
     else if (screen === 'creator') content = renderCreatorScreen(uiState, session);
     else if (screen === 'creatorIntro') content = renderCreatorIntro(state, uiState, session);
     else content = renderMenuScreen(session, uiState);
@@ -160,14 +161,24 @@ export function renderMenuScreen(session = {}, uiState = {}) {
     `;
 }
 
-function renderDeveloperToolsScreen() {
-    return `<main class="landing-screen"><section class="landing-card panel" aria-labelledby="developer-tools-title">
-        <p class="eyebrow">Development sandbox</p>
-        <h1 id="developer-tools-title" tabindex="-1">Developer Tools</h1>
-        <h2>World Builder</h2>
-        <p class="landing-copy">World, region, settlement and local site generators will be connected here as they become available. No generator is connected yet. This workspace does not modify character saves or canonical geography.</p>
-        <div class="landing-actions"><button type="button" class="quiet-button" data-intent="ui.developerTools.close">Back to Login</button></div>
-    </section></main>`;
+function renderDeveloperToolsScreen(uiState) {
+    const database = uiState.developerToolsTab === 'database';
+    return `<section class="developer-workspace" aria-labelledby="developer-tools-title">
+        <header class="developer-toolbar panel">
+            <h1 id="developer-tools-title" tabindex="-1">Developer Tools</h1>
+            <nav aria-label="Developer Tools sections">
+                <button type="button" class="quiet-button" data-intent="ui.developerTools.generators" aria-pressed="${!database}">Generators</button>
+                <button type="button" class="quiet-button" data-intent="ui.developerTools.database" aria-pressed="${database}">Database Files</button>
+            </nav>
+            <button type="button" class="quiet-button" data-intent="ui.developerTools.close">Close Dev Tools</button>
+        </header>
+        <section class="developer-content panel">
+            ${database ? `<h2>Database Files</h2>
+                <p class="muted">Read-only authored data modules. Open a file to view its source in a separate browser tab. Account and character saves are excluded.</p>
+                <ul class="developer-file-list">${DEVELOPER_DATABASE_FILES.map(file => `<li><a href="js/text/data/${escapeAttr(file)}" target="_blank" rel="noopener noreferrer">${escapeHtml(file)}</a></li>`).join('')}</ul>` : `<h2>World Builder</h2>
+                <p class="landing-copy">World, region, settlement and local site generators will be connected here as they become available. No generator is connected yet. This workspace does not modify character saves or canonical geography.</p>`}
+        </section>
+    </section>`;
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {

@@ -179,7 +179,12 @@ test('logged-out landing exposes isolated Developer Tools workspace and return c
         const tools = renderDomApp({ state, uiState: { ...uiState, screen: 'developerTools' }, session });
         assert.match(tools, /id="developer-tools-title"[^>]*>Developer Tools/);
         assert.match(tools, /No generator is connected yet/);
-        assert.match(tools, /data-intent="ui.developerTools.close">Back to Login/);
+        assert.match(tools, /data-intent="ui.developerTools.close">Close Dev Tools/);
+        assert.match(tools, /data-intent="ui.developerTools.generators" aria-pressed="true">Generators/);
+        const database = renderDomApp({ state, uiState: { ...uiState, screen: 'developerTools', developerToolsTab: 'database' }, session });
+        assert.match(database, /data-intent="ui.developerTools.database" aria-pressed="true">Database Files/);
+        assert.match(database, /href="js\/text\/data\/databaseRegistry\.js"/);
+        assert.doesNotMatch(database, /No generator is connected yet|landing-card/);
         assert.doesNotMatch(tools, /data-intent="account\.|data-intent="creator\./);
         assert.doesNotMatch(renderDomApp({ state, uiState, session: { ...session, loggedIn: true } }), /data-intent="ui.developerTools.open"/);
     }

@@ -1547,3 +1547,13 @@ p {
 .unified-header .resource-hud { grid-row: 2; padding: 0 .55rem; border: 0; background: var(--panel-raised, #20262d); }
 .game-workspace { min-height: calc(100dvh - 4.55rem); } .game-rail { top: 4.55rem; height: calc(100dvh - 4.55rem); }
 .system-drawer, .character-drawer { padding-top: 3rem; } .hud-unavailable .hud-meter { opacity: .5; } .hud-unavailable .hud-meter > span { width: 0; } 
+
+/* Login-independent developer workspace */
+.developer-workspace { min-height: 100dvh; padding: 1rem; display: grid; align-content: start; gap: 1rem; }
+.developer-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .8rem; }
+.developer-toolbar h1 { font-size: 1.25rem; }
+.developer-toolbar nav { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; }
+.developer-toolbar [aria-pressed="true"] { border-color: var(--accent); color: var(--accent-strong); }
+.developer-content { padding: 1rem; min-width: 0; }
+.developer-file-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: .5rem; list-style: none; padding: 0; margin-top: 1rem; }
+.developer-file-list a { display: block; padding: .5rem; color: var(--accent-strong); overflow-wrap: anywhere; }
