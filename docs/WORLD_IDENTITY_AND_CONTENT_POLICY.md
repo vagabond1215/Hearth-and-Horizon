@@ -6,6 +6,8 @@ This document is authoritative for setting identity, content provenance, naming,
 
 ## Regional cultural identity and naming (2026-12-31)
 
+Reusable settlement profiles are not canonical locations. Preserve authored identities in the world registry; seeded placement and generated names require provenance, validation and explicit adoption. Entirely seeded worlds are a later option, not a replacement for the original setting.
+
 Use original cultural/language naming packs with geography, function and historical layers; preserve existing canonical names and mixed political capitals. Regional cultural influence is weighted, not compulsory; local demographics, governing policy and individual attitudes are independent. No ancestry-based occupation, capability or hostility defaults. See [integrated generation plan](INTEGRATED_WORLD_GENERATION_PLAN.md) for generation and adoption boundaries.
 
 ## Product identity

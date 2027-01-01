@@ -14,6 +14,8 @@ Eight fixed directional arrows with neutral accessible names and central vicinit
 
 ## Bounded sequence
 
+PS2.c.1a.1 source baseline inspection complete-local (connector source comparison only); [manifest](map-pilots/brasshaven-generation-source-manifest.json) selects Broad Bench seed 5905836. Next .1a.2 profile/instance input contract; native deterministic generation and visual review remain later gates. Profile-driven hierarchical design in integrated plan controls future generators.
+
 | Unit | Scope | Exit |
 | --- | --- | --- |
 | PS2.c.0 | Stable map and current HUD regression reconciliation | Focused map tests, ordinary shared browser baseline, exact relevant journeys; distinguish old expectations from defects |

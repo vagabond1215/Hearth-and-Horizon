@@ -1,0 +1,110 @@
+{
+  "kind": "development-generation-source-manifest",
+  "revision": 1,
+  "canonical": false,
+  "legalEdge": false,
+  "sourceCommit": "90fcb4c09182adaf98f1f8da6dea7ec54d86a84a",
+  "settlementId": "brasshaven",
+  "seed": 5905836,
+  "alignment": "broad-bench",
+  "frame": {
+    "id": "brasshaven-broad-bench",
+    "width": 96,
+    "height": 96,
+    "cellMeters": 10,
+    "originMeters": [
+      0,
+      0
+    ],
+    "axis": "x-east-y-south",
+    "sampleConvention": "cell-center"
+  },
+  "sources": [
+    {
+      "path": "docs/map-pilots/brasshaven-canonical-constraints.json",
+      "blob": "502e58aa37fc91e524513bf3bc628a0b9dfce41f"
+    },
+    {
+      "path": "docs/map-pilots/brasshaven-service-constraints.json",
+      "blob": "3eb60a2becba5e36e998eae9fa54e1a3865ee87c"
+    },
+    {
+      "path": "docs/map-pilots/brasshaven-spatial-projection.json",
+      "blob": "ec4a437d87ff13dfef677fd384ee5ae01f07d84b"
+    },
+    {
+      "path": "docs/map-pilots/brasshaven-consolidated.json",
+      "blob": "9927006760eae863cdc430cf41cfdc7d6e514580"
+    },
+    {
+      "path": "docs/map-pilots/brasshaven-reference-index.json",
+      "blob": "f28e2b0b518615eb3fc8149e723ea55716ed3c3b"
+    }
+  ],
+  "generatorSources": [
+    {
+      "path": "scripts/brasshavenSpatialPilot.mjs",
+      "blob": "6a043af85ccae10ad2ca8100d71b6f85ecbf98af"
+    },
+    {
+      "path": "scripts/brasshavenDetailPilot.mjs",
+      "blob": "84b2da0b399ce2d96c9966f57dbbda551e6522c1"
+    },
+    {
+      "path": "scripts/settlementRoadNetwork.mjs",
+      "blob": "8d08f04157760c14c694153ff812d7fe7e4f5fa1"
+    },
+    {
+      "path": "scripts/previewSettlementRoadNetwork.mjs",
+      "blob": "277efba23770d7e3f8ad2e4f4752679be082d914"
+    },
+    {
+      "path": "scripts/settlementScalePilot.mjs",
+      "blob": "9ec873bc298b9c21ba33be6f984835cc0a2814cc"
+    },
+    {
+      "path": "scripts/settlementLandUse.mjs",
+      "blob": "d7531fbc15706aacb199149458f0322b615f2a7a"
+    },
+    {
+      "path": "scripts/regionalLandEconomyPilot.mjs",
+      "blob": "21ebeea34446527a5c096b2e995c003d5cf27552"
+    },
+    {
+      "path": "scripts/settlementEvaluationMatrix.mjs",
+      "blob": "4e66d4831a8fb2b3f5f721fcac88f62053394026"
+    }
+  ],
+  "checks": {
+    "frame": true,
+    "seed": true,
+    "alignment": true,
+    "roadGeometry": true,
+    "roadIds": true,
+    "addresses": true,
+    "candidate": true
+  },
+  "counts": {
+    "districts": 3,
+    "routes": 5,
+    "sectors": 17,
+    "addresses": 91,
+    "plots": 45,
+    "entranceCandidates": 45,
+    "structures": 0,
+    "pois": 19
+  },
+  "unresolved": [
+    "Final stable address mapping",
+    "Regional stop attachment",
+    "Waterfront and southern crossing",
+    "Property scale and occupancy"
+  ],
+  "nativeRerun": "NOT RUN",
+  "commands": [
+    "node scripts/previewSettlementRoadNetwork.mjs --out-dir artifacts/brasshaven-ps2c-run-a",
+    "node scripts/previewSettlementRoadNetwork.mjs --out-dir artifacts/brasshaven-ps2c-run-b",
+    "node --test tests/brasshavenSpatialPilot.test.js tests/brasshavenDetailPilot.test.js tests/settlementRoadNetwork.test.js tests/settlementScalePilot.test.js tests/regionalLandEconomyPilot.test.js tests/settlementEvaluationMatrix.test.js",
+    "npm run check"
+  ]
+}
