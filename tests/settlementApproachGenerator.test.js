@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateSettlementApproach} from '../scripts/settlementApproachGenerator.mjs';
+import {generateSettlementDetail} from '../scripts/settlementDetailGenerator.mjs';
 import {projectGeneratedSettlement} from '../scripts/settlementApproachProjection.mjs';
 test('generic inland assembly needs neither waterfront nor regional connections',()=>{
  const terrain={width:4,height:4,cellMeters:10,cells:Array.from({length:16},(_,i)=>({x:i%4,y:Math.floor(i/4),elevation:10,slope:0,suitability:90,moisture:30,flood:false,kind:'lowland'}))};
@@ -14,6 +15,14 @@ test('generic inland assembly needs neither waterfront nor regional connections'
  const p=projectGeneratedSettlement({approach:a,canonical,services,config:projection});
  assert.equal(p.canonical,false);assert.equal(p.districts.length,1);assert.equal(p.grid.length,1);assert.deepEqual(p.masks.reserved,[0]);assert.ok(!p.districts[0].cells.includes(0));
  assert.deepEqual(p,projectGeneratedSettlement({approach:a,canonical,services,config:projection}));
+ const detailInput={approach:a,canonical,services,config:projection,maximumExpansionDepth:3,maximumFootprintCells:16,landPolicy:{population:4,densityPeoplePerKm2:10000,shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}}};
+ const detail=generateSettlementDetail(detailInput);
+ assert.equal(detail.status,'population-target-met');
+ assert.ok(detail.candidate.land.estimatedCapacity>=4);
+ assert.ok(detail.candidate.land.assignments.every(v=>v.cell!==0&&v.use==='residential'));
+ assert.deepEqual(detail,generateSettlementDetail(detailInput));
+ const limited=generateSettlementDetail({...detailInput,maximumFootprintCells:1});
+ assert.equal(limited.status,'initial-footprint-exceeds-limit');assert.equal(limited.candidate,null);
  config.waterfronts.push({id:'shore',from:'farm',kind:'coastal'});
  assert.equal(generateSettlementApproach(input).waterfronts[0].status,'no-coastal-bank-candidate');
  delete terrain.cells[0].elevation;assert.throws(()=>generateSettlementApproach(input),/Unknown or invalid approach terrain/);
