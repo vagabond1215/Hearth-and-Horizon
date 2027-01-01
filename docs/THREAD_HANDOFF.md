@@ -839,3 +839,7 @@ Character drawer anchored below resource strip at character heading, removed vis
 Resource HUD now displays current-only numerical values between icon and meter in all legacy display modes; maximum values remain in tooltips. Unavailable stamina shows a dash. Legacy preference retained for compatibility pending settings cleanup.
 
 Resource meter thickness increased by 20% (7px to 8.4px); header geometry unchanged.
+
+
+### DEV.WG.2a extraction checkpoint (validation pending)
+Generic spatial projection extracted into `scripts/settlementSpatialProjection.mjs`; Brasshaven retains its wrapper, reserved-corridor construction and renderer. Existing algorithms and output shape retained by design, not yet proven by native regression. Next: focused generic fixtures, terrain validation, profile/provenance contract and pinned parity. Do not advance DEV.WG.2b. No runtime authority change.

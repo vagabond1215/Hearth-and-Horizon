@@ -531,3 +531,7 @@ Implementation sequence: first reconcile existing UI regressions; then bounded A
 ### Geographic checkpoint 03g.2
 
 See docs/map-pilots/BRASSHAVEN_ACCESS_PUBLIC_SPACE.md. Source 146a81e all five hosted checks passed. Coarse dry sample review and two 200 m² public-space reservations proposed. Compact A junction gap and Foundry constraint remain; Compact C centerline contact only. Next 03g.3 consolidated visual review, remaining civic connectivity and owner approval. No runtime adoption. Native parity pending.
+
+
+### DEV.WG.2a extraction checkpoint (validation pending)
+Generic spatial projection extracted into `scripts/settlementSpatialProjection.mjs`; Brasshaven retains its wrapper, reserved-corridor construction and renderer. Existing algorithms and output shape retained by design, not yet proven by native regression. Next: focused generic fixtures, terrain validation, profile/provenance contract and pinned parity. Do not advance DEV.WG.2b. No runtime authority change.
