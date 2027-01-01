@@ -565,3 +565,6 @@ Support multi-select compatible biomes with mixture weights, geographical featur
 
 
 DEV.WG.2b projection adapter checkpoint: added settlementApproachProjection.mjs to reserve cardinal engineered spans, ramps, screened regional roads and shore corridors in original terrain coordinates, preserve generic infrastructure arrays and require explicit reserved-road sharing. Legacy Brasshaven wrapper unchanged. Added reverse east-west reservation fixture. Full end-to-end generic projection fixture and adapter parity still pending; native execution not run, successor CI pending. Sandbox requirements retained.
+
+
+DEV.WG.2b integration checkpoint: 951a1e6ad052c2d94657cc5a050c6e2ffcaeb097 Check 53174639297, Spatial 53174639172 and R1 53174639221 passed; R2 and fishing pending at inspection. Added end-to-end inland generation/projection replay, address mapping and reservation exclusion assertions. Unsupported crossing orientation now retains screened direct road result with diagnostic rather than suppressing feasible dry route. Legacy adapter unchanged. Latest CI pending; close 2b only after hosted Check confirms generic fixture and pinned parity. No native execution.
