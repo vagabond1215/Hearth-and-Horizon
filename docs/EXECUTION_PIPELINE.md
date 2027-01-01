@@ -549,3 +549,6 @@ DEV.WG.2b first extraction checkpoint: reusable anchor picker, ordered role spec
 
 
 DEV.WG.2b infrastructure checkpoint: initial anchor extraction 3757f102afbe4d4032d3e6d9a3b626c5328e82f5 all five hosted workflows passed (Check 53093573277). Extracted optional regional approach screening, column-oriented river crossing and landing screening with configurable crossing budgets and explicit missing hydrology handling. Legacy north/south orientation retained; arbitrary orientation/coastal policy and full generic assembly remain open. New tests added; successor CI pending. No runtime adoption.
+
+
+DEV.WG.2b assembly checkpoint: 50b5afeb02e4b23b71b18af8396adb7a312ecc1e all five hosted workflows passed (Check 53099829009). Added generic versioned approach assembly with supplied terrain, anchor/connection specifications, optional regional and waterfront requests, candidate authority and explicit unsupported orientation/coastal diagnostics. Inland fixture added. No arbitrary orientation solver or coastal engineering yet; do not claim those supported. Next finish orientation handling and adapter parity. Successor native execution not run, CI pending.
