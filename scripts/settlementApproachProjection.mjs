@@ -31,5 +31,5 @@ export function projectGeneratedSettlement({approach,canonical,services,config})
  // Sharing is an explicit caller decision; never authorize overlaps automatically.
  const summary={routes:approach.routes,waterfront:null,southApproach:null};
  const layout=projectSettlementSpatial({approach,canonical,services,seed:approach.seed,context:approach.spatialContext,summary,config:{...config,reservedCells}});
- return {...layout,regionalApproaches:approach.regionalApproaches,waterfronts:approach.waterfronts};
+ return {...layout,allReservedCells:[...reservedCells].sort((a,b)=>a-b),regionalApproaches:approach.regionalApproaches,waterfronts:approach.waterfronts};
 }

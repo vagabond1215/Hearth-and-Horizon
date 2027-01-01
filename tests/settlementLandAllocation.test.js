@@ -7,3 +7,9 @@ test('land allocation preserves reservations and reports infeasible industrial q
  const a=allocateSettlementLand(input);
  assert.equal(a.assignments.length,6);assert.equal(a.realized.residential,3);assert.equal(a.unmet.industrial,3);assert.equal(a.estimatedCapacity,150);assert.equal(a.assignments.filter(v=>v.use==='unallocated').length,3);assert.deepEqual(a,allocateSettlementLand(input));
 });
+
+test('owned shared reservations remain unavailable for development',()=>{
+ const layout={canonical:false,terrain:{width:3,height:1,cellMeters:100,cells:Array.from({length:3},(_,x)=>({x,y:0,kind:'lowland',suitability:90,slope:0,moisture:40,flood:false}))},masks:{reserved:[]},allReservedCells:[1],roadEdges:[],districts:[{id:'town',cells:[0,1,2]}]};
+ const result=allocateSettlementLand({layout,population:200,densityPeoplePerKm2:5000,shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}});
+ assert.deepEqual(result.assignments.map(v=>v.cell),[0,2]);assert.equal(result.estimatedCapacity,100);assert.equal(result.unmetPopulation,100);
+});

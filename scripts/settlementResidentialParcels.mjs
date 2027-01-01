@@ -5,7 +5,7 @@ export function generateResidentialParcels({layout,land,policy}){
  if(layout.canonical!==false||land.canonical!==false||!Number.isFinite(m)||m<=0||!Number.isFinite(minimumPlotMeters)||minimumPlotMeters<=0||!Number.isFinite(maximumCoverage)||maximumCoverage<=0||maximumCoverage>1||!Number.isFinite(minimumSetbackMeters)||minimumSetbackMeters<0||!Number.isInteger(maximumFloors)||maximumFloors<1||maximumFloors>20||!Number.isFinite(floorAreaPerPerson)||floorAreaPerPerson<=0)throw Error('Invalid parcel policy');
  const parcels=[],unrealizedCells=[],seen=new Set();let targetOccupancy=0,estimatedOccupancy=0;
  const roadCells=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b]));
- const reserved=new Set([...layout.masks.reserved,...roadCells]);
+ const reserved=new Set([...(layout.allReservedCells??layout.masks.reserved),...roadCells]);
  const frontageRequired=policy.requireStreetFrontage??false;
  if(typeof frontageRequired!=='boolean'||(frontageRequired&&(!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width*t.height!==t.cells.length)))throw Error('Invalid frontage policy');
  const laneWidth=policy.internalLaneWidthMeters??0;

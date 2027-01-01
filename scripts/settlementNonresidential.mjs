@@ -5,7 +5,7 @@ export function generateNonresidentialDevelopment({layout,land,policies}){
  for(const [k,p] of Object.entries(policies)){
   if(!Number.isInteger(p.plotsPerSide)||p.plotsPerSide<1||p.plotsPerSide>16||!Number.isFinite(p.coverage)||p.coverage<0||p.coverage>1||!Number.isFinite(p.setbackMeters)||p.setbackMeters<0||!Number.isInteger(p.floors)||p.floors<1||p.floors>20||typeof p.requireStreetFrontage!=='boolean')throw Error('Invalid nonresidential policy '+k);
  }
- const roads=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b])),reserved=new Set(layout.masks.reserved),seen=new Set(),plots=[],unrealized=[];
+ const roads=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b])),reserved=new Set((layout.allReservedCells??layout.masks.reserved)),seen=new Set(),plots=[],unrealized=[];
  for(const a of land.assignments.filter(v=>uses.includes(v.use))){
   const c=t.cells[a.cell],p=policies[a.use];
   if(!c||seen.has(a.cell)||roads.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||c.flood||c.slope>=22||c.suitability<=0||['sea','river','wetland','cliff'].includes(c.kind))throw Error('Invalid nonresidential cell');

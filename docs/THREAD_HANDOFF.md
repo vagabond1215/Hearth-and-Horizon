@@ -2,7 +2,12 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: DEV.WG.2c capacity accounting (2027-01-01)
+## Active checkpoint: DEV.WG.2d terrain and parity validation (2027-01-01)
+
+
+DEV.WG.2d first checkpoint: DEV.WG.2c complete-local on exact 7bcd67f061dbe28dcf0248bb948e05676404e981, all five hosted workflows passed (Check 53195550301, Spatial 53195550331, R1 53195550328, R2 53195550224, fishing 53195550297). Generic projection now retains full reservation list separately from display mask; capacity, accessibility and building geometry use full reservations when present. Added owned shared reservation exclusion regression. Pinned legacy wrapper untouched. Successor CI pending; next contrasting flood/slope/coastal terrain fixtures and exact pinned parity evidence, then 2e. No native execution, runtime authority or visual acceptance.
+
+## Retained DEV.WG.2c capacity checkpoint
 
 
 DEV.WG.2b complete-local: exact 6390762b64a446da212aa928b7c164e343e53049 Check 53174942140, Spatial 53174942127 and R1 53174942130 passed; R2 53174942086 and fishing 53174942156 pending. DEV.WG.2c first bounded checkpoint: development-only metric residential capacity accounting excludes roads/reserved/unsafe cells and reports unmet population; residential share is an explicit estimate, not allocated parcels or actual population. Added fixture; successor CI pending. Next 2c deterministic land-use allocation with terrain and economic constraints. No native execution, runtime adoption or resource lane changes.

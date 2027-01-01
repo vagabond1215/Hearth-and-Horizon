@@ -2,7 +2,7 @@
 export function accessibilityDistances(layout,centers,{roadFactor=.65,slopeFactor=.04}={}){
  const t=layout.terrain;
  if(!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width*t.height!==t.cells.length||!Number.isFinite(roadFactor)||roadFactor<=0||roadFactor>1||!Number.isFinite(slopeFactor)||slopeFactor<0)throw Error('Invalid accessibility frame');
- const reserved=new Set(layout.masks.reserved),owned=new Set(layout.districts.flatMap(d=>d.cells));
+ const reserved=new Set((layout.allReservedCells??layout.masks.reserved)),owned=new Set(layout.districts.flatMap(d=>d.cells));
  const dry=i=>{const c=t.cells[i];return owned.has(i)&&!reserved.has(i)&&c&&Number.isFinite(c.slope)&&c.slope>=0&&c.slope<22&&c.suitability>0&&c.flood===false&&!['sea','river','wetland','cliff'].includes(c.kind);};
  const key=(a,b)=>Math.min(a,b)+':'+Math.max(a,b);
  const roads=new Set(layout.roadEdges.map(e=>key(e.a,e.b)));

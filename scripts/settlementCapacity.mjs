@@ -5,7 +5,7 @@ export function assessSettlementCapacity({layout,population,densityPeoplePerKm2,
  const t=layout.terrain;
  if(!Number.isFinite(t.cellMeters)||t.cellMeters<=0)throw Error('Invalid metric frame');
  const densityAt=densityPolicy?createDensityField(layout,densityPolicy):()=>densityPeoplePerKm2;
- const reserved=new Set(layout.masks.reserved),roads=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b])),seen=new Set();
+ const reserved=new Set((layout.allReservedCells??layout.masks.reserved)),roads=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b])),seen=new Set();
  const districts=layout.districts.map(d=>{
   const eligible=d.cells.filter(i=>{
    if(!Number.isInteger(i)||!t.cells[i]||seen.has(i))throw Error('Invalid district ownership');
