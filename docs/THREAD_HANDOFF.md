@@ -2,7 +2,12 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: DEV.WG.2a complete-local (2026-12-31)
+## Active checkpoint: DEV.WG.2b extraction (2027-01-01)
+
+
+DEV.WG.2b first extraction checkpoint: reusable anchor picker, ordered role specifications and ID-based screened road connections in settlementApproachCore.mjs; Brasshaven retains terrain-specific river crossing and landing policies. Generic anchor fixture added. Native execution not run; hosted parity pending. Next: generalize optional regional approaches and waterfront feasibility with explicit orientation and unknown hydrology. Do not advance 2c.
+
+## Retained DEV.WG.2a closeout
 
 DEV.WG.2a complete-local: generic spatial projection, terrain screening, versioned context and reserved corridor policy implemented. Exact 0bc78a484525781e6cef862f33baf35cec3c5277 Check 53087030904, Spatial 53087030936, R1 53087030910, fishing 53087030913 passed; R2 53087030920 running at closeout. Pinned JSON/SVG parity and generic fixtures passed hosted Check. Context demographic/industry fields remain metadata; no runtime authority or native visual acceptance. Next bounded unit DEV.WG.2b only: extract configurable approach anchor/route selection while preserving pinned Broad Bench. Momentum/Stamina untouched.
 

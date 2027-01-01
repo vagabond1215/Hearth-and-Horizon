@@ -1,7 +1,8 @@
 // G5c3: compare development-only inland alignments, with explicit engineered spans.
 // No generated edge, landing, resource or facility is a runtime grant.
 import {generateProfilePilot} from './geographyProfilePilot.mjs';
-import {practicalRoad,roadClasses} from './practicalRoadPilot.mjs';
+import {roadClasses} from './practicalRoadPilot.mjs';
+import {createAnchorPicker,selectApproachAnchors,connectApproachAnchors,shortRoad,roadSummary} from './settlementApproachCore.mjs';
 import {assessLandUse} from './regionalLandEconomyPilot.mjs';
 const ids=['brasshaven-market-ring','brasshaven-delvers-ward','brasshaven-iron-quay','brasshaven-foundry-hall','north-redstone-reach','deepvein-mine'];
 const kinds=['outdoor','outdoor','outdoor','interior-threshold','regional-approach','mine-threshold'];
@@ -11,11 +12,6 @@ const xy=(t,i)=>[i%t.width,Math.floor(i/t.width)];
 const distance=(t,a,b)=>Math.hypot(...xy(t,a).map((v,k)=>v-xy(t,b)[k]))*t.cellMeters;
 const round=n=>Math.round(n*100)/100;
 const ok=r=>r.status==='development-candidate';
-function shortRoad(t,a,b,roadClass='freight'){
- if(a===b)return {status:'development-candidate',roadClass,points:[xy(t,a)],metrics:{length:0,maxGrade:0},warnings:[]};
- return practicalRoad(t,a,b,roadClass);
-}
-function roadSummary(r){return {status:r.status,roadClass:r.roadClass,points:r.points??null,length:r.metrics?round(r.metrics.length):null,maxGrade:r.metrics?round(r.metrics.maxGrade):null,warnings:r.warnings??[]};}
 function bankColumns(t){
  const out=Array.from({length:t.width},()=>[]);
  for(const c of t.cells)if(c.kind==='river')out[c.x].push(c.y);
@@ -78,25 +74,20 @@ export function generateBrasshavenApproachCandidate(seed=5905836,alignment='broa
  if(!['broad-bench','southern-bend'].includes(alignment))throw Error('Unknown comparison alignment');
  const t=generateProfilePilot(seed,'inland-valley',alignment),river=bankColumns(t),used=new Set();
  const center=x=>Math.min(...river[x]);
- function pick(x,y,pred=()=>true){
-  let best=-1,score=Infinity;
-  for(const [i,c] of t.cells.entries()){
-   if(!dry(c)||used.has(i)||!pred(c,i))continue;
-   const v=Math.hypot(c.x-x,c.y-y)+c.slope*.25+(100-c.suitability)*.025;
-   if(v<score){best=i;score=v;}
-  }
-  if(best<0)throw Error('No anchor');used.add(best);return best;
- }
  const north=c=>c.y<center(c.x)-2;
- const market=pick(45,center(45)-20,north);
- const delvers=pick(28,center(28)-33,c=>north(c)&&c.elevation>=t.cells[market].elevation+5);
- const quay=pick(65,center(65)-9,c=>north(c)&&center(c.x)-c.y<=11);
- const foundry=pick(37,center(37)-24,north);
- const northExit=pick(70,2,c=>c.y===2&&north(c));
- const mine=pick(15,center(15)-39,c=>north(c)&&c.elevation>=t.cells[market].elevation+5);
- const south=pick(45,t.height-3,c=>c.y===t.height-3&&c.y>Math.max(...river[c.x]));
- const anchors=[market,delvers,quay,foundry,northExit,mine].map((cell,i)=>({id:ids[i],cell,elevation:t.cells[cell].elevation,kind:kinds[i]}));
- const routes=pairs.map(([a,b,klass])=>({from:ids[a],to:ids[b],...roadSummary(shortRoad(t,anchors[a].cell,anchors[b].cell,klass)),legalEdge:false}));
+ const elevated=(c,i,t,selected)=>north(c)&&c.elevation>=selected.get(ids[0]).elevation+5;
+ const specs=[
+  {target:[45,center(45)-20],accept:north},
+  {target:[28,center(28)-33],accept:elevated},
+  {target:[65,center(65)-9],accept:c=>north(c)&&center(c.x)-c.y<=11},
+  {target:[37,center(37)-24],accept:north},
+  {target:[70,2],accept:c=>c.y===2&&north(c)},
+  {target:[15,center(15)-39],accept:elevated}
+ ].map((spec,i)=>({...spec,id:ids[i],kind:kinds[i]}));
+ const anchors=selectApproachAnchors(t,specs,used);
+ const [market,,quay]=anchors.map(a=>a.cell);
+ const south=createAnchorPicker(t,used)(45,t.height-3,c=>c.y===t.height-3&&c.y>Math.max(...river[c.x]));
+ const routes=connectApproachAnchors(t,anchors,pairs.map(([a,b,roadClass])=>({from:ids[a],to:ids[b],roadClass})));
  const direct=shortRoad(t,market,south);
  const crossingOptions=crossingCandidates(t,river,market,south);
  const evaluated=[];let crossing=null;
