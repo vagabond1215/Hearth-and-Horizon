@@ -2,7 +2,12 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: DEV.WG.2b extraction (2027-01-01)
+## Active checkpoint: DEV.WG.2c capacity accounting (2027-01-01)
+
+
+DEV.WG.2b complete-local: exact 6390762b64a446da212aa928b7c164e343e53049 Check 53174942140, Spatial 53174942127 and R1 53174942130 passed; R2 53174942086 and fishing 53174942156 pending. DEV.WG.2c first bounded checkpoint: development-only metric residential capacity accounting excludes roads/reserved/unsafe cells and reports unmet population; residential share is an explicit estimate, not allocated parcels or actual population. Added fixture; successor CI pending. Next 2c deterministic land-use allocation with terrain and economic constraints. No native execution, runtime adoption or resource lane changes.
+
+## Retained DEV.WG.2b extraction checkpoint
 
 
 DEV.WG.2b first extraction checkpoint: reusable anchor picker, ordered role specifications and ID-based screened road connections in settlementApproachCore.mjs; Brasshaven retains terrain-specific river crossing and landing policies. Generic anchor fixture added. Native execution not run; hosted parity pending. Next: generalize optional regional approaches and waterfront feasibility with explicit orientation and unknown hydrology. Do not advance 2c.

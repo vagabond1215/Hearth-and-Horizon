@@ -568,3 +568,6 @@ DEV.WG.2b projection adapter checkpoint: added settlementApproachProjection.mjs 
 
 
 DEV.WG.2b integration checkpoint: 951a1e6ad052c2d94657cc5a050c6e2ffcaeb097 Check 53174639297, Spatial 53174639172 and R1 53174639221 passed; R2 and fishing pending at inspection. Added end-to-end inland generation/projection replay, address mapping and reservation exclusion assertions. Unsupported crossing orientation now retains screened direct road result with diagnostic rather than suppressing feasible dry route. Legacy adapter unchanged. Latest CI pending; close 2b only after hosted Check confirms generic fixture and pinned parity. No native execution.
+
+
+DEV.WG.2b complete-local: exact 6390762b64a446da212aa928b7c164e343e53049 Check 53174942140, Spatial 53174942127 and R1 53174942130 passed; R2 53174942086 and fishing 53174942156 pending. DEV.WG.2c first bounded checkpoint: development-only metric residential capacity accounting excludes roads/reserved/unsafe cells and reports unmet population; residential share is an explicit estimate, not allocated parcels or actual population. Added fixture; successor CI pending. Next 2c deterministic land-use allocation with terrain and economic constraints. No native execution, runtime adoption or resource lane changes.
