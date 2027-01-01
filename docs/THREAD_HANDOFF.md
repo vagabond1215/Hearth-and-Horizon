@@ -858,3 +858,6 @@ DEV.WG.2a hardening checkpoint: prior extraction hosted Check 53075153114 and al
 
 
 DEV.WG.2a context checkpoint: versioned profile references, metric frame, terrain source mode/provenance, local seed and explicit nullable regional/demographic/industry/land-use/authored context now validated and returned by generic core. Legacy Brasshaven wrapper strips additive context to preserve exact reference exports; existing shared road/corridor intersections are explicitly enumerated by adapter from screened routes. Generic overlap rejects by default. Context is metadata, not yet a population or industry allocation algorithm. Hosted validation pending; do not promote.
+
+
+DEV.WG.2b infrastructure checkpoint: initial anchor extraction 3757f102afbe4d4032d3e6d9a3b626c5328e82f5 all five hosted workflows passed (Check 53093573277). Extracted optional regional approach screening, column-oriented river crossing and landing screening with configurable crossing budgets and explicit missing hydrology handling. Legacy north/south orientation retained; arbitrary orientation/coastal policy and full generic assembly remain open. New tests added; successor CI pending. No runtime adoption.

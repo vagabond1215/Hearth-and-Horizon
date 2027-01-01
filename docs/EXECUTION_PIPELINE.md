@@ -546,3 +546,6 @@ DEV.WG.2a context checkpoint: versioned profile references, metric frame, terrai
 
 
 DEV.WG.2b first extraction checkpoint: reusable anchor picker, ordered role specifications and ID-based screened road connections in settlementApproachCore.mjs; Brasshaven retains terrain-specific river crossing and landing policies. Generic anchor fixture added. Native execution not run; hosted parity pending. Next: generalize optional regional approaches and waterfront feasibility with explicit orientation and unknown hydrology. Do not advance 2c.
+
+
+DEV.WG.2b infrastructure checkpoint: initial anchor extraction 3757f102afbe4d4032d3e6d9a3b626c5328e82f5 all five hosted workflows passed (Check 53093573277). Extracted optional regional approach screening, column-oriented river crossing and landing screening with configurable crossing budgets and explicit missing hydrology handling. Legacy north/south orientation retained; arbitrary orientation/coastal policy and full generic assembly remain open. New tests added; successor CI pending. No runtime adoption.
