@@ -24,6 +24,9 @@ test('integrated evidence reports protected overlap and deterministic same-frame
  const summary=summarizeIntegratedCandidate(m);
  assert.deepEqual(summary.frame,{width:96,height:96,cellMeters:10});
  assert.equal(summary.protectedOverlap,0);
+ assert.ok(summary.population.estimatedAdditionalResidentialCapacity>0);
+ assert.ok(summary.land.realized.civic>0);
+ assert.equal(summary.connectivity.unattachedPlots,0);
  assert.equal(summary.reference.addresses,91);
  assert.ok(m.land.assignments.length>0);
  assert.ok(summary.residential.plots+summary.nonresidential.plots>0);
