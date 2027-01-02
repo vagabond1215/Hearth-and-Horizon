@@ -30,6 +30,24 @@ try{
   await page.screenshot({path:dir+'/acquainted-'+viewport.width+'.png',fullPage:true});
   await page.locator('#profile').selectOption('arrival');assert.equal(await page.locator('#map circle').count(),1);
   assert.equal(await page.locator('#directory p').count(),1);assert.deepEqual(errors,[]);
-  evidence.push({viewport,status:'PASS'});await page.close();
+  const sandbox=await page.evaluate(async()=>{
+   const {generateDeveloperSettlement}=await import('/js/text/ui/developerSettlementAdapter.js');
+ const terrain={width:4,height:4,cellMeters:10,cells:Array.from({length:16},(_,i)=>({x:i%4,y:Math.floor(i/4),elevation:10,slope:0,suitability:90,moisture:.3,flood:false,kind:'lowland'}))};
+ const context={revision:1,canonical:false,legalEdge:false,localSeed:12,profiles:[{id:'village-agricultural',revision:1}],frame:{id:'fixture',width:4,height:4,cellMeters:10,originMeters:[0,0],axis:'x-east-y-south',sampleConvention:'cell-center'},terrainSource:{mode:'independent-seeded',id:'fixture',revision:1,provenance:'test'},region:null,population:null,densityPeoplePerKm2:null,industry:null,landUse:null,authoredConstraints:null};
+ const config={revision:1,anchors:[{id:'farm',kind:'outdoor',target:[1,1]}],connections:[],regionalApproaches:[],waterfronts:[]};
+
+ const projection={revision:1,districtIds:['farm'],expansionDepth:1,sectorRoadBudget:4,minimumSuitability:45,reservedCells:[0],thresholdKinds:{},placeSpaces:{},poiThresholds:{}};
+
+
+
+ const request={contractVersion:1,generator:'village',profileId:'village-agricultural',profileRevision:1,seed:12,instanceId:null,canonical:false,legalEdge:false};
+ const input={terrain,context,approachConfig:config,projectionConfig:projection,maximumExpansionDepth:3,maximumFootprintCells:16,landPolicy:{population:4,densityPeoplePerKm2:10000,shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}}};
+
+   const before=JSON.stringify(input),result=generateDeveloperSettlement(request,input);
+   return {status:result.status,canonical:result.canonical,legalEdge:result.legalEdge,replay:JSON.stringify(result)===JSON.stringify(generateDeveloperSettlement(request,input)),unchanged:before===JSON.stringify(input),storage:localStorage.length+sessionStorage.length};
+  });
+  assert.deepEqual(sandbox,{status:'population-target-met',canonical:false,legalEdge:false,replay:true,unchanged:true,storage:0});
+  assert.deepEqual(errors,[]);
+  evidence.push({viewport,status:'PASS',sandbox});await page.close();
  }
 }finally{await writeFile(dir+'/report.json',JSON.stringify(evidence,null,2));await browser?.close();server.kill();}
