@@ -19,13 +19,13 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS2.c.1a.3 | ACTIVE
+Assignment: PlayableSlice | PS2.c.1a.3 | active
 
 **DEV.WG.2e COMPLETE locally and published. PS2.c.1a.3 explicitly selected.** Connector preparation only until native execution is authorized. [Operating limits](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) and [queue](EXECUTION_PIPELINE.md#settlement-generation-evidence-through-devwg2e) supersede the old generator-disabled, seven-SVG and DEV.WG.2a–d next-action notes. PS2.c remains unfinished. First Playable remains unaccepted.
 
 ## Validation
 
-PS2.c.1a.3 connector checkpoint `ed384eb1af917a1b3a6b3af967527b679f3a4d12`: source edits and regression test published; executable validation pending, native generation NOT RUN. Evidence below is retained DEV.WG.2e evidence, not validation of this checkpoint.
+PS2.c.1a.3 connector checkpoint `ed384eb1af917a1b3a6b3af967527b679f3a4d12`: source edits and regression test published; Check 53341418901 failed before tests on inconsistent assignment metadata; Spatial Preview 53341418973 passed. Assignment authorities synchronized in successor commits; executable recheck pending, native generation NOT RUN. Evidence below is retained DEV.WG.2e evidence, not validation of this checkpoint.
 
 E1/E2 PASS for the contracts, integrated fixtures and state probes. E3 PASS for fresh, local Chromium interaction through the login controls. Direct adapter calls and timing probes support engineering evidence only. E4/E5 NOT RUN. No continuous player journey or phase acceptance is inferred.
 
