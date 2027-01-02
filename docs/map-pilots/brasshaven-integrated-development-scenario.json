@@ -1,0 +1,43 @@
+{
+  "population": null,
+  "densityPeoplePerKm2": 10000,
+  "shares": {
+    "residential": 0.5,
+    "commercial": 0.1,
+    "industrial": 0.2,
+    "agricultural": 0,
+    "civic": 0.1,
+    "open": 0.1
+  },
+  "parcelPolicy": {
+    "minimumPlotMeters": 5,
+    "maximumCoverage": 0.5,
+    "minimumSetbackMeters": 1,
+    "maximumFloors": 2,
+    "floorAreaPerPerson": 25,
+    "requireStreetFrontage": true
+  },
+  "nonresidentialPolicies": {
+    "commercial": {
+      "plotsPerSide": 1,
+      "coverage": 0.5,
+      "setbackMeters": 1,
+      "floors": 1,
+      "requireStreetFrontage": true
+    },
+    "industrial": {
+      "plotsPerSide": 1,
+      "coverage": 0.5,
+      "setbackMeters": 1,
+      "floors": 1,
+      "requireStreetFrontage": true
+    },
+    "civic": {
+      "plotsPerSide": 1,
+      "coverage": 0.5,
+      "setbackMeters": 1,
+      "floors": 1,
+      "requireStreetFrontage": true
+    }
+  }
+}
