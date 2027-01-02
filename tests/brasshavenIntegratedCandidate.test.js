@@ -28,6 +28,14 @@ test('integrated evidence reports protected overlap and deterministic same-frame
  assert.ok(m.land.assignments.length>0);
  assert.ok(summary.residential.plots+summary.nonresidential.plots>0);
  assert.ok(summary.residential.frontagePlots<=summary.residential.plots);
+ assert.equal(summary.connectivity.componentSizes.reduce((a,b)=>a+b,0),summary.connectivity.roadCells);
+ assert.equal(summary.connectivity.unattachedPlots,summary.residential.plots+summary.nonresidential.plots-summary.residential.frontagePlots-summary.nonresidential.frontagePlots);
+ assert.ok(summary.connectivity.largestComponentPlots<=summary.residential.frontagePlots+summary.nonresidential.frontagePlots);
+ for(const p of [...m.residential.parcels,...m.nonresidential.plots]){
+  const x=(p.cell%96)*10,y=Math.floor(p.cell/96)*10;
+  assert.ok(p.plot.x>=x-1e-8&&p.plot.y>=y-1e-8&&p.plot.x+p.plot.width<=x+10+1e-8&&p.plot.y+p.plot.height<=y+10+1e-8);
+ }
+ console.log('Brasshaven integrated comparison '+JSON.stringify(summary));
  assert.match(renderIntegratedOverlay(m),/viewBox="0 0 960 960"/);
  const replay=generateBrasshavenIntegratedCandidate(canonical,services,scenario);
  assert.deepEqual(summary,summarizeIntegratedCandidate(replay));
