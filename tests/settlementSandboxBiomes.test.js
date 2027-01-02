@@ -16,3 +16,14 @@ test('incompatible biome is unmet rather than forced',()=>{
  assert.equal(a.metrics[0].status,'unmet');assert.equal(a.unclassifiedCells,1);assert.deepEqual(a.cover,[null,null]);
  assert.throws(()=>composeSandboxBiomes(t,{temperatureC:15,weights:{unknown:1}}),/Invalid/);
 });
+
+test('coherent patches preserve quotas on uniformly compatible terrain',()=>{
+ const terrain={seed:19,width:24,cellMeters:10,cells:Array.from({length:576},()=>({kind:'lowland',elevation:20,moisture:.6}))};
+ const a=composeSandboxBiomes(terrain,{temperatureC:15,weights:{grassland:1,'temperate-forest':1}});
+ assert.ok(a.metrics.every(m=>m.cells===288&&m.eligibility.eligibleCells===576));
+ assert.ok(a.coherence.matchingShare>.7);
+ const b=composeSandboxBiomes(terrain,{temperatureC:15,weights:{tundra:1}});
+ assert.equal(b.metrics[0].eligibility.temperature,576);
+ assert.equal(b.metrics[0].eligibility.eligibleCells,0);
+ assert.equal(b.metrics[0].shortfallCells,576);
+});

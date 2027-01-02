@@ -19,14 +19,29 @@ export function composeSandboxBiomes(terrain,{weights,temperatureC,referenceElev
  const land=cells.map((c,i)=>({c,i})).filter(({c})=>!['sea','lake','river'].includes(c.kind));
  const cover=Array(cells.length).fill(null),counts=Object.fromEntries(ids.map(k=>[k,0]));
  const targets=Object.fromEntries(ids.map(k=>[k,land.length*weights[k]/sum]));
- // Seeded broad patches bias placement; compatibility always wins over target shares.
- const ordered=land.map(v=>({...v,rank:hash(seed,Math.floor(v.i%width/6),Math.floor(Math.floor(v.i/width)/6))})).sort((a,b)=>a.rank-b.rank||a.i-b.i);
- for(const {c,i} of ordered){
+ const eligibility=Object.fromEntries(ids.map(k=>[k,{eligibleCells:0,temperature:0,moisture:0,elevation:0,terrain:0}]));
+ const candidates=new Map();
+ for(const {c,i} of land){
   const temp=temperatureC-.0065*(c.elevation-referenceElevationMeters);
-  const eligible=ids.filter(k=>{const p=profiles[k];return within(temp,p.temperature)&&within(c.moisture,p.moisture)&&within(c.elevation,p.elevation)&&(k==='wetland'?c.kind==='wetland':c.kind!=='wetland');});
-  if(!eligible.length)continue;
-  eligible.sort((a,b)=>(targets[b]-counts[b])-(targets[a]-counts[a])||a.localeCompare(b));
-  const k=eligible[0];cover[i]=k;counts[k]++;
+  candidates.set(i,ids.filter(k=>{
+   const p=profiles[k],e=eligibility[k];
+   const checks={temperature:within(temp,p.temperature),moisture:within(c.moisture,p.moisture),elevation:within(c.elevation,p.elevation),terrain:k==='wetland'?c.kind==='wetland':c.kind!=='wetland'};
+   for(const key of Object.keys(checks))if(!checks[key])e[key]++;
+   const ok=Object.values(checks).every(Boolean);if(ok)e.eligibleCells++;return ok;
+  }));
  }
- return {revision:1,canonical:false,legalEdge:false,cover,landCells:land.length,unclassifiedCells:land.length-Object.values(counts).reduce((a,b)=>a+b,0),metrics:ids.map(id=>({id,requestedShare:weights[id]/sum,realizedShare:land.length?counts[id]/land.length:0,cells:counts[id],areaM2:counts[id]*cellMeters**2,status:counts[id]?'present':'unmet'})),model:'provisional-climate-envelope'};
+ // Scarce choices first, then seeded patches. Favor local neighbors within quota.
+ const ordered=land.map(v=>({...v,rank:hash(seed,Math.floor(v.i%width/6),Math.floor(Math.floor(v.i/width)/6))})).sort((a,b)=>candidates.get(a.i).length-candidates.get(b.i).length||a.rank-b.rank||a.i-b.i);
+ const neighbors=i=>[i%width>0?i-1:-1,i%width<width-1?i+1:-1,i-width,i+width].filter(j=>j>=0&&j<cells.length);
+ for(const {i} of ordered){
+  const eligible=candidates.get(i);if(!eligible.length)continue;
+  const withinQuota=eligible.filter(k=>counts[k]<Math.ceil(targets[k]));
+  const choices=withinQuota.length?withinQuota:eligible;
+  const score=k=>neighbors(i).filter(j=>cover[j]===k).length*2+(targets[k]-counts[k])/Math.max(1,targets[k])+hash(seed^Math.imul(ids.indexOf(k)+1,7919),Math.floor(i%width/6),Math.floor(Math.floor(i/width)/6));
+  choices.sort((a,b)=>score(b)-score(a)||a.localeCompare(b));
+  const k=choices[0];cover[i]=k;counts[k]++;
+ }
+ let sharedEdges=0,matchingEdges=0;
+ for(const {i} of land)if(cover[i])for(const j of neighbors(i))if(j>i&&cover[j]){sharedEdges++;if(cover[i]===cover[j])matchingEdges++;}
+ return {revision:1,canonical:false,legalEdge:false,cover,coherence:{sharedEdges,matchingEdges,matchingShare:sharedEdges?matchingEdges/sharedEdges:null},landCells:land.length,unclassifiedCells:land.length-Object.values(counts).reduce((a,b)=>a+b,0),metrics:ids.map(id=>({id,requestedShare:weights[id]/sum,realizedShare:land.length?counts[id]/land.length:0,cells:counts[id],areaM2:counts[id]*cellMeters**2,eligibility:eligibility[id],targetCells:targets[id],shortfallCells:Math.max(0,targets[id]-counts[id]),status:counts[id]?'present':'unmet'})),model:'provisional-climate-envelope'};
 }
