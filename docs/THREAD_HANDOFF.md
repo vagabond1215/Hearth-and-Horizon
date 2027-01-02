@@ -25,7 +25,7 @@ Assignment: PlayableSlice | PS2.c.1a.3 | active
 
 ## Validation
 
-PS2.c.1a.3 connector checkpoint `ed384eb1af917a1b3a6b3af967527b679f3a4d12`: source edits and regression test published; Check 53341418901 failed before tests on inconsistent assignment metadata; Spatial Preview 53341418973 passed. Assignment authorities synchronized in successor commits; executable recheck pending, native generation NOT RUN. Evidence below is retained DEV.WG.2e evidence, not validation of this checkpoint.
+PS2.c.1a.3 connector checkpoint `ed384eb1af917a1b3a6b3af967527b679f3a4d12`: source edits and regression test published; Check 53341418901 failed before tests on inconsistent assignment metadata; Spatial Preview 53341418973 passed. Assignment authorities synchronized; all five hosted workflows passed on 2d7517c925bcb08c050eaccff941e9b869c9da51, Check 53341686647 job 165197366719 confirmed audit and unknown-versus-zero regression PASS. Native generation NOT RUN. Integrated adapter and regression published through 8f94da97da078110e73d652fc82b13616cb1f962; successor validation pending. Evidence below is retained DEV.WG.2e evidence, not validation of this checkpoint.
 
 E1/E2 PASS for the contracts, integrated fixtures and state probes. E3 PASS for fresh, local Chromium interaction through the login controls. Direct adapter calls and timing probes support engineering evidence only. E4/E5 NOT RUN. No continuous player journey or phase acceptance is inferred.
 
@@ -48,6 +48,8 @@ Desktop / mobile. Generation and HTML parsing are separate Chromium reruns of th
 
 ## Completed this pass
 
+- Added separate pinned Brasshaven integrated candidate adapter and regression. Reuses existing frontage and spatial generation, protects road/infrastructure/access/parcel/address/anchor cells, allocates only remaining eligible land under explicit capacity-only scenario, reports additional estimated residential capacity rather than actual population. No protected asset changes. Test scenario values are illustrative, not authored demographics. Comparison overlay and native inspection remain open.
+
 - Added explicit null population support in capacity, allocation and detail generation; unknown target stops at initial footprint with `population-target-not-evaluated`, not a false success. Added unknown-versus-zero allocation/capacity regression. Numeric behavior unchanged by design, pending tests. No protected reference edits. Independent sandbox rejects pinned identity; reuse pinned spatial projection rather than bypassing sandbox safeguards.
 
 - Published both original commits intact, verified the remote branch and reviewed exact-SHA hosted results. No candidate adoption, runtime integration or phase promotion.
@@ -64,7 +66,7 @@ None for local DEV.WG.2e acceptance. One district has no road. Two districts can
 
 ## Next bounded action
 
-Continue selected PS2.c.1a.3 only. Inspect hosted checks for connector checkpoint; add detail-mode regression, then build separate pinned physical candidate adapter with explicit scenario density/land-use assumptions and authored frontage reservations, deterministic comparison and overlay. Read [manifest](map-pilots/brasshaven-generation-source-manifest.json), [baseline](map-pilots/PS2_C1A1_GENERATION_BASELINE.md), [plan](INTEGRATED_WORLD_GENERATION_PLAN.md) and [locality sequence](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Generate and inspect the integrated pinned Brasshaven physical candidate against the reference. Record deterministic diffs, unresolved requirements and visual evidence. Stop on parity drift before modifying protected assets. No promotion or gameplay adoption. DEV.WG.3, later PS2.c work, world/region generation and the Momentum/Stamina lane require their own selection.
+Continue selected PS2.c.1a.3 only. Inspect hosted checks for integrated adapter; add detail-mode regression and deterministic comparison/export/overlay tooling. Confirm nonempty development and connectivity diagnostics, then native visual inspection only with owner authorization. Read [manifest](map-pilots/brasshaven-generation-source-manifest.json), [baseline](map-pilots/PS2_C1A1_GENERATION_BASELINE.md), [plan](INTEGRATED_WORLD_GENERATION_PLAN.md) and [locality sequence](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Generate and inspect the integrated pinned Brasshaven physical candidate against the reference. Record deterministic diffs, unresolved requirements and visual evidence. Stop on parity drift before modifying protected assets. No promotion or gameplay adoption. DEV.WG.3, later PS2.c work, world/region generation and the Momentum/Stamina lane require their own selection.
 
 ## Continuity
 
