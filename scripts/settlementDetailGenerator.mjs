@@ -13,9 +13,10 @@ export function generateSettlementDetail({approach,canonical,services,config,lan
   const land=allocateSettlementLand({...landPolicy,layout});
   const parcels=parcelPolicy?generateResidentialParcels({layout,land,policy:parcelPolicy,maximumPlots}):null;
   const capacity=parcels?parcels.estimatedOccupancy:land.estimatedCapacity;
-  const unmetPopulation=Math.max(0,landPolicy.population-capacity);
+  const unmetPopulation=landPolicy.population===null?null:Math.max(0,landPolicy.population-capacity);
   attempts.push({depth,footprintCells,estimatedCapacity:capacity,unmetPopulation});
   if(!best||unmetPopulation<best.unmetPopulation)best={layout,land,depth,footprintCells,unmetPopulation,...(parcels?{parcels}:{})};
+  if(unmetPopulation===null){stopReason='population-target-not-evaluated';break;}
   if(unmetPopulation===0){stopReason='population-target-met';break;}
   if(attempts.length>1&&footprintCells===attempts.at(-2).footprintCells){stopReason='terrain-envelope-exhausted';break;}
  }
