@@ -272,9 +272,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: PlayableSlice | DEV.WG.2e | complete-local
+Assignment: PlayableSlice | PS2.c.1a.3 | active
 
-The independent generator is complete locally. Await explicit selection before PS2.c.1a.3. No candidate grants legal movement, canonical identity, services or gameplay progress. [Evidence](THREAD_HANDOFF.md#validation) covers the local implementation and identifies hosted parent checks separately.
+The independent generator is complete locally. Owner selected PS2.c.1a.3. Connector capacity-only checkpoint published; hosted validation pending after assignment synchronization. Native generation not run. No candidate grants legal movement, canonical identity, services or gameplay progress. [Evidence](THREAD_HANDOFF.md#validation) covers the local implementation and identifies hosted parent checks separately.
 
 ### Earlier manufacturing assignment
 
