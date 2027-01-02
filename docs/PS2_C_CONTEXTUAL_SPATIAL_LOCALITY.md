@@ -1,6 +1,6 @@
 # PS2.c — Contextual Spatial Locality
 
-Owner selected 2026-12-31 to resume PS2.c with map/navigation as the same milestone, not another geography research track. Product 0.2 remains unaccepted; PS2.a/b complete-local. PS2.c.0 stabilization in progress until hosted relevant baseline and real browser review reconcile.
+Owner selected 2026-12-31 to resume PS2.c with map/navigation in the same milestone. Product 0.2 remains unaccepted. PS2.a/b and the isolated DEV.WG.2e prerequisite are complete-local. PS2.c.0 visual review remains a gate before dependent runtime adoption.
 
 ## Intent and architecture
 
@@ -14,7 +14,7 @@ Eight fixed directional arrows with neutral accessible names and central vicinit
 
 ## Bounded sequence
 
-PS2.c.1a.1 source baseline inspection complete-local (connector source comparison only); [manifest](map-pilots/brasshaven-generation-source-manifest.json) selects Broad Bench seed 5905836. Next .1a.2 profile/instance input contract; native deterministic generation and visual review remain later gates. Profile-driven hierarchical design in integrated plan controls future generators.
+PS2.c.1a.1 selected Broad Bench seed 5905836 in the [manifest](map-pilots/brasshaven-generation-source-manifest.json). The .1a.2 profile/instance input contract and DEV.WG.2a–e are implemented. Native reference parity and independent sandbox results are recorded in the [handoff](THREAD_HANDOFF.md#validation). Integrated Brasshaven candidate review in .1a.3 requires separate selection.
 
 | Unit | Scope | Exit |
 | --- | --- | --- |
@@ -54,4 +54,4 @@ At 496c4a2febb58e5e01073ab66de79d77bccb53e3, Check 53045954866/job 164256520824,
 
 ## Owner refinement: generic terrain-aware generation dependency
 
-Before PS2.c.1a.3, execute DEV.WG.2a–e as defined in the integrated generation plan: spatial core, approach core, detail/land use, deterministic contrasting fixtures, browser adapter. Local metric topography is a mandatory input. Brasshaven remains the pinned regression instance; no change to .1b–.1d adoption gates or later locality work.
+DEV.WG.2a–e delivered the spatial core, approach core, detail and land use, deterministic contrasting fixtures and browser adapter. Local metric topography remains mandatory. Brasshaven remains the pinned regression instance. All .1b–.1d adoption gates and later locality boundaries remain in force.
