@@ -26,5 +26,5 @@ export function allocateSettlementLand({layout,population,densityPeoplePerKm2,de
  for(const v of remaining.values())assignments.push({...v,use:'unallocated'});
  assignments.sort((a,b)=>a.cell-b.cell);
  const estimatedCapacity=Math.floor(assignments.filter(v=>v.use==='residential').reduce((s,v)=>s+v.density,0)*t.cellMeters**2/1e6);
- return {revision:1,canonical:false,legalEdge:false,assignments,quota,realized,unmet:Object.fromEntries(uses.map(k=>[k,quota[k]-realized[k]])),estimatedCapacity,unmetPopulation:Math.max(0,population-estimatedCapacity)};
+ return {revision:1,canonical:false,legalEdge:false,assignments,quota,realized,unmet:Object.fromEntries(uses.map(k=>[k,quota[k]-realized[k]])),estimatedCapacity,unmetPopulation:population===null?null:Math.max(0,population-estimatedCapacity)};
 }
