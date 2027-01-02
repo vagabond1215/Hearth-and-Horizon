@@ -1,0 +1,17 @@
+import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {generateBrasshavenIntegratedCandidate} from './brasshavenIntegratedCandidate.mjs';
+import {summarizeIntegratedCandidate,renderIntegratedOverlay} from './brasshavenIntegratedEvidence.mjs';
+import {summarizeBrasshavenDetail,renderBrasshavenDetail} from './brasshavenDetailPilot.mjs';
+import assert from 'node:assert/strict';
+const args=process.argv.slice(2);
+if(args.length!==4||args[0]!=='--scenario'||args[2]!=='--out-dir')throw Error('Usage: node scripts/previewBrasshavenIntegrated.mjs --scenario <json> --out-dir <new artifacts directory>');
+const read=n=>readFileSync(new URL('../docs/map-pilots/'+n,import.meta.url),'utf8');
+const out=resolve(args[3]),root=resolve('artifacts');
+if(!out.startsWith(root+ (process.platform==='win32'?'\\':'/')))throw Error('Output must be under artifacts/');
+const m=generateBrasshavenIntegratedCandidate(JSON.parse(read('brasshaven-canonical-constraints.json')),JSON.parse(read('brasshaven-service-constraints.json')),JSON.parse(readFileSync(args[1],'utf8')));
+assert.deepEqual(summarizeBrasshavenDetail(m.reference),JSON.parse(read('brasshaven-frontage-detail.json')));
+assert.equal(renderBrasshavenDetail(m.reference)+'\n',read('brasshaven-frontage-detail.svg'));
+mkdirSync(out,{recursive:true});
+for(const [name,value] of [['candidate.json',JSON.stringify(m,null,2)],['comparison.json',JSON.stringify(summarizeIntegratedCandidate(m),null,2)],['overlay.svg',renderIntegratedOverlay(m)]])writeFileSync(join(out,name),value+'\n',{flag:'wx'});
+console.log(JSON.stringify(summarizeIntegratedCandidate(m),null,2));
