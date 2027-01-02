@@ -44,3 +44,23 @@ test('integrated evidence reports protected overlap and deterministic same-frame
  assert.deepEqual(summary,summarizeIntegratedCandidate(replay));
  assert.equal(renderIntegratedOverlay(m),renderIntegratedOverlay(replay));
 });
+
+test('bounded frontage expansion preserves reference and deducts road land',()=>{
+ const base=generateBrasshavenIntegratedCandidate(canonical,services,scenario);
+ const m=generateBrasshavenIntegratedCandidate(canonical,services,scenario,{maximumEdges:24});
+ assert.deepEqual(m.reference,base.reference);
+ assert.deepEqual(m,generateBrasshavenIntegratedCandidate(canonical,services,scenario,{maximumEdges:24}));
+ const protectedCells=new Set(base.allReservedCells),roads=new Set(base.reference.spatial.roadEdges.flatMap(e=>[e.a,e.b]));
+ for(const e of m.expansion.edges){
+  assert.ok(roads.has(e.a)&&!roads.has(e.b)&&!protectedCells.has(e.b)&&e.gain>0&&e.maxGrade<=20&&!e.legalEdge);
+  roads.add(e.b);
+ }
+ assert.ok(m.expansion.edges.length<=24);
+ assert.equal(m.expansion.finalFrontage-m.expansion.initialFrontage,m.expansion.edges.reduce((n,e)=>n+e.gain,0));
+ for(const a of m.land.assignments)assert.ok(!roads.has(a.cell));
+ const summary=summarizeIntegratedCandidate(m);
+ assert.equal(summary.connectivity.componentSizes.length,1);
+ assert.equal(summary.protectedOverlap,0);
+ assert.equal(summary.connectivity.unattachedPlots,0);
+ console.log('Brasshaven expanded comparison '+JSON.stringify(summary));
+});
