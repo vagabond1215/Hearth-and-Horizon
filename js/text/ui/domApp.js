@@ -1,3 +1,4 @@
+import {runSandboxCandidate} from './developerSandboxRun.js';
 import {readSandboxControls,validateSandboxControls} from './developerSandboxControls.js';
 import { inspectGeneratorConfig } from './developerGeneratorWorkspace.js';
 import { startResearch, cancelResearch } from '../systems/researchEngine.js';
@@ -165,11 +166,11 @@ export function createDomApp({ host }) {
             const opening = intent === 'ui.developerTools.open' && uiState.screen === 'menu' && !session.loggedIn && !uiState.modal;
             const closing = intent === 'ui.developerTools.close' && uiState.screen === 'developerTools';
             const switching = uiState.screen === 'developerTools' && ['ui.developerTools.generators', 'ui.developerTools.database'].includes(intent);
-            const inspecting = uiState.screen === 'developerTools' && uiState.developerToolsTab === 'generators' && intent === 'ui.developerTools.inspect';
+            const inspecting = uiState.screen === 'developerTools' && uiState.developerToolsTab === 'generators' && ['ui.developerTools.inspect','ui.developerTools.generate'].includes(intent);
             if (!opening && !closing && !switching && !inspecting) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
             if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
-            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; delete uiState.developerSandboxConfig; }
-            if (inspecting) { uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; uiState.developerGeneratorReport.errors.push(...validateSandboxControls(uiState.developerGeneratorReport.request,uiState.developerSandboxConfig)); }
+            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; delete uiState.developerSandboxConfig; delete uiState.developerSandboxResult; }
+            if (inspecting) { delete uiState.developerSandboxResult; uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; uiState.developerGeneratorReport.errors.push(...validateSandboxControls(uiState.developerGeneratorReport.request,uiState.developerSandboxConfig)); if(intent==='ui.developerTools.generate'){const run=runSandboxCandidate(payload,uiState.developerSandboxConfig);uiState.developerGeneratorReport=run.report;uiState.developerSandboxResult=run.result;} }
             if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
@@ -653,7 +654,7 @@ export function createDomApp({ host }) {
         if (event.target.id === 'developer-generator-form') {
             event.preventDefault();
             const data = new FormData(event.target);
-            dispatch('ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed'), sandboxConfig: data.get('profileId') === (uiState.developerGeneratorConfig?.profileId ?? 'capital-industrial') ? readSandboxControls(data,data.get('profileId'),uiState.developerSandboxConfig) : null });
+            dispatch(event.submitter?.value==='generate'?'ui.developerTools.generate':'ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed'), sandboxConfig: data.get('profileId') === (uiState.developerGeneratorConfig?.profileId ?? 'capital-industrial') ? readSandboxControls(data,data.get('profileId'),uiState.developerSandboxConfig) : null });
             return;
         }
         if (event.target.id !== 'omnibox-form') return;

@@ -982,3 +982,6 @@ DEV.WG.2e actual UI controls checkpoint: exact 44cafd20b8a127b1a44b94918d40497f4
 
 
 DEV.WG.2e advanced controls: exact 223dc1d33b2303c0422c0f74032cc1ec21beefd2 Check 53262665209, Spatial 53262665221, R1 53262665244, fishing 53262665227, Mistmere Village 53262665261 passed; R2 53262665197 pending. Added actual density distribution, district count, fringe tier, falloff, land shares and opt-in residential/nonresidential architecture fields; inspect reports empty biome weights, land-share total and builder errors. Native numeric/select controls, not live sliders; generation remains disabled. Next verify CI and connect isolated candidate generation with explicit errors and result display. No native execution or runtime mutation.
+
+
+DEV.WG.2e generation activation: exact 326d05aa3debb8f747b0afe8506da61f9316e262 Check 53264669543, Spatial 53264669607, R1 53264669534, fishing 53264669542 passed; R2 53264669525 pending. Added isolated candidate runner, Generate Candidate submit intent, errors and numerical results, clears results on inspect/close. Independent city/village only; pinned seed rejected. Synchronous bounded engine; no map yet, no browser click acceptance yet. Next verify CI and implement candidate map layers/browser integration. No native execution or runtime mutation.

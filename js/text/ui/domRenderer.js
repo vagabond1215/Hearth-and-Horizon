@@ -187,22 +187,23 @@ function renderGeneratorWorkspace(uiState) {
     const config=uiState.developerGeneratorConfig ?? DEFAULT_GENERATOR_CONFIG;
     const report=uiState.developerGeneratorReport;
     return `<h2>World Builder</h2>
-        <p class="muted">Configure and inspect candidate inputs. No generator is connected yet. No character saves or canonical geography are modified.</p>
+        <p class="muted">Configure and generate independent city or village candidates. Other generators remain unavailable. No character saves or canonical geography are modified.</p>
         <form id="developer-generator-form" class="developer-generator-form">
             <label>Generator <select name="generator">${GENERATOR_OPTIONS.map(id=>`<option value="${id}" ${config.generator===id?'selected':''}>${id[0].toUpperCase()+id.slice(1)}</option>`).join('')}</select></label>
             <label>Settlement profile (city/village only) <select name="profileId">${SETTLEMENT_GENERATION_PROFILES.map(p=>`<option value="${escapeAttr(p.id)}" ${config.profileId===p.id?'selected':''}>${escapeHtml(p.id)} · revision ${p.revision}</option>`).join('')}</select></label>
             <label>Local seed <input name="seed" inputmode="numeric" maxlength="10" value="${escapeAttr(config.seed)}"></label>
             ${['city','village'].includes(config.generator)?renderSandboxControls(config.profileId,uiState.developerSandboxConfig):''}
             <button type="submit" class="primary-button">Inspect Configuration</button>
-            <button type="button" disabled>Generate Candidate (adapter unavailable)</button>
+            <button type="submit" value="generate" class="primary-button">Generate Candidate</button>
         </form>
         ${report?`<section aria-live="polite" tabindex="-1" id="developer-generator-report">
             <h3>Configuration diagnostics</h3>
-            <p>${report.errors.length?'Invalid configuration':'Valid request format; generation unavailable'}</p>
+            <p>${report.errors.length?'Invalid configuration':'Valid request format'}</p>
             <ul>${[...report.errors,...report.unresolved].map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>
             ${report.suitability?`<p>Site eligibility: ${report.suitability.eligible?'eligible':'unresolved or incompatible'}</p><p>Missing requirements: ${escapeHtml(report.suitability.missing.join(', '))}</p>`:''}
             <h3>Derived domain seeds</h3><dl>${Object.entries(report.domainSeeds).map(([key,value])=>`<dt>${escapeHtml(key)}</dt><dd>${value}</dd>`).join('')}</dl>
-        </section>`:''}`;
+        </section>`:''}
+        ${uiState.developerSandboxResult?renderSandboxResult(uiState.developerSandboxResult):''}`;
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {
@@ -1288,4 +1289,9 @@ export function escapeHtml(value) {
 
 function escapeAttr(value) {
     return escapeHtml(value).replaceAll('`', '&#096;');
+}
+
+function renderSandboxResult(result){
+ const c=result.candidate,last=result.attempts.at(-1);
+ return `<section class="sandbox-result" aria-live="polite"><h3>Independent settlement candidate</h3><p>Status: ${escapeHtml(result.status)}</p><dl><dt>Requested population</dt><dd>${result.sandboxConfig.population}</dd><dt>Estimated capacity</dt><dd>${c?(c.parcels?.estimatedOccupancy??c.land.estimatedCapacity):0}</dd><dt>Unmet population</dt><dd>${c?.unmetPopulation??result.sandboxConfig.population}</dd><dt>Footprint cells</dt><dd>${c?.footprintCells??0}</dd><dt>Districts</dt><dd>${c?.layout.districts.length??0}</dd><dt>Road edges</dt><dd>${c?.layout.roadEdges.length??0}</dd><dt>Expansion attempts</dt><dd>${result.attempts.length}</dd><dt>Terrain seed</dt><dd>${result.terrainProvenance.seed}</dd></dl><p class="muted">Candidate only. Map visualization pending; no canonical or legal access authority.</p></section>`;
 }
