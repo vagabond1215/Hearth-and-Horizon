@@ -56,6 +56,8 @@ test('bounded frontage expansion preserves reference and deducts road land',()=>
   roads.add(e.b);
  }
  assert.ok(m.expansion.edges.length<=24);
+ assert.ok(m.population.estimatedAdditionalResidentialCapacity>base.population.estimatedAdditionalResidentialCapacity);
+ assert.ok(m.expansion.finalFrontage>m.expansion.initialFrontage);
  assert.equal(m.expansion.finalFrontage-m.expansion.initialFrontage,m.expansion.edges.reduce((n,e)=>n+e.gain,0));
  for(const a of m.land.assignments)assert.ok(!roads.has(a.cell));
  const summary=summarizeIntegratedCandidate(m);
