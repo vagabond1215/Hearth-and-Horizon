@@ -166,3 +166,17 @@ test('pinned identity cannot be relabeled independent and oversized plots fail e
  assert.equal(run.result,null);
  assert.match(run.report.errors[0],/Plot limit exceeded.*plots per side/);
 });
+
+import {generateSeededDeveloperSettlement} from '../js/text/ui/developerSettlementAdapter.js';
+test('unknown population detail evaluates initial footprint without claiming target met',()=>{
+ const raw={generator:'village',profileId:village,seed:'15'};
+ const c={...createSandboxPreset(village),width:24,height:24,maximumExpansionDepth:10};
+ const {report}=runSandboxCandidate(raw,c);
+ const input=buildSandboxInput(report.request,c);
+ const r=generateSeededDeveloperSettlement(report.request,{...input,landPolicy:{...input.landPolicy,population:null}});
+ assert.equal(r.status,'population-target-not-evaluated');
+ assert.equal(r.attempts.length,1);
+ assert.equal(r.candidate.unmetPopulation,null);
+ assert.equal(r.candidate.land.unmetPopulation,null);
+ assert.equal(r.attempts[0].unmetPopulation,null);
+});
