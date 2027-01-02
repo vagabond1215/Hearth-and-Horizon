@@ -3,9 +3,16 @@ export function summarizeIntegratedCandidate(m){
  const s=m.reference.spatial,t=s.terrain;
  const reserved=new Set(m.allReservedCells),developed=[...m.residential.parcels,...m.nonresidential.plots];
  const roadCells=new Set(s.roadEdges.flatMap(e=>[e.a,e.b]));
+ const graph=new Map([...roadCells].map(i=>[i,[]]));
+ for(const {a,b} of s.roadEdges){graph.get(a).push(b);graph.get(b).push(a);}
+ const componentBy=new Map(),components=[];
+ for(const i of roadCells){if(componentBy.has(i))continue;const q=[i],id=components.length;componentBy.set(i,id);for(let k=0;k<q.length;k++)for(const j of graph.get(q[k]))if(!componentBy.has(j)){componentBy.set(j,id);q.push(j);}components.push(q.length);}
  const lanes=new Map(m.residential.lanes.map(l=>[l.id,l]));
- const frontage=p=>p.frontage.some(f=>roadCells.has(f.roadCell)||roadCells.has(lanes.get(f.laneId)?.roadCell));
- return {revision:1,canonical:false,legalEdge:false,seed:m.seed,frame:{width:t.width,height:t.height,cellMeters:t.cellMeters},assumptions:m.assumptions,reference:{districts:s.districts.length,sectors:s.sectors.length,roadEdges:s.roadEdges.length,addresses:s.grid.length,pois:s.pois.length,connections:s.connections.length,parcels:m.reference.parcels.length},protectedCells:reserved.size,protectedOverlap:developed.filter(p=>reserved.has(p.cell)).length,land:{quota:m.land.quota,realized:m.land.realized,unmet:m.land.unmet},residential:{plots:m.residential.parcels.length,frontagePlots:m.residential.parcels.filter(frontage).length,unrealizedCells:m.residential.unrealizedCells.length},nonresidential:{plots:m.nonresidential.plots.length,frontagePlots:m.nonresidential.plots.filter(frontage).length,unrealized:m.nonresidential.unrealized.length,metrics:m.nonresidential.metrics},population:m.population,unresolved:m.unresolved};
+ const attachment=p=>[...new Set(p.frontage.map(f=>componentBy.get(f.roadCell??lanes.get(f.laneId)?.roadCell)).filter(Number.isInteger))];
+ const frontage=p=>attachment(p).length>0;
+ const largest=components.indexOf(Math.max(...components));
+ const connectivity={roadCells:roadCells.size,componentSizes:components,largestComponentPlots:developed.filter(p=>attachment(p).includes(largest)).length,unattachedPlots:developed.filter(p=>!frontage(p)).length,scope:'raster-road-graph-only; no legal movement or engineered crossing validation'};
+ return {revision:1,canonical:false,legalEdge:false,seed:m.seed,frame:{width:t.width,height:t.height,cellMeters:t.cellMeters},assumptions:m.assumptions,reference:{districts:s.districts.length,sectors:s.sectors.length,roadEdges:s.roadEdges.length,addresses:s.grid.length,pois:s.pois.length,connections:s.connections.length,parcels:m.reference.parcels.length},connectivity,protectedCells:reserved.size,protectedOverlap:developed.filter(p=>reserved.has(p.cell)).length,land:{quota:m.land.quota,realized:m.land.realized,unmet:m.land.unmet},residential:{plots:m.residential.parcels.length,frontagePlots:m.residential.parcels.filter(frontage).length,unrealizedCells:m.residential.unrealizedCells.length},nonresidential:{plots:m.nonresidential.plots.length,frontagePlots:m.nonresidential.plots.filter(frontage).length,unrealized:m.nonresidential.unrealized.length,metrics:m.nonresidential.metrics},population:m.population,unresolved:m.unresolved};
 }
 export function renderIntegratedOverlay(m){
  const s=m.reference.spatial,t=s.terrain,u=t.cellMeters;
