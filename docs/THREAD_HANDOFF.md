@@ -4,9 +4,9 @@
 
 ## Checkpoint
 
-2027-01-02 · Clean local main fast-forwarded from df284127b601a187221ab6cd6074338a5f138e36 to inspected origin/main 17298c3a7519d6d93a65331517ac0cba0a65c080. No open PRs at intake. Local implementation and native validation target 395000fa1ab14341e0eac49a8089d9433d32d1f4. This handoff is in its documentation and assignment metadata successor. No push, deployment or phase decision.
+2027-01-02 · Published DEV.WG.2e on main. Verified the fast-forward from 17298c3a7519d6d93a65331517ac0cba0a65c080 to 1542b8d31c7edd7a9eb6216dcad6fc24da1f56d9 with `git ls-remote`. The two commits are implementation 395000fa1ab14341e0eac49a8089d9433d32d1f4 and its documentation and assignment successor. No open PRs at intake. This publication record follows the hosted evidence target.
 
-Hosted evidence: 17298c3a7519d6d93a65331517ac0cba0a65c080 | Check 53268500608 | Job 164963397278 | success
+Hosted evidence: 1542b8d31c7edd7a9eb6216dcad6fc24da1f56d9 | Check 53272357538 | Job 164975793475 | success
 
 ```text
 Product:       0.1.4-prealpha
@@ -21,19 +21,20 @@ Benchmark:     3
 
 Assignment: PlayableSlice | DEV.WG.2e | complete-local
 
-**COMPLETE locally. Stop here.** The login-screen settlement sandbox is the full authorized unit. [Operating limits](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) and [queue](EXECUTION_PIPELINE.md#settlement-generation-evidence-through-devwg2e) supersede the old generator-disabled, seven-SVG and DEV.WG.2a–d next-action notes. PS2.c remains unfinished. First Playable remains unaccepted.
+**COMPLETE locally and published. Stop before PS2.c.1a.3.** The login-screen settlement sandbox is the full authorized unit. [Operating limits](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) and [queue](EXECUTION_PIPELINE.md#settlement-generation-evidence-through-devwg2e) supersede the old generator-disabled, seven-SVG and DEV.WG.2a–d next-action notes. PS2.c remains unfinished. First Playable remains unaccepted.
 
 ## Validation
 
 E1/E2 PASS for the contracts, integrated fixtures and state probes. E3 PASS for fresh, local Chromium interaction through the login controls. Direct adapter calls and timing probes support engineering evidence only. E4/E5 NOT RUN. No continuous player journey or phase acceptance is inferred.
 
-- Hosted parent only. [Check](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53268500608/job/164963397278), Spatial 53268500629, R1 53268500588, R2 53268500686 and fishing 53268500574 passed. No hosted evidence claimed for local commits.
+- Hosted on `1542b8d3` · [Check](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357538/job/164975793475) passed audit, 1,484/1,484 tests with zero skips, census, benchmark and sampled benchmark. [Spatial Preview](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357577) passed desktop and mobile and uploaded [evidence](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357577/artifacts/18454024541). [R1](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357568) and [Pages build and deployment](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272356074) passed.
+- [R2 fresh character](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357532/job/164975793764), [Mistmere fishing](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357635) and [Mistmere villages](https://github.com/vagabond1215/Hearth-and-Horizon/actions/runs/53272357604) passed on `1542b8d3`. R2 includes assisted manufacturing and copper checks alongside ordinary journeys. The advanced Barkboar diagnostic passed and remains nonblocking. No hosted regression required a repair.
 - Windows, Node 24.14.1. Initial check passed 1,467/1,468. The Markdown comparison failed on CRLF. With LF, all 1,468 passed, including the original comparisons. Focused successor checks passed 108/108. At 395000fa, `npm run check` passed audit, 1,484/1,484 tests with no skips, census, Benchmark 3 and three-sample benchmark. `npm run hardening` passed 2/2 lifecycle tests and sampled benchmarks.
 - Protected Broad Bench seed 5905836 passed deep JSON equality and exact SVG equality. Frame 96 × 96 at 10 m, 3 districts, 17 sectors, 125 street edges, 91 addresses, 19 POIs, 10 connections and 5 portals. No changes to pinned data.
 - Extended [sweep](../tests/developerSettlementSweep.test.js) passed 15/15 tests. Thirteen fixtures × 16 seeds (0–12, 42, 123456789 and 4294967295) gave 208 deterministic outcomes. 125 met capacity, 52 reached depth limits, 16 reached footprint limits and 13 exhausted terrain. Two coastal road rejections (7, 10) reproduced independently with failed corridor checks. Generation median/p95 8.33/26.55 ms. For 206 results, combined result and building-layer string rendering median/p95 1.32/2.64 ms.
 - Separate 128 × 128, seed 42, million-person stress requests replayed. Two reached 33 attempts (urban 1,661 ms, six-feature terrain 546 ms). Excessive plot subdivision and steep road requests failed explicitly. These are local observations without a timing gate.
 - Native [Spatial Preview](../scripts/browserSpatialPreview.mjs) passed in Chromium at 1280 × 900 and touch-emulated 390 × 844, QA off. Both exercised login navigation, invalid and infeasible requests, the 27-person village edit, multiple features and biomes, density, architecture, ten layers, overlay, zoom/pan/reset, comparison, JSON download, invalid import, replay, worker cancellation and disposal, database navigation and close. No page or console errors, horizontal page overflow or observed storage writes. Cookies, local/session storage and IndexedDB catalog were unchanged. A separate mounted app also preserved serialized game state, session and character list, rejected a gameplay intent and was destroyed. Separate R1 fresh and returning character baseline passed 15/15 with zero diagnostics.
-- Local artifacts in `artifacts/browser-spatial-preview/` include `report.json`, city exports, controls, village, density, biome, building and hydrology captures. Visually inspected representative desktop and mobile screenshots. Baseline, focused, extended sweep, stress and Check logs in `artifacts/browser-baseline/dev-wg-2e/`. Evidence directories are ignored. Local browser commands used the available Playwright 1.62.1 and cached Chromium 159.0.8154.6 via a Node preload. Hosted tooling is separate. No independent human E4, hosted successor, soak or phase acceptance.
+- Local artifacts in `artifacts/browser-spatial-preview/` include `report.json`, city exports, controls, village, density, biome, building and hydrology captures. Visually inspected representative desktop and mobile screenshots. Baseline, focused, extended sweep, stress and Check logs in `artifacts/browser-baseline/dev-wg-2e/`. Evidence directories are ignored. Local browser commands used the available Playwright 1.62.1 and cached Chromium 159.0.8154.6 via a Node preload. Hosted tooling is separate. No independent human E4, soak or phase acceptance.
 
 | Frame | Generation ms | Markup + parse ms | Submit to two animation frames ms | Result elements |
 | --- | --- | --- | --- | --- |
@@ -44,6 +45,10 @@ E1/E2 PASS for the contracts, integrated fixtures and state probes. E3 PASS for 
 Desktop / mobile. Generation and HTML parsing are separate Chromium reruns of the exported request. Submit timing covers the actual UI, including large-frame worker startup and delivery.
 
 ## Completed this pass
+
+- Published both original commits intact, verified the remote branch and reviewed exact-SHA hosted results. No candidate adoption, runtime integration or phase promotion.
+
+### Retained implementation evidence
 
 - Fixed stale preset submission, unavailable generator choices, reserved default seed, hidden settings validation and rounded 22° terrain accounting. The default city uses two districts to exercise a screened connection. A village starts with one.
 - Added bounds, catchment controls, selected states, per-use settings, capacity, climate and allocation diagnostics, a single selected map, comparison and versioned replay. Deferred nonresidential plotting until footprint selection. Added a 50,000-plot limit and [worker ownership](RESOURCE_LIFECYCLE.md#developer-settlement-sandbox) at 4,096 cells.
