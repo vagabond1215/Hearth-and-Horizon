@@ -11,7 +11,6 @@ test('sandbox adapter generates deterministic isolated settlement candidates',()
  const context={revision:1,canonical:false,legalEdge:false,localSeed:12,profiles:[{id:'village-agricultural',revision:1}],frame:{id:'fixture',width:4,height:4,cellMeters:10,originMeters:[0,0],axis:'x-east-y-south',sampleConvention:'cell-center'},terrainSource:{mode:'independent-seeded',id:'fixture',revision:1,provenance:'test'},region:null,population:null,densityPeoplePerKm2:null,industry:null,landUse:null,authoredConstraints:null};
  const config={revision:1,anchors:[{id:'farm',kind:'outdoor',target:[1,1]}],connections:[],regionalApproaches:[],waterfronts:[]};
 
- assert.deepEqual(a,generateSettlementApproach(input));assert.equal(a.canonical,false);assert.deepEqual(a.waterfronts,[]);
  const projection={revision:1,districtIds:['farm'],expansionDepth:1,sectorRoadBudget:4,minimumSuitability:45,reservedCells:[0],thresholdKinds:{},placeSpaces:{},poiThresholds:{}};
 
 

@@ -613,3 +613,6 @@ DEV.WG.2e first checkpoint: DEV.WG.2d complete-local on exact 2c01d950814c3eb55e
 
 
 DEV.WG.2e adapter integration checkpoint: exact 18830c1b7c2180ad56d89cecaea09f4fad91b648 all five hosted workflows passed (Check 53220770217, Spatial 53220770254, R1 53220770195, R2 53220770207, fishing 53220770289). Added positive supplied-terrain adapter regression for deterministic replay, population target, input immutability and candidate authority. Browser dependency traversal exceeded connector call budget; browser import/deployment audit remains open, Generate remains disabled. Next bounded unit complete browser dependency audit and hosted browser import test, then configurable terrain. Successor CI pending; no native execution or runtime mutation.
+
+
+DEV.WG.2e regression repair: exact 8c41ecd250076684cdc26b23e324bf6c0276b278 Check 53228820548/job 164836749186 failed one test: developerSettlementAdapter.test.js:14 ReferenceError a is not defined, stale assertion copied from engine fixture before adapter invocation. Removed stale assertion; retained positive adapter assertions. Spatial 53228820626, R1 53228820483, R2 53228820457, fishing 53228820545 passed. Last successful Check 53220770217. Successor CI pending. Browser module audit and hosted browser import still outstanding; Generate remains disabled. No native execution or runtime mutation.
