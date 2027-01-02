@@ -17,3 +17,14 @@ test('coastal terrain excludes water and provisional flood cells',()=>{
  assert.equal(a.diagnostics.hydrology,'unresolved');
  assert.throws(()=>generateSandboxTerrain({...config,width:129}),/Invalid/);
 });
+
+test('compatible features compose deterministically and lake cells are unavailable',()=>{
+ const input={...config,features:['coast','hills','valley','lake']};
+ const a=generateSandboxTerrain(input);
+ assert.deepEqual(a,generateSandboxTerrain({...input,features:[...input.features].reverse()}));
+ assert.ok(a.cells.some(c=>c.kind==='lake'));assert.ok(a.cells.some(c=>c.kind==='sea'));
+ assert.ok(a.cells.filter(c=>c.kind==='lake'||c.kind==='sea'||c.flood).every(c=>c.suitability===0));
+ assert.notDeepEqual(a.cells,generateSandboxTerrain({...config,features:['coast','lake']}).cells);
+ assert.throws(()=>generateSandboxTerrain({...config,features:['river']}),/Unsupported/);
+ assert.throws(()=>generateSandboxTerrain({...config,features:['lake','lake']}),/Unsupported/);
+});
