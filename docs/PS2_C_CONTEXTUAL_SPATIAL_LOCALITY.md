@@ -14,7 +14,7 @@ Eight fixed directional arrows with neutral accessible names and central vicinit
 
 ## Bounded sequence
 
-PS2.c.1a.1 selected Broad Bench seed 5905836 in the [manifest](map-pilots/brasshaven-generation-source-manifest.json). The .1a.2 profile/instance input contract and DEV.WG.2a–e are implemented. Native reference parity and independent sandbox results are recorded in the [handoff](THREAD_HANDOFF.md#validation). Integrated Brasshaven candidate review in .1a.3 requires separate selection.
+PS2.c.1a.1 selected Broad Bench seed 5905836 in the [manifest](map-pilots/brasshaven-generation-source-manifest.json). The .1a.2 profile/instance input contract and DEV.WG.2a–e are implemented. The [independent sandbox evidence](https://github.com/vagabond1215/Hearth-and-Horizon/blob/0eefea8d44134efa8b3f5e4e10c37ed85bf8895c/docs/THREAD_HANDOFF.md#validation) precedes the .1a.3 [native candidate review](map-pilots/PS2_C1A3_INTEGRATED_REVIEW.md). The review is complete locally. Physical acceptance, PS2.c.0 review and owner approval remain open.
 
 | Unit | Scope | Exit |
 | --- | --- | --- |

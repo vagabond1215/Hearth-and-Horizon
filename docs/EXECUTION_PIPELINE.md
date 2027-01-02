@@ -29,7 +29,7 @@ Owner-selected 2026-12-31. This is the controlling forward execution sequence, s
 | --- | --- | --- | --- |
 | PS0 Pipeline and scope | 0.1 | COMPLETE (planning only) | Single primary queue, acceptance gates, deferred work and next unit recorded |
 | PS1 Evidence and circuit selection | 0.1 -> 0.2 | COMPLETE (selection/evidence) | Exact evidence matrix, minimal circuit and prioritized missing links |
-| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; PS2.c.1a.2 input contracts implemented; DEV.WG.2a–e COMPLETE-LOCAL, .1a.3 held for selection | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
+| PS2 Opening, locality and commitments | 0.1 -> 0.2 | PS2.a/b COMPLETE-LOCAL; PS2.c.1a.2 input contracts implemented; DEV.WG.2a–e COMPLETE-LOCAL, .1a.3 review COMPLETE-LOCAL, physical acceptance held | Understandable fresh entry, meaningful discovery, NPC/service/quest access |
 | PS3 Preparation, travel, danger and recovery | 0.1 -> 0.2 | QUEUED | Ordinary equipment and travel, readable combat and recoverable mistakes |
 | PS4 Livelihood, crafting and trade | 0.1 -> 0.2 | QUEUED | Real acquisition, useful processing and commerce with clear prerequisites |
 | PS5 Continuous journey and persistent progress | 0.1 -> 0.2 | QUEUED | One ordinary character connects the loops; commitment and save/reopen proved |
@@ -61,7 +61,7 @@ Entry: PS1 circuit and gaps established. Only repair observed missing or confusi
 - PS2.a **COMPLETE-LOCAL:** [Opening evidence and credential warning](PS2_A_OPENING_EVIDENCE.md). Existing R1/R2 fresh opening E3 sufficient for bounded reachability; local-profile warning validated at 461dc661 Check 1414/1414 and R1 15/15; independent comprehension E4 NOT RUN.
 - PS2.b **COMPLETE-LOCAL:** [Contact/service evidence and transaction guard](PS2_B_CONTACT_SERVICE_EVIDENCE.md). Ordinary Varric/commitment/Selka and prior Mae trade evidence reused; correct non-village active-point and scheduled merchant transaction mismatch, closed feedback; successor validation pending. Tessa actual ordinary knife purchase remains PS3.a/PS4.c/PS5.
 - DEV.WG.1a–b and 2a–e **COMPLETE-LOCAL**. The login-only [settlement sandbox](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) includes the authorized preview layers, diagnostics and request replay. Broader DEV.WG.3–5 tools remain deferred.
-- PS2.c **INCOMPLETE**. PS2.c.1a.1 source manifest and .1a.2 profile inputs are available. Next selectable unit is .1a.3 integrated Brasshaven physical candidate review. PS2.c.0 visual review remains open before adoption. Preserve [locality sequencing](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md), G1–G6, lawful access and X/Y. WG1–WG7 and resource work remain separate.
+- PS2.c **INCOMPLETE**. PS2.c.1a.1 source manifest and .1a.2 profile inputs are available. PS2.c.1a.3 [native candidate review](map-pilots/PS2_C1A3_INTEGRATED_REVIEW.md) is **COMPLETE-LOCAL**. Both layouts remain development candidates pending owner review. PS2.c.0 visual review remains open before adoption. Preserve [locality sequencing](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md), G1–G6, lawful access and X/Y. WG1–WG7 and resource work remain separate.
 
 Exit: a fresh player can understand available choices, reach a relevant contact and accept/track a legitimate commitment through ordinary UI; contextual actions and blockers legible; no new authority bypass. E3 evidence and focused regression for any fixes.
 
@@ -272,9 +272,9 @@ This is a parallel geographic sequence, not a First Playable prerequisite or aut
 
 ## Current assignment
 
-Assignment: PlayableSlice | PS2.c.1a.3 | active
+Assignment: PlayableSlice | PS2.c.1a.3 | complete-local
 
-The independent generator is complete locally. Owner selected PS2.c.1a.3. Connector capacity-only checkpoint published; hosted validation pending after assignment synchronization. Native generation not run. No candidate grants legal movement, canonical identity, services or gameplay progress. [Evidence](THREAD_HANDOFF.md#validation) covers the local implementation and identifies hosted parent checks separately.
+PS2.c.1a.3 ended at the [native candidate review](map-pilots/PS2_C1A3_INTEGRATED_REVIEW.md) on `df98c0b8`. Native Check passed 1,489/1,489. All six replay pairs and both pinned JSON/SVG pairs matched. The 24-edge trial increased estimated additional residential capacity from 65 to 85 and attached plots from 107 to 141. Four branches start off the drawn centerlines. Turning, staging and regional approaches remain unresolved. Retain the default zero-edge addition. Neither layout grants legal movement, canonical identity, services or gameplay progress. Await explicit owner selection. [Handoff and hosted evidence](THREAD_HANDOFF.md#validation).
 
 ### Earlier manufacturing assignment
 
