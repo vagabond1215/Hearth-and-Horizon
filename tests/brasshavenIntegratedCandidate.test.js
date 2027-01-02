@@ -5,8 +5,7 @@ import {generateBrasshavenIntegratedCandidate} from '../scripts/brasshavenIntegr
 import {summarizeBrasshavenDetail} from '../scripts/brasshavenDetailPilot.mjs';
 const read=n=>JSON.parse(readFileSync(new URL('../docs/map-pilots/'+n,import.meta.url),'utf8'));
 const canonical=read('brasshaven-canonical-constraints.json'),services=read('brasshaven-service-constraints.json');
-const policy={plotsPerSide:1,coverage:.5,setbackMeters:1,floors:1,requireStreetFrontage:true};
-const scenario={population:null,densityPeoplePerKm2:10000,shares:{residential:.5,commercial:.1,industrial:.2,agricultural:0,civic:.1,open:.1},parcelPolicy:{minimumPlotMeters:5,maximumCoverage:.5,minimumSetbackMeters:1,maximumFloors:2,floorAreaPerPerson:25,requireStreetFrontage:true},nonresidentialPolicies:{commercial:policy,industrial:policy,civic:policy}};
+const scenario=read('brasshaven-integrated-development-scenario.json');
 test('integrated candidate retains pinned frontage and excludes protected cells',()=>{
  const m=generateBrasshavenIntegratedCandidate(canonical,services,scenario);
  assert.deepEqual(summarizeBrasshavenDetail(m.reference),read('brasshaven-frontage-detail.json'));
