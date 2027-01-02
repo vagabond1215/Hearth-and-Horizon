@@ -12,9 +12,11 @@ export function generateDeveloperSettlement(request,input){
  if(context?.localSeed!==request.seed||!context.profiles?.some(p=>p.id===profile.id&&p.revision===profile.revision)||context.terrainSource?.mode==='pinned-reference')throw Error('Sandbox provenance mismatch');
  if(!terrain||terrain.cells?.length>16384||terrain.cells?.some(c=>!Number.isFinite(c.moisture)||c.moisture<0||c.moisture>1))throw Error('Sandbox requires bounded terrain with normalized moisture');
  const approach=generateSettlementApproach({terrain,seed:request.seed,context,config:approachConfig});
+ const densityPolicy=landPolicy.densityPolicy;
+ const resolvedDensityPolicy=densityPolicy?.centerDistrictIds?{...densityPolicy,centers:densityPolicy.centerDistrictIds.map(id=>{const anchor=approach.anchors.find(a=>a.id===id);if(!anchor)throw Error('Unknown density center district');return anchor.cell;})}:densityPolicy;
  const canonical={places:projectionConfig.districtIds.map(id=>({id,width:1,height:1,start:{x:0,y:0}})),links:[],pois:[],sourceCommit:'sandbox-synthetic'};
  const services={facilities:[],shops:[],guilds:[],regionalStops:[],sourceCommit:'sandbox-synthetic'};
- return generateSettlementDetail({approach,canonical,services,config:projectionConfig,landPolicy:{...landPolicy,moistureUnit:'fraction'},parcelPolicy,nonresidentialPolicies,maximumExpansionDepth,maximumFootprintCells});
+ return generateSettlementDetail({approach,canonical,services,config:projectionConfig,landPolicy:{...landPolicy,densityPolicy:resolvedDensityPolicy,moistureUnit:'fraction'},parcelPolicy,nonresidentialPolicies,maximumExpansionDepth,maximumFootprintCells});
 }
 
  // Seeded entry point: terrain provenance is constructed, not caller asserted.

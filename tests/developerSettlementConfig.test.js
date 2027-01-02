@@ -11,3 +11,10 @@ test('editable preset resolves stable density and isolated input',()=>{
  assert.equal(createSandboxPreset(request.profileId).densityTier,'low');
  assert.throws(()=>buildSandboxInput({...request,instanceId:'brasshaven'},c),/Independent/);
 });
+
+test('two district configuration resolves density centers after terrain screening',()=>{
+ const c=createSandboxPreset(request.profileId);Object.assign(c,{width:16,height:16,reliefMeters:0,population:2,districtCount:2,densityPattern:'polycentric',densityTier:'high',fringeTier:'low',shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}});
+ const input=buildSandboxInput(request,c);assert.equal(input.approachConfig.connections.length,1);
+ const a=generateConfiguredSandbox(request,c);assert.equal(a.candidate.layout.districts.length,2);assert.ok(a.candidate.layout.roadEdges.length>0);assert.deepEqual(a,generateConfiguredSandbox(request,c));
+ assert.throws(()=>buildSandboxInput(request,{...c,districtCount:1}),/density distribution/);
+});
