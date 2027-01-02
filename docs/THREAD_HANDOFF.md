@@ -985,3 +985,6 @@ DEV.WG.2e advanced controls: exact 223dc1d33b2303c0422c0f74032cc1ec21beefd2 Chec
 
 
 DEV.WG.2e generation activation: exact 326d05aa3debb8f747b0afe8506da61f9316e262 Check 53264669543, Spatial 53264669607, R1 53264669534, fishing 53264669542 passed; R2 53264669525 pending. Added isolated candidate runner, Generate Candidate submit intent, errors and numerical results, clears results on inspect/close. Independent city/village only; pinned seed rejected. Synchronous bounded engine; no map yet, no browser click acceptance yet. Next verify CI and implement candidate map layers/browser integration. No native execution or runtime mutation.
+
+
+DEV.WG.2e map renderer checkpoint: exact 2cd393d70aaa2efe1bdbfa45e79a9d170a90c83d Check 53265408597 failed one stale uiArchitecture assertion expecting disabled generation; updated both obsolete assertions. Spatial 53265408636, R1 53265408581, fishing 53265408599, village 53265408596 passed; R2 53265408624 pending. Added actual SVG candidate maps for terrain/elevation/hydrology/biomes/districts/land-use/buildings with expandable layers and geometry regression. All seven SVGs rendered eagerly; performance and browser interaction unverified, legends/export pending. Next verify CI and browser click acceptance, improve lazy rendering/diagnostics. No native execution or runtime mutation.

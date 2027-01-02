@@ -1570,3 +1570,8 @@ p {
 .sandbox-density label:has(input:checked) { color:var(--accent-strong); outline:2px solid var(--accent); }
 .sandbox-density svg { width:100%; max-width:5rem; margin:auto; }
 .sandbox-controls .sandbox-check { display:flex; align-items:center; gap:.4rem; }
+
+.sandbox-map { max-width: 54rem; }
+.sandbox-map details { margin:.5rem 0; }
+.sandbox-map summary { cursor:pointer; padding:.4rem; }
+.sandbox-map svg { display:block; width:100%; max-height:75vh; background:#c6c8a0; }

@@ -1,3 +1,4 @@
+import {renderSandboxMap} from './developerSandboxMap.js';
 import {renderSandboxControls} from './developerSandboxControls.js';
 import { BACKSTORIES, getBackstory } from '../data/characterCreationContent.js';
 import { formatCurrencyAmount, formatCurrencyBalance, formatCurrencyBreakdown } from '../data/currencyCatalog.js';
@@ -1293,5 +1294,5 @@ function escapeAttr(value) {
 
 function renderSandboxResult(result){
  const c=result.candidate,last=result.attempts.at(-1);
- return `<section class="sandbox-result" aria-live="polite"><h3>Independent settlement candidate</h3><p>Status: ${escapeHtml(result.status)}</p><dl><dt>Requested population</dt><dd>${result.sandboxConfig.population}</dd><dt>Estimated capacity</dt><dd>${c?(c.parcels?.estimatedOccupancy??c.land.estimatedCapacity):0}</dd><dt>Unmet population</dt><dd>${c?.unmetPopulation??result.sandboxConfig.population}</dd><dt>Footprint cells</dt><dd>${c?.footprintCells??0}</dd><dt>Districts</dt><dd>${c?.layout.districts.length??0}</dd><dt>Road edges</dt><dd>${c?.layout.roadEdges.length??0}</dd><dt>Expansion attempts</dt><dd>${result.attempts.length}</dd><dt>Terrain seed</dt><dd>${result.terrainProvenance.seed}</dd></dl><p class="muted">Candidate only. Map visualization pending; no canonical or legal access authority.</p></section>`;
+ return `<section class="sandbox-result" aria-live="polite"><h3>Independent settlement candidate</h3><p>Status: ${escapeHtml(result.status)}</p><dl><dt>Requested population</dt><dd>${result.sandboxConfig.population}</dd><dt>Estimated capacity</dt><dd>${c?(c.parcels?.estimatedOccupancy??c.land.estimatedCapacity):0}</dd><dt>Unmet population</dt><dd>${c?.unmetPopulation??result.sandboxConfig.population}</dd><dt>Footprint cells</dt><dd>${c?.footprintCells??0}</dd><dt>Districts</dt><dd>${c?.layout.districts.length??0}</dd><dt>Road edges</dt><dd>${c?.layout.roadEdges.length??0}</dd><dt>Expansion attempts</dt><dd>${result.attempts.length}</dd><dt>Terrain seed</dt><dd>${result.terrainProvenance.seed}</dd></dl><p class="muted">Candidate only. No canonical or legal access authority.</p>${c?renderSandboxMap(c):''}</section>`;
 }
