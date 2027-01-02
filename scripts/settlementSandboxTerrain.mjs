@@ -4,7 +4,7 @@ import {analyzeSandboxDrainage,screenSandboxRivers} from './settlementSandboxDra
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function hash(seed,x,y){let n=(seed^Math.imul(x,374761393)^Math.imul(y,668265263))>>>0;n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;}
 function noise(seed,x,y){const i=Math.floor(x),j=Math.floor(y),smooth=t=>t*t*(3-2*t),u=smooth(x-i),v=smooth(y-j),mix=(a,b,t)=>a+(b-a)*t;return mix(mix(hash(seed,i,j),hash(seed,i+1,j),u),mix(hash(seed,i,j+1),hash(seed,i+1,j+1),u),v);}
-export function generateSandboxTerrain({seed,width,height,cellMeters,baseElevationMeters,reliefMeters,moisture,coast=false,features=[],minimumCatchmentCells=16}){
+export function generateSandboxTerrain({seed,width,height,cellMeters,baseElevationMeters,reliefMeters,moisture,coast=false,features=[],minimumCatchmentCells,minimumCatchmentAreaM2}){
  if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||![width,height].every(v=>Number.isInteger(v)&&v>=8&&v<=128)||!Number.isFinite(cellMeters)||cellMeters<5||cellMeters>100||!Number.isFinite(baseElevationMeters)||baseElevationMeters<1||baseElevationMeters>4000||!Number.isFinite(reliefMeters)||reliefMeters<0||reliefMeters>1000||!Number.isFinite(moisture)||moisture<0||moisture>1||typeof coast!=='boolean')throw Error('Invalid sandbox terrain configuration');
  if(!Array.isArray(features)||new Set(features).size!==features.length||features.some(v=>!['coast','hills','valley','lake','river','wetland'].includes(v)))throw Error('Unsupported or duplicate geographical feature');
  coast=coast||features.includes('coast');
@@ -33,10 +33,13 @@ export function generateSandboxTerrain({seed,width,height,cellMeters,baseElevati
   cells.push({x,y,elevation:+e.toFixed(2),slope:+slope.toFixed(2),moisture:+m.toFixed(3),kind,flood,suitability});
  }
  const drainage=analyzeSandboxDrainage({width,height,cellMeters,cells});
- const rivers=selected.includes('river')?screenSandboxRivers({cells},drainage,{minimumCatchmentCells}):null;
+ const rivers=selected.includes('river')?screenSandboxRivers({cells,cellMeters},drainage,{minimumCatchmentCells,minimumCatchmentAreaM2}):null;
  if(rivers)for(const i of rivers.cells){cells[i].kind='river';cells[i].suitability=0;}
  const wetGround=screenSandboxWetGround({width,height,cells},{wetlands:selected.includes('wetland')});
  for(const i of wetGround.floodCells){cells[i].flood=true;cells[i].suitability=0;}
  for(const i of wetGround.wetlandCells)cells[i].kind='wetland';
- return {drainage,rivers,wetGround,version:1,kind:'development-sandbox-terrain',seed,width,height,cellMeters,cells,canonical:false,legalEdge:false,diagnostics:{features:selected,featureCells:{coast:cells.filter(c=>c.kind==='sea').length,lake:cells.filter(c=>c.kind==='lake').length},river:rivers?.status??'not-requested',hydrology:'candidate-drainage-only',wetland:wetGround.status,floodModel:'provisional-adjacent-water-screen'}};
+ const counts=Object.fromEntries(['sea','lake','river','wetland','cliff','hillside','upland','woodland','lowland'].map(k=>[k,cells.filter(c=>c.kind===k).length]));
+ const featureMetrics=Object.fromEntries([['coast','sea'],['lake','lake'],['river','river'],['wetland','wetland']].map(([feature,kind])=>[feature,{requested:selected.includes(feature),cells:counts[kind],areaM2:counts[kind]*cellMeters**2,status:counts[kind]?'present':selected.includes(feature)?'unmet':'not-requested'}]));
+ for(const feature of ['hills','valley'])featureMetrics[feature]={requested:selected.includes(feature),status:selected.includes(feature)?'modifier-applied-extent-unmeasured':'not-requested',cells:null,areaM2:null};
+ return {drainage,rivers,wetGround,version:1,kind:'development-sandbox-terrain',seed,width,height,cellMeters,cells,canonical:false,legalEdge:false,diagnostics:{features:selected,featureMetrics,terrainAreaM2:cells.length*cellMeters**2,buildableAreaM2:cells.filter(c=>c.suitability>0&&!c.flood).length*cellMeters**2,floodScreenedAreaM2:cells.filter(c=>c.flood).length*cellMeters**2,featureCells:{coast:cells.filter(c=>c.kind==='sea').length,lake:cells.filter(c=>c.kind==='lake').length},river:rivers?.status??'not-requested',hydrology:'candidate-drainage-only',wetland:wetGround.status,floodModel:'provisional-adjacent-water-screen'}};
 }

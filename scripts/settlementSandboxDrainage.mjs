@@ -21,11 +21,14 @@ export function analyzeSandboxDrainage(terrain){
  for(const i of order){const j=downstream[i];if(j!==null)accumulation[j]+=accumulation[i];}
  const outlet=Array(cells.length).fill(null);
  for(const i of [...order].reverse())outlet[i]=downstream[i]===null?i:outlet[downstream[i]];
- return {revision:1,canonical:false,legalEdge:false,downstream,accumulation,outlet,terminals,diagnostics:{interiorSinks:terminals.filter(v=>v==='interior-sink').length,boundaryTerminals:terminals.filter(v=>v==='boundary-unresolved').length,waterTerminals:terminals.filter(v=>v==='water').length,runoffModel:'uniform-cell-contribution',floodModel:'unresolved'}};
+ return {revision:1,canonical:false,legalEdge:false,downstream,accumulation,catchmentAreaM2:accumulation.map(n=>n*cellMeters**2),outlet,terminals,diagnostics:{interiorSinks:terminals.filter(v=>v==='interior-sink').length,boundaryTerminals:terminals.filter(v=>v==='boundary-unresolved').length,waterTerminals:terminals.filter(v=>v==='water').length,runoffModel:'uniform-cell-contribution',floodModel:'unresolved'}};
 }
 
  // Only connected downhill channels reaching existing water or a frame boundary.
-export function screenSandboxRivers(terrain,drainage,{minimumCatchmentCells=16}={}){
+export function screenSandboxRivers(terrain,drainage,{minimumCatchmentCells,minimumCatchmentAreaM2}={}){
+ if(minimumCatchmentCells!==undefined&&minimumCatchmentAreaM2!==undefined)throw Error('Ambiguous river catchment threshold');
+ if(minimumCatchmentAreaM2!==undefined&&(!Number.isFinite(minimumCatchmentAreaM2)||minimumCatchmentAreaM2<=0))throw Error('Invalid metric catchment threshold');
+ minimumCatchmentCells=minimumCatchmentAreaM2===undefined?(minimumCatchmentCells??16):Math.max(2,Math.ceil(minimumCatchmentAreaM2/terrain.cellMeters**2));
  if(!Number.isInteger(minimumCatchmentCells)||minimumCatchmentCells<2)throw Error('Invalid river catchment threshold');
  const {cells}=terrain,{downstream,accumulation,outlet,terminals}=drainage;
  const channels=[];
@@ -33,5 +36,5 @@ export function screenSandboxRivers(terrain,drainage,{minimumCatchmentCells=16}=
   if(downstream[i]===null||accumulation[i]<minimumCatchmentCells||!['water','boundary-unresolved'].includes(terminals[outlet[i]]))continue;
   channels.push(i);
  }
- return {canonical:false,legalEdge:false,cells:channels,minimumCatchmentCells,status:channels.length?'connected-channel-candidates':'no-feasible-channel',boundaryContinuity:'unresolved',discharge:'unresolved'};
+ return {canonical:false,legalEdge:false,cells:channels,minimumCatchmentCells,minimumCatchmentAreaM2:minimumCatchmentCells*terrain.cellMeters**2,requestedCatchmentAreaM2:minimumCatchmentAreaM2??null,status:channels.length?'connected-channel-candidates':'no-feasible-channel',boundaryContinuity:'unresolved',discharge:'unresolved'};
 }
