@@ -1,3 +1,5 @@
+import {generateSandboxTerrain} from '../../../scripts/settlementSandboxTerrain.mjs';
+import {deriveGenerationSeed} from '../data/settlementGenerationProfiles.js';
 import {generateSettlementApproach} from '../../../scripts/settlementApproachGenerator.mjs';
 import {generateSettlementDetail} from '../../../scripts/settlementDetailGenerator.mjs';
 import {SETTLEMENT_GENERATION_PROFILES} from '../data/settlementGenerationProfiles.js';
@@ -13,4 +15,15 @@ export function generateDeveloperSettlement(request,input){
  const canonical={places:projectionConfig.districtIds.map(id=>({id,width:1,height:1,start:{x:0,y:0}})),links:[],pois:[],sourceCommit:'sandbox-synthetic'};
  const services={facilities:[],shops:[],guilds:[],regionalStops:[],sourceCommit:'sandbox-synthetic'};
  return generateSettlementDetail({approach,canonical,services,config:projectionConfig,landPolicy:{...landPolicy,moistureUnit:'fraction'},parcelPolicy,nonresidentialPolicies,maximumExpansionDepth,maximumFootprintCells});
+}
+
+ // Seeded entry point: terrain provenance is constructed, not caller asserted.
+export function generateSeededDeveloperSettlement(request,input){
+ if(!request||request.instanceId!=null||!['city','village'].includes(request.generator)||request.canonical!==false||request.legalEdge!==false)throw Error('Unsupported sandbox request');
+ if(!input?.terrainConfig||Object.hasOwn(input.terrainConfig,'seed')||Object.hasOwn(input,'terrain')||Object.hasOwn(input,'context'))throw Error('Ambiguous seeded terrain input');
+ const terrainSeed=deriveGenerationSeed(request.seed,'sandbox-'+request.generator,'terrain');
+ const terrain=generateSandboxTerrain({...input.terrainConfig,seed:terrainSeed});
+ const context={revision:1,canonical:false,legalEdge:false,localSeed:request.seed,profiles:[{id:request.profileId,revision:request.profileRevision}],frame:{id:'sandbox-local',width:terrain.width,height:terrain.height,cellMeters:terrain.cellMeters,originMeters:[0,0],axis:'x-east-y-south',sampleConvention:'cell-center'},terrainSource:{mode:'independent-seeded',id:'sandbox-terrain',revision:1,provenance:'derived terrain domain seed '+terrainSeed},region:null,population:input.landPolicy.population,densityPeoplePerKm2:input.landPolicy.densityPeoplePerKm2,industry:null,landUse:{...input.landPolicy.shares},authoredConstraints:null};
+ const result=generateDeveloperSettlement(request,{...input,terrain,context});
+ return {...result,terrainProvenance:{seed:terrainSeed,config:structuredClone(input.terrainConfig),context},terrainDiagnostics:terrain.diagnostics};
 }
