@@ -1,7 +1,7 @@
 // Development-only terrain-following alignment. Coordinates are sample-center units.
 import {routeGradeAware} from './roadGradePilot.mjs';
 const EPS=1e-8;
-const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['river','sea','wetland','cliff'].includes(c.kind);
+const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['river','sea','lake','wetland','cliff'].includes(c.kind);
 function sample(t,x,y){
  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b;
  if(x<0||y<0||x>t.width-1||y>t.height-1)return null;

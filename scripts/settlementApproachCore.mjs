@@ -1,5 +1,5 @@
 import {practicalRoad,roadClasses} from './practicalRoadPilot.mjs';
-const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','wetland','cliff'].includes(c.kind);
+const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','lake','wetland','cliff'].includes(c.kind);
 const xy=(t,i)=>[i%t.width,Math.floor(i/t.width)];
 const distance=(t,a,b)=>Math.hypot(...xy(t,a).map((v,k)=>v-xy(t,b)[k]))*t.cellMeters;
 const round=n=>Math.round(n*100)/100;

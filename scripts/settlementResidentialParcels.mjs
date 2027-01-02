@@ -13,7 +13,7 @@ export function generateResidentialParcels({layout,land,policy}){
  const lanes=[];let frontageOccupancy=0;
  for(const a of land.assignments.filter(v=>v.use==='residential')){
   const c=t.cells[a.cell];
-  if(!c||seen.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||!Number.isFinite(a.density)||a.density<0||c.flood||c.slope>=22||c.suitability<=0||['sea','river','wetland','cliff'].includes(c.kind))throw Error('Invalid residential cell');
+  if(!c||seen.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||!Number.isFinite(a.density)||a.density<0||c.flood||c.slope>=22||c.suitability<=0||['sea','river','lake','wetland','cliff'].includes(c.kind))throw Error('Invalid residential cell');
   seen.add(a.cell);
   const target=a.density*m*m/1e6;targetOccupancy+=target;
   if(target===0)continue;

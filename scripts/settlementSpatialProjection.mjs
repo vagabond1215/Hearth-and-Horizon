@@ -3,7 +3,7 @@
 // No new runtime movement edges, facilities, buildings, or resource grants.
 import {validateSpatialContext} from './settlementSpatialContext.mjs';
 import {assessLandUse} from './regionalLandEconomyPilot.mjs';
-const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','wetland','cliff'].includes(c.kind);
+const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','lake','wetland','cliff'].includes(c.kind);
 const xy=(t,i)=>[i%t.width,Math.floor(i/t.width)];
 const key=(a,b)=>a<b?a+':'+b:b+':'+a;
 const addr=c=>c.x+','+c.y;

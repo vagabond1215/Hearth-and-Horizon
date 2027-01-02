@@ -1,6 +1,6 @@
 import {roadClasses} from './practicalRoadPilot.mjs';
 import {shortRoad,roadSummary} from './settlementApproachCore.mjs';
-const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','wetland','cliff'].includes(c.kind);
+const dry=c=>c&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','lake','wetland','cliff'].includes(c.kind);
 const xy=(t,i)=>[i%t.width,Math.floor(i/t.width)];
 const distance=(t,a,b)=>Math.hypot(...xy(t,a).map((v,k)=>v-xy(t,b)[k]))*t.cellMeters;
 const round=n=>Math.round(n*100)/100;
@@ -44,7 +44,7 @@ export function crossingCandidates(t,river,market,south,{edgeMargin=8,columnStep
  for(let x=edgeMargin;x<t.width-edgeMargin;x+=columnStep){
   const ends=endpoints(t,river,x);if(!ends)continue;
   const {a,b,n,s}=ends,spanCells=Array.from({length:s-n-1},(_,k)=>(n+k+1)*t.width+x);
-  if(!spanCells.some(i=>t.cells[i].kind==='river')||spanCells.some(i=>['sea','cliff'].includes(t.cells[i].kind)))continue;
+  if(!spanCells.some(i=>t.cells[i].kind==='river')||spanCells.some(i=>['sea','lake','cliff'].includes(t.cells[i].kind)))continue;
   const z0=t.cells[a].elevation,z1=t.cells[b].elevation,span=(s-n)*t.cellMeters,grade=Math.abs(z1-z0)/span*100;
   const deck=i=>z0+(z1-z0)*(t.cells[i].y-n)/(s-n);
   if(spanCells.some(i=>t.cells[i].kind==='river'&&!Number.isFinite(heads.get(i))))continue;

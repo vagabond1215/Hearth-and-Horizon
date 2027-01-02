@@ -8,7 +8,7 @@ export function generateNonresidentialDevelopment({layout,land,policies}){
  const roads=new Set(layout.roadEdges.flatMap(e=>[e.a,e.b])),reserved=new Set((layout.allReservedCells??layout.masks.reserved)),seen=new Set(),plots=[],unrealized=[];
  for(const a of land.assignments.filter(v=>uses.includes(v.use))){
   const c=t.cells[a.cell],p=policies[a.use];
-  if(!c||seen.has(a.cell)||roads.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||c.flood||c.slope>=22||c.suitability<=0||['sea','river','wetland','cliff'].includes(c.kind))throw Error('Invalid nonresidential cell');
+  if(!c||seen.has(a.cell)||roads.has(a.cell)||reserved.has(a.cell)||!layout.districts.some(d=>d.id===a.districtId&&d.cells.includes(a.cell))||c.flood||c.slope>=22||c.suitability<=0||['sea','river','lake','wetland','cliff'].includes(c.kind))throw Error('Invalid nonresidential cell');
   seen.add(a.cell);
   if(!p){unrealized.push({cell:a.cell,use:a.use,reason:'policy-unresolved'});continue;}
   const n=p.plotsPerSide,side=m/n,b=Math.min(side*Math.sqrt(p.coverage),side-2*p.setbackMeters);

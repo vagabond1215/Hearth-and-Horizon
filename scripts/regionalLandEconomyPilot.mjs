@@ -3,7 +3,7 @@ const clamp=n=>Math.max(0,Math.min(1,n));
 export function assessLandUse(c,{soilFertility=null,waterAccess=null,forageQuality=null}={}){
  if(!c||!Number.isFinite(c.slope)||!Number.isFinite(c.moisture))throw Error('Invalid terrain');
  for(const v of [soilFertility,waterAccess,forageQuality])if(v!==null&&(!Number.isFinite(v)||v<0||v>1))throw Error('Invalid land factor');
- const water=['river','sea'].includes(c.kind),excluded=water||c.flood||['wetland','cliff'].includes(c.kind);
+ const water=['river','sea','lake'].includes(c.kind),excluded=water||c.flood||['wetland','cliff'].includes(c.kind);
  const farm=excluded||c.slope>12?0:soilFertility===null||waterAccess===null?null:clamp(soilFertility*waterAccess*(1-c.slope/18));
  const ranch=excluded||c.slope>25?0:forageQuality===null||waterAccess===null?null:clamp(forageQuality*waterAccess*(1-c.slope/35));
  return {farmPotential:farm,ranchPotential:ranch,feature:water?'waterway':c.flood?'floodplain':c.kind,developmentOnly:true};

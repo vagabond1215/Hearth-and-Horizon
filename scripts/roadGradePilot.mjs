@@ -2,7 +2,7 @@
 export function routeGradeAware(t,start,end,maxGrade=8){
  const {width:w,height:h,cellMeters:m,cells}=t;
  if(!Number.isFinite(maxGrade)||maxGrade<=0||!Number.isFinite(m)||m<=0)throw Error('Invalid road parameters');
- const dry=i=>{const c=cells[i];return c&&c.suitability>0&&!c.flood&&c.slope<22&&!['river','sea','wetland','cliff'].includes(c.kind)};
+ const dry=i=>{const c=cells[i];return c&&c.suitability>0&&!c.flood&&c.slope<22&&!['river','sea','lake','wetland','cliff'].includes(c.kind)};
  if(!dry(start)||!dry(end))return null;
  const d=new Float64Array(cells.length).fill(Infinity),prev=new Int32Array(cells.length).fill(-1),pending=new Set([start]);d[start]=0;
  while(pending.size){let i=-1,g=Infinity;for(const j of pending)if(d[j]<g){i=j;g=d[j]}pending.delete(i);if(i===end)break;

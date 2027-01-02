@@ -10,7 +10,7 @@ export function assessSettlementCapacity({layout,population,densityPeoplePerKm2,
   const eligible=d.cells.filter(i=>{
    if(!Number.isInteger(i)||!t.cells[i]||seen.has(i))throw Error('Invalid district ownership');
    seen.add(i);const c=t.cells[i];
-   return !reserved.has(i)&&!roads.has(i)&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','wetland','cliff'].includes(c.kind);
+   return !reserved.has(i)&&!roads.has(i)&&c.suitability>0&&!c.flood&&c.slope<22&&!['sea','river','lake','wetland','cliff'].includes(c.kind);
   });
   const areaKm2=eligible.length*t.cellMeters**2/1e6;
   const targets=eligible.map(i=>({cell:i,densityPeoplePerKm2:densityAt(i,d.id)}));
