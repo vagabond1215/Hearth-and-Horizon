@@ -1,3 +1,4 @@
+import {renderSandboxControls} from './developerSandboxControls.js';
 import { BACKSTORIES, getBackstory } from '../data/characterCreationContent.js';
 import { formatCurrencyAmount, formatCurrencyBalance, formatCurrencyBreakdown } from '../data/currencyCatalog.js';
 import {
@@ -191,6 +192,7 @@ function renderGeneratorWorkspace(uiState) {
             <label>Generator <select name="generator">${GENERATOR_OPTIONS.map(id=>`<option value="${id}" ${config.generator===id?'selected':''}>${id[0].toUpperCase()+id.slice(1)}</option>`).join('')}</select></label>
             <label>Settlement profile (city/village only) <select name="profileId">${SETTLEMENT_GENERATION_PROFILES.map(p=>`<option value="${escapeAttr(p.id)}" ${config.profileId===p.id?'selected':''}>${escapeHtml(p.id)} · revision ${p.revision}</option>`).join('')}</select></label>
             <label>Local seed <input name="seed" inputmode="numeric" maxlength="10" value="${escapeAttr(config.seed)}"></label>
+            ${['city','village'].includes(config.generator)?renderSandboxControls(config.profileId,uiState.developerSandboxConfig):''}
             <button type="submit" class="primary-button">Inspect Configuration</button>
             <button type="button" disabled>Generate Candidate (adapter unavailable)</button>
         </form>

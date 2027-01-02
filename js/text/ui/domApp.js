@@ -1,3 +1,4 @@
+import {readSandboxControls} from './developerSandboxControls.js';
 import { inspectGeneratorConfig } from './developerGeneratorWorkspace.js';
 import { startResearch, cancelResearch } from '../systems/researchEngine.js';
 import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
@@ -167,8 +168,8 @@ export function createDomApp({ host }) {
             const inspecting = uiState.screen === 'developerTools' && uiState.developerToolsTab === 'generators' && intent === 'ui.developerTools.inspect';
             if (!opening && !closing && !switching && !inspecting) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
             if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
-            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; }
-            if (inspecting) { uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; }
+            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; delete uiState.developerSandboxConfig; }
+            if (inspecting) { uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; }
             if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
@@ -652,7 +653,7 @@ export function createDomApp({ host }) {
         if (event.target.id === 'developer-generator-form') {
             event.preventDefault();
             const data = new FormData(event.target);
-            dispatch('ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed') });
+            dispatch('ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed'), sandboxConfig: data.get('profileId') === (uiState.developerGeneratorConfig?.profileId ?? 'capital-industrial') ? readSandboxControls(data,data.get('profileId'),uiState.developerSandboxConfig) : null });
             return;
         }
         if (event.target.id !== 'omnibox-form') return;

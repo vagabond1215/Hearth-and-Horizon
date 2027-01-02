@@ -1561,3 +1561,12 @@ p {
 .developer-generator-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .75rem; margin: 1rem 0; align-items: end; }
 .developer-generator-form label { display: grid; gap: .3rem; }
 #developer-generator-report dl { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; max-width: 32rem; }
+
+.sandbox-controls { grid-column: 1 / -1; min-width: 0; display: grid; gap: .75rem; padding: .75rem; }
+.sandbox-controls fieldset { min-width: 0; padding: .5rem; }
+.sandbox-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.5rem; }
+.sandbox-density { display:grid; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); gap:.5rem; }
+.sandbox-density label { border:1px solid currentColor; border-radius:.4rem; padding:.4rem; text-align:center; cursor:pointer; }
+.sandbox-density label:has(input:checked) { color:var(--accent-strong); outline:2px solid var(--accent); }
+.sandbox-density svg { width:100%; max-width:5rem; margin:auto; }
+.sandbox-controls .sandbox-check { display:flex; align-items:center; gap:.4rem; }
