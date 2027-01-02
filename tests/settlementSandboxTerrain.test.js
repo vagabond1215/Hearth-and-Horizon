@@ -14,7 +14,7 @@ test('coastal terrain excludes water and provisional flood cells',()=>{
  const a=generateSandboxTerrain({...config,coast:true});
  assert.ok(a.cells.some(c=>c.kind==='sea'));assert.ok(a.cells.some(c=>c.suitability>0));
  assert.ok(a.cells.filter(c=>c.kind==='sea'||c.flood||c.slope>=22).every(c=>c.suitability===0));
- assert.equal(a.diagnostics.hydrology,'unresolved');
+ assert.equal(a.diagnostics.hydrology,'candidate-drainage-only');
  assert.throws(()=>generateSandboxTerrain({...config,width:129}),/Invalid/);
 });
 
@@ -25,6 +25,16 @@ test('compatible features compose deterministically and lake cells are unavailab
  assert.ok(a.cells.some(c=>c.kind==='lake'));assert.ok(a.cells.some(c=>c.kind==='sea'));
  assert.ok(a.cells.filter(c=>c.kind==='lake'||c.kind==='sea'||c.flood).every(c=>c.suitability===0));
  assert.notDeepEqual(a.cells,generateSandboxTerrain({...config,features:['coast','lake']}).cells);
- assert.throws(()=>generateSandboxTerrain({...config,features:['river']}),/Unsupported/);
+ assert.throws(()=>generateSandboxTerrain({...config,features:['delta']}),/Unsupported/);
  assert.throws(()=>generateSandboxTerrain({...config,features:['lake','lake']}),/Unsupported/);
+});
+
+test('river request reports connected candidates or explicit infeasibility',()=>{
+ const a=generateSandboxTerrain({...config,features:['river','coast'],minimumCatchmentCells:3});
+ assert.ok(a.rivers.cells.length>0);
+ assert.ok(a.rivers.cells.every(i=>a.cells[i].kind==='river'&&a.cells[i].suitability===0));
+ assert.ok(a.rivers.cells.every(i=>['water','boundary-unresolved'].includes(a.drainage.terminals[a.drainage.outlet[i]])));
+ const flat=generateSandboxTerrain({...config,reliefMeters:0,features:['river']});
+ assert.equal(flat.rivers.status,'no-feasible-channel');
+ assert.deepEqual(flat.rivers.cells,[]);
 });

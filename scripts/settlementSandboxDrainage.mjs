@@ -23,3 +23,15 @@ export function analyzeSandboxDrainage(terrain){
  for(const i of [...order].reverse())outlet[i]=downstream[i]===null?i:outlet[downstream[i]];
  return {revision:1,canonical:false,legalEdge:false,downstream,accumulation,outlet,terminals,diagnostics:{interiorSinks:terminals.filter(v=>v==='interior-sink').length,boundaryTerminals:terminals.filter(v=>v==='boundary-unresolved').length,waterTerminals:terminals.filter(v=>v==='water').length,runoffModel:'uniform-cell-contribution',floodModel:'unresolved'}};
 }
+
+ // Only connected downhill channels reaching existing water or a frame boundary.
+export function screenSandboxRivers(terrain,drainage,{minimumCatchmentCells=16}={}){
+ if(!Number.isInteger(minimumCatchmentCells)||minimumCatchmentCells<2)throw Error('Invalid river catchment threshold');
+ const {cells}=terrain,{downstream,accumulation,outlet,terminals}=drainage;
+ const channels=[];
+ for(let i=0;i<cells.length;i++){
+  if(downstream[i]===null||accumulation[i]<minimumCatchmentCells||!['water','boundary-unresolved'].includes(terminals[outlet[i]]))continue;
+  channels.push(i);
+ }
+ return {canonical:false,legalEdge:false,cells:channels,minimumCatchmentCells,status:channels.length?'connected-channel-candidates':'no-feasible-channel',boundaryContinuity:'unresolved',discharge:'unresolved'};
+}
