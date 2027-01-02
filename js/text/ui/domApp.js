@@ -1,4 +1,4 @@
-import {readSandboxControls} from './developerSandboxControls.js';
+import {readSandboxControls,validateSandboxControls} from './developerSandboxControls.js';
 import { inspectGeneratorConfig } from './developerGeneratorWorkspace.js';
 import { startResearch, cancelResearch } from '../systems/researchEngine.js';
 import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
@@ -169,7 +169,7 @@ export function createDomApp({ host }) {
             if (!opening && !closing && !switching && !inspecting) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
             if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
             if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; delete uiState.developerSandboxConfig; }
-            if (inspecting) { uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; }
+            if (inspecting) { uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; uiState.developerGeneratorReport.errors.push(...validateSandboxControls(uiState.developerGeneratorReport.request,uiState.developerSandboxConfig)); }
             if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
