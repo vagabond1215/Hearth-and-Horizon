@@ -19,11 +19,13 @@ Benchmark:     3
 
 ## Current assignment
 
-Assignment: PlayableSlice | DEV.WG.2e | complete-local
+Assignment: PlayableSlice | PS2.c.1a.3 | ACTIVE
 
-**COMPLETE locally and published. Stop before PS2.c.1a.3.** The login-screen settlement sandbox is the full authorized unit. [Operating limits](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) and [queue](EXECUTION_PIPELINE.md#settlement-generation-evidence-through-devwg2e) supersede the old generator-disabled, seven-SVG and DEV.WG.2a–d next-action notes. PS2.c remains unfinished. First Playable remains unaccepted.
+**DEV.WG.2e COMPLETE locally and published. PS2.c.1a.3 explicitly selected.** Connector preparation only until native execution is authorized. [Operating limits](INTEGRATED_WORLD_GENERATION_PLAN.md#devwg2e-implementation-and-operating-limits) and [queue](EXECUTION_PIPELINE.md#settlement-generation-evidence-through-devwg2e) supersede the old generator-disabled, seven-SVG and DEV.WG.2a–d next-action notes. PS2.c remains unfinished. First Playable remains unaccepted.
 
 ## Validation
+
+PS2.c.1a.3 connector checkpoint `ed384eb1af917a1b3a6b3af967527b679f3a4d12`: source edits and regression test published; executable validation pending, native generation NOT RUN. Evidence below is retained DEV.WG.2e evidence, not validation of this checkpoint.
 
 E1/E2 PASS for the contracts, integrated fixtures and state probes. E3 PASS for fresh, local Chromium interaction through the login controls. Direct adapter calls and timing probes support engineering evidence only. E4/E5 NOT RUN. No continuous player journey or phase acceptance is inferred.
 
@@ -46,6 +48,8 @@ Desktop / mobile. Generation and HTML parsing are separate Chromium reruns of th
 
 ## Completed this pass
 
+- Added explicit null population support in capacity, allocation and detail generation; unknown target stops at initial footprint with `population-target-not-evaluated`, not a false success. Added unknown-versus-zero allocation/capacity regression. Numeric behavior unchanged by design, pending tests. No protected reference edits. Independent sandbox rejects pinned identity; reuse pinned spatial projection rather than bypassing sandbox safeguards.
+
 - Published both original commits intact, verified the remote branch and reviewed exact-SHA hosted results. No candidate adoption, runtime integration or phase promotion.
 
 ### Retained implementation evidence
@@ -60,7 +64,7 @@ None for local DEV.WG.2e acceptance. One district has no road. Two districts can
 
 ## Next bounded action
 
-Await explicit selection. Recommended PS2.c.1a.3 only. Read [manifest](map-pilots/brasshaven-generation-source-manifest.json), [baseline](map-pilots/PS2_C1A1_GENERATION_BASELINE.md), [plan](INTEGRATED_WORLD_GENERATION_PLAN.md) and [locality sequence](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Generate and inspect the integrated pinned Brasshaven physical candidate against the reference. Record deterministic diffs, unresolved requirements and visual evidence. Stop on parity drift before modifying protected assets. No promotion or gameplay adoption. DEV.WG.3, later PS2.c work, world/region generation and the Momentum/Stamina lane require their own selection.
+Continue selected PS2.c.1a.3 only. Inspect hosted checks for connector checkpoint; add detail-mode regression, then build separate pinned physical candidate adapter with explicit scenario density/land-use assumptions and authored frontage reservations, deterministic comparison and overlay. Read [manifest](map-pilots/brasshaven-generation-source-manifest.json), [baseline](map-pilots/PS2_C1A1_GENERATION_BASELINE.md), [plan](INTEGRATED_WORLD_GENERATION_PLAN.md) and [locality sequence](PS2_C_CONTEXTUAL_SPATIAL_LOCALITY.md). Generate and inspect the integrated pinned Brasshaven physical candidate against the reference. Record deterministic diffs, unresolved requirements and visual evidence. Stop on parity drift before modifying protected assets. No promotion or gameplay adoption. DEV.WG.3, later PS2.c work, world/region generation and the Momentum/Stamina lane require their own selection.
 
 ## Continuity
 
@@ -74,4 +78,4 @@ The [pre-closeout handoff](https://github.com/vagabond1215/Hearth-and-Horizon/bl
 
 ## Standard Restart
 
-Read AGENTS and the current authorities in order. Verify live main, local changes, open PRs and exact checks. DEV.WG.2e is complete-local. Preserve candidate-only authority and resume only the separately selected unit.
+Read AGENTS and the current authorities in order. Verify live main, local changes, open PRs and exact checks. DEV.WG.2e is complete-local. PS2.c.1a.3 is active; resume the next bounded action above. Preserve candidate-only authority.
