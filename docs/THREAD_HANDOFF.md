@@ -2,7 +2,12 @@
 
 > Repository: `vagabond1215/Hearth-and-Horizon` only. Follow AGENTS.md; refresh actual main, recent changes, PRs and exact CI.
 
-## Active checkpoint: DEV.WG.2d terrain and parity validation (2027-01-01)
+## Active checkpoint: DEV.WG.2e sandbox adapter (2027-01-01)
+
+
+DEV.WG.2e first checkpoint: DEV.WG.2d complete-local on exact 2c01d950814c3eb55e04c10e1b30abe0b9b1410c Check 53219466204, Spatial 53219466165, R1 53219466189, fishing 53219466271 passed; R2 53219466144 pending. Added pure sandbox adapter for explicit supplied normalized terrain and policies, synthetic district identity only, rejects pinned instance and unsupported generator types. Fixed discovered moisture scale mismatch via explicit fraction policy while retaining legacy percent default for existing fixtures. UI Generate remains disabled; no terrain synthesis, positive adapter integration or browser import verification yet. Next positive adapter regression and browser module dependency/deployment audit, then seeded terrain and controls. Successor CI pending. No runtime mutation or native execution.
+
+## Retained DEV.WG.2d checkpoint
 
 
 DEV.WG.2d first checkpoint: DEV.WG.2c complete-local on exact 7bcd67f061dbe28dcf0248bb948e05676404e981, all five hosted workflows passed (Check 53195550301, Spatial 53195550331, R1 53195550328, R2 53195550224, fishing 53195550297). Generic projection now retains full reservation list separately from display mask; capacity, accessibility and building geometry use full reservations when present. Added owned shared reservation exclusion regression. Pinned legacy wrapper untouched. Successor CI pending; next contrasting flood/slope/coastal terrain fixtures and exact pinned parity evidence, then 2e. No native execution, runtime authority or visual acceptance.

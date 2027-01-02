@@ -13,3 +13,9 @@ test('owned shared reservations remain unavailable for development',()=>{
  const result=allocateSettlementLand({layout,population:200,densityPeoplePerKm2:5000,shares:{residential:1,commercial:0,industrial:0,agricultural:0,civic:0,open:0}});
  assert.deepEqual(result.assignments.map(v=>v.cell),[0,2]);assert.equal(result.estimatedCapacity,100);assert.equal(result.unmetPopulation,100);
 });
+
+test('normalized moisture supports agricultural allocation explicitly',()=>{
+ const layout={canonical:false,terrain:{width:1,height:1,cellMeters:100,cells:[{x:0,y:0,kind:'lowland',suitability:90,slope:0,moisture:.4,flood:false}]},masks:{reserved:[]},roadEdges:[],districts:[{id:'farm',cells:[0]}]};
+ const result=allocateSettlementLand({layout,population:0,densityPeoplePerKm2:1000,moistureUnit:'fraction',shares:{residential:0,commercial:0,industrial:0,agricultural:1,civic:0,open:0}});
+ assert.equal(result.realized.agricultural,1);
+});

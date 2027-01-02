@@ -1,6 +1,7 @@
 import {assessSettlementCapacity} from './settlementCapacity.mjs';
 // Candidate land-use quotas. Unmet quotas are reported, never forced onto unsuitable land.
-export function allocateSettlementLand({layout,population,densityPeoplePerKm2,densityPolicy=null,shares}){
+export function allocateSettlementLand({layout,population,densityPeoplePerKm2,densityPolicy=null,shares,moistureUnit='percent'}){
+ if(!['fraction','percent'].includes(moistureUnit))throw Error('Invalid moisture unit');
  const uses=['residential','commercial','industrial','agricultural','civic','open'];
  if(!shares||Object.keys(shares).some(k=>!uses.includes(k))||uses.some(k=>!Number.isFinite(shares[k])||shares[k]<0)||Math.abs(uses.reduce((n,k)=>n+shares[k],0)-1)>1e-8)throw Error('Invalid land-use shares');
  const capacity=assessSettlementCapacity({layout,population,densityPeoplePerKm2,densityPolicy,residentialShare:1});
@@ -12,7 +13,7 @@ export function allocateSettlementLand({layout,population,densityPeoplePerKm2,de
  const remaining=new Map(candidates.map(c=>[c.cell,c])),assignments=[],realized=Object.fromEntries(uses.map(k=>[k,0]));
  const nearRoad=i=>{const x=i%t.width,y=Math.floor(i/t.width);return [x>0?i-1:-1,x<t.width-1?i+1:-1,y>0?i-t.width:-1,y<t.height-1?i+t.width:-1].some(j=>roadCells.has(j));};
  const score=(v,k)=>{const c=t.cells[v.cell],road=nearRoad(v.cell)?1:0;
-  if(k==='agricultural')return c.slope<=8&&Number.isFinite(c.moisture)&&c.moisture>=20&&c.moisture<=80?c.suitability-c.slope*4:-Infinity;
+  if(k==='agricultural')return c.slope<=8&&Number.isFinite(c.moisture)&&c.moisture>=(moistureUnit==='fraction'?.2:20)&&c.moisture<=(moistureUnit==='fraction'?.8:80)?c.suitability-c.slope*4:-Infinity;
   if(k==='industrial')return c.slope<=8&&road?c.suitability-v.density/1000:-Infinity;
   if(k==='commercial'||k==='civic')return road&&v.density>0?v.density/100+c.suitability:-Infinity;
   if(k==='residential')return v.density>0?v.density/100+c.suitability:-Infinity;
