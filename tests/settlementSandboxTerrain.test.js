@@ -2,6 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateSandboxTerrain} from '../scripts/settlementSandboxTerrain.mjs';
 const config={seed:12,width:32,height:24,cellMeters:10,baseElevationMeters:20,reliefMeters:30,moisture:.5};
+test('buildability agrees with the published slope at the rounded exclusion boundary',()=>{
+ const t=generateSandboxTerrain({...config,seed:0,width:96,height:96,baseElevationMeters:500,reliefMeters:220});
+ assert.ok(t.cells.some(c=>c.slope===22));
+ assert.ok(t.cells.every(c=>c.slope<22||c.suitability===0));
+ assert.equal(t.diagnostics.buildableAreaM2,t.cells.filter(c=>c.slope<22&&c.suitability>0&&!c.flood).length*100);
+});
 test('sandbox terrain is deterministic and responds to seed and relief',()=>{
  const a=generateSandboxTerrain(config);
  assert.deepEqual(a,generateSandboxTerrain(config));

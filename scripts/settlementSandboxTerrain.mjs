@@ -30,8 +30,10 @@ export function generateSandboxTerrain({seed,width,height,cellMeters,baseElevati
   const slope=Math.atan(Math.hypot(dx,dy))*180/Math.PI,m=clamp(moisture+.3*(noise(seed^311,x/12,y/12)-.5),0,1);
   const flood=!sea&&!lakeWater&&((coast&&e<2&&shore(y)-x<3)||(lake&&lakeRadius(x,y)<1.2&&e<lakeLevel+1));
   const kind=sea?'sea':lakeWater?'lake':slope>=30?'cliff':slope>=15?'hillside':e>=45?'upland':m>.6?'woodland':'lowland';
-  const suitability=sea||lakeWater||flood||slope>=22?0:Math.round(clamp(100-slope*2.5-m*22,0,100));
-  cells.push({x,y,elevation:+e.toFixed(2),slope:+slope.toFixed(2),moisture:+m.toFixed(3),kind,flood,suitability});
+  // Downstream consumers screen the published two-decimal slope.
+  const sampledSlope=+slope.toFixed(2);
+  const suitability=sea||lakeWater||flood||sampledSlope>=22?0:Math.round(clamp(100-slope*2.5-m*22,0,100));
+  cells.push({x,y,elevation:+e.toFixed(2),slope:sampledSlope,moisture:+m.toFixed(3),kind,flood,suitability});
  }
  const drainage=analyzeSandboxDrainage({width,height,cellMeters,cells});
  const rivers=selected.includes('river')?screenSandboxRivers({cells,cellMeters},drainage,{minimumCatchmentCells,minimumCatchmentAreaM2}):null;

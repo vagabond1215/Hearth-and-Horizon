@@ -1,3 +1,4 @@
+import {exerciseSettlementSandbox} from './browserSettlementSandbox.mjs';
 import {chromium} from 'playwright';
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -11,7 +12,8 @@ try{
  const module=await fetch(base+'/docs/map-pilots/brasshavenKnowledgePreview.mjs');assert.match(module.headers.get('content-type'),/javascript/);
  browser=await chromium.launch({headless:true});
  for(const viewport of [{width:1280,height:900},{width:390,height:844}]){
-  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const page=await browser.newPage({viewport,hasTouch:viewport.width<500,isMobile:viewport.width<500});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
   await page.goto(base+'/docs/map-pilots/brasshaven-knowledge-preview.html');
   await page.getByText('You know 1 sector(s) and 0 point(s) of interest.').waitFor();
   assert.equal(await page.locator('#map circle').count(),1);
@@ -48,38 +50,12 @@ try{
   });
   assert.deepEqual(sandbox,{status:'population-target-met',canonical:false,legalEdge:false,replay:true,unchanged:true,storage:0});
   assert.deepEqual(errors,[]);
-  await page.goto(base+'/');
-  await page.getByRole('button',{name:'Developer Tools',exact:true}).click();
-  const form=page.locator('#developer-generator-form');
-  await form.waitFor();
-  const storageBefore=await page.evaluate(()=>JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()]));
-  await form.locator('[name="seed"]').fill('12');
-  await form.locator('[name="sandbox-width"]').fill('8');
-  await form.locator('[name="sandbox-height"]').fill('8');
-  await form.locator('[name="sandbox-reliefMeters"]').fill('0');
-  await form.locator('[name="sandbox-population"]').fill('2');
-  await form.locator('[name="sandbox-densityTier"][value="high"]').check();
-  for(const use of ['residential','commercial','industrial','agricultural','civic','open'])await form.locator('[name="sandbox-share-'+use+'"]').fill(use==='residential'?'1':'0');
-  await form.getByRole('button',{name:'Generate Candidate',exact:true}).click();
-  const result=page.locator('.sandbox-result');
-  await result.waitFor();
-  assert.match(await result.innerText(),/population-target-met/);
-  assert.equal(await result.locator('svg').count(),7);
-  assert.equal(await result.locator('svg[aria-label="land-use candidate map"] rect').count(),64);
-  const first=await result.innerHTML();
-  await page.screenshot({path:dir+'/sandbox-'+viewport.width+'.png',fullPage:true});
-  await form.getByRole('button',{name:'Generate Candidate',exact:true}).click();
-  assert.equal(await result.innerHTML(),first);
-  assert.equal(await page.evaluate(()=>JSON.stringify([Object.entries(localStorage).sort(),Object.entries(sessionStorage).sort()])),storageBefore);
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-  await page.getByRole('button',{name:'Database Files',exact:true}).click();
-  assert.equal(await result.count(),0);
-  await page.getByRole('button',{name:'Generators',exact:true}).click();
-  await result.waitFor();
-  await page.getByRole('button',{name:'Close Dev Tools',exact:true}).click();
-  await page.getByRole('button',{name:'Developer Tools',exact:true}).waitFor();
-  assert.equal(await result.count(),0);
+  const workspace=await exerciseSettlementSandbox(page,base,dir,viewport);
   assert.deepEqual(errors,[]);
-  evidence.push({viewport,status:'PASS',sandbox,workspace:{replay:true,storageUnchanged:true,mapLayers:7,close:true}});await page.close();
+  evidence.push({viewport,status:'PASS',sandbox,workspace});await page.close();
  }
-}finally{await writeFile(dir+'/report.json',JSON.stringify(evidence,null,2));await browser?.close();server.kill();}
+}finally{
+ try{await browser?.close();}
+ finally{server.kill();}
+ await writeFile(dir+'/report.json',JSON.stringify(evidence,null,2));
+}

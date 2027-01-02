@@ -16,7 +16,5 @@ export function inspectGeneratorConfig(raw = DEFAULT_GENERATOR_CONFIG) {
     if (instance && profile) errors.push(...validateSettlementGenerationInput(profile,instance));
     const settlement=['city','village'].includes(config.generator);
     const request=errors.length?null:{contractVersion:1, generator:config.generator, seed:Number(config.seed), profileId:settlement?profile.id:null, profileRevision:settlement?profile.revision:null, instanceId:instance?.id??null, canonical:false, legalEdge:false};
-    return {config,errors,request,adapterAvailable:false, suitability:instance?assessSettlementProfile(profile,instance.siteFacts):null, unresolved:instance?.unresolved??[], domainSeeds:request?Object.fromEntries(GENERATION_DOMAINS.map(d=>[d,deriveGenerationSeed(request.seed,request.instanceId??('sandbox-'+request.generator),d)])):{}};
+    return {config,errors,request,adapterAvailable:!!request && settlement && !instance, suitability:instance?assessSettlementProfile(profile,instance.siteFacts):null, unresolved:instance?.unresolved??[], domainSeeds:request?Object.fromEntries(GENERATION_DOMAINS.map(d=>[d,deriveGenerationSeed(request.seed,request.instanceId??('sandbox-'+request.generator),d)])):{}};
 }
-// Future adapters consume validated requests and return candidate-only results.
-// No adapter is registered in this unit; inspection is not generation.

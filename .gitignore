@@ -7,5 +7,6 @@ build/
 .vscode/
 .idea/
 artifacts/browser-baseline/
+artifacts/browser-spatial-preview/
 artifacts/browser-journey/
 artifacts/browser-thornwall/

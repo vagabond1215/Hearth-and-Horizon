@@ -1,5 +1,5 @@
 // Nonresidential metric envelopes, not operational businesses or legal lots.
-export function generateNonresidentialDevelopment({layout,land,policies}){
+export function generateNonresidentialDevelopment({layout,land,policies,maximumPlots=Infinity}){
  const t=layout.terrain,m=t.cellMeters,uses=['commercial','industrial','agricultural','civic'];
  if(layout.canonical!==false||land.canonical!==false||!Number.isFinite(m)||m<=0||!Number.isInteger(t.width)||!Number.isInteger(t.height)||t.width*t.height!==t.cells.length||!policies||Object.keys(policies).some(k=>!uses.includes(k)))throw Error('Invalid nonresidential inputs');
  for(const [k,p] of Object.entries(policies)){
@@ -13,6 +13,7 @@ export function generateNonresidentialDevelopment({layout,land,policies}){
   if(!p){unrealized.push({cell:a.cell,use:a.use,reason:'policy-unresolved'});continue;}
   const n=p.plotsPerSide,side=m/n,b=Math.min(side*Math.sqrt(p.coverage),side-2*p.setbackMeters);
   if(p.coverage>0&&b<=0){unrealized.push({cell:a.cell,use:a.use,reason:'setback-infeasible'});continue;}
+  if(plots.length+n*n>maximumPlots)throw Error('Plot limit exceeded. Reduce footprint or plots per side');
   const neighbors={north:c.y>0?a.cell-t.width:-1,south:c.y<t.height-1?a.cell+t.width:-1,west:c.x>0?a.cell-1:-1,east:c.x<t.width-1?a.cell+1:-1};
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
    const frontage=Object.entries(neighbors).filter(([d,i])=>roads.has(i)&&({north:y===0,south:y===n-1,west:x===0,east:x===n-1})[d]).map(([direction,roadCell])=>({direction,roadCell}));

@@ -1,5 +1,7 @@
-import {runSandboxCandidate} from './developerSandboxRun.js';
-import {readSandboxControls,validateSandboxControls} from './developerSandboxControls.js';
+import {parseSandboxExport,runSandboxCandidate} from './developerSandboxRun.js';
+import {readSandboxControls,validateSandboxControls,updateSandboxControls} from './developerSandboxControls.js';
+import {updateSandboxMap} from './developerSandboxMap.js';
+import {candidateSummary} from './developerSandboxResult.js';
 import { inspectGeneratorConfig } from './developerGeneratorWorkspace.js';
 import { startResearch, cancelResearch } from '../systems/researchEngine.js';
 import { discoverRecipeReference } from '../systems/recipeDiscoveryEngine.js';
@@ -160,6 +162,41 @@ export function createDomApp({ host }) {
         commandAdapter,
     };
 
+    let sandboxWorker = null;
+    function cancelSandbox() {
+        if (sandboxWorker) delete uiState.developerGeneratorReport;
+        sandboxWorker?.terminate();
+        sandboxWorker = null;
+        delete uiState.sandboxPending;
+    }
+
+    function focusSandboxResult() {
+        const target = host.querySelector(uiState.developerSandboxResult ? '.sandbox-result' : '#developer-generator-report');
+        target?.focus();
+        target?.scrollIntoView({block:'start'});
+    }
+
+    function generateLargeSandbox(payload) {
+        const worker = new Worker(new URL('./developerSandboxWorker.js', import.meta.url), {type:'module'});
+        sandboxWorker = worker;
+        uiState.sandboxPending = true;
+        function finish({report, result}) {
+            if (worker !== sandboxWorker) return;
+            cancelSandbox();
+            uiState.developerGeneratorReport = report;
+            uiState.developerSandboxResult = result;
+            render();
+            focusSandboxResult();
+        }
+        worker.onmessage = event => finish(event.data);
+        worker.onerror = worker.onmessageerror = () => {
+            const report = inspectGeneratorConfig(payload);
+            report.errors.push('Generation worker failed. Check module availability or try a smaller frame.');
+            finish({report, result:null});
+        };
+        worker.postMessage(payload);
+    }
+
     function dispatch(intent, payload = {}, options = {}) {
         // Login-only sandbox navigation: no account, save or gameplay dispatch.
         if (intent.startsWith('ui.developerTools.') || uiState.screen === 'developerTools') {
@@ -168,13 +205,41 @@ export function createDomApp({ host }) {
             const switching = uiState.screen === 'developerTools' && ['ui.developerTools.generators', 'ui.developerTools.database'].includes(intent);
             const inspecting = uiState.screen === 'developerTools' && uiState.developerToolsTab === 'generators' && ['ui.developerTools.inspect','ui.developerTools.generate'].includes(intent);
             if (!opening && !closing && !switching && !inspecting) return { ok: false, reason: 'Developer Tools is an isolated login workspace.' };
+            cancelSandbox();
             if (opening) { uiState.screen = 'developerTools'; uiState.developerToolsTab = 'generators'; }
-            if (closing) { uiState.screen = 'menu'; uiState.developerToolsTab = null; delete uiState.developerGeneratorConfig; delete uiState.developerGeneratorReport; delete uiState.developerSandboxConfig; delete uiState.developerSandboxResult; }
-            if (inspecting) { delete uiState.developerSandboxResult; uiState.developerSandboxConfig = payload.sandboxConfig ?? null; uiState.developerGeneratorReport = inspectGeneratorConfig(payload); uiState.developerGeneratorConfig = uiState.developerGeneratorReport.config; uiState.developerGeneratorReport.errors.push(...validateSandboxControls(uiState.developerGeneratorReport.request,uiState.developerSandboxConfig)); if(intent==='ui.developerTools.generate'){const run=runSandboxCandidate(payload,uiState.developerSandboxConfig);uiState.developerGeneratorReport=run.report;uiState.developerSandboxResult=run.result;} }
+            if (closing) {
+                uiState.screen = 'menu';
+                uiState.developerToolsTab = null;
+                delete uiState.developerGeneratorConfig;
+                delete uiState.developerGeneratorReport;
+                delete uiState.developerSandboxConfig;
+                delete uiState.developerSandboxResult;
+                delete uiState.sandboxComparison;
+            }
+            if (inspecting) {
+                const settings = payload.sandboxConfig;
+                const generate = intent === 'ui.developerTools.generate';
+                const background = generate && settings?.width * settings?.height >= 4096 && options.render !== false;
+                const {report,result} = generate && !background ? runSandboxCandidate(payload, settings)
+                    : {report:inspectGeneratorConfig(payload), result:null};
+                if (!generate) report.errors.push(...validateSandboxControls(report.request, settings));
+                if (background) {
+                    try { generateLargeSandbox(payload); }
+                    catch {
+                        cancelSandbox();
+                        report.errors.push('Could not start generation. Use a browser with module workers or a frame below 4,096 cells.');
+                    }
+                }
+                uiState.developerGeneratorReport = report;
+                uiState.developerGeneratorConfig = report.config;
+                uiState.developerSandboxConfig = settings;
+                uiState.developerSandboxResult = result;
+            }
             if (switching) uiState.developerToolsTab = intent.endsWith('.database') ? 'database' : 'generators';
             if (options.render !== false) {
                 render();
-                host.querySelector(opening ? '#developer-tools-title' : switching ? '[data-intent="' + intent + '"]' : inspecting ? '#developer-generator-report' : '[data-intent="ui.developerTools.open"]')?.focus();
+                if (inspecting) focusSandboxResult();
+                else host.querySelector(opening ? '#developer-tools-title' : switching ? '[data-intent="' + intent + '"]' : '[data-intent="ui.developerTools.open"]')?.focus();
             }
             return { ok: true };
         }
@@ -457,6 +522,15 @@ export function createDomApp({ host }) {
         if (uiState.modal && !event.target.closest('[role="dialog"]')) return;
         const button = event.target.closest('button');
         if (!button || !host.contains(button) || button.disabled) return;
+        if (uiState.screen === 'developerTools' && button.dataset.mapAction) {
+            updateSandboxMap(button.closest('.sandbox-map'), uiState.developerSandboxResult.candidate, button.dataset.mapAction);
+            return;
+        }
+        if (uiState.screen === 'developerTools' && button.hasAttribute('data-compare')) {
+            uiState.sandboxComparison = candidateSummary(uiState.developerSandboxResult);
+            button.textContent = 'Saved for next comparison';
+            return;
+        }
 
         if (button.dataset.actionGroup) {
             const categoryId = button.dataset.actionGroup;
@@ -623,6 +697,24 @@ export function createDomApp({ host }) {
 
     function handleInput(event) {
         const target = event.target;
+        if (uiState.screen === 'developerTools') {
+            if (target.form?.id === 'developer-generator-form') {
+                cancelSandbox();
+                updateSandboxControls(target.form, target);
+                const data = new FormData(target.form);
+                const profileId = data.get('profileId');
+                const previous = profileId === uiState.developerGeneratorConfig?.profileId ? uiState.developerSandboxConfig : null;
+                uiState.developerGeneratorConfig = {generator:data.get('generator'), profileId, seed:data.get('seed')};
+                uiState.developerSandboxConfig = readSandboxControls(data, profileId, previous);
+                delete uiState.developerGeneratorReport;
+                delete uiState.developerSandboxResult;
+                host.querySelector('#developer-generator-report')?.remove();
+                host.querySelector('.sandbox-result')?.remove();
+            } else if (target.closest('.sandbox-map')) {
+                updateSandboxMap(target.closest('.sandbox-map'), uiState.developerSandboxResult.candidate);
+            }
+            return;
+        }
         if (uiState.modal && !target.closest('[role="dialog"]')) return;
         if (target.hasAttribute('data-quantity')) {
             const sell = target.closest('.nearby-card')?.querySelector('[data-service-action]');
@@ -651,10 +743,24 @@ export function createDomApp({ host }) {
     }
 
     function handleSubmit(event) {
+        if (event.target.id === 'sandbox-replay') {
+            event.preventDefault();
+            let payload;
+            try { payload = parseSandboxExport(event.target.elements.configuration.value); }
+            catch (error) {
+                event.target.querySelector('[role="alert"]').textContent = error.message;
+                return;
+            }
+            dispatch('ui.developerTools.generate', payload);
+            return;
+        }
         if (event.target.id === 'developer-generator-form') {
             event.preventDefault();
             const data = new FormData(event.target);
-            dispatch(event.submitter?.value==='generate'?'ui.developerTools.generate':'ui.developerTools.inspect', { generator:data.get('generator'), profileId:data.get('profileId'), seed:data.get('seed'), sandboxConfig: data.get('profileId') === (uiState.developerGeneratorConfig?.profileId ?? 'capital-industrial') ? readSandboxControls(data,data.get('profileId'),uiState.developerSandboxConfig) : null });
+            const profileId = data.get('profileId');
+            const sandboxConfig = readSandboxControls(data, profileId, uiState.developerSandboxConfig);
+            dispatch(event.submitter?.value === 'generate' ? 'ui.developerTools.generate' : 'ui.developerTools.inspect',
+                { generator:data.get('generator'), profileId, seed:data.get('seed'), sandboxConfig });
             return;
         }
         if (event.target.id !== 'omnibox-form') return;
@@ -735,6 +841,7 @@ export function createDomApp({ host }) {
         listCharacters,
         getSession: () => session,
         destroy() {
+            cancelSandbox();
             host.removeEventListener('click', handleClick);
             host.removeEventListener('input', handleInput);
             host.removeEventListener('submit', handleSubmit);

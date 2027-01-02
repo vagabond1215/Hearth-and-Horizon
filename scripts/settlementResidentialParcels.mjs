@@ -1,5 +1,5 @@
 // Cell-contained metric parcel candidates, not legal lots or occupied buildings.
-export function generateResidentialParcels({layout,land,policy}){
+export function generateResidentialParcels({layout,land,policy,maximumPlots=Infinity}){
  const t=layout.terrain,m=t.cellMeters;
  const {minimumPlotMeters,maximumCoverage,minimumSetbackMeters,maximumFloors,floorAreaPerPerson}=policy;
  if(layout.canonical!==false||land.canonical!==false||!Number.isFinite(m)||m<=0||!Number.isFinite(minimumPlotMeters)||minimumPlotMeters<=0||!Number.isFinite(maximumCoverage)||maximumCoverage<=0||maximumCoverage>1||!Number.isFinite(minimumSetbackMeters)||minimumSetbackMeters<0||!Number.isInteger(maximumFloors)||maximumFloors<1||maximumFloors>20||!Number.isFinite(floorAreaPerPerson)||floorAreaPerPerson<=0)throw Error('Invalid parcel policy');
@@ -26,6 +26,7 @@ export function generateResidentialParcels({layout,land,policy}){
    if(bank>=minimumPlotMeters&&count>=1){
     const length=m/count,bw=Math.min(bank*Math.sqrt(maximumCoverage),bank-2*minimumSetbackMeters),bl=Math.min(length*Math.sqrt(maximumCoverage),length-2*minimumSetbackMeters);
     if(bw>0&&bl>0){
+     if(parcels.length+2*count>maximumPlots)throw Error('Plot limit exceeded. Reduce footprint or increase minimum plot size');
      const ox=c.x*m,oy=c.y*m,id='lane-'+a.cell;
      lanes.push({id,cell:a.cell,roadCell,direction,geometry:vertical?{x:ox+bank,y:oy,width:laneWidth,height:m}:{x:ox,y:oy+bank,width:m,height:laneWidth},legalEdge:false});
      const floors=Math.min(maximumFloors,Math.max(1,Math.ceil(target*floorAreaPerPerson/(2*count*bw*bl))));
@@ -45,6 +46,7 @@ export function generateResidentialParcels({layout,land,policy}){
   const n=Math.min(maxN,Math.max(1,Math.ceil(Math.sqrt(target/4))));
   const side=m/n,buildingSide=Math.min(side*Math.sqrt(maximumCoverage),side-2*minimumSetbackMeters);
   if(buildingSide<=0){unrealizedCells.push(a.cell);continue;}
+  if(parcels.length+n*n>maximumPlots)throw Error('Plot limit exceeded. Reduce footprint or increase minimum plot size');
   const floors=Math.min(maximumFloors,Math.max(1,Math.ceil(target*floorAreaPerPerson/(n*n*buildingSide**2))));
   const occupancy=Math.min(target,n*n*buildingSide**2*floors/floorAreaPerPerson);
   let realized=0;

@@ -1,4 +1,4 @@
-import {renderSandboxMap} from './developerSandboxMap.js';
+import {renderSandboxResult} from './developerSandboxResult.js';
 import {renderSandboxControls} from './developerSandboxControls.js';
 import { BACKSTORIES, getBackstory } from '../data/characterCreationContent.js';
 import { formatCurrencyAmount, formatCurrencyBalance, formatCurrencyBreakdown } from '../data/currencyCatalog.js';
@@ -25,7 +25,7 @@ const PRIMARY_NAV = Object.freeze([
     ['world', 'World'],
 ]);
 
-import { DEFAULT_GENERATOR_CONFIG, GENERATOR_OPTIONS } from './developerGeneratorWorkspace.js';
+import { DEFAULT_GENERATOR_CONFIG } from './developerGeneratorWorkspace.js';
 import { SETTLEMENT_GENERATION_PROFILES } from '../data/settlementGenerationProfiles.js';
 import { DEVELOPER_DATABASE_FILES } from './developerDatabaseFiles.js';
 import { DEVELOPER_MODE } from '../developerMode.js';
@@ -185,26 +185,31 @@ function renderDeveloperToolsScreen(uiState) {
 }
 
 function renderGeneratorWorkspace(uiState) {
-    const config=uiState.developerGeneratorConfig ?? DEFAULT_GENERATOR_CONFIG;
+    const config=uiState.developerGeneratorConfig ?? {...DEFAULT_GENERATOR_CONFIG,seed:'12'};
     const report=uiState.developerGeneratorReport;
     return `<h2>World Builder</h2>
         <p class="muted">Configure and generate independent city or village candidates. Other generators remain unavailable. No character saves or canonical geography are modified.</p>
         <form id="developer-generator-form" class="developer-generator-form">
-            <label>Generator <select name="generator">${GENERATOR_OPTIONS.map(id=>`<option value="${id}" ${config.generator===id?'selected':''}>${id[0].toUpperCase()+id.slice(1)}</option>`).join('')}</select></label>
+            <label>Generator <select name="generator">${['city','village'].map(id=>`<option value="${id}" ${config.generator===id?'selected':''}>${id[0].toUpperCase()+id.slice(1)}</option>`).join('')}</select></label>
             <label>Settlement profile (city/village only) <select name="profileId">${SETTLEMENT_GENERATION_PROFILES.map(p=>`<option value="${escapeAttr(p.id)}" ${config.profileId===p.id?'selected':''}>${escapeHtml(p.id)} · revision ${p.revision}</option>`).join('')}</select></label>
-            <label>Local seed <input name="seed" inputmode="numeric" maxlength="10" value="${escapeAttr(config.seed)}"></label>
+            <label>Independent seed <input name="seed" inputmode="numeric" required value="${escapeAttr(config.seed)}"></label>
+            <p class="sandbox-note">Changing generator or profile loads its editable preset. City seed ${DEFAULT_GENERATOR_CONFIG.seed} inspects pinned Brasshaven only.</p>
             ${['city','village'].includes(config.generator)?renderSandboxControls(config.profileId,uiState.developerSandboxConfig):''}
             <button type="submit" class="primary-button">Inspect Configuration</button>
             <button type="submit" value="generate" class="primary-button">Generate Candidate</button>
         </form>
-        ${report?`<section aria-live="polite" tabindex="-1" id="developer-generator-report">
+        <details class="sandbox-replay"><summary>Replay exported configuration</summary>
+          <form id="sandbox-replay"><label>Configuration JSON<textarea name="configuration" rows="4" required></textarea></label>
+          <button type="submit" class="quiet-button">Replay candidate</button><p role="alert"></p></form>
+        </details>
+        ${uiState.sandboxPending?'<p role="status" tabindex="-1" id="developer-generator-report">Generating candidate… Edit settings or switch tabs to cancel.</p>':report?`<section aria-live="polite" tabindex="-1" id="developer-generator-report">
             <h3>Configuration diagnostics</h3>
-            <p>${report.errors.length?'Invalid configuration':'Valid request format'}</p>
+            <p>${report.errors.length?'Invalid configuration or infeasible candidate':report.adapterAvailable?'Independent request validated':'Pinned reference · inspection only'}</p>
             <ul>${[...report.errors,...report.unresolved].map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>
             ${report.suitability?`<p>Site eligibility: ${report.suitability.eligible?'eligible':'unresolved or incompatible'}</p><p>Missing requirements: ${escapeHtml(report.suitability.missing.join(', '))}</p>`:''}
-            <h3>Derived domain seeds</h3><dl>${Object.entries(report.domainSeeds).map(([key,value])=>`<dt>${escapeHtml(key)}</dt><dd>${value}</dd>`).join('')}</dl>
+            <details><summary>Derived domain seeds</summary><dl>${Object.entries(report.domainSeeds).map(([key,value])=>`<dt>${escapeHtml(key)}</dt><dd>${value}</dd>`).join('')}</dl></details>
         </section>`:''}
-        ${uiState.developerSandboxResult?renderSandboxResult(uiState.developerSandboxResult):''}`;
+        ${uiState.developerSandboxResult?renderSandboxResult(uiState.developerSandboxResult,uiState.sandboxComparison):''}`;
 }
 
 export function renderCreatorIntro(state, uiState, session = {}) {
@@ -1290,9 +1295,4 @@ export function escapeHtml(value) {
 
 function escapeAttr(value) {
     return escapeHtml(value).replaceAll('`', '&#096;');
-}
-
-function renderSandboxResult(result){
- const c=result.candidate,last=result.attempts.at(-1);
- return `<section class="sandbox-result" aria-live="polite"><h3>Independent settlement candidate</h3><p>Status: ${escapeHtml(result.status)}</p><dl><dt>Requested population</dt><dd>${result.sandboxConfig.population}</dd><dt>Estimated capacity</dt><dd>${c?(c.parcels?.estimatedOccupancy??c.land.estimatedCapacity):0}</dd><dt>Unmet population</dt><dd>${c?.unmetPopulation??result.sandboxConfig.population}</dd><dt>Footprint cells</dt><dd>${c?.footprintCells??0}</dd><dt>Districts</dt><dd>${c?.layout.districts.length??0}</dd><dt>Road edges</dt><dd>${c?.layout.roadEdges.length??0}</dd><dt>Expansion attempts</dt><dd>${result.attempts.length}</dd><dt>Terrain seed</dt><dd>${result.terrainProvenance.seed}</dd></dl><p class="muted">Candidate only. No canonical or legal access authority.</p>${c?renderSandboxMap(c):''}</section>`;
 }
